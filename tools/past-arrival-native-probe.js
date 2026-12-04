@@ -28,16 +28,30 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const spawn=p.getSpawnPoint();
   const menu=pastAdminPage(p);check('admin menu exposes Past arrival',menu.rows.some(r=>r.id==='past-arrival'));
   check('real menu entry starts',await menu.rows.find(r=>r.id==='past-arrival').run());
-  check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Adventure);
+  check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
   check('entry floor safe',!air(d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}))&&!d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}).isLiquid);
   check('entry body and head clear',air(d.getBlock(PAST.spawn))&&air(d.getBlock({...PAST.spawn,y:PAST.spawn.y+1})));
   check('starts far from exit beacon',Math.hypot(p.location.x-PAST_GUIDE.at.x,p.location.z-PAST_GUIDE.at.z)>100,p.location);
   await wait(80);
-  check('does not automatically exit or start a flight',p.dimension.id===PAST.dimension&&!pastArrivalActive(p)&&p.getGameMode()===GameMode.Adventure);
+  check('does not automatically exit or start a flight',p.dimension.id===PAST.dimension&&!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
   check('controls restored',p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement)&&p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   check('inventory retained',inventory.getItem(8)?.amount===3&&inventory.getItem(8)?.typeId==='minecraft:diamond');
   check('personal spawn retained',JSON.stringify(p.getSpawnPoint())===JSON.stringify(spawn));
   check('arrival recovery record cleared',!p.getDynamicProperty(PAST_ARRIVAL.key));
+  p.setGameMode(GameMode.Survival);await wait(45);check('admin can choose survival inside Past',p.getGameMode()===GameMode.Survival);
+  p.runCommand('gamemode creative @s');await wait(65);check('creative command survives repeated patrols',p.getGameMode()===GameMode.Creative);
+  p.teleport({x:395.5,y:210,z:-830.5});await wait(25);check('creative admin is not snapped back at visitor height limit',Math.abs(p.location.x-395.5)<.2,p.location);
+  p.teleport(PAST.spawn);
+  const second=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Hatsudemiku',GameMode.Creative);
+  second.setDynamicProperty('warland:first_journey_v1','complete');second.setDynamicProperty('warland:lobby_arrived_v1',true);
+  await wait(45);check('Hatsudemiku keeps creative after spawn and patrol',second.getGameMode()===GameMode.Creative);second.disconnect();
+  const guest=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Past visitor',GameMode.Creative);guest.nameTag='DanielGamerSC';
+  guest.setDynamicProperty('warland:first_journey_v1','complete');guest.setDynamicProperty('warland:lobby_arrived_v1',true);
+  await wait(45);check('visitor and forged display name remain adventure',guest.getGameMode()===GameMode.Adventure);guest.disconnect();
+  check('admin film starts from creative',await startPastFilm(p));await wait(25);check('film still uses spectator',p.getGameMode()===GameMode.Spectator);stopPastFilm(p);
+  await wait(25);check('film restores selected creative mode',p.getGameMode()===GameMode.Creative);
+  // Visitor walking safeguards are still exercised with an explicit Adventure choice.
+  p.setGameMode(GameMode.Adventure);
   // Disposable terrain only: dry landing, open water and a bridge over it.
   d.runCommand('fill 395 146 -832 403 153 -828 air');
   d.runCommand('fill 395 146 -832 403 146 -828 stone');
@@ -55,6 +69,8 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   d.runCommand('fill 399 151 -832 403 151 -828 stone');
   p.teleport({x:401.5,y:152,z:-830.5});await wait(12);
   check('bridge over water remains usable',Math.abs(p.location.x-401.5)<.15&&Math.abs(p.location.y-152)<.15,p.location);
+  p.setGameMode(GameMode.Creative);p.teleport({x:400.5,y:148,z:-830.5});await wait(6);
+  check('creative admin can edit underwater without shore bounce',Math.abs(p.location.x-400.5)<.2,p.location);p.setGameMode(GameMode.Adventure);
   p.teleport(PAST.spawn);await wait(10);
   q=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Arrival Companion',GameMode.Adventure);await wait(20);
   check('movie starts from exploration',await startPastFilm(p));
