@@ -24,7 +24,7 @@ La actualización es de packs únicamente. No vuelve a reiniciar jugadores, temp
 
 Pruebas automáticas y BDS no acreditan la apariencia renderizada ni el audio escuchado dentro del cliente. La revisión visual continúa pendiente por la instrucción de no controlar Minecraft.
 
-## Coloso grabado y protección del agua (candidato 0.8.3)
+## Coloso grabado y protección del agua (0.8.4 instalada)
 
 Solo los últimos18,93 segundos, desde44,633s, se convierten del video original aprobado. Son379 imágenes de768×326 a20FPS; el archivo MP4 original de1080p se conserva local. Se retiraron únicamente las franjas negras que ya contenía el video. Un fondo negro y una imagen con proporción conservada adaptan el encuadre al espacio disponible. No se añaden379 controles al HUD: un único control cambia su textura siguiendo el reloj de la película. Un salto de rendimiento salta imágenes atrasadas, sin alargar el tramo ni acumular demora.
 
@@ -36,4 +36,4 @@ La ceniza del mundo alinea su eje largoY con su velocidad (`direction_y` y `deri
 
 La exploración comprueba los pies y el siguiente paso cada2ticks, con lecturas limitadas. Ante agua devuelve al último suelo seco válido y frena el movimiento. Permite puentes con agua debajo, ignora columnas sin cargar y no altera bloques. Se aplica solo a visitantes a pie de El Pasado, fuera de la película, la llegada y la animación de muerte. Guarda un punto seco por jugador para recuperar la sesión. Fuera de esa dimensión se conserva el movimiento normal.
 
-El estado de instalación y las pruebas definitivas se registran en ESTADO.md. Esta descripción del candidato no acredita instalación ni validación visual.
+Instalado en el mundo normal con respaldo y verificación de archivos; ver ESTADO.md. La revisión visual y la medición en celular siguen pendientes.
