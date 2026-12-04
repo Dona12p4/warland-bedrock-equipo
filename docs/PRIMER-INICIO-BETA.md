@@ -26,7 +26,7 @@ Pruebas automáticas y BDS no acreditan la apariencia renderizada ni el audio es
 
 ## Archivo del Coloso y protección del agua
 
-El Coloso queda conservado en Administración > El Pasado y llegadas > Ver Coloso · película anterior; está excluido de la primera entrada. Conserva el actor nativo, modelo y movimiento aprobados de la actualización0.8.6. No se reinstalan los379 PNG ni el reproductor del HUD que esa actualización retiró. Ver COLOSO-MOVIMIENTO-NATIVO.md para sus límites y comprobaciones.
+El Coloso queda conservado en Administración > El Pasado y llegadas > Ver Coloso · película anterior; está excluido de la primera entrada. El comando administrativo `/warland:cinematica` conserva ese archivo completo; el menú permite repetir por separado la nueva introducción. Conserva el actor nativo, modelo y movimiento aprobados de la actualización0.8.6. No se reinstalan los379 PNG ni el reproductor del HUD que esa actualización retiró. Ver COLOSO-MOVIMIENTO-NATIVO.md para sus límites y comprobaciones.
 
 La ceniza del mundo alinea su eje largoY con su velocidad (`direction_y` y `derive_from_velocity`), siguiendo caída y viento. La ampliación conserva vidas cortas y colisión; el presupuesto nuevo se describe abajo.
 
