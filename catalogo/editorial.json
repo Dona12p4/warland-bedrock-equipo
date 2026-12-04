@@ -22,7 +22,7 @@
     {"name":"Combate con recarga","summary":"Combate tipo Java implementado en Bedrock: los golpes anticipados hacen menos daño. Incluye indicador visual, sin afirmar paridad completa con Java.","patterns":["*java-combat*","*combat*"]},
     {
       "name": "HUD y menús",
-      "summary": "Warcoins y Keep, menús de inventario y formularios. También la pantalla de carga y las interfaces compartidas. Candidato 0.8.0 pendiente: objeto WARLAND, Misiones y Asegurar zona primero; contador de misiones encima del saldo, sin clic ficticio en el HUD.",
+      "summary": "Warcoins y Keep, menús de inventario y formularios. También la pantalla de carga y las interfaces compartidas. Instalado en mundo normal 0.8.1 (servidor sigue en 0.7.8): objeto WARLAND, Misiones y Asegurar zona primero; contador de misiones encima del saldo, sin clic ficticio en el HUD.",
       "patterns": [
         "*/ui/*",
         "*personal-hud*",
@@ -34,7 +34,7 @@
     {"name":"Visión y barrido","summary":"Pociones, niebla, claridad y ecolocalizador. La onda revela progresivamente el terreno hacia donde mira el jugador.","patterns":["*vision*","*spectral*","*fog*","*claridad*","*echo*"]},
     {
       "name": "Portal y brújula",
-      "summary": "Grieta de regreso, señal, búsqueda de salida distante y estados de orientación de la brújula. Las distancias exactas se consultan en la configuración instalada. Candidato 0.8.0 pendiente: retira portales vanilla del End, conservando grietas propias y Nether.",
+      "summary": "Grieta de regreso, señal, búsqueda de salida distante y estados de orientación de la brújula. Las distancias exactas se consultan en la configuración instalada. Instalado en mundo normal 0.8.1 (servidor sigue en 0.7.8): retira portales vanilla del End, conservando grietas propias y Nether.",
       "patterns": [
         "*rift*",
         "*brujula*",
@@ -46,7 +46,7 @@
     {"name":"Población y represalia","summary":"Aparición y distribución de criaturas, hábitats y reacción a golpes. El Coloso conserva su excepción pasiva.","patterns":["*habitat*","*retaliation*","*/spawn_rules/*","*notice*"]},
     {
       "name": "Lobby, regalos y cronología",
-      "summary": "Lobby protegido y cronología manual. Llegada de 11,1 segundos desde las nubes, vórtice de luz, viento, rayos y truenos: primera entrada y reaparición sin otro spawn válido. Completo 0.7.7 también la activa al cruzar la luz de El Pasado. Conserva camas, inventario y corazón; regalos pendientes. Corrección 0.7.8 instalada: conserva la entrada por el centro de la espiral y añade un plano lejano a mitad de la bajada. Candidato 0.8.0 pendiente: título WARLAND 3 BETA al llegar la luz.",
+      "summary": "Lobby protegido y cronología manual. Llegada de 11,1 segundos desde las nubes, vórtice de luz, viento, rayos y truenos: primera entrada y reaparición sin otro spawn válido. Completo 0.7.7 también la activa al cruzar la luz de El Pasado. Conserva camas, inventario y corazón; regalos pendientes. Corrección 0.7.8 instalada: conserva la entrada por el centro de la espiral y añade un plano lejano a mitad de la bajada. Instalado en mundo normal 0.8.1 (servidor sigue en 0.7.8): título WARLAND 3 BETA al llegar la luz.",
       "patterns": [
         "*lobby*",
         "*sanctuary*",

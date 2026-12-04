@@ -61,7 +61,7 @@
           ]
         },
         {
-          "title": "Portales del End — cambio preparado en 0.8.0",
+          "title": "Portales del End — cambio instalado en el mundo normal 0.8.1",
           "items": [
             "Limpieza de portales, marcos y gateways vanilla del End en terreno guardado mediante una delta con respaldo cerrado. Durante la partida se retiran los nuevos cerca de los jugadores con trabajo acotado.",
             "Se conservan las grietas WARLAND, portales del Nether y las estructuras alrededor. Los mundos mantienen inventarios y progreso propios."
@@ -126,10 +126,18 @@
           ]
         },
         {
-          "title": "Título de beta preparado en 0.8.0",
+          "title": "Título de beta instalado en el mundo normal 0.8.1",
           "items": [
             "WARLAND 3 BETA aparece al llegar la luz; el HUD y el indicador de combate respetan ese momento. La cámara y los efectos de la llegada instalada se conservan.",
-            "No modifica el inicio de temporada ni añade regalos al catálogo. Instalación pendiente en ambos destinos."
+            "No modifica el inicio de temporada ni añade regalos al catálogo. Instalado solo en el mundo normal; servidor conservado en 0.7.8."
+          ]
+        },
+        {
+          "title": "Estreno del mundo normal — 0.8.1",
+          "items": [
+            "WARLAND 3 BETA conserva el mapa y comienza sin progreso de jugadores, saldos ni parcelas de las pruebas.",
+            "La primera llegada también se reproduce para quienes probaron versiones anteriores. Después no se repite al reconectar. Administradores comienzan en supervivencia.",
+            "El calendario de temporada está en preparación; no se inicia automáticamente. El catálogo de regalos continúa pendiente."
           ]
         }
       ]
@@ -157,7 +165,7 @@
           ]
         },
         {
-          "title": "Acceso simplificado preparado para la beta",
+          "title": "Acceso simplificado instalado en la beta del mundo normal",
           "items": [
             "WARLAND > Asegurar zona abre el equipo, la selección de terreno y Liberar parcelas. Se mantienen confirmación por el propietario, cupo por superficie y comprobación de solapamientos.",
             "El objeto de menú se conserva por elección del usuario; no se añade un gesto de doble agachado."
@@ -179,7 +187,7 @@
           ]
         },
         {
-          "title": "Beta 0.8.0 preparada — pendiente de instalar",
+          "title": "Beta 0.8.1 instalada en el mundo normal",
           "items": [
             "Se conserva un objeto WARLAND que abre Misiones y Asegurar zona como primeras opciones. Las herramientas administrativas siguen reservadas a sus administradores.",
             "Misiones 0/3 aparece sobre Warcoins y cuenta las recompensas diarias completadas. Es un indicador: las misiones se abren usando el objeto, no pulsando el HUD.",
