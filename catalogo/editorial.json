@@ -20,13 +20,40 @@
     {"name":"Misiones y temporada","summary":"Misiones con recompensa automática, progresión y herramientas de beta. Que el código exista no significa que la temporada esté iniciada.","patterns":["*warland3*","*mission*","*beta-policy*","*beta-feedback*"]},
     {"name":"Corazones, muerte y seguro","summary":"Salud persistente, seguro individual y animación global de corazón. Incluye el período de espectador y la vuelta al punto de reaparición.","patterns":["*heart-*","*health*","*insurance*","*warland_heart*"]},
     {"name":"Combate con recarga","summary":"Combate tipo Java implementado en Bedrock: los golpes anticipados hacen menos daño. Incluye indicador visual, sin afirmar paridad completa con Java.","patterns":["*java-combat*","*combat*"]},
-    {"name":"HUD y menús","summary":"Warcoins y Keep, menús de inventario y formularios. También la pantalla de carga y las interfaces compartidas.","patterns":["*/ui/*","*personal-hud*","*inventory-menu*","*polish-items*"]},
+    {
+      "name": "HUD y menús",
+      "summary": "Warcoins y Keep, menús de inventario y formularios. También la pantalla de carga y las interfaces compartidas. Candidato 0.8.0 pendiente: objeto WARLAND, Misiones y Asegurar zona primero; contador de misiones encima del saldo, sin clic ficticio en el HUD.",
+      "patterns": [
+        "*/ui/*",
+        "*personal-hud*",
+        "*inventory-menu*",
+        "*polish-items*"
+      ]
+    },
     {"name":"El Umbral","summary":"Cavernas oscuras sobre la dimensión del End: generación, relieve, vegetación y sustitución de contenido vanilla.","patterns":["*terrain*","*void-config*","*/dimensions/*","*end-*","*relief*"]},
     {"name":"Visión y barrido","summary":"Pociones, niebla, claridad y ecolocalizador. La onda revela progresivamente el terreno hacia donde mira el jugador.","patterns":["*vision*","*spectral*","*fog*","*claridad*","*echo*"]},
-    {"name":"Portal y brújula","summary":"Grieta de regreso, señal, búsqueda de salida distante y estados de orientación de la brújula. Las distancias exactas se consultan en la configuración instalada.","patterns":["*rift*","*brujula*","*compass*"]},
+    {
+      "name": "Portal y brújula",
+      "summary": "Grieta de regreso, señal, búsqueda de salida distante y estados de orientación de la brújula. Las distancias exactas se consultan en la configuración instalada. Candidato 0.8.0 pendiente: retira portales vanilla del End, conservando grietas propias y Nether.",
+      "patterns": [
+        "*rift*",
+        "*brujula*",
+        "*compass*",
+        "*beta-end-portals*"
+      ]
+    },
     {"name":"Construcción temporal","summary":"Bloques de materiales propios del Umbral permanecen. Los ajenos se permiten temporalmente; incluye expiración y reglas del agua.","patterns":["*building*"]},
     {"name":"Población y represalia","summary":"Aparición y distribución de criaturas, hábitats y reacción a golpes. El Coloso conserva su excepción pasiva.","patterns":["*habitat*","*retaliation*","*/spawn_rules/*","*notice*"]},
-    {"name":"Lobby, regalos y cronología","summary":"Lobby protegido y cronología manual. Llegada de 11,1 segundos desde las nubes, vórtice de luz, viento, rayos y truenos: primera entrada y reaparición sin otro spawn válido. Completo 0.7.7 también la activa al cruzar la luz de El Pasado. Conserva camas, inventario y corazón; regalos pendientes. Corrección 0.7.8 instalada: conserva la entrada por el centro de la espiral y añade un plano lejano a mitad de la bajada.","patterns":["*lobby*","*sanctuary*","*spawn-polish*","*arrival*"]},
+    {
+      "name": "Lobby, regalos y cronología",
+      "summary": "Lobby protegido y cronología manual. Llegada de 11,1 segundos desde las nubes, vórtice de luz, viento, rayos y truenos: primera entrada y reaparición sin otro spawn válido. Completo 0.7.7 también la activa al cruzar la luz de El Pasado. Conserva camas, inventario y corazón; regalos pendientes. Corrección 0.7.8 instalada: conserva la entrada por el centro de la espiral y añade un plano lejano a mitad de la bajada. Candidato 0.8.0 pendiente: título WARLAND 3 BETA al llegar la luz.",
+      "patterns": [
+        "*lobby*",
+        "*sanctuary*",
+        "*spawn-polish*",
+        "*arrival*"
+      ]
+    },
     {"name":"Auditoría y estadísticas","summary":"Registro de actividad, economía y seguridad. Los indicios de sospechosos se separan de los responsables confirmados.","patterns":["*security*","*core.js","*runtime.js","*records*"]},
     {"name": "Particulas ambientales por bioma", "summary": "85 efectos de MrsTrader integrados en el completo WARLAND; hojas, luciernagas, lluvia, nieve, polvo y ambiente del Nether con limites para movil. No invade el Umbral.", "patterns": ["*BiomesParticles*"]}
   ],

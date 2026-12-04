@@ -71,7 +71,6 @@ export async function enterPast(p,normal=false,skipArrival=false){
   await wait(4);if(!alive(p)||heart(p))return false;
   p.teleport(offsetPoint(normal?PAST.entrance:PAST.spawn,normal),{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(GameMode.Adventure);
   lastSafe.set(p.id,{...p.location});travel.delete(p.id);fog(p,normal);music.update(p);
-  p.onScreenDisplay.setTitle(normal?'El Pasado · Antes de la ceniza':'El Pasado',{subtitle:normal?'Un recuerdo que aún permanece.':'WARLAND I · Lo que quedó.',fadeInDuration:10,stayDuration:40,fadeOutDuration:20});
   wind.update(p,stormActive(p));guide.forget(p.id);
   notice(p,'Busca la luz blanca entre las ruinas. Al alcanzarla podrás volver al lobby.');audit('entered',p,{normal});return true;
  }catch(e){notice(p,String(e.message??e));audit('entry_error',p,{error:String(e)});return false}

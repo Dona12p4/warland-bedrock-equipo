@@ -7,7 +7,7 @@ import { freeBetaShop } from './beta-policy.js';
 import { teamTag } from './team-style.js';
 import { pastAdminPage } from './past-admin-menu.js';
 export const MENU_ITEMS = [
-    { id: 'warland:administracion', name: '§6WARLAND · Administración', page: 'main' },
+    { id: 'warland:administracion', name: '§6WARLAND', page: 'main' },
 ];
 const legacyMenus = new Set(['warland:menu', 'warland:misiones', 'warland:territorios', 'warland:corazones']);
 const accessItems = new Set([...legacyMenus, 'warland:administracion', 'warland:umbral']);
@@ -45,7 +45,7 @@ export function createInventoryMenu(ctx) {
         item.nameTag = MENU_ITEMS[0].name;
         item.keepOnDeath = true;
         item.lockMode = ItemLockMode.inventory;
-        item.setLore(['Misiones · Equipos · Corazones · Umbral', 'Se conserva al morir.']);
+        item.setLore(['Misiones · Asegurar zona · Más opciones', 'Usa este objeto para abrir el menú.']);
         inv.setItem(slot, item);
         for (const i of oldSlots)
             if (i !== slot)
@@ -94,7 +94,7 @@ export function createInventoryMenu(ctx) {
         const r = ctx.recordFor(p), a = ctx.w3.repo.get(r.id), season = ctx.w3.getSeason();
         const run = (name, arg) => () => performAction(name, p, arg);
         const back = { text: 'Volver', page: 'main' };
-        const title = 'Administración' + (beta() ? ' · BETA' : '');
+        const title = 'WARLAND 3 BETA';
         if (page === 'past') return pastAdminPage(p);
         if (page === 'missions') {
             ctx.w3.sync(p);
@@ -106,8 +106,8 @@ export function createInventoryMenu(ctx) {
         if (page === 'team') {
             const t = teamFor(ctx.teams, r.id), invites = ctx.teams.filter(t => (t.invites[r.id] ?? 0) > Date.now()).map(t => t.name);
             const body = t ? `${teamTag(t)}\n${t.members.length} miembros · ${t.claims.length * 256}/${t.members.length * CONFIG.chunksPerMember * 256} bloques²\n${CONFIG.chunksPerMember * 256} bloques² por persona · Juntos o separados` : 'Sin equipo. Puedes crear uno individual.';
-            return { title: 'Equipos y terrenos', body, rows: t ? [
-                    { text: 'Elegir terreno', run: run('reclamar'), close: true },
+            return { title: 'Asegurar zona', body, rows: t ? [
+                    { text: 'Asegurar zona', run: run('reclamar'), close: true },
                     { text: 'Ver límites aquí', run: run('verparcela'), close: true },
                     { text: 'Liberar parcelas', run: () => releaseParcelMenu(p) },
                     { text: 'Miembros y parcelas', run: () => info(p, 'Miembros y parcelas', `${t.members.map(id => ctx.records.get(id)?.name ?? id).join(', ')}\n\nParcelas: ${t.claims.length}/${t.members.length * CONFIG.chunksPerMember} · 16×16, toda la altura\n${t.claims.map(c => `${c.dimension.replace('minecraft:', '')} · X ${c.x * 16}–${c.x * 16 + 15}, Z ${c.z * 16}–${c.z * 16 + 15}`).join('\n') || 'Sin parcelas.'}`) },
@@ -163,12 +163,11 @@ export function createInventoryMenu(ctx) {
                 ] };
         }
         return { title, body: `${p.name}\n${a.balance} Warcoins · ${a.maximumHealth / 2} corazones\n${season.startedAt === null ? 'Temporada en preparación' : `Día ${seasonDay(season, Date.now())}/30`}`, rows: [
-                { text: 'Misiones', page: 'missions' }, { text: 'Equipos y terrenos', page: 'team' }, { text: 'Corazones', page: 'health' },
+                { text: 'Misiones', page: 'missions' }, { text: 'Asegurar zona', page: 'team' }, { text: 'Corazones', page: 'health' },
                 { text: 'Estadísticas', run: () => info(p, 'Estadísticas', `${Math.floor(r.playMs / 60000)} min · ${a.balance} Warcoins\nMuertes: ${r.deaths}\nBajas: ${r.kills} · Mobs: ${r.mobs}\nBloques: ${r.broken} rotos / ${r.placed} colocados`) },
                 ...(ItemTypes.get('warland:umbral') ? [{ text: 'El Umbral', run: () => { p.runCommand('warland:umbral'); }, close: true }] : []),
                 ...(admin(p) ? [{ text: 'El Pasado y llegadas', page: 'past' }] : []),
                 ...(admin(p) ? [{ text: 'Controles de administrador', page: 'admin' }] : []),
-                { text: 'En desarrollo', run: () => info(p, 'En desarrollo', 'Seguro individual, animación de muerte de jugadores, portales y contenido semanal.') },
             ] };
     }
     async function open(p, page = 'main') {
@@ -236,7 +235,7 @@ export function createInventoryMenu(ctx) {
     world.beforeEvents.playerLeave.subscribe(({ player }) => { lastUse.delete(player.id); });
     system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
         registerAction('menu', p => { void open(p); });
-        r.registerCommand({ name: 'warland:menu', description: 'Abrir Administración y recuperar su objeto', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, origin => {
+        r.registerCommand({ name: 'warland:menu', description: 'Abrir WARLAND: misiones y asegurar zona', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, origin => {
             if (origin.sourceEntity instanceof Player) {
                 const p = origin.sourceEntity;
                 system.run(() => { giveItems(p); void open(p); });

@@ -1,7 +1,7 @@
 import {world,system,GameMode,InputPermissionCategory,EasingType,MolangVariableMap} from '@minecraft/server';
 import {lobbyConfig as cfg} from './lobby-config.js';
 import {safeArrival} from './lobby-policy.js';
-import {ARRIVAL,ARRIVAL_STORM,CINEMATIC_TAG,RESPAWN_TAG,HEART_TAG,RECOVERY,arrivalFrame,lobbyRespawn,distance} from './arrival-policy.js';
+import {ARRIVAL,ARRIVAL_TITLE,ARRIVAL_STORM,CINEMATIC_TAG,RESPAWN_TAG,HEART_TAG,RECOVERY,arrivalFrame,lobbyRespawn,distance} from './arrival-policy.js';
 
 const jobs=new Map(),requests=new Map();
 const permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
@@ -53,6 +53,7 @@ export function startArrival(p,reason='preview'){
   p.playAnimation('animation.warland.arrival.hidden',{controller:visualController,blendOutTime:0,stopExpression:'query.any_animation_finished'});
   for(const c of permissions)p.inputPermissions.setPermissionCategory(c,false);
   p.onScreenDisplay.setActionBar('');
+  p.onScreenDisplay.setTitle(' ',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
   p.teleport(s.at,{rotation:{x:0,y:180}});
   const frame=arrivalFrame(0,s.at);p.camera.setCamera('minecraft:free',{location:frame.location,facingLocation:frame.facingLocation});
   emit(s,'vortex');emit(s,'vortex_sparks');
@@ -100,6 +101,7 @@ system.runInterval(()=>{
    }
    if(t>=ARRIVAL.descent&&!s.descent){s.descent=true;emit(s,'core');emit(s,'trail');p.playSound('beacon.activate',{volume:.35,pitch:1.5});audit('descent',p,{elapsed:t});}
    if(t>=ARRIVAL.impact&&!s.impact){s.impact=true;emit(s,'body');emit(s,'ring');emit(s,'converge');}
+   if(t>=ARRIVAL_TITLE.tick&&!s.title){s.title=true;p.onScreenDisplay.setTitle(ARRIVAL_TITLE.text,{subtitle:' ',fadeInDuration:ARRIVAL_TITLE.fadeInDuration,stayDuration:ARRIVAL_TITLE.stayDuration,fadeOutDuration:ARRIVAL_TITLE.fadeOutDuration});audit('beta_title',p,{elapsed:t,text:ARRIVAL_TITLE.text});}
    if(t>=ARRIVAL.reveal&&!s.revealed){s.revealed=true;revealPlayer(p);emit(s,'embers');p.playSound('random.orb',{volume:.3,pitch:.7});audit('revealed',p,{elapsed:t});}
    if(t>=ARRIVAL.returnView&&!s.returning){s.returning=true;p.camera.fade({fadeColor:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:.12,holdTime:.04,fadeOutTime:.3}});}
    if(t>=ARRIVAL.returnView+4&&!s.cleared){p.camera.clear();s.cleared=true;}

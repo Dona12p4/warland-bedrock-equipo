@@ -1,3 +1,11 @@
+## Preparado 0.8.0: WARLAND 3 BETA (03/12/2026)
+
+Candidato sobre el instalado 0.7.8, todavía no instalado ni publicado. Se conserva el objeto WARLAND por elección del usuario; Misiones y Asegurar zona abren el menú simplificado. Misiones completadas aparece sobre Warcoins, como indicador sin clic de HUD. La llegada muestra WARLAND 3 BETA y se retiran títulos de entrada redundantes. Limpieza específica de portales, marcos y gateways del End, conservando grietas propias, Nether, terreno e inventarios ajenos a esos bloques.
+
+61 pruebas del proyecto y 19 de parcelas aprobadas; BDS 1.26.60.6: 184 registros + 12 comprobaciones de beta y otra ejecución con 184 registros + 294 de llegada/El Pasado. Cero errores y cierre correcto de ambos laboratorios. Sin revisión visual del cliente ni FPS Android. El servidor vigente sigue encendido. El mundo normal ya tiene multijugador habilitado; el límite de dos del BDS de estudio no se traslada a él.
+
+Ver [BETA-JUGABLE.md](BETA-JUGABLE.md) para el alcance y las limitaciones. Instalación pendiente de nueva autorización expresa para interrumpir 19152, con Minecraft cerrado, respaldo por destino y paridad final. No iniciar temporada ni presentar el catálogo vacío de regalos como terminado. Artefactos e informes locales: outputs/beta-ready del proyecto principal. No reimportar DB de laboratorio.
+
 ## Instalado 0.7.8: espiral del lobby, Coloso y tormenta (27/11/2026)
 
 Nueva autorización expresa del usuario: «Sí, ya guardé y cerré; instala y reinicia». Se detuvo solo el servidor 19152 con stop y Quit correctly, se respaldaron los dos mundos cerrados y Shared, y se instaló el completo 0.7.8. Un BP/RP, mismas UUID, 1.283 archivos iguales en oficial Movil 3-4 GB y servidor; DB, inventarios y progreso intactos. Servidor reabierto en 127.0.0.1:19152; los laboratorios anteriores no se tocaron. La autorización no habilita futuros reinicios por rutina.

@@ -44,7 +44,7 @@ export async function enter(p,returnPoint,stillValid=()=>true){
  const arrival=await ensureRealm();if(!p.isValid||!stillValid())return false;
  const back=returnPoint??{dimension:p.dimension.id,location:p.location,rotation:p.getRotation()};
  if(!alreadyHere)p.setDynamicProperty(RETURN,JSON.stringify(back));p.teleport(arrival,{dimension:world.getDimension('the_end'),rotation:{x:0,y:0}});
- applyGenerationFog(p);p.onScreenDisplay.setTitle('§8EL UMBRAL');p.sendMessage('§7Consulta la brújula. Materiales del Umbral: permanentes. Otros bloques: 15 s.');return true;
+ applyGenerationFog(p);p.sendMessage('§7Consulta la brújula. Materiales del Umbral: permanentes. Otros bloques: 15 s.');return true;
 }
 export async function leave(p){
  const ok=await returnToSpawn(p);

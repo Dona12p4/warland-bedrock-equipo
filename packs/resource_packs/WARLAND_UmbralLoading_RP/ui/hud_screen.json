@@ -1379,6 +1379,30 @@
         "operation": "insert_back",
         "value": [
           {
+            "warland_mission_data": {
+              "type": "panel",
+              "size": [
+                0,
+                0
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_name": "#hud_title_text_string",
+                  "binding_name_override": "#wl_missions",
+                  "binding_condition": "visibility_changed"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "((not (#hud_title_text_string = #wl_missions) and not ((#hud_title_text_string - 'WL_QUEST|') = #hud_title_text_string)) and (not (#hud_title_text_string = 'WL_PAST|FILM')))",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
             "warland_personal_data": {
               "type": "panel",
               "size": [
@@ -1403,6 +1427,48 @@
             }
           },
           {
+            "warland_missions": {
+              "type": "label",
+              "size": [
+                108,
+                15
+              ],
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "offset": [
+                -6,
+                6
+              ],
+              "layer": 40,
+              "color": [
+                1,
+                0.86,
+                0.48
+              ],
+              "shadow": true,
+              "text_alignment": "right",
+              "font_size": "normal",
+              "text": "#text",
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_control_name": "warland_mission_data",
+                  "source_property_name": "('Misiones §f' + (#wl_missions - 'WL_QUEST|'))",
+                  "target_property_name": "#text"
+                },
+                {
+                  "binding_type": "view",
+                  "source_control_name": "warland_mission_data",
+                  "source_property_name": "((not ((#wl_missions - 'WL_QUEST|') = #wl_missions)) and (not (#hud_title_text_string = 'WL_PAST|FILM')))",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
             "warland_personal_hud": {
               "type": "panel",
               "size": [
@@ -1413,7 +1479,7 @@
               "anchor_to": "top_right",
               "offset": [
                 -6,
-                6
+                24
               ],
               "layer": 40,
               "controls": [
@@ -1877,7 +1943,7 @@
                                         {
                                           "binding_type": "view",
                                           "source_control_name": "warland_personal_data",
-                                          "source_property_name": "('\u00a7f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
+                                          "source_property_name": "('§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
                                           "target_property_name": "#text"
                                         }
                                       ]
@@ -2662,7 +2728,7 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(((((#hud_title_text_string - 'WL_HEART|') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string)) and ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string)) and ((#hud_title_text_string - 'WL_PAST|') = #hud_title_text_string))",
+        "source_property_name": "((((((#hud_title_text_string - 'WL_HEART|') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string)) and ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string)) and ((#hud_title_text_string - 'WL_PAST|') = #hud_title_text_string)) and ((#hud_title_text_string - 'WL_QUEST|') = #hud_title_text_string))",
         "target_property_name": "#visible"
       }
     ]

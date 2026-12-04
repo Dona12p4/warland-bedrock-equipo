@@ -1,4 +1,5 @@
 import './past.js';
+import './beta-end-portals.js';
 import {registerPersonalHud} from './personal-hud.js';
 import {createCajeroBank} from './cajero-bank.js';
 import './mob-hit-guard.js';
@@ -96,7 +97,6 @@ function join(p) {
         }
     }
     persistPlayer(r);
-    message(p, "§aBienvenido. §rAdministración: /warland:menu · 1 WC/30 min.");
     audit("join", p.name, isAdmin(p) ? "admin" : "player");
 }
 function exportData() {
