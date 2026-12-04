@@ -2,6 +2,15 @@ import json,subprocess,struct,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class CinemaScreenTests(unittest.TestCase):
+    def test_spanish_and_formatting_survive_pack_preparation(self):
+        script=(ROOT/'packs/behavior_packs/WARLAND_BP/scripts/past.js').read_text(encoding='utf-8')
+        hud=(ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json').read_text(encoding='utf-8')
+        self.assertIn("p.sendMessage('\u00a77'+text)",script)
+        self.assertIn('Misiones \u00a7f',hud)
+        self.assertIn('cinem\u00e1tica',script)
+        for text in (script,hud):
+            self.assertNotIn('\u00c3',text)
+            self.assertNotIn('\u00c2',text)
     def test_shore_recovery(self):
         subprocess.run(['node','tests/cinema_screen.mjs'],cwd=ROOT,check=True,capture_output=True)
     def test_native_actor_has_no_recorded_overlay(self):

@@ -78,7 +78,7 @@ def build(out):
                     report['merged'].append(rel.as_posix())
                 else:shutil.copy2(src,target)
                 report['files'].append({'source':src.relative_to(ROOT).as_posix(),'sourceSha256':digest(src),'output':target.relative_to(out).as_posix()})
-        manifest={'format_version':2,'header':{'name':'WARLAND Ãƒâ€šÃ‚Â· '+('Juego' if kind=='behavior_packs' else 'Recursos'),'description':'Todo WARLAND en un solo complemento. Incluye criaturas, Umbral, lobby, economia y HUD.','uuid':ident,'version':VERSION,'min_engine_version':[1,26,60]},'modules':[{'type':'data' if kind=='behavior_packs' else 'resources','uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'warland/unified/'+kind)),'version':VERSION}]}
+        manifest={'format_version':2,'header':{'name':'WARLAND · '+('Juego' if kind=='behavior_packs' else 'Recursos'),'description':'Todo WARLAND en un solo complemento. Incluye criaturas, Umbral, lobby, economia y HUD.','uuid':ident,'version':VERSION,'min_engine_version':[1,26,60]},'modules':[{'type':'data' if kind=='behavior_packs' else 'resources','uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'warland/unified/'+kind)),'version':VERSION}]}
         if kind=='behavior_packs':
             manifest['modules'].append({'type':'script','language':'javascript','entry':'scripts/main.js','uuid':str(uuid.uuid5(uuid.NAMESPACE_URL,'warland/unified/script')),'version':VERSION})
             manifest['dependencies']=[{'uuid':RP_ID,'version':VERSION},{'module_name':'@minecraft/server','version':'2.12.0-beta'},{'module_name':'@minecraft/server-ui','version':'2.0.0'}]

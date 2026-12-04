@@ -1456,7 +1456,7 @@
                 {
                   "binding_type": "view",
                   "source_control_name": "warland_mission_data",
-                  "source_property_name": "('Misiones Ã‚Â§f' + (#wl_missions - 'WL_QUEST|'))",
+                  "source_property_name": "('Misiones §f' + (#wl_missions - 'WL_QUEST|'))",
                   "target_property_name": "#text"
                 },
                 {
@@ -1943,7 +1943,7 @@
                                         {
                                           "binding_type": "view",
                                           "source_control_name": "warland_personal_data",
-                                          "source_property_name": "('Ã‚Â§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
+                                          "source_property_name": "('§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
                                           "target_property_name": "#text"
                                         }
                                       ]
