@@ -15,7 +15,7 @@
         "viento",
         "tormenta"
       ],
-      "status": "Coloso grabado y orillas protegidas instalados en mundo normal0.8.4; servidor conserva0.7.8",
+      "status": "Coloso nativo 0.8.6 instalado en el mundo normal; servidor conserva 0.7.8",
       "sections": [
         {
           "title": "Primer inicio de la beta",
@@ -26,11 +26,11 @@
           ]
         },
         {
-          "title": "Coloso grabado y exploración",
+          "title": "Coloso nativo y exploración",
           "items": [
-            "Solo el plano final del Coloso usa el video aprobado convertido a imágenes, con fondo negro y proporción conservada. El resto sigue con la cámara del juego.",
+            "El plano final utiliza el actor 3D y sus dedos: movimiento del estudio aprobado, cierre brusco en cuatro fotogramas y desaparición a los 14,533333 s de la toma. Cámara, música y TP comparten los tiempos de referencia.",
             "La ceniza se inclina con su caída y el viento. El agua devuelve al último suelo seco; los puentes siguen transitables.",
-            "La secuencia añade44,80MiB a768×326 y20FPS. Su apariencia renderizada, memoria y fluidez en celulares siguen sin comprobar."
+            "Se retiran las 379 imágenes superpuestas. La actuación se calcula en el cliente, con hasta 500 partículas al desaparecer. La iluminación clásica de Bedrock adapta el render externo; la imagen final y los FPS Android no se han revisado."
           ]
         },
         {
@@ -47,7 +47,7 @@
           "title": "Acceso y límites",
           "items": [
             "Administración > El Pasado y llegadas contiene las pruebas. Las ruinas siguen protegidas, sin botín y sin modificar WARLAND I. Se conservan cama, inventario, modo y retorno manual al origen.",
-            "Completo0.8.4 instalado con respaldo solo en el mundo normal y Shared. Servidor19152 encendido en0.7.8.71 pruebas de proyecto, regresión nativa de agua/cámara/multijugador y carga final aprobadas. No se tomó control del cliente."
+            "Completo 0.8.6 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1.354 archivos exactos. Conserva garra y audio del corazón. Servidor 19152 encendido en 0.7.8. Las 74 pruebas de proyecto y pruebas nativas del recorrido, multijugador y garra pasaron. Sin revisión visual del cliente ni FPS Android."
           ]
         }
       ]
@@ -210,7 +210,7 @@
         "luz",
         "reaparición"
       ],
-      "status": "Primera aventura y llegada en mundo normal0.8.4; servidor conserva0.7.8",
+      "status": "Primera aventura y llegada conservadas en mundo normal 0.8.6; servidor conserva 0.7.8",
       "sections": [
         {
           "title": "Llegada de WARLAND 3 BETA",

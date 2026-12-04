@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "WARLAND - Base [Movil - copia]",
-    "description": "WARLAND Bedrock: territorios, misiones, Warcoins y corazones persistentes. IntegraciÃ³n de protecciÃ³n para el creeper tÃ©rmico. ProtecciÃ³n de parcelas para El Apagavelas.",
+    "description": "WARLAND Bedrock: territorios, misiones, Warcoins y corazones persistentes. Integración de protección para el creeper térmico. Protección de parcelas para El Apagavelas.",
     "uuid": "78328f41-9aed-569e-9081-49f2f0e3bf6c",
     "version": [
       0,
       6,
-      32
+      33
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         6,
-        32
+        33
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         6,
-        32
+        33
       ]
     }
   ],

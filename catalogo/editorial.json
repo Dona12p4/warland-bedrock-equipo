@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor de la película nativa de WARLAND antiguo: espera, concentra poder en su mano y desaparece. En el mundo normal0.8.2 participa en la primera aventura con un reloj compartido para los espectadores. Mantiene cámara y actuación anteriores. Sin combate ni aparición natural; revisión visual pendiente."
+      "summary": "Actor 3D de la película de WARLAND antiguo: reproduce el movimiento aprobado, cierra el puño de golpe y desaparece con el TP. Sus dedos, cámara y reloj compartido corresponden al estudio aislado. La revisión 0.8.6 conserva primera aventura y espectadores simultáneos. Sin combate ni aparición natural; revisión visual del cliente pendiente."
     },
     "warland:impostor": {
       "name": "El Impostor",

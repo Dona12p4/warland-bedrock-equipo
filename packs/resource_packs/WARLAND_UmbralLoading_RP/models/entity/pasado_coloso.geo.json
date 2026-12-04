@@ -6468,7 +6468,14 @@
               }
             }
           ],
-          "parent": "pelvis"
+          "parent": "pelvis",
+          "locators": {
+            "departure_torso": [
+              0,
+              64.0,
+              1.65
+            ]
+          }
         },
         {
           "name": "left_ribs",
@@ -18531,7 +18538,14 @@
               }
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "departure_head": [
+              0.0,
+              105.0,
+              -5.200000000000001
+            ]
+          }
         },
         {
           "name": "jaw",
@@ -46999,7 +47013,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "departure_left_shoulder": [
+              15.8,
+              97.0,
+              -2.34
+            ]
+          }
         },
         {
           "name": "left_upper_arm",
@@ -51945,7 +51966,14 @@
               }
             }
           ],
-          "parent": "left_upper_arm"
+          "parent": "left_upper_arm",
+          "locators": {
+            "departure_left_forearm": [
+              27.0,
+              76.0,
+              -1.35
+            ]
+          }
         },
         {
           "name": "left_hand",
@@ -83305,7 +83333,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "departure_right_shoulder": [
+              -15.8,
+              97.0,
+              -2.34
+            ]
+          }
         },
         {
           "name": "right_upper_arm",
@@ -88251,7 +88286,14 @@
               }
             }
           ],
-          "parent": "right_upper_arm"
+          "parent": "right_upper_arm",
+          "locators": {
+            "departure_right_forearm": [
+              -27.0,
+              76.0,
+              -1.35
+            ]
+          }
         },
         {
           "name": "right_hand",
@@ -100304,7 +100346,14 @@
               }
             }
           ],
-          "parent": "pelvis"
+          "parent": "pelvis",
+          "locators": {
+            "departure_left_thigh": [
+              9.8,
+              60.0,
+              1.65
+            ]
+          }
         },
         {
           "name": "left_calf",
@@ -103349,7 +103398,14 @@
               }
             }
           ],
-          "parent": "left_thigh"
+          "parent": "left_thigh",
+          "locators": {
+            "departure_left_calf": [
+              11.8,
+              32.0,
+              1.65
+            ]
+          }
         },
         {
           "name": "left_foot",
@@ -109207,7 +109263,14 @@
               }
             }
           ],
-          "parent": "pelvis"
+          "parent": "pelvis",
+          "locators": {
+            "departure_right_thigh": [
+              -9.8,
+              60.0,
+              1.65
+            ]
+          }
         },
         {
           "name": "right_calf",
@@ -112178,7 +112241,14 @@
               }
             }
           ],
-          "parent": "right_thigh"
+          "parent": "right_thigh",
+          "locators": {
+            "departure_right_calf": [
+              -11.8,
+              32.0,
+              1.65
+            ]
+          }
         },
         {
           "name": "right_foot",

@@ -10,6 +10,11 @@
       ],
       "textures": [
         "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "!query.property('warland:performance') || variable.wl_colossus_time < 14.533333333"
+        }
       ]
     }
   }

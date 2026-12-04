@@ -33,7 +33,8 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('other viewer continues after lead disconnect',pastDebug().film?.playing&&pastDebug().film.viewers.includes(q.name),pastDebug());
   check('actor retained for remaining viewer',pd.getEntities({type:PAST.actor}).length===1);
   await until(()=>pastDebug().film?.elapsed>=ACTOR_START+.5,1200);
-  check('remaining viewer receives recorded Colossus shot',pastDebug().film.recordedFrames.some(v=>v.name===q.name&&v.index>=0),pastDebug().film);
+  const nativeActor=pd.getEntities({type:PAST.actor})[0];
+  check('remaining viewer receives native Colossus motion',pastDebug().film.presentation==='native'&&nativeActor?.getProperty('warland:performance')&&nativeActor?.getProperty('warland:performance_time')>=.5,pastDebug().film);
   await until(()=>q.getDynamicProperty(FIRST_JOURNEY)==='guide',1600);
   check('movie ends in walking ruins',q.dimension.id===PAST.dimension&&q.getGameMode()===GameMode.Adventure);
   check('guide visible after movie',createPastGuide().emit(q));
