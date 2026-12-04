@@ -1,3 +1,13 @@
+## Vigente: creativo de administradores en El Pasado 0.8.7 (04/12/2026)
+
+Instalado con respaldo cerrado en el mundo normal **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID y 1.354 archivos exactos. Conserva íntegros el Coloso nativo 0.8.6, la garra y los graves del corazón. Solo cambian el script de El Pasado y los dos manifiestos. El servidor19152 continúa en0.7.8, sin modificar ni reiniciar; no afirmar paridad.
+
+DanielGamerSC y Hatsudemiku conservan el modo elegido al entrar, explorar y reconectar. `/gamemode creative @s` ya no vuelve automáticamente a Aventura. En creativo pueden construir, usar objetos y volar sin los retornos de borde/agua de los visitantes. La película mantiene su control temporal y restaura el modo anterior al terminar o cancelarse. Los demás jugadores conservan Aventura y las protecciones; un nombre visible falsificado no concede permisos. No reiniciar jugadores ni importar una DB de laboratorio.
+
+Validación: 74 pruebas del proyecto y BDS1.26.60.6 con204 comprobaciones de registros y313 de El Pasado, modo administrativo, visitantes, cámara, Coloso y retorno. Cero errores y Quit correctly. Sin revisión visual de Minecraft ni medición Android. DB sin abrir y TODOS los archivos ajenos a packs/referencias idénticos al respaldo `backups/past-admin-preinstall-20261204-0052`.
+
+Fuente `.runtime/pasado-admin-worktree`, rama `codex/pasado-admin-creativo`, Base0.6.33. Informes `outputs/past-admin/installation.json`, `native.json` y `resource-validation.json`. Completo `outputs/past-admin/WARLAND.mcaddon` y `exports/WARLAND.mcaddon`, SHA25676da72f5f4892705ea7e276aeffb35ab13f71a7cdcc2ce1b04ac50383794f22b. Publicar fuente y catálogo en la rama no equivale a integrar main/Pages.
+
 ## Vigente: Coloso nativo de la referencia 0.8.6 (04/12/2026)
 
 Instalado con respaldo cerrado en el mundo normal **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID y 1.354 archivos exactos. Incorpora y conserva la máquina de garra, sus seis peluches y el audio del corazón de 0.8.5, además de primera aventura, orillas protegidas, ceniza y textos anteriores. El servidor19152 permanece encendido en0.7.8; no se modificó ni reinició. No afirmar paridad con él ni reiniciar jugadores.
