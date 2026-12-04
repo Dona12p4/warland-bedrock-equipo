@@ -1,6 +1,6 @@
 # Coloso: actuación nativa aprobada
 
-## Corrección de reproducción para la entrega conjunta 0.8.9
+## Corrección de reproducción instalada en la entrega conjunta 0.8.9
 
 El usuario comprobó 0.8.6 en el mundo normal y comunicó que la cámara mejoró pero el actor no se animó. Las pruebas BDS anteriores verificaban el servidor; no demostraban que el cliente renderizara el movimiento. No hay registro reciente de errores de cliente: el guardado de ContentLog estaba desactivado. La causa interna exacta no se ha confirmado y no se tomó control visual de Minecraft.
 
@@ -43,3 +43,9 @@ Fuente de movimiento: `assets/colossus-motion/approved.animation.json`. La compa
 ## Instalación verificada
 
 Instalado el 04/12/2026 en WARLAND 3 BETA y Shared: 1.354 archivos exactos, sin abrir la DB, cambiar archivos ajenos a packs/referencias ni reiniciar jugadores. Se conserva la garra y el audio del corazón de 0.8.5. Servidor19152 intacto en0.7.8. Respaldo `backups/coloso-motion-preinstall-20261204-0040`; informes en `outputs/coloso-motion-native/`. Las74 pruebas de proyecto y la carga nativa final/multijugador/garra pasaron; imagen renderizada en el cliente y FPS Android sin comprobar.
+
+### Auditoría de la instalación conjunta
+
+El 04/12/2026 se instaló 0.8.9 una sola vez desde beta-ready-worktree, con respaldo `backups/intro-glitch-0.8.9-preinstall-20261204T061136Z`. Auditoría independiente posterior: mundo y Shared iguales al candidato (1.355 archivos), cinco recursos del Coloso exactamente iguales a la corrección probada y controlador anterior ausente. DB y archivos ajenos a packs/referencias conservados; servidor19152 sin interrupciones. Evidencia `outputs/coloso-playback-fix/installed-audit.json` y `outputs/intro-glitch/installation-0.8.9.json`.
+
+La película completa se reproduce con `/warland:cinematica` o Administración > El Pasado > Ver Coloso. La introducción automática corta es distinta y no contiene al Coloso. El reloj pasó la sonda Molang; el resultado visual aún requiere comprobarse en el cliente. No presentar este informe como confirmación visual de que desapareció el defecto comunicado.
