@@ -2,6 +2,8 @@
 import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {PAST,ACTOR_START,ACTOR_VANISH,cameraAt} from './components/warland_bp/past-policy.js';
+import {shoreProbe} from './components/warland_bp/past-shore.js';
+import {safeLanding} from './components/warland_bp/past-travel.js';
 import {enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug} from './components/warland_bp/past.js';
 import {pastArrivalActive,pastArrivalDebug,startPastArrival,stopPastArrival} from './components/warland_bp/past-arrival.js';
 import {PAST_ARRIVAL,pastArrivalFrame} from './components/warland_bp/past-arrival-policy.js';
@@ -41,8 +43,11 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   d.runCommand('fill 415 146 -872 423 146 -868 stone');
   d.runCommand('fill 415 147 -872 418 149 -868 stone');
   d.runCommand('fill 419 147 -872 423 149 -868 water');
-  const dry={x:416.5,y:150,z:-870.5};p.teleport(dry);await wait(25);
-  check('dry checkpoint saved',p.getDynamicProperty('warland:past_dry_ground_v1')!==undefined,p.location);
+  const dry={x:416.5,y:150,z:-870.5};await wait(20);
+  check('fixture dry floor exists',d.getBlock({...dry,y:149}).typeId==='minecraft:stone',{type:d.getBlock({...dry,y:149}).typeId,liquid:d.getBlock({...dry,y:149}).isLiquid,safe:safeLanding(d,dry),probe:shoreProbe(d,dry)});
+  check('fixture water detected',shoreProbe(d,{x:420.5,y:150,z:-870.5}).water,{type:d.getBlock({x:420,y:149,z:-870}).typeId,probe:shoreProbe(d,{x:420.5,y:150,z:-870.5})});
+  p.teleport(dry);await wait(25);
+  check('dry checkpoint saved',Math.abs(p.location.y-dry.y)<.2&&p.getDynamicProperty('warland:past_dry_ground_v1')!==undefined,{location:p.location,saved:p.getDynamicProperty('warland:past_dry_ground_v1'),probe:shoreProbe(d,p.location),loaded:pastDebug().loaded});
   p.teleport({x:420.5,y:150,z:-870.5});await wait(6);
   check('fall toward water returns to dry land',Math.hypot(p.location.x-dry.x,p.location.z-dry.z)<.15&&p.location.y>=149.9,p.location);
   p.teleport({x:420.5,y:148,z:-870.5});await wait(6);
