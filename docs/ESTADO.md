@@ -1,3 +1,13 @@
+## Vigente: garra y graves del corazón 0.8.5 (04/12/2026)
+
+Instalado con respaldo cerrado únicamente en el mundo normal **WARLAND 3 BETA** y Shared. Conserva la cinemática y las correcciones 0.8.4; un BP/RP, mismas UUID y 1.733 archivos exactos. El servidor19152 sigue encendido e intacto en0.7.8. No afirmar paridad ni detenerlo para igualarlo.
+
+Máquina de garra de TheDarkness6859 integrada desde e5ca7ad: seis peluches, controles, premios únicos, protección de uso simultáneo y recogida solo por administradores. Comando `/give @s warland:claw_machine 1`. API estable2.10.0 para el módulo; sin nuevos experimentos. Corazón: graves reforzados +6dB a120Hz con limitador, ganancia medida4,66dB en30–150Hz, duración3s y sin audio de glitch. Categoría UI independiente de Música.
+
+71 pruebas de proyecto, BDS1.26.60.6 con204 comprobaciones de registros y25 de la máquina/lobby/controles/premios; cero errores y Quit correctly. Audio sin saturación. Sin revisión visual ni FPS móvil. Todos los archivos ajenos a packs/referencias, incluidos DB/inventarios/progreso, idénticos. No se reinició ningún jugador ni se abrió la DB.
+
+Fuente `.runtime/garra-audio-worktree`, rama `codex/garra-audio-beta`; Base0.6.31/HUD1.1.26/Garra1.1.0. No reconstruir sobre esta entrega desde un checkout anterior sin incorporar la máquina y el audio. Informes `outputs/claw-heart/installation.json`, `native.json`, `validation.json`, `audio/audio-validation.json`; respaldo `backups/claw-heart-preinstall-20261204-0032`. Completo `outputs/claw-heart/WARLAND.mcaddon` y `exports/WARLAND.mcaddon`, SHA256 b0695bf57e5a69a0c6defe504104f64af158b3b3d0b1c06b2699ee166f8c167d. Fuente y catálogo se publican en rama; main/Pages requieren integración. Guía `docs/GARRA-Y-CORAZON-BETA.md`.
+
 ## Vigente: Coloso grabado y ceniza inclinada 0.8.4 (04/12/2026)
 
 Instalado en el mundo normal **WARLAND 3 BETA** y Shared: un BP/RP, mismas UUID y1.667 archivos exactos. El servidor19152 sigue encendido con0.7.8 por la excepción vigente de esta beta; no se modificó ni reinició. No afirmar paridad entre ambos destinos ni repetir el reinicio de jugadores.

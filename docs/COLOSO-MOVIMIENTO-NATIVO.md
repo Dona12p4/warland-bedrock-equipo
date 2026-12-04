@@ -1,6 +1,6 @@
 # Coloso: actuación nativa aprobada
 
-El apartado «Movimiento aislado» aprobado por el usuario es la referencia de esta revisión. Se incorpora al complemento completo 0.8.5. Sustituye la toma dibujada con fotogramas del HUD de 0.8.4 por el actor tridimensional; conserva el recorrido, protección de las orillas, primera aventura, multijugador y textos de esa versión.
+El apartado «Movimiento aislado» aprobado por el usuario es la referencia de esta revisión. Se incorpora al complemento completo 0.8.6. Sustituye la toma dibujada con fotogramas del HUD de 0.8.4 por el actor tridimensional; incorpora también la máquina de garra y el audio del corazón de 0.8.5; conserva el recorrido, protección de las orillas, primera aventura, multijugador y textos de esa versión.
 
 ## Correspondencia con la película
 

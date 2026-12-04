@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor 3D de la película de WARLAND antiguo: reproduce el movimiento aprobado, cierra el puño de golpe y desaparece con el TP. Sus dedos, cámara y reloj compartido corresponden al estudio aislado. La revisión 0.8.5 conserva primera aventura y espectadores simultáneos. Sin combate ni aparición natural; revisión visual del cliente pendiente."
+      "summary": "Actor 3D de la película de WARLAND antiguo: reproduce el movimiento aprobado, cierra el puño de golpe y desaparece con el TP. Sus dedos, cámara y reloj compartido corresponden al estudio aislado. La revisión 0.8.6 conserva primera aventura y espectadores simultáneos. Sin combate ni aparición natural; revisión visual del cliente pendiente."
     },
     "warland:impostor": {
       "name": "El Impostor",
@@ -41,6 +41,10 @@
     "warland:cajero": {
       "name": "El Cajero",
       "summary": "Personaje del banco de WARLAND, conectado con los Warcoins físicos y la cuenta del jugador."
+    },
+    "warland:claw_machine": {
+      "name": "Máquina de garra",
+      "summary": "Creación de TheDarkness6859, integrada en el pack completo. Clic derecho para jugar, WASD o joystick para mover la garra, otro clic para bajar y agacharse para salir. Seis peluches; cada intento gratuito conserva la probabilidad original de premio del 45 %. Solo los administradores pueden recoger la máquina."
     }
   },
   "systems": [

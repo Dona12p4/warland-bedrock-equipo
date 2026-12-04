@@ -1,0 +1,56 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "WARLAND - Maquina de garra BP",
+    "description": "Funnies Machines - M\u00e1quina de Peluches para Minecraft PE",
+    "uuid": "b9c85522-6503-5895-bd60-7b4b57188162",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "description": "Behavior Pack Data",
+      "type": "data",
+      "uuid": "0abace5f-9869-5e89-b03e-47c16ed0dacf",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "description": "Scripting Logic",
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/index.js",
+      "uuid": "c3b19c36-ffb8-5578-93f5-2bed8d9bfe81",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6258de5e-2fe4-51d3-9073-916f9a5f1ff9",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    }
+  ]
+}
