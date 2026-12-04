@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "capturedUtc": "2026-11-27T22:30:19Z",
+  "capturedUtc": "2026-12-04T04:43:56Z",
   "packs": [
     {
       "folder": "packs/behavior_packs/WARLAND_Apagavelas_BP",
@@ -54,7 +54,7 @@
       "version": [
         0,
         6,
-        24
+        28
       ],
       "dependencies": [
         {
@@ -119,7 +119,7 @@
       "version": [
         0,
         15,
-        1
+        2
       ],
       "dependencies": [
         {
@@ -192,7 +192,7 @@
       "version": [
         1,
         2,
-        1
+        5
       ],
       "dependencies": [
         {
@@ -208,7 +208,7 @@
           "version": [
             1,
             2,
-            0
+            5
           ]
         }
       ]
@@ -315,7 +315,7 @@
           "version": [
             0,
             7,
-            1
+            2
           ]
         },
         {
@@ -400,7 +400,7 @@
       "version": [
         1,
         2,
-        0
+        5
       ],
       "dependencies": []
     },
@@ -460,7 +460,7 @@
       "version": [
         0,
         7,
-        1
+        2
       ],
       "dependencies": []
     },
@@ -470,7 +470,7 @@
       "version": [
         1,
         1,
-        20
+        23
       ],
       "dependencies": []
     }
@@ -495,7 +495,7 @@
     "behavior_packs/WARLAND_BiomesParticles_BP/scripts/selection.js": "55eb17d298a1317e6f35360c1b7ed365e24e805ba3d6fc242b20598726fe7d68",
     "behavior_packs/WARLAND_BP/cameras/presets/past_film.json": "1d8c812315d714da21880ab65ee72936916cb8eda6405eb8a6ce73a99ee14f12",
     "behavior_packs/WARLAND_BP/dimensions/el_pasado.json": "263b76a4fdec2e394b02b013bbe8cfaa8e620c68d1415339a9830db424e0fbd7",
-    "behavior_packs/WARLAND_BP/entities/pasado_coloso.json": "3400cb855d090a4fd0b0ea27ec75b030aac894290b52bf91e70c660df1a8fb52",
+    "behavior_packs/WARLAND_BP/entities/pasado_coloso.json": "9cfaa986e0a2a5686ed1384747f2637ef95308375b663f09acc2ed0ebb69422e",
     "behavior_packs/WARLAND_BP/entities/player.json": "2cb388fcdf5b5d8bb5b56567e3c0011ba9c54f1e9dc89c779b092144977ec7c2",
     "behavior_packs/WARLAND_BP/items/administracion.json": "fbc63d5afa88c7f4f40156791847244bb4b068cb0abfe552bcfe0c35e8f20797",
     "behavior_packs/WARLAND_BP/items/corazones.json": "9b47f1024c164e629b7eb3cf3962e63dd3b29009063ed798aebb41e994babfe7",
@@ -504,10 +504,11 @@
     "behavior_packs/WARLAND_BP/items/selector_terreno.json": "23cc50a11d96fff7405dab22a6ba18e47e2854408750c3e2a016196586824819",
     "behavior_packs/WARLAND_BP/items/territorios.json": "0197facafd7a04bde839f218e1473950baf6ee645bf0ac09e15e97e981502fb3",
     "behavior_packs/WARLAND_BP/LICENSE-Mojang.txt": "ca18c0dede68ce24ea1cd6f9df0813579b6f9f979787983a50baec99345f975d",
-    "behavior_packs/WARLAND_BP/manifest.json": "5af5f8df57f3710bc4473d0118685183a97e1f7dc72545d3479c94757afa5ad6",
+    "behavior_packs/WARLAND_BP/manifest.json": "78e0d57b9a7f2221a09b3dff27a737f9bedf76450c1977e0b660448079d24fdb",
     "behavior_packs/WARLAND_BP/scripts/actions.js": "bfdeb7da9a5a31de95434b2999162203efc7248a32411e6013a3f73b0340988d",
     "behavior_packs/WARLAND_BP/scripts/actions.js.map": "8289caa63c54d78563a0070aca7a299fffccb7683ab155a0f8c0c3831406aed9",
     "behavior_packs/WARLAND_BP/scripts/apagavelas-safety-bridge.js": "7a53cffd5948cc33973a6e0d2d01cfc230a05d6f68163b31265bd725ab8a4cd5",
+    "behavior_packs/WARLAND_BP/scripts/beta-end-portals.js": "34cb216eb988b1a4d6f3ad3db8827c661bbb0edc3ec73ebc1f2c5d4d64c20fd4",
     "behavior_packs/WARLAND_BP/scripts/beta-feedback-bootstrap.js": "458b16397ae45083d7ba96a50dac9dfeeefb54b62b0928c4650fdeab598fb925",
     "behavior_packs/WARLAND_BP/scripts/beta-policy.js": "3b0bce8fc782672e23324a895864fe19f00ed6ea6cd2c9d3a4e8658149ca3fc5",
     "behavior_packs/WARLAND_BP/scripts/cajero-bank.js": "d6836c8c8d3de11114e909b4000b373bf833cac96542c420224f62042f6f17c3",
@@ -519,29 +520,30 @@
     "behavior_packs/WARLAND_BP/scripts/container-audit.js.map": "ff7323c223bde397781232411532575630d02921424c459a63d3f74cb4fd8bf2",
     "behavior_packs/WARLAND_BP/scripts/core.js": "d426170a067eb56bc5a0d2de3471c4d7a989ff3b276197bd7ae22fa691d85f91",
     "behavior_packs/WARLAND_BP/scripts/core.js.map": "fd181b0015178b64723964dd19d2249808c3174304bbbb0dbaa39fc062bad938",
+    "behavior_packs/WARLAND_BP/scripts/first-journey.js": "03cbac7e7ba18bfbe97417f1f7615dccba307a7841479ce81b5d7ac22d1eaf00",
     "behavior_packs/WARLAND_BP/scripts/heart-death.js": "2e9812604903df937947d8f7b99a66e43a9d54b0e9f99fee90bed099f0cb5b66",
     "behavior_packs/WARLAND_BP/scripts/hostile-defense.js": "7c2cd627cb04aa1913bedcd56570666a60c69e090667d706bfdd09ce040b0c72",
     "behavior_packs/WARLAND_BP/scripts/insurance-preview.js": "8a06ea9cb5989076addd2044abb46b53950c443069a31cbc6933c355eb0be088",
-    "behavior_packs/WARLAND_BP/scripts/inventory-menu.js": "1665f0d0d16276b8fd0558fc33b001ac928e2e254da8d26c0cd3fe1a6c7a4389",
+    "behavior_packs/WARLAND_BP/scripts/inventory-menu.js": "3c6eab3ed86c9d84adce0136fdc32756291346864010475c7ee52dcb1fbb7314",
     "behavior_packs/WARLAND_BP/scripts/inventory-menu.js.map": "dbe9f821d7a89507fbed77f155583b22b19f384f071e20df4ed9c042863d98d4",
     "behavior_packs/WARLAND_BP/scripts/java-combat-rules.js": "8f7ae19799b57b81bdd90be582ead08f7acf29f6703648bd571a71456423066e",
-    "behavior_packs/WARLAND_BP/scripts/java-combat-visuals.js": "06f21a0bb9f49623c5740994e65852a060827113f37cc19465bd1bc46a869bf3",
+    "behavior_packs/WARLAND_BP/scripts/java-combat-visuals.js": "5be1d877ed5308be70e1a5198e622c1a729f1554a3aeca1e0864056090a0f19b",
     "behavior_packs/WARLAND_BP/scripts/java-combat.js": "757c3f5e52d83b6e7c4910d590b0725d63c5329823ea118b47a587d9eb434c74",
     "behavior_packs/WARLAND_BP/scripts/lobby-protection.js": "3a1d85c22e848977bce8b9960dac339a300374f631143067fbc71b5fe8de82b7",
-    "behavior_packs/WARLAND_BP/scripts/main.js": "4e2814e590263bb3ffebe305cb2d5f9fd5405b9f0ec11dccdd0cb5c5c174307f",
+    "behavior_packs/WARLAND_BP/scripts/main.js": "74ef78263e1ef8390ccd64eb7dc3daa9cdcd9d4d3e1f3b5d262b93ae8e82bb2e",
     "behavior_packs/WARLAND_BP/scripts/main.js.map": "52637228e66958e60769140ec8348aadad6af141197aa8ff98e99a9a1211c80b",
     "behavior_packs/WARLAND_BP/scripts/mob-hit-guard.js": "72fa7ceed75f27a449c1288add3f34436729e60f14aaf9568a6460033d146f1a",
-    "behavior_packs/WARLAND_BP/scripts/past-admin-menu.js": "3caceb82a77e0d86ba051f72b6d5f5fcceff0bebaa8c3dad50c5ef322366d3a2",
+    "behavior_packs/WARLAND_BP/scripts/past-admin-menu.js": "e713499736830591caf580a1f8497f9ca439edde8e8ea5dadc0466f7ecdf85b9",
     "behavior_packs/WARLAND_BP/scripts/past-arrival-policy.js": "b8953dfdc002d7e0caacf3c427d2b7c05afbf436fb0ab542fc6e154c2c780f9d",
     "behavior_packs/WARLAND_BP/scripts/past-arrival.js": "8e6dd02d7b2d14913d157dc72532b565e6ce894733954785d6b1bb5601e07f9a",
     "behavior_packs/WARLAND_BP/scripts/past-environment.js": "d2086aca7f2194309c16130c3568d8403d57d72d72045eda990ec6e80101ec5f",
     "behavior_packs/WARLAND_BP/scripts/past-lighting.js": "15e45f49669304f3ead0cac43b39602aeac6002d806a8dc7bd7d08fe9ada7978",
     "behavior_packs/WARLAND_BP/scripts/past-music.js": "36e198cdbc50cd79bdf5d26168427076a84eb0df637a8e47ee8f9f8e532e00da",
     "behavior_packs/WARLAND_BP/scripts/past-palm-path.js": "0b42a04153be1bbb0bb77d9f3d6ec70c5e9f74aa2309bbf6a8299dcf55af9c10",
-    "behavior_packs/WARLAND_BP/scripts/past-policy.js": "743916bf586264485c65b21c0782b631f4eb03af4c6c61450c2434078d7849a8",
+    "behavior_packs/WARLAND_BP/scripts/past-policy.js": "01033e48678222b752f0c8edbba2345d085ff7b3213a542f9fd41af256beadaf",
     "behavior_packs/WARLAND_BP/scripts/past-travel.js": "8193f694c1d4670f8fd7008a3227848cab57af71593872d78a78c478f7bd1b43",
-    "behavior_packs/WARLAND_BP/scripts/past.js": "980746b466fe3fcf5bde4c718acd500401a541d28961c73409ea4213f4dc8000",
-    "behavior_packs/WARLAND_BP/scripts/personal-hud.js": "e7ea4f5898fc2a514459a33cb73bab5a7fbaa081fff636160d23b0c566b1add0",
+    "behavior_packs/WARLAND_BP/scripts/past.js": "20719d494e857d0df761cf16f40bb6d28931d16657ba2f49eb8288896b137d2a",
+    "behavior_packs/WARLAND_BP/scripts/personal-hud.js": "2bf1b4e8f0cdc8d3bd92a78dac4879f9c2c7dccfd1b24137c0ca6f3b85e02500",
     "behavior_packs/WARLAND_BP/scripts/player-presentation.js": "1d51c7fcc7e708e48192acbea56f4e15ceebe04621d233d567671e04e5e40002",
     "behavior_packs/WARLAND_BP/scripts/polish-items.js": "ddc4a663791fd86a5d8afd857106af96656c48c8f9d4fef8bb3c5fa49bda8542",
     "behavior_packs/WARLAND_BP/scripts/sanctuary.js": "ab4d053edb7c88e380614c19f5690c5ffa06686ab6965567a5326c6dcd720bd3",
@@ -652,7 +654,7 @@
     "behavior_packs/WARLAND_Dark_BP/items/umbral.json": "76a0b26a791b1ae78ad704bf9f2a0e11dbdb08f4d46966edeff805cf9adb0bbd",
     "behavior_packs/WARLAND_Dark_BP/items/vision_umbral.json": "c556bac9ba70ca134da1ad282c44ed8337fb57f7b4e4e981a5343b92a5ae2e85",
     "behavior_packs/WARLAND_Dark_BP/loot_tables/chests/end_city_treasure.json": "af73bfdbddd392cbfcf94acfc3638cdeb8cc8f69f70341727b8e174504a838d3",
-    "behavior_packs/WARLAND_Dark_BP/manifest.json": "8cd28ab97d13e7fd4fbebe7a8f124dc9b7a16a3d009bb53f0d28ddb6a114b107",
+    "behavior_packs/WARLAND_Dark_BP/manifest.json": "311914e5c9317afc4b3784a7ad90b9f8539b6a641990632c070fbbbdb492c07d",
     "behavior_packs/WARLAND_Dark_BP/scripts/atmosphere.js": "2230db9402772805f5bbb0c817b87798584148a2db80c861153ce021c3ba60af",
     "behavior_packs/WARLAND_Dark_BP/scripts/biome-features.js": "f19a38cf3b432a973801f123e51a8b280812fb3652770415230f354b87229587",
     "behavior_packs/WARLAND_Dark_BP/scripts/config.js": "c943bd1a4f86e9671445ab5f7e1f7565ade18632a1645cafe379403b48755814",
@@ -661,7 +663,7 @@
     "behavior_packs/WARLAND_Dark_BP/scripts/devour-rules.js": "3c4afe3ec825a9f6f34735246c0e5c8bfd9f40344c385d26b44aee345af09d08",
     "behavior_packs/WARLAND_Dark_BP/scripts/devour.js": "dabce32f4d575bca533d3711c0643a763d91ab4ea70da173757d565610c45a09",
     "behavior_packs/WARLAND_Dark_BP/scripts/habitat-atmosphere.js": "dca6de84d2f5179192032e2ee25d6c0cffc117647236b04402599ba5c39a9cf7",
-    "behavior_packs/WARLAND_Dark_BP/scripts/main.js": "731a03c75497221dfb9976eee62bf7c204c8dc5b5b29a26dcc4995bcce02127d",
+    "behavior_packs/WARLAND_Dark_BP/scripts/main.js": "a39fbfd4c78f7591d80f2e3e36bcc6ba68911899f7b5eba9aee93d9dce59318c",
     "behavior_packs/WARLAND_Dark_BP/scripts/mobile-roots-features.js": "41297926378fe8ea2fc435c226073b22eba0f75cdea16f51da53032b01ff7938",
     "behavior_packs/WARLAND_Dark_BP/scripts/mobile-terrain-queue.js": "1773522a9273422921d3c5efcb479ce8a09ebc5d22fd076ce9dc37c87437f7ae",
     "behavior_packs/WARLAND_Dark_BP/scripts/selected-creeper-population.js": "6e65d39d3b75b706b37f35b28bbb669fd25586e999158f2a34f7a691c7682760",
@@ -791,15 +793,15 @@
     "behavior_packs/WARLAND_Lobby_BP/blocks/cuna/wood__dark.json": "ca113c5a527128d5e2ed88dc2324b16d66e35229bbe43af8290a949bf2a9fe9a",
     "behavior_packs/WARLAND_Lobby_BP/blocks/cuna/yellowflower__dead.json": "0c47c7e5e511ab51a698ba77a19eefe262cc81e8a9c4d6e354c9f0a6aec00d09",
     "behavior_packs/WARLAND_Lobby_BP/blocks/cuna/yellowflower__dry.json": "19d461a09dd513ad036200b4f0280631fecba97ac298f054b6e9bff19d55456c",
-    "behavior_packs/WARLAND_Lobby_BP/manifest.json": "e44f196c3a69566db498d3a0c87b7947a6c5afab9489ad0eddca055d05b006c7",
-    "behavior_packs/WARLAND_Lobby_BP/scripts/arrival-policy.js": "4a1e21664de69d4e5b311f56dfe4e872874b6a1b58bbd713d372311e42c9006f",
-    "behavior_packs/WARLAND_Lobby_BP/scripts/arrival-runtime.js": "ffa46ddb8f4fb26ce8abd3186a20eb130269cc4f8116130b4f00ea2c03836354",
+    "behavior_packs/WARLAND_Lobby_BP/manifest.json": "95f739d3b99958f7e379a86e8451be92ebb6017897374b1f051edfaefa21b80e",
+    "behavior_packs/WARLAND_Lobby_BP/scripts/arrival-policy.js": "a78527429b0abb1d8fc8ba60a8948d5afcee27370f07a677058ebc0ec9a18ffd",
+    "behavior_packs/WARLAND_Lobby_BP/scripts/arrival-runtime.js": "acbd78517cb5a80348a39aac0801fedac9da53d30fce4085f41b0142b33fbfd1",
     "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-block-palette.js": "542f8f1f36f13025f78facad29bb675278d353379463f044d57c5861e3eea806",
-    "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-config.js": "76c3c9c37980f6e8f63d2d8efc4b162e14af570ef05f87214a3687911ec92ed7",
-    "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-policy.js": "f8e8ef51292a7ac8337aa1650a87a92c54222cfc95b9437488df58333d113e91",
+    "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-config.js": "beeacfd39469737df4319c6758e9f294e4df7e21ba7e542bc82cf327ea0c0755",
+    "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-policy.js": "1dfa3883e14d17b51c0d490a6c371832d7306de0612866b49373e5f1bb355371",
     "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-timeline-policy.js": "0d57f13366b3f58990188ad9d726ea2003172bd317e81b32c18bcb298ba2ecde",
     "behavior_packs/WARLAND_Lobby_BP/scripts/lobby-timeline-runtime.js": "e9d59b16753e4271d3dbce3396b16f1d3db4c076c340059e0936914f3d42f300",
-    "behavior_packs/WARLAND_Lobby_BP/scripts/main.js": "091d878141b77327ed7698b86bdba16ff0bd8908bc1fcc4a80f807f956712c48",
+    "behavior_packs/WARLAND_Lobby_BP/scripts/main.js": "84ef9b9c0a1c7a3ee83417cf9df08039577914defd52fda5f7bc7acc9a53f4f6",
     "behavior_packs/WARLAND_Lobby_BP/scripts/past-return.js": "b5fee3e15325bf9cf2df2750c2ab8c2f7ca1898d2e70fd60010416a806e0f595",
     "behavior_packs/WARLAND_Lobby_BP/scripts/timeline-data.js": "5994d86dd41b2c97864ecd68c4bb08676a5a3acb0cb6cb6f03d7717c1e2166f8",
     "behavior_packs/WARLAND_Palpador_BP/animation_controllers/palpador.combat.json": "b4bdf5f6263f65fc981a1a99a954b0a664f2327f62f86600554cb80c2896b104",
@@ -848,7 +850,7 @@
     "behavior_packs/WARLAND_Shadow_BP/texts/languages.json": "6324b4ce368db2e02ceb6cae20cfb29bebd1210c0759d158766deccc6f8af544",
     "behavior_packs/WARLAND_Thermal_BP/entities/heat_marker.json": "540b9cd6fd1ef9799fd3512895a67e9b48427f2179bd97549cc195bbfd49c8a4",
     "behavior_packs/WARLAND_Thermal_BP/entities/thermal_creeper.json": "363240daa2e933d7264f46e196b88a956e6ef1aad40b95e67badd74768172698",
-    "behavior_packs/WARLAND_Thermal_BP/manifest.json": "d10f76b50741d7ac383e18f21ab3fc518d38fdcbc3ac66a9677cc14f07273494",
+    "behavior_packs/WARLAND_Thermal_BP/manifest.json": "8b63237282250c2357d1e1bc084f37ba7399817f00e4e146e980bad773ce0b3e",
     "behavior_packs/WARLAND_Thermal_BP/scripts/garganta-notice.js": "9c9ef1a2a4bb58ea7a11ea14938dbab29988a70dba8f79f2573d9fea359cacce",
     "behavior_packs/WARLAND_Thermal_BP/scripts/hostile-retaliation.js": "46cbcc94cb913ddcf2a6ecc9c0c26095e5aea9559cdea605c67bb1a6c5adb9d3",
     "behavior_packs/WARLAND_Thermal_BP/scripts/main.js": "f446f628f2f371de309ee1c164c49f6d2a4c1ab2066c8bd76e6b9b4105c4ea8a",
@@ -1498,17 +1500,17 @@
     "resource_packs/WARLAND_Lobby_RP/block_culling/vine_west__dead.json": "c0731320cfd9e9b39d2739a766d9ae39b1f8786b82852ae0e508b2910256fa11",
     "resource_packs/WARLAND_Lobby_RP/block_culling/vine_west__dry.json": "54b2c0b6addcd74ff9edee4e2f4d56867378464a47256158efeed112e9df1e04",
     "resource_packs/WARLAND_Lobby_RP/blocks.json": "4d77659f02a696d86943b258ac8e3c4a7cc9636d837d3e2c4753fe29e15b5768",
-    "resource_packs/WARLAND_Lobby_RP/manifest.json": "f8e5acdd2b25c90827effafaa5a965c8ee8f424b328cf601f057dc7a7eca1727",
+    "resource_packs/WARLAND_Lobby_RP/manifest.json": "0fca51edbb3e385d670ced4359060eb6b517d2e8883a769208b2ac9f2a696dd2",
     "resource_packs/WARLAND_Lobby_RP/models/blocks/cuna_timeline.geo.json": "7746e21734665f2384072c34d466fdffeafd158bdcd430e70825dcada043b321",
     "resource_packs/WARLAND_Lobby_RP/particles/arrival_body.json": "aee5d29ef378c1f19a4bfeda9f9952978ec97cb535a47e50495c887fb0ec6fd2",
     "resource_packs/WARLAND_Lobby_RP/particles/arrival_converge.json": "bbb21d8df550953e0e5159de17e49bdd1ade43486bd1039904e10c10d27aaaf0",
     "resource_packs/WARLAND_Lobby_RP/particles/arrival_core.json": "d577971dbd70fa4d9241431baf4a1a3dfe412747090afb3ba7577e861e8ecf41",
     "resource_packs/WARLAND_Lobby_RP/particles/arrival_embers.json": "9425cb2aa773a727ab378af970109d4140ac4beb50f90b13b2ce5f491b672da3",
-    "resource_packs/WARLAND_Lobby_RP/particles/arrival_lightning.json": "7d8bbecc3da3d684d66a4e610999bf79d89117d531d168836f52b15ccdfdddc2",
+    "resource_packs/WARLAND_Lobby_RP/particles/arrival_lightning.json": "8ddb2ffd8c6add4739e8d6a211175c88db5638ea53d748d113305fdb59952427",
     "resource_packs/WARLAND_Lobby_RP/particles/arrival_ring.json": "be1109f2cc8d0bb9a0b9b037afc04015e2fe1f1ed563c068f1c59f72742923e1",
     "resource_packs/WARLAND_Lobby_RP/particles/arrival_trail.json": "3c38f2bb8c39d422886e24d0b2205f39bc9051e38b0aea4038c3a0ad8f9c8b59",
-    "resource_packs/WARLAND_Lobby_RP/particles/arrival_vortex.json": "9e0ab3a36fdf676814eb1da8be7e4d24b2488f22b4af75581e54ba69f8d55c42",
-    "resource_packs/WARLAND_Lobby_RP/particles/arrival_vortex_sparks.json": "3bcd9c34f0461dbd6d4cbae3f0d72fcb20c2cef09e05bf4c872adca807c7a783",
+    "resource_packs/WARLAND_Lobby_RP/particles/arrival_vortex.json": "4d3db3581db0e4a82ec7ba52b9dcb05fa91b86398df3b388fdb57fa4b442d274",
+    "resource_packs/WARLAND_Lobby_RP/particles/arrival_vortex_sparks.json": "440f8d2677b179820c460c746ed673679740100d668aaf06c4aa6f7ee3503f6f",
     "resource_packs/WARLAND_Lobby_RP/particles/lobby_birth.json": "2033a45a9bd0546c12309df39b56e4fd45352ba437079a088b2d5727371a0a7d",
     "resource_packs/WARLAND_Lobby_RP/particles/lobby_birth_d1.json": "bf451c75fc388e006692471af93ff289d03a4c30cf98f16e98383e4936ff037a",
     "resource_packs/WARLAND_Lobby_RP/particles/lobby_birth_d2.json": "5449477db596a3074bb21166ee2d0cb3dadc7195413dfcc4fe251f834219af71",
@@ -1703,14 +1705,14 @@
     "resource_packs/WARLAND_Thermal_RP/animations/thermal_watch.animation.json": "1879d146219e2496dfabc7fcec31b6e93873551ee6c26b76141ab5576518b3fc",
     "resource_packs/WARLAND_Thermal_RP/entity/heat_marker.entity.json": "bc93d2fd76f2145c44dfe96025967072e49058f4edbcf5af9decb6b86bf8df33",
     "resource_packs/WARLAND_Thermal_RP/entity/thermal_creeper.entity.json": "dca228d9407485276beecb70a4aecb01f124b1caf25c289acf36785bddf09496",
-    "resource_packs/WARLAND_Thermal_RP/manifest.json": "eb6dc1b9dfcafd662e4a09e99b389cb7da70af5b2959166b404e16446abb3dc8",
+    "resource_packs/WARLAND_Thermal_RP/manifest.json": "30af827804debba2c2ecba6d6ab20a0b50d9b02a86be02ae026b9b2f02477696",
     "resource_packs/WARLAND_Thermal_RP/models/entity/heat_marker.geo.json": "1eede77a273f1bc2f33e382d9b7400f9f76f26012ee14bf9c0d256a808102574",
     "resource_packs/WARLAND_Thermal_RP/models/entity/thermal_creeper.geo.json": "bffaf74c6cfa8c9abf5f26ec09e168282ceed5e6e312cf6c36dbe55d63f33bb8",
     "resource_packs/WARLAND_Thermal_RP/models/entity/thermal_creeper_veins.geo.json": "75c4f7ca4c2808fa588484b19b65429513c2802a981ecfbaf86cde32c776c3ef",
     "resource_packs/WARLAND_Thermal_RP/particles/thermal_black_blast.json": "5b65473596163102992e95fc5bcb344449042ed3380e99c23b7371e2fffdf719",
     "resource_packs/WARLAND_Thermal_RP/particles/thermal_suction.json": "238b1e243337e0ec496df21957649c6aa1dade36d729215d88c27b4b6d9c13bb",
     "resource_packs/WARLAND_Thermal_RP/render_controllers/thermal.render_controllers.json": "111a268908fbf4f206db740aa5eceb478421e0279819dc3e7853355236da27c1",
-    "resource_packs/WARLAND_Thermal_RP/sounds/sound_definitions.json": "7765a22d6bacd21f90204506e06d1d4a71e0ca3638495742c4b06487c6407adc",
+    "resource_packs/WARLAND_Thermal_RP/sounds/sound_definitions.json": "c38a404951160d2fd8064643b6d2716261a3bfd4eb2a78e86d49fe812824d8d4",
     "resource_packs/WARLAND_Thermal_RP/sounds/thermal/explosion.ogg": "746aa11b315594c7199f4b2288b9348e6e28754f2ea45b97630306118f4c15e5",
     "resource_packs/WARLAND_Thermal_RP/sounds/thermal/ringing.ogg": "74e22023ce3226de091b3ccd9ecabada3c545af1ac68ce1b58239868bc83249d",
     "resource_packs/WARLAND_Thermal_RP/sounds/thermal/scream.ogg": "f3860e650ae996bc87794dc4b3502f68bf70e639f398b6771299a707d23544d2",
@@ -1729,24 +1731,25 @@
     "resource_packs/WARLAND_Thermal_RP/textures/entity/thermal_creeper_emissive_mer.png": "6405b7812887b8eaced21ec8bd620169fe4489fc719d4717aa89e25626bcbe47",
     "resource_packs/WARLAND_Thermal_RP/textures/entity/thermal_creeper_mer.png": "449c56497fec01b080d2c8c79a590c3daf28dc5e323227dc36c66d4e5dcca06b",
     "resource_packs/WARLAND_Thermal_RP/textures/particle/thermal_black.png": "895354ff088c3f754b800a476a1344080805ededf5b1155367120696107a4628",
-    "resource_packs/WARLAND_UmbralLoading_RP/animations/pasado_coloso.animation.json": "492b95a67fe66c530301ce6ac6a90c84ab7cabe041175d7db487e415696869b2",
-    "resource_packs/WARLAND_UmbralLoading_RP/entity/pasado_coloso.entity.json": "257c390c4ec0c1bd231cf8c162bf96e7471a3138c61e576adc7fa667bea16523",
+    "resource_packs/WARLAND_UmbralLoading_RP/animation_controllers/pasado_coloso.json": "7fc87c7d3b898fa57038f01f1899817047d91992e884f8759543e0f26f783a91",
+    "resource_packs/WARLAND_UmbralLoading_RP/animations/pasado_coloso.animation.json": "faae737cb82eb34782ef014dbea53f1f87a2b813e90ec9dfe09b7868e2297681",
+    "resource_packs/WARLAND_UmbralLoading_RP/entity/pasado_coloso.entity.json": "ec94b00c229d53d58dc6b4a7b4a3a2a94418e4372cc446a53682828d13ca4fd2",
     "resource_packs/WARLAND_UmbralLoading_RP/fogs/past_cinema.json": "9de189f68e5dcfc3b4bf64b918a9a78bfa23e7ac942a7f7deefcacdc3f11eba5",
     "resource_packs/WARLAND_UmbralLoading_RP/fogs/past_intact.json": "1068084791b892799f5e451302d12d6c85f489dc60c56f91d90a4dda0a1d7271",
     "resource_packs/WARLAND_UmbralLoading_RP/fogs/past_ruins.json": "3b7ada99f2d6e558ee39a295c1bf72498dafdf8143c7e56d2a4d8084d7a37bc6",
-    "resource_packs/WARLAND_UmbralLoading_RP/manifest.json": "584659d532da341c2f47bb5ea9979b2c69be9c2afae215e90cd70ed0e65cab83",
+    "resource_packs/WARLAND_UmbralLoading_RP/manifest.json": "b3e0bb095b5144d58bfd587868cb74c82887167d3fb026c85412481639426084",
     "resource_packs/WARLAND_UmbralLoading_RP/models/entity/pasado_coloso.geo.json": "324ffc99b035d3b0f28572ee9c9ff86d53ff8353553c69ce13dc7bee31535a67",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/java_sweep.json": "27b1bb9a2cd0ffe355ed5b1399bccd3a84ae45a98d7d799c6d873c5fbdbdbd5b",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_arrival_core.json": "812a8a0ead669d1bd7a44b83c03e3649b861f71d2c1539219ad9ef15095991af",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_arrival_trail.json": "588c92cc85356fd0bea423b472d7b9580e213fbaddf613a5afbe39ac1e5a95a7",
-    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_ash.json": "21e1965cf0b0e181d0b0ed48ce730435b3b4c1cb05efc8938491c4922f5e61fe",
-    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_ash_near.json": "52f98c63edab613c33decb7d75711e4839e80cb2a54072a7e13aa0249d636272",
+    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_ash.json": "ace6bf9ce58c8b0b381b6129b3112092eaeaf48242ef3774b319f23d96a24860",
+    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_ash_near.json": "104ebd3e177c33ea05908a02db558f612e3de0e08e96dbd79373c89499dd2512",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_departure.json": "d3655e6c1906e1c582425ff58dbf844712da82bb3acebc07d554fc9d028ddd72",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_drift.json": "3c15d383900750ac6c26d12c53f8802d58c2e28cdd11820d52c1f4ad29b1ef00",
-    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_beam.json": "8093a642adfd7025f36faa7cd40254374f4f7d34a5e33fda6bb30f497b7ff6e4",
-    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_core.json": "00d05b8051733fd40611d4211e61b772f55d385f65fcfd59fe11f8dbddc07cc5",
-    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_halo.json": "08f8a1cb4def37a5a81c7cc96924bc1b086d5f18f4270f29a8a154674d510421",
-    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_sparks.json": "f1516e18aa281547b6d5f1404c6630826b2212fb3fe77dc6a8c43756b35f2324",
+    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_beam.json": "471556335533ba3b35a1a5b8b8d59910b85af0710d1c45ded86393ef97c8ae58",
+    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_core.json": "76e69cef6f46b0ddcbd3abeab3293d3e8248531294d96a747efea4114c3bbdf7",
+    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_halo.json": "10c7ed6eef31876079782620a8e03058ae2a5bd570a029f0ebf1af3936c84d12",
+    "resource_packs/WARLAND_UmbralLoading_RP/particles/past_guide_sparks.json": "3ebb6aeac57d57fde5edd6cccf350de52e972fb6bdbfa22ad913abb56d5e4007",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_power.json": "27506ddf699557f4b04af87c2549b42f538de4e30b1d4b3c6577a4aa79cbe81e",
     "resource_packs/WARLAND_UmbralLoading_RP/render_controllers/pasado_coloso.json": "c7fd3bf16fc1a4880e06fa79a56d71acc5e6698c9266316d7b301ba353ecb3d8",
     "resource_packs/WARLAND_UmbralLoading_RP/sounds/sound_definitions.json": "a3ec05c03a1c63406de4c7025d502f2b59d8e7da64f4128e032a349311519584",
@@ -1757,8 +1760,10 @@
     "resource_packs/WARLAND_UmbralLoading_RP/textures/entity/pasado_coloso.tga": "34b78dbb3a6cd2521f5a9b3cc034d532ba648b79b106662b516e04407662a3ee",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/particle/past_ash.png": "fbb9048948f62babe707a41636245aa821879cb0ee7dc6c6848f11c0eb05335b",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/particle/past_halo.png": "252e0bf0dfacf459db0475356d1065cc7016f0e9cd43880e039d0cd1f4121716",
+    "resource_packs/WARLAND_UmbralLoading_RP/textures/particle/past_white.png": "e453c78298ee49f1e011a2bb802a0136b2413c9d954d3534d44e000b0793e958",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/particle/warland_java_sweep.png": "1396a6497d729c4d8b21aefcdbe74210c73d119d6b62b0beab8438436949b493",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/past_black.png": "abc58d5127d7cdf313beb9ec8ee839860a9c6bfbc48c8b8eb6a3f7d8bb63de6f",
+    "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland/arrival-beta-emblem.png": "7f01a15a45fe9356933b91f47cad4d04a7346a5f4660f876e059e52c7a44ab65",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland/umbral-background.png": "66873ca84acde782dc4ef86e39bbef4b3a9943104fe561ce0bd4ff6cd297663d",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland/umbral-minecraft-v2.png": "9598f7e7cfa871ba47a7d6b99e3c9d64033bffc80d42e822f240700e25c1b1ae",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland/warland3-initial.png": "fc5f41fe0328aab97ddf38e081dd12452f0e3d3c397940fdd43f238a9f554699",
@@ -1830,7 +1835,7 @@
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland_personal/keep.png": "60217c398515ef8caab2229459e57adc920f5d4a0fd5821fadacd0112742179a",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland_personal/panel.png": "603be441a93c64a51d20093e9ced776086f463b161ff092682cab0fc8181c97f",
     "resource_packs/WARLAND_UmbralLoading_RP/textures/ui/warland_personal/pixel.png": "d5a51b6aed15684ec8c123e30fe5703155359d6543b6d7b47cb5766ef44939de",
-    "resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json": "8add198399789da5b99fc6fff853cd499ab614e0ee2dd02467b303293ef55d46",
+    "resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json": "096d0b7b052cc42d5d257e0dc07cc798b38c40c82d5a198992fa568f6524edac",
     "resource_packs/WARLAND_UmbralLoading_RP/ui/progress_screen.json": "a943d88155d00271249cec7a4dfdaf061962e4bc65f6faaa158bfeffb86f232c"
   },
   "note": "Base instalada capturada. Comparar cambios con Git; no regenerar sobre trabajo ajeno."

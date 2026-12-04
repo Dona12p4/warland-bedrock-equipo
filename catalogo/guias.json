@@ -1,11 +1,95 @@
 {
   "systems": [
-    {"id":"el-pasado","match":"El Pasado","name":"El Pasado","keywords":["pasado","cinematica","ceniza","WARLAND I","ruinas","atascado","luz","viento","tormenta"],"status":"Instalado en completo 0.7.8: oficial 3-4 GB y servidor 19152","sections":[{"title":"Cambios instalados","items":["Entrar a El Pasado deja al jugador a pie, lejos de la salida y con control libre. La guía blanca está en el mundo; no representa al jugador ni lo lleva automáticamente al portal.","La columna de salida usa textura y color blancos. Hay que buscarla y alcanzarla para regresar al lobby. Permanece oculta durante la película, también si otro jugador explora.","La llegada del lobby conserva la espiral original. A mitad del descenso se abre la perspectiva y después vuelve al eje para pasar por el techo.","La actuación del Coloso usa el reloj de la película: espera, gesto de la mano, poder y desaparición. El plano de tres cuartos deja ver la capa y la mano, como la referencia.","La ceniza cae con rapidez en trazos, como una tormenta de nieve gris. Emisores compartidos, cuatro zonas y hasta 2.768 partículas de tormenta vivas; sin medir aún FPS reales en Android."]},{"title":"Acceso y límites","items":["Administración > El Pasado y llegadas contiene las pruebas. Las ruinas siguen protegidas, sin botín y sin modificar WARLAND I. Se conservan cama, inventario, modo y retorno manual al origen.","Completo 0.7.8 instalado con respaldo y paridad en ambos destinos. 58 pruebas y 478 comprobaciones nativas pasaron. Servidor 19152 reabierto. No se tomó control de Minecraft ni se verificó la imagen renderizada en cliente."]}]},
-    {"id":"combate-java","match":"Combate con recarga","name":"Combate tipo Java · Bedrock","topics":["combat"],"keywords":["java","Raiyon","recarga","cooldown","espada","hacha","critico","barrido","escudo"],"status":"Implementado en los paquetes","sections":[
-      {"title":"Cómo funciona","items":["Se puede atacar antes de completar la recarga, pero el golpe causa menos daño. La velocidad depende del arma y cambiar de objeto reinicia la carga.","El indicador aparece debajo de la mira y comparte el reloj del daño. Tiene 21 pasos y convive con Warcoins y Keep; cede la pantalla a la animación global de muerte.","Ejemplo de la tabla instalada: espada de diamante, 7 de daño base y 1,6 ataques por segundo; hacha de diamante, 9 y 1. La armadura y los efectos modifican el resultado real."]},
-      {"title":"Críticos, barrido y escudo","items":["Un golpe casi cargado durante una caída puede ser crítico si se cumplen las condiciones de movimiento. Correr impide ese crítico.","La espada cargada permite barrido contra objetivos próximos y visibles, respetando aliados y protección de terrenos.","El hacha cargada puede desactivar temporalmente un escudo frontal. La mitigación, desgaste y daño principal permanecen integrados con el motor Bedrock."]},
-      {"title":"Alcance de esta adaptación","items":["Basado en las tablas del addon Bedrock Raiyon JavaCombat 2.6.5 aportado por el propietario. No es Java Edition ni una reproducción completa de todas sus mecánicas.","Se conserva el golpe nativo de primera persona: el descenso y recuperación extra del arma no se portaron de forma funcional. La barra de recarga sí está incluida.","Creativo y espectador quedan fuera del ajuste de daño. Para comprobar la recarga se debe probar en supervivencia."]}
-    ]},
+    {
+      "id": "el-pasado",
+      "match": "El Pasado",
+      "name": "El Pasado",
+      "keywords": [
+        "pasado",
+        "cinematica",
+        "ceniza",
+        "WARLAND I",
+        "ruinas",
+        "atascado",
+        "luz",
+        "viento",
+        "tormenta"
+      ],
+      "status": "Primera aventura instalada en mundo normal0.8.2; servidor conserva0.7.8",
+      "sections": [
+        {
+          "title": "Primer inicio de la beta",
+          "items": [
+            "La primera entrada reproduce WARLAND antiguo. Al terminar, explora a pie las ruinas y busca la luz blanca para llegar al lobby.",
+            "La etapa queda guardada. Reconectar después de la película conserva la búsqueda; terminar la llegada evita repetir la introducción. Los participantes de una preparación comparten la película completa.",
+            "La salida de un espectador no corta la película de los demás. Si ya está reproduciéndose, los nuevos espectadores esperan la siguiente desde el principio."
+          ]
+        },
+        {
+          "title": "Cambios instalados",
+          "items": [
+            "Entrar a El Pasado deja al jugador a pie, lejos de la salida y con control libre. La guía blanca está en el mundo; no representa al jugador ni lo lleva automáticamente al portal.",
+            "La columna de salida usa textura y color blancos. Hay que buscarla y alcanzarla para regresar al lobby. Permanece oculta durante la película, también si otro jugador explora.",
+            "La llegada del lobby conserva la espiral original. A mitad del descenso se abre la perspectiva y después vuelve al eje para pasar por el techo.",
+            "La actuación del Coloso usa el reloj de la película: espera, gesto de la mano, poder y desaparición. El plano de tres cuartos deja ver la capa y la mano, como la referencia.",
+            "La ceniza cae con rapidez en trazos, como una tormenta de nieve gris. Emisores compartidos, cuatro zonas y hasta 2.768 partículas de tormenta vivas; sin medir aún FPS reales en Android."
+          ]
+        },
+        {
+          "title": "Acceso y límites",
+          "items": [
+            "Administración > El Pasado y llegadas contiene las pruebas. Las ruinas siguen protegidas, sin botín y sin modificar WARLAND I. Se conservan cama, inventario, modo y retorno manual al origen.",
+            "Completo 0.7.8 instalado con respaldo y paridad en ambos destinos. 58 pruebas y 478 comprobaciones nativas pasaron. Servidor 19152 reabierto. No se tomó control de Minecraft ni se verificó la imagen renderizada en cliente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combate-java",
+      "match": "Combate con recarga",
+      "name": "Combate tipo Java · Bedrock",
+      "topics": [
+        "combat"
+      ],
+      "keywords": [
+        "java",
+        "Raiyon",
+        "recarga",
+        "cooldown",
+        "espada",
+        "hacha",
+        "critico",
+        "barrido",
+        "escudo"
+      ],
+      "status": "Implementado en los paquetes",
+      "sections": [
+        {
+          "title": "Cómo funciona",
+          "items": [
+            "Se puede atacar antes de completar la recarga, pero el golpe causa menos daño. La velocidad depende del arma y cambiar de objeto reinicia la carga.",
+            "El indicador aparece debajo de la mira y comparte el reloj del daño. Tiene 21 pasos y convive con Warcoins y Keep; cede la pantalla a la animación global de muerte.",
+            "Ejemplo de la tabla instalada: espada de diamante, 7 de daño base y 1,6 ataques por segundo; hacha de diamante, 9 y 1. La armadura y los efectos modifican el resultado real."
+          ]
+        },
+        {
+          "title": "Críticos, barrido y escudo",
+          "items": [
+            "Un golpe casi cargado durante una caída puede ser crítico si se cumplen las condiciones de movimiento. Correr impide ese crítico.",
+            "La espada cargada permite barrido contra objetivos próximos y visibles, respetando aliados y protección de terrenos.",
+            "El hacha cargada puede desactivar temporalmente un escudo frontal. La mitigación, desgaste y daño principal permanecen integrados con el motor Bedrock."
+          ]
+        },
+        {
+          "title": "Alcance de esta adaptación",
+          "items": [
+            "Basado en las tablas del addon Bedrock Raiyon JavaCombat 2.6.5 aportado por el propietario. No es Java Edition ni una reproducción completa de todas sus mecánicas.",
+            "Se conserva el golpe nativo de primera persona: el descenso y recuperación extra del arma no se portaron de forma funcional. La barra de recarga sí está incluida.",
+            "Creativo y espectador quedan fuera del ajuste de daño. Para comprobar la recarga se debe probar en supervivencia."
+          ]
+        }
+      ]
+    },
     {
       "id": "seguridad",
       "name": "Seguridad y antigrief",
@@ -69,10 +153,38 @@
         }
       ]
     },
-    {"id":"creepers","name":"Los siete creepers de WARLAND","topics":["creepers"],"summary":"Creeper térmico y seis variantes instaladas: Ender, fantasma, magma, momia, sculk y esqueleto.","patterns":["*SelectedCreepers*","*Thermal*","*selected-creeper-effects.js"],"status":"Siete tipos incluidos","sections":[
-      {"title":"Dos familias de comportamiento","items":["El térmico utiliza la percepción y la secuencia propia de WARLAND: detección, grito, carrera, succión y explosión.","Las seis variantes seleccionadas proceden de los diseños de Euforia / Drecxi y tienen sus propios componentes. No se debe atribuir la detección térmica a todas ellas.","Las fichas individuales muestran el modelo 3D, animaciones, vida base, archivos, huevo y comando de invocación."]},
-      {"title":"Integración con WARLAND","items":["Las explosiones y efectos se someten a la protección de zonas; el magma y la expansión de sculk también comprueban mobGriefing.","Si un jugador sobrevive al daño de explosión de una variante seleccionada dentro del Umbral, recibe 6 segundos de ceguera y el pitido.","El creeper térmico queda excluido de la llamada sonora de Garganta Abierta: su percepción es por calor."]}
-    ]},
+    {
+      "id": "creepers",
+      "name": "Los siete creepers de WARLAND",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Creeper térmico y seis variantes instaladas: Ender, fantasma, magma, momia, sculk y esqueleto.",
+      "patterns": [
+        "*SelectedCreepers*",
+        "*Thermal*",
+        "*selected-creeper-effects.js"
+      ],
+      "status": "Siete tipos incluidos",
+      "sections": [
+        {
+          "title": "Dos familias de comportamiento",
+          "items": [
+            "El térmico utiliza la percepción y la secuencia propia de WARLAND: detección, grito, carrera, succión y explosión.",
+            "Las seis variantes seleccionadas proceden de los diseños de Euforia / Drecxi y tienen sus propios componentes. No se debe atribuir la detección térmica a todas ellas.",
+            "Las fichas individuales muestran el modelo 3D, animaciones, vida base, archivos, huevo y comando de invocación."
+          ]
+        },
+        {
+          "title": "Integración con WARLAND",
+          "items": [
+            "Las explosiones y efectos se someten a la protección de zonas; el magma y la expansión de sculk también comprueban mobGriefing.",
+            "Si un jugador sobrevive al daño de explosión de una variante seleccionada dentro del Umbral, recibe 6 segundos de ceguera y el pitido.",
+            "El creeper térmico queda excluido de la llamada sonora de Garganta Abierta: su percepción es por calor."
+          ]
+        }
+      ]
+    },
     {
       "id": "lobby",
       "match": "Lobby, regalos y cronología",
@@ -90,8 +202,16 @@
         "luz",
         "reaparición"
       ],
-      "status": "Lobby y llegada de luz instalados en completo 0.7.8; regalos pendientes",
+      "status": "Llegada y emblema instalados en mundo normal0.8.2; servidor conserva0.7.8",
       "sections": [
+        {
+          "title": "Llegada de WARLAND 3 BETA",
+          "items": [
+            "Dos relámpagos en el borde superior de las nubes, truenos, viento grave y espiral de luz giratoria. El descenso reutiliza el audio de absorción del creeper térmico.",
+            "El emblema WARLAND 3 BETA es una imagen transparente con aparición y desvanecimiento, no texto vanilla.",
+            "Pruebas automáticas y nativas aprobadas. No se ha verificado la imagen renderizada ni los FPS Android. El servidor local se mantiene sin cambios."
+          ]
+        },
         {
           "title": "Entrada y protección",
           "items": [
@@ -142,12 +262,68 @@
         }
       ]
     },
-    {"id":"temporada","match":"Misiones y temporada","name":"Días, semanas y misiones","topics":["calendar"],"keywords":["calendario","dia","día","semana 1","primer mandato","misiones diarias"],"status":"Base de temporada implementada; calendario final pendiente","sections":[
-      {"title":"Temporada y lobby son relojes diferentes","items":["La temporada dura 30 días y calcula el día con fecha UTC−5. Solo tiene un día activo después de iniciarla; un paquete instalado no demuestra que la partida haya empezado.","El código distingue preparación, días 1–7 (caída), 8–14 (dificultad), 15–21 (invasión) y 22–30 (contraataque). Esos nombres no garantizan que estén desarrollados todos los eventos de cada fase.","El Primer Mandato se activa expresamente desde el día 7. El lobby tiene, por separado, siete etapas visuales de avance manual."]},
-      {"title":"Misiones que sí contiene esta base","items":["Fácil: acumular 10 minutos de supervivencia. Media: eliminar 8 hostiles en la primera semana, aumentando 4 por semana. Difícil: explorar 16 chunks, aumentando 8 por semana. El cálculo limita la dificultad a cuatro semanas.","Las tres recompensas son 1, 2 y 3 Warcoins: hasta 6 diarios. Se pagan automáticamente una sola vez al completar la misión; se suman al pago por tiempo conectado.","La propuesta de siete días con objetivos más difíciles y vinculados a cada jornada no está aplicada en este adaptador instalado. No presentar esa propuesta como calendario jugable terminado."]},
-      {"title":"Cómo revisarlo","items":["/warland:misiones muestra las misiones y /warland:temporada el estado que tenga la partida.","Las herramientas administrativas de beta permiten probar reglas sin asumir que la temporada oficial comenzó. No cambiar el calendario oficial solo por consultar este atlas."]}
-    ]},
-    {"id":"economia","match":"Warcoins y banco","keywords":["monedas","dinero","economia","cajero"],"sections":[{"title":"Saldo y recompensas","items":["Un Warcoin cada 30 minutos conectado; las misiones aportan hasta 6 adicionales al día. Los dos conceptos se registran por separado.","El saldo individual se muestra en el HUD. Hay monedas físicas y un cajero para las operaciones del banco; consultar las fichas de objetos y del Cajero.","Los ajustes de scoreboard en beta se importan al saldo y quedan auditados como pruebas, no como tiempo jugado ni misiones."]}]},
+    {
+      "id": "temporada",
+      "match": "Misiones y temporada",
+      "name": "Días, semanas y misiones",
+      "topics": [
+        "calendar"
+      ],
+      "keywords": [
+        "calendario",
+        "dia",
+        "día",
+        "semana 1",
+        "primer mandato",
+        "misiones diarias"
+      ],
+      "status": "Base de temporada implementada; calendario final pendiente",
+      "sections": [
+        {
+          "title": "Temporada y lobby son relojes diferentes",
+          "items": [
+            "La temporada dura 30 días y calcula el día con fecha UTC−5. Solo tiene un día activo después de iniciarla; un paquete instalado no demuestra que la partida haya empezado.",
+            "El código distingue preparación, días 1–7 (caída), 8–14 (dificultad), 15–21 (invasión) y 22–30 (contraataque). Esos nombres no garantizan que estén desarrollados todos los eventos de cada fase.",
+            "El Primer Mandato se activa expresamente desde el día 7. El lobby tiene, por separado, siete etapas visuales de avance manual."
+          ]
+        },
+        {
+          "title": "Misiones que sí contiene esta base",
+          "items": [
+            "Fácil: acumular 10 minutos de supervivencia. Media: eliminar 8 hostiles en la primera semana, aumentando 4 por semana. Difícil: explorar 16 chunks, aumentando 8 por semana. El cálculo limita la dificultad a cuatro semanas.",
+            "Las tres recompensas son 1, 2 y 3 Warcoins: hasta 6 diarios. Se pagan automáticamente una sola vez al completar la misión; se suman al pago por tiempo conectado.",
+            "La propuesta de siete días con objetivos más difíciles y vinculados a cada jornada no está aplicada en este adaptador instalado. No presentar esa propuesta como calendario jugable terminado."
+          ]
+        },
+        {
+          "title": "Cómo revisarlo",
+          "items": [
+            "/warland:misiones muestra las misiones y /warland:temporada el estado que tenga la partida.",
+            "Las herramientas administrativas de beta permiten probar reglas sin asumir que la temporada oficial comenzó. No cambiar el calendario oficial solo por consultar este atlas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "match": "Warcoins y banco",
+      "keywords": [
+        "monedas",
+        "dinero",
+        "economia",
+        "cajero"
+      ],
+      "sections": [
+        {
+          "title": "Saldo y recompensas",
+          "items": [
+            "Un Warcoin cada 30 minutos conectado; las misiones aportan hasta 6 adicionales al día. Los dos conceptos se registran por separado.",
+            "El saldo individual se muestra en el HUD. Hay monedas físicas y un cajero para las operaciones del banco; consultar las fichas de objetos y del Cajero.",
+            "Los ajustes de scoreboard en beta se importan al saldo y quedan auditados como pruebas, no como tiempo jugado ni misiones."
+          ]
+        }
+      ]
+    },
     {
       "id": "equipos",
       "match": "Equipos y terrenos",
@@ -173,7 +349,20 @@
         }
       ]
     },
-    {"id":"corazones","match":"Corazones, muerte y seguro","sections":[{"title":"Vida y seguro individual","items":["Con el Primer Mandato activo, la pérdida por muerte es de un corazón. El mínimo es medio corazón y el máximo normal, diez corazones.","Seguro de prueba: 40 Warcoins; corazón: 100. Solo se acumula un seguro por jugador. La política de tienda gratuita puede anular el coste mientras esté activada la beta.","El seguro individual no se sustituye por keepInventory global. La muerte muestra la animación del corazón y el nombre del jugador; se conserva el período de espectador antes de volver a la cama o punto de reaparición."]}]},
+    {
+      "id": "corazones",
+      "match": "Corazones, muerte y seguro",
+      "sections": [
+        {
+          "title": "Vida y seguro individual",
+          "items": [
+            "Con el Primer Mandato activo, la pérdida por muerte es de un corazón. El mínimo es medio corazón y el máximo normal, diez corazones.",
+            "Seguro de prueba: 40 Warcoins; corazón: 100. Solo se acumula un seguro por jugador. La política de tienda gratuita puede anular el coste mientras esté activada la beta.",
+            "El seguro individual no se sustituye por keepInventory global. La muerte muestra la animación del corazón y el nombre del jugador; se conserva el período de espectador antes de volver a la cama o punto de reaparición."
+          ]
+        }
+      ]
+    },
     {
       "id": "hud",
       "match": "HUD y menús",
@@ -197,22 +386,271 @@
         }
       ]
     },
-    {"id":"umbral","match":"El Umbral","sections":[{"title":"Dimensión oscura","items":["Se aprovecha el identificador del End para generar cavernas oscuras y hábitats de WARLAND. No es una dimensión nueva con identificador independiente.","La generación, vegetación, limpieza de contenido vanilla y población tienen módulos separados. Los biomas cuentan con fichas y criaturas residentes.","El catálogo muestra la configuración de la base publicada, no los chunks ni el estado de generación en vivo de cada partida."]}]},
-    {"id":"vision","match":"Visión y barrido","sections":[{"title":"Ver en el Umbral","items":["Hay recursos y lógica propios de visión, niebla, pociones y ecolocalización. No se debe equiparar la Visión Umbral a una simple textura de visión nocturna.","El barrido recorre progresivamente el suelo desde cerca hacia lejos, en la dirección de la mirada. El alcance efectivo depende de bloques cargados y límites de trabajo.","Los efectos emisivos, la niebla y el rendimiento necesitan revisión en Minecraft; el visor del atlas no reproduce la iluminación completa del juego."]}]},
-    {"id":"salida","match":"Portal y brújula","sections":[{"title":"Encontrar la salida","items":["La Grieta de regreso y la brújula tienen lógica propia de búsqueda, construcción y orientación. Sus configuraciones y las 32 variantes gráficas de la brújula se incluyen en el inventario.","Consultar los valores actuales del módulo umbral-rift-config; el atlas no conoce el portal generado de una partida ni muestra su posición en vivo."]}]},
-    {"id":"construccion","match":"Construcción temporal","sections":[{"title":"Qué queda y qué desaparece","items":["Se permite colocar bloques: los materiales de la lista del Umbral permanecen; los ajenos duran 15 segundos.","La regla se basa en el material, no en demostrar de dónde provino el objeto. Los temporizadores se conservan al descargar chunks o reiniciar.","El agua se evapora. Se conservan las excepciones instaladas de lava y las medidas para contenedores, drops y movimientos de bloques."]}]},
-    {"id":"poblacion","match":"Población y represalia","sections":[{"title":"Aparición y reacción","items":["Los hábitats y reglas distribuyen las criaturas de la dimensión. Los actores auxiliares de muerte o pruebas no equivalen a mobs naturales adicionales.","Un golpe confirmado provoca represalia en los mobs hostiles, aunque todavía no hayan detectado al jugador por su sentido especial.","El Coloso pasivo mantiene su excepción. La versión instalada no debe confundirse con otros prototipos visuales del Coloso."]}]},
-    {"id":"auditoria","match":"Auditoría y estadísticas","topics":["security"],"sections":[{"title":"Trazabilidad","items":["Se registran tiempo, muertes, bajas, bloques y operaciones económicas. Los administradores conservan auditoría aunque se excluyan de indicadores económicos.","Las acciones de seguridad distinguen evidencia confirmada e indicios. No se acusa por cercanía ni se sanciona por llevar TNT.","Los packs emiten datos para exportación; no se incluye aquí información privada de jugadores ni un Excel actualizado en vivo. El recolector y la tarea de exportación deben estar configurados en el servidor."]}]},
-    {"id": "particulas-biomas", "match": "Particulas ambientales por bioma", "name": "Particulas ambientales por bioma", "topics": ["biomas"], "keywords": ["particulas", "biomes", "lluvia", "nieve", "hojas", "luciérnagas", "auroras", "optimización"], "status": "Instalado con paridad en el complemento completo 0.7.3; revisión visual del cliente y FPS Android pendientes", "sections": [{"title": "Ambiente", "items": ["85 efectos del addon Biomes Particles de MrsTrader adaptados a WARLAND. Selección según bioma, horario, clima y agua. Se conservan las texturas originales.", "Se aplican al Overworld y Nether. El Umbral conserva sus propios efectos y oscuridad. No añaden criaturas, bloques ni generación de terreno."]}, {"title": "Límites para móvil y servidor", "items": ["Cada jugador recibe sus propios emisores: reunir varios jugadores no multiplica las partículas que ve cada uno.", "Máximo seis emisores recientes por jugador, como mucho una nueva emisión por segundo y un máximo de 24 partículas por emisor. Las auroras tienen enfriamiento de un minuto.", "No se fuerzan chunks. Muestreo escalonado y caché de bioma/techo; lluvia ambiental solo al aire libre y partículas submarinas solo en agua.", "Se eliminan emisores infinitos, llamadas recursivas a efectos ausentes y dos fragmentos cuya textura no venía en el archivo. Los FPS de Android todavía no están medidos."]}]}
+    {
+      "id": "umbral",
+      "match": "El Umbral",
+      "sections": [
+        {
+          "title": "Dimensión oscura",
+          "items": [
+            "Se aprovecha el identificador del End para generar cavernas oscuras y hábitats de WARLAND. No es una dimensión nueva con identificador independiente.",
+            "La generación, vegetación, limpieza de contenido vanilla y población tienen módulos separados. Los biomas cuentan con fichas y criaturas residentes.",
+            "El catálogo muestra la configuración de la base publicada, no los chunks ni el estado de generación en vivo de cada partida."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "match": "Visión y barrido",
+      "sections": [
+        {
+          "title": "Ver en el Umbral",
+          "items": [
+            "Hay recursos y lógica propios de visión, niebla, pociones y ecolocalización. No se debe equiparar la Visión Umbral a una simple textura de visión nocturna.",
+            "El barrido recorre progresivamente el suelo desde cerca hacia lejos, en la dirección de la mirada. El alcance efectivo depende de bloques cargados y límites de trabajo.",
+            "Los efectos emisivos, la niebla y el rendimiento necesitan revisión en Minecraft; el visor del atlas no reproduce la iluminación completa del juego."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salida",
+      "match": "Portal y brújula",
+      "sections": [
+        {
+          "title": "Encontrar la salida",
+          "items": [
+            "La Grieta de regreso y la brújula tienen lógica propia de búsqueda, construcción y orientación. Sus configuraciones y las 32 variantes gráficas de la brújula se incluyen en el inventario.",
+            "Consultar los valores actuales del módulo umbral-rift-config; el atlas no conoce el portal generado de una partida ni muestra su posición en vivo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construccion",
+      "match": "Construcción temporal",
+      "sections": [
+        {
+          "title": "Qué queda y qué desaparece",
+          "items": [
+            "Se permite colocar bloques: los materiales de la lista del Umbral permanecen; los ajenos duran 15 segundos.",
+            "La regla se basa en el material, no en demostrar de dónde provino el objeto. Los temporizadores se conservan al descargar chunks o reiniciar.",
+            "El agua se evapora. Se conservan las excepciones instaladas de lava y las medidas para contenedores, drops y movimientos de bloques."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poblacion",
+      "match": "Población y represalia",
+      "sections": [
+        {
+          "title": "Aparición y reacción",
+          "items": [
+            "Los hábitats y reglas distribuyen las criaturas de la dimensión. Los actores auxiliares de muerte o pruebas no equivalen a mobs naturales adicionales.",
+            "Un golpe confirmado provoca represalia en los mobs hostiles, aunque todavía no hayan detectado al jugador por su sentido especial.",
+            "El Coloso pasivo mantiene su excepción. La versión instalada no debe confundirse con otros prototipos visuales del Coloso."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditoria",
+      "match": "Auditoría y estadísticas",
+      "topics": [
+        "security"
+      ],
+      "sections": [
+        {
+          "title": "Trazabilidad",
+          "items": [
+            "Se registran tiempo, muertes, bajas, bloques y operaciones económicas. Los administradores conservan auditoría aunque se excluyan de indicadores económicos.",
+            "Las acciones de seguridad distinguen evidencia confirmada e indicios. No se acusa por cercanía ni se sanciona por llevar TNT.",
+            "Los packs emiten datos para exportación; no se incluye aquí información privada de jugadores ni un Excel actualizado en vivo. El recolector y la tarea de exportación deben estar configurados en el servidor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "particulas-biomas",
+      "match": "Particulas ambientales por bioma",
+      "name": "Particulas ambientales por bioma",
+      "topics": [
+        "biomas"
+      ],
+      "keywords": [
+        "particulas",
+        "biomes",
+        "lluvia",
+        "nieve",
+        "hojas",
+        "luciérnagas",
+        "auroras",
+        "optimización"
+      ],
+      "status": "Instalado con paridad en el complemento completo 0.7.3; revisión visual del cliente y FPS Android pendientes",
+      "sections": [
+        {
+          "title": "Ambiente",
+          "items": [
+            "85 efectos del addon Biomes Particles de MrsTrader adaptados a WARLAND. Selección según bioma, horario, clima y agua. Se conservan las texturas originales.",
+            "Se aplican al Overworld y Nether. El Umbral conserva sus propios efectos y oscuridad. No añaden criaturas, bloques ni generación de terreno."
+          ]
+        },
+        {
+          "title": "Límites para móvil y servidor",
+          "items": [
+            "Cada jugador recibe sus propios emisores: reunir varios jugadores no multiplica las partículas que ve cada uno.",
+            "Máximo seis emisores recientes por jugador, como mucho una nueva emisión por segundo y un máximo de 24 partículas por emisor. Las auroras tienen enfriamiento de un minuto.",
+            "No se fuerzan chunks. Muestreo escalonado y caché de bioma/techo; lluvia ambiental solo al aire libre y partículas submarinas solo en agua.",
+            "Se eliminan emisores infinitos, llamadas recursivas a efectos ausentes y dos fragmentos cuya textura no venía en el archivo. Los FPS de Android todavía no están medidos."
+          ]
+        }
+      ]
+    }
   ],
   "entities": {
-    "warland:impostor":{"name":"El Impostor","keywords":["clon","clona jugadores","Steve","Alex","nombre","saltos"],"summary":"Imita el nombre de un jugador conectado, con apariencia Steve o Alex. Es pasivo y se invoca mediante huevo o comando.","sections":[{"title":"Identidad y comportamiento","items":["Al aparecer elige un jugador conectado, dando prioridad a su dimensión y excluyendo espectadores. Conserva su nombre aunque el jugador salga o se reinicie la partida.","Pasea, descansa, corre en tandas de 6–10 saltos e inspecciona cofres. No modifica inventarios, no ataca y no aparece naturalmente.","Usa Steve o Alex: no copia skins personalizadas ni se añade a la lista de jugadores, equipos o Warcoins."]},{"title":"Invocación y selección","items":["Huevo: /give @s warland:impostor_spawn_egg","Invocación directa: /summon warland:impostor","DanielGamerSC y Hatsudemiku pueden seleccionar un nombre conectado con /scriptevent warland:impostor Nombre Exacto Del Jugador. Cambia el impostor más cercano, hasta 16 bloques."]}]},
-    "warland:thermal_creeper_prototype":{"topics":["creepers"],"keywords":["creeper termico","calor","succion"],"sections":[{"title":"Secuencia de caza","items":["Detecta movimiento y fuentes cálidas; al reconocer una presa grita y corre. Cerca del objetivo realiza succión a 360 grados antes de detonar.","La explosión tiene partículas negras, sonido propio y efectos posteriores sobre supervivientes. Sus módulos se integran con la protección de terrenos."]}]},
-    "warland:ender_creeper":{"name":"Creeper Ender","topics":["creepers"],"summary":"Variante con teletransporte y 25 puntos de vida base. Puede buscar jugadores y endermites.","sections":[{"title":"Rasgo instalado","items":["El componente nativo permite teletransportes aleatorios y en relación con su objetivo. Su detonación conserva sensores de proximidad y visión.","Es una variante seleccionada, distinta del creeper térmico. Modelo y componentes exactos disponibles en esta ficha."]}]},
-    "warland:ghost_creeper":{"name":"Creeper fantasma","topics":["creepers"],"summary":"Variante fantasmal con movimiento flotante. Es distinta de El Apagavelas.","sections":[{"title":"Rasgo instalado","items":["Usa movimiento hover en sus componentes y detonación por proximidad. No atribuirle la inmunidad o la espada especial de El Apagavelas."]}]},
-    "warland:magma_creeper":{"name":"Creeper de magma","topics":["creepers"],"summary":"Puede dejar lava al morir si el terreno, mobGriefing y las protecciones lo permiten.","sections":[{"title":"Rasgo instalado","items":["El efecto de muerte comprueba un bloque de aire sobre suelo válido y permisos de zona antes de colocar lava. No se ejecuta indiscriminadamente dentro de parcelas o del lobby."]}]},
-    "warland:mummy_creeper":{"name":"Creeper momia","topics":["creepers"],"summary":"Sus daños confirmados pueden aplicar hambre durante 15 segundos, con comprobación de zona.","sections":[{"title":"Rasgo instalado","items":["El efecto se aplica desde el módulo compartido de variantes seleccionadas cuando el daño fue positivo y el lugar lo permite."]}]},
-    "warland:sculk_creeper":{"name":"Creeper de sculk","topics":["creepers"],"summary":"Una explosión confirmada puede transformar suelo natural en sculk de forma acotada.","sections":[{"title":"Rasgo instalado","items":["La transformación requiere mobGriefing y una zona permitida. Revisa como máximo 49 columnas cargadas y permite un sensor.","No agrega catalizadores: se evita la propagación autónoma fuera del área revisada. Una explosión cancelada no transforma el terreno."]}]},
-    "warland:skeleton_creeper":{"name":"Creeper esqueleto","topics":["creepers"],"summary":"Variante ósea con modelo y botín propios; forma parte del grupo de creepers seleccionados.","sections":[{"title":"Rasgo instalado","items":["Dispone de geometría, textura, componentes de detonación y tabla de botín propios. No se le atribuye un ataque a distancia que no figura como parte de esta integración."]}]}
+    "warland:impostor": {
+      "name": "El Impostor",
+      "keywords": [
+        "clon",
+        "clona jugadores",
+        "Steve",
+        "Alex",
+        "nombre",
+        "saltos"
+      ],
+      "summary": "Imita el nombre de un jugador conectado, con apariencia Steve o Alex. Es pasivo y se invoca mediante huevo o comando.",
+      "sections": [
+        {
+          "title": "Identidad y comportamiento",
+          "items": [
+            "Al aparecer elige un jugador conectado, dando prioridad a su dimensión y excluyendo espectadores. Conserva su nombre aunque el jugador salga o se reinicie la partida.",
+            "Pasea, descansa, corre en tandas de 6–10 saltos e inspecciona cofres. No modifica inventarios, no ataca y no aparece naturalmente.",
+            "Usa Steve o Alex: no copia skins personalizadas ni se añade a la lista de jugadores, equipos o Warcoins."
+          ]
+        },
+        {
+          "title": "Invocación y selección",
+          "items": [
+            "Huevo: /give @s warland:impostor_spawn_egg",
+            "Invocación directa: /summon warland:impostor",
+            "DanielGamerSC y Hatsudemiku pueden seleccionar un nombre conectado con /scriptevent warland:impostor Nombre Exacto Del Jugador. Cambia el impostor más cercano, hasta 16 bloques."
+          ]
+        }
+      ]
+    },
+    "warland:thermal_creeper_prototype": {
+      "topics": [
+        "creepers"
+      ],
+      "keywords": [
+        "creeper termico",
+        "calor",
+        "succion"
+      ],
+      "sections": [
+        {
+          "title": "Secuencia de caza",
+          "items": [
+            "Detecta movimiento y fuentes cálidas; al reconocer una presa grita y corre. Cerca del objetivo realiza succión a 360 grados antes de detonar.",
+            "La explosión tiene partículas negras, sonido propio y efectos posteriores sobre supervivientes. Sus módulos se integran con la protección de terrenos."
+          ]
+        }
+      ]
+    },
+    "warland:ender_creeper": {
+      "name": "Creeper Ender",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Variante con teletransporte y 25 puntos de vida base. Puede buscar jugadores y endermites.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "El componente nativo permite teletransportes aleatorios y en relación con su objetivo. Su detonación conserva sensores de proximidad y visión.",
+            "Es una variante seleccionada, distinta del creeper térmico. Modelo y componentes exactos disponibles en esta ficha."
+          ]
+        }
+      ]
+    },
+    "warland:ghost_creeper": {
+      "name": "Creeper fantasma",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Variante fantasmal con movimiento flotante. Es distinta de El Apagavelas.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "Usa movimiento hover en sus componentes y detonación por proximidad. No atribuirle la inmunidad o la espada especial de El Apagavelas."
+          ]
+        }
+      ]
+    },
+    "warland:magma_creeper": {
+      "name": "Creeper de magma",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Puede dejar lava al morir si el terreno, mobGriefing y las protecciones lo permiten.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "El efecto de muerte comprueba un bloque de aire sobre suelo válido y permisos de zona antes de colocar lava. No se ejecuta indiscriminadamente dentro de parcelas o del lobby."
+          ]
+        }
+      ]
+    },
+    "warland:mummy_creeper": {
+      "name": "Creeper momia",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Sus daños confirmados pueden aplicar hambre durante 15 segundos, con comprobación de zona.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "El efecto se aplica desde el módulo compartido de variantes seleccionadas cuando el daño fue positivo y el lugar lo permite."
+          ]
+        }
+      ]
+    },
+    "warland:sculk_creeper": {
+      "name": "Creeper de sculk",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Una explosión confirmada puede transformar suelo natural en sculk de forma acotada.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "La transformación requiere mobGriefing y una zona permitida. Revisa como máximo 49 columnas cargadas y permite un sensor.",
+            "No agrega catalizadores: se evita la propagación autónoma fuera del área revisada. Una explosión cancelada no transforma el terreno."
+          ]
+        }
+      ]
+    },
+    "warland:skeleton_creeper": {
+      "name": "Creeper esqueleto",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Variante ósea con modelo y botín propios; forma parte del grupo de creepers seleccionados.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "Dispone de geometría, textura, componentes de detonación y tabla de botín propios. No se le atribuye un ataque a distancia que no figura como parte de esta integración."
+          ]
+        }
+      ]
+    }
   }
 }
