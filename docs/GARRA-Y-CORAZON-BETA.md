@@ -32,3 +32,5 @@ Las pruebas de la máquina se realizan en un BDS desechable con entidades y juga
 No sobrescribir versiones más recientes con un candidato anterior. La copia fuente de esta tarea es `.runtime/garra-audio-worktree`, rama `codex/garra-audio-beta`.
 
 Validación preparada: 71 pruebas de proyecto; sonda nativa BDS 1.26.60.6 con registros y sesiones multijugador, acierto/fallo, premios únicos, controles, lobby y salida. Las cifras definitivas y la instalación se registran en el informe local antes de declarar el despliegue.
+
+Instalación completada: **0.8.5**, 1.733 archivos idénticos en mundo y Shared. La sonda final pasó **204 comprobaciones de registros + 25 de la máquina** sin errores y cerró correctamente. DB y todos los archivos ajenos a packs/referencias idénticos al respaldo; temporada y progreso conservados. Servidor permanente sin cambios.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "capturedUtc": "2026-12-04T05:19:20Z",
+  "capturedUtc": "2026-12-04T05:28:30Z",
   "packs": [
     {
       "folder": "packs/behavior_packs/WARLAND_Apagavelas_BP",
@@ -54,7 +54,7 @@
       "version": [
         0,
         6,
-        30
+        31
       ],
       "dependencies": [
         {
@@ -91,6 +91,29 @@
             2,
             0
           ]
+        }
+      ]
+    },
+    {
+      "folder": "packs/behavior_packs/WARLAND_ClawMachine_BP",
+      "uuid": "b9c85522-6503-5895-bd60-7b4b57188162",
+      "version": [
+        1,
+        1,
+        0
+      ],
+      "dependencies": [
+        {
+          "uuid": "6258de5e-2fe4-51d3-9073-916f9a5f1ff9",
+          "version": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "module_name": "@minecraft/server",
+          "version": "2.10.0"
         }
       ]
     },
@@ -355,6 +378,16 @@
       "dependencies": []
     },
     {
+      "folder": "packs/resource_packs/WARLAND_ClawMachine_RP",
+      "uuid": "6258de5e-2fe4-51d3-9073-916f9a5f1ff9",
+      "version": [
+        1,
+        1,
+        0
+      ],
+      "dependencies": []
+    },
+    {
       "folder": "packs/resource_packs/WARLAND_ColosoPasivo_RP",
       "uuid": "3f9b4c53-b225-59da-92af-0f018723fccf",
       "version": [
@@ -470,7 +503,7 @@
       "version": [
         1,
         1,
-        25
+        26
       ],
       "dependencies": []
     }
@@ -504,7 +537,7 @@
     "behavior_packs/WARLAND_BP/items/selector_terreno.json": "23cc50a11d96fff7405dab22a6ba18e47e2854408750c3e2a016196586824819",
     "behavior_packs/WARLAND_BP/items/territorios.json": "0197facafd7a04bde839f218e1473950baf6ee645bf0ac09e15e97e981502fb3",
     "behavior_packs/WARLAND_BP/LICENSE-Mojang.txt": "ca18c0dede68ce24ea1cd6f9df0813579b6f9f979787983a50baec99345f975d",
-    "behavior_packs/WARLAND_BP/manifest.json": "e9b3d4a70f9f9d01acd54a889dbdd4a5bc8e1bd612091853949fb02334d86bf1",
+    "behavior_packs/WARLAND_BP/manifest.json": "315a2fa6f850145a960ca1f3eafbcb6335b99b6e224f82cbd4dbc7f1fccf9ebe",
     "behavior_packs/WARLAND_BP/scripts/actions.js": "bfdeb7da9a5a31de95434b2999162203efc7248a32411e6013a3f73b0340988d",
     "behavior_packs/WARLAND_BP/scripts/actions.js.map": "8289caa63c54d78563a0070aca7a299fffccb7683ab155a0f8c0c3831406aed9",
     "behavior_packs/WARLAND_BP/scripts/apagavelas-safety-bridge.js": "7a53cffd5948cc33973a6e0d2d01cfc230a05d6f68163b31265bd725ab8a4cd5",
@@ -530,7 +563,7 @@
     "behavior_packs/WARLAND_BP/scripts/java-combat-rules.js": "8f7ae19799b57b81bdd90be582ead08f7acf29f6703648bd571a71456423066e",
     "behavior_packs/WARLAND_BP/scripts/java-combat-visuals.js": "5be1d877ed5308be70e1a5198e622c1a729f1554a3aeca1e0864056090a0f19b",
     "behavior_packs/WARLAND_BP/scripts/java-combat.js": "757c3f5e52d83b6e7c4910d590b0725d63c5329823ea118b47a587d9eb434c74",
-    "behavior_packs/WARLAND_BP/scripts/lobby-protection.js": "3a1d85c22e848977bce8b9960dac339a300374f631143067fbc71b5fe8de82b7",
+    "behavior_packs/WARLAND_BP/scripts/lobby-protection.js": "af1f88900cb7b3b4a1a588c1d8939e40e850c93ced362048a58838f60d80bc7a",
     "behavior_packs/WARLAND_BP/scripts/main.js": "74ef78263e1ef8390ccd64eb7dc3daa9cdcd9d4d3e1f3b5d262b93ae8e82bb2e",
     "behavior_packs/WARLAND_BP/scripts/main.js.map": "52637228e66958e60769140ec8348aadad6af141197aa8ff98e99a9a1211c80b",
     "behavior_packs/WARLAND_BP/scripts/mob-hit-guard.js": "72fa7ceed75f27a449c1288add3f34436729e60f14aaf9568a6460033d146f1a",
@@ -585,6 +618,35 @@
     "behavior_packs/WARLAND_Cajero_BP/items/warcoin.json": "f8b1828fcb075d0d33d2a727191f4853335e0b3132610356b10019537a73d3c4",
     "behavior_packs/WARLAND_Cajero_BP/items/warcoins.json": "ce749482ed306873efd3f698e7804953bbe5a20b82307c1740e558bc75dd9285",
     "behavior_packs/WARLAND_Cajero_BP/manifest.json": "97dc547620e1270ab917b71745d86533370811e7fce18fc5e252eab9c7d46b24",
+    "behavior_packs/WARLAND_ClawMachine_BP/blocks/peluche_caballo.json": "37bc0a29bec17ecb459f4306e3aaadb24549f70f7dcc79363737e9c474309a60",
+    "behavior_packs/WARLAND_ClawMachine_BP/blocks/peluche_conejo.json": "f51e78024d5f78f9e4c3d2d65a5ee52f5c06030a0dfdc8c0e51196384c8b03a5",
+    "behavior_packs/WARLAND_ClawMachine_BP/blocks/peluche_gato.json": "a231203e7662108c1a1e78a43d86c23a568ff47a4ad08d81cebf58ecc669d85a",
+    "behavior_packs/WARLAND_ClawMachine_BP/blocks/peluche_hamster.json": "8b13aae13598688c299ed4687cd8057eca1addea5c617e7bebdd7b819a1b8dbb",
+    "behavior_packs/WARLAND_ClawMachine_BP/blocks/peluche_perro.json": "072707842582055502e54624c7540baf3d108db17699b30dd03f3b664cc308f8",
+    "behavior_packs/WARLAND_ClawMachine_BP/blocks/peluche_rata.json": "1782f34e2ab5b4cbbaf56834074d18af1ef22c28e87969091c0b001efa3a34b9",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/claw_machine.json": "5a6b65ea663e9974e1618729538ce1343c429a316e3ead4923058da48290ce2b",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/peluche_caballo.json": "bd4bb319c0f549087801e9f3f319a8c4a24225a7e71f60831d43f5478d9e1af0",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/peluche_conejo.json": "82898559370d1024bff53bff220876bcf4710d1d24bf79c4fe514980ee7ff543",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/peluche_gato.json": "a9396a5cf71f8421b46331264b0431da46bd7bc02ea6315917454603efa4db0d",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/peluche_hamster.json": "8c9e5cefc828fca0c5a39a3b45cf70919a3d759ec56c6205e5965e95db7dec20",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/peluche_perro.json": "28c73e9fd2be806bea0505f26c488ff5c47f9260566169495ec57ba0e5c3a982",
+    "behavior_packs/WARLAND_ClawMachine_BP/entities/peluche_rata.json": "112a03ace6261976f8d618b0875919e61ad1321bd90770d095d45a6974865fc9",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/claw_machine.json": "fb7957d0392f5736b8f8135a7cd9dba17c680360556c2972ad51318e62dac72d",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/peluche_caballo.json": "beec655a4c9ab15a2d627fc9546a11af60e8676823a0aa66559597c6d5730c88",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/peluche_conejo.json": "4c7c50b310aec94c1b103ae313f4a9dc657125e00da23fe56ccc624e2767fb25",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/peluche_gato.json": "b66081e4ffc480417fa843d08d03df39c80598820fa3e0837404f35c9fcbf08f",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/peluche_hamster.json": "660927b2587edff7c8d5d95780c4b0c503ad93663a7d2ba2f9a15963a2a71274",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/peluche_perro.json": "77470ab82a1afbfdc8121439c0c05e3ee84a4b132d0e0ab64d98f4115388b34c",
+    "behavior_packs/WARLAND_ClawMachine_BP/items/peluche_rata.json": "afb960b86e2f565fa2480699ead9e080651a4aaf6ebac0cb7f0ce55fc28f5e44",
+    "behavior_packs/WARLAND_ClawMachine_BP/loot_tables/peluche_caballo.json": "b2bfab7a7eb01c156578de05092eb1c9953265c97ccc2127e1504a0da8257767",
+    "behavior_packs/WARLAND_ClawMachine_BP/loot_tables/peluche_conejo.json": "2d0183dbc01bab8f1ae36dbfde8b1d37af33f6d171393e7de2b90047b8e02f6f",
+    "behavior_packs/WARLAND_ClawMachine_BP/loot_tables/peluche_gato.json": "cd98ac0d387200e50a8b64335d331223ce441921fdcfe1d47566084b0aa3f280",
+    "behavior_packs/WARLAND_ClawMachine_BP/loot_tables/peluche_hamster.json": "6b7773cf4a0d0e2df09fe610e717327891f0030c55822f7f80e5a7b279aba897",
+    "behavior_packs/WARLAND_ClawMachine_BP/loot_tables/peluche_perro.json": "fdcde7ee132f7d46737c3be9ab4f954bc393de02e2afbe6fffc070616e16da33",
+    "behavior_packs/WARLAND_ClawMachine_BP/loot_tables/peluche_rata.json": "ec93f413201fed6e1715dbc69e944fd25abfe2afe4fc07a2c2fac3af43e677f2",
+    "behavior_packs/WARLAND_ClawMachine_BP/manifest.json": "d71aacc931864555edc2ed8bbbd7b4ca416106ddb296508efc7bc8499ffa82e3",
+    "behavior_packs/WARLAND_ClawMachine_BP/pack_icon.png": "a1a3734efda3446cd0fd08f541988e2461749bf6812398cd774c3ae0222e30ed",
+    "behavior_packs/WARLAND_ClawMachine_BP/scripts/index.js": "6e06bf18f37c466fd38d85aacc1a48f55c4c0a045d7513f1dfcc48fd4ae025f8",
     "behavior_packs/WARLAND_ColosoPasivo_BP/entities/coloso_pasivo.json": "580a352861f7ed3c935dcc0c3f8933d04c28c52b52044be69114d5cb7c069ee2",
     "behavior_packs/WARLAND_ColosoPasivo_BP/loot_tables/empty.json": "0c2f19322b3f385388a186f899d7443007fabb476766e857f0d0cd99aba3b419",
     "behavior_packs/WARLAND_ColosoPasivo_BP/manifest.json": "163ab7949e8807ebca53b1b0bc03840ec876e91dab120f09bb64053689b648a6",
@@ -1082,6 +1144,53 @@
     "resource_packs/WARLAND_Cajero_RP/ui/pocket_containers.json": "1dec33d1d9ef18ad2b13070fb1757dcdbf5f78adfcd48af437d5d9fc89d4a823",
     "resource_packs/WARLAND_Cajero_RP/ui/server_form.json": "b456cdc62f55fd9100723c489e5cda20b5ed4868c5ff90d6a6d736a255543607",
     "resource_packs/WARLAND_Cajero_RP/ui/warland_cash.json": "7d9ef5aa08b5537741bce202a2eb6c691f9d1cbffa388c44318933e58672de36",
+    "resource_packs/WARLAND_ClawMachine_RP/animation_controllers/claw_machine.animation_controllers.json": "bc76829d53dd83e18f0da8879c99f84f9fea09ad179241a32f984a7b8cc1eba9",
+    "resource_packs/WARLAND_ClawMachine_RP/animations/claw_machine.animation.json": "eb781873bf89de3da478996bcfb5241ba22b2f38a88f15a875ef10a6e5502042",
+    "resource_packs/WARLAND_ClawMachine_RP/animations/peluche.animation.json": "e3f3db7bf293d2d99284daa589d321fcf549b75c0f9c64b7bf975ed2848c89a0",
+    "resource_packs/WARLAND_ClawMachine_RP/blocks.json": "4c84e68080491e148cb96178a64d4be98736cd645569cfea66ca9d49f0e6c988",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/claw_machine.entity.json": "37a35cd13036cd97c738ac13cb4f6decc787160b9a4650bcfdd9306799538d15",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/peluche_caballo.entity.json": "c3caf7e1cc93c6e24425caf956a6a29af37586c54f4fa0b6ff341843acded3bd",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/peluche_conejo.entity.json": "b3a9a38f7d43f519d0f081f69d29d2b13cf12948b591d8e1ce1d2f1c620c56a4",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/peluche_gato.entity.json": "3687a0dae12fddb5612252bd29e45d89a89d1e0a869e7d9907390f332fec0c32",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/peluche_hamster.entity.json": "f14a51f838199e6f14c727ea102eb358e68ddd64fbf4ed0d933279bcc81de736",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/peluche_perro.entity.json": "a766d96237e3accbf9e84da7a9c8cd860e8b225df4418283cfa97391350e1142",
+    "resource_packs/WARLAND_ClawMachine_RP/entity/peluche_rata.entity.json": "0f2c6e716d1e78d728717486b00e14b9384de5dfe0e3cad2935108c052a79777",
+    "resource_packs/WARLAND_ClawMachine_RP/manifest.json": "845211ac9cc172f62a50f5e5eec79d2181f49652da861dd1f2d8612bb9d88f27",
+    "resource_packs/WARLAND_ClawMachine_RP/models/blocks/peluche_caballo.geo.json": "2c5373fc8ad3b26c8e225460965579e6f5623e2732d441c325314dc58f0d25bb",
+    "resource_packs/WARLAND_ClawMachine_RP/models/blocks/peluche_conejo.geo.json": "a76d45d53eb4fcbec5d80afe460129c5610014c60a27498bbae80c9dffd36425",
+    "resource_packs/WARLAND_ClawMachine_RP/models/blocks/peluche_gato.geo.json": "e17247b0dc773a6b02f678b225624ef210d79dadf4334abe8a7b38e8e7bcf444",
+    "resource_packs/WARLAND_ClawMachine_RP/models/blocks/peluche_hamster.geo.json": "90137018c691724c6ff7cec9aff1998c41b1a8101f944aa7202ca7bd158a0be4",
+    "resource_packs/WARLAND_ClawMachine_RP/models/blocks/peluche_perro.geo.json": "59ce32615dd24aae07eb0c57d1eb8860b4cc29a5fb4f2af5f537ec72fda2e10b",
+    "resource_packs/WARLAND_ClawMachine_RP/models/blocks/peluche_rata.geo.json": "c0f5ca8dfea0298e8f12680b6486942c80868f7f59a57d29abab9992ab26bbde",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/claw_machine.geo.json": "39aab9f242f1433178f88c02b8a3a18d185c713219a40a571b6474f5ca3b2c14",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/peluche_caballo.geo.json": "2c5373fc8ad3b26c8e225460965579e6f5623e2732d441c325314dc58f0d25bb",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/peluche_conejo.geo.json": "a76d45d53eb4fcbec5d80afe460129c5610014c60a27498bbae80c9dffd36425",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/peluche_gato.geo.json": "e17247b0dc773a6b02f678b225624ef210d79dadf4334abe8a7b38e8e7bcf444",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/peluche_hamster.geo.json": "90137018c691724c6ff7cec9aff1998c41b1a8101f944aa7202ca7bd158a0be4",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/peluche_perro.geo.json": "59ce32615dd24aae07eb0c57d1eb8860b4cc29a5fb4f2af5f537ec72fda2e10b",
+    "resource_packs/WARLAND_ClawMachine_RP/models/entity/peluche_rata.geo.json": "c0f5ca8dfea0298e8f12680b6486942c80868f7f59a57d29abab9992ab26bbde",
+    "resource_packs/WARLAND_ClawMachine_RP/pack_icon.png": "a1a3734efda3446cd0fd08f541988e2461749bf6812398cd774c3ae0222e30ed",
+    "resource_packs/WARLAND_ClawMachine_RP/render_controllers/claw_machine.render_controllers.json": "0ec42a6943b6712af1bac47e84d4ffc24c57bc244c4e446f226a450f431fa024",
+    "resource_packs/WARLAND_ClawMachine_RP/render_controllers/peluche.render_controllers.json": "6c26ef69e4ab53423bcb52632a9e4c6c43cf84aeb1e9fd608693d695db345fbe",
+    "resource_packs/WARLAND_ClawMachine_RP/texts/en_US.lang": "8188a7c60005cf5cdec5b54894747eb5d2bf9f896b43a120ae9f87a9df7948b0",
+    "resource_packs/WARLAND_ClawMachine_RP/texts/es_ES.lang": "cd84d4d16655ebe01d94f98ff242dddb65d47f05792946d22089597ed632ed32",
+    "resource_packs/WARLAND_ClawMachine_RP/texts/languages.json": "be603e9937cc5f8efca18ddd11dd0e53c04ac111f0f0b5d3d7d6e4cd22cda527",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/claw_machine.png": "f7dbc43989a64a402c9560082deb2d1abe3bb2a7f9ecff14d70f4dd4f7416552",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/peluches/peluche_caballo.png": "3fd6f6b5309ffdbbbe3824d723a2f81cc0dbddab678cfc4ca74a71a566287c05",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/peluches/peluche_conejo.png": "95472c49127e3a47e6ed97cac6499d4e356e6e968cb8c0f9700607dc7245d45e",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/peluches/peluche_gato.png": "185c93bd40814a1e4eecac36b3b70664ee8f3b0a68642b8750a26f83120a155f",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/peluches/peluche_hamster.png": "359a216b21fd1b7cb500a5d047fe1173aed9212dd95d349b92a3d68e23364238",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/peluches/peluche_perro.png": "6861997e56b31ed490690eedd01e527dac09608a3e1f8a545a9df7a5ea8fc73d",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/entity/peluches/peluche_rata.png": "1c1d32ad8c75106102496995b454b959a88487ac28d10a451d9a2de0337d183c",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/item_texture.json": "5f958af99c8f790ff885055442381b4af9a5c90ee3f6004590ec10572c0b78cc",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/claw_machine.png": "8685c9e962cff5c1d981641d1f4ba321e560fdebcc27f79824c44afb2ce8d462",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/peluche_caballo.png": "18d0b1d5604b8f8bc04c227c8885bf77215f6152a820988e5ff8072999779269",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/peluche_conejo.png": "b0e5cf0298e9dd27afba0fb1b2c9e045d3c94fd57705bac508a9e12336cd1440",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/peluche_gato.png": "83c894d76719bd6756caa5b0d7709caa8870c09d705f797278909ee8158c932e",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/peluche_hamster.png": "791156f977ccb9019aaa317316a627017bcbd3113009dc4ed30b61ec7121f4e4",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/peluche_perro.png": "94420121205bfd519b152c94d1d6932ab2fdc70a459ec5328ac5a5bc7a9dc7a1",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/items/peluche_rata.png": "162422cd46884427d1ab3ea4cf38332499d64bb7ffeff4665e0939e5bda3d2ad",
+    "resource_packs/WARLAND_ClawMachine_RP/textures/terrain_texture.json": "79fdc907b7be266ac49589be53630f61c997651f949776de0508ba5bcea9bb87",
     "resource_packs/WARLAND_ColosoPasivo_RP/animation_controllers/coloso_pasivo.json": "452e0ea7d425da559a943b054118c593286e83aa6ad729df4fc62bd9f1238f59",
     "resource_packs/WARLAND_ColosoPasivo_RP/animations/coloso_pasivo.animation.json": "ae976a11883f021d9fc84b1bcd12f1cc9b47bcbef6d02e94f9151dfc9b1b3b3c",
     "resource_packs/WARLAND_ColosoPasivo_RP/entity/coloso_pasivo.entity.json": "1d228a85181d8d7b76e1e8aa07f6c5d519ed549dfb0bf37cf3cefe92eba10115",
@@ -1739,7 +1848,7 @@
     "resource_packs/WARLAND_UmbralLoading_RP/fogs/past_cinema.json": "9de189f68e5dcfc3b4bf64b918a9a78bfa23e7ac942a7f7deefcacdc3f11eba5",
     "resource_packs/WARLAND_UmbralLoading_RP/fogs/past_intact.json": "1068084791b892799f5e451302d12d6c85f489dc60c56f91d90a4dda0a1d7271",
     "resource_packs/WARLAND_UmbralLoading_RP/fogs/past_ruins.json": "3b7ada99f2d6e558ee39a295c1bf72498dafdf8143c7e56d2a4d8084d7a37bc6",
-    "resource_packs/WARLAND_UmbralLoading_RP/manifest.json": "d9f43023a9367583d9ecede639159b831d323a61184077bdb465a05029202792",
+    "resource_packs/WARLAND_UmbralLoading_RP/manifest.json": "cddba2c25aaf8cb81d02763797c124f7866b63edfc61208e7f7cb30b24630efb",
     "resource_packs/WARLAND_UmbralLoading_RP/models/entity/pasado_coloso.geo.json": "324ffc99b035d3b0f28572ee9c9ff86d53ff8353553c69ce13dc7bee31535a67",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/java_sweep.json": "27b1bb9a2cd0ffe355ed5b1399bccd3a84ae45a98d7d799c6d873c5fbdbdbd5b",
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_arrival_core.json": "812a8a0ead669d1bd7a44b83c03e3649b861f71d2c1539219ad9ef15095991af",
@@ -1755,7 +1864,7 @@
     "resource_packs/WARLAND_UmbralLoading_RP/particles/past_power.json": "27506ddf699557f4b04af87c2549b42f538de4e30b1d4b3c6577a4aa79cbe81e",
     "resource_packs/WARLAND_UmbralLoading_RP/render_controllers/pasado_coloso.json": "c7fd3bf16fc1a4880e06fa79a56d71acc5e6698c9266316d7b301ba353ecb3d8",
     "resource_packs/WARLAND_UmbralLoading_RP/sounds/sound_definitions.json": "a3ec05c03a1c63406de4c7025d502f2b59d8e7da64f4128e032a349311519584",
-    "resource_packs/WARLAND_UmbralLoading_RP/sounds/warland/heart_break.ogg": "1e3eb34ec20f5a1b12755baa9a331069fc05f1ba1eab4c3cc6859a2eb0d7f2d1",
+    "resource_packs/WARLAND_UmbralLoading_RP/sounds/warland/heart_break.ogg": "b945f844b124554673e3a775c76336100e7933d1de09fc95cf4df285fd3c995b",
     "resource_packs/WARLAND_UmbralLoading_RP/sounds/warland/past_ambient.ogg": "c2b28ff961a5a5d0c1d20c7f50b4b0b5c391399c2c3569a15d07d87a55bdbc0a",
     "resource_packs/WARLAND_UmbralLoading_RP/sounds/warland/past_cinema.ogg": "3e837b802eaf5b748860a53f7ddc123468674ec96441570d6e3c3edd7490a6ae",
     "resource_packs/WARLAND_UmbralLoading_RP/sounds/warland/past_wind.ogg": "ad6b7830afb10056bb2f8768ae04dc6df228aa1641e2e6fc8d1257f5dab13f60",
