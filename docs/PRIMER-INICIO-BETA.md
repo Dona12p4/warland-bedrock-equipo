@@ -26,19 +26,15 @@ Pruebas automáticas y BDS no acreditan la apariencia renderizada ni el audio es
 
 ## Archivo del Coloso y protección del agua
 
-El Coloso queda conservado en Administración > El Pasado y llegadas > Ver Coloso · película anterior; está excluido de la primera entrada. En ese archivo, solo los últimos18,93 segundos, desde44,633s, se convierten del video original aprobado. Son379 imágenes de768×326 a20FPS; el archivo MP4 original de1080p se conserva local. Se retiraron únicamente las franjas negras que ya contenía el video. Un fondo negro y una imagen con proporción conservada adaptan el encuadre al espacio disponible. No se añaden379 controles al HUD: un único control cambia su textura siguiendo el reloj de la película. Un salto de rendimiento salta imágenes atrasadas, sin alargar el tramo ni acumular demora.
+El Coloso queda conservado en Administración > El Pasado y llegadas > Ver Coloso · película anterior; está excluido de la primera entrada. Conserva el actor nativo, modelo y movimiento aprobados de la actualización0.8.6. No se reinstalan los379 PNG ni el reproductor del HUD que esa actualización retiró. Ver COLOSO-MOVIMIENTO-NATIVO.md para sus límites y comprobaciones.
 
-Es una secuencia de imágenes grabadas dentro del HUD, no un reproductor MP4 nativo. El aspecto previsto conserva la imagen completa, sin estirar ni recortar. La API de imágenes y proporción procede de la [documentación de JSON UI](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/jsonuireference/examples/jsonuicomponents/ui_element?view=minecraft-bedrock-stable). La prueba matemática del encuadre no sustituye comprobar el renderizado en Minecraft.
-
-Los PNG ocupan44,80MiB. Si el cliente conservara todos descomprimidos comoRGBA, sumarían aproximadamente362MiB; no se ha medido esa residencia real, la fluidez ni la memoria de un teléfono. La resolución de esta adaptación no equivale a1080p. Por tanto no se garantiza rendimiento o nitidez idénticos en cualquier dispositivo. El audio existente de la película se conserva; no se duplica el sonido del MP4.
-
-La ceniza del mundo alinea su eje largoY con su velocidad (`direction_y` y `derive_from_velocity`), siguiendo la [referencia de partículas de Mojang](https://mojang.github.io/bedrock-samples/Particles.html). La inclinación responde a caída y viento, sin una rotación horizontal fija. No cambia el presupuesto de partículas ni sus colisiones. La ceniza ya grabada en el video permanece como parte de esas imágenes.
+La ceniza del mundo alinea su eje largoY con su velocidad (`direction_y` y `derive_from_velocity`), siguiendo caída y viento. La ampliación conserva vidas cortas y colisión; el presupuesto nuevo se describe abajo.
 
 La exploración comprueba el contacto de los pies y el cuerpo con agua cada2ticks, con un máximo de15 lecturas por sondeo. No mira el siguiente paso ni el agua que queda debajo de un jugador que aún cae por el aire. Estar en la orilla o sobre un puente no teletransporta. Solo al entrar en el agua devuelve al último suelo seco y frena el movimiento. Se aplica únicamente a visitantes de El Pasado fuera de película, llegada y muerte; no modifica bloques.
 
 Instalado en el mundo normal con respaldo y verificación de archivos; ver ESTADO.md. La revisión visual y la medición en celular siguen pendientes.
 
-## Glitch y aparición en el mismo lugar (0.8.5)
+## Glitch y aparición en el mismo lugar (0.8.8)
 
 La película dura28,9s más su carga previa: a27,5s comienza un glitch de0,45s con dos destellos del mundo intacto; a28s aparece el jugador real y a28,9s recupera el control. Las dos versiones conservan X/Z, orientación, encuadre y FOV durante el glitch; solo cambia el decorado a la altura de su copia. No vuelve a la entrada de la ciudad para repetir las otras tomas.
 
