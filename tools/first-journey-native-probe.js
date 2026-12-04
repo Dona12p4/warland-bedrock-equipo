@@ -45,7 +45,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   await until(()=>pastDebug().film?.revealed.includes(q.name),800);
   const reveal=pastDebug().film;
   check('glitch alternates sets before appearance',reveal.flashes>=3,reveal);
-  check('no recorded Colossus packet in first entry',reveal.recordedFrames.every(v=>v.index===null),reveal);
+  check('native first entry without video layer',reveal.presentation==='native',reveal);
   check('real player appears on dry ground',q.getGameMode()===GameMode.Adventure&&Math.hypot(q.location.x-PAST_INTRO.spawn.x,q.location.z-PAST_INTRO.spawn.z)<.05,q.location);
   check('camera still frames player briefly before release',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   await until(()=>q.getDynamicProperty(FIRST_JOURNEY)==='guide',1600);

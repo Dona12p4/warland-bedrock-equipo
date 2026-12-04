@@ -13,19 +13,15 @@ class CinemaScreenTests(unittest.TestCase):
         for text in (script,hud):
             self.assertNotIn('\u00c3',text)
             self.assertNotIn('\u00c2',text)
-    def test_shore_and_recorded_clock(self):
+    def test_shore_recovery(self):
         subprocess.run(['node','tests/cinema_screen.mjs'],cwd=ROOT,check=True,capture_output=True)
-    def test_bounded_recorded_assets_and_single_ui_control(self):
+    def test_native_actor_has_no_recorded_overlay(self):
         rp=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'
         files=sorted((rp/'textures/ui/colossus_video').glob('*.png'))
-        self.assertEqual([p.name for p in files],[f'f{n:03}.png' for n in range(379)])
-        self.assertLess(sum(p.stat().st_size for p in files),50*1024*1024)
-        for p in files:self.assertEqual(struct.unpack('>II',p.read_bytes()[16:24]),(768,326))
+        self.assertEqual(files,[])
         hud=json.loads((rp/'ui/hud_screen.json').read_text())
-        panel=hud['root_panel']['modifications'][-1]['value'][0]['warland_recorded_colossus']
-        self.assertEqual(len(panel['controls']),2)
-        self.assertTrue(panel['controls'][1]['video']['keep_ratio'])
-        self.assertEqual(panel['controls'][0]['backdrop']['size'],['100%','100%'])
+        self.assertNotIn('warland_recorded_colossus',json.dumps(hud))
+        self.assertIn('warland_past_frame',json.dumps(hud))
     def test_ash_long_axis_follows_velocity(self):
         rp=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'
         for name in ('past_ash','past_ash_near'):

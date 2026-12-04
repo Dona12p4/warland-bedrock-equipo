@@ -1,10 +1,9 @@
 import {world,system,Player,GameMode,HudVisibility,InputPermissionCategory,EasingType,CommandPermissionLevel,CustomCommandStatus} from '@minecraft/server';
 import {ActionFormData} from '@minecraft/server-ui';
-import {PAST,SHOTS,ACTOR_SHOT,ACTOR_START,ACTOR_VANISH,pastAdmin,inPast,normalPast,offsetPoint,inPastBounds,shotAt,cameraAt,cameraAnchor,validReturn} from './past-policy.js';
+import {PAST,SHOTS,ACTOR_SHOT,ACTOR_START,ACTOR_VANISH,ACTOR_DESPAWN,pastAdmin,inPast,normalPast,offsetPoint,inPastBounds,shotAt,cameraAt,cameraAnchor,validReturn} from './past-policy.js';
 import {createPastMusic,PAST_MUSIC} from './past-music.js';
 import {escapeProbe,safeLanding} from './past-travel.js';
 import {shoreProbe} from './past-shore.js';
-import {COLOSSUS_VIDEO,colossusVideoFrame} from './colossus-video.js';
 import {PAST_INTRO,introFrame} from './past-intro-policy.js';
 import {createPastLighting} from './past-lighting.js';
 import {pastArrivalActive,stopPastArrival} from './past-arrival.js';
@@ -178,7 +177,7 @@ export async function startPastFilm(p,firstEntry=false,archive=false){
   return true;
  }catch(e){audit('cinema_error',s.p,{error:String(e)});for(const {p:q}of [...s.viewers.values()])if(q.isValid)stopPastFilm(q,'error');return false}
 }
-export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,intro:film.intro,duration:filmDuration(film),flashes:film.flashes,viewers:[...film.viewers.values()].map(v=>v.p.name),revealed:[...film.viewers.values()].filter(v=>v.revealed).map(v=>v.p.name),recordedFrames:[...film.viewers.values()].map(v=>({name:v.p.name,index:v.videoFrame??null})),playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
+export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,intro:film.intro,duration:filmDuration(film),flashes:film.flashes,viewers:[...film.viewers.values()].map(v=>v.p.name),revealed:[...film.viewers.values()].filter(v=>v.revealed).map(v=>v.p.name),presentation:'native',playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
 
 // Interactions are blocked by dimension, including admins in Creative. No
 // global rules change, and no items are removed from the player's inventory.
@@ -219,7 +218,7 @@ system.runInterval(()=>{
    if(flash){s.memory=c.memory;s.flashes++;audit('memory',s.p,{visible:c.memory,time:t})}
    const next=filmFrame(s,Math.min(t+.05,duration)),smooth=!cut&&!flash&&next.memory===c.memory;
    for(const viewer of [...s.viewers.values()])try{
-    const p=viewer.p,recorded=s.intro?null:colossusVideoFrame(t-ACTOR_START);
+    const p=viewer.p;
     if(s.intro&&c.reveal&&!viewer.revealed){
      if(!safeLanding(p.dimension,PAST_INTRO.spawn))throw Error('La llegada necesita suelo seco.');
      p.teleport(PAST_INTRO.spawn,{rotation:PAST_INTRO.rotation});p.setGameMode(GameMode.Adventure);p.clearVelocity();
@@ -227,18 +226,15 @@ system.runInterval(()=>{
      dryGround.set(p.id,{...PAST_INTRO.spawn});p.setDynamicProperty(dryKey,JSON.stringify(PAST_INTRO.spawn));lastSafe.set(p.id,{...PAST_INTRO.spawn});viewer.revealed=true;
      audit('intro_reveal',p,{at:PAST_INTRO.spawn,time:t});
     }
-    if(recorded&&viewer.videoFrame!==recorded.index){
-     if(viewer.videoFrame===undefined)p.onScreenDisplay.setTitle(COLOSSUS_VIDEO.packet,{subtitle:recorded.texture,fadeInDuration:0,stayDuration:450,fadeOutDuration:0});
-     else p.onScreenDisplay.updateSubtitle(recorded.texture);
-     viewer.videoFrame=recorded.index;
-    }
     if(cut)p.camera.setFov({fov:c.fov});
     if(flash){fog(p,c.memory,true);wind.update(p,stormActive(p,s))}
     if(!viewer.revealed&&(cut||flash||system.currentTick%4===0))p.teleport(cameraAnchor(c));
     p.camera.setCamera('warland:past_film',{location:v(smooth?next.position:c.position),facingLocation:v(smooth?next.target:c.target),...(smooth?{easeOptions:{easeTime:.05,easeType:EasingType.Linear}}:{})});
     if(!s.intro&&t>=duration-1&&!s.fading)p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:1,holdTime:.1,fadeOutTime:.6}});
    }catch(e){audit('viewer_error',viewer.p,{error:String(e)});stopPastFilm(viewer.p,'error')}
-   if(t>=ACTOR_VANISH&&actor?.isValid){const at=actor.location;actor.remove();actor=null;try{dimension().spawnParticle('warland:past_departure',{...at,y:at.y+4})}catch{}}
+   // Client visibility and departure particles share the animation clock. Keep
+   // the hidden actor briefly so packet delivery cannot cut off its last pose.
+   if(t>=ACTOR_DESPAWN&&actor?.isValid){actor.remove();actor=null}
    if(!s.intro&&t>=duration-1)s.fading=true;
   }
  }

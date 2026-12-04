@@ -14,7 +14,7 @@ def processes():
         "@(Get-CimInstance Win32_Process -Filter \"Name = 'bedrock_server.exe'\" | Select-Object ProcessId,ExecutablePath) | ConvertTo-Json -Compress"],text=True).strip()
     value=json.loads(raw or '[]');return value if isinstance(value,list) else [value]
 
-def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False,closed_world=None,journey_probe=False):
+def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False,closed_world=None,journey_probe=False,claw_probe=False,port=19172):
     candidate=candidate.resolve();source=source.resolve();out=out.resolve()
     if out.exists():raise RuntimeError('Use a fresh isolated output')
     before=processes()
@@ -22,7 +22,7 @@ def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False
     version=subprocess.check_output(['powershell','-NoProfile','-Command',f"(Get-Item -LiteralPath '{source / 'bedrock_server.exe'}').VersionInfo.FileVersion"],text=True).strip()
     if version!='1.26.60.6':raise RuntimeError('Unapproved BDS version')
     ports=subprocess.run(['powershell','-NoProfile','-Command',
-        "if ((Get-NetUDPEndpoint -LocalPort 19172,19173 -ErrorAction SilentlyContinue) -or (Get-NetTCPConnection -LocalPort 19172,19173 -State Listen -ErrorAction SilentlyContinue)) { exit 1 }"],capture_output=True)
+        f"if ((Get-NetUDPEndpoint -LocalPort {port},{port+1} -ErrorAction SilentlyContinue) -or (Get-NetTCPConnection -LocalPort {port},{port+1} -State Listen -ErrorAction SilentlyContinue)) {{ exit 1 }}"],capture_output=True)
     if ports.returncode:raise RuntimeError('Test ports are occupied')
     server=out/'server';server.mkdir(parents=True)
     for name in ['bedrock_server.exe','config','data','definitions','resource_packs','behavior_packs','profanity_filter.wlist']:
@@ -91,16 +91,22 @@ system.runTimeout(()=>{
         manifest=read(bp/'manifest.json')
         if not any(d.get('module_name')=='@minecraft/server-gametest' for d in manifest['dependencies']):manifest['dependencies'].append({'module_name':'@minecraft/server-gametest','version':'1.0.0-beta'})
         write(bp/'manifest.json',manifest)
+    if claw_probe:
+        shutil.copy2(Path(__file__).with_name('claw-native-probe.js'),bp/'scripts/claw-probe.js')
+        with (bp/'scripts/main.js').open('a',encoding='utf-8') as f:f.write("\nimport './claw-probe.js';\n")
+        manifest=read(bp/'manifest.json')
+        if not any(d.get('module_name')=='@minecraft/server-gametest' for d in manifest['dependencies']):manifest['dependencies'].append({'module_name':'@minecraft/server-gametest','version':'1.0.0-beta'})
+        write(bp/'manifest.json',manifest)
     (server/'server.properties').write_text('\n'.join([
         'server-name=WARLAND unified disposable check','level-name=WARLAND_LAB','server-ip=127.0.0.1',
-        'server-port=19172','server-portv6=19173','server-udp-ports=19172','transport=nethernet',
+        f'server-port={port}',f'server-portv6={port+1}',f'server-udp-ports={port}','transport=nethernet',
         'enable-lan-visibility=false','online-mode=true','allow-list=true','allow-cheats=true',
         'gamemode=creative','difficulty=peaceful','view-distance=4','tick-distance=4',
         'content-log-console-output-enabled=true','texturepack-required=true'])+'\n')
     write(server/'allowlist.json',[]);write(server/'permissions.json',[])
     proc=subprocess.Popen([str(server/'bedrock_server.exe')],cwd=server,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
         stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW)
-    q=queue.Queue();lines=[];result=None;biomes_result=None;past_result=None;beta_result=None;journey_result=None;stopping=False;deadline=time.monotonic()+200
+    q=queue.Queue();lines=[];result=None;claw_result=None;biomes_result=None;past_result=None;beta_result=None;journey_result=None;stopping=False;deadline=time.monotonic()+200
     def reader():
         for line in proc.stdout:q.put(line)
     threading.Thread(target=reader,daemon=True).start()
@@ -109,19 +115,20 @@ system.runTimeout(()=>{
         except queue.Empty:line=''
         if line:
             lines.append(line)
+            if '[CLAW_RESULT] ' in line:claw_result=json.loads(line.split('[CLAW_RESULT] ',1)[1])
             if '[UNIFIED_RESULT] ' in line:result=json.loads(line.split('[UNIFIED_RESULT] ',1)[1])
             if '[JOURNEY_RESULT] ' in line:journey_result=json.loads(line.split('[JOURNEY_RESULT] ',1)[1])
             if '[BETA_RESULT] ' in line:beta_result=json.loads(line.split('[BETA_RESULT] ',1)[1])
             if '[BIOMES_RESULT] ' in line:biomes_result=json.loads(line.split('[BIOMES_RESULT] ',1)[1])
             if '[PAST_ARRIVAL_RESULT] ' in line:past_result=json.loads(line.split('[PAST_ARRIVAL_RESULT] ',1)[1])
-        if proc.poll() is None and not stopping and ((result is not None and (not biomes_probe or biomes_result is not None) and (not past_world or past_result is not None) and (not beta_probe or beta_result is not None) and (not journey_probe or journey_result is not None)) or time.monotonic()>deadline):
+        if proc.poll() is None and not stopping and ((result is not None and (not claw_probe or claw_result is not None) and (not biomes_probe or biomes_result is not None) and (not past_world or past_result is not None) and (not beta_probe or beta_result is not None) and (not journey_probe or journey_result is not None)) or time.monotonic()>deadline):
             # Only the process created above receives stop. Existing servers are untouched.
             proc.stdin.write('stop\n');proc.stdin.flush();stopping=True
         if stopping and time.monotonic()>deadline+40:raise RuntimeError('Test BDS did not confirm exit; do not force or copy PID '+str(proc.pid))
     log=''.join(lines);errors=[l for l in log.splitlines() if re.search(r'\bERROR\]',l,re.I)]
     after=processes();preserved=all(p in after for p in before)
-    report={'passed':bool(result and result.get('passed') and (not biomes_probe or biomes_result and biomes_result.get('passed')) and (not past_world or past_result and past_result.get('passed')) and (not beta_probe or beta_result and beta_result.get('passed')) and (not journey_probe or journey_result and journey_result.get('passed')) and not errors and proc.returncode==0 and 'Quit correctly' in log and preserved),
-        'journeyResult':journey_result,'betaResult':beta_result, 'biomesResult':biomes_result,
+    report={'passed':bool(result and result.get('passed') and (not claw_probe or claw_result and claw_result.get('passed')) and (not biomes_probe or biomes_result and biomes_result.get('passed')) and (not past_world or past_result and past_result.get('passed')) and (not beta_probe or beta_result and beta_result.get('passed')) and (not journey_probe or journey_result and journey_result.get('passed')) and not errors and proc.returncode==0 and 'Quit correctly' in log and preserved),
+        'clawResult':claw_result,'journeyResult':journey_result,'betaResult':beta_result, 'biomesResult':biomes_result,
         'pastArrivalResult':past_result,
         'result':result,'errors':errors,'exitCode':proc.returncode,'quitCorrectly':'Quit correctly' in log,
         'existingServersPreserved':preserved,'existingServers':before,'serverVersion':version,
@@ -138,4 +145,5 @@ if __name__=='__main__':
     p.add_argument('--beta-probe',action='store_true')
     p.add_argument('--closed-world',type=Path)
     p.add_argument('--journey-probe',action='store_true')
-    a=p.parse_args();run(a.candidate,a.source_server,a.out,a.biomes_probe,a.past_world,a.beta_probe,a.closed_world,a.journey_probe)
+    p.add_argument('--claw-probe',action='store_true');p.add_argument('--port',type=int,default=19172)
+    a=p.parse_args();run(a.candidate,a.source_server,a.out,a.biomes_probe,a.past_world,a.beta_probe,a.closed_world,a.journey_probe,a.claw_probe,a.port)

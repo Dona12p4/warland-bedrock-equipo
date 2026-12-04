@@ -1,3 +1,15 @@
+## Vigente: Coloso nativo de la referencia 0.8.6 (04/12/2026)
+
+Instalado con respaldo cerrado en el mundo normal **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID y 1.354 archivos exactos. Incorpora y conserva la máquina de garra, sus seis peluches y el audio del corazón de 0.8.5, además de primera aventura, orillas protegidas, ceniza y textos anteriores. El servidor19152 permanece encendido en0.7.8; no se modificó ni reinició. No afirmar paridad con él ni reiniciar jugadores.
+
+El plano final usa el actor 3D aprobado en Movimiento-Coloso: 56 huesos, 1.699 cubos y canales de movimiento/dedos de la referencia. Cierre brusco de la mano en cuatro fotogramas desde14,4s de la toma y desaparición a14,533333s; inicio del plano44,566667s y TP global59,1s. Cámara fuente y reloj compartido con interpolación del cliente. Se oculta al actor al emitir500 partículas desligadas de diez partes del cuerpo, conservándolo un segundo invisible antes de retirarlo. Se retiran379 PNG superpuestos y el reproductor del HUD, unos44,8MiB. Iluminación/partículas adaptadas al motor de Bedrock, no prometer identidad visual universal con el render externo.
+
+Validación:74 pruebas de proyecto. BDS1.26.60.6: regresión184 registros+304 comprobaciones de recorrido/cámara/reloj/retirada; los archivos de esa prueba son idénticos en el final. Paquete final con garra:204 registros+25 comprobaciones de la máquina y204+30 de primera aventura/multijugador/recuperación. Cero errores y Quit correctly. Simulación del reloj a24/30/60/120FPS; no es una medición Android. Sin revisión visual de Minecraft, respetando la orden del usuario.
+
+DB sin abrir y TODOS los archivos ajenos a packs/referencias idénticos al respaldo `backups/coloso-motion-preinstall-20261204-0040`. Informe `outputs/coloso-motion-native/installation.json`, recursos y comprobación de preservación en `resource-validation.json`, pruebas nativas junto a ellos. Comando administrador `/warland:cinematica`; salir `/warland:cinematica_salir`. No reejecutar la migración ni el instalador sobre esta versión.
+
+Fuente `.runtime/coloso-motion-native`, rama `codex/coloso-movimiento-nativo`, Base0.6.32/UmbralLoading1.1.27/Lobby1.2.5/Garra1.1.0. Guía `docs/COLOSO-MOVIMIENTO-NATIVO.md`. Completo en `outputs/coloso-motion-native/WARLAND.mcaddon` y `exports/WARLAND.mcaddon`, SHA256 50f3db8734a38376567d487aea5b13b9e74c104611f0b5ee7ef5ee9559164e88. Publicar la rama no equivale a integrar main/Pages.
+
 ## Vigente: Coloso grabado y ceniza inclinada 0.8.4 (04/12/2026)
 
 Instalado en el mundo normal **WARLAND 3 BETA** y Shared: un BP/RP, mismas UUID y1.667 archivos exactos. El servidor19152 sigue encendido con0.7.8 por la excepción vigente de esta beta; no se modificó ni reinició. No afirmar paridad entre ambos destinos ni repetir el reinicio de jugadores.

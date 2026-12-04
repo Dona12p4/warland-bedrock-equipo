@@ -21,13 +21,20 @@
       "scripts": {
         "animate": [
           "scene"
+        ],
+        "initialize": [
+          "variable.wl_colossus_time = 0.0;"
+        ],
+        "pre_animation": [
+          "variable.wl_colossus_time = query.property('warland:performance') ? math.clamp(variable.wl_colossus_time + query.delta_time, query.property('warland:performance_time'), math.min(18.933333333, query.property('warland:performance_time') + 0.05)) : 0.0;"
         ]
       },
       "render_controllers": [
         "controller.render.warland.pasado_coloso"
       ],
       "particle_effects": {
-        "power": "warland:past_power"
+        "power": "warland:past_power",
+        "departure": "warland:past_departure_piece"
       }
     }
   }
