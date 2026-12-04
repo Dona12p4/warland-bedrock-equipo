@@ -1456,7 +1456,7 @@
                 {
                   "binding_type": "view",
                   "source_control_name": "warland_mission_data",
-                  "source_property_name": "('Misiones §f' + (#wl_missions - 'WL_QUEST|'))",
+                  "source_property_name": "('Misiones Â§f' + (#wl_missions - 'WL_QUEST|'))",
                   "target_property_name": "#text"
                 },
                 {
@@ -1943,7 +1943,7 @@
                                         {
                                           "binding_type": "view",
                                           "source_control_name": "warland_personal_data",
-                                          "source_property_name": "('§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
+                                          "source_property_name": "('Â§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
                                           "target_property_name": "#text"
                                         }
                                       ]
@@ -2637,6 +2637,16 @@
                 ]
               }
             }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hud_title_text_string = 'WL_ARRIVAL|BETA'))",
+              "target_property_name": "#visible"
+            }
           ]
         }
       },
@@ -2717,6 +2727,43 @@
                   }
                 ]
               }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not (#hud_title_text_string = 'WL_ARRIVAL|BETA'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "warland_arrival_emblem": {
+          "type": "image",
+          "texture": "textures/ui/warland/arrival-beta-emblem",
+          "size": [
+            "76%",
+            "33.333%x"
+          ],
+          "max_size": [
+            570,
+            190
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 100,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string = 'WL_ARRIVAL|BETA')",
+              "target_property_name": "#visible"
             }
           ]
         }

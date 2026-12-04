@@ -34,7 +34,7 @@
       "minecraft:particle_motion_parametric": {
         "relative_position": [
           0,
-          "variable.arrival_cloud_y+(variable.particle_random_3-.5)*.6",
+          "(variable.particle_random_3-.5)*.3",
           0
         ],
         "rotation": "variable.particle_random_1*90+(72+12*variable.particle_random_2)*variable.particle_age+8*variable.particle_age*variable.particle_age"
@@ -63,7 +63,7 @@
           1,
           1,
           1,
-          ".8*math.clamp(variable.particle_age/.5,0,1)*math.clamp((5.4-variable.particle_age)/1.7,0,1)"
+          ".9*math.clamp(variable.particle_age/.3,0,1)*math.clamp((5.4-variable.particle_age)/1.7,0,1)"
         ]
       }
     }

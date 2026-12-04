@@ -11,6 +11,8 @@ const wait=t=>new Promise(r=>system.runTimeout(r,t)),v=a=>({x:a[0],y:a[1],z:a[2]
 const permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
 const busy=new Set(),lastSafe=new Map(),regions=new Set(),regionLoads=new Map();let film=null,actor=null,loaded=false;
 const music=createPastMusic(),wind=createPastWind(),guide=createPastGuide(),lighting=createPastLighting(),travel=new Map();let travelCursor=0;
+const firstKey='warland:first_journey_v1';
+const filmMember=p=>film?.viewers.has(p.id);
 let lobbyTransfer=null;
 export function registerPastLobbyTransfer(handler){lobbyTransfer=handler}
 const read=(p,k)=>{try{return JSON.parse(p.getDynamicProperty(k)??'null')}catch{return null}};
@@ -90,9 +92,30 @@ function restoreFilm(p){
  p.removeTag(PAST.filmTag);
  if(!heart(p))p.setDynamicProperty(PAST.filmKey,undefined);
 }
+function removeViewer(id){
+ if(!film)return;
+ film.viewers.delete(id);
+ if(!film.viewers.size){film=null;lighting.clear();if(actor?.isValid)actor.remove();actor=null}
+ else if(film.p.id===id)film.p=film.viewers.values().next().value.p;
+}
 export function stopPastFilm(p,reason='cancelled'){
- if(film?.p.id===p.id){film=null;lighting.clear();if(actor?.isValid)actor.remove();actor=null;}
- restoreFilm(p);wind.update(p,stormActive(p));audit('cinema_stopped',p,{reason});releaseRegions();
+ const first=read(p,PAST.filmKey)?.firstEntry===true;
+ removeViewer(p.id);restoreFilm(p);
+ if(first&&reason==='finished'){
+  p.setDynamicProperty(firstKey,'guide');
+  notice(p,'Sigue la luz blanca. Allí comienza tu nueva vida.');
+ }
+ wind.update(p,stormActive(p));audit('cinema_stopped',p,{reason});releaseRegions();
+}
+function attachViewer(s,p,firstEntry){
+ const saved={firstEntry,location:{...p.location},rotation:p.getRotation(),hidden:p.onScreenDisplay.getHiddenHudElements(),permissions:permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};
+ p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));p.addTag(PAST.filmTag);s.viewers.set(p.id,{p,firstEntry});
+ wind.stop(p);guide.forget(p.id);
+ permissions.forEach(c=>p.inputPermissions.setPermissionCategory(c,false));p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
+ p.onScreenDisplay.setTitle('WL_PAST|FILM',{fadeInDuration:0,stayDuration:1600,fadeOutDuration:0});
+ const first=cameraAt(0);p.teleport(cameraAnchor(first),{dimension:dimension()});fog(p,true,true);
+ p.camera.setCamera('warland:past_film',{location:v(first.position),facingLocation:v(first.target)});p.camera.setFov({fov:first.fov});
+ p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:9,fadeOutTime:0}});
 }
 export async function exitPast(p,toLobby=false){
  if(pastArrivalActive(p))stopPastArrival(p,'exit');
@@ -111,43 +134,43 @@ export async function exitPast(p,toLobby=false){
    if(!alive(p)||heart(p))return false;
    p.teleport(s.location,{dimension:world.getDimension(s.dimension),rotation:s.rotation});p.setGameMode(s.mode);
   }
+  if(toLobby&&p.getDynamicProperty(firstKey)==='guide')p.setDynamicProperty(firstKey,'complete');
   p.setDynamicProperty(PAST.returnKey,undefined);lastSafe.delete(p.id);travel.delete(p.id);guide.forget(p.id);wind.stop(p);music.stop(p);fog(p,false);audit('returned',p,{dimension:p.dimension.id,route:toLobby?'lobby':'origin'});return true;
  }catch(e){notice(p,'No se pudo regresar todavía. Repite /warland:pasado_salir.');audit('return_error',p,{error:String(e)});return false}
  finally{busy.delete(p.id);releaseRegions()}
 }
-export async function startPastFilm(p){
- if(film){notice(p,'La escena está en curso. Espera a que termine.');return false}
- if(!pastAdmin(p.name)){notice(p,'La cinemática está en revisión por los administradores.');return false}
+export async function startPastFilm(p,firstEntry=false){
+ // Only the internal first-entry coordinator can bypass the administrative preview.
+ if(!pastAdmin(p.name)&&!(firstEntry&&p.getDynamicProperty(firstKey)==='film')){notice(p,'La cinemática está en revisión por los administradores.');return false}
+ if(film?.playing||filmMember(p)){notice(p,'La escena está en curso. Espera a que termine.');return false}
  if(pastArrivalActive(p))stopPastArrival(p,'film');
  if(!canStart(p)||busy.has(p.id))return false;
  if(!inPast(p)||normalPast(p)){if(!await enterPast(p,false,true))return false}
- const d=await region(false);if(!canStart(p)||film)return false;
- const saved={location:{...p.location},rotation:p.getRotation(),hidden:p.onScreenDisplay.getHiddenHudElements(),permissions:permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};
- p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));p.addTag(PAST.filmTag);
- const s={p,start:0,playing:false,index:-1,memory:true,fading:false};film=s;
- wind.stop(p);guide.forget(p.id);
+ const d=await region(false);if(!canStart(p)||film?.playing)return false;
+ if(film){attachViewer(film,p,firstEntry);return true}
+ const s={p,start:0,playing:false,index:-1,memory:true,fading:false,viewers:new Map()};film=s;
  try{
-  permissions.forEach(c=>p.inputPermissions.setPermissionCategory(c,false));p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
-  p.onScreenDisplay.setTitle('WL_PAST|FILM',{fadeInDuration:0,stayDuration:1600,fadeOutDuration:0});
-  p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:9,fadeOutTime:.6}});
-  // The player remains behind the rail while free camera sees real terrain.
-  const first=cameraAt(0);p.teleport(cameraAnchor(first),{dimension:d});fog(p,true,true);
-  p.camera.setCamera('warland:past_film',{location:v(first.position),facingLocation:v(first.target)});p.camera.setFov({fov:first.fov});
-  // Both acts share X/Z chunks. Warm the ruined set first; the intact opening
-  // gets six full seconds at its real rail before the fade lifts.
+  attachViewer(s,p,firstEntry);
+  const first=cameraAt(0);
+  // Load both acts before starting the shared clock. Joining viewers get the
+  // entire film, never a mid-scene start or an independently animated Colossus.
   p.teleport({x:280,y:70,z:-783},{dimension:d});await wait(60);
-  if(film!==s||!alive(p)||heart(p)){if(film===s)stopPastFilm(p,'interrupted');return false}
-  p.teleport(cameraAnchor(first),{dimension:d});await wait(120);
-  if(film!==s||!alive(p)||heart(p)){if(film===s)stopPastFilm(p,'interrupted');return false}
+  if(film!==s)return false;
+  if(p.isValid&&filmMember(p))p.teleport(cameraAnchor(first),{dimension:d});await wait(120);
+  if(film!==s)return false;
   for(const shot of SHOTS)for(const a of [shot.a,shot.b,shot.f])if(!d.getBlock(v(a.map((n,i)=>Math.floor(n+(shot.memory&&i===1?256:0))))))throw Error('Falta cargar una toma.');
   for(const e of d.getEntities({type:PAST.actor}))e.remove();
   actor=d.spawnEntity(PAST.actor,PAST.actorAt);actor.setRotation({x:0,y:180});actor.setProperty('warland:performance',false);actor.setProperty('warland:performance_time',0);
-  p.onScreenDisplay.setActionBar(' ');
-  music.update(p,true);p.playSound(PAST.sound,{volume:PAST_MUSIC.volume,pitch:1});s.start=Date.now();s.playing=true;
-  audit('cinema_started',p,{duration:PAST.duration,native:true});return true;
- }catch(e){audit('cinema_error',p,{error:String(e)});stopPastFilm(p,'error');return false}
+  s.start=Date.now();s.playing=true;
+  for(const {p:q}of s.viewers.values()){
+   q.onScreenDisplay.setActionBar(' ');music.update(q,true);q.playSound(PAST.sound,{volume:PAST_MUSIC.volume,pitch:1});
+   q.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.6}});
+   audit('cinema_started',q,{duration:PAST.duration,native:true,cohort:s.viewers.size});
+  }
+  return true;
+ }catch(e){audit('cinema_error',s.p,{error:String(e)});for(const {p:q}of [...s.viewers.values()])if(q.isValid)stopPastFilm(q,'error');return false}
 }
-export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
+export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,viewers:[...film.viewers.values()].map(v=>v.p.name),playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
 
 // Interactions are blocked by dimension, including admins in Creative. No
 // global rules change, and no items are removed from the player's inventory.
@@ -162,48 +185,54 @@ world.afterEvents.entitySpawn.subscribe(({entity:e})=>{
 });
 world.afterEvents.playerSpawn.subscribe(({player:p})=>system.runTimeout(()=>{
  if(!p.isValid)return;
- if(p.getDynamicProperty(PAST.filmKey)&&film?.p.id!==p.id)restoreFilm(p);
- if(inPast(p)){region(normalPast(p)).catch(e=>audit('load_error',p,{error:String(e)}));fog(p,normalPast(p));if(!heart(p))p.setGameMode(GameMode.Adventure)}
+ if(p.getDynamicProperty(PAST.filmKey)&&!filmMember(p))restoreFilm(p);
+ if(inPast(p)&&!filmMember(p)){region(normalPast(p)).catch(e=>audit('load_error',p,{error:String(e)}));fog(p,normalPast(p));if(!heart(p))p.setGameMode(GameMode.Adventure)}
 },10));
 world.afterEvents.playerDimensionChange.subscribe(({player:p})=>system.runTimeout(()=>{
  if(!p.isValid)return;
- if(!inPast(p)){if(film?.p.id===p.id)stopPastFilm(p,'dimension');wind.stop(p);guide.forget(p.id);music.stop(p);fog(p,false);releaseRegions()}
+ if(!inPast(p)){if(filmMember(p))stopPastFilm(p,'dimension');wind.stop(p);guide.forget(p.id);music.stop(p);fog(p,false);releaseRegions()}
 },4));
-world.afterEvents.playerLeave.subscribe(({playerId})=>{lastSafe.delete(playerId);travel.delete(playerId);music.forget(playerId);wind.forget(playerId);guide.forget(playerId);busy.delete(playerId);if(film?.p.id===playerId){film=null;lighting.clear();if(actor?.isValid)actor.remove();actor=null}releaseRegions()});
+world.afterEvents.playerLeave.subscribe(({playerId})=>{lastSafe.delete(playerId);travel.delete(playerId);music.forget(playerId);wind.forget(playerId);guide.forget(playerId);busy.delete(playerId);removeViewer(playerId);releaseRegions()});
 world.afterEvents.worldLoad.subscribe(()=>{loaded=true;try{dimension();audit('dimension_loaded',null)}catch(e){audit('dimension_error',null,{error:String(e)})}});
 system.runInterval(()=>{
  if(!loaded)return;
- if(film){const s=film,p=s.p;
-  if(!alive(p)||!inPast(p)||heart(p)){if(p.isValid)stopPastFilm(p,'interrupted');else film=null;return}
-  if(s.playing){const t=(Date.now()-s.start)/1000;if(t>=PAST.duration){stopPastFilm(p,'finished');return}
+ if(film){const s=film;
+  for(const {p}of [...s.viewers.values()]){
+   if(!alive(p)||!inPast(p)||heart(p)){if(p.isValid)stopPastFilm(p,'interrupted');else removeViewer(p.id)}
+  }
+  if(film!==s)return;
+  if(s.playing){const t=(Date.now()-s.start)/1000;
+   if(t>=PAST.duration){for(const {p}of [...s.viewers.values()])stopPastFilm(p,'finished');return}
    const c=cameraAt(t),index=shotAt(t).index,cut=index!==s.index,flash=c.memory!==s.memory;
    lighting.update(dimension(),t-ACTOR_START);
-   // A blend weight alone does not reset a one-shot animation's clock. Keep
-   // the client clip on the film timeline, including late entity streaming.
    if(actor?.isValid)actor.setProperty('warland:performance_time',Math.max(0,Math.min(18.933333,t-ACTOR_START)));
-   if(cut){s.index=index;p.camera.setFov({fov:c.fov});if(index===ACTOR_SHOT&&actor?.isValid)actor.setProperty('warland:performance',true);audit('cut',p,{index,time:t,intact:c.memory})}
-   if(flash){s.memory=c.memory;fog(p,c.memory,true);wind.update(p,stormActive(p,s));audit('memory',p,{visible:c.memory,time:t})}
-   // Camera listener is explicitly the player. Keep the spectator behind the
-   // rail, close enough to stream terrain, the actor and the world particles.
-   if(cut||flash||system.currentTick%4===0)p.teleport(cameraAnchor(c));
+   if(cut){s.index=index;if(index===ACTOR_SHOT&&actor?.isValid)actor.setProperty('warland:performance',true);audit('cut',s.p,{index,time:t,intact:c.memory})}
+   if(flash){s.memory=c.memory;audit('memory',s.p,{visible:c.memory,time:t})}
    const next=cameraAt(Math.min(t+.05,PAST.duration)),smooth=!cut&&!flash&&next.memory===c.memory;
-   p.camera.setCamera('warland:past_film',{location:v(smooth?next.position:c.position),facingLocation:v(smooth?next.target:c.target),...(smooth?{easeOptions:{easeTime:.05,easeType:EasingType.Linear}}:{})});
+   for(const {p}of [...s.viewers.values()])try{
+    if(cut)p.camera.setFov({fov:c.fov});
+    if(flash){fog(p,c.memory,true);wind.update(p,stormActive(p,s))}
+    if(cut||flash||system.currentTick%4===0)p.teleport(cameraAnchor(c));
+    p.camera.setCamera('warland:past_film',{location:v(smooth?next.position:c.position),facingLocation:v(smooth?next.target:c.target),...(smooth?{easeOptions:{easeTime:.05,easeType:EasingType.Linear}}:{})});
+    if(t>=PAST.duration-1&&!s.fading)p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:1,holdTime:.1,fadeOutTime:.6}});
+   }catch(e){audit('viewer_error',p,{error:String(e)});stopPastFilm(p,'error')}
    if(t>=ACTOR_VANISH&&actor?.isValid){const at=actor.location;actor.remove();actor=null;try{dimension().spawnParticle('warland:past_departure',{...at,y:at.y+4})}catch{}}
-   if(t>=PAST.duration-1&&!s.fading){s.fading=true;p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:1,holdTime:.1,fadeOutTime:.6}})}
+   if(t>=PAST.duration-1)s.fading=true;
   }
  }
+
 },1);
 system.runInterval(()=>{
  if(!loaded)return;
  const players=world.getAllPlayers(),probePlayer=players.length?players[travelCursor++%players.length]?.id:null;
  for(const p of players)try{
   music.update(p);
-  const storm=stormActive(p,film?.p.id===p.id?film:null);wind.update(p,storm);
+  const storm=stormActive(p,filmMember(p)?film:null);wind.update(p,storm);
   if(guide.ready(p,system.currentTick,alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id)&&validReturn(read(p,PAST.returnKey)))){
    exitPast(p,true).catch(e=>audit('guide_return_error',p,{error:String(e)}));continue;
   }
   if(!inPast(p)){
-   if(!heart(p)&&alive(p)&&p.getDynamicProperty(PAST.filmKey)&&film?.p.id!==p.id)restoreFilm(p);
+   if(!heart(p)&&alive(p)&&p.getDynamicProperty(PAST.filmKey)&&!filmMember(p))restoreFilm(p);
    const s=read(p,PAST.returnKey);
    if(s&&!busy.has(p.id)&&!heart(p)&&alive(p)){if(validReturn(s))p.setGameMode(s.mode);p.setDynamicProperty(PAST.returnKey,undefined)}
    continue;
@@ -231,7 +260,7 @@ system.runInterval(()=>{
  if(!loaded)return;
  const cells=new Set();
  for(const p of world.getAllPlayers())try{
-  const scene=film?.p.id===p.id?film:null;
+  const scene=filmMember(p)?film:null;
   if(!alive(p)||pastArrivalActive(p)||!stormActive(p,scene))continue;
   let at={...p.location,y:p.location.y+2};
   if(scene?.playing){const c=cameraAt((Date.now()-scene.start)/1000);if(c.memory)continue;at=v(c.position)}

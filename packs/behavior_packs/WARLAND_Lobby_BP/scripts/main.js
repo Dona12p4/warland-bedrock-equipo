@@ -7,7 +7,10 @@ import {queueArrival,observeArrivalSpawn,arrivalActive} from './arrival-runtime.
 const pending=new Map(),sneaking=new Map(),forms=new Set(),visits=new Set();let pulse=0;
 const admin=p=>['danielgamersc','hatsudemiku'].includes(p.name.toLowerCase());
 function audit(action,p,extra={}){console.warn('[WARLAND_LOBBY] '+JSON.stringify({action,gamertag:p?.name,displayName:p?.nameTag,at:new Date().toISOString(),dimension:p?.dimension.id,position:p?.location,...extra}));}
+let firstJourney=null;
+export function registerFirstJourney(handler){firstJourney=handler}
 export function arrive(p,initialSpawn){
+ if(initialSpawn&&firstJourney?.(p))return 'journey';
  const choice=firstArrivalDecision(p,initialSpawn,{...cfg,freshStart:world.getDynamicProperty('warland:beta_fresh_start_v1')===true});
  if(choice==='keep')return choice;
  if(choice==='existing'){p.setDynamicProperty(ARRIVED,true);return choice;}
@@ -29,16 +32,16 @@ export async function showGifts(p){
  forms.add(p.id);
  try{
   // A real catalog has not been chosen. Never grant the viewer's demonstration gift.
-  await new ActionFormData().title('Regalos de Dios').body('Estás dentro de la luz.\n\nTodavía no hay regalos disponibles. Vuelve a este lugar para recibirlos cuando lleguen.').button('Volver').show(p);
+  await new ActionFormData().title('Regalos de Dios').body('EstÃ¡s dentro de la luz.\n\nTodavÃ­a no hay regalos disponibles. Vuelve a este lugar para recibirlos cuando lleguen.').button('Volver').show(p);
   return true;
  }catch{return false;}finally{forms.delete(p.id);}
 }
 system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>{
  for(const [name,description,action]of [
-  ['llegada','Administradores: probar la llegada de luz en el lobby',p=>{if(!admin(p)){p.sendMessage('§cSolo administradores.');return;}if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('§eEntra en la luz de la Cuna para probar la llegada.');return;}queueArrival(p,'preview');}],
-  ['regalos','Recibir los regalos de Dios dentro de la luz',p=>{if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('§eEntra en la luz de la Cuna para consultar los regalos.');return;}showGifts(p);}],
-  ['lobby','Administradores: visitar la Cuna del Último Dios',p=>{
-   if(!admin(p)){p.sendMessage('§cEsta visita de revisión es solo para administradores.');return;}
+  ['llegada','Administradores: probar la llegada de luz en el lobby',p=>{if(!admin(p)){p.sendMessage('Â§cSolo administradores.');return;}if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('Â§eEntra en la luz de la Cuna para probar la llegada.');return;}queueArrival(p,'preview');}],
+  ['regalos','Recibir los regalos de Dios dentro de la luz',p=>{if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('Â§eEntra en la luz de la Cuna para consultar los regalos.');return;}showGifts(p);}],
+  ['lobby','Administradores: visitar la Cuna del Ãšltimo Dios',p=>{
+   if(!admin(p)){p.sendMessage('Â§cEsta visita de revisiÃ³n es solo para administradores.');return;}
    const d=world.getDimension('overworld');
    // Admin inspection only. The ordinary return/travel mechanic remains undecided.
    if(visits.has(p.id))return;visits.add(p.id);
@@ -68,6 +71,6 @@ system.runInterval(()=>{
    ensureTimelineLight();
    try{p.spawnParticle((inside?'warland:lobby_light_inner_d':'warland:lobby_light_d')+currentDay(),{x:cfg.spawn.x,y:cfg.spawn.y+3.8,z:cfg.spawn.z});}catch{}
   }
-  if(inside&&!forms.has(p.id))try{p.onScreenDisplay.setActionBar('§eAgáchate §7· §fRegalos de Dios');}catch{}
+  if(inside&&!forms.has(p.id))try{p.onScreenDisplay.setActionBar('Â§eAgÃ¡chate Â§7Â· Â§fRegalos de Dios');}catch{}
  }
 },5);

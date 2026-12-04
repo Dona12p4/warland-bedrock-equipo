@@ -10,7 +10,7 @@ const revealPlayer=p=>p.playAnimation('animation.warland.arrival.restore',{contr
 const alive=p=>p.isValid&&(p.getComponent('minecraft:health')?.currentValue??0)>0;
 const audit=(action,p,extra={})=>console.warn('[WARLAND_ARRIVAL] '+JSON.stringify({action,gamertag:p?.name,tick:system.currentTick,...extra}));
 export const arrivalActive=p=>jobs.has(p.id)||p.hasTag(CINEMATIC_TAG);
-export const arrivalDebug=()=>({active:[...jobs.values()].map(s=>({id:s.p.id,reason:s.reason,elapsed:system.currentTick-s.start,emissions:s.emissions,thunder:s.thunder.size,bolts:s.bolts.size,descentStarted:!!s.descent,visualHidden:!s.revealed})),pending:requests.size});
+export const arrivalDebug=()=>({active:[...jobs.values()].map(s=>({id:s.p.id,reason:s.reason,elapsed:system.currentTick-s.start,emissions:s.emissions,thunder:s.thunder.size,bolts:s.bolts.size,spiralBursts:s.spiralBursts,voidPlayed:!!s.descent,descentStarted:!!s.descent,visualHidden:!s.revealed})),pending:requests.size});
 
 export function recoverArrival(p){
  // Persisted ownership lets a disconnect, script reload or failed camera call
@@ -18,7 +18,8 @@ export function recoverArrival(p){
  const raw=p.getDynamicProperty(RECOVERY);if(typeof raw!=='string'){p.removeTag(CINEMATIC_TAG);return;}
  let s;try{s=JSON.parse(raw);}catch{p.setDynamicProperty(RECOVERY,undefined);p.removeTag(CINEMATIC_TAG);return;}
  if(!alive(p))return;
- try{p.runCommand('stopsound @s warland.arrival.wind');}catch{}
+ for(const sound of ['warland.arrival.wind','warland.arrival.void'])try{p.runCommand('stopsound @s '+sound)}catch{}
+ p.onScreenDisplay.setTitle(' ',{fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
  if(s.visualOwned)revealPlayer(p);
  if(s.cameraOwned)p.camera.clear();
  for(const [category,enabled]of s.permissions??[])p.inputPermissions.setPermissionCategory(category,enabled);
@@ -33,7 +34,7 @@ function finish(p,reason){
 }
 function emit(s,name,at=s.at){
  try{
-  const vars=new MolangVariableMap();vars.setFloat('variable.arrival_height',ARRIVAL.cloudY-s.at.y-1.1);vars.setFloat('variable.arrival_cloud_y',ARRIVAL.cloudY-s.at.y);
+  const vars=new MolangVariableMap();vars.setFloat('variable.arrival_height',ARRIVAL.cloudY-s.at.y-1.1);vars.setFloat('variable.arrival_cloud_y',ARRIVAL.cloudY-at.y);vars.setFloat('variable.arrival_phase',(system.currentTick-s.start)*4.2);
   // Explicitly target the cinematic player so sky effects reach the camera
   // over 120 blocks above the grounded player, without global storm broadcasts.
   s.p.spawnParticle('warland:arrival_'+name,at,vars);s.emissions++;
@@ -45,7 +46,7 @@ export function startArrival(p,reason='preview'){
  const saved=permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)]);
  if(saved.some(([,enabled])=>!enabled))return false;
  requests.delete(p.id);p.removeTag(RESPAWN_TAG);
- const s={p,reason,start:system.currentTick,at:{...cfg.spawn},permissions:saved,cameraOwned:true,emissions:0,bolts:new Set(),thunder:new Set()};
+ const s={p,reason,start:system.currentTick,at:{...cfg.spawn},permissions:saved,cameraOwned:true,emissions:0,spiralBursts:0,bolts:new Set(),thunder:new Set()};
  // Hide the rendered bones, including head and attachments. Never move items,
  // change skin, add invisibility or change physical scale/game mode.
  p.setDynamicProperty(RECOVERY,JSON.stringify({permissions:saved,cameraOwned:true,visualOwned:true}));jobs.set(p.id,s);p.addTag(CINEMATIC_TAG);
@@ -56,7 +57,8 @@ export function startArrival(p,reason='preview'){
   p.onScreenDisplay.setTitle(' ',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
   p.teleport(s.at,{rotation:{x:0,y:180}});
   const frame=arrivalFrame(0,s.at);p.camera.setCamera('minecraft:free',{location:frame.location,facingLocation:frame.facingLocation});
-  emit(s,'vortex');emit(s,'vortex_sparks');
+  // Sky emitters live at the cloud layer, never in the lobby's ground bounds.
+  emit(s,'vortex',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});
   p.playSound('warland.arrival.wind',{volume:.8,pitch:1});
   audit('wind',p,{peakAt:ARRIVAL.descent});
   audit('started',p,{reason});return true;
@@ -95,13 +97,14 @@ system.runInterval(()=>{
    if(!p.isValid){jobs.delete(p.id);continue;}
    if(!alive(p)||p.hasTag(HEART_TAG)||p.dimension.id!=='minecraft:overworld'||distance(p.location,s.at)>2){finish(p,'interrupted');continue;}
    if(t>=ARRIVAL.ticks){finish(p,'complete');continue;}
+   if(t<=96&&t%12===0){emit(s,'vortex_sparks',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});s.spiralBursts++;}
    for(const [i,storm]of ARRIVAL_STORM.entries()){
-    if(t>=storm.tick&&!s.bolts.has(i)){s.bolts.add(i);emit(s,'lightning',{x:s.at.x+storm.offset.x,y:ARRIVAL.cloudY+storm.offset.y,z:s.at.z+storm.offset.z});audit('lightning',p,{index:i,elapsed:t,y:ARRIVAL.cloudY+storm.offset.y});}
-    if(t>=storm.soundTick&&!s.thunder.has(i)){s.thunder.add(i);p.playSound('ambient.weather.thunder',{volume:storm.volume,pitch:storm.pitch,location:{x:s.at.x+storm.offset.x,y:ARRIVAL.cloudY,z:s.at.z+storm.offset.z}});audit('thunder',p,{index:i,elapsed:t});}
+    if(t>=storm.tick&&!s.bolts.has(i)){s.bolts.add(i);emit(s,'lightning',{x:s.at.x+storm.offset.x,y:ARRIVAL.cloudY+2.2+storm.offset.y,z:s.at.z+storm.offset.z});audit('lightning',p,{index:i,elapsed:t,y:ARRIVAL.cloudY+storm.offset.y});}
+    if(t>=storm.soundTick&&!s.thunder.has(i)){s.thunder.add(i);p.playSound('ambient.weather.thunder',{volume:storm.volume,pitch:storm.pitch});audit('thunder',p,{index:i,elapsed:t});}
    }
-   if(t>=ARRIVAL.descent&&!s.descent){s.descent=true;emit(s,'core');emit(s,'trail');p.playSound('beacon.activate',{volume:.35,pitch:1.5});audit('descent',p,{elapsed:t});}
+   if(t>=ARRIVAL.descent&&!s.descent){s.descent=true;emit(s,'core');emit(s,'trail');p.playSound('warland.arrival.void',{volume:.72,pitch:1});audit('descent',p,{elapsed:t});}
    if(t>=ARRIVAL.impact&&!s.impact){s.impact=true;emit(s,'body');emit(s,'ring');emit(s,'converge');}
-   if(t>=ARRIVAL_TITLE.tick&&!s.title){s.title=true;p.onScreenDisplay.setTitle(ARRIVAL_TITLE.text,{subtitle:' ',fadeInDuration:ARRIVAL_TITLE.fadeInDuration,stayDuration:ARRIVAL_TITLE.stayDuration,fadeOutDuration:ARRIVAL_TITLE.fadeOutDuration});audit('beta_title',p,{elapsed:t,text:ARRIVAL_TITLE.text});}
+   if(t>=ARRIVAL_TITLE.tick&&!s.title){s.title=true;p.onScreenDisplay.setTitle(ARRIVAL_TITLE.packet,{subtitle:' ',fadeInDuration:ARRIVAL_TITLE.fadeInDuration,stayDuration:ARRIVAL_TITLE.stayDuration,fadeOutDuration:ARRIVAL_TITLE.fadeOutDuration});audit('beta_title',p,{elapsed:t,text:ARRIVAL_TITLE.text});}
    if(t>=ARRIVAL.reveal&&!s.revealed){s.revealed=true;revealPlayer(p);emit(s,'embers');p.playSound('random.orb',{volume:.3,pitch:.7});audit('revealed',p,{elapsed:t});}
    if(t>=ARRIVAL.returnView&&!s.returning){s.returning=true;p.camera.fade({fadeColor:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:.12,holdTime:.04,fadeOutTime:.3}});}
    if(t>=ARRIVAL.returnView+4&&!s.cleared){p.camera.clear();s.cleared=true;}

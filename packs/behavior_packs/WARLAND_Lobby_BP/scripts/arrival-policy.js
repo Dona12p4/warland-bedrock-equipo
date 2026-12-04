@@ -6,7 +6,7 @@ export const ARRIVAL_STORM = Object.freeze([
  Object.freeze({tick:40,soundTick:48,offset:{x:7,y:.3,z:-2},pitch:.95,volume:.75})
 ]);
 export const CINEMATIC_TAG='warland_lobby_cinematic';
-export const ARRIVAL_TITLE=Object.freeze({text:'WARLAND 3 BETA',tick:160,fadeInDuration:6,stayDuration:42,fadeOutDuration:14});
+export const ARRIVAL_TITLE=Object.freeze({text:'WARLAND 3 BETA',packet:'WL_ARRIVAL|BETA',tick:160,fadeInDuration:6,stayDuration:42,fadeOutDuration:14});
 export const RESPAWN_TAG='warland_lobby_respawn_pending';
 export const HEART_TAG='warland_heart_spectator';
 export const RECOVERY='warland:lobby_cinematic_v1';

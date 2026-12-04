@@ -11,6 +11,17 @@
           "volume": 1
         }
       ]
+    },
+    "warland.arrival.void": {
+      "category": "player",
+      "sounds": [
+        {
+          "name": "sounds/thermal/suction",
+          "stream": false,
+          "volume": 1,
+          "is3D": false
+        }
+      ]
     }
   }
 }
