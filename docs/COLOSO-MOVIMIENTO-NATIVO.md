@@ -1,6 +1,6 @@
 # Coloso: actuación nativa aprobada
 
-## Corrección de reproducción 0.8.8 (preparada)
+## Corrección de reproducción para la entrega conjunta 0.8.9
 
 El usuario comprobó 0.8.6 en el mundo normal y comunicó que la cámara mejoró pero el actor no se animó. Las pruebas BDS anteriores verificaban el servidor; no demostraban que el cliente renderizara el movimiento. No hay registro reciente de errores de cliente: el guardado de ContentLog estaba desactivado. La causa interna exacta no se ha confirmado y no se tomó control visual de Minecraft.
 
@@ -8,7 +8,7 @@ La corrección retira el controlador intermedio y enlaza `performance` directame
 
 Referencias oficiales: [anim_time_update](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/actor_animation.v1.8.0?view=minecraft-bedrock-stable), [scripts y actualización fuera de pantalla](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/actor_resource_definition.v1.10.0?view=minecraft-bedrock-stable), [retorno de expresiones Molang](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide?view=minecraft-bedrock-stable). Las pruebas ejecutan la expresión del clip a24/30/60/120FPS simulados sin ejecutar un script previo; esto tampoco equivale a renderizar en Minecraft.
 
-Se conserva la actualización administrativa 0.8.7. Informes de esta corrección en `outputs/coloso-playback-fix/`. El motor y los recursos deben comprobarse en el cliente antes de afirmar que la inmovilidad observada quedó resuelta.
+Se conserva la actualización administrativa 0.8.7. Informes de esta corrección en `outputs/coloso-playback-fix/`. El motor y los recursos deben comprobarse en el cliente antes de afirmar que la inmovilidad observada quedó resuelta. La expresión del clip pasó además una prueba real en el motor Molang de BDS: no activa eventos durante la espera y cruza los eventos de 0,25s y 1s durante la actuación (3/3, cero errores y cierre correcto). Esta sonda evalúa animaciones de comportamiento; tampoco renderiza huesos en un cliente. El prototipo 0.8.8 de este worktree no se instala por separado: el chat coordinado consolida la entrega 0.8.9 en beta-ready-worktree.
 
 
 El apartado «Movimiento aislado» aprobado por el usuario es la referencia de esta revisión. Se incorpora al complemento completo 0.8.6. Sustituye la toma dibujada con fotogramas del HUD de 0.8.4 por el actor tridimensional; incorpora también la máquina de garra y el audio del corazón de 0.8.5; conserva el recorrido, protección de las orillas, primera aventura, multijugador y textos de esa versión.
