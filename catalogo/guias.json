@@ -15,7 +15,7 @@
         "viento",
         "tormenta"
       ],
-      "status": "Coloso nativo 0.8.6 preparado para el mundo normal; servidor conserva 0.7.8",
+      "status": "Coloso nativo 0.8.6 instalado en el mundo normal; servidor conserva 0.7.8",
       "sections": [
         {
           "title": "Primer inicio de la beta",
@@ -47,7 +47,7 @@
           "title": "Acceso y límites",
           "items": [
             "Administración > El Pasado y llegadas contiene las pruebas. Las ruinas siguen protegidas, sin botín y sin modificar WARLAND I. Se conservan cama, inventario, modo y retorno manual al origen.",
-            "Completo 0.8.6 preparado con un BP/RP. Servidor 19152 encendido en 0.7.8. Pruebas de proyecto y del recorrido nativo aprobadas; comprobación multijugador en curso. No se toma control del cliente."
+            "Completo 0.8.6 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1.354 archivos exactos. Conserva garra y audio del corazón. Servidor 19152 encendido en 0.7.8. Las 74 pruebas de proyecto y pruebas nativas del recorrido, multijugador y garra pasaron. Sin revisión visual del cliente ni FPS Android."
           ]
         }
       ]
@@ -210,7 +210,7 @@
         "luz",
         "reaparición"
       ],
-      "status": "Primera aventura y llegada en mundo normal0.8.4; servidor conserva0.7.8",
+      "status": "Primera aventura y llegada conservadas en mundo normal 0.8.6; servidor conserva 0.7.8",
       "sections": [
         {
           "title": "Llegada de WARLAND 3 BETA",

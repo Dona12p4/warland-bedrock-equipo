@@ -28,3 +28,7 @@ Se actualiza un solo BP/RP y Shared, con respaldo cerrado y comprobación de tod
 Administradores: `/warland:cinematica`. Cancelación: `/warland:cinematica_salir`. La primera aventura mantiene su activación existente, sin reiniciar a ningún jugador.
 
 Fuente de movimiento: `assets/colossus-motion/approved.animation.json`. La comparación del estudio original verificó 884 poses y 49.504 matrices. Los ensayos de esta revisión comprueban igualdad de canales, reloj del cliente a 24/30/60/120 FPS simulados, espera, regreso al inicio, incorporación tardía y paquetes detenidos. Simular esa frecuencia no es medir el rendimiento de un celular.
+
+## Instalación verificada
+
+Instalado el 04/12/2026 en WARLAND 3 BETA y Shared: 1.354 archivos exactos, sin abrir la DB, cambiar archivos ajenos a packs/referencias ni reiniciar jugadores. Se conserva la garra y el audio del corazón de 0.8.5. Servidor19152 intacto en0.7.8. Respaldo `backups/coloso-motion-preinstall-20261204-0040`; informes en `outputs/coloso-motion-native/`. Las74 pruebas de proyecto y la carga nativa final/multijugador/garra pasaron; imagen renderizada en el cliente y FPS Android sin comprobar.

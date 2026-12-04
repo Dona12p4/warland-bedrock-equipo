@@ -79,6 +79,6 @@ def build():
         for ref in refs:
             if ref['pack_id']==m['header']['uuid']:ref['version']=version
         write(ROOT/f'pack-order/world_{kind}_packs.json',refs)
-    buildfile=ROOT/'tools/build_unified.py';s=buildfile.read_text(encoding='utf-8');s=re.sub(r'VERSION=\[0,8,[34]\]','VERSION=[0,8,5]',s);buildfile.write_text(s,encoding='utf-8')
+    buildfile=ROOT/'tools/build_unified.py';s=buildfile.read_text(encoding='utf-8');s=re.sub(r'VERSION=\[0,8,[345]\]','VERSION=[0,8,6]',s);buildfile.write_text(s,encoding='utf-8')
 
 if __name__=='__main__':build()
