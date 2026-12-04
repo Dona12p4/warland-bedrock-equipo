@@ -1,3 +1,15 @@
+## Vigente: Coloso grabado y ceniza inclinada 0.8.4 (04/12/2026)
+
+Instalado en el mundo normal **WARLAND 3 BETA** y Shared: un BP/RP, mismas UUID y1.667 archivos exactos. El servidor19152 sigue encendido con0.7.8 por la excepción vigente de esta beta; no se modificó ni reinició. No afirmar paridad entre ambos destinos ni repetir el reinicio de jugadores.
+
+La primera parte de WARLAND antiguo conserva la cámara del juego. Solo el plano final del Coloso, desde44,633s durante18,93s, usa379 imágenes del video aprobado a768×326 y20FPS. Un único control del HUD, fondo negro y proporción conservada; reloj compartido con el audio, salto de imágenes atrasadas sin acumular demora y limpieza al terminar/interrumpir. Es una secuencia grabada de imágenes, no un decodificador MP4. Añade44,80MiB dePNG y podría ocupar362MiB si todas las imágenes residieran enRGBA: memoria real y fluidez móvil sin medir. No prometer1080p ni apariencia/calidad universal comprobada.
+
+Ceniza del mundo con eje largoY alineado a velocidad de caída y viento, conservando presupuesto/colisión. Durante exploración, detección de agua bajo los pies y el siguiente paso, retorno al último suelo seco y puentes permitidos. Excluye película, llegada y muerte; no edita terreno. La ceniza ya incluida en los fotogramas del video conserva su aspecto grabado.
+
+Validación:71 pruebas de proyecto. BDS1.26.60.6 con184 registros+302 comprobaciones de recorrido/agua/puentes/cámara/reloj,184+30 de primera aventura/multijugador/desconexión y184 de carga final. Cero errores nativos o auditados y Quit correctly. El final0.8.4 solo corrige codificación de textos y versiones respecto al candidato0.8.3 probado: lógica e imágenes idénticas, comprobadas en final-text-verification.json. Sin revisión visual de Minecraft ni prueba Android, respetando la orden de no controlar el cliente.
+
+Actualización de packs solamente, DB sin abrir y TODOS los archivos ajenos a packs/referencias idénticos. Respaldo inicial backups/cinema-screen-preinstall-20261204-0013; corrección final respaldada en backups/cinema-screen-text-preinstall-20261204. Informes outputs/cinema-screen/final-installation.json, native-regression.json, native-journey.json, native-final-loading.json y final-text-verification.json. Completo final outputs/cinema-screen/WARLAND.mcaddon y exports/WARLAND.mcaddon; SHA256 f89b2e1009c8d835f3504bef98dcd83a8d525555d4396ae70fe9d04568078c2a. Fuente Base0.6.30/Lobby1.2.5/UmbralLoading1.1.25, rama codex/beta-jugable. Main/Pages requieren integración separada; publicar la rama no los actualiza.
+
 ## Vigente: primera aventura y llegada 0.8.2 (03/12/2026)
 
 Instalado únicamente en el mundo normal **WARLAND 3 BETA** y Shared, por la excepción vigente de esta beta. Un BP/RP, mismas UUID y1.286 archivos exactos. El servidor19152 continúa encendido con0.7.8; no se modificó ni reinició. No afirmar paridad entre destinos.
