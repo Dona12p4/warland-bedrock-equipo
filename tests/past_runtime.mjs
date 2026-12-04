@@ -40,6 +40,7 @@ class Player{
  getComponent(){return {currentValue:20}} getGameMode(){return this.mode} setGameMode(v){this.mode=v}
  getRotation(){return {x:0,y:20}} sendMessage(t){this.messages.push(t)} runCommand(c){commands.push(c)} playSound(id,options){this.sounds.push({id,...options})}
  teleport(l,o={}){this.location={...l};if(o.dimension)this.dimension=o.dimension}
+ clearVelocity(){}
  spawnParticle(...a){this.particles.push(a)}
 }
 const ctx=vm.createContext({...policy,Date:{now:()=>runtimeClock},world,system,Player,GameMode:{Creative:'creative',Adventure:'adventure',Survival:'survival',Spectator:'spectator'},HudVisibility:{Hide:0,Reset:1},InputPermissionCategory:{Camera:'camera',Movement:'movement'},EasingType:{Linear:'Linear'},CommandPermissionLevel:{Any:0},CustomCommandStatus:{Success:0,Failure:1},ActionFormData:class{},console:{warn:x=>logs.push(x)}});
@@ -48,7 +49,7 @@ const arrivalCtx=vm.createContext({...ctx,system:{...system,get currentTick(){re
 for(const name of ['past-arrival-policy.js','past-arrival.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),arrivalCtx);
 const arrival=vm.runInContext('({PAST_ARRIVAL,pastArrivalFrame,pastArrivalLight,pastArrivalActive,startPastArrival,stopPastArrival,recoverPastArrival,pastArrivalDebug})',arrivalCtx);
 Object.assign(ctx,arrival);
-for(const name of ['past-music.js','past-travel.js','past-shore.js','colossus-video.js','past-palm-path.js','past-lighting.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
+for(const name of ['past-music.js','past-travel.js','past-shore.js','colossus-video.js','past-intro-policy.js','past-palm-path.js','past-lighting.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
 const api=vm.runInContext('({enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug,unstuckPast,createPastMusic,escapeProbe,createPastWind,createPastGuide,stormActive,PAST_GUIDE,PAST_WIND,registerPastLobbyTransfer})',ctx);
 const defaultEntry=api.enterPast;
 // Existing film/travel checks use its explicit skip path; default entry is
@@ -71,9 +72,9 @@ assert.equal(api.pastDebug().regions.length,1,'remaining visitor lost loaded reg
 assert.equal(await pump(api.exitPast(b)),true);assert.equal(api.pastDebug().regions.length,0);
 a.enabled.set('camera',false);assert.equal(await pump(api.enterPast(a)),false);a.enabled.set('camera',true);
 a.addTag('warland_lobby_cinematic');assert.equal(await pump(api.enterPast(a)),false);a.removeTag('warland_lobby_cinematic');
-assert.equal(await pump(api.startPastFilm(a)),true);assert.equal(a.mode,'spectator');assert(!a.enabled.get('movement'));
+assert.equal(await pump(api.startPastFilm(a,false,true)),true);assert.equal(a.mode,'spectator');assert(!a.enabled.get('movement'));
 api.stopPastFilm(a);assert.equal(a.mode,'adventure');assert(a.enabled.get('movement'));assert(!a.hasTag(policy.PAST.filmTag));assert.equal(actors.filter(e=>e.isValid).length,0);
-await pump(api.startPastFilm(a));props.set('warland:heart_overlay_v1',true);api.stopPastFilm(a,'heart');
+await pump(api.startPastFilm(a,false,true));props.set('warland:heart_overlay_v1',true);api.stopPastFilm(a,'heart');
 assert(a.getDynamicProperty(policy.PAST.filmKey),'recovery record must survive a higher priority death overlay');
 a.dimension=dims.get('minecraft:overworld');props.set('warland:heart_overlay_v1',false);
 intervals.find(x=>x.t===20).f();assert.equal(a.mode,'creative');assert(!a.getDynamicProperty(policy.PAST.filmKey));assert(!a.getDynamicProperty(policy.PAST.returnKey));
@@ -95,7 +96,7 @@ assert.equal(api.escapeProbe({getBlock:()=>undefined},{x:0,y:60,z:0}).trapped,fa
 assert.equal(api.escapeProbe(flat,{x:0,y:64,z:0},1).trapped,false,'exhausted budget is not proof of entrapment');
 console.log('PASS: persistent ambient, individual exit, invalid entities, flash timing, enclosed pits, steps and bounded search.');
 // Drive the real film controller across cuts and flashes, not only its policy.
-runtimeClock=200000;await pump(api.startPastFilm(a));
+runtimeClock=200000;await pump(api.startPastFilm(a,false,true));
 const filmTick=intervals.find(x=>x.t===1).f,filmStart=runtimeClock;
 const soundtrackCount=a.sounds.filter(s=>s.id==='warland.past.ambient').length;
 for(const time of [0,9.25,13.77,20.64,27.49,27.5,34.57,39.77,44.64,policy.ACTOR_VANISH-.01]){
@@ -146,7 +147,7 @@ for(let i=0;i<5;i++){system.currentTick+=20;visitAgain()}
 assert.equal(a.dimension.id,policy.PAST.dimension,'No automatic portal exit at entry');
 // The authoring reference waits >44 seconds before acting. Its clock must stay
 // at zero throughout this wait, then follow the scene rather than entity age.
-await pump(api.startPastFilm(a));
+await pump(api.startPastFilm(a,false,true));
 let liveActor=actors.find(e=>e.isValid);
 assert.equal(liveActor.getProperty('warland:performance_time'),0);
 runtimeClock+=30000;filmTick();assert.equal(liveActor.getProperty('warland:performance_time'),0);
@@ -191,7 +192,7 @@ await pump(Promise.resolve().then(async()=>{for(let i=0;i<10;i++){for(const f of
 assert.equal(a.dimension.id,'minecraft:overworld','walking into guide did not return');assert.deepEqual(a.location,lobbyDestination);assert.notDeepEqual(a.location,gateOrigin);assert.equal(lobbyPlays,1);assert.equal(a.mode,'creative');
 assert(!a.getDynamicProperty(api.PAST_WIND.key));assert(!a.getDynamicProperty('warland:past_music_v1'));
 
-await pump(api.startPastFilm(a));let from=effects.length;visit();
+await pump(api.startPastFilm(a,false,true));let from=effects.length;visit();
 assert(!effects.slice(from).some(e=>e[0].startsWith('warland:past_ash')),'intact opening emitted ash');
 assert(!a.getDynamicProperty(api.PAST_WIND.key),'intact opening played wind');
 runtimeClock+=27500;filmTick();visit();assert(a.getDynamicProperty(api.PAST_WIND.key));
@@ -201,7 +202,7 @@ await pump(api.exitPast(a));
 console.log('PASS: gate dwell/return, intact gate, protected film, storm act boundary, wind loop/reconnect/death/exit.');
 
 // A simultaneous explorer must not make the gate visible in someone else's film.
-await pump(api.startPastFilm(a));await pump(api.enterPast(b));
+await pump(api.startPastFilm(a,false,true));await pump(api.enterPast(b));
 let filmParticles=a.particles.length,explorerParticles=b.particles.length,globalEffects=effects.length;
 visit();assert.equal(a.particles.length,filmParticles,'gate leaked into film');
 assert(b.particles.length>explorerParticles,'explorer lost return guide');
@@ -210,3 +211,22 @@ const emitter=api.createPastGuide();assert.equal(emitter.emit(a),false);assert.e
 api.stopPastFilm(a);filmParticles=a.particles.length;visit();assert(a.particles.length>filmParticles,'guide did not resume after movie');
 await pump(api.exitPast(a));await pump(api.exitPast(b));
 console.log('PASS: guide is private, hidden in both film acts, and returns while exploring.');
+
+// The default introduction shows the real player and releases control at the
+// same dry position, without entering the archived Colossus shot.
+const introPolicy=vm.runInContext('PAST_INTRO',ctx),introDimension=dims.get(policy.PAST.dimension),previousBlocks=introDimension.getBlock;
+introDimension.getBlock=flat.getBlock;
+a.setDynamicProperty('warland:first_journey_v1','film');
+assert(await pump(api.startPastFilm(a,true)));
+const introStart=runtimeClock;assert(api.pastDebug().film.intro);assert.equal(actors.filter(e=>e.isValid).length,0);
+for(const t of [27.49,27.51,27.66,27.76,27.91,27.97]){
+ runtimeClock=introStart+t*1000;filmTick();assert.equal(a.mode,'spectator');
+}
+runtimeClock=introStart+28050;filmTick();
+assert.equal(a.mode,'adventure');assert.deepEqual(a.location,{...introPolicy.spawn});assert(!a.enabled.get('movement'));
+assert(api.pastDebug().film.revealed.includes(a.name));assert(api.pastDebug().film.recordedFrames.every(v=>v.index===null));
+runtimeClock=introStart+introPolicy.duration*1000+1;filmTick();
+assert.equal(api.pastDebug().film,null);assert(a.enabled.get('movement'));assert.deepEqual(a.location,{...introPolicy.spawn});
+assert.equal(a.getDynamicProperty('warland:first_journey_v1'),'guide');
+introDimension.getBlock=previousBlocks;await pump(api.exitPast(a));
+console.log('PASS: same-scene reveal, real body before control, no Colossus and no return to old spawn.');

@@ -43,6 +43,17 @@
           "volume": 1
         }
       ]
+    },
+    "warland.past.intro": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland/past_intro",
+          "stream": true,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
     }
   }
 }

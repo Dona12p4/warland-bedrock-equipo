@@ -3,7 +3,8 @@ import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraf
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {FIRST_JOURNEY,requestFirstJourney} from './components/warland_bp/first-journey.js';
 import {pastDebug,startPastFilm} from './components/warland_bp/past.js';
-import {PAST,ACTOR_START} from './components/warland_bp/past-policy.js';
+import {PAST} from './components/warland_bp/past-policy.js';
+import {PAST_INTRO,introFrame} from './components/warland_bp/past-intro-policy.js';
 import {PAST_GUIDE,createPastGuide} from './components/warland_bp/past-environment.js';
 import {arrivalDebug,queueArrival} from './components/warland_lobby_bp/arrival-runtime.js';
 import {arrive} from './components/warland_lobby_bp/main.js';
@@ -24,20 +25,34 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('both newcomers share complete movie',f.viewers.includes(p.name)&&f.viewers.includes(q.name),f);
   check('no lobby descent before movie',arrivalDebug().active.length===0,arrivalDebug());
   check('movie in old WARLAND',p.dimension.id===PAST.dimension&&q.dimension.id===PAST.dimension);
-  check('one shared Colossus',pd.getEntities({type:PAST.actor}).length===1);
+  check('short introduction skips the Colossus',f.intro&&f.duration<30&&pd.getEntities({type:PAST.actor}).length===0,f);
+  for(let t=27.5;t<PAST_INTRO.duration;t+=.05){
+   const c=introFrame(t),v={x:c.position[0],y:c.position[1],z:c.position[2]},floor=pd.getBlock(v);
+   check('glitch camera remains clear '+t,!!floor&&(floor.isAir||floor.typeId.startsWith('minecraft:light_block')),{at:v,type:floor?.typeId});
+   if(!c.memory){
+    const focus={...PAST_INTRO.spawn,y:PAST_INTRO.spawn.y+1.3},delta={x:focus.x-v.x,y:focus.y-v.y,z:focus.z-v.z},length=Math.hypot(delta.x,delta.y,delta.z),blocked=[];
+    for(let u=0;u<length;u+=.25){const at={x:v.x+delta.x*u/length,y:v.y+delta.y*u/length,z:v.z+delta.z*u/length},b=pd.getBlock(at);if(!b||(!b.isAir&&!b.typeId.startsWith('minecraft:light_block')))blocked.push({at,type:b?.typeId})}
+    check('player reveal visible from camera '+t,!blocked.length,blocked.slice(0,2));
+   }
+  }
   check('guide absent from movie',!createPastGuide().emit(p));
   check('cinema controls owned',!p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   p.getComponent('inventory').container.setItem(8,new ItemStack('minecraft:diamond',3));
   // A disconnect must not stop the other player's movie or destroy its actor.
   p.disconnect();await wait(20);
   check('other viewer continues after lead disconnect',pastDebug().film?.playing&&pastDebug().film.viewers.includes(q.name),pastDebug());
-  check('actor retained for remaining viewer',pd.getEntities({type:PAST.actor}).length===1);
-  await until(()=>pastDebug().film?.elapsed>=ACTOR_START+.5,1200);
-  check('remaining viewer receives recorded Colossus shot',pastDebug().film.recordedFrames.some(v=>v.name===q.name&&v.index>=0),pastDebug().film);
+  check('no hidden Colossus starts after disconnect',pd.getEntities({type:PAST.actor}).length===0);
+  await until(()=>pastDebug().film?.revealed.includes(q.name),800);
+  const reveal=pastDebug().film;
+  check('glitch alternates sets before appearance',reveal.flashes>=3,reveal);
+  check('no recorded Colossus packet in first entry',reveal.recordedFrames.every(v=>v.index===null),reveal);
+  check('real player appears on dry ground',q.getGameMode()===GameMode.Adventure&&Math.hypot(q.location.x-PAST_INTRO.spawn.x,q.location.z-PAST_INTRO.spawn.z)<.05,q.location);
+  check('camera still frames player briefly before release',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   await until(()=>q.getDynamicProperty(FIRST_JOURNEY)==='guide',1600);
   check('movie ends in walking ruins',q.dimension.id===PAST.dimension&&q.getGameMode()===GameMode.Adventure);
   check('guide visible after movie',createPastGuide().emit(q));
-  check('walking begins away from exit',Math.hypot(q.location.x-PAST_GUIDE.at.x,q.location.z-PAST_GUIDE.at.z)>100,q.location);
+  check('walking starts exactly where player was revealed',Math.hypot(q.location.x-PAST_INTRO.spawn.x,q.location.z-PAST_INTRO.spawn.z)<.05&&Math.abs(q.location.y-PAST_INTRO.spawn.y)<.1,q.location);
+  check('arrival is outside the guide trigger',Math.hypot(q.location.x-PAST_GUIDE.at.x,q.location.z-PAST_GUIDE.at.z)>20,q.location);
   check('walking controls restored',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement)&&q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   check('cannot manually replay as nonadmin',!await startPastFilm(q));
   check('guide checkpoint reconnect claimed',requestFirstJourney(q));await wait(45);

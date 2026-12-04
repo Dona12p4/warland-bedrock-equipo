@@ -10,7 +10,7 @@
     },
     "components": {
       "minecraft:emitter_rate_instant": {
-        "num_particles": 104
+        "num_particles": 256
       },
       "minecraft:emitter_lifetime_once": {
         "active_time": 0.01
@@ -74,9 +74,9 @@
           -1
         ],
         "half_dimensions": [
-          6,
+          9,
           4,
-          6
+          9
         ],
         "direction": [
           0,

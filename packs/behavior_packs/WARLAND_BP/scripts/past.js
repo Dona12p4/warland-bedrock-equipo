@@ -5,6 +5,7 @@ import {createPastMusic,PAST_MUSIC} from './past-music.js';
 import {escapeProbe,safeLanding} from './past-travel.js';
 import {shoreProbe} from './past-shore.js';
 import {COLOSSUS_VIDEO,colossusVideoFrame} from './colossus-video.js';
+import {PAST_INTRO,introFrame} from './past-intro-policy.js';
 import {createPastLighting} from './past-lighting.js';
 import {pastArrivalActive,stopPastArrival} from './past-arrival.js';
 import {createPastWind,createPastGuide,stormActive} from './past-environment.js';
@@ -16,6 +17,8 @@ const music=createPastMusic(),wind=createPastWind(),guide=createPastGuide(),ligh
 const firstKey='warland:first_journey_v1';
 const dryGround=new Map(),dryKey='warland:past_dry_ground_v1';
 const filmMember=p=>film?.viewers.has(p.id);
+const filmDuration=s=>s.intro?PAST_INTRO.duration:PAST.duration;
+const filmFrame=(s,t)=>s.intro?introFrame(t):cameraAt(t);
 let lobbyTransfer=null;
 export function registerPastLobbyTransfer(handler){lobbyTransfer=handler}
 const read=(p,k)=>{try{return JSON.parse(p.getDynamicProperty(k)??'null')}catch{return null}};
@@ -87,7 +90,7 @@ function restoreFilm(p){
  p.camera.clear();try{p.camera.resetFov()}catch{}
  p.onScreenDisplay.setHudVisibility(HudVisibility.Reset);
  if(saved.hidden?.length)p.onScreenDisplay.setHudVisibility(HudVisibility.Hide,saved.hidden);
- try{p.runCommand('stopsound @s '+PAST.sound)}catch{}
+ for(const sound of [PAST.sound,PAST_INTRO.sound])try{p.runCommand('stopsound @s '+sound)}catch{}
  if(!heart(p)){
   if(inPast(p)){p.setGameMode(GameMode.Adventure);p.teleport(saved.location??PAST.spawn,{rotation:saved.rotation??{x:0,y:-90}});fog(p,normalPast(p));music.update(p)}
   p.onScreenDisplay.setTitle(' ',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
@@ -142,16 +145,17 @@ export async function exitPast(p,toLobby=false){
  }catch(e){notice(p,'No se pudo regresar todavía. Repite /warland:pasado_salir.');audit('return_error',p,{error:String(e)});return false}
  finally{busy.delete(p.id);releaseRegions()}
 }
-export async function startPastFilm(p,firstEntry=false){
+export async function startPastFilm(p,firstEntry=false,archive=false){
  // Only the internal first-entry coordinator can bypass the administrative preview.
  if(!pastAdmin(p.name)&&!(firstEntry&&p.getDynamicProperty(firstKey)==='film')){notice(p,'La cinemática está en revisión por los administradores.');return false}
+ if(archive&&!pastAdmin(p.name))return false;
  if(film?.playing||filmMember(p)){notice(p,'La escena está en curso. Espera a que termine.');return false}
  if(pastArrivalActive(p))stopPastArrival(p,'film');
  if(!canStart(p)||busy.has(p.id))return false;
  if(!inPast(p)||normalPast(p)){if(!await enterPast(p,false,true))return false}
  const d=await region(false);if(!canStart(p)||film?.playing)return false;
- if(film){attachViewer(film,p,firstEntry);return true}
- const s={p,start:0,playing:false,index:-1,memory:true,fading:false,viewers:new Map()};film=s;
+ if(film){if(film.intro===archive)return false;attachViewer(film,p,firstEntry);return true}
+ const s={p,intro:!archive,start:0,playing:false,index:-1,memory:true,fading:false,flashes:0,viewers:new Map()};film=s;
  try{
   attachViewer(s,p,firstEntry);
   const first=cameraAt(0);
@@ -163,17 +167,18 @@ export async function startPastFilm(p,firstEntry=false){
   if(film!==s)return false;
   for(const shot of SHOTS)for(const a of [shot.a,shot.b,shot.f])if(!d.getBlock(v(a.map((n,i)=>Math.floor(n+(shot.memory&&i===1?256:0))))))throw Error('Falta cargar una toma.');
   for(const e of d.getEntities({type:PAST.actor}))e.remove();
-  actor=d.spawnEntity(PAST.actor,PAST.actorAt);actor.setRotation({x:0,y:180});actor.setProperty('warland:performance',false);actor.setProperty('warland:performance_time',0);
+  if(s.intro){if(!safeLanding(d,PAST_INTRO.spawn))throw Error('No hay suelo seco para aparecer.');actor=null}
+  else{actor=d.spawnEntity(PAST.actor,PAST.actorAt);actor.setRotation({x:0,y:180});actor.setProperty('warland:performance',false);actor.setProperty('warland:performance_time',0)}
   s.start=Date.now();s.playing=true;
   for(const {p:q}of s.viewers.values()){
-   q.onScreenDisplay.setActionBar(' ');music.update(q,true);q.playSound(PAST.sound,{volume:PAST_MUSIC.volume,pitch:1});
+   q.onScreenDisplay.setActionBar(' ');music.update(q,true);q.playSound(s.intro?PAST_INTRO.sound:PAST.sound,{volume:PAST_MUSIC.volume,pitch:1});
    q.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.6}});
-   audit('cinema_started',q,{duration:PAST.duration,native:true,cohort:s.viewers.size});
+   audit('cinema_started',q,{duration:filmDuration(s),intro:s.intro,native:true,cohort:s.viewers.size});
   }
   return true;
  }catch(e){audit('cinema_error',s.p,{error:String(e)});for(const {p:q}of [...s.viewers.values()])if(q.isValid)stopPastFilm(q,'error');return false}
 }
-export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,viewers:[...film.viewers.values()].map(v=>v.p.name),recordedFrames:[...film.viewers.values()].map(v=>({name:v.p.name,index:v.videoFrame??null})),playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
+export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,intro:film.intro,duration:filmDuration(film),flashes:film.flashes,viewers:[...film.viewers.values()].map(v=>v.p.name),revealed:[...film.viewers.values()].filter(v=>v.revealed).map(v=>v.p.name),recordedFrames:[...film.viewers.values()].map(v=>({name:v.p.name,index:v.videoFrame??null})),playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
 
 // Interactions are blocked by dimension, including admins in Creative. No
 // global rules change, and no items are removed from the player's inventory.
@@ -205,15 +210,23 @@ system.runInterval(()=>{
   }
   if(film!==s)return;
   if(s.playing){const t=(Date.now()-s.start)/1000;
-   if(t>=PAST.duration){for(const {p}of [...s.viewers.values()])stopPastFilm(p,'finished');return}
-   const c=cameraAt(t),index=shotAt(t).index,cut=index!==s.index,flash=c.memory!==s.memory;
-   lighting.update(dimension(),t-ACTOR_START);
+   const duration=filmDuration(s);
+   if(t>=duration){for(const {p}of [...s.viewers.values()])stopPastFilm(p,'finished');return}
+   const c=filmFrame(s,t),index=s.intro&&t>=PAST_INTRO.glitchAt?3:shotAt(t).index,cut=index!==s.index,flash=c.memory!==s.memory;
+   if(!s.intro)lighting.update(dimension(),t-ACTOR_START);
    if(actor?.isValid)actor.setProperty('warland:performance_time',Math.max(0,Math.min(18.933333,t-ACTOR_START)));
    if(cut){s.index=index;if(index===ACTOR_SHOT&&actor?.isValid)actor.setProperty('warland:performance',true);audit('cut',s.p,{index,time:t,intact:c.memory})}
-   if(flash){s.memory=c.memory;audit('memory',s.p,{visible:c.memory,time:t})}
-   const next=cameraAt(Math.min(t+.05,PAST.duration)),smooth=!cut&&!flash&&next.memory===c.memory;
+   if(flash){s.memory=c.memory;s.flashes++;audit('memory',s.p,{visible:c.memory,time:t})}
+   const next=filmFrame(s,Math.min(t+.05,duration)),smooth=!cut&&!flash&&next.memory===c.memory;
    for(const viewer of [...s.viewers.values()])try{
-    const p=viewer.p,recorded=colossusVideoFrame(t-ACTOR_START);
+    const p=viewer.p,recorded=s.intro?null:colossusVideoFrame(t-ACTOR_START);
+    if(s.intro&&c.reveal&&!viewer.revealed){
+     if(!safeLanding(p.dimension,PAST_INTRO.spawn))throw Error('La llegada necesita suelo seco.');
+     p.teleport(PAST_INTRO.spawn,{rotation:PAST_INTRO.rotation});p.setGameMode(GameMode.Adventure);p.clearVelocity();
+     const saved=read(p,PAST.filmKey);saved.location={...PAST_INTRO.spawn};saved.rotation={...PAST_INTRO.rotation};p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));
+     dryGround.set(p.id,{...PAST_INTRO.spawn});p.setDynamicProperty(dryKey,JSON.stringify(PAST_INTRO.spawn));lastSafe.set(p.id,{...PAST_INTRO.spawn});viewer.revealed=true;
+     audit('intro_reveal',p,{at:PAST_INTRO.spawn,time:t});
+    }
     if(recorded&&viewer.videoFrame!==recorded.index){
      if(viewer.videoFrame===undefined)p.onScreenDisplay.setTitle(COLOSSUS_VIDEO.packet,{subtitle:recorded.texture,fadeInDuration:0,stayDuration:450,fadeOutDuration:0});
      else p.onScreenDisplay.updateSubtitle(recorded.texture);
@@ -221,12 +234,12 @@ system.runInterval(()=>{
     }
     if(cut)p.camera.setFov({fov:c.fov});
     if(flash){fog(p,c.memory,true);wind.update(p,stormActive(p,s))}
-    if(cut||flash||system.currentTick%4===0)p.teleport(cameraAnchor(c));
+    if(!viewer.revealed&&(cut||flash||system.currentTick%4===0))p.teleport(cameraAnchor(c));
     p.camera.setCamera('warland:past_film',{location:v(smooth?next.position:c.position),facingLocation:v(smooth?next.target:c.target),...(smooth?{easeOptions:{easeTime:.05,easeType:EasingType.Linear}}:{})});
-    if(t>=PAST.duration-1&&!s.fading)p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:1,holdTime:.1,fadeOutTime:.6}});
+    if(!s.intro&&t>=duration-1&&!s.fading)p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:1,holdTime:.1,fadeOutTime:.6}});
    }catch(e){audit('viewer_error',viewer.p,{error:String(e)});stopPastFilm(viewer.p,'error')}
    if(t>=ACTOR_VANISH&&actor?.isValid){const at=actor.location;actor.remove();actor=null;try{dimension().spawnParticle('warland:past_departure',{...at,y:at.y+4})}catch{}}
-   if(t>=PAST.duration-1)s.fading=true;
+   if(!s.intro&&t>=duration-1)s.fading=true;
   }
  }
 
@@ -269,7 +282,7 @@ system.runInterval(()=>{
  if(!loaded)return;
  for(const p of world.getAllPlayers())try{
   if(!inPast(p)||!alive(p)||heart(p)||p.hasTag(PAST.filmTag)||pastArrivalActive(p)||busy.has(p.id))continue;
-  const at=p.location,probe=shoreProbe(p.dimension,at,p.getVelocity());
+  const at=p.location,probe=shoreProbe(p.dimension,at);
   if(probe.water){
    const saved=dryGround.get(p.id)??read(p,dryKey),fallback=offsetPoint(normalPast(p)?PAST.entrance:PAST.spawn,normalPast(p));
    const target=saved&&inPastBounds(saved)&&Math.abs(saved.x-at.x)<128&&safeLanding(p.dimension,saved)?saved:fallback;
@@ -289,7 +302,7 @@ system.runInterval(()=>{
   const scene=filmMember(p)?film:null;
   if(!alive(p)||pastArrivalActive(p)||!stormActive(p,scene))continue;
   let at={...p.location,y:p.location.y+2};
-  if(scene?.playing){const c=cameraAt((Date.now()-scene.start)/1000);if(c.memory)continue;at=v(c.position)}
+  if(scene?.playing){const c=filmFrame(scene,(Date.now()-scene.start)/1000);if(c.memory)continue;at=v(c.position)}
   const key=Math.floor(at.x/12)+':'+Math.floor(at.y/8)+':'+Math.floor(at.z/12);
   if(cells.has(key)||cells.size>=4)continue;cells.add(key);
   p.dimension.spawnParticle('warland:past_ash',{x:Math.floor(at.x/12)*12+6,y:at.y+3,z:Math.floor(at.z/12)*12+6});
