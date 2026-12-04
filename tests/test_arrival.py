@@ -22,19 +22,23 @@ class ArrivalTests(unittest.TestCase):
             texture = effect['description']['basic_render_parameters']['texture']
             self.assertTrue((RP / (texture + '.png')).is_file(), texture)
             c = effect['components']
-            total += c['minecraft:emitter_rate_instant']['num_particles'] * (2 if file.stem == 'arrival_lightning' else 1)
+            # Sparks live .85 s and re-emit every .6 s: at most two bursts overlap.
+            total += c['minecraft:emitter_rate_instant']['num_particles'] * (2 if file.stem in ('arrival_lightning','arrival_vortex_sparks') else 1)
             self.assertLessEqual(c['minecraft:particle_lifetime_expression']['max_lifetime'], 6)
             self.assertIn('minecraft:particle_motion_parametric', c)
             self.assertNotIn('minecraft:emitter_rate_steady', c)
-        self.assertLessEqual(total, 144, 'Includes the finite light vortex, no continuous spawning')
+        self.assertLessEqual(total, 512, 'Conservative peak per arrival, including overlapping spiral bursts')
 
-    def test_cloud_lightning_is_horizontal_and_clouds_have_a_clear_eye(self):
+    def test_sky_billboards_are_visible_and_spiral_is_local_to_cloud_emitter(self):
         bolt=json.loads((RP/'particles/arrival_lightning.json').read_text())['particle_effect']['components']
-        self.assertEqual(bolt['minecraft:particle_appearance_billboard']['facing_camera_mode'],'emitter_transform_xz')
+        self.assertEqual(bolt['minecraft:particle_appearance_billboard']['facing_camera_mode'],'lookat_xyz')
         for name in ('vortex','vortex_sparks'):
             effect=json.loads((RP/f'particles/arrival_{name}.json').read_text())['particle_effect']['components']
-            self.assertIn('variable.arrival_cloud_y',effect['minecraft:particle_motion_parametric']['relative_position'][1])
+            self.assertNotIn('variable.arrival_cloud_y',effect['minecraft:particle_motion_parametric']['relative_position'][1], 'Emitter is already at cloud height; do not add height twice')
             self.assertNotIn('minecraft:emitter_lifetime_looping',effect)
+        sparks=json.loads((RP/'particles/arrival_vortex_sparks.json').read_text())['particle_effect']['components']
+        self.assertLessEqual(sparks['minecraft:particle_lifetime_expression']['max_lifetime'],1)
+        self.assertIn('variable.arrival_phase',sparks['minecraft:particle_motion_parametric']['relative_position'][0])
         core=json.loads((RP/'particles/arrival_core.json').read_text())['particle_effect']['components']
         self.assertIn('variable.arrival_height',core['minecraft:particle_motion_parametric']['relative_position'][1])
 

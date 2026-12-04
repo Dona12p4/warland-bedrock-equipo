@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "name": "WARLAND · Creeper térmico · Sensor [Movil - copia]",
-    "description": "Prototipo térmico: grito, succión, explosión negra. Sin aparición natural. Percepción revisada; prototipo separado.",
+    "name": "WARLAND Â· Creeper tÃ©rmico Â· Sensor [Movil - copia]",
+    "description": "Prototipo tÃ©rmico: grito, succiÃ³n, explosiÃ³n negra. Sin apariciÃ³n natural. PercepciÃ³n revisada; prototipo separado.",
     "uuid": "4d2dc693-2383-5239-bba8-55fc1cf85532",
     "version": [
       0,
@@ -43,7 +43,7 @@
       "version": [
         0,
         7,
-        1
+        2
       ]
     },
     {

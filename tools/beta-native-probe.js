@@ -26,12 +26,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('new day zero missions',missionPacket({days:{}},'tomorrow')==='WL_QUEST|0/3');
   check('exact beta arrival text',ARRIVAL_TITLE.text==='WARLAND 3 BETA');
   const fresh=world.getDynamicProperty('warland:beta_fresh_start_v1')===true;
-  player=spawnSimulatedPlayer({dimension:d,x:10000.5,y:100,z:10000.5},fresh?'DanielGamerSC':'Beta usability probe',GameMode.Survival);await wait(35);
+  player=spawnSimulatedPlayer({dimension:d,x:10000.5,y:100,z:10000.5},fresh?'DanielGamerSC':'Beta usability probe',GameMode.Survival);
+  // The full first journey has its own native probe. This fixture isolates
+  // fresh economy, menu and legacy fallback arrival without playing two films.
+  player.setDynamicProperty('warland:first_journey_v1','complete');await wait(35);
   player.teleport({x:10000.5,y:100,z:10000.5},{dimension:d});
   const inv=player.getComponent('minecraft:inventory').container;
   const menus=[];for(let i=0;i<inv.size;i++){const item=inv.getItem(i);if(item?.typeId==='warland:administracion')menus.push(item);}
   check('one menu given automatically',menus.length===1,menus.length);
-  check('menu has player-facing name',menus[0]?.nameTag==='§6WARLAND',menus[0]?.nameTag);
+  check('menu has player-facing name',menus[0]?.nameTag==='Â§6WARLAND',menus[0]?.nameTag);
   inv.setItem(8,new ItemStack('minecraft:diamond',3));
   d.setBlockType({x:10002,y:100,z:10000},'minecraft:end_portal_frame');await wait(12);
   check('new nearby frame removed',d.getBlock({x:10002,y:100,z:10000}).typeId==='minecraft:air');
