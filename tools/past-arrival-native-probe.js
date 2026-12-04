@@ -59,11 +59,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   d.runCommand('fill 399 147 -832 403 149 -828 water');
   const dry={x:396.5,y:150,z:-830.5};await wait(20);
   check('fixture dry floor exists',d.getBlock({...dry,y:149}).typeId==='minecraft:stone',{type:d.getBlock({...dry,y:149}).typeId,liquid:d.getBlock({...dry,y:149}).isLiquid,safe:safeLanding(d,dry),probe:shoreProbe(d,dry)});
-  check('fixture water detected',shoreProbe(d,{x:400.5,y:150,z:-830.5}).water,{type:d.getBlock({x:400,y:149,z:-830}).typeId,probe:shoreProbe(d,{x:400.5,y:150,z:-830.5})});
+  check('fixture water detected',shoreProbe(d,{x:400.5,y:149.9,z:-830.5}).water,{type:d.getBlock({x:400,y:149,z:-830}).typeId,probe:shoreProbe(d,{x:400.5,y:149.9,z:-830.5})});
   p.teleport(dry);await wait(25);
   check('dry checkpoint saved',Math.abs(p.location.y-dry.y)<.2&&p.getDynamicProperty('warland:past_dry_ground_v1')!==undefined,{location:p.location,saved:p.getDynamicProperty('warland:past_dry_ground_v1'),probe:shoreProbe(d,p.location),loaded:pastDebug().loaded});
-  p.teleport({x:400.5,y:150,z:-830.5});await wait(6);
-  check('fall toward water returns to dry land',Math.hypot(p.location.x-dry.x,p.location.z-dry.z)<.15&&p.location.y>=149.9,p.location);
+  p.teleport({x:398.85,y:150,z:-830.5});await wait(6);
+  check('bank edge does not teleport before water contact',Math.abs(p.location.x-398.85)<.05,p.location);
+  p.teleport({x:400.5,y:153,z:-830.5});await wait(2);
+  check('fall above water remains free until contact',Math.abs(p.location.x-400.5)<.05&&p.location.y>150,p.location);
+  await wait(20);
+  check('water contact returns to dry land',Math.hypot(p.location.x-dry.x,p.location.z-dry.z)<.15&&p.location.y>=149.9,p.location);
   p.teleport({x:400.5,y:148,z:-830.5});await wait(6);
   check('submerged visitor returns to dry land',Math.hypot(p.location.x-dry.x,p.location.z-dry.z)<.15&&p.location.y>=149.9,p.location);
   d.runCommand('fill 399 151 -832 403 151 -828 stone');
@@ -73,7 +77,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('creative admin can edit underwater without shore bounce',Math.abs(p.location.x-400.5)<.2,p.location);p.setGameMode(GameMode.Adventure);
   p.teleport(PAST.spawn);await wait(10);
   q=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Arrival Companion',GameMode.Adventure);await wait(20);
-  check('movie starts from exploration',await startPastFilm(p));
+  check('movie starts from exploration',await startPastFilm(p,false,true));
   check('no arrival during movie',!pastArrivalActive(p)&&!startPastArrival(p));
   const guide=createPastGuide();check('gate hidden from film viewer',guide.emit(p)===false);
   check('gate still usable by companion',guide.emit(q)===true);

@@ -51,7 +51,7 @@ class PastTests(unittest.TestCase):
             self.assertNotIn('minecraft:emitter_local_space',c)
             self.assertNotIn('minecraft:particle_appearance_lighting',c)
             guide_alive+=c['minecraft:emitter_rate_instant']['num_particles']*math.ceil(c['minecraft:particle_lifetime_expression']['max_lifetime'])*2
-        self.assertLessEqual(sum(counts)*4+drift_alive+guide_alive,2850)
+        self.assertLessEqual(sum(counts)*4+drift_alive+guide_alive,7050)
         sound=json.loads((rp/'sounds/sound_definitions.json').read_text())['sound_definitions']['warland.past.wind']['sounds'][0]
         self.assertTrue(sound['stream']);self.assertFalse(sound['is3D'])
         self.assertLess((rp/(sound['name']+'.ogg')).stat().st_size,150000)

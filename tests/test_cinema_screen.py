@@ -2,6 +2,8 @@ import json,subprocess,struct,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 class CinemaScreenTests(unittest.TestCase):
+    def test_same_angle_glitch_and_immediate_reveal(self):
+        subprocess.run(['node','tests/past_intro.mjs'],cwd=ROOT,check=True,capture_output=True)
     def test_spanish_and_formatting_survive_pack_preparation(self):
         script=(ROOT/'packs/behavior_packs/WARLAND_BP/scripts/past.js').read_text(encoding='utf-8')
         hud=(ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json').read_text(encoding='utf-8')
