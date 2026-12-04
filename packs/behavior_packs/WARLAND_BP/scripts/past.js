@@ -22,6 +22,9 @@ let lobbyTransfer=null;
 export function registerPastLobbyTransfer(handler){lobbyTransfer=handler}
 const read=(p,k)=>{try{return JSON.parse(p.getDynamicProperty(k)??'null')}catch{return null}};
 const heart=p=>world.getDynamicProperty('warland:heart_overlay_v1')===true||!!p.getDynamicProperty('warland:heart_death_v1');
+// Authenticated gamertag only: display names and operator status do not grant WARLAND administration.
+const explorationMode=(p,mode=p.getGameMode())=>pastAdmin(p.name)&&Object.values(GameMode).includes(mode)?mode:GameMode.Adventure;
+const creativeEditor=p=>pastAdmin(p?.name)&&p.getGameMode()===GameMode.Creative&&!p.hasTag(PAST.filmTag)&&!pastArrivalActive(p)&&!heart(p);
 const alive=p=>p.isValid&&(p.getComponent('minecraft:health')?.currentValue??0)>0;
 const audit=(action,p,detail={})=>console.warn('[WARLAND_PAST] '+JSON.stringify({action,name:p?.name,tick:system.currentTick,...detail}));
 const dimension=()=>world.getDimension(PAST.dimension);
@@ -76,7 +79,7 @@ export async function enterPast(p,normal=false,skipArrival=false){
   const d=await region(normal);if(!alive(p)||heart(p))return false;
   saveOrigin(p);p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.4,fadeOutTime:.6}});
   await wait(4);if(!alive(p)||heart(p))return false;
-  p.teleport(offsetPoint(normal?PAST.entrance:PAST.spawn,normal),{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(GameMode.Adventure);
+  p.teleport(offsetPoint(normal?PAST.entrance:PAST.spawn,normal),{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(explorationMode(p));
   lastSafe.set(p.id,{...p.location});dryGround.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);fog(p,normal);music.update(p);
   wind.update(p,stormActive(p));guide.forget(p.id);
   notice(p,'Busca la luz blanca entre las ruinas. Al alcanzarla podrás volver al lobby.');audit('entered',p,{normal});return true;
@@ -91,7 +94,7 @@ function restoreFilm(p){
  if(saved.hidden?.length)p.onScreenDisplay.setHudVisibility(HudVisibility.Hide,saved.hidden);
  for(const sound of [PAST.sound,PAST_INTRO.sound])try{p.runCommand('stopsound @s '+sound)}catch{}
  if(!heart(p)){
-  if(inPast(p)){p.setGameMode(GameMode.Adventure);p.teleport(saved.location??PAST.spawn,{rotation:saved.rotation??{x:0,y:-90}});fog(p,normalPast(p));music.update(p)}
+  if(inPast(p)){p.setGameMode(explorationMode(p,saved.mode??read(p,PAST.returnKey)?.mode));p.teleport(saved.location??PAST.spawn,{rotation:saved.rotation??{x:0,y:-90}});fog(p,normalPast(p));music.update(p)}
   p.onScreenDisplay.setTitle(' ',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
  }
  p.removeTag(PAST.filmTag);
@@ -113,7 +116,7 @@ export function stopPastFilm(p,reason='cancelled'){
  wind.update(p,stormActive(p));audit('cinema_stopped',p,{reason});releaseRegions();
 }
 function attachViewer(s,p,firstEntry){
- const saved={firstEntry,location:{...p.location},rotation:p.getRotation(),hidden:p.onScreenDisplay.getHiddenHudElements(),permissions:permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};
+ const saved={firstEntry,mode:p.getGameMode(),location:{...p.location},rotation:p.getRotation(),hidden:p.onScreenDisplay.getHiddenHudElements(),permissions:permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};
  p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));p.addTag(PAST.filmTag);s.viewers.set(p.id,{p,firstEntry});
  wind.stop(p);guide.forget(p.id);
  permissions.forEach(c=>p.inputPermissions.setPermissionCategory(c,false));p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
@@ -179,10 +182,10 @@ export async function startPastFilm(p,firstEntry=false,archive=false){
 }
 export const pastDebug=()=>({loaded,regions:[...regions],film:film&&{player:film.p.name,intro:film.intro,duration:filmDuration(film),flashes:film.flashes,viewers:[...film.viewers.values()].map(v=>v.p.name),revealed:[...film.viewers.values()].filter(v=>v.revealed).map(v=>v.p.name),presentation:'native',playing:film.playing,elapsed:film.playing?(Date.now()-film.start)/1000:0},visitors:world.getAllPlayers().filter(inPast).map(p=>({name:p.name,normal:normalPast(p),position:p.location,mode:p.getGameMode()}))});
 
-// Interactions are blocked by dimension, including admins in Creative. No
-// global rules change, and no items are removed from the player's inventory.
-for(const name of ['playerBreakBlock','playerPlaceBlock','playerInteractWithBlock','playerInteractWithEntity'])world.beforeEvents[name]?.subscribe(e=>{if(inPast(e.player))e.cancel=true});
-world.beforeEvents.itemUse.subscribe(e=>{if(inPast(e.source))e.cancel=true});
+// Visitors retain a protected adventure. Only authenticated admins in Creative
+// can edit; film/arrival/death retain ownership and no inventory is rewritten.
+for(const name of ['playerBreakBlock','playerPlaceBlock','playerInteractWithBlock','playerInteractWithEntity'])world.beforeEvents[name]?.subscribe(e=>{if(inPast(e.player)&&!creativeEditor(e.player))e.cancel=true});
+world.beforeEvents.itemUse.subscribe(e=>{if(inPast(e.source)&&!creativeEditor(e.source))e.cancel=true});
 world.beforeEvents.explosion.subscribe(e=>{if(e.dimension.id===PAST.dimension)e.cancel=true});
 world.beforeEvents.entityHurt.subscribe(e=>{if(inPast(e.hurtEntity)||inPast(e.damageSource.damagingEntity))e.cancel=true});
 // The historical containers have no loot. Keep picking up a player's own
@@ -193,7 +196,7 @@ world.afterEvents.entitySpawn.subscribe(({entity:e})=>{
 world.afterEvents.playerSpawn.subscribe(({player:p})=>system.runTimeout(()=>{
  if(!p.isValid)return;
  if(p.getDynamicProperty(PAST.filmKey)&&!filmMember(p))restoreFilm(p);
- if(inPast(p)&&!filmMember(p)){region(normalPast(p)).catch(e=>audit('load_error',p,{error:String(e)}));fog(p,normalPast(p));if(!heart(p))p.setGameMode(GameMode.Adventure)}
+ if(inPast(p)&&!filmMember(p)){region(normalPast(p)).catch(e=>audit('load_error',p,{error:String(e)}));fog(p,normalPast(p));if(!heart(p)&&!pastAdmin(p.name))p.setGameMode(GameMode.Adventure)}
 },10));
 world.afterEvents.playerDimensionChange.subscribe(({player:p})=>system.runTimeout(()=>{
  if(!p.isValid)return;
@@ -257,9 +260,9 @@ system.runInterval(()=>{
   }
   if(!p.hasTag(PAST.filmTag)&&!pastArrivalActive(p)&&!heart(p)){
    if(p.getDynamicProperty(PAST.filmKey))restoreFilm(p);
-   if(p.getGameMode()!==GameMode.Adventure)p.setGameMode(GameMode.Adventure);
-   if(!inPastBounds(p.location))p.teleport(lastSafe.get(p.id)??offsetPoint(normalPast(p)?PAST.entrance:PAST.spawn,normalPast(p)));
-   else if(p.id===probePlayer&&!busy.has(p.id)){
+   if(!pastAdmin(p.name)&&p.getGameMode()!==GameMode.Adventure)p.setGameMode(GameMode.Adventure);
+   if(!creativeEditor(p)&&!inPastBounds(p.location))p.teleport(lastSafe.get(p.id)??offsetPoint(normalPast(p)?PAST.entrance:PAST.spawn,normalPast(p)));
+   else if(!creativeEditor(p)&&p.id===probePlayer&&!busy.has(p.id)){
     const at=p.location,prev=travel.get(p.id),moved=!prev||Math.hypot(at.x-prev.x,at.z-prev.z)>1.5||Math.abs(at.y-prev.y)>.8;
     if(moved||!prev.checked){
      const check=escapeProbe(p.dimension,at,160);
@@ -277,7 +280,7 @@ system.runInterval(()=>{
 system.runInterval(()=>{
  if(!loaded)return;
  for(const p of world.getAllPlayers())try{
-  if(!inPast(p)||!alive(p)||heart(p)||p.hasTag(PAST.filmTag)||pastArrivalActive(p)||busy.has(p.id))continue;
+  if(!inPast(p)||!alive(p)||heart(p)||p.hasTag(PAST.filmTag)||pastArrivalActive(p)||busy.has(p.id)||creativeEditor(p))continue;
   const at=p.location,probe=shoreProbe(p.dimension,at);
   if(probe.water){
    const saved=dryGround.get(p.id)??read(p,dryKey),fallback=offsetPoint(normalPast(p)?PAST.entrance:PAST.spawn,normalPast(p));

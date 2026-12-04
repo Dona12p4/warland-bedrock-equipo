@@ -61,11 +61,20 @@ const a=new Player('DanielGamerSC'),b=new Player('visitor');players.push(a,b);
 // Two simultaneous entrants must share one reservation, not remove one another's chunks.
 assert.deepEqual(await pump(Promise.all([api.enterPast(a),api.enterPast(b)])),[true,true]);
 assert.equal(commands.filter(c=>c.startsWith('tickingarea add')).length,1);
-assert.equal(a.mode,'adventure');assert.equal(a.dimension.id,policy.PAST.dimension);
+assert.equal(a.mode,'creative');assert.equal(a.dimension.id,policy.PAST.dimension);
 for(const name of ['playerBreakBlock','playerPlaceBlock','playerInteractWithBlock','playerInteractWithEntity']){
- const blocked={player:a,cancel:false};before[name].callbacks.forEach(f=>f(blocked));assert(blocked.cancel,name);
+ const blocked={player:b,cancel:false};before[name].callbacks.forEach(f=>f(blocked));assert(blocked.cancel,name);
+ const editing={player:a,cancel:false};before[name].callbacks.forEach(f=>f(editing));assert(!editing.cancel,'admin creative '+name);
  const outside={player:new Player('outside'),cancel:false};before[name].callbacks.forEach(f=>f(outside));assert(!outside.cancel,name);
 }
+const patrol=intervals.find(x=>x.t===20).f;
+for(const mode of ['creative','survival','adventure','spectator']){a.setGameMode(mode);for(let i=0;i<4;i++)patrol();assert.equal(a.mode,mode,'admin mode overwritten');}
+a.setGameMode('creative');a.location={x:450,y:205,z:-790};patrol();assert.equal(a.location.x,450,'creative admin snapped to trail');
+a.location={...policy.PAST.spawn};
+b.setGameMode('creative');b.nameTag='DanielGamerSC';patrol();assert.equal(b.mode,'adventure','nameTag impersonation became admin');
+const useAdmin={source:a,cancel:false};before.itemUse.callbacks.forEach(f=>f(useAdmin));assert(!useAdmin.cancel,'creative admin item use');
+const useVisitor={source:b,cancel:false};before.itemUse.callbacks.forEach(f=>f(useVisitor));assert(useVisitor.cancel,'visitor item use lost protection');
+for(const f of after.playerSpawn.callbacks)f({player:a});for(const f of timeouts.splice(0))f();assert.equal(a.mode,'creative','reconnect lost admin mode');
 assert.equal(await pump(api.enterPast(b,true)),false,'regular player entered intact preview');
 assert.equal(await pump(api.exitPast(a)),true);assert.equal(a.mode,'creative');assert.equal(a.location.x,10);
 assert.equal(api.pastDebug().regions.length,1,'remaining visitor lost loaded region');
@@ -73,7 +82,7 @@ assert.equal(await pump(api.exitPast(b)),true);assert.equal(api.pastDebug().regi
 a.enabled.set('camera',false);assert.equal(await pump(api.enterPast(a)),false);a.enabled.set('camera',true);
 a.addTag('warland_lobby_cinematic');assert.equal(await pump(api.enterPast(a)),false);a.removeTag('warland_lobby_cinematic');
 assert.equal(await pump(api.startPastFilm(a,false,true)),true);assert.equal(a.mode,'spectator');assert(!a.enabled.get('movement'));
-api.stopPastFilm(a);assert.equal(a.mode,'adventure');assert(a.enabled.get('movement'));assert(!a.hasTag(policy.PAST.filmTag));assert.equal(actors.filter(e=>e.isValid).length,0);
+api.stopPastFilm(a);assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));assert(!a.hasTag(policy.PAST.filmTag));assert.equal(actors.filter(e=>e.isValid).length,0);
 await pump(api.startPastFilm(a,false,true));props.set('warland:heart_overlay_v1',true);api.stopPastFilm(a,'heart');
 assert(a.getDynamicProperty(policy.PAST.filmKey),'recovery record must survive a higher priority death overlay');
 a.dimension=dims.get('minecraft:overworld');props.set('warland:heart_overlay_v1',false);
@@ -111,13 +120,13 @@ runtimeClock=filmStart+policy.ACTOR_DESPAWN*1000+.01;filmTick();assert.equal(act
 function liveClock(e){return e.getProperty('warland:performance_time')}
 assert(!effects.some(e=>e[0]==='warland:past_departure'),'Do not duplicate the client animation departure cloud on the server');
 runtimeClock=filmStart+policy.PAST.duration*1000+1;filmTick();
-assert.equal(a.mode,'adventure');assert(a.enabled.get('movement'));
+assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));
 assert(!a.hasTag(policy.PAST.filmTag));assert.equal(api.pastDebug().film,null);
 assert.equal(a.sounds.filter(s=>s.id==='warland.past.ambient').length,soundtrackCount,'film completion restarted ambient');
 assert(a.getDynamicProperty('warland:past_music_v1'),'film completion stopped exploring soundtrack');
 await pump(api.exitPast(a));assert(!a.getDynamicProperty('warland:past_music_v1'),'ambient survived leaving dimension');
 // Recovery never records the trapped location again after teleporting.
-await pump(api.enterPast(a));const entrance={...a.location};
+await pump(api.enterPast(a));a.setGameMode('adventure');const entrance={...a.location};
 const walkDimension=dims.get(policy.PAST.dimension),oldBlocks=walkDimension.getBlock;
 walkDimension.getBlock=flat.getBlock;a.location={x:300.5,y:64,z:-780.5};
 for(let i=0;i<3;i++){system.currentTick+=20;intervals.find(x=>x.t===20).f();}
@@ -141,7 +150,7 @@ console.log('PASS: palm lighting, cancellation cleanup and occupied-cell preserv
 await pump(api.exitPast(a));
 const beforeParticles=a.particles.length;
 assert(await pump(defaultEntry(a)));
-assert(!arrival.pastArrivalActive(a));assert.equal(a.mode,'adventure');
+assert(!arrival.pastArrivalActive(a));assert.equal(a.mode,'creative');
 assert(a.enabled.get('movement')&&a.enabled.get('camera'));
 assert(Math.hypot(a.location.x-api.PAST_GUIDE.at.x,a.location.z-api.PAST_GUIDE.at.z)>100);
 assert(!a.particles.slice(beforeParticles).some(e=>e[0].startsWith('warland:past_arrival')));

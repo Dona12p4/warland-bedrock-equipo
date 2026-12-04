@@ -50,7 +50,7 @@
   "systems": [
     {
       "name": "El Pasado",
-      "summary": "Completo 0.7.8 instalado con paridad en oficial y servidor: exploras a pie, buscas la guía blanca y al cruzarla llegas al lobby. Plano lateral del Coloso con reloj de actuación corregido; tormenta de ceniza densa y rápida. La llegada del lobby conserva la espiral con vista distante a mitad del descenso. Cama, inventario y progreso conservados.",
+      "summary": "Completo 0.8.7 instalado en el mundo normal WARLAND 3 BETA. Primera aventura, ruinas, guía blanca y Coloso 3D nativo conservados. DanielGamerSC y Hatsudemiku pueden elegir creativo, construir y volar; la película restaura su modo anterior. Visitantes en Aventura con protecciones. El servidor sigue en 0.7.8, sin paridad con la beta local.",
       "patterns": [
         "*past-*",
         "*past_*",
