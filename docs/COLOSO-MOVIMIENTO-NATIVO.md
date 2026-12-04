@@ -1,5 +1,16 @@
 # Coloso: actuación nativa aprobada
 
+## Corrección de reproducción 0.8.8 (preparada)
+
+El usuario comprobó 0.8.6 en el mundo normal y comunicó que la cámara mejoró pero el actor no se animó. Las pruebas BDS anteriores verificaban el servidor; no demostraban que el cliente renderizara el movimiento. No hay registro reciente de errores de cliente: el guardado de ContentLog estaba desactivado. La causa interna exacta no se ha confirmado y no se tomó control visual de Minecraft.
+
+La corrección retira el controlador intermedio y enlaza `performance` directamente desde `scripts.animate`, condicionado por la propiedad sincronizada. `anim_time_update` calcula el avance con `query.anim_time + query.delta_time`, lo acota al reloj del servidor y devuelve explícitamente el resultado. La variable compartida con la visibilidad se actualiza desde ese mismo clip, sin depender de `pre_animation`. `should_update_bones_and_effects_offscreen` mantiene los huesos y efectos activos durante la cámara libre. No se alteran las poses, curvas de dedos, cámara, partículas ni tiempos del TP.
+
+Referencias oficiales: [anim_time_update](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/actor_animation.v1.8.0?view=minecraft-bedrock-stable), [scripts y actualización fuera de pantalla](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/visualreference/actor_resource_definition.v1.10.0?view=minecraft-bedrock-stable), [retorno de expresiones Molang](https://learn.microsoft.com/en-us/minecraft/creator/documents/molang/syntax-guide?view=minecraft-bedrock-stable). Las pruebas ejecutan la expresión del clip a24/30/60/120FPS simulados sin ejecutar un script previo; esto tampoco equivale a renderizar en Minecraft.
+
+Se conserva la actualización administrativa 0.8.7. Informes de esta corrección en `outputs/coloso-playback-fix/`. El motor y los recursos deben comprobarse en el cliente antes de afirmar que la inmovilidad observada quedó resuelta.
+
+
 El apartado «Movimiento aislado» aprobado por el usuario es la referencia de esta revisión. Se incorpora al complemento completo 0.8.6. Sustituye la toma dibujada con fotogramas del HUD de 0.8.4 por el actor tridimensional; incorpora también la máquina de garra y el audio del corazón de 0.8.5; conserva el recorrido, protección de las orillas, primera aventura, multijugador y textos de esa versión.
 
 ## Correspondencia con la película

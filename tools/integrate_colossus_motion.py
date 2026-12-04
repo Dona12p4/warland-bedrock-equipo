@@ -1,4 +1,6 @@
-"""Install the approved isolated movement into SOURCE packs, never a world."""
+"""Historical 0.8.6 SOURCE migration, never a world. Do not reapply after 0.8.8.
+The current client playback fix lives in the source RP and supersedes this clock.
+"""
 from pathlib import Path
 import copy, json, re
 
