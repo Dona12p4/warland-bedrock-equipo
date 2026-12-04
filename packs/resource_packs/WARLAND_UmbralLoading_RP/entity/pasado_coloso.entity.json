@@ -15,19 +15,24 @@
       "animations": {
         "idle": "animation.warland.pasado.idle",
         "performance": "animation.warland.pasado.performance",
-        "orb_hidden": "animation.warland.pasado.orb_hidden",
-        "scene": "controller.animation.warland.pasado.scene"
+        "orb_hidden": "animation.warland.pasado.orb_hidden"
       },
       "scripts": {
         "animate": [
-          "scene"
+          {
+            "idle": "!query.property('warland:performance')"
+          },
+          {
+            "orb_hidden": "!query.property('warland:performance')"
+          },
+          {
+            "performance": "query.property('warland:performance')"
+          }
         ],
         "initialize": [
           "variable.wl_colossus_time = 0.0;"
         ],
-        "pre_animation": [
-          "variable.wl_colossus_time = query.property('warland:performance') ? math.clamp(variable.wl_colossus_time + query.delta_time, query.property('warland:performance_time'), math.min(18.933333333, query.property('warland:performance_time') + 0.05)) : 0.0;"
-        ]
+        "should_update_bones_and_effects_offscreen": "1.0"
       },
       "render_controllers": [
         "controller.render.warland.pasado_coloso"
@@ -35,7 +40,8 @@
       "particle_effects": {
         "power": "warland:past_power",
         "departure": "warland:past_departure_piece"
-      }
+      },
+      "min_engine_version": "1.26.0"
     }
   }
 }

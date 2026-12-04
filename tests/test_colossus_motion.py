@@ -12,7 +12,8 @@ class ColossusMotionTests(unittest.TestCase):
         expected={k:v for k,v in reference['bones'].items() if k!='root'}
         self.assertEqual(clip['bones'],expected)
         self.assertEqual(clip['animation_length'],568/30)
-        self.assertEqual(clip['anim_time_update'],'variable.wl_colossus_time')
+        self.assertIn('query.anim_time + query.delta_time',clip['anim_time_update'])
+        self.assertTrue(clip['anim_time_update'].endswith('return variable.wl_colossus_time;'))
         events=clip['particle_effects']['14.533333333'];self.assertEqual(len(events),10)
         self.assertTrue(all(not e['bind_to_actor'] for e in events))
         geometry=read(RP/'models/entity/pasado_coloso.geo.json')['minecraft:geometry'][0]

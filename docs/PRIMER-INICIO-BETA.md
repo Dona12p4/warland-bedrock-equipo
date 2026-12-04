@@ -34,7 +34,7 @@ La exploración comprueba el contacto de los pies y el cuerpo con agua cada2tick
 
 Instalado en el mundo normal con respaldo y verificación de archivos; ver ESTADO.md. La revisión visual y la medición en celular siguen pendientes.
 
-## Glitch y aparición en el mismo lugar (0.8.8)
+## Glitch y aparición en el mismo lugar (0.8.9)
 
 La película dura28,9s más su carga previa: a27,5s comienza un glitch de0,45s con dos destellos del mundo intacto; a28s aparece el jugador real y a28,9s recupera el control. Las dos versiones conservan X/Z, orientación, encuadre y FOV durante el glitch; solo cambia el decorado a la altura de su copia. No vuelve a la entrada de la ciudad para repetir las otras tomas.
 

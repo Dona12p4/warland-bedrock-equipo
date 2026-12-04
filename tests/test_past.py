@@ -63,12 +63,13 @@ class PastTests(unittest.TestCase):
         clock=actor['minecraft:entity']['description']['properties']['warland:performance_time']
         self.assertTrue(clock['client_sync']);self.assertIsInstance(clock['default'],float)
         client=json.loads((rp/'entity/pasado_coloso.entity.json').read_text())['minecraft:client_entity']['description']
-        self.assertEqual(client['scripts']['animate'],['scene'])
-        ctrl=json.loads((rp/'animation_controllers/pasado_coloso.json').read_text())['animation_controllers'][client['animations']['scene']]
-        self.assertEqual(ctrl['states']['waiting']['animations'],['idle','orb_hidden'])
-        self.assertEqual(ctrl['states']['acting']['animations'],['performance'])
+        bindings={k:v for entry in client['scripts']['animate'] for k,v in entry.items()}
+        self.assertEqual(bindings['performance'],"query.property('warland:performance')")
+        self.assertEqual(bindings['idle'],"!query.property('warland:performance')")
+        self.assertEqual(bindings['orb_hidden'],bindings['idle'])
         clip=json.loads((rp/'animations/pasado_coloso.animation.json').read_text())['animations'][client['animations']['performance']]
-        self.assertEqual(clip['anim_time_update'],'variable.wl_colossus_time')
+        self.assertIn('query.anim_time + query.delta_time',clip['anim_time_update'])
+        self.assertTrue(clip['anim_time_update'].endswith('return variable.wl_colossus_time;'))
         # Real source poses, not merely the existence of an animation name.
         arm=clip['bones']['right_upper_arm']['rotation']
         self.assertGreater(abs(arm['8.0'][0]-arm['0.0'][0]),35)
