@@ -91,9 +91,9 @@ function join(p) {
     if (isAdmin(p)) {
         p.commandPermissionLevel = CommandPermissionLevel.Admin;
         if (!r.adminInitialized) {
-            p.setGameMode(GameMode.Creative);
+            if(world.getDynamicProperty('warland:beta_fresh_start_v1')!==true)p.setGameMode(GameMode.Creative);
             r.adminInitialized = true;
-            message(p, "Primera entrada: creativo. Después se guarda tu modo.");
+            if(world.getDynamicProperty('warland:beta_fresh_start_v1')!==true)message(p, "Primera entrada: creativo. Después se guarda tu modo.");
         }
     }
     persistPlayer(r);

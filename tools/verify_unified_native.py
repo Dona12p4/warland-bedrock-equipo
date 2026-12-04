@@ -14,7 +14,7 @@ def processes():
         "@(Get-CimInstance Win32_Process -Filter \"Name = 'bedrock_server.exe'\" | Select-Object ProcessId,ExecutablePath) | ConvertTo-Json -Compress"],text=True).strip()
     value=json.loads(raw or '[]');return value if isinstance(value,list) else [value]
 
-def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False):
+def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False,closed_world=None):
     candidate=candidate.resolve();source=source.resolve();out=out.resolve()
     if out.exists():raise RuntimeError('Use a fresh isolated output')
     before=processes()
@@ -33,13 +33,14 @@ def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False
     world=server/'worlds/WARLAND_LAB';world.mkdir(parents=True)
     template=source/'worlds/WARLAND_LAB/level.dat'
     shutil.copy2(template,world/'level.dat')
-    if past_world:
-        past_world=past_world.resolve()
+    stage_world=past_world or closed_world
+    if stage_world:
+        stage_world=stage_world.resolve()
         # Only a disposable preparation stage, never an active client world.
-        if not (past_world/'.warland-past-stage').is_file():raise RuntimeError('Past input must be a closed preparation stage')
-        if any(str(past_world).lower().startswith(str(Path(p.get('ExecutablePath') or '').parent).lower()) for p in before):raise RuntimeError('Past stage is in a running server')
-        shutil.copytree(past_world/'db',world/'db')
-        shutil.copy2(past_world/'level.dat',world/'level.dat')
+        if not (stage_world/'.warland-past-stage').is_file():raise RuntimeError('Input must be a closed preparation stage')
+        if any(str(stage_world).lower().startswith(str(Path(p.get('ExecutablePath') or '').parent).lower()) for p in before):raise RuntimeError('Stage is in a running server')
+        shutil.copytree(stage_world/'db',world/'db')
+        shutil.copy2(stage_world/'level.dat',world/'level.dat')
     (world/'levelname.txt').write_text('WARLAND complete smoke - disposable')
     for kind,name in [('behavior','WARLAND_BP'),('resource','WARLAND_RP')]:
         shutil.copytree(candidate/name,world/f'{kind}_packs'/name)
@@ -118,7 +119,7 @@ system.runTimeout(()=>{
         'result':result,'errors':errors,'exitCode':proc.returncode,'quitCorrectly':'Quit correctly' in log,
         'existingServersPreserved':preserved,'existingServers':before,'serverVersion':version,
         'settingsTemplateSha256':hashlib.sha256(template.read_bytes()).hexdigest(),
-        'worldDatabaseCopied':bool(past_world),'closedPastStage':str(past_world) if past_world else None,'officialModified':False,'clientVisualVerified':False,'realWorldMigrationVerified':False}
+        'worldDatabaseCopied':bool(stage_world),'closedPastStage':str(stage_world) if stage_world else None,'officialModified':False,'clientVisualVerified':False,'realWorldMigrationVerified':False}
     (out/'native.log').write_text(log,encoding='utf-8');write(out/'native.json',report)
     print(json.dumps({'passed':report['passed'],'checks':len((result or {}).get('checks',[])), 'betaResult':beta_result, 'biomesResult':biomes_result,'pastArrivalChecks':len((past_result or {}).get('checks',[])),'pastArrivalError':(past_result or {}).get('error'),'errors':errors,'resultError':(result or {}).get('error'),'existingServersPreserved':preserved,'report':str(out/'native.json')}))
     if not report['passed']:raise RuntimeError('Native complete-addon check failed')
@@ -128,4 +129,5 @@ if __name__=='__main__':
     p.add_argument('--biomes-probe',action='store_true')
     p.add_argument('--past-world',type=Path)
     p.add_argument('--beta-probe',action='store_true')
-    a=p.parse_args();run(a.candidate,a.source_server,a.out,a.biomes_probe,a.past_world,a.beta_probe)
+    p.add_argument('--closed-world',type=Path)
+    a=p.parse_args();run(a.candidate,a.source_server,a.out,a.biomes_probe,a.past_world,a.beta_probe,a.closed_world)

@@ -8,7 +8,7 @@ const pending=new Map(),sneaking=new Map(),forms=new Set(),visits=new Set();let 
 const admin=p=>['danielgamersc','hatsudemiku'].includes(p.name.toLowerCase());
 function audit(action,p,extra={}){console.warn('[WARLAND_LOBBY] '+JSON.stringify({action,gamertag:p?.name,displayName:p?.nameTag,at:new Date().toISOString(),dimension:p?.dimension.id,position:p?.location,...extra}));}
 export function arrive(p,initialSpawn){
- const choice=firstArrivalDecision(p,initialSpawn,cfg);
+ const choice=firstArrivalDecision(p,initialSpawn,{...cfg,freshStart:world.getDynamicProperty('warland:beta_fresh_start_v1')===true});
  if(choice==='keep')return choice;
  if(choice==='existing'){p.setDynamicProperty(ARRIVED,true);return choice;}
  if(pending.has(p.id))return 'pending';

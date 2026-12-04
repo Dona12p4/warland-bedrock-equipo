@@ -4,6 +4,7 @@ export function insideLight(position,dimensionId,cfg){
 }
 export function firstArrivalDecision(player,initialSpawn,cfg){
  if(!initialSpawn||player.getDynamicProperty(ARRIVED)===true)return 'keep';
+ if(cfg.freshStart===true)return 'arrive';
  if(cfg.existingPlayerIds.includes(player.id)||cfg.existingPlayerNames.includes(player.name.toLowerCase()))return 'existing';
  return 'arrive';
 }
