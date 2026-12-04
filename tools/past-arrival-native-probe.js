@@ -2,7 +2,7 @@
 import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {PAST,ACTOR_START,ACTOR_VANISH,cameraAt} from './components/warland_bp/past-policy.js';
-import {enterPast,exitPast,startPastFilm,stopPastFilm} from './components/warland_bp/past.js';
+import {enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug} from './components/warland_bp/past.js';
 import {pastArrivalActive,pastArrivalDebug,startPastArrival,stopPastArrival} from './components/warland_bp/past-arrival.js';
 import {PAST_ARRIVAL,pastArrivalFrame} from './components/warland_bp/past-arrival-policy.js';
 import {createPastGuide,PAST_GUIDE} from './components/warland_bp/past-environment.js';
@@ -36,6 +36,21 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('inventory retained',inventory.getItem(8)?.amount===3&&inventory.getItem(8)?.typeId==='minecraft:diamond');
   check('personal spawn retained',JSON.stringify(p.getSpawnPoint())===JSON.stringify(spawn));
   check('arrival recovery record cleared',!p.getDynamicProperty(PAST_ARRIVAL.key));
+  // Disposable terrain only: dry landing, open water and a bridge over it.
+  d.runCommand('fill 415 146 -872 423 153 -868 air');
+  d.runCommand('fill 415 146 -872 423 146 -868 stone');
+  d.runCommand('fill 415 147 -872 418 149 -868 stone');
+  d.runCommand('fill 419 147 -872 423 149 -868 water');
+  const dry={x:416.5,y:150,z:-870.5};p.teleport(dry);await wait(25);
+  check('dry checkpoint saved',p.getDynamicProperty('warland:past_dry_ground_v1')!==undefined,p.location);
+  p.teleport({x:420.5,y:150,z:-870.5});await wait(6);
+  check('fall toward water returns to dry land',Math.hypot(p.location.x-dry.x,p.location.z-dry.z)<.15&&p.location.y>=149.9,p.location);
+  p.teleport({x:420.5,y:148,z:-870.5});await wait(6);
+  check('submerged visitor returns to dry land',Math.hypot(p.location.x-dry.x,p.location.z-dry.z)<.15&&p.location.y>=149.9,p.location);
+  d.runCommand('fill 419 151 -872 423 151 -868 stone');
+  p.teleport({x:421.5,y:152,z:-870.5});await wait(12);
+  check('bridge over water remains usable',Math.abs(p.location.x-421.5)<.15&&Math.abs(p.location.y-152)<.15,p.location);
+  p.teleport(PAST.spawn);await wait(10);
   q=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Arrival Companion',GameMode.Adventure);await wait(20);
   check('movie starts from exploration',await startPastFilm(p));
   check('no arrival during movie',!pastArrivalActive(p)&&!startPastArrival(p));
@@ -55,9 +70,13 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   await wait(Math.ceil((ACTOR_START+2)*20));
   const clockStart=colossus.getProperty('warland:performance_time');
   check('performance starts at the actor shot',colossus.getProperty('warland:performance')&&clockStart>0&&clockStart<5,{clockStart});
+  const recordedStart=pastDebug().film.recordedFrames.find(v=>v.name===p.name)?.index;
+  check('recorded shot starts on the performance clock',Number.isInteger(recordedStart)&&Math.abs(recordedStart-clockStart*20)<4,{recordedStart,clockStart});
   await wait(120);
   const clockHand=colossus.getProperty('warland:performance_time');
   check('performance clock advances through hand gesture',clockHand>7&&clockHand<12&&clockHand-clockStart>5,{clockStart,clockHand});
+  const recordedHand=pastDebug().film.recordedFrames.find(v=>v.name===p.name)?.index;
+  check('recorded hand gesture advances without accumulating delay',recordedHand>recordedStart&&Math.abs(recordedHand-clockHand*20)<4,{recordedHand,clockHand});
   stopPastFilm(p);check('guide returns after film',guide.emit(p)===true);
   check('exit restores original dimension',await exitPast(p)&&p.dimension.id===od.id);
   check('exit restores original mode',p.getGameMode()===GameMode.Creative);

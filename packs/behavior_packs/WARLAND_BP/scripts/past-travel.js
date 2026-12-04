@@ -25,5 +25,5 @@ export function escapeProbe(d,p,budget=256){
  }catch{return {trapped:false,known:false,reads}}
 }
 export function safeLanding(d,p){
- try{const b=d.getBlock({x:Math.floor(p.x),y:Math.floor(p.y),z:Math.floor(p.z)}),h=d.getBlock({x:Math.floor(p.x),y:Math.floor(p.y)+1,z:Math.floor(p.z)});return open(b)&&open(h)}catch{return false}
+ try{const b=d.getBlock({x:Math.floor(p.x),y:Math.floor(p.y),z:Math.floor(p.z)}),h=d.getBlock({x:Math.floor(p.x),y:Math.floor(p.y)+1,z:Math.floor(p.z)});const floor=d.getBlock({x:Math.floor(p.x),y:Math.floor(p.y)-1,z:Math.floor(p.z)});return !!b&&!!h&&!!floor&&open(b)&&open(h)&&!b.isLiquid&&!h.isLiquid&&!b.isWaterlogged&&!open(floor)&&!FLOOR_BAD.test(floor.typeId)}catch{return false}
 }

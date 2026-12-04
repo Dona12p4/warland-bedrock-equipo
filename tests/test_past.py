@@ -41,7 +41,7 @@ class PastTests(unittest.TestCase):
             counts.append(c['minecraft:emitter_rate_instant']['num_particles']*math.ceil(c['minecraft:particle_lifetime_expression']['max_lifetime']*4))
             self.assertIn('-6.5',str(c['minecraft:particle_initial_speed'][1]))
             billboard=c['minecraft:particle_appearance_billboard']
-            self.assertEqual(billboard['facing_camera_mode'],'lookat_direction')
+            self.assertEqual(billboard['facing_camera_mode'],'direction_y')
             self.assertEqual(billboard['direction']['mode'],'derive_from_velocity')
         drift=json.loads((rp/'particles/past_drift.json').read_text())['particle_effect']['components']
         drift_alive=drift['minecraft:emitter_rate_instant']['num_particles']*math.ceil(drift['minecraft:particle_lifetime_expression']['max_lifetime']/3)*4

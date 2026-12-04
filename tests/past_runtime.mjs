@@ -33,7 +33,7 @@ class Player{
  this.inputPermissions={isPermissionCategoryEnabled:c=>this.enabled.get(c),setPermissionCategory:(c,v)=>this.enabled.set(c,v)};
  this.views=[];this.sounds=[];this.particles=[];
  this.camera={fade(){},clear(){},resetFov(){},setCamera:(preset,options)=>this.views.push({preset,...options}),setFov(){}};
- this.onScreenDisplay={setTitle(){},setActionBar(){},getHiddenHudElements:()=>[],setHudVisibility(){}};
+ this.onScreenDisplay={setTitle(){},updateSubtitle(){},setActionBar(){},getHiddenHudElements:()=>[],setHudVisibility(){}};
  }
  getDynamicProperty(k){return this.properties.get(k)} setDynamicProperty(k,v){this.properties.set(k,v)}
  hasTag(t){return this.tags.has(t)} addTag(t){this.tags.add(t)} removeTag(t){this.tags.delete(t)}
@@ -48,7 +48,7 @@ const arrivalCtx=vm.createContext({...ctx,system:{...system,get currentTick(){re
 for(const name of ['past-arrival-policy.js','past-arrival.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),arrivalCtx);
 const arrival=vm.runInContext('({PAST_ARRIVAL,pastArrivalFrame,pastArrivalLight,pastArrivalActive,startPastArrival,stopPastArrival,recoverPastArrival,pastArrivalDebug})',arrivalCtx);
 Object.assign(ctx,arrival);
-for(const name of ['past-music.js','past-travel.js','past-palm-path.js','past-lighting.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
+for(const name of ['past-music.js','past-travel.js','past-shore.js','colossus-video.js','past-palm-path.js','past-lighting.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
 const api=vm.runInContext('({enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug,unstuckPast,createPastMusic,escapeProbe,createPastWind,createPastGuide,stormActive,PAST_GUIDE,PAST_WIND,registerPastLobbyTransfer})',ctx);
 const defaultEntry=api.enterPast;
 // Existing film/travel checks use its explicit skip path; default entry is

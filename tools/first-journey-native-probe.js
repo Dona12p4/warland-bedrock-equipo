@@ -3,7 +3,7 @@ import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraf
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {FIRST_JOURNEY,requestFirstJourney} from './components/warland_bp/first-journey.js';
 import {pastDebug,startPastFilm} from './components/warland_bp/past.js';
-import {PAST} from './components/warland_bp/past-policy.js';
+import {PAST,ACTOR_START} from './components/warland_bp/past-policy.js';
 import {PAST_GUIDE,createPastGuide} from './components/warland_bp/past-environment.js';
 import {arrivalDebug,queueArrival} from './components/warland_lobby_bp/arrival-runtime.js';
 import {arrive} from './components/warland_lobby_bp/main.js';
@@ -32,6 +32,8 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   p.disconnect();await wait(20);
   check('other viewer continues after lead disconnect',pastDebug().film?.playing&&pastDebug().film.viewers.includes(q.name),pastDebug());
   check('actor retained for remaining viewer',pd.getEntities({type:PAST.actor}).length===1);
+  await until(()=>pastDebug().film?.elapsed>=ACTOR_START+.5,1200);
+  check('remaining viewer receives recorded Colossus shot',pastDebug().film.recordedFrames.some(v=>v.name===q.name&&v.index>=0),pastDebug().film);
   await until(()=>q.getDynamicProperty(FIRST_JOURNEY)==='guide',1600);
   check('movie ends in walking ruins',q.dimension.id===PAST.dimension&&q.getGameMode()===GameMode.Adventure);
   check('guide visible after movie',createPastGuide().emit(q));

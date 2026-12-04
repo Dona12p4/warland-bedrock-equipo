@@ -41,7 +41,7 @@
           "0.013 + variable.particle_random_2 * 0.009",
           "0.22 + variable.particle_random_2 * 0.30"
         ],
-        "facing_camera_mode": "lookat_direction",
+        "facing_camera_mode": "direction_y",
         "uv": {
           "texture_width": 8,
           "texture_height": 8,
