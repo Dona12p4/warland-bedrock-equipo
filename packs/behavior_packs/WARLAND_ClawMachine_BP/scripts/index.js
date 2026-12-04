@@ -17,9 +17,7 @@ function recover(player, saved) {
   // A death/arrival owns its own camera and permissions; do not overwrite it.
   if (cinematic(player)) return;
   player.camera.clear();
-  for (const [category, enabled] of [[InputPermissionCategory.Camera,saved.priorCamera],
-    [InputPermissionCategory.LateralMovement,saved.priorLateral],[InputPermissionCategory.Jump,saved.priorJump]])
-    if (typeof enabled === 'boolean') player.inputPermissions.setPermissionCategory(category,enabled);
+  // This module never disables input permissions: death/arrival can safely take over.
 }
 function recoverStale(player) {
   if (sessions.has(player.id)) return;
@@ -138,9 +136,7 @@ export function interactMachine(player, target) {
   };
   player.setDynamicProperty(RECOVERY,JSON.stringify({priorCamera,priorLateral,priorJump}));
   sessions.set(player.id, session);
-  try { player.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera, false); } catch {}
-  try { player.inputPermissions.setPermissionCategory(InputPermissionCategory.LateralMovement, true); } catch {}
-  try { player.inputPermissions.setPermissionCategory(InputPermissionCategory.Jump, false); } catch {}
+  // A fixed free camera and the movement anchor suffice; do not lock global controls.
   try {
     const location = target.location;
     const front = getMachineFront(target);
@@ -201,7 +197,7 @@ system.runInterval(() => {
   for (const [playerId, session] of sessions) {
     const { player, machine } = session;
     if (!player.isValid || !machine.isValid) { closeSession(playerId); continue; }
-    if (cinematic(player) || !nearby(player,machine) || ++session.age > 2400) { closeSession(playerId); continue; }
+    if (cinematic(player) || !nearby(player,machine) || Math.hypot(player.location.x-session.anchor.x,player.location.y-session.anchor.y,player.location.z-session.anchor.z)>2 || ++session.age > 2400) { closeSession(playerId); continue; }
     if (player.isSneaking) { closeSession(playerId, "§7Has salido de la máquina."); continue; }
     if (session.state === "PLAYING") {
       let velocity = { x: 0, y: 0, z: 0 };

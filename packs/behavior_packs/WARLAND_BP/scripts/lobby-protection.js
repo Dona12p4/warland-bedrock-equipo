@@ -14,7 +14,7 @@ catch {
 } }
 export function unwantedLobbyMob(e) {
     try {
-        return protectedEntity(e) && !['minecraft:player','minecraft:armor_stand','warland:cajero','warland:cajero_resguardo'].includes(e.typeId) && !!e.getComponent('minecraft:health');
+        return protectedEntity(e) && !['minecraft:player','minecraft:armor_stand','warland:cajero','warland:cajero_resguardo','warland:claw_machine'].includes(e.typeId) && !!e.getComponent('minecraft:health');
     }
     catch {
         return false;

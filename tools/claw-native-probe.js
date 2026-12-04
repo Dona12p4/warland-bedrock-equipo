@@ -1,6 +1,8 @@
 import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {interactMachine,hitMachine,closeSession,clawSession} from './components/warland_clawmachine_bp/index.js';
+import {unwantedLobbyMob} from './components/warland_bp/lobby-protection.js';
+import {configureSanctuary,sanctuaryConfig} from './components/warland_bp/sanctuary.js';
 const wait=t=>new Promise(r=>system.runTimeout(r,t));
 const checks=[];const check=(name,ok,detail)=>{checks.push({name,passed:!!ok,detail});if(!ok)throw Error(name+': '+JSON.stringify(detail));};
 system.runTimeout(async()=>{
@@ -14,8 +16,9 @@ system.runTimeout(async()=>{
   for(const p of [a,b]){p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);}
   await wait(35);
   m=d.spawnEntity('warland:claw_machine',{x:10000.5,y:100,z:10000.5});
+  const sanctuary=sanctuaryConfig();configureSanctuary({dimension:d.id,x:10000.5,z:10000.5,radius:10});check('machine survives lobby protection',!unwantedLobbyMob(m));configureSanctuary(sanctuary);
   interactMachine(a,m);check('session starts with native entity',!!clawSession(a));
-  check('camera input reserved',!a.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
+  check('camera input remains available to death and cinema',a.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   interactMachine(b,m);check('second player cannot steal session',!clawSession(b));
   a.move(1,0,1);await wait(15);a.stopMoving();
   check('joystick or motion fallback moves claw',Math.abs(m.getProperty('warland:claw_x'))+Math.abs(m.getProperty('warland:claw_z'))>0);
