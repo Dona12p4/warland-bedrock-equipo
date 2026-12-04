@@ -1,6 +1,6 @@
 """Install the approved isolated movement into SOURCE packs, never a world."""
 from pathlib import Path
-import copy, json
+import copy, json, re
 
 ROOT=Path(__file__).resolve().parents[1]
 RP=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'
@@ -9,6 +9,8 @@ def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
 def write(p,v): p.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 def build():
+    if 'colossusVideoFrame' not in (BP/'scripts/past.js').read_text(encoding='utf-8'):
+        raise RuntimeError('Native motion is already integrated; do not reapply this migration.')
     source=read(ROOT/'assets/colossus-motion/approved.animation.json')
     clip=copy.deepcopy(next(iter(source['animations'].values())))
     # Render visibility hides every cube without collapsing the particle locators.
@@ -77,6 +79,6 @@ def build():
         for ref in refs:
             if ref['pack_id']==m['header']['uuid']:ref['version']=version
         write(ROOT/f'pack-order/world_{kind}_packs.json',refs)
-    buildfile=ROOT/'tools/build_unified.py';s=buildfile.read_text();s=s.replace('VERSION=[0,8,3]','VERSION=[0,8,5]');buildfile.write_text(s)
+    buildfile=ROOT/'tools/build_unified.py';s=buildfile.read_text(encoding='utf-8');s=re.sub(r'VERSION=\[0,8,[34]\]','VERSION=[0,8,5]',s);buildfile.write_text(s,encoding='utf-8')
 
 if __name__=='__main__':build()

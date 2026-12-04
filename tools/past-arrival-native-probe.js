@@ -80,8 +80,9 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const clockHand=colossus.getProperty('warland:performance_time');
   check('performance clock advances through hand gesture',clockHand>7&&clockHand<12&&clockHand-clockStart>5,{clockStart,clockHand});
   check('native hand gesture stays on the shared film clock',Math.abs(clockHand-(pastDebug().film.elapsed-ACTOR_START))<.15,{clockHand});
-  for(let n=0;n<160&&pastDebug().film.elapsed-ACTOR_START<14.3;n++)await wait(1);
-  check('actor remains loaded through the last four closure frames',colossus.isValid&&colossus.getProperty('warland:performance_time')>=14.3);
+  for(let n=0;n<160&&colossus.isValid&&colossus.getProperty('warland:performance_time')<14.4;n++)await wait(1);
+  const closureClock=colossus.isValid?colossus.getProperty('warland:performance_time'):-1;
+  check('actor remains loaded through the last four closure frames',closureClock>=14.4&&closureClock<14.534,{closureClock,filmTime:pastDebug().film.elapsed});
   await wait(35);
   check('actor retires after client-visible teleport',!colossus.isValid);
   stopPastFilm(p);check('guide returns after film',guide.emit(p)===true);
