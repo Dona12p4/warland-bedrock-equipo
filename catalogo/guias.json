@@ -15,7 +15,7 @@
         "viento",
         "tormenta"
       ],
-      "status": "Coloso nativo 0.8.6 instalado en el mundo normal; servidor conserva 0.7.8",
+      "status": "Creativo administrativo 0.8.7 instalado en el mundo normal; servidor conserva 0.7.8",
       "sections": [
         {
           "title": "Primer inicio de la beta",
@@ -47,7 +47,14 @@
           "title": "Acceso y límites",
           "items": [
             "Administración > El Pasado y llegadas contiene las pruebas. Las ruinas siguen protegidas, sin botín y sin modificar WARLAND I. Se conservan cama, inventario, modo y retorno manual al origen.",
-            "Completo 0.8.6 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1.354 archivos exactos. Conserva garra y audio del corazón. Servidor 19152 encendido en 0.7.8. Las 74 pruebas de proyecto y pruebas nativas del recorrido, multijugador y garra pasaron. Sin revisión visual del cliente ni FPS Android."
+            "Completo 0.8.7 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1.354 archivos exactos. Conserva Coloso, garra y corazón; inventarios y progreso intactos. Servidor 19152 en 0.7.8. Pasaron 74 pruebas de proyecto y 204 registros + 313 comprobaciones nativas de El Pasado. Sin revisión visual del cliente ni FPS Android."
+          ]
+        },
+        {
+          "title": "Creativo de administradores",
+          "items": [
+            "DanielGamerSC y Hatsudemiku: /gamemode creative @s. El Pasado conserva el modo elegido y permite construir, usar objetos y volar en creativo. Los visitantes siguen protegidos en Aventura.",
+            "La película conserva el control de cámara y después restaura el modo anterior; la guía blanca sigue funcionando. Las autorizaciones usan el gamertag autenticado, nunca el nombre visible."
           ]
         }
       ]
