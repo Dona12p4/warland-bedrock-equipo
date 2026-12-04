@@ -1,3 +1,17 @@
+## Vigente: glitch y aparición directa 0.8.9 (04/12/2026)
+
+Instalado con respaldo cerrado en el mundo normal **WARLAND 3 BETA** y Shared: un BP/RP, mismas UUID y 1,355 archivos exactos. Conserva creativo administrativo0.8.7, garra, audio del corazón y Coloso nativo. El servidor19152 continúa en0.7.8, sin modificar ni reiniciar; no afirmar paridad ni volver a reiniciar jugadores.
+
+Primera entrada: último plano intacto hasta27,5s, glitch de0,45s al mismo encuadre destruido, cuerpo real a28s y control en ese lugar a28,9s. Aparición seca281,5/64/-785,5, con ruta hasta la guía. No repite las tomas destruidas ni reproduce al Coloso automáticamente. Administración > El Pasado y llegadas permite repetir la introducción; `/warland:cinematica` y «Ver Coloso · película anterior» conservan el archivo completo.
+
+Ceniza:256 trazos lejanos y64 cercanos por ráfaga, semianchos9 y4 bloques, hasta6.912 partículas de tormenta vivas en cuatro zonas compartidas. Conserva inclinación según caída/viento, vida corta y colisión; FPS móvil sin medir. Retorno desde agua solo después del contacto de pies/cuerpo; no se anticipa desde la orilla ni mientras cae por el aire. Puentes permitidos y excepción de creativo administrativo conservada.
+
+Corrección del Coloso coordinada con la rama codex/coloso-movimiento-nativo: reproducción directa desde scripts.animate, reloj en anim_time_update y actualización de huesos fuera del encuadre. Poses, cámara y tiempos conservados; se retira solo el controlador sustituido mediante su hash previo. La sonda Molang nativa pasó3 comprobaciones, pero la apariencia del cliente sigue sin confirmar.
+
+Validación conjunta:75 pruebas de proyecto; BDS1.26.60.6 con204 registros+315 comprobaciones de regresión y204+87 de primera aventura/multijugador. Cero errores nativos/auditados y Quit correctly. Sin control visual de Minecraft ni prueba Android. DB sin abrir y TODOS los archivos ajenos a packs/referencias idénticos; inventarios, progreso y terreno conservados.
+
+Informes outputs/intro-glitch/installation-0.8.9.json, native-final-regression.json, native-final-journey.json y final-preservation.json. Respaldo backups/intro-glitch-0.8.9-preinstall-20261204T061136Z. Completo outputs/intro-glitch/WARLAND.mcaddon y exports/WARLAND.mcaddon; SHA256 a09d5ac1285184e1a6db01c63d6ba1b9fc834e1925d892b2438b1f46a3836203. Fuente .runtime/beta-ready-worktree, rama codex/beta-jugable, Base0.6.34/UmbralLoading1.1.29/Lobby1.2.5/Garra1.1.0. Publicar la rama no integra main/Pages. Candidatos anteriores de esta intro0.8.5/0.8.8 nunca se instalaron.
+
 ## Vigente: creativo de administradores en El Pasado 0.8.7 (04/12/2026)
 
 Instalado con respaldo cerrado en el mundo normal **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID y 1.354 archivos exactos. Conserva íntegros el Coloso nativo 0.8.6, la garra y los graves del corazón. Solo cambian el script de El Pasado y los dos manifiestos. El servidor19152 continúa en0.7.8, sin modificar ni reiniciar; no afirmar paridad.
