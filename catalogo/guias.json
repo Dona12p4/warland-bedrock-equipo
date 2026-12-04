@@ -15,21 +15,21 @@
         "viento",
         "tormenta"
       ],
-      "status": "Creativo administrativo 0.8.7 instalado en el mundo normal; servidor conserva 0.7.8",
+      "status": "Glitch y aparición directa 0.8.9 instalados en el mundo normal; servidor conserva 0.7.8",
       "sections": [
         {
           "title": "Primer inicio de la beta",
           "items": [
-            "La primera entrada reproduce WARLAND antiguo. Al terminar, explora a pie las ruinas y busca la luz blanca para llegar al lobby.",
+            "La primera entrada muestra el último plano intacto, un glitch rápido al mismo encuadre destruido y al jugador apareciendo allí. A28,9s recibe el control para buscar la guía; no repite el recorrido ni muestra al Coloso.",
             "La etapa queda guardada. Reconectar después de la película conserva la búsqueda; terminar la llegada evita repetir la introducción. Los participantes de una preparación comparten la película completa.",
             "La salida de un espectador no corta la película de los demás. Si ya está reproduciéndose, los nuevos espectadores esperan la siguiente desde el principio."
           ]
         },
         {
-          "title": "Coloso nativo y exploración",
+          "title": "Archivo del Coloso y exploración",
           "items": [
-            "El plano final utiliza el actor 3D y sus dedos: movimiento del estudio aprobado, cierre brusco en cuatro fotogramas y desaparición a los 14,533333 s de la toma. Cámara, música y TP comparten los tiempos de referencia.",
-            "La ceniza se inclina con su caída y el viento. El agua devuelve al último suelo seco; los puentes siguen transitables.",
+            "El Coloso completo queda en el menú administrativo y /warland:cinematica. Conserva modelo, poses, cámara y tiempos; reproducción directa y reloj Molang corregidos. La imagen renderizada todavía requiere confirmación.",
+            "La ceniza se inclina con caída y viento, con256 trazos lejanos y64 cercanos por ráfaga. El agua devuelve al último suelo seco únicamente al entrar en ella; orillas, caídas por el aire y puentes no provocan retorno anticipado.",
             "Se retiran las 379 imágenes superpuestas. La actuación se calcula en el cliente, con hasta 500 partículas al desaparecer. La iluminación clásica de Bedrock adapta el render externo; la imagen final y los FPS Android no se han revisado."
           ]
         },
@@ -40,7 +40,7 @@
             "La columna de salida usa textura y color blancos. Hay que buscarla y alcanzarla para regresar al lobby. Permanece oculta durante la película, también si otro jugador explora.",
             "La llegada del lobby conserva la espiral original. A mitad del descenso se abre la perspectiva y después vuelve al eje para pasar por el techo.",
             "La actuación del Coloso usa el reloj de la película: espera, gesto de la mano, poder y desaparición. El plano de tres cuartos deja ver la capa y la mano, como la referencia.",
-            "La ceniza cae con rapidez en trazos, como una tormenta de nieve gris. Emisores compartidos, cuatro zonas y hasta 2.768 partículas de tormenta vivas; sin medir aún FPS reales en Android."
+            "La tormenta amplía su radio a9 bloques lejanos y4 cercanos. Cuatro zonas compartidas y hasta6.912 partículas vivas; sin medir FPS reales en Android."
           ]
         },
         {
@@ -54,7 +54,7 @@
           "title": "Creativo de administradores",
           "items": [
             "DanielGamerSC y Hatsudemiku: /gamemode creative @s. El Pasado conserva el modo elegido y permite construir, usar objetos y volar en creativo. Los visitantes siguen protegidos en Aventura.",
-            "La película conserva el control de cámara y después restaura el modo anterior; la guía blanca sigue funcionando. Las autorizaciones usan el gamertag autenticado, nunca el nombre visible."
+            "Completo0.8.9 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1355 archivos exactos. Conserva creativo administrativo, garra y audio del corazón. Servidor19152 encendido en0.7.8.75 pruebas de proyecto y sondas nativas aprobadas. Sin revisión visual ni FPS Android."
           ]
         }
       ]

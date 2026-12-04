@@ -1,3 +1,7 @@
+## 04/12/2026: entrada breve, contacto con agua y entrega coordinada
+
+El usuario elige aparecer y tomar el control después del glitch del último plano intacto al destruido, sin incluir por ahora el Coloso. Pide más ceniza y radio, y que el agua devuelva al jugador solo al caer dentro. La espera de15 minutos solicitada se cumplió antes de coordinar la instalación conjunta0.8.9; se preservaron las actualizaciones simultáneas de creativo y reproducción del Coloso. El archivo completo queda accesible para administradores. No reiniciar progreso ni detener19152.
+
 ## Vigente: Coloso nativo de la referencia 0.8.6 (04/12/2026)
 
 Instalado con respaldo cerrado en el mundo normal **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID y 1.354 archivos exactos. Incorpora y conserva la máquina de garra, sus seis peluches y el audio del corazón de 0.8.5, además de primera aventura, orillas protegidas, ceniza y textos anteriores. El servidor19152 permanece encendido en0.7.8; no se modificó ni reinició. No afirmar paridad con él ni reiniciar jugadores.
