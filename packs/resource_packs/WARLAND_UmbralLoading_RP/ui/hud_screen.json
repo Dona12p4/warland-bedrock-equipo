@@ -2607,7 +2607,7 @@
                 {
                   "video": {
                     "type": "image",
-                    "texture": "#wl_video_texture",
+                  "texture": "#texture",
                     "size": [
                       "100%",
                       "100%"
@@ -2620,7 +2620,7 @@
                     "bindings": [
                       {
                         "binding_name": "#hud_subtitle_text_string",
-                        "binding_name_override": "#wl_video_texture",
+                      "binding_name_override": "#texture",
                         "binding_type": "global"
                       }
                     ]

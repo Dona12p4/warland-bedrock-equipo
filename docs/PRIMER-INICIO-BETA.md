@@ -1,6 +1,6 @@
 # Primer inicio de WARLAND 3 BETA
 
-La primera entrada al mundo nuevo reproduce la película nativa de WARLAND antiguo. Al terminar deja al jugador a pie entre las ruinas, lejos de la luz blanca. Debe buscarla y cruzarla para llegar al lobby.
+La primera entrada al mundo nuevo reproduce WARLAND antiguo. La parte inicial usa la cámara del juego; el plano final del Coloso usa imágenes del video aprobado. Al terminar deja al jugador a pie entre las ruinas, lejos de la luz blanca. Debe buscarla y cruzarla para llegar al lobby.
 
 La llegada empieza por encima de las nubes: dos relámpagos en su borde superior, dos truenos, viento creciente y una espiral de luz que gira. Luego desciende la luz y suena el mismo audio de absorción del creeper térmico, con reproducción individual. El emblema gráfico WARLAND 3 BETA aparece al llegar; el cuerpo del jugador se revela después.
 
@@ -23,3 +23,17 @@ El emblema transparente es un recurso propio generado para WARLAND. Vive dentro 
 La actualización es de packs únicamente. No vuelve a reiniciar jugadores, temporada, inventarios ni terreno. El mundo normal y Shared reciben un BP/RP completo; el servidor19152 permanece encendido con su versión anterior por la excepción de entrega vigente.
 
 Pruebas automáticas y BDS no acreditan la apariencia renderizada ni el audio escuchado dentro del cliente. La revisión visual continúa pendiente por la instrucción de no controlar Minecraft.
+
+## Coloso grabado y protección del agua (candidato 0.8.3)
+
+Solo los últimos18,93 segundos, desde44,633s, se convierten del video original aprobado. Son379 imágenes de768×326 a20FPS; el archivo MP4 original de1080p se conserva local. Se retiraron únicamente las franjas negras que ya contenía el video. Un fondo negro y una imagen con proporción conservada adaptan el encuadre al espacio disponible. No se añaden379 controles al HUD: un único control cambia su textura siguiendo el reloj de la película. Un salto de rendimiento salta imágenes atrasadas, sin alargar el tramo ni acumular demora.
+
+Es una secuencia de imágenes grabadas dentro del HUD, no un reproductor MP4 nativo. El aspecto previsto conserva la imagen completa, sin estirar ni recortar. La API de imágenes y proporción procede de la [documentación de JSON UI](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/jsonuireference/examples/jsonuicomponents/ui_element?view=minecraft-bedrock-stable). La prueba matemática del encuadre no sustituye comprobar el renderizado en Minecraft.
+
+Los PNG ocupan44,80MiB. Si el cliente conservara todos descomprimidos comoRGBA, sumarían aproximadamente362MiB; no se ha medido esa residencia real, la fluidez ni la memoria de un teléfono. La resolución de esta adaptación no equivale a1080p. Por tanto no se garantiza rendimiento o nitidez idénticos en cualquier dispositivo. El audio existente de la película se conserva; no se duplica el sonido del MP4.
+
+La ceniza del mundo alinea su eje largoY con su velocidad (`direction_y` y `derive_from_velocity`), siguiendo la [referencia de partículas de Mojang](https://mojang.github.io/bedrock-samples/Particles.html). La inclinación responde a caída y viento, sin una rotación horizontal fija. No cambia el presupuesto de partículas ni sus colisiones. La ceniza ya grabada en el video permanece como parte de esas imágenes.
+
+La exploración comprueba los pies y el siguiente paso cada2ticks, con lecturas limitadas. Ante agua devuelve al último suelo seco válido y frena el movimiento. Permite puentes con agua debajo, ignora columnas sin cargar y no altera bloques. Se aplica solo a visitantes a pie de El Pasado, fuera de la película, la llegada y la animación de muerte. Guarda un punto seco por jugador para recuperar la sesión. Fuera de esa dimensión se conserva el movimiento normal.
+
+El estado de instalación y las pruebas definitivas se registran en ESTADO.md. Esta descripción del candidato no acredita instalación ni validación visual.
