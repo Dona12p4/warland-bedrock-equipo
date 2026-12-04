@@ -17,7 +17,7 @@ class ClientPackUpdateTests(unittest.TestCase):
             for stage,version in [(previous,[0,8,1]),(candidate,[0,8,2])]:
                 for kind,name,uid in [('behavior','WARLAND_BP','bp'),('resource','WARLAND_RP','rp')]:
                     folder=stage/name;folder.mkdir(parents=True)
-                    (folder/'manifest.json').write_text(json.dumps({'header':{'uuid':uid,'version':version}}))
+                    (folder/'manifest.json').write_text(json.dumps({'header':{'name':name,'uuid':uid,'version':version}}))
                     (folder/'content').write_text(str(version))
                 (stage/'consolidation.json').write_text(json.dumps({'version':version,'modules':[],'outputHashes':{f'{name}/{rel}':v for name in ['WARLAND_BP','WARLAND_RP'] for rel,v in hashes(stage/name).items()}}))
             import shutil
@@ -41,3 +41,4 @@ class ClientPackUpdateTests(unittest.TestCase):
             with patch.object(updater,'guard_client_world',side_effect=RuntimeError('Minecraft is open')):
                 with self.assertRaisesRegex(RuntimeError,'Minecraft is open'):updater.install(a)
             self.assertFalse(a.backup.exists())
+
