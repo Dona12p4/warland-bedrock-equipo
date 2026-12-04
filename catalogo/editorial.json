@@ -41,6 +41,10 @@
     "warland:cajero": {
       "name": "El Cajero",
       "summary": "Personaje del banco de WARLAND, conectado con los Warcoins físicos y la cuenta del jugador."
+    },
+    "warland:claw_machine": {
+      "name": "Máquina de garra",
+      "summary": "Creación de TheDarkness6859, integrada en el pack completo. Clic derecho para jugar, WASD o joystick para mover la garra, otro clic para bajar y agacharse para salir. Seis peluches; cada intento gratuito conserva la probabilidad original de premio del 45 %. Solo los administradores pueden recoger la máquina."
     }
   },
   "systems": [

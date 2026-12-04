@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, shutil, uuid, zipfile, struct, zlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION=[0,8,3]
+VERSION=[0,8,4]
 BP_ID='0c8a75c4-f955-5e24-bacf-72e9b2cb02ec'
 RP_ID='3493724d-c395-54d4-929c-a229b0398abf'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -88,6 +88,8 @@ def build(out):
                 entry+="import {registerPastLobbyTransfer} from './components/warland_bp/past.js';\nimport {returnFromPast} from './components/warland_lobby_bp/past-return.js';\nregisterPastLobbyTransfer(returnFromPast);\n"
             if (dst/'scripts/components/warland_bp/first-journey.js').is_file():
                 entry+="import {requestFirstJourney} from './components/warland_bp/first-journey.js';\nimport {registerFirstJourney} from './components/warland_lobby_bp/main.js';\nregisterFirstJourney(requestFirstJourney);\n"
+            if (dst/'scripts/components/warland_clawmachine_bp/index.js').is_file():
+                entry+="import {registerClawAccess} from './components/warland_clawmachine_bp/index.js';\nimport {ADMIN_NAMES as clawAdmins} from './components/warland_bp/core.js';\nregisterClawAccess(p=>clawAdmins.includes(p.name.toLowerCase()));\n"
             (dst/'scripts/main.js').write_text(entry,encoding='utf-8')
         write(dst/'manifest.json',manifest)
         (dst/'pack_icon.png').write_bytes(pack_icon())

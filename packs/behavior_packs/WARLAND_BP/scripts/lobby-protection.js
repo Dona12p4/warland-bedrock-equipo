@@ -46,7 +46,7 @@ export function registerLobbyProtection() {
                 denied(e.player, 'lobby_interact', a);
         }
     });
-    world.beforeEvents.playerInteractWithEntity.subscribe(e => { if(e.target.typeId==='warland:cajero')return; if (!canEditLobby(e.player) && protectedEntity(e.target)) {
+    world.beforeEvents.playerInteractWithEntity.subscribe(e => { if(['warland:cajero','warland:claw_machine'].includes(e.target.typeId))return; if (!canEditLobby(e.player) && protectedEntity(e.target)) {
         e.cancel = true;
         denied(e.player, 'lobby_entity_interact', e.target.location);
     } });
