@@ -8,11 +8,13 @@ clip=json.loads((RP/'animations/pasado_coloso.animation.json').read_text())['ani
 def sample(k,t,default):
     if k is None:return default
     if not isinstance(k,dict):return k
-    a=sorted((float(s),np.array(v))for s,v in k.items())
-    if t<=a[0][0]:return a[0][1]
+    pre=lambda v:np.array(v['pre'] if isinstance(v,dict) else v)
+    post=lambda v:np.array(v['post'] if isinstance(v,dict) else v)
+    a=sorted((float(s),v)for s,v in k.items())
+    if t<a[0][0]:return pre(a[0][1])
     for (ta,va),(tb,vb)in zip(a,a[1:]):
-        if t<=tb:return va+(vb-va)*(t-ta)/(tb-ta)
-    return a[-1][1]
+        if t<tb-1e-8:return post(va)+(pre(vb)-post(va))*(t-ta)/(tb-ta)
+    return post(a[-1][1])
 def point(v):return np.array([-v[0],v[1],v[2]])
 def rotation(v):
     x,y,z=np.radians([-v[0],-v[1],v[2]]);cx,sx=math.cos(x),math.sin(x);cy,sy=math.cos(y),math.sin(y);cz,sz=math.cos(z),math.sin(z)

@@ -5,8 +5,8 @@ const entrance={a:[229,65.6,-782.5],b:[266,67,-782.5],f:[284,67,-783],fov:64};
 const fountain={a:[268,70.5,-795],b:[276,70,-800],f:[284,67,-783],fov:64};
 const skyline={a:[302,79,-766],b:[294,76,-760],f:[284,67,-783],fov:64};
 // Three-quarter rear view: the cape, profile and right-hand gesture all read.
-const actorView={a:[367.7,69.5,-764.5],b:[367.4,69.4,-764.7],f:[361.7,67.5,-770.6],fov:58};
-export const ACTOR_SHOT=6,ACTOR_START=44+19/30,ACTOR_VANISH=ACTOR_START+14.4+4/30;
+const actorView={a:[365.25,70.4,-766.6],b:[365,70.3,-767],f:[361.7,69.6,-774],fov:55};
+export const ACTOR_SHOT=6,ACTOR_START=1337/30,ACTOR_VANISH=ACTOR_START+14.4+4/30,ACTOR_DESPAWN=ACTOR_VANISH+1;
 export const SHOTS=[
  {t:0,...entrance,memory:true},
  {t:13+23/30,...fountain,memory:true},

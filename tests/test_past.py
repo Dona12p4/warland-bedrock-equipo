@@ -68,13 +68,13 @@ class PastTests(unittest.TestCase):
         self.assertEqual(ctrl['states']['waiting']['animations'],['idle','orb_hidden'])
         self.assertEqual(ctrl['states']['acting']['animations'],['performance'])
         clip=json.loads((rp/'animations/pasado_coloso.animation.json').read_text())['animations'][client['animations']['performance']]
-        self.assertEqual(clip['anim_time_update'],"query.property('warland:performance_time')")
+        self.assertEqual(clip['anim_time_update'],'variable.wl_colossus_time')
         # Real source poses, not merely the existence of an animation name.
         arm=clip['bones']['right_upper_arm']['rotation']
         self.assertGreater(abs(arm['8.0'][0]-arm['0.0'][0]),35)
         orb=clip['bones']['r4_orb']['scale']
         self.assertEqual(orb['0.0'],[0,0,0]);self.assertGreater(orb['8.0'][0],.5)
-        self.assertEqual(orb['18.9333333'],[0,0,0])
+        self.assertEqual(orb[str(clip['animation_length'])],[0,0,0])
 
     def test_guide_is_white_in_texture_and_tint(self):
         import struct,zlib

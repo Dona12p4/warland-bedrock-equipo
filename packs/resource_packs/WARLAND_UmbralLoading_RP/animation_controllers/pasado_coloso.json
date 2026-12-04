@@ -13,7 +13,8 @@
             {
               "acting": "query.property('warland:performance')"
             }
-          ]
+          ],
+          "blend_transition": 0
         },
         "acting": {
           "animations": [
@@ -23,7 +24,8 @@
             {
               "waiting": "!query.property('warland:performance')"
             }
-          ]
+          ],
+          "blend_transition": 0
         }
       }
     }
