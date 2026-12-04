@@ -45,8 +45,11 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    check('season remains unstarted',JSON.parse(world.getDynamicProperty('warland:beta_season')).startedAt===null);
    check('no free shop from prior tests',world.getDynamicProperty('warland:beta_free_shop')===false);
    d.runCommand(`tickingarea add circle ${lobbyConfig.spawn.x} ${lobbyConfig.spawn.y} ${lobbyConfig.spawn.z} 2 beta_lobby true`);await wait(40);
-   check('legacy name receives first arrival',arrive(player,true)==='arrive');
-   await wait(24);check('first arrival starts',arrivalDebug().active.some(s=>s.id===player.id&&s.reason==='first'));
+   // Native initialSpawn may already have queued it while the area loaded.
+   // Assert the real running sequence and persisted marker, not call ordering.
+   arrive(player,true);await wait(24);
+   check('legacy name receives first arrival',arrivalDebug().active.some(s=>s.id===player.id&&s.reason==='first'));
+   check('first arrival marker is saved',player.getDynamicProperty('warland:lobby_arrived_v1')===true);
    await wait(230);check('first arrival finishes',!arrivalDebug().active.some(s=>s.id===player.id));
    check('reconnect does not repeat first arrival',arrive(player,true)==='keep');
    check('survival remains after arrival',player.getGameMode()===GameMode.Survival);
