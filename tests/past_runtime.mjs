@@ -49,7 +49,7 @@ const arrivalCtx=vm.createContext({...ctx,system:{...system,get currentTick(){re
 for(const name of ['past-arrival-policy.js','past-arrival.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),arrivalCtx);
 const arrival=vm.runInContext('({PAST_ARRIVAL,pastArrivalFrame,pastArrivalLight,pastArrivalActive,startPastArrival,stopPastArrival,recoverPastArrival,pastArrivalDebug})',arrivalCtx);
 Object.assign(ctx,arrival);
-for(const name of ['past-music.js','past-travel.js','past-shore.js','past-intro-policy.js','past-palm-path.js','past-lighting.js','past-guide-route.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
+for(const name of ['past-music.js','past-travel.js','past-shore.js','past-intro-policy.js','past-palm-path.js','past-lighting.js','past-guide-route.js','past-encounter.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
 const api=vm.runInContext('({enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug,unstuckPast,createPastMusic,escapeProbe,createPastWind,createPastGuide,stormActive,PAST_GUIDE,PAST_WIND,registerPastLobbyTransfer})',ctx);
 const defaultEntry=api.enterPast;
 // Existing film/travel checks use its explicit skip path; default entry is
@@ -175,10 +175,10 @@ console.log('PASS: free exploration, distant white exit, no forced flight and de
 // the light takes a one-second dwell and must preserve the original location.
 const gate=api.createPastGuide(),gp=new Player('gate');gp.dimension=dims.get(policy.PAST.dimension);
 gp.location={...policy.PAST.spawn};assert(!gate.ready(gp,0));assert(!gate.ready(gp,100));
-gp.location={...api.PAST_GUIDE.at};assert(!gate.ready(gp,101));assert(!gate.ready(gp,120));assert(gate.ready(gp,121));
+gp.location={...api.PAST_GUIDE.at};assert(!gate.ready(gp,100));assert(!gate.emit(gp),'exit must be dark before encounter');gp.setDynamicProperty('warland:past_bridge_seen_v1',true);assert(!gate.ready(gp,101));assert(!gate.ready(gp,120));assert(gate.ready(gp,121));
 assert(!gate.ready(gp,122));assert(!gate.ready(gp,150,false),'busy/dead visitor triggered exit');
 gp.addTag(policy.PAST.filmTag);assert(!gate.ready(gp,200));assert(!gate.ready(gp,240));gp.removeTag(policy.PAST.filmTag);
-gp.location.x+=policy.PAST.normalOffset;assert(!gate.ready(gp,300));assert(gate.ready(gp,320),'intact preview has no exit');
+gp.location.x+=policy.PAST.normalOffset;assert(!gate.ready(gp,300));assert(!gate.ready(gp,320),'intact preview must not expose the beacon');assert(!gate.emit(gp));
 gp.location.y+=20;assert(!gate.ready(gp,400),'light shaft teleported a flying visitor');
 
 let windClock=0;const wc=api.createPastWind(()=>windClock),wl=new Player('wind');wl.dimension=dims.get(policy.PAST.dimension);wl.location={...policy.PAST.spawn};
@@ -199,7 +199,7 @@ assert.equal(await pump(api.exitPast(a,true)),false,'missing Lobby component los
 assert(a.getDynamicProperty(policy.PAST.returnKey));
 const lobbyDestination={x:1240.5,y:72,z:-1367.5};let lobbyPlays=0;
 api.registerPastLobbyTransfer(async(p,mode,valid)=>{assert(valid());lobbyPlays++;p.teleport(lobbyDestination,{dimension:dims.get('minecraft:overworld')});p.setGameMode(mode);return true});
-a.location={...api.PAST_GUIDE.at};system.currentTick+=20;visit();system.currentTick+=20;visit();
+a.setDynamicProperty('warland:past_bridge_seen_v1',true);a.location={...api.PAST_GUIDE.at};system.currentTick+=20;visit();system.currentTick+=20;visit();
 await pump(Promise.resolve().then(async()=>{for(let i=0;i<10;i++){for(const f of timeouts.splice(0))f();await Promise.resolve()}}));
 assert.equal(a.dimension.id,'minecraft:overworld','walking into guide did not return');assert.deepEqual(a.location,lobbyDestination);assert.notDeepEqual(a.location,gateOrigin);assert.equal(lobbyPlays,1);assert.equal(a.mode,'creative');
 assert(!a.getDynamicProperty(api.PAST_WIND.key));assert(!a.getDynamicProperty('warland:past_music_v1'));
@@ -215,7 +215,7 @@ await pump(api.exitPast(a));
 console.log('PASS: gate dwell/return, intact gate, protected film, storm act boundary, wind loop/reconnect/death/exit.');
 
 // A simultaneous explorer must not make the gate visible in someone else's film.
-await pump(api.startPastFilm(a,false,true));await pump(api.enterPast(b));
+await pump(api.startPastFilm(a,false,true));await pump(api.enterPast(b));b.setDynamicProperty('warland:past_bridge_seen_v1',true);
 let filmParticles=a.particles.length,explorerParticles=b.particles.length,globalEffects=effects.length;
 visit();assert.equal(a.particles.length,filmParticles,'gate leaked into film');
 assert(b.particles.length>explorerParticles,'explorer lost return guide');
@@ -243,3 +243,26 @@ assert.equal(api.pastDebug().film,null);assert(a.enabled.get('movement'));assert
 assert.equal(a.getDynamicProperty('warland:first_journey_v1'),'guide');
 introDimension.getBlock=previousBlocks;await pump(api.exitPast(a));
 console.log('PASS: same-scene reveal, real body before control, no Colossus and no return to old spawn.');
+
+// Real runtime: sight-gated encounter, cancellation, concurrent spectators,
+// persistent completion and exact restoration to each approach position.
+const bridge=vm.runInContext('BRIDGE',ctx),bridgeTick=intervals.at(-1).f;
+for(const p of [a,b]){await pump(api.enterPast(p));p.setDynamicProperty(bridge.key,undefined);p.location={x:297.5,y:63,z:-771.5};p.getHeadLocation=()=>({...p.location,y:p.location.y+1.62});p.getViewDirection=()=>{const h=p.getHeadLocation(),d={x:bridge.at.x-h.x,y:bridge.at.y+4.3-h.y,z:bridge.at.z-h.z},n=Math.hypot(d.x,d.y,d.z);return {x:d.x/n,y:d.y/n,z:d.z/n}};}
+introDimension.getBlockFromRay=()=>({block:{typeId:'minecraft:stone'}});
+for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}
+assert(!api.pastDebug().film,'obscured actor triggered camera');
+introDimension.getBlockFromRay=()=>undefined;
+system.currentTick+=5;bridgeTick();assert(!api.pastDebug().film,'first glimpse cannot trigger immediately');
+const originalPositions=[{...a.location},{...b.location}];
+for(let i=0;i<7;i++){system.currentTick+=5;bridgeTick();}
+await pump(Promise.resolve().then(async()=>{for(let i=0;i<10;i++){for(const f of timeouts.splice(0))f();await Promise.resolve()}}));
+assert(api.pastDebug().film?.bridge);assert.equal(api.pastDebug().film.viewers.length,2);
+api.stopPastFilm(a,'cancelled');assert(!a.getDynamicProperty(bridge.key));assert(api.pastDebug().film,'one cancelled viewer stopped the other');
+api.stopPastFilm(b,'cancelled');assert(!b.getDynamicProperty(bridge.key));
+assert.deepEqual(a.location,originalPositions[0]);assert.deepEqual(b.location,originalPositions[1]);
+assert(await pump(api.startPastFilm(a,false,true,true)));const bridgeStart=runtimeClock;
+filmTick();assert.equal(actors.filter(e=>e.isValid).length,1);
+runtimeClock=bridgeStart+19000;filmTick();
+for(const [i,p] of [a,b].entries()){assert.equal(p.getDynamicProperty(bridge.key),true);assert.deepEqual(p.location,originalPositions[i]);assert(p.enabled.get('movement'));assert(api.createPastGuide().emit(p));}
+for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}assert(!api.pastDebug().film,'completed players replay encounter');
+console.log('PASS: bridge line of sight, dwell, cohort, cancellation, completion and exact return.');
