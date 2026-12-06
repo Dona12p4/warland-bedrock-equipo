@@ -1,3 +1,7 @@
+## 06/12/2026: encuentro en el puente, candidato en segundo plano
+
+El usuario pide continuar sin controlar Minecraft mientras juega. La toma final intacta y su glitch se trasladan sobre la cueva; la aparición sigue dentro. Un Coloso en 298.5/64/-782.5 mira alrededor y requiere visión real durante 1.5 s antes de la toma de su desaparición. Solo completar esa toma habilita la salida. El recorrido se verifica en una copia cerrada; las ruinas conservan la cueva y los pasos secos. Preparación 0.8.13 en curso, NO instalada ni revisión visual del cliente. Coordinar textos y luz móvil con codex/textos-guia-pixel antes de preparar la entrega conjunta. No cerrar cliente ni servidor, no tocar DB oficial abierta ni volver a reiniciar progreso.
+
 ## 04/12/2026: entrada breve, contacto con agua y entrega coordinada
 
 El usuario elige aparecer y tomar el control después del glitch del último plano intacto al destruido, sin incluir por ahora el Coloso. Pide más ceniza y radio, y que el agua devuelva al jugador solo al caer dentro. La espera de15 minutos solicitada se cumplió antes de coordinar la instalación conjunta0.8.9; se preservaron las actualizaciones simultáneas de creativo y reproducción del Coloso. El archivo completo queda accesible para administradores. No reiniciar progreso ni detener19152.

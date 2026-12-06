@@ -1,3 +1,15 @@
+## Preparado, NO instalado: encuentro y ruinas 0.8.13 (06/12/2026)
+
+Orden vigente: trabajar en segundo plano mientras el usuario juega. No controlar ni cerrar Minecraft, no editar/copiar la DB abierta ni detener servidores. El mundo normal WARLAND 3 BETA y Shared siguen en 0.8.12; servidor19152 conserva 0.7.8. `exports/WARLAND.mcaddon` NO se sustituyó.
+
+Candidato conjunto en `.runtime/beta-ready-worktree`, rama `codex/past-bridge-encounter`, `.local/complete-bridge-0.8.13-ready`. Un BP/RP, mismas UUID,1362 archivos; Base0.6.38/UmbralLoading1.1.33. Completo privado `outputs/past-bridge-0813-candidate/WARLAND.mcaddon`, SHA2563523daaa38e7a9cd790aca4637a35b4c6de5bf2d49d8cebf3462188e37653e76. Incorpora textos/letrero y guía del chat coordinado, además de todos los cambios anteriores.
+
+Último plano y glitch sobre la cueva; aparece dentro353.5/63/-741.5. Actor298.5/64/-782.5 mirando alrededor, requiere verlo30ticks antes de la toma; al terminar retorna a cada posición y habilita salida. Cancelo/muerte/desconexión no desbloquean. La animación aprobada permanece intacta. Ruinas8043 bloques retirados/215 escombros apoyados; camino seco167 celdas. Guía blanca móvil cada40ticks, iluminación temporal del camino, fuentes antiguas apagadas. Cueva conserva geometría;32 fuentes/decoraciones luminosas se apagan allí. Delta combinada360 subchunks, intacto y registros de contenedores conservados. No reiniciar progreso.
+
+Pruebas:84 casos completos+3 focalizados de textura blanca (85 distintos); BDS1.26.60.6 con204+559 regresión y204+87 recorrido, cero errores y Quit correctly; servidores existentes preservados. Incluye corrección de persistencia del suelo seco en ticks impares. Sin revisión visual cliente/Android en esta ronda. Detalles en `docs/ENCUENTRO-COLOSO-PUENTE.md`; informes privados en `outputs/past-bridge-0813-candidate/`. Plano de bloques NO es captura del cliente.
+
+Instalación pendiente: respaldo cerrado, revisión de versión actual y rebase por celda de `terrain-delta.zip`; abortar ante cambios incompatibles, preservar progreso y demás dimensiones. No importar la DB de laboratorio. No ejecutar migraciones/reinicios históricos ni afirmar que el candidato ya está instalado. Una sola futura instalación coordinada; no hay paridad con19152.
+
 ## Vigente: Coloso en movimiento y ambiente oscuro 0.8.12 (06/12/2026)
 
 Instalado en **WARLAND 3 BETA** y Shared, un BP/RP con las mismas UUID y 1.358 archivos exactos. Actualización exclusiva de paquetes: DB sin abrir y todos los archivos ajenos a packs/referencias idénticos al respaldo. Sin reinicio de jugadores ni nueva edición del terreno. Servidor 19152 sin modificar ni reiniciar; sus archivos siguen en 0.7.8, sin paridad con esta beta.

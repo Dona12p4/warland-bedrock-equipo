@@ -1,3 +1,4 @@
+import {BRIDGE,bridgeVisible,bridgeFrame} from './components/warland_bp/past-encounter.js';
 // Disposable BDS only: real fresh-world journey, two players and reconnect.
 import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
@@ -50,13 +51,23 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('camera still frames player briefly before release',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   await until(()=>q.getDynamicProperty(FIRST_JOURNEY)==='guide',1600);
   check('movie ends in walking ruins',q.dimension.id===PAST.dimension&&q.getGameMode()===GameMode.Adventure);
-  check('guide visible after movie',createPastGuide().emit(q));
+  check('exit remains dark after introduction',!createPastGuide().emit(q));
   check('walking starts exactly where player was revealed',Math.hypot(q.location.x-PAST_INTRO.spawn.x,q.location.z-PAST_INTRO.spawn.z)<.05&&Math.abs(q.location.y-PAST_INTRO.spawn.y)<.1,q.location);
   check('arrival is outside the guide trigger',Math.hypot(q.location.x-PAST_GUIDE.at.x,q.location.z-PAST_GUIDE.at.z)>20,q.location);
   check('walking controls restored',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement)&&q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   check('cannot manually replay as nonadmin',!await startPastFilm(q));
   check('guide checkpoint reconnect claimed',requestFirstJourney(q));await wait(45);
   check('guide checkpoint does not replay film',!pastDebug().film&&q.dimension.id===PAST.dimension);
+  q.teleport({x:297.5,y:63,z:-771.5},{rotation:{x:-20,y:-174}});await wait(2);
+  check('bridge actor is visible from approach',bridgeVisible(q),q.getViewDirection());
+  check('first glimpse retains control',!pastDebug().film);
+  await until(()=>pastDebug().film?.bridge,100);
+  check('encounter owns camera only after seeing actor',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
+  await until(()=>q.getDynamicProperty(BRIDGE.key)===true,480);
+  check('encounter returns near approach',Math.hypot(q.location.x-297.5,q.location.z+771.5)<1,q.location);
+  check('exit lights after disappearance',createPastGuide().emit(q));
+  check('encounter restores first person control',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
+  await wait(45);check('encounter does not replay for completed player',!pastDebug().film);
   q.teleport(PAST_GUIDE.at);await until(()=>arrivalDebug().active.some(s=>s.id===q.id),120);
   check('guide starts real lobby arrival',q.dimension.id===d.id&&q.getDynamicProperty(FIRST_JOURNEY)==='complete');
   await until(()=>arrivalDebug().active.find(s=>s.id===q.id)?.elapsed>=64,100);

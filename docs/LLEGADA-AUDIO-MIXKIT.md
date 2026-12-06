@@ -1,9 +1,9 @@
 # Llegada del lobby: Reverse y Drama
 
-Preparación del 06/12/2026 sobre la entrega instalada 0.8.12. Candidato 0.8.14;
-este documento por sí solo no acredita instalación. No incluye las ediciones
-de terreno ni encuentros del otro chat. El instalador exige que el mundo
-coincida con la base y esté cerrado; conservar cualquier actualización posterior.
+Preparación del 06/12/2026 sobre la entrega instalada 0.8.13. Candidato 0.8.14.
+Integra la fuente del encuentro, ruinas y guía ya instalados; esta actualización
+solo sustituye paquetes y conserva la DB actual sin abrirla. El documento no
+acredita por sí solo una instalación.
 
 ## Secuencias
 

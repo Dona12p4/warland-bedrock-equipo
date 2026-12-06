@@ -1,8 +1,11 @@
+import {BRIDGE,bridgeVisible,bridgeFrame} from './components/warland_bp/past-encounter.js';
 // TEST ONLY: full addon plus a previously closed copy of the real Past terrain.
 import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {PAST,ACTOR_START,ACTOR_VANISH,cameraAt} from './components/warland_bp/past-policy.js';
 import {CAVE_ROUTE} from './components/warland_bp/past-guide-route.js';
+import {createGuidePulse} from './components/warland_bp/past-guide-motion.js';
+import {createPathLighting,PATH_LIGHT} from './components/warland_bp/past-path-lighting.js';
 import {shoreProbe} from './components/warland_bp/past-shore.js';
 import {safeLanding} from './components/warland_bp/past-travel.js';
 import {enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug} from './components/warland_bp/past.js';
@@ -24,6 +27,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   od.runCommand('tickingarea add circle 10000 150 10000 1 arrival_fixture true');await wait(30);
   od.runCommand('fill 9998 149 9998 10002 149 10002 stone');
   p=spawnSimulatedPlayer({dimension:od,x:10000.5,y:150,z:10000.5},'DanielGamerSC',GameMode.Creative);
+  p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);
   await wait(20);p.teleport({x:10000.5,y:150,z:10000.5});p.setGameMode(GameMode.Creative);
   const inventory=p.getComponent('inventory').container;inventory.setItem(8,new ItemStack('minecraft:diamond',3));
   const spawn=p.getSpawnPoint();
@@ -46,6 +50,38 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   d.runCommand('tickingarea add circle 212 70 -850 1 review_house true');await wait(20);
   check('collapsed upper storey is open',air(d.getBlock({x:212,y:73,z:-850})));
   d.runCommand('tickingarea remove review_house');
+  // Real API/blocks; no client is controlled. A separate fixture avoids the
+  // production guide's own lights and preserves every original cell afterward.
+  const lightRoute=Array.from({length:14},(_,i)=>[410+i,136,-850]);
+  d.runCommand('tickingarea add circle 416 137 -850 1 guide_fixture true');
+  let lightCells=[];
+  for(let i=0;i<40;i++){lightCells=lightRoute.map(([x,y,z])=>d.getBlock({x,y:y+1,z}));if(lightCells.every(Boolean))break;await wait(5)}
+  check('native guide fixture loaded',lightCells.length===14&&lightCells.every(Boolean));
+  const lightBefore=lightCells.map(b=>b.permutation),lightProps=new Map();
+  const lightStore={getDynamicProperty:k=>lightProps.get(k),setDynamicProperty:(k,v)=>lightProps.set(k,v)};
+  const testLamps=createPathLighting(()=>d,lightStore),fixture={location:{x:410.5,y:136,z:-849.5}};
+  try{
+   lightCells.forEach(b=>b.setType('minecraft:air'));lightCells[1].setType('minecraft:stone');lightCells[4].setType('minecraft:water');
+   testLamps.update([{player:fixture,route:lightRoute}]);
+   check('native path light preserves solid block',lightCells[1].typeId==='minecraft:stone');
+   check('native path light preserves water',lightCells[4].typeId==='minecraft:water');
+   check('native path illumination exists',lightCells.filter(b=>b.typeId===PATH_LIGHT.type).length===3);
+   check('native path light ownership persists',JSON.parse(lightProps.get(PATH_LIGHT.key)).length===3);
+   createPathLighting(()=>d,lightStore).update([]);
+   check('native restarted cleanup removes owned lights',lightCells.every(b=>b.typeId!==PATH_LIGHT.type)&&!lightProps.get(PATH_LIGHT.key));
+  }finally{lightCells.forEach((b,i)=>b.setPermutation(lightBefore[i]));d.runCommand('tickingarea remove guide_fixture');}
+  const pulseCheck=createGuidePulse();
+  check('native guide accepts path variables and both effects',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick));
+  check('native guide suppresses premature repeat',!pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+39));
+  check('native guide repeats every forty ticks',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+40));
+  for(let t=0;t<14.54;t+=1){
+   const c=bridgeFrame(t),cam={x:c.position[0],y:c.position[1],z:c.position[2]},focus={x:BRIDGE.at.x,y:BRIDGE.at.y+4.3,z:BRIDGE.at.z};
+   check('bridge camera clear '+t,air(d.getBlock(cam)),cam);
+   const length=Math.hypot(...['x','y','z'].map(k=>focus[k]-cam[k])),blocked=[];
+   for(let u=0;u<length;u+=.25){const at=Object.fromEntries(['x','y','z'].map(k=>[k,cam[k]+(focus[k]-cam[k])*u/length]));if(!transparent(d.getBlock(at)))blocked.push({at,type:d.getBlock(at)?.typeId})}
+   check('bridge actor sightline clear '+t,!blocked.length,blocked.slice(0,3));
+  }
+  for(const memory of [false,true])for(let t=20.634;t<27.5;t+=.5){const c=cameraAt(t),point={x:c.position[0],y:c.position[1]-(memory?0:256),z:c.position[2]};check('cave overlook camera clear '+memory+' '+t,air(d.getBlock(point)),point)}
   check('starts far from exit beacon',Math.hypot(p.location.x-PAST_GUIDE.at.x,p.location.z-PAST_GUIDE.at.z)>100,p.location);
   await wait(80);
   check('does not automatically exit or start a flight',p.dimension.id===PAST.dimension&&!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
@@ -91,11 +127,11 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   p.setGameMode(GameMode.Creative);p.teleport({x:400.5,y:148,z:-830.5});await wait(6);
   check('creative admin can edit underwater without shore bounce',Math.abs(p.location.x-400.5)<.2,p.location);p.setGameMode(GameMode.Adventure);
   p.teleport(PAST.spawn);await wait(10);
-  q=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Arrival Companion',GameMode.Adventure);await wait(20);
+  q=spawnSimulatedPlayer({dimension:d,...PAST.spawn},'Arrival Companion',GameMode.Adventure);q.setDynamicProperty('warland:first_journey_v1','complete');q.setDynamicProperty('warland:lobby_arrived_v1',true);await wait(20);
   check('movie starts from exploration',await startPastFilm(p,false,true));
   check('no arrival during movie',!pastArrivalActive(p)&&!startPastArrival(p));
   const guide=createPastGuide();check('gate hidden from film viewer',guide.emit(p)===false);
-  check('gate still usable by companion',guide.emit(q)===true);
+  check('locked exit stays hidden for companion',guide.emit(q)===false);q.setDynamicProperty(BRIDGE.key,true);check('completed companion sees exit',guide.emit(q)===true);
   await wait(25);check('film still has no arrival emitter',!pastArrivalDebug().some(s=>s.id===p.id));
   const colossus=d.getEntities({type:PAST.actor})[0];check('Colossus rotation preserved for rear shot',colossus&&Math.abs(Math.abs(colossus.getRotation().y)-180)<.1);
   for(let t=ACTOR_START;t<ACTOR_VANISH;t+=1){
@@ -120,7 +156,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('actor remains loaded through the last four closure frames',closureClock>=14.4&&closureClock<14.534,{closureClock,filmTime:pastDebug().film.elapsed});
   await wait(35);
   check('actor retires after client-visible teleport',!colossus.isValid);
-  stopPastFilm(p);check('guide returns after film',guide.emit(p)===true);
+  stopPastFilm(p);check('archive preview does not unlock exit',guide.emit(p)===false);p.setDynamicProperty(BRIDGE.key,true);check('completed guide returns after film',guide.emit(p)===true);
   check('exit restores original dimension',await exitPast(p)&&p.dimension.id===od.id);
   check('exit restores unexpired night vision',p.getEffect('night_vision')?.amplifier===1&&p.getEffect('night_vision').duration>0&&p.getEffect('night_vision').duration<6000&&!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('exit restores original mode',p.getGameMode()===GameMode.Creative);
