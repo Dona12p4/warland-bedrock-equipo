@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor 3D aprobado, sin combate ni aparición natural. La toma de 18,93 segundos ya mueve cabeza y brazo, presenta la esfera y desaparece: observado en Minecraft Windows. Se corrigió el rechazo del archivo de animación. No probado en Android. Candidato 0.8.13: encuentro al mirar al actor en el puente; todavía no instalado ni revisado visualmente."
+      "summary": "Actor 3D aprobado, sin combate ni aparición natural. La actuación mueve cabeza y brazo, presenta la esfera y desaparece; verificada visualmente en 0.8.12. Desde 0.8.13 el encuentro comienza al mirar al Coloso del puente. No probado en Android; sin nueva revisión visual en 0.8.15."
     },
     "warland:impostor": {
       "name": "El Impostor",
@@ -50,15 +50,25 @@
   "systems": [
     {
       "name": "Llegada al lobby · dos sonidos",
-      "summary": "Candidato: Reverse Cinematic Impact Trailer acompaña la llegada y Movie Logo Intro Impact marca el suelo. Alternativa: logo sobre negro de 1,2 s seguido del descenso completo con Cinematic Drama Riser. Selección en Administración > El Pasado y llegadas. Deep Cinematic Wind Hum guardado para uso futuro. Audio UI independiente de Música.",
+      "summary": "Instalado en WARLAND 3 BETA desde 0.8.14: Reverse Cinematic Impact Trailer acompaña la llegada y Movie Logo Intro Impact marca el suelo. Alternativa: logo sobre negro de 1,2 s seguido del descenso completo con Cinematic Drama Riser. Selección en Administración > El Pasado y llegadas. Deep Cinematic Wind Hum guardado para uso futuro. Audio UI independiente de Música.",
       "patterns": [
         "*arrival*",
         "*past-return*"
       ]
     },
     {
+      "name": "Corazón de Cristal · siete fases",
+      "summary": "Construcción de vidrio blanco vanilla escalonado, hueca y con luz interior. Sustituye el pabellón central sin añadir un bloque de mineral. Siete fases de deterioro, luz central siempre presente, patio de llegada y cuatro accesos libres. Avance manual en Línea del tiempo; conserva ediciones de jugadores y progreso. Preparado en completo 0.8.15.",
+      "patterns": [
+        "*crystal*",
+        "*timeline*",
+        "*lobby_light*",
+        "*lobby_birth*"
+      ]
+    },
+    {
       "name": "El Pasado",
-      "summary": "Completo 0.8.12 instalado en WARLAND 3 BETA: Coloso en movimiento y ambiente oscuro comprobados en el cliente. Conserva cueva 353/63/-742, guía por camino seco, ceniza gris ampliada y casa 212/75/-850 derruida. Progreso preservado. Retorno al juego sin franjas y saldo numérico comprobados en el cliente. Servidor conserva 0.7.8. Candidato 0.8.13 preparado: glitch sobre la cueva, encuentro con visión real en el puente, ruinas adicionales y luz móvil por camino seco. Requiere instalación con mundo cerrado.",
+      "summary": "Encuentro del Coloso en el puente y ruinas instalados en WARLAND 3 BETA desde 0.8.13. Conserva las correcciones de reproducción 0.8.12, la guía blanca móvil, la cueva, el camino seco y el progreso. El servidor 19152 conserva 0.7.8. La instalación 0.8.14 añade las dos llegadas con audio; 0.8.15 prepara el centro de cristal y oculta Warcoins durante la película. Sin revisión visual nueva.",
       "patterns": [
         "*past-*",
         "*past_*",
@@ -114,7 +124,7 @@
     },
     {
       "name": "HUD y menús",
-      "summary": "Warcoins, Keep y objeto de menú con Misiones y Asegurar zona. Sin rótulo Misiones en el HUD. Indicador de ataque oculto en reposo, con activación tras golpear y retirada al completar la recarga. Visibilidad y limpieza comprobadas en el cliente; activación por ataque validada automáticamente.",
+      "summary": "Solo Warcoins arriba a la derecha, sin Misiones ni Keep. Se oculta el panel completo durante las cinemáticas y recupera el saldo al terminar. Misiones, seguro y demás funciones siguen disponibles en sus menús. Indicador de ataque solo durante la recarga. Validación automática; esta revisión del HUD no se ha observado en el cliente.",
       "patterns": [
         "*/ui/*",
         "*personal-hud*",

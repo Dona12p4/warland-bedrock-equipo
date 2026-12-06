@@ -2,17 +2,21 @@ import {combatVisualActive} from './java-combat-visuals.js';
 import {world,system,DisplaySlotId,           } from '@minecraft/server';
                                                 
                                                    
-const sent=new Map             (),blockedUntil=new Map               (),retryAt=new Map               ();
+const sent=new Map(),blockedUntil=new Map(),retryAt=new Map(),suspended=new Set();
 export const HUD_PREFIX='WL_HUD|';
 export function hudPacket(a        ){return `${HUD_PREFIX}${a.insurance?'K1':'K0'}|${Math.max(0,Math.min(2147483647,Math.floor(a.balance)))}`;}
 export function personalHudDebug(){return [...sent].map(([id,s])=>({id,...s}));}
 export function registerPersonalHud(account                              ){
   function update(){
-    // Keep the objective for console credits; remove ONLY its shared display.
-    if(world.scoreboard.getObjectiveAtDisplaySlot(DisplaySlotId.Sidebar)?.objective.id==='warcoins')world.scoreboard.clearObjectiveAtDisplaySlot(DisplaySlotId.Sidebar);
-    if(world.getDynamicProperty('warland:heart_overlay_v1')===true)return;
+    // The top-right corner belongs only to the private balance. Removing the
+    // sidebar display does not delete objectives, mission progress or scores.
+    if(world.scoreboard.getObjectiveAtDisplaySlot(DisplaySlotId.Sidebar))world.scoreboard.clearObjectiveAtDisplaySlot(DisplaySlotId.Sidebar);
     for(const p of world.getAllPlayers())try{
-      if(combatVisualActive(p.id)||p.hasTag('warland_past_film')||p.hasTag('warland_lobby_cinematic'))continue;
+      if(world.getDynamicProperty('warland:heart_overlay_v1')===true||p.hasTag('warland_past_film')||p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_past_arrival')||p.getDynamicProperty('warland:devour_recovery')){suspended.add(p.id);continue;}
+      if(combatVisualActive(p.id))continue;
+      // A cinematic can end with the same balance it started with. Publish
+      // once on return, including interruption/reconnection, then stay idle.
+      if(suspended.delete(p.id)&&sent.has(p.id))sent.set(p.id,{...sent.get(p.id),packet:null});
       if(system.currentTick<(blockedUntil.get(p.id)??0))continue;
       const a=account(p);if(!a)continue;
       const packet=hudPacket(a),last=sent.get(p.id),retry=retryAt.get(p.id);
@@ -31,7 +35,7 @@ export function registerPersonalHud(account                              ){
     // Allow the Umbral entrance title to finish; the cached HUD stays visible.
     sent.delete(p.id);blockedUntil.set(p.id,system.currentTick+100);retryAt.set(p.id,system.currentTick+140);
   });
-  world.afterEvents.playerLeave.subscribe(({playerId})=>{sent.delete(playerId);blockedUntil.delete(playerId);retryAt.delete(playerId);});
+  world.afterEvents.playerLeave.subscribe(({playerId})=>{sent.delete(playerId);blockedUntil.delete(playerId);retryAt.delete(playerId);suspended.delete(playerId);});
   system.runInterval(update,5);
   return {update};
 }

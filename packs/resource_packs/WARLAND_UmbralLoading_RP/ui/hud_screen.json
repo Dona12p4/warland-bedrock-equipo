@@ -1417,7 +1417,7 @@
               "anchor_to": "top_right",
               "offset": [
                 -6,
-                24
+                6
               ],
               "layer": 40,
               "controls": [
@@ -1706,138 +1706,6 @@
                     ],
                     "controls": [
                       {
-                        "keep": {
-                          "type": "panel",
-                          "size": [
-                            "100%cm",
-                            15
-                          ],
-                          "controls": [
-                            {
-                              "row": {
-                                "type": "stack_panel",
-                                "orientation": "horizontal",
-                                "size": [
-                                  "100%c",
-                                  9
-                                ],
-                                "controls": [
-                                  {
-                                    "pad_l": {
-                                      "type": "panel",
-                                      "size": [
-                                        5,
-                                        1
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "icon": {
-                                      "type": "image",
-                                      "texture": "textures/ui/warland_personal/keep",
-                                      "size": [
-                                        9,
-                                        9
-                                      ],
-                                      "bilinear": false,
-                                      "layer": 43
-                                    }
-                                  },
-                                  {
-                                    "gap": {
-                                      "type": "panel",
-                                      "size": [
-                                        2,
-                                        1
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "count": {
-                                      "type": "label",
-                                      "text": "1",
-                                      "localize": false,
-                                      "shadow": true,
-                                      "font_size": "normal",
-                                      "font_scale_factor": 0.8,
-                                      "color": [
-                                        0.95,
-                                        0.96,
-                                        0.98
-                                      ],
-                                      "layer": 43
-                                    }
-                                  },
-                                  {
-                                    "pad_r": {
-                                      "type": "panel",
-                                      "size": [
-                                        5,
-                                        1
-                                      ]
-                                    }
-                                  }
-                                ],
-                                "anchor_from": "left_middle",
-                                "anchor_to": "left_middle"
-                              }
-                            }
-                          ],
-                          "bindings": [
-                            {
-                              "binding_type": "view",
-                              "source_control_name": "warland_personal_data",
-                              "source_property_name": "((not ((#wl_saved - 'WL_HUD|K1|') = #wl_saved)) and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
-                              "target_property_name": "#visible"
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "divider": {
-                          "type": "panel",
-                          "size": [
-                            1,
-                            15
-                          ],
-                          "bindings": [
-                            {
-                              "binding_type": "view",
-                              "source_control_name": "warland_personal_data",
-                              "source_property_name": "((not ((#wl_saved - 'WL_HUD|K1|') = #wl_saved)) and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
-                              "target_property_name": "#visible"
-                            }
-                          ],
-                          "controls": [
-                            {
-                              "line": {
-                                "type": "image",
-                                "texture": "textures/ui/warland_personal/pixel",
-                                "size": [
-                                  1,
-                                  9
-                                ],
-                                "anchor_from": "center",
-                                "anchor_to": "center",
-                                "offset": [
-                                  0,
-                                  0
-                                ],
-                                "color": [
-                                  0.32,
-                                  0.34,
-                                  0.38
-                                ],
-                                "alpha": 1,
-                                "layer": 41,
-                                "bilinear": false,
-                                "keep_ratio": false
-                              }
-                            }
-                          ]
-                        }
-                      },
-                      {
                         "warcoins": {
                           "type": "panel",
                           "size": [
@@ -1922,21 +1790,21 @@
                                 "anchor_to": "left_middle"
                               }
                             }
-                          ],
-                          "bindings": [
-                            {
-                              "binding_name": "#hud_title_text_string"
-                            },
-                            {
-                              "binding_type": "view",
-                              "source_property_name": "(not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO')))",
-                              "target_property_name": "#visible"
-                            }
                           ]
                         }
                       }
                     ]
                   }
+                }
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO') or (#hud_title_text_string = 'WL_PAST|ARRIVAL') or (#hud_title_text_string = 'WL_ARRIVAL|INTRO') or (#hud_title_text_string = 'WL_ARRIVAL|SCENE') or (#hud_title_text_string = 'WL_ARRIVAL|BETA') or (#hud_title_text_string = 'WL_DEVOUR|ON') or (not ((#hud_title_text_string - 'WL_HEART|F') = #hud_title_text_string))))",
+                  "target_property_name": "#visible"
                 }
               ]
             }
