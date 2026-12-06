@@ -5,7 +5,7 @@ const positionKey=p=>`${p.x},${p.y},${p.z}`;
 const valid=p=>p&&[p.x,p.y,p.z].every(Number.isInteger)&&p.x>=208&&p.x<432&&p.z>=-896&&p.z<-656&&p.y>=54&&p.y<=140;
 const lightType=n=>'minecraft:light_block_'+n;
 export function pathLightLevel(tick,index){return 8+Math.max(0,Math.min(7,Math.floor(((tick%100+100)%100-index*10)/6)));}
-export const BRIDGE_LIGHTS=[{x:296,y:69,z:-779,level:15},{x:301,y:70,z:-779,level:15},{x:298,y:65,z:-778,level:12}];
+export const BRIDGE_LIGHTS=[{x:279,y:67,z:-780,level:15},{x:279,y:68,z:-785,level:15},{x:280,y:65,z:-782,level:12}];
 // Block light sweeps forward every five seconds; no moving particle sprites.
 export function createPathLighting(dimension,store=world){
  let loaded=false,last='';const owned=new Map();

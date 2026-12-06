@@ -167,7 +167,7 @@ runtimeClock+=8000;filmTick();assert.equal(liveActor.animations.length,1,'no res
 assert.equal(liveActor.getProperty('warland:performance'),true);
 assert(Math.abs(liveActor.getProperty('warland:performance_time')-8)<.001);
 const c=policy.cameraAt(policy.ACTOR_START+8),dx=c.position[0]-policy.PAST.actorAt.x,dz=c.position[2]-policy.PAST.actorAt.z;
-assert(dz>8&&Math.abs(dx)/dz<.1,'Colossus must be shown from behind, never side/front');
+assert(dx>=4&&dx<=4.25&&dz>=3&&dz<=3.4&&c.fov===55,'Keep the approved three-quarter movie, independent of exploration facing');
 api.stopPastFilm(a);await pump(api.exitPast(a));
 console.log('PASS: free exploration, distant white exit, no forced flight and delayed actor clock.');
 
@@ -247,7 +247,8 @@ console.log('PASS: same-scene reveal, real body before control, no Colossus and 
 // Real runtime: sight-gated encounter, cancellation, concurrent spectators,
 // persistent completion and exact restoration to each approach position.
 const bridge=vm.runInContext('BRIDGE',ctx),bridgeTick=intervals.at(-1).f;
-for(const p of [a,b]){await pump(api.enterPast(p));p.setDynamicProperty(bridge.key,undefined);p.location={x:297.5,y:63,z:-771.5};p.getHeadLocation=()=>({...p.location,y:p.location.y+1.62});p.getViewDirection=()=>{const h=p.getHeadLocation(),d={x:bridge.at.x-h.x,y:bridge.at.y+4.3-h.y,z:bridge.at.z-h.z},n=Math.hypot(d.x,d.y,d.z);return {x:d.x/n,y:d.y/n,z:d.z/n}};}
+assert.deepEqual(JSON.parse(JSON.stringify(bridge.at)),{x:275,y:62,z:-782});assert.equal(bridge.yaw,90);
+for(const p of [a,b]){await pump(api.enterPast(p));p.setDynamicProperty(bridge.key,undefined);p.location={x:292.5,y:62,z:-781.5};p.getHeadLocation=()=>({...p.location,y:p.location.y+1.62});p.getViewDirection=()=>{const h=p.getHeadLocation(),d={x:bridge.at.x-h.x,y:bridge.at.y+4.3-h.y,z:bridge.at.z-h.z},n=Math.hypot(d.x,d.y,d.z);return {x:d.x/n,y:d.y/n,z:d.z/n}};}
 introDimension.getBlockFromRay=()=>({block:{typeId:'minecraft:stone'}});
 for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}
 assert(!api.pastDebug().film,'obscured actor triggered camera');
@@ -274,6 +275,23 @@ runtimeClock=bridgeStart+19000;filmTick();
 for(const [i,p] of [a,b].entries()){assert.equal(p.getDynamicProperty(bridge.key),true);assert.deepEqual(p.location,originalPositions[i]);assert(p.enabled.get('movement'));assert(api.createPastGuide().emit(p));}
 for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}assert(!api.pastDebug().film,'completed players replay encounter');
 console.log('PASS: bridge line of sight, dwell, cohort, cancellation, completion and exact return.');
+
+// An explicit completed intro re-arms only the requesting player's full walk.
+// Failed/cancelled previews and the separate Colossus reel keep checkpoints.
+a.setDynamicProperty('warland:first_journey_v1','complete');
+introDimension.getBlock=({y})=>cell(y<63);
+assert(await pump(api.startPastFilm(a)));api.stopPastFilm(a,'cancelled');
+assert.equal(a.getDynamicProperty(bridge.key),true);assert.equal(a.getDynamicProperty('warland:first_journey_v1'),'complete');
+assert(await pump(api.startPastFilm(a)));const replayStart=runtimeClock;
+runtimeClock=replayStart+28050;filmTick();runtimeClock=replayStart+28950;filmTick();
+assert.equal(a.getDynamicProperty(bridge.key),undefined);assert.equal(a.getDynamicProperty('warland:first_journey_v1'),'guide');
+assert.equal(b.getDynamicProperty(bridge.key),true,'replay reset another player');
+assert.deepEqual(a.location,{...introPolicy.spawn});assert(!api.createPastGuide().emit(a),'exit unlocked before replayed encounter');
+system.currentTick+=5;bridgeTick();assert.equal(actors.filter(e=>e.isValid).length,1,'replay did not respawn the encounter actor');
+assert.deepEqual(JSON.parse(JSON.stringify(actors.find(e=>e.isValid).location)),{x:275,y:62,z:-782});
+introDimension.getBlock=previousBlocks;
+a.setDynamicProperty(bridge.key,true);a.setDynamicProperty('warland:first_journey_v1','complete');bridgeTick();
+console.log('PASS: full intro replay re-arms encounter and locked exit for one player only; cancellation preserves checkpoints.');
 
 // Persistence must not depend on the world's absolute tick parity. Loading an
 // odd saved tick used to miss every modulo-40 write in the two-tick callback.

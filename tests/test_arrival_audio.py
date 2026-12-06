@@ -28,6 +28,20 @@ class ArrivalAudioTests(unittest.TestCase):
   self.assertEqual(visible,"(#hud_title_text_string = 'WL_ARRIVAL|INTRO')")
   self.assertGreater(intro['layer'],250)
 
+ def test_logo_is_compact_and_separate_from_vanilla_titles(self):
+  hud=json.loads((ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json').read_text())
+  controls=[c for m in hud['root_panel']['modifications'] for c in m.get('value',[]) if isinstance(c,dict)]
+  intro=next(c['warland_arrival_intro'] for c in controls if 'warland_arrival_intro' in c)
+  graphic=next(c['warland_arrival_emblem'] for c in controls if 'warland_arrival_emblem' in c)
+  logo=intro['controls'][1]['logo'];self.assertLessEqual(float(logo['size'][0][:-1]),45)
+  self.assertLessEqual(logo['max_size'][0],300);self.assertTrue(logo['keep_ratio'])
+  self.assertLessEqual(float(graphic['size'][0][:-1]),40);self.assertLessEqual(graphic['max_size'][0],260)
+  title=hud['hud_title_text'];self.assertFalse(any('warland_arrival_emblem' in c for c in title['controls']))
+  for panel in [title]+[next(iter(c.values())) for c in title['controls']]:
+   expression=next(b['source_property_name'] for b in panel['bindings'] if b.get('target_property_name')=='#visible')
+   self.assertEqual(expression.count('('),expression.count(')'),expression)
+   self.assertIn("#hud_title_text_string - 'WL_'",expression)
+
  def test_arrival_emblem_uses_readable_transparent_png(self):
   from PIL import Image
   root=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'

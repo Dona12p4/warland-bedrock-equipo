@@ -115,14 +115,20 @@ export function stopPastFilm(p,reason='cancelled'){
  if(savedFilm?.bridge)bridgeLook.forget(p.id);
  if(savedFilm?.bridge&&reason==='finished'){p.setDynamicProperty(BRIDGE.key,true);bridgeLook.forget(p.id);audit('bridge_completed',p);}
  removeViewer(p.id);restoreFilm(p);
- if(first&&reason==='finished'){
+ if(savedFilm?.replay&&reason==='finished'){
+  // Only this player's explicit, completed preview re-arms the whole route.
+  // Cancellation/errors leave existing checkpoints and other players intact.
+  p.setDynamicProperty(BRIDGE.key,undefined);bridgeLook.forget(p.id);guide.forget(p.id);
+  audit('journey_replayed',p);
+ }
+ if((first||savedFilm?.replay)&&reason==='finished'){
   p.setDynamicProperty(firstKey,'guide');
   notice(p,'Sigue el camino entre las ruinas hasta el puente.');
  }
  wind.update(p,stormActive(p));audit('cinema_stopped',p,{reason});releaseRegions();
 }
 function attachViewer(s,p,firstEntry){
- const saved={firstEntry,bridge:!!s.bridge,mode:p.getGameMode(),location:{...p.location},rotation:p.getRotation(),hidden:p.onScreenDisplay.getHiddenHudElements(),permissions:permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};
+ const saved={firstEntry,replay:s.intro&&!firstEntry&&pastAdmin(p.name),bridge:!!s.bridge,mode:p.getGameMode(),location:{...p.location},rotation:p.getRotation(),hidden:p.onScreenDisplay.getHiddenHudElements(),permissions:permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};
  p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));p.addTag(PAST.filmTag);s.viewers.set(p.id,{p,firstEntry});
  wind.stop(p);guide.forget(p.id);
  permissions.forEach(c=>p.inputPermissions.setPermissionCategory(c,false));p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
@@ -346,7 +352,7 @@ export function unstuckPast(p,automatic=false){
 async function menu(p){
  const f=new ActionFormData().title('El Pasado').body('Un lugar que permanece en la memoria.').button('Recorrer las cenizas');
  const actions=[()=>enterPast(p,false)];
- if(pastAdmin(p.name)){f.button('Ver introducción · glitch y aparición');actions.push(()=>startPastFilm(p));f.button('Ver el Coloso');actions.push(()=>startPastFilm(p,false,true));f.button('Antes de la ceniza · vista previa');actions.push(()=>enterPast(p,true))}
+ if(pastAdmin(p.name)){f.button('Repetir introducción y recorrido');actions.push(()=>startPastFilm(p));f.button('Ver el Coloso');actions.push(()=>startPastFilm(p,false,true));f.button('Antes de la ceniza · vista previa');actions.push(()=>enterPast(p,true))}
  if(read(p,PAST.returnKey)){f.button('Volver');actions.push(()=>exitPast(p))}
  if(inPast(p)){f.button('Volver a la entrada');actions.push(()=>unstuckPast(p))}
  const r=await f.show(p);if(!r.canceled)await actions[r.selection]?.();

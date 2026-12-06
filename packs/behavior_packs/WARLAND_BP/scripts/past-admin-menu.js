@@ -12,7 +12,7 @@ export function pastAdminPage(p){
  return {title:'El Pasado y llegadas',body:'Pruebas de viaje y cinemáticas. Conservan tu inventario y cama.\nLa luz de salida de El Pasado te lleva al lobby con su animación.',rows:[
   action('past-arrival','Entrar a El Pasado · buscar la luz',()=>enterPast(p,false,true)),
   action('past-ruins','Recorrer ruinas · sin llegada',()=>enterPast(p,false,true)),
-  action('past-film','Ver introducción · glitch y aparición',()=>startPastFilm(p)),
+  action('past-film','Repetir introducción y recorrido',()=>startPastFilm(p)),
   action('past-archive','Ver el Coloso',()=>startPastFilm(p,false,true)),
   action('past-intact','Antes de la ceniza · vista previa',()=>enterPast(p,true)),
   ...(inPast(p)?[
@@ -21,7 +21,7 @@ export function pastAdminPage(p){
    action('past-lobby','Volver al lobby · con animación',()=>exitPast(p,true)),
    action('past-origin','Regresar a mi punto anterior',()=>exitPast(p)),
   ]:[action('lobby-visit','Visitar el lobby',()=>p.runCommand('warland:lobby'))]),
-  action('lobby-arrival','Probar llegada del lobby · desde su luz',()=>p.runCommand('warland:llegada')),
+  action('lobby-arrival','Probar llegada del lobby',()=>p.runCommand('warland:llegada')),
   action('arrival-reverse','Probar Reverse + impacto',()=>p.runCommand('warland:llegada_reverse')),
   action('arrival-drama','Probar logo 6,2 s + Drama',()=>p.runCommand('warland:llegada_drama')),
   action('arrival-use-reverse','Usar Reverse en las llegadas',()=>p.runCommand('warland:llegada_usar_reverse')),

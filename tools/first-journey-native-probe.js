@@ -58,13 +58,13 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('cannot manually replay as nonadmin',!await startPastFilm(q));
   check('guide checkpoint reconnect claimed',requestFirstJourney(q));await wait(45);
   check('guide checkpoint does not replay film',!pastDebug().film&&q.dimension.id===PAST.dimension);
-  q.teleport({x:297.5,y:63,z:-771.5},{rotation:{x:-20,y:-174}});await wait(2);
+  q.teleport({x:292.5,y:62,z:-781.5},{rotation:{x:-9,y:90}});await wait(2);
   check('bridge actor is visible from approach',bridgeVisible(q),q.getViewDirection());
   check('first glimpse retains control',!pastDebug().film);
   await until(()=>pastDebug().film?.bridge,100);
   check('encounter owns camera only after seeing actor',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   await until(()=>q.getDynamicProperty(BRIDGE.key)===true,480);
-  check('encounter returns near approach',Math.hypot(q.location.x-297.5,q.location.z+771.5)<1,q.location);
+  check('encounter returns near approach',Math.hypot(q.location.x-292.5,q.location.z+781.5)<1,q.location);
   check('exit lights after disappearance',createPastGuide().emit(q));
   check('encounter restores first person control',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   await wait(45);check('encounter does not replay for completed player',!pastDebug().film);

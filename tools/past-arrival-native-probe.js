@@ -80,7 +80,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   for(let t=0;t<14.54;t+=1){
    const c=bridgeFrame(t),cam={x:c.position[0],y:c.position[1],z:c.position[2]},focus={x:BRIDGE.at.x,y:BRIDGE.at.y+4.3,z:BRIDGE.at.z};
    check('bridge camera clear '+t,air(d.getBlock(cam)),cam);
-   check('bridge shot is behind the cape '+t,BRIDGE.yaw===180&&cam.z>BRIDGE.at.z&&Math.abs(cam.x-BRIDGE.at.x)/(cam.z-BRIDGE.at.z)<.1);
+   check('bridge movie keeps approved three-quarter angle '+t,BRIDGE.yaw===90&&cam.x>BRIDGE.at.x+2.9&&cam.x<BRIDGE.at.x+3.5&&cam.z<BRIDGE.at.z-3.9&&cam.z>BRIDGE.at.z-4.3&&c.fov===55);
    const length=Math.hypot(...['x','y','z'].map(k=>focus[k]-cam[k])),blocked=[];
    for(let u=0;u<length;u+=.25){const at=Object.fromEntries(['x','y','z'].map(k=>[k,cam[k]+(focus[k]-cam[k])*u/length]));if(!transparent(d.getBlock(at)))blocked.push({at,type:d.getBlock(at)?.typeId})}
    check('bridge actor sightline clear '+t,!blocked.length,blocked.slice(0,3));
@@ -141,7 +141,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   for(let t=ACTOR_START;t<ACTOR_VANISH;t+=1){
    const c=cameraAt(t),cam={x:c.position[0],y:c.position[1],z:c.position[2]},focus={x:PAST.actorAt.x,y:PAST.actorAt.y+4.1,z:PAST.actorAt.z+.5};
    check('rear camera clear '+t,air(d.getBlock(cam)),cam);
-   const dx=cam.x-PAST.actorAt.x,dz=cam.z-PAST.actorAt.z;check('camera hides front and side '+t,dz>8&&Math.abs(dx)/dz<.1,{dx,dz});
+   const dx=cam.x-PAST.actorAt.x,dz=cam.z-PAST.actorAt.z;check('archive keeps approved three-quarter movie '+t,dx>=3.99&&dx<=4.26&&dz>=2.99&&dz<=3.41&&c.fov===55,{dx,dz});
    const len=Math.hypot(...['x','y','z'].map(k=>focus[k]-cam[k])),blocked=[];
    for(let u=0;u<len;u+=.25){const at=Object.fromEntries(['x','y','z'].map(k=>[k,cam[k]+(focus[k]-cam[k])*u/len]));const b=d.getBlock(at);if(!air(b))blocked.push({at,type:b?.typeId})}
    check('cape visible without terrain obstruction '+t,!blocked.length,blocked.slice(0,3));
@@ -184,6 +184,18 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('Lobby transfer keeps inventory',inventory.getItem(8)?.amount===3&&inventory.getItem(8)?.typeId==='minecraft:diamond');
   check('Lobby transfer preserves personal spawn',JSON.stringify(p.getSpawnPoint())===JSON.stringify(spawn));
   check('Lobby preserves original mode',p.getGameMode()===GameMode.Creative);
+  // Replaying from the admin menu must re-arm the entire route, not just film.
+  p.setDynamicProperty(BRIDGE.key,true);p.setDynamicProperty('warland:first_journey_v1','complete');
+  check('menu intro replay starts after a completed journey',await pastAdminPage(p).rows.find(r=>r.id==='past-film').run());
+  check('replay is intro, not a direct Colossus reel',pastDebug().film?.intro);
+  for(let n=0;n<700&&pastDebug().film;n++)await wait(1);
+  check('replay returns to cave',p.dimension.id===PAST.dimension&&Math.hypot(p.location.x-PAST.spawn.x,p.location.z-PAST.spawn.z)<.1,p.location);
+  check('replay re-arms only own encounter',!p.getDynamicProperty(BRIDGE.key)&&q.getDynamicProperty(BRIDGE.key)===true);
+  check('replay resumes full walking journey',p.getDynamicProperty('warland:first_journey_v1')==='guide'&&!createPastGuide().emit(p));
+  await wait(10);const waiting=d.getEntities({type:PAST.actor})[0];
+  check('encounter respawns at requested location',waiting&&Math.hypot(waiting.location.x-275,waiting.location.y-62,waiting.location.z+782)<.01,waiting?.location);
+  check('encounter faces away from east approach',waiting&&Math.abs(waiting.getRotation().y-90)<.1,waiting?.getRotation());
+  check('replayed intro keeps inventory and bed',inventory.getItem(8)?.amount===3&&JSON.stringify(p.getSpawnPoint())===JSON.stringify(spawn));
   console.warn('[PAST_ARRIVAL_RESULT] '+JSON.stringify({passed:true,checks,clientVisualVerified:false}));
  }catch(e){console.warn('[PAST_ARRIVAL_RESULT] '+JSON.stringify({passed:false,error:String(e),stack:e.stack,checks}));}
  finally{try{if(p?.isValid){stopPastArrival(p);stopPastFilm(p);p.disconnect()}q?.disconnect();world.getDimension('overworld').runCommand('tickingarea remove arrival_fixture')}catch{}}
