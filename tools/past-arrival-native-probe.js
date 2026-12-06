@@ -36,8 +36,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('real menu entry starts',await menu.rows.find(r=>r.id==='past-arrival').run());
   check('Past suppresses native night vision',!p.getEffect('night_vision')&&!!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
-  check('entry floor safe',!air(d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}))&&!d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}).isLiquid);
-  check('entry body and head clear',air(d.getBlock(PAST.spawn))&&air(d.getBlock({...PAST.spawn,y:PAST.spawn.y+1})));
+  // A native dimension transfer can finish before the chunk exposes block handles.
+  // Wait for loaded handles, then keep the same floor/body assertions.
+  let entryFloor,entryBody,entryHead;
+  for(let attempt=0;attempt<40;attempt++){
+   entryFloor=d.getBlock({...PAST.spawn,y:PAST.spawn.y-1});entryBody=d.getBlock(PAST.spawn);entryHead=d.getBlock({...PAST.spawn,y:PAST.spawn.y+1});
+   if(entryFloor&&entryBody&&entryHead)break;await wait(5);
+  }
+  check('entry floor safe',!!entryFloor&&!air(entryFloor)&&!entryFloor.isLiquid,{type:entryFloor?.typeId});
+  check('entry body and head clear',air(entryBody)&&air(entryHead));
   for(const [x,y,z]of CAVE_ROUTE){
    const pass=b=>air(b)||['minecraft:vine','minecraft:glow_lichen','minecraft:fern','minecraft:short_grass','minecraft:tallgrass','minecraft:deadbush','minecraft:snow_layer'].includes(b?.typeId);
    let feet,head,below;

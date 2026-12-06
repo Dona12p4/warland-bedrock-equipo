@@ -1,9 +1,9 @@
 # Llegada del lobby: Reverse y Drama
 
-Preparación del 06/12/2026 sobre la entrega instalada 0.8.13. Candidato 0.8.14.
-Integra la fuente del encuentro, ruinas y guía ya instalados; esta actualización
-solo sustituye paquetes y conserva la DB actual sin abrirla. El documento no
-acredita por sí solo una instalación.
+Instalado el 06/12/2026 como 0.8.14 en WARLAND 3 BETA y Shared sobre la entrega
+0.8.13. Conserva el encuentro, ruinas y guía ya instalados. Se sustituyeron solo
+paquetes, con respaldo cerrado; DB, inventarios y progreso íntegros. Servidor
+19152 sin modificar. No se realizó revisión visual ni escucha dentro del cliente.
 
 ## Secuencias
 
@@ -71,3 +71,6 @@ dentro de Minecraft se declaran aparte; no se deducen del resultado de BDS.
 
 Las mezclas locales `reverse-preview.ogg` y `drama-preview.ogg` sirven para
 comparar tiempos y audio. No son una captura del recorrido 3D de Minecraft.
+
+Resultado: 88 pruebas de proyecto, 204 registros + 30 comprobaciones nativas de
+variantes y 204 + 559 de regresión, sin errores finales y con cierre correcto.

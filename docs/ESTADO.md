@@ -1,3 +1,15 @@
+## Vigente: dos llegadas con audio Mixkit 0.8.14 (06/12/2026)
+
+Instalado con respaldo cerrado en **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID, 1.366 archivos exactos. Integra la fuente y conserva el terreno del encuentro/ruinas/guía 0.8.13 que otro chat acababa de instalar. Esta entrega cambia solo 13 archivos de paquetes (4 nuevos); DB sin abrir, inventarios, progreso y TODOS los archivos ajenos a packs/referencias idénticos al respaldo. No reinstalar la delta del puente ni reiniciar jugadores. Servidor19152 sin tocar ni reiniciar, sigue sin paridad con esta beta.
+
+Reverse por defecto: Reverse Cinematic Impact Trailer en la bajada y Movie Logo Intro Impact al suelo a8s; fin11,1s. Alternativa Drama: logo WARLAND sobre negro1,2s, luego la misma espiral/toma distante/descenso; clímax e impacto a9,2s, fin12,3s. Deep Cinematic Wind Hum guardado para después. Sonidos por jugador y categoría UI, independientes de Música; recuperación/cancelación cierra pantalla, audio, cámara y permisos propios. Administración > El Pasado y llegadas permite probar/elegir; comandos `/warland:llegada_reverse`, `/warland:llegada_drama`, `/warland:llegada_usar_reverse`, `/warland:llegada_usar_drama`. La prueba requiere estar dentro de la luz del lobby.
+
+88 pruebas de proyecto; BDS1.26.60.6 con204 registros+30 comprobaciones de audio/variantes/concurrencia/recuperación y204+559 de regresión de El Pasado. Cero errores nativos finales y Quit correctly. La primera regresión leyó el bloque de llegada antes de cargar: se añadió espera limitada solo en la sonda; las aserciones se conservaron. No control visual ni escucha dentro de Minecraft, no FPS móvil medidos. Mezclas sin saturación, tres OGG359.288 bytes.
+
+Los originales Mixkit y OGG individuales se excluyen de Git/Pages por licencia. `tools/prepare_arrival_audio.py --download` obtiene cuatro originales por SHA256; el constructor y preparador del laboratorio materializan los recursos locales. El catálogo documenta todos los sonidos y enlaza Mixkit, sin redistribuir pistas sueltas. El addon completo incorpora los tres efectos usados.
+
+Fuente `C:/Users/USER/.codex/worktrees/arrival-audio/WARLAND`, rama `codex/llegada-audio-mixkit`, Base0.6.39/Lobby1.2.6/UmbralLoading1.1.34. Completo `exports/WARLAND.mcaddon`, SHA256c297f4e7264b5f038c809e671ed1e66b6fb36c5fc66d2e6cc2588b58a28ae189. Respaldo `backups/arrival-audio-0.8.14-preinstall-20261206`; informes `outputs/arrival-audio-20261206/installation.json`, `native-arrival-integrated.json`, `native-regression-integrated.json` y `audio-validation.json`. Publicar rama no integra main/Pages. Vista previa local guardada; servidor de comparación y apertura file:// bloqueados por herramientas, no se afirmó mostrada.
+
 ## Preparado, NO instalado: encuentro y ruinas 0.8.13 (06/12/2026)
 
 Orden vigente: trabajar en segundo plano mientras el usuario juega. No controlar ni cerrar Minecraft, no editar/copiar la DB abierta ni detener servidores. El mundo normal WARLAND 3 BETA y Shared siguen en 0.8.12; servidor19152 conserva 0.7.8. `exports/WARLAND.mcaddon` NO se sustituyó.

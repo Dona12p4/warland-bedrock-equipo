@@ -1,3 +1,7 @@
+## 06/12/2026: audio de llegada y variante de logo breve
+
+El usuario confirmó Reverse durante la bajada y Movie impact al suelo. La segunda variante usa un logo breve sobre negro y conserva el descenso; no se extiende la cinemática para reproducir todo el Drama riser. Deep wind se guarda sin mezclar. Los recursos individuales se mantienen fuera de Git/Pages según la licencia de Mixkit. Entrega0.8.14 instalada solo en mundo normal y Shared, conservando0.8.13 y sin modificar19152. Ver LLEGADA-AUDIO-MIXKIT.md.
+
 ## 06/12/2026: encuentro en el puente, candidato en segundo plano
 
 El usuario pide continuar sin controlar Minecraft mientras juega. La toma final intacta y su glitch se trasladan sobre la cueva; la aparición sigue dentro. Un Coloso en 298.5/64/-782.5 mira alrededor y requiere visión real durante 1.5 s antes de la toma de su desaparición. Solo completar esa toma habilita la salida. El recorrido se verifica en una copia cerrada; las ruinas conservan la cueva y los pasos secos. Preparación 0.8.13 en curso, NO instalada ni revisión visual del cliente. Coordinar textos y luz móvil con codex/textos-guia-pixel antes de preparar la entrega conjunta. No cerrar cliente ni servidor, no tocar DB oficial abierta ni volver a reiniciar progreso.
