@@ -19,7 +19,7 @@ def structural(name):
 
 def prepare(source,routes_path,out):
     out.mkdir(parents=True,exist_ok=False)
-    a=Editor(source);original=dict(a.records);routes=json.loads(routes_path.read_text())
+    a=Editor(source);original=dict(a.records);routes=json.loads(routes_path.read_text(encoding='utf-8'))
     route=[tuple(p) for r in routes.values() for p in r]
     reserved={(x+dx,yy,z+dz) for x,y,z in route for dx in (-1,0,1) for dz in (-1,0,1) for yy in range(y-1,y+3)}
     entities=[]
@@ -28,9 +28,9 @@ def prepare(source,routes_path,out):
         r=nbt.NBT(value)
         while r.i<len(value):
             _,v=r.root()
-            if all(k in v for k in ('x','y','z')):entities.append(tuple(v[k][1] for k in ('x','y','z')))
-    support={(x,y,z) for x,ey,z in entities for y in range(60,min(140,ey+2))}
-    support.update((x+dx,y,z+dz) for x,ey,z in entities for dx in (-1,0,1) for dz in (-1,0,1) for y in range(ey-1,ey+2))
+            if all(k in v for k in ('x','y','z')):entities.append((tuple(v[k][1] for k in ('x','y','z')),v.get('id',(8,''))[1]))
+    support={(x,y,z) for (x,ey,z),kind in entities for y in range(60,min(140,ey+2))}
+    support.update((x+dx,y,z+dz) for (x,ey,z),kind in entities for dx in (-1,0,1) for dz in (-1,0,1) for y in range(ey-1,ey+2) if kind!='Campfire')
     def cave(x,y,z):return 338<=x<=369 and -758<=z<=-724
     def protected(x,y,z):return cave(x,y,z) or (x,y,z) in reserved or (x,y,z) in support
     changed=[];regions=collections.Counter();eligible=collections.Counter()
@@ -48,7 +48,7 @@ def prepare(source,routes_path,out):
           elif 315<=x<=330 and -750<=z<=-735:
             label='statue_321';cut=(y>=68 and x>=320) or ((x-318)/3)**2+((z+743)/5)**2+((y-68)/4)**2<1
           elif 244<=x<=273 and -740<=z<=-713:
-            label='portal_258';cut=(y>=90 and x>=251) or (y>=70 and abs((x-255)*.6+(z+727))<4.5) or (y>=66 and x>=261 and z>=-729)
+            label='portal_258';cut=(y>=99) or (y>=90 and x>=251) or (y>=70 and abs((x-255)*.6+(z+727))<4.5) or (y>=66 and x>=261 and z>=-729)
           else:
             # Broad coherent breaches instead of independent random holes.
             radius=5.5+((tx*3+tz)%4)*.7
@@ -64,6 +64,32 @@ def prepare(source,routes_path,out):
           p=(x+dx,y+dy,z+dz);name=a.name(*p)
           if protected(*p) or not any(s in name for s in ('vine','lantern','torch','scaffolding')):continue
           if all(a.name(p[0]+xx,p[1]+yy,p[2]+zz) in PASS for xx,yy,zz in [(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]):a.set_block(*p,'minecraft:air','unsupported_detail');changed.append(p)
+    # A breach must not strand fragments in the air. Follow remaining solid
+    # neighbours out of the removed surface; retain components reaching real
+    # ground, the protected route/cave or a container support. Existing floating
+    # features that do not touch this edit are outside this bounded correction.
+    neighbours=[(1,0,0),(-1,0,0),(0,1,0),(0,-1,0),(0,0,1),(0,0,-1)]
+    seen=set();anchored=set();floating=0
+    def solid(p):
+        name=a.name(*p)
+        return name not in PASS|{'unloaded','minecraft:water','minecraft:flowing_water','minecraft:lava','minecraft:flowing_lava'} and not name.startswith('minecraft:light_block')
+    seeds={ (x+dx,y+dy,z+dz) for x,y,z in changed for dx,dy,dz in neighbours }
+    for seed in sorted(seeds):
+        if seed in seen or not solid(seed):continue
+        todo=[seed];seen.add(seed);part=[];supported=False
+        while todo:
+            p=todo.pop();part.append(p);x,y,z=p
+            if y<=64 or protected(x,y,z) or not(208<x<431 and -896<z<-657 and y<136):
+                supported=True;continue
+            for dx,dy,dz in neighbours:
+                q=(x+dx,y+dy,z+dz)
+                if q in anchored:supported=True
+                elif q not in seen and solid(q):seen.add(q);todo.append(q)
+        if supported:anchored.update(part)
+        else:
+            for p in part:
+                if structural(a.name(*p)) and not protected(*p):
+                    a.set_block(*p,'minecraft:air','unsupported_fragment');changed.append(p);floating+=1
     # Low, supported rubble on real ground outside walking lanes. No floating
     # reconstruction pieces and no overwrites of water, containers or plants.
     rubble=[];used=set()
@@ -86,13 +112,13 @@ def prepare(source,routes_path,out):
     with zipfile.ZipFile(out/'delta.zip','w',zipfile.ZIP_DEFLATED) as dst,zipfile.ZipFile(out/'terrain-after.zip','w',zipfile.ZIP_DEFLATED) as full:
       for k,v in a.records.items():
         after=pack(*a.cache[k][:2]) if k in a.changed else v;full.writestr(k.hex(),after)
-        if k in a.changed:
+        if k in a.changed and after!=original[k]:
           assert len(k)==10 and k[8]==47 and struct.unpack('<b',k[9:])[0]<9
           dst.writestr('before/'+k.hex(),original[k]);dst.writestr('after/'+k.hex(),after)
           manifest.append({'key':k.hex(),'before':hashlib.sha256(original[k]).hexdigest(),'after':hashlib.sha256(after).hexdigest()})
     assert all(regions[k]>30 for k in ('house_253','statue_309','statue_321','portal_258')),dict(regions)
     report={'source':str(source),'counts':dict(a.counts),'removedByRegion':dict(regions),'eligibleByRegion':dict(eligible),'subchunks':manifest,'routeCellsVerified':len(set(route)),'protectedCave':[338,369,-758,-724],'blockEntitiesAndSupportsPreserved':True,'intactSetsPreserved':True,'inventoryRecordsInDelta':False,'officialModified':False,'rubble':rubble}
-    (out/'report.json').write_text(json.dumps(report,indent=2))
+    (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     print(json.dumps({k:report[k]for k in ('counts','removedByRegion','routeCellsVerified')}))
 
 if __name__=='__main__':

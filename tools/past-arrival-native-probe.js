@@ -85,7 +85,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const dry={x:396.5,y:150,z:-830.5};await wait(20);
   check('fixture dry floor exists',d.getBlock({...dry,y:149}).typeId==='minecraft:stone',{type:d.getBlock({...dry,y:149}).typeId,liquid:d.getBlock({...dry,y:149}).isLiquid,safe:safeLanding(d,dry),probe:shoreProbe(d,dry)});
   check('fixture water detected',shoreProbe(d,{x:400.5,y:149.9,z:-830.5}).water,{type:d.getBlock({x:400,y:149,z:-830}).typeId,probe:shoreProbe(d,{x:400.5,y:149.9,z:-830.5})});
-  p.teleport(dry);for(let n=0;n<80&&!p.getDynamicProperty('warland:past_dry_ground_v1');n+=2)await wait(2);
+  p.teleport(dry);await wait(25);
   check('dry checkpoint saved',Math.abs(p.location.y-dry.y)<.2&&p.getDynamicProperty('warland:past_dry_ground_v1')!==undefined,{location:p.location,saved:p.getDynamicProperty('warland:past_dry_ground_v1'),probe:shoreProbe(d,p.location),loaded:pastDebug().loaded});
   p.teleport({x:398.85,y:150,z:-830.5});await wait(6);
   check('bank edge does not teleport before water contact',Math.abs(p.location.x-398.85)<.05,p.location);

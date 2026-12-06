@@ -16,7 +16,7 @@ const busy=new Set(),lastSafe=new Map(),regions=new Set(),regionLoads=new Map();
 const music=createPastMusic(),wind=createPastWind(),guide=createPastGuide(),lighting=createPastLighting(),travel=new Map();let travelCursor=0;
 const bridgeLook=createBridgeLook();let idleBridge=false;
 const firstKey='warland:first_journey_v1';
-const dryGround=new Map(),dryKey='warland:past_dry_ground_v1';
+const dryGround=new Map(),dryPersistAt=new Map(),dryKey='warland:past_dry_ground_v1';
 const filmMember=p=>film?.viewers.has(p.id);
 const filmDuration=s=>s.intro?PAST_INTRO.duration:PAST.duration-ACTOR_START;
 const filmTimeline=(s,t)=>s.intro?t:t+ACTOR_START;
@@ -84,7 +84,7 @@ export async function enterPast(p,normal=false,skipArrival=false){
   saveOrigin(p);p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.4,fadeOutTime:.6}});
   await wait(4);if(!alive(p)||heart(p))return false;
   p.teleport(offsetPoint(normal?PAST.entrance:PAST.spawn,normal),{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(explorationMode(p));
-  lastSafe.set(p.id,{...p.location});dryGround.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);fog(p,normal);music.update(p);
+  lastSafe.set(p.id,{...p.location});dryGround.delete(p.id);dryPersistAt.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);fog(p,normal);music.update(p);
   wind.update(p,stormActive(p));guide.forget(p.id);
   notice(p,needsBridge(p)?'Sigue el camino entre las ruinas hasta el puente.':'Busca la luz blanca para volver al lobby.');audit('entered',p,{normal});return true;
  }catch(e){notice(p,String(e.message??e));audit('entry_error',p,{error:String(e)});return false}
@@ -149,7 +149,7 @@ export async function exitPast(p,toLobby=false){
    p.teleport(s.location,{dimension:world.getDimension(s.dimension),rotation:s.rotation});p.setGameMode(s.mode);
   }
   if(toLobby&&p.getDynamicProperty(firstKey)==='guide')p.setDynamicProperty(firstKey,'complete');
-  p.setDynamicProperty(PAST.returnKey,undefined);lastSafe.delete(p.id);dryGround.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);guide.forget(p.id);wind.stop(p);music.stop(p);fog(p,false);audit('returned',p,{dimension:p.dimension.id,route:toLobby?'lobby':'origin'});return true;
+  p.setDynamicProperty(PAST.returnKey,undefined);lastSafe.delete(p.id);dryGround.delete(p.id);dryPersistAt.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);guide.forget(p.id);wind.stop(p);music.stop(p);fog(p,false);audit('returned',p,{dimension:p.dimension.id,route:toLobby?'lobby':'origin'});return true;
  }catch(e){notice(p,'No se pudo regresar todavía. Repite /warland:pasado_salir.');audit('return_error',p,{error:String(e)});return false}
  finally{busy.delete(p.id);releaseRegions()}
 }
@@ -211,7 +211,7 @@ world.afterEvents.playerDimensionChange.subscribe(({player:p})=>system.runTimeou
  if(!p.isValid)return;
  if(!inPast(p)){if(filmMember(p))stopPastFilm(p,'dimension');wind.stop(p);guide.forget(p.id);music.stop(p);fog(p,false);releaseRegions()}
 },4));
-world.afterEvents.playerLeave.subscribe(({playerId})=>{bridgeLook.forget(playerId);lastSafe.delete(playerId);dryGround.delete(playerId);travel.delete(playerId);music.forget(playerId);wind.forget(playerId);guide.forget(playerId);busy.delete(playerId);removeViewer(playerId);releaseRegions()});
+world.afterEvents.playerLeave.subscribe(({playerId})=>{bridgeLook.forget(playerId);lastSafe.delete(playerId);dryGround.delete(playerId);dryPersistAt.delete(playerId);travel.delete(playerId);music.forget(playerId);wind.forget(playerId);guide.forget(playerId);busy.delete(playerId);removeViewer(playerId);releaseRegions()});
 world.afterEvents.worldLoad.subscribe(()=>{loaded=true;try{dimension();audit('dimension_loaded',null)}catch(e){audit('dimension_error',null,{error:String(e)})}});
 system.runInterval(()=>{
  if(!loaded)return;
@@ -304,7 +304,9 @@ system.runInterval(()=>{
    if(safeLanding(p.dimension,target)){p.teleport(target);p.clearVelocity();lastSafe.set(p.id,{...target});travel.delete(p.id)}
   }else if(probe.dry&&p.isOnGround){
    dryGround.set(p.id,{...at});
-   if(system.currentTick%40===0)p.setDynamicProperty(dryKey,JSON.stringify(at));
+   // Interval callbacks inherit the loaded world's tick phase; modulo 40
+   // can otherwise never match an interval of 2 starting on an odd tick.
+   if(system.currentTick>=(dryPersistAt.get(p.id)??0)){p.setDynamicProperty(dryKey,JSON.stringify(at));dryPersistAt.set(p.id,system.currentTick+40);}
   }
  }catch(e){audit('shore_error',p,{error:String(e)})}
 },2);
@@ -360,6 +362,7 @@ system.runInterval(()=>{
   if(!actor?.isValid){
    const d=dimension();if(!d.getBlock(BRIDGE.at))return;
    for(const e of d.getEntities({type:PAST.actor}))e.remove();
+   for(const p of pending)bridgeLook.forget(p.id);
    actor=d.spawnEntity(PAST.actor,BRIDGE.at);actor.setRotation({x:0,y:BRIDGE.yaw});
    actor.setProperty('warland:performance',false);actor.setProperty('warland:performance_time',0);idleBridge=true;
   }

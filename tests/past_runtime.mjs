@@ -252,7 +252,15 @@ introDimension.getBlockFromRay=()=>({block:{typeId:'minecraft:stone'}});
 for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}
 assert(!api.pastDebug().film,'obscured actor triggered camera');
 introDimension.getBlockFromRay=()=>undefined;
+const bridgeViews=[a.getViewDirection,b.getViewDirection];
+for(const p of [a,b])p.getViewDirection=()=>({x:0,y:0,z:1});
+for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}assert(!api.pastDebug().film,'looking away triggered camera');
+for(const [i,p]of [a,b].entries())p.getViewDirection=bridgeViews[i];
 system.currentTick+=5;bridgeTick();assert(!api.pastDebug().film,'first glimpse cannot trigger immediately');
+for(const p of [a,b])p.getViewDirection=()=>({x:0,y:0,z:1});
+system.currentTick+=20;bridgeTick();
+for(const [i,p]of [a,b].entries())p.getViewDirection=bridgeViews[i];
+system.currentTick+=20;bridgeTick();assert(!api.pastDebug().film,'interrupted glance was counted as continuous');
 const originalPositions=[{...a.location},{...b.location}];
 for(let i=0;i<7;i++){system.currentTick+=5;bridgeTick();}
 await pump(Promise.resolve().then(async()=>{for(let i=0;i<10;i++){for(const f of timeouts.splice(0))f();await Promise.resolve()}}));
@@ -266,3 +274,14 @@ runtimeClock=bridgeStart+19000;filmTick();
 for(const [i,p] of [a,b].entries()){assert.equal(p.getDynamicProperty(bridge.key),true);assert.deepEqual(p.location,originalPositions[i]);assert(p.enabled.get('movement'));assert(api.createPastGuide().emit(p));}
 for(let i=0;i<9;i++){system.currentTick+=5;bridgeTick();}assert(!api.pastDebug().film,'completed players replay encounter');
 console.log('PASS: bridge line of sight, dwell, cohort, cancellation, completion and exact return.');
+
+// Persistence must not depend on the world's absolute tick parity. Loading an
+// odd saved tick used to miss every modulo-40 write in the two-tick callback.
+const shoreTick=intervals.find(x=>x.t===2).f,shoreBlocks=introDimension.getBlock;
+introDimension.getBlock=({y})=>cell(y<63);b.isOnGround=true;b.location={x:354.5,y:63,z:-741.5};
+system.currentTick=10001;shoreTick();
+assert.equal(JSON.parse(b.getDynamicProperty('warland:past_dry_ground_v1')).x,354.5);
+b.location.x=352.5;system.currentTick+=42;shoreTick();
+assert.equal(JSON.parse(b.getDynamicProperty('warland:past_dry_ground_v1')).x,352.5);
+introDimension.getBlock=shoreBlocks;
+console.log('PASS: dry checkpoint persists and refreshes on odd ticks.');
