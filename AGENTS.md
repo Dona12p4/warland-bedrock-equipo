@@ -1,3 +1,15 @@
+## Preparado, NO instalado: encuentro y repeticion 0.8.16 (06/12/2026)
+
+El usuario juega y ordena trabajar en segundo plano: no controlar ni cerrar Minecraft, no abrir/copiar/modificar su DB, no instalar ni detener servidores. Mundo normal WARLAND 3 BETA y Shared siguen0.8.15; export oficial conservado. Servidor19152 sin tocar.
+
+Candidato `C:/Users/USER/.codex/worktrees/past-guide-portal/WARLAND/.local/complete-encounter-0.8.16-final`, rama `codex/past-encounter-replay`. Un BP/RP, mismas UUID,1366 archivos. SHA256 e5a62c5b863806115896f1a6a74498f29ddd166239c07273d7a0645a5d70d9e2. Base0.6.41/HUD1.1.36. Informes y addon en `outputs/past-encounter-0816-candidate/`; no sustituir export oficial antes de instalar.
+
+Correccion del usuario: encontrar de espaldas no significa cambiar la pelicula. Coloso275/62/-782, yaw90 hacia el oeste. Camara de tres cuartos/FOV55 anterior restaurada exactamente y transformada con el actor. Modelo, animacion, mano y rastro1200 particulas intactos. Guia adaptada sin editar terreno ni agua; conserva parkour. Repetir introduccion y recorrido rearma solo la marca de encuentro del solicitante al completar la intro, deja etapa guia, aparece en cueva y bloquea salida hasta completar el encuentro. Cancelar no reinicia marcas; no modifica inventarios, saldos, misiones, equipos, parcelas ni temporada.
+
+PNG reducido a42%/max300 sobre negro y38%/max260 en Reverse. Dibujo fuera del stack de titulos vanilla; todos los paquetes internos se excluyen del titulo/fondo normal. El control persistente usa alpha1 y visibilidad explicita, no una animacion de fabrica que podria terminar antes de llegar. Negro6,2s, audios y resto de0.8.15 conservados.
+
+91 pruebas completas y5 focalizadas finales de HUD. BDS1.26.60.6:204+561 regresion y204+87 primera aventura/multijugador, cero errores, Quit correctly y servidores preexistentes preservados. Los BP y todos los recursos nativos del final son exactos al candidato probado; unica delta posterior: alpha del HUD, verificada por5 pruebas.191 posiciones de camara/visibilidad y luces comprobadas en ZIP cerrado. No control visual del cliente ni Android. Ver `docs/ENCUENTRO-REPETIBLE.md`. Instalar despues solo con cierre y respaldo, packs/Shared sin abrir DB; no reiniciar progreso ni aplicar deltas de terreno historicas. No hay paridad con19152.
+
 ## Vigente instalado: guia, portal y logo 0.8.15 (06/12/2026)
 
 Instalado con Minecraft cerrado y respaldo verificado en **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID, 1.366 archivos exactos. Actualizacion SOLO de packs: DB sin abrir y todos los archivos ajenos a packs/referencias identicos. Inventarios, saldos, parcelas, misiones, temporada y terreno conservados. No repetir reinicios ni deltas historicas. Respaldo `backups/past-guide-0815-preinstall-20261206`; informes `outputs/past-guide-0815/`.
