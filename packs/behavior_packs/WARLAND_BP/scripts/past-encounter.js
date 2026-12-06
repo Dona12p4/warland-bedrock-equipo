@@ -1,12 +1,16 @@
 import {PAST,ACTOR_START,cameraAt,inPast,normalPast} from './past-policy.js';
 
-export const BRIDGE={at:{x:298.5,y:64,z:-782.5},yaw:90,key:'warland:past_bridge_seen_v1',radius:23,holdTicks:30};
+export const BRIDGE={at:{x:298.5,y:64,z:-782.5},yaw:180,key:'warland:past_bridge_seen_v1',radius:23,holdTicks:30};
 export const needsBridge=p=>inPast(p)&&!normalPast(p)&&p.getDynamicProperty(BRIDGE.key)!==true;
 export function bridgePoint(point){
  const dx=point[0]-PAST.actorAt.x,dz=point[2]-PAST.actorAt.z;
- return [BRIDGE.at.x+dz,BRIDGE.at.y+point[1]-PAST.actorAt.y,BRIDGE.at.z-dx];
+ return [BRIDGE.at.x+dx,BRIDGE.at.y+point[1]-PAST.actorAt.y,BRIDGE.at.z+dz];
 }
-export function bridgeFrame(t){const c=cameraAt(ACTOR_START+t);return {...c,position:bridgePoint(c.position),target:bridgePoint(c.target)};}
+export function bridgeFrame(t){
+ const u=Math.max(0,Math.min(1,t/18.933333)),a=BRIDGE.at;
+ // Rear axis, high enough to show the head, cape and hand, never the face.
+ return {position:[a.x+.75-.25*u,a.y+7.1-.1*u,a.z+9-.9*u],target:[a.x,a.y+5.9,a.z-1],fov:52,memory:false};
+}
 // The player must actually look at a visible part of the body. Proximity alone
 // cannot start a camera behind a wall, from the cave, or while looking away.
 export function bridgeVisible(p){

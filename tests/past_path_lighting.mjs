@@ -7,7 +7,7 @@ const world={getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>{write
 const BlockPermutation={resolve:id=>({type:{id}})};
 const context=vm.createContext({world,BlockPermutation});
 for(const name of ['past-guide-motion.js','past-path-lighting.js'])vm.runInContext(fs.readFileSync(new URL(name,root),'utf8').replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),context);
-const {createPathLighting,PATH_LIGHT}=vm.runInContext('({createPathLighting,PATH_LIGHT})',context);
+const {createPathLighting,PATH_LIGHT,pathLightLevel}=vm.runInContext('({createPathLighting,PATH_LIGHT,pathLightLevel})',context);
 let dimensionReads=0;
 createPathLighting(()=>{dimensionReads++;throw Error('dimension not imported')}).update([]);
 assert.equal(dimensionReads,0,'full pack must load without an imported Past dimension');
@@ -40,3 +40,10 @@ assert.equal(block({x:257,y:64,z:-783}).typeId,'minecraft:oak_planks');
 assert.equal(props.get(PATH_LIGHT.key),undefined);
 restarted.update(entries);assert(props.get(PATH_LIGHT.key));restarted.update([]);assert.equal(props.get(PATH_LIGHT.key),undefined);
 console.log('PASS: real path lights; no chest/water overwrite; shared players; stable persistence; restart/unloaded cleanup; edits preserved.');
+
+assert.equal(pathLightLevel(0,0),8);assert.equal(pathLightLevel(42,0),15);assert.equal(pathLightLevel(42,4),8);assert.equal(pathLightLevel(99,4),15);assert.equal(pathLightLevel(100,0),8);
+restarted.update(entries,99);assert([...blocks.values()].some(b=>b.typeId==='minecraft:light_block_15'));
+createPathLighting(()=>dimension).update([]);assert(![...blocks.values()].some(b=>b.typeId.startsWith('minecraft:light_block_')));
+// Migrate old persisted level-8 lights, then preserve a newly placed chest.
+const old={x:260,y:64,z:-783};block(old).typeId=PATH_LIGHT.type;props.set(PATH_LIGHT.key,JSON.stringify([old]));createPathLighting(()=>dimension).update([]);assert.equal(block(old).typeId,'minecraft:air');
+console.log('PASS: five-second 8-to-15 sweep, shared brightness, cleanup across levels and old-version ownership.');

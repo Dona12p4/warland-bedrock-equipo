@@ -3,7 +3,7 @@
 export const ARRIVAL_AUDIO_KEY='warland:arrival_audio_v1';
 export const ARRIVAL_AUDIO=Object.freeze({
  reverse:Object.freeze({intro:0,sound:'warland.arrival.reverse',volume:1,impactVolume:1}),
- drama:Object.freeze({intro:24,sound:'warland.arrival.drama',volume:1,impactVolume:.82})
+ drama:Object.freeze({intro:124,sound:'warland.arrival.drama',volume:1,impactVolume:.95})
 });
 export const ARRIVAL_IMPACT='warland.arrival.impact';
 export const ARRIVAL_INTRO_PACKET='WL_ARRIVAL|INTRO';

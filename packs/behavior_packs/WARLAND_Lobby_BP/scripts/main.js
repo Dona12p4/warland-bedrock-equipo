@@ -1,3 +1,4 @@
+import {previewArrival} from './past-return.js';
 import {world,system,Player,CommandPermissionLevel,CustomCommandStatus} from '@minecraft/server';
 import {ActionFormData} from '@minecraft/server-ui';
 import {lobbyConfig as cfg} from './lobby-config.js';
@@ -40,12 +41,12 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>{
  for(const variant of ['reverse','drama']){
   for(const select of [false,true])r.registerCommand({name:'warland:llegada_'+(select?'usar_':'')+variant,description:select?'Elegir audio de llegada para el mundo':'Probar llegada '+variant,permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},o=>{
    const p=o.sourceEntity;if(!(p instanceof Player)||!admin(p))return{status:CustomCommandStatus.Failure,message:'Solo administradores.'};
-   system.run(()=>{if(!p.isValid)return;if(select){selectArrivalVariant(variant);p.sendMessage('§aLlegada elegida: '+(variant==='drama'?'logo breve y Drama Riser.':'Reverse e impacto.'));}else if(insideLight(p.location,p.dimension.id,cfg))queueArrival(p,'preview',variant);else p.sendMessage('§eEntra en la luz del lobby para probar esta llegada.');});
+   system.run(()=>{if(!p.isValid)return;if(select){selectArrivalVariant(variant);p.sendMessage('§aLlegada elegida: '+(variant==='drama'?'logo y Drama Riser.':'Reverse e impacto.'));}else previewArrival(p,variant).catch(e=>audit('preview_error',p,{error:String(e)}));});
    return{status:CustomCommandStatus.Success};
   });
  }
  for(const [name,description,action]of [
-  ['llegada','Administradores: probar la llegada de luz en el lobby',p=>{if(!admin(p)){p.sendMessage('§cSolo administradores.');return;}if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('§eEntra en la luz de la Cuna para probar la llegada.');return;}queueArrival(p,'preview');}],
+  ['llegada','Administradores: probar la llegada de luz en el lobby',p=>{if(!admin(p)){p.sendMessage('§cSolo administradores.');return;}previewArrival(p).catch(e=>audit('preview_error',p,{error:String(e)}));}],
   ['regalos','Consultar los regalos disponibles en la luz',p=>{if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('§eEntra en la luz de la Cuna para consultar los regalos.');return;}showGifts(p);}],
   ['lobby','Administradores: visitar la Cuna del Último Dios',p=>{
    if(!admin(p)){p.sendMessage('§cEsta visita de revisión es solo para administradores.');return;}

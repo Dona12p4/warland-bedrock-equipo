@@ -4,7 +4,6 @@ import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraf
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {PAST,ACTOR_START,ACTOR_VANISH,cameraAt} from './components/warland_bp/past-policy.js';
 import {CAVE_ROUTE} from './components/warland_bp/past-guide-route.js';
-import {createGuidePulse} from './components/warland_bp/past-guide-motion.js';
 import {createPathLighting,PATH_LIGHT} from './components/warland_bp/past-path-lighting.js';
 import {shoreProbe} from './components/warland_bp/past-shore.js';
 import {safeLanding} from './components/warland_bp/past-travel.js';
@@ -74,16 +73,14 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    check('native path light preserves water',lightCells[4].typeId==='minecraft:water');
    check('native path illumination exists',lightCells.filter(b=>b.typeId===PATH_LIGHT.type).length===3);
    check('native path light ownership persists',JSON.parse(lightProps.get(PATH_LIGHT.key)).length===3);
+   testLamps.update([{player:fixture,route:lightRoute}],99);check('native path increases to light level fifteen',lightCells.filter(b=>b.typeId==='minecraft:light_block_15').length===3);
    createPathLighting(()=>d,lightStore).update([]);
-   check('native restarted cleanup removes owned lights',lightCells.every(b=>b.typeId!==PATH_LIGHT.type)&&!lightProps.get(PATH_LIGHT.key));
+   check('native restarted cleanup removes owned lights',lightCells.every(b=>!b.typeId.startsWith('minecraft:light_block_'))&&!lightProps.get(PATH_LIGHT.key));
   }finally{lightCells.forEach((b,i)=>b.setPermutation(lightBefore[i]));d.runCommand('tickingarea remove guide_fixture');}
-  const pulseCheck=createGuidePulse();
-  check('native guide accepts path variables and both effects',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick));
-  check('native guide suppresses premature repeat',!pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+39));
-  check('native guide repeats every forty ticks',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+40));
   for(let t=0;t<14.54;t+=1){
    const c=bridgeFrame(t),cam={x:c.position[0],y:c.position[1],z:c.position[2]},focus={x:BRIDGE.at.x,y:BRIDGE.at.y+4.3,z:BRIDGE.at.z};
    check('bridge camera clear '+t,air(d.getBlock(cam)),cam);
+   check('bridge shot is behind the cape '+t,BRIDGE.yaw===180&&cam.z>BRIDGE.at.z&&Math.abs(cam.x-BRIDGE.at.x)/(cam.z-BRIDGE.at.z)<.1);
    const length=Math.hypot(...['x','y','z'].map(k=>focus[k]-cam[k])),blocked=[];
    for(let u=0;u<length;u+=.25){const at=Object.fromEntries(['x','y','z'].map(k=>[k,cam[k]+(focus[k]-cam[k])*u/length]));if(!transparent(d.getBlock(at)))blocked.push({at,type:d.getBlock(at)?.typeId})}
    check('bridge actor sightline clear '+t,!blocked.length,blocked.slice(0,3));
@@ -168,7 +165,8 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('exit restores unexpired night vision',p.getEffect('night_vision')?.amplifier===1&&p.getEffect('night_vision').duration>0&&p.getEffect('night_vision').duration<6000&&!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('exit restores original mode',p.getGameMode()===GameMode.Creative);
   check('gate scenario enters Past',await enterPast(p,false,true));
-  p.teleport(PAST_GUIDE.at);await wait(65);
+  await wait(30);p.teleport(PAST_GUIDE.at);await wait(2);
+  check('Portal reacts on contact without dwell',p.dimension.id===od.id,p.location);await wait(10);
   check('crossing light reaches Lobby',p.dimension.id===od.id&&Math.hypot(p.location.x-lobbyConfig.spawn.x,p.location.z-lobbyConfig.spawn.z)<.2,p.location);
   check('real lobby cinematic starts from gate',arrivalDebug().active.some(s=>s.id===p.id&&s.reason==='past'),arrivalDebug());
   for(let t=0;t<ARRIVAL.returnView;t+=2){

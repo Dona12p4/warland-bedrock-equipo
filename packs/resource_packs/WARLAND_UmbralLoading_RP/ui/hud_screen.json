@@ -2774,11 +2774,11 @@
           "type": "panel",
           "size": [
             "90%",
-            74
+            "33.333%x"
           ],
           "max_size": [
-            340,
-            74
+            480,
+            160
           ],
           "anchor_from": "center",
           "anchor_to": "center",
@@ -2795,54 +2795,15 @@
           ],
           "controls": [
             {
-              "warland_name": {
-                "type": "label",
-                "text": "WARLAND 3",
-                "localize": false,
-                "font_type": "default",
-                "font_size": "large",
-                "font_scale_factor": 2.0,
-                "shadow": true,
-                "color": [
-                  0.88,
-                  0.88,
-                  0.84
-                ],
-                "text_alignment": "center",
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
+              "logo": {
+                "type": "image",
+                "texture": "textures/ui/warland/arrival-beta-emblem",
                 "size": [
                   "100%",
-                  44
+                  "100%"
                 ],
-                "layer": 101
-              }
-            },
-            {
-              "warland_beta": {
-                "type": "label",
-                "text": "B E T A",
-                "localize": false,
-                "font_type": "default",
-                "font_size": "normal",
-                "font_scale_factor": 1.0,
-                "shadow": true,
-                "color": [
-                  0.82,
-                  0.68,
-                  0.35
-                ],
-                "text_alignment": "center",
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
-                "offset": [
-                  0,
-                  50
-                ],
-                "size": [
-                  "100%",
-                  14
-                ],
+                "anchor_from": "center",
+                "anchor_to": "center",
                 "layer": 101
               }
             }

@@ -1,5 +1,5 @@
 import {inPast,PAST} from './past-policy.js';
-export const PAST_MUSIC={track:'warland.past.ambient',volume:0.5,durationSeconds:301.861,key:'warland:past_music_v1'};
+export const PAST_MUSIC={track:'warland.past.ambient',volume:0.8,durationSeconds:301.861,key:'warland:past_music_v1'};
 // Same non-positional ambient channel and playback volume as the Umbral.
 // The film's effects are a separate stem. Only the music continues exploring.
 export function createPastMusic(now=Date.now){
