@@ -36,6 +36,39 @@
       ]
     },
     {
+      "id": "cristal-lobby",
+      "match": "Corazón de Cristal · siete fases",
+      "name": "Corazón de Cristal del lobby",
+      "topics": [
+        "lobby",
+        "calendar"
+      ],
+      "status": "Preparado 0.8.16; instalación pendiente de cerrar Minecraft",
+      "sections": [
+        {
+          "title": "Construcción",
+          "items": [
+            "Vidrio blanco vanilla en bloques escalonados para formar ángulos; no añade un mineral ni una escalera de vidrio nueva. Interior hueco e iluminado.",
+            "Mantiene el patio de 7 × 7, los cuatro accesos y la luz central incluso en la séptima fase."
+          ]
+        },
+        {
+          "title": "Los siete días",
+          "items": [
+            "Días 1–2: blanco luminoso y primeras manchas. Días 3–4: fisuras y desgaste. Día 5: base oscurecida. Días 6–7: bordes rotos y huecos, con la luz todavía encendida.",
+            "Avance manual desde /warland:linea_del_tiempo. Semanas posteriores siguen por diseñar. No modifica el reloj de temporada ni reinicia progreso."
+          ]
+        },
+        {
+          "title": "Instalación y protección",
+          "items": [
+            "Al cargarse el lobby, sustituye solo el pabellón central, por lotes pequeños y con reanudación. Espera a que termine antes de avanzar de día.",
+            "Conserva contenedores, bloques modificados y ediciones registradas de jugadores. No se copia una base de datos de laboratorio al mundo."
+          ]
+        }
+      ]
+    },
+    {
       "id": "el-pasado",
       "match": "El Pasado",
       "name": "El Pasado",
@@ -408,23 +441,15 @@
       "match": "HUD y menús",
       "sections": [
         {
-          "title": "Lo que ve cada jugador",
+          "title": "Panel personal",
           "items": [
-            "Warcoins individuales a la derecha y Keep a su lado. El indicador de combate va bajo la mira y la animación de muerte coordina el uso de la pantalla.",
-            "Los objetos de menú abren formularios nativos al usarlos. Las acciones comprueban los mismos permisos que sus comandos.",
-            "El pack incluye la pantalla de carga de WARLAND. La apariencia y escala necesitan revisión en el cliente y en móvil; el catálogo solo muestra los recursos instalados."
-          ]
-        },
-        {
-          "title": "Beta 0.8.1 instalada en el mundo normal",
-          "items": [
-            "Se conserva un objeto WARLAND que abre Misiones y Asegurar zona como primeras opciones. Las herramientas administrativas siguen reservadas a sus administradores.",
-            "Misiones 0/3 aparece sobre Warcoins y cuenta las recompensas diarias completadas. Es un indicador: las misiones se abren usando el objeto, no pulsando el HUD.",
-            "Durante la llegada se muestra WARLAND 3 BETA. Se retiran los títulos redundantes de entrada y mensajes técnicos, conservando avisos de protección, corazón y saldo.",
-            "Pruebas automáticas aprobadas; aspecto renderizado en Minecraft y Android todavía sin verificar."
+            "Solo Warcoins arriba a la derecha. Misiones y Keep no aparecen en el panel; siguen disponibles en sus menús.",
+            "El borde y el saldo desaparecen durante llegadas, El Pasado, devorar y muerte. Al terminar vuelve el saldo, incluso si no cambió durante la escena.",
+            "El indicador de combate conserva su activación después de atacar."
           ]
         }
-      ]
+      ],
+      "status": "Preparado 0.8.16; pendiente de instalar"
     },
     {
       "id": "umbral",

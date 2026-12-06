@@ -37,6 +37,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const seen={reverseImpact:false,dramaImpact:false,reverseDescent:false,dramaDescent:false,logoEnded:false};
   for(let t=0;t<360;t+=2){
    await wait(2);const r=active(p),a=active(q);
+   if(t===6)check('Private HUD stays hidden during both variants',hud(p).count===hudBefore[0]&&hud(q).count===hudBefore[1]);
    if(t===6)check('Delayed spawn callback cannot cancel active arrival',!!r&&p.hasTag(CINEMATIC_TAG));
    if(r?.descentStarted)seen.reverseDescent=true;if(a?.descentStarted)seen.dramaDescent=true;
    if(a&&!a.intro)seen.logoEnded=true;
@@ -44,6 +45,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    if(a?.impactPlayed&&!seen.dramaImpact){check('Drama impact after longer logo',a.elapsed>=160&&a.elapsed<=163,a);seen.dramaImpact=true;}
    if(a?.intro)check('Logo keeps player hidden',a.visualHidden);
   }
+  check('Same balance restored after both variants',hud(p).count===hudBefore[0]+1&&hud(q).count===hudBefore[1]+1,{before:hudBefore,after:[hud(p).count,hud(q).count]});
   check('Both variants descend and impact',Object.values(seen).every(Boolean),seen);
   check('Original distant shot retained',arrivalFrame(110,cfg.spawn).wide>.9);
   check('Original spiral center retained',Math.hypot(arrivalFrame(60,cfg.spawn).location.x-cfg.spawn.x,arrivalFrame(60,cfg.spawn).location.z-cfg.spawn.z)<.3);
