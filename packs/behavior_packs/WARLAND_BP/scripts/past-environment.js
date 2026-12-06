@@ -1,4 +1,5 @@
 import {PAST,inPast,normalPast,offsetPoint} from './past-policy.js';
+import {guideRoutePoint} from './past-guide-route.js';
 
 export const PAST_GUIDE={at:{x:245.5,y:63,z:-782.5},radius:1.8,holdTicks:20};
 export const PAST_WIND={track:'warland.past.wind',volume:.38,durationSeconds:24,key:'warland:past_wind_v1'};
@@ -46,6 +47,7 @@ export function createPastGuide(){
   p.spawnParticle('warland:past_guide_halo',{...at,y:84});
   p.spawnParticle('warland:past_guide_core',{...at,y:at.y+1.8});
   p.spawnParticle('warland:past_guide_sparks',{...at,y:at.y+.2});
+  if(!normalPast(p)){const next=guideRoutePoint(p.location);if(next)p.spawnParticle('warland:past_path_light',next);}
   return true;
  }
  return {ready,emit,forget:id=>arrived.delete(id)};

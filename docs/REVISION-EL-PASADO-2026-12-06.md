@@ -1,0 +1,33 @@
+# Revisión solicitada de El Pasado — 06/12/2026
+
+Observaciones dictadas por el usuario al probar WARLAND 3 BETA. Se registran como pendientes hasta contar con evidencia de cada corrección; las pruebas del servidor no sustituyen la imagen renderizada en Minecraft.
+
+- Retirar el cuadro transparente de título que aparece al comenzar la cinemática.
+- Quitar «Misiones» de la derecha del HUD; conservar las misiones en el menú.
+- Mostrar el indicador del combate tipo Java únicamente después de golpear, nunca permanentemente ni al cambiar de objeto.
+- Corregir el Coloso inmóvil. El usuario confirma que la actualización anterior aún no muestra movimiento.
+- Sustituir «Ver Coloso · película anterior» por «Ver el Coloso» y reproducir únicamente su fragmento.
+- Oscurecer la ceniza hacia gris y ampliar mucho su cobertura alrededor del jugador, también al girar y mirar detrás.
+- Al terminar la introducción, mostrar El Pasado de noche, sin el sol visible.
+- Tras la introducción, aparecer en la cueva de **353, 63, -742**, con espacio para recorrer el mapa.
+- Añadir una luz que guíe desde esa zona hacia la salida.
+- Conservar la luz de salida y aumentar mucho el brillo de su núcleo. El usuario confirmó que se refiere a El Pasado, no al lobby.
+- Revisar la destrucción de las casas, especialmente la de **212, 75, -850**, que el usuario ve prácticamente intacta.
+
+Conservar el paquete unificado, las otras mejoras y el progreso. Preparar y probar en copias cerradas; no intervenir en la partida abierta ni controlar Minecraft. La entrega vigente de esta beta corresponde al mundo normal. No reactivar reinicios o apagados históricos.
+
+## Estado al recibir «no me controles el PC»
+
+No se controlaron ventanas, teclado ni ratón. Se respeta la nueva indicación: no abrir/cerrar el cliente ni realizar revisión visual; instalación pendiente. El mundo oficial y Shared siguen en 0.8.9, sin escrituras de esta revisión.
+
+Fuente candidata: rama `codex/past-review-20261206`. Incluye eliminación del rótulo Misiones y de fondos de títulos vacíos/internos, indicador solo tras atacar (incluye limpieza al salir de película), ceniza gris con semianchos 24/8 sin desplazamiento lateral, núcleo blanco con tres capas, aparición centrada en el bloque 353/63/-742 y guía por 178 celdas transitables. «Ver el Coloso» dura 18,93 s con audio recortado desde la toma original. El actor se precarga y recibe `Entity.playAnimation` una vez; se conserva cada canal aprobado, se retira el reloj personalizado de la animación y se usa un identificador nuevo.
+
+**La inmovilidad visual sigue pendiente de confirmación en el cliente.** El BDS confirma que acepta la reproducción, las propiedades y el flujo; no muestra los huesos renderizados. No afirmar que se vio moverse.
+
+Preparación de terreno (NO instalada): casa señalada con 229 bloques retirados, 42 bordes deteriorados y 9 bloques de escombro apoyado. Se preparó un cierre oscuro exterior de 270.028 bloques de aire bajo el techo existente para ocultar el sol lateral sin cambiar la hora global. Este cierre necesita revisión visual, especialmente con poca distancia de renderizado; no garantiza por sí solo un cielo nocturno idéntico en móvil. La pregunta sobre noche global/local no recibió respuesta; se conserva por defecto el reloj global.
+
+El stage conserva exactamente 38.364 registros ajenos a la delta. Una copia cerrada verificada del mundo actual encontró seis celdas cambiadas en dos subchunks; la delta se rebasa por celda y conserva esos cambios, sin conflictos en las celdas que se editarán. Volver a validar contra una copia cerrada reciente antes de instalar: el jugador puede seguir cambiando el mapa.
+
+Validación: la ejecución nativa `native-r2` terminó correctamente, 204 registros y 494 comprobaciones de recorrido, cámara, Coloso, controles, retorno e inventario, sin errores. Un primer ensayo detectó una celda de ruta aún no disponible; el segundo comprobó el recorrido completo con el mismo código jugable. La suite completa de 79 pruebas tuvo un fallo de codificación de UI; se restauró UTF-8 y pasaron las cinco pruebas de esa suite más las cuatro nuevas. El candidato r2 tenía esa codificación anterior: no instalarlo. Falta una nueva pasada nativa de primera aventura completa y la revisión visual; no iniciar juegos o laboratorios mientras el usuario está usando el equipo.
+
+Archivos de trabajo: `.local/past-review-20261206/`, informe nativo `native-r2/native.json`, delta rebasada `terrain-current-delta.zip`, vista calculada `house-before-after.png`. La vista calculada no es una captura del juego. Se mantienen intactos los exports oficiales 0.8.9 y todos los servidores ajenos. El BDS desechable terminó con `Quit correctly`.

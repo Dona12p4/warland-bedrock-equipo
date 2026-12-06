@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.warland.pasado.idle",
-        "performance": "animation.warland.pasado.performance",
+        "performance": "animation.warland.pasado.performance_v2",
         "orb_hidden": "animation.warland.pasado.orb_hidden"
       },
       "scripts": {
@@ -24,13 +24,7 @@
           },
           {
             "orb_hidden": "!query.property('warland:performance')"
-          },
-          {
-            "performance": "query.property('warland:performance')"
           }
-        ],
-        "initialize": [
-          "variable.wl_colossus_time = 0.0;"
         ],
         "should_update_bones_and_effects_offscreen": "1.0"
       },

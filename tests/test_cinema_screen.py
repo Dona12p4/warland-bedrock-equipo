@@ -8,7 +8,7 @@ class CinemaScreenTests(unittest.TestCase):
         script=(ROOT/'packs/behavior_packs/WARLAND_BP/scripts/past.js').read_text(encoding='utf-8')
         hud=(ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json').read_text(encoding='utf-8')
         self.assertIn("p.sendMessage('\u00a77'+text)",script)
-        self.assertIn('Misiones \u00a7f',hud)
+        self.assertNotIn('Misiones \u00a7f',hud)
         self.assertIn('cinem\u00e1tica',script)
         for text in (script,hud):
             self.assertNotIn('\u00c3',text)

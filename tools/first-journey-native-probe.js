@@ -29,7 +29,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   for(let t=27.5;t<PAST_INTRO.duration;t+=.05){
    const c=introFrame(t),v={x:c.position[0],y:c.position[1],z:c.position[2]},floor=pd.getBlock(v);
    check('glitch camera remains clear '+t,!!floor&&(floor.isAir||floor.typeId.startsWith('minecraft:light_block')),{at:v,type:floor?.typeId});
-   if(!c.memory){
+   if(c.reveal){
     const focus={...PAST_INTRO.spawn,y:PAST_INTRO.spawn.y+1.3},delta={x:focus.x-v.x,y:focus.y-v.y,z:focus.z-v.z},length=Math.hypot(delta.x,delta.y,delta.z),blocked=[];
     for(let u=0;u<length;u+=.25){const at={x:v.x+delta.x*u/length,y:v.y+delta.y*u/length,z:v.z+delta.z*u/length},b=pd.getBlock(at);if(!b||(!b.isAir&&!b.typeId.startsWith('minecraft:light_block')))blocked.push({at,type:b?.typeId})}
     check('player reveal visible from camera '+t,!blocked.length,blocked.slice(0,2));

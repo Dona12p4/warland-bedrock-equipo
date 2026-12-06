@@ -8,12 +8,12 @@ def read(p):return json.loads(p.read_text(encoding='utf-8'))
 class ColossusMotionTests(unittest.TestCase):
     def test_exact_approved_channels_and_hard_snap(self):
         reference=next(iter(read(ROOT/'assets/colossus-motion/approved.animation.json')['animations'].values()))
-        clip=read(RP/'animations/pasado_coloso.animation.json')['animations']['animation.warland.pasado.performance']
+        clip=read(RP/'animations/pasado_coloso.animation.json')['animations']['animation.warland.pasado.performance_v2']
         expected={k:v for k,v in reference['bones'].items() if k!='root'}
         self.assertEqual(clip['bones'],expected)
         self.assertEqual(clip['animation_length'],568/30)
-        self.assertIn('query.anim_time + query.delta_time',clip['anim_time_update'])
-        self.assertTrue(clip['anim_time_update'].endswith('return variable.wl_colossus_time;'))
+        self.assertNotIn('anim_time_update',clip)
+        self.assertEqual(clip['loop'],'hold_on_last_frame')
         events=clip['particle_effects']['14.533333333'];self.assertEqual(len(events),10)
         self.assertTrue(all(not e['bind_to_actor'] for e in events))
         geometry=read(RP/'models/entity/pasado_coloso.geo.json')['minecraft:geometry'][0]
@@ -26,7 +26,8 @@ class ColossusMotionTests(unittest.TestCase):
         particles=read(RP/'particles/past_departure_piece.json')['particle_effect']['components']
         self.assertEqual(particles['minecraft:emitter_rate_instant']['num_particles']*len(events),500)
     def test_client_clock_real_expression(self):
-        subprocess.run(['node','tests/colossus_clock.mjs'],cwd=ROOT,check=True,capture_output=True)
+        source=(ROOT/'packs/behavior_packs/WARLAND_BP/scripts/past.js').read_text(encoding='utf-8')
+        self.assertIn("actor.playAnimation('animation.warland.pasado.performance_v2'",source)
     def test_retirement_is_exact_and_cannot_escape_pack(self):
         with tempfile.TemporaryDirectory() as td:
             folder=Path(td);data=b'old-frame';sha=hashlib.sha256(data).hexdigest()

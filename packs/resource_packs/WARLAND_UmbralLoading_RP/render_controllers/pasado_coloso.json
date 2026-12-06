@@ -13,7 +13,7 @@
       ],
       "part_visibility": [
         {
-          "*": "!query.property('warland:performance') || variable.wl_colossus_time < 14.533333333"
+          "*": "!query.property('warland:performance') || query.property('warland:performance_time') < 14.533333333"
         }
       ]
     }

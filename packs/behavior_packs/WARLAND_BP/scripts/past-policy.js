@@ -1,4 +1,4 @@
-export const PAST={dimension:'warland:el_pasado',returnKey:'warland:past_return_v1',filmKey:'warland:past_film_v1',filmTag:'warland_past_film',normalOffset:1024,sound:'warland.past.cinema',duration:63.5,actor:'warland:pasado_coloso',actorAt:{x:361,y:63,z:-770},spawn:{x:380.5,y:63,z:-800.5},entrance:{x:250.5,y:64,z:-782.5},bounds:{x0:208,x1:431,z0:-896,z1:-657}};
+export const PAST={dimension:'warland:el_pasado',returnKey:'warland:past_return_v1',filmKey:'warland:past_film_v1',filmTag:'warland_past_film',normalOffset:1024,sound:'warland.past.cinema',duration:63.5,actor:'warland:pasado_coloso',actorAt:{x:361,y:63,z:-770},spawn:{x:353.5,y:63,z:-741.5},entrance:{x:250.5,y:64,z:-782.5},bounds:{x0:208,x1:431,z0:-896,z1:-657}};
 // Frame-aligned musical onsets. The first act stays intact for 27.5 seconds;
 // the second revisits the same places in ruins, then reveals the actor's back.
 const entrance={a:[229,65.6,-782.5],b:[266,67,-782.5],f:[284,67,-783],fov:64};

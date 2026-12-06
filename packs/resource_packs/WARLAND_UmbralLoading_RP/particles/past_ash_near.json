@@ -61,22 +61,22 @@
       },
       "minecraft:particle_appearance_tinting": {
         "color": [
-          0.73,
-          0.72,
-          0.69,
+          0.38,
+          0.39,
+          0.41,
           "0.86 * math.min(1, variable.particle_age / 0.08) * math.min(1, (variable.particle_lifetime - variable.particle_age) / 0.20)"
         ]
       },
       "minecraft:emitter_shape_box": {
         "offset": [
-          -3,
+          0,
           2,
-          -1
+          0
         ],
         "half_dimensions": [
-          4,
-          2,
-          4
+          8,
+          3,
+          8
         ],
         "direction": [
           0,

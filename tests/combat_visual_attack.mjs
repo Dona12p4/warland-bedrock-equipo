@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const dir=new URL('../packs/behavior_packs/WARLAND_BP/scripts/',import.meta.url);
+const file=n=>fs.readFileSync(new URL(n,dir),'utf8').replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,'');
+const system={currentTick:200},titles=[],tags=new Set();
+const p={id:'one',hasTag:t=>tags.has(t),getGameMode:()=>0,getComponent:()=>({currentValue:20}),onScreenDisplay:{setTitle:t=>titles.push(t)}};
+const ctx=vm.createContext({system,world:{getDynamicProperty:()=>false},GameMode:{Survival:0,Adventure:1}});
+vm.runInContext(file('java-combat-rules.js'),ctx);vm.runInContext(file('java-combat-visuals.js'),ctx);
+const api=vm.runInContext('createCombatVisuals()',ctx),s={last:199,lastReset:-1},data={s,weapon:{speed:1.6}};
+api.update(p,data,true);assert.equal(titles.length,0,'joining/switching weapons must not show attack HUD');
+s.last=200;system.currentTick=202;api.update(p,data,true);assert.equal(titles.length,0);
+s.last=s.lastReset=202;api.update(p,data,true);assert(titles.at(-1).startsWith('WL_ATK|'));assert.notEqual(titles.at(-1),'WL_ATK|OFF');
+tags.add('warland_past_film');system.currentTick=203;const count=titles.length;api.update(p,data,true);assert.equal(titles.length,count,'attack HUD must not replace film title');
+tags.clear();system.currentTick=300;api.update(p,data,true);assert.equal(titles.at(-1),'WL_ATK|OFF','stale attack fill must clear after film');
+system.currentTick=400;s.last=400;api.update(p,data,true);assert.equal(titles.at(-1),'WL_ATK|OFF','item change cannot restart the icon');
+console.log('PASS: actual attacks only, item switching, cinematic ownership, stale HUD cleanup.');

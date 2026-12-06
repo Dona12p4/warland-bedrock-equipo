@@ -25,7 +25,7 @@ const makeEvents=()=>new Proxy({}, {get(o,k){return o[k]??=( {callbacks:[],subsc
 const before=makeEvents(),after=makeEvents(),startup=makeEvents(),timeouts=[],intervals=[],commands=[],players=[],actors=[];
 const props=new Map(),effects=[],logs=[];let runtimeClock=100000;
 const dims=new Map();
-for(const id of [policy.PAST.dimension,'minecraft:overworld'])dims.set(id,{id,runCommand(c){commands.push(c);return {successCount:1}},getBlock(){return {isAir:false,isLiquid:false,typeId:'minecraft:stone'}},getEntities(){return actors.filter(e=>e.isValid)},spawnParticle(...a){effects.push(a)},spawnEntity(typeId,location){const e={typeId,location,isValid:true,setRotation(){},props:new Map(),setProperty(k,v){this.props.set(k,v)},getProperty(k){return this.props.get(k)},remove(){this.isValid=false}};actors.push(e);return e;}});
+for(const id of [policy.PAST.dimension,'minecraft:overworld'])dims.set(id,{id,runCommand(c){commands.push(c);return {successCount:1}},getBlock(){return {isAir:false,isLiquid:false,typeId:'minecraft:stone'}},getEntities(){return actors.filter(e=>e.isValid)},spawnParticle(...a){effects.push(a)},spawnEntity(typeId,location){const e={typeId,location,isValid:true,setRotation(){},animations:[],playAnimation(n,o){this.animations.push({n,o})},props:new Map(),setProperty(k,v){this.props.set(k,v)},getProperty(k){return this.props.get(k)},remove(){this.isValid=false}};actors.push(e);return e;}});
 const world={beforeEvents:before,afterEvents:after,getAllPlayers:()=>players,getDynamicProperty:k=>props.get(k),getDimension:id=>dims.get(id)};
 const system={currentTick:100,beforeEvents:startup,run:f=>timeouts.push(f),runTimeout:f=>timeouts.push(f),runInterval:(f,t)=>intervals.push({f,t})};
 class Player{
@@ -49,7 +49,7 @@ const arrivalCtx=vm.createContext({...ctx,system:{...system,get currentTick(){re
 for(const name of ['past-arrival-policy.js','past-arrival.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),arrivalCtx);
 const arrival=vm.runInContext('({PAST_ARRIVAL,pastArrivalFrame,pastArrivalLight,pastArrivalActive,startPastArrival,stopPastArrival,recoverPastArrival,pastArrivalDebug})',arrivalCtx);
 Object.assign(ctx,arrival);
-for(const name of ['past-music.js','past-travel.js','past-shore.js','past-intro-policy.js','past-palm-path.js','past-lighting.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
+for(const name of ['past-music.js','past-travel.js','past-shore.js','past-intro-policy.js','past-palm-path.js','past-lighting.js','past-guide-route.js','past-environment.js','past.js'])vm.runInContext(file(name).replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),ctx);
 const api=vm.runInContext('({enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug,unstuckPast,createPastMusic,escapeProbe,createPastWind,createPastGuide,stormActive,PAST_GUIDE,PAST_WIND,registerPastLobbyTransfer})',ctx);
 const defaultEntry=api.enterPast;
 // Existing film/travel checks use its explicit skip path; default entry is
@@ -108,18 +108,18 @@ console.log('PASS: persistent ambient, individual exit, invalid entities, flash 
 runtimeClock=200000;await pump(api.startPastFilm(a,false,true));
 const filmTick=intervals.find(x=>x.t===1).f,filmStart=runtimeClock;
 const soundtrackCount=a.sounds.filter(s=>s.id==='warland.past.ambient').length;
-for(const time of [0,9.25,13.77,20.64,27.49,27.5,34.57,39.77,44.64,policy.ACTOR_VANISH-.01]){
+for(const time of [0,1,5,8,12,14.4,policy.ACTOR_VANISH-policy.ACTOR_START-.01]){
  runtimeClock=filmStart+time*1000;system.currentTick+=4;filmTick();
  const view=a.views.at(-1);assert.equal(view.preset,'warland:past_film');
- assert.equal(view.location.y>300,policy.memoryAt(time),'flash camera at '+time);
+ assert.equal(view.location.y>300,false,'Colossus camera at '+time);
  assert.equal(actors.filter(e=>e.isValid).length,1,'actor vanished early at '+time);
 }
-runtimeClock=filmStart+policy.ACTOR_VANISH*1000+.01;filmTick();assert.equal(actors.filter(e=>e.isValid).length,1,'Keep hidden actor long enough to emit client departure');
+runtimeClock=filmStart+(policy.ACTOR_VANISH-policy.ACTOR_START)*1000+.01;filmTick();assert.equal(actors.filter(e=>e.isValid).length,1,'Keep hidden actor long enough to emit client departure');
 assert(liveClock(actors[actors.length-1])>=14.533333,'Native clock reaches TP');
-runtimeClock=filmStart+policy.ACTOR_DESPAWN*1000+.01;filmTick();assert.equal(actors.filter(e=>e.isValid).length,0,'Retire the hidden actor after the TP');
+runtimeClock=filmStart+(policy.ACTOR_DESPAWN-policy.ACTOR_START)*1000+.01;filmTick();assert.equal(actors.filter(e=>e.isValid).length,0,'Retire the hidden actor after the TP');
 function liveClock(e){return e.getProperty('warland:performance_time')}
 assert(!effects.some(e=>e[0]==='warland:past_departure'),'Do not duplicate the client animation departure cloud on the server');
-runtimeClock=filmStart+policy.PAST.duration*1000+1;filmTick();
+runtimeClock=filmStart+(policy.PAST.duration-policy.ACTOR_START)*1000+1;filmTick();
 assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));
 assert(!a.hasTag(policy.PAST.filmTag));assert.equal(api.pastDebug().film,null);
 assert.equal(a.sounds.filter(s=>s.id==='warland.past.ambient').length,soundtrackCount,'film completion restarted ambient');
@@ -162,8 +162,8 @@ assert.equal(a.dimension.id,policy.PAST.dimension,'No automatic portal exit at e
 await pump(api.startPastFilm(a,false,true));
 let liveActor=actors.find(e=>e.isValid);
 assert.equal(liveActor.getProperty('warland:performance_time'),0);
-runtimeClock+=30000;filmTick();assert.equal(liveActor.getProperty('warland:performance_time'),0);
-runtimeClock+=(policy.ACTOR_START-30+8)*1000;filmTick();
+filmTick();assert.equal(liveActor.animations.length,1,'explicit client start exactly once');
+runtimeClock+=8000;filmTick();assert.equal(liveActor.animations.length,1,'no restarting every server tick');
 assert.equal(liveActor.getProperty('warland:performance'),true);
 assert(Math.abs(liveActor.getProperty('warland:performance_time')-8)<.001);
 const c=policy.cameraAt(policy.ACTOR_START+8),dx=c.position[0]-policy.PAST.actorAt.x,dz=c.position[2]-policy.PAST.actorAt.z;
@@ -204,7 +204,8 @@ await pump(Promise.resolve().then(async()=>{for(let i=0;i<10;i++){for(const f of
 assert.equal(a.dimension.id,'minecraft:overworld','walking into guide did not return');assert.deepEqual(a.location,lobbyDestination);assert.notDeepEqual(a.location,gateOrigin);assert.equal(lobbyPlays,1);assert.equal(a.mode,'creative');
 assert(!a.getDynamicProperty(api.PAST_WIND.key));assert(!a.getDynamicProperty('warland:past_music_v1'));
 
-await pump(api.startPastFilm(a,false,true));let from=effects.length;visit();
+dims.get(policy.PAST.dimension).getBlock=({y})=>cell(y<63);
+await pump(api.startPastFilm(a));let from=effects.length;visit();
 assert(!effects.slice(from).some(e=>e[0].startsWith('warland:past_ash')),'intact opening emitted ash');
 assert(!a.getDynamicProperty(api.PAST_WIND.key),'intact opening played wind');
 runtimeClock+=27500;filmTick();visit();assert(a.getDynamicProperty(api.PAST_WIND.key));
@@ -227,7 +228,7 @@ console.log('PASS: guide is private, hidden in both film acts, and returns while
 // The default introduction shows the real player and releases control at the
 // same dry position, without entering the archived Colossus shot.
 const introPolicy=vm.runInContext('PAST_INTRO',ctx),introDimension=dims.get(policy.PAST.dimension),previousBlocks=introDimension.getBlock;
-introDimension.getBlock=flat.getBlock;
+introDimension.getBlock=({y})=>cell(y<63);
 a.setDynamicProperty('warland:first_journey_v1','film');
 assert(await pump(api.startPastFilm(a,true)));
 const introStart=runtimeClock;assert(api.pastDebug().film.intro);assert.equal(actors.filter(e=>e.isValid).length,0);

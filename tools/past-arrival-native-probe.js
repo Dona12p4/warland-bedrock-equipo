@@ -2,6 +2,7 @@
 import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {PAST,ACTOR_START,ACTOR_VANISH,cameraAt} from './components/warland_bp/past-policy.js';
+import {CAVE_ROUTE} from './components/warland_bp/past-guide-route.js';
 import {shoreProbe} from './components/warland_bp/past-shore.js';
 import {safeLanding} from './components/warland_bp/past-travel.js';
 import {enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug} from './components/warland_bp/past.js';
@@ -31,6 +32,13 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
   check('entry floor safe',!air(d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}))&&!d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}).isLiquid);
   check('entry body and head clear',air(d.getBlock(PAST.spawn))&&air(d.getBlock({...PAST.spawn,y:PAST.spawn.y+1})));
+  for(const [x,y,z]of CAVE_ROUTE){
+   const pass=b=>air(b)||['minecraft:vine','minecraft:glow_lichen','minecraft:fern','minecraft:short_grass','minecraft:tallgrass','minecraft:deadbush','minecraft:snow_layer'].includes(b?.typeId);
+   check('dry cave route '+x+','+y+','+z,pass(d.getBlock({x,y,z}))&&pass(d.getBlock({x,y:y+1,z}))&&!d.getBlock({x,y:y-1,z}).isLiquid,{feet:d.getBlock({x,y,z}).typeId,head:d.getBlock({x,y:y+1,z}).typeId,below:d.getBlock({x,y:y-1,z}).typeId});
+  }
+  d.runCommand('tickingarea add circle 212 70 -850 1 review_house true');await wait(20);
+  check('collapsed upper storey is open',air(d.getBlock({x:212,y:73,z:-850})));
+  d.runCommand('tickingarea remove review_house');
   check('starts far from exit beacon',Math.hypot(p.location.x-PAST_GUIDE.at.x,p.location.z-PAST_GUIDE.at.z)>100,p.location);
   await wait(80);
   check('does not automatically exit or start a flight',p.dimension.id===PAST.dimension&&!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
@@ -91,15 +99,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    for(let u=0;u<len;u+=.25){const at=Object.fromEntries(['x','y','z'].map(k=>[k,cam[k]+(focus[k]-cam[k])*u/len]));const b=d.getBlock(at);if(!air(b))blocked.push({at,type:b?.typeId})}
    check('cape visible without terrain obstruction '+t,!blocked.length,blocked.slice(0,3));
   }
-  check('performance waits at frame zero',colossus.getProperty('warland:performance_time')===0&&!colossus.getProperty('warland:performance'));
-  await wait(Math.ceil((ACTOR_START+2)*20));
+  check('short reel starts without the previous movie',colossus.getProperty('warland:performance_time')<3);
+  await wait(40);
   const clockStart=colossus.getProperty('warland:performance_time');
   check('performance starts at the actor shot',colossus.getProperty('warland:performance')&&clockStart>0&&clockStart<5,{clockStart});
   check('native actor is not covered by a recorded HUD shot',pastDebug().film.presentation==='native');
   await wait(120);
   const clockHand=colossus.getProperty('warland:performance_time');
   check('performance clock advances through hand gesture',clockHand>7&&clockHand<12&&clockHand-clockStart>5,{clockStart,clockHand});
-  check('native hand gesture stays on the shared film clock',Math.abs(clockHand-(pastDebug().film.elapsed-ACTOR_START))<.15,{clockHand});
+  check('native hand gesture stays on the shared film clock',Math.abs(clockHand-(pastDebug().film.elapsed))<.15,{clockHand});
   for(let n=0;n<160&&colossus.isValid&&colossus.getProperty('warland:performance_time')<14.4;n++)await wait(1);
   const closureClock=colossus.isValid?colossus.getProperty('warland:performance_time'):-1;
   check('actor remains loaded through the last four closure frames',closureClock>=14.4&&closureClock<14.534,{closureClock,filmTime:pastDebug().film.elapsed});

@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.warland.pasado.performance": {
+    "animation.warland.pasado.performance_v2": {
       "loop": "hold_on_last_frame",
       "override_previous_animation": true,
       "animation_length": 18.933333333333334,
@@ -58583,7 +58583,6 @@
           }
         }
       },
-      "anim_time_update": "variable.wl_colossus_time = query.property('warland:performance') ? math.clamp(query.anim_time + query.delta_time, query.property('warland:performance_time'), math.min(18.933333333, query.property('warland:performance_time') + 0.05)) : 0.0; return variable.wl_colossus_time;",
       "particle_effects": {
         "7.5": {
           "effect": "power",

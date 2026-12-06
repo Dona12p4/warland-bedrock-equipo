@@ -13,7 +13,7 @@ export function pastAdminPage(p){
   action('past-arrival','Entrar a El Pasado · buscar la luz',()=>enterPast(p,false,true)),
   action('past-ruins','Recorrer ruinas · sin llegada',()=>enterPast(p,false,true)),
   action('past-film','Ver introducción · glitch y aparición',()=>startPastFilm(p)),
-  action('past-archive','Ver Coloso · película anterior',()=>startPastFilm(p,false,true)),
+  action('past-archive','Ver el Coloso',()=>startPastFilm(p,false,true)),
   action('past-intact','Antes de la ceniza · vista previa',()=>enterPast(p,true)),
   ...(inPast(p)?[
    action('past-stop-film','Salir de la cinemática',()=>stopPastFilm(p)),

@@ -16,8 +16,9 @@ const music=createPastMusic(),wind=createPastWind(),guide=createPastGuide(),ligh
 const firstKey='warland:first_journey_v1';
 const dryGround=new Map(),dryKey='warland:past_dry_ground_v1';
 const filmMember=p=>film?.viewers.has(p.id);
-const filmDuration=s=>s.intro?PAST_INTRO.duration:PAST.duration;
-const filmFrame=(s,t)=>s.intro?introFrame(t):cameraAt(t);
+const filmDuration=s=>s.intro?PAST_INTRO.duration:PAST.duration-ACTOR_START;
+const filmTimeline=(s,t)=>s.intro?t:t+ACTOR_START;
+const filmFrame=(s,t)=>s.intro?introFrame(t):cameraAt(filmTimeline(s,t));
 let lobbyTransfer=null;
 export function registerPastLobbyTransfer(handler){lobbyTransfer=handler}
 const read=(p,k)=>{try{return JSON.parse(p.getDynamicProperty(k)??'null')}catch{return null}};
@@ -92,10 +93,10 @@ function restoreFilm(p){
  p.camera.clear();try{p.camera.resetFov()}catch{}
  p.onScreenDisplay.setHudVisibility(HudVisibility.Reset);
  if(saved.hidden?.length)p.onScreenDisplay.setHudVisibility(HudVisibility.Hide,saved.hidden);
- for(const sound of [PAST.sound,PAST_INTRO.sound])try{p.runCommand('stopsound @s '+sound)}catch{}
+ for(const sound of [PAST.sound,PAST_INTRO.sound,'warland.past.colossus'])try{p.runCommand('stopsound @s '+sound)}catch{}
  if(!heart(p)){
   if(inPast(p)){p.setGameMode(explorationMode(p,saved.mode??read(p,PAST.returnKey)?.mode));p.teleport(saved.location??PAST.spawn,{rotation:saved.rotation??{x:0,y:-90}});fog(p,normalPast(p));music.update(p)}
-  p.onScreenDisplay.setTitle(' ',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
+  p.onScreenDisplay.setTitle('',{subtitle:'',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
  }
  p.removeTag(PAST.filmTag);
  if(!heart(p))p.setDynamicProperty(PAST.filmKey,undefined);
@@ -121,9 +122,9 @@ function attachViewer(s,p,firstEntry){
  wind.stop(p);guide.forget(p.id);
  permissions.forEach(c=>p.inputPermissions.setPermissionCategory(c,false));p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
  p.onScreenDisplay.setTitle('WL_PAST|FILM',{fadeInDuration:0,stayDuration:1600,fadeOutDuration:0});
- const first=cameraAt(0);p.teleport(cameraAnchor(first),{dimension:dimension()});fog(p,true,true);
+ const first=filmFrame(s,0);p.teleport(cameraAnchor(first),{dimension:dimension()});fog(p,first.memory,true);
  p.camera.setCamera('warland:past_film',{location:v(first.position),facingLocation:v(first.target)});p.camera.setFov({fov:first.fov});
- p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:9,fadeOutTime:0}});
+ p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:s.intro?9:3,fadeOutTime:0}});
 }
 export async function exitPast(p,toLobby=false){
  if(pastArrivalActive(p))stopPastArrival(p,'exit');
@@ -157,23 +158,24 @@ export async function startPastFilm(p,firstEntry=false,archive=false){
  if(!inPast(p)||normalPast(p)){if(!await enterPast(p,false,true))return false}
  const d=await region(false);if(!canStart(p)||film?.playing)return false;
  if(film){if(film.intro===archive)return false;attachViewer(film,p,firstEntry);return true}
- const s={p,intro:!archive,start:0,playing:false,index:-1,memory:true,fading:false,flashes:0,viewers:new Map()};film=s;
+ const s={p,intro:!archive,start:0,playing:false,index:-1,memory:!archive,fading:false,flashes:0,viewers:new Map()};film=s;
  try{
   attachViewer(s,p,firstEntry);
-  const first=cameraAt(0);
+  const first=filmFrame(s,0);
   // Load both acts before starting the shared clock. Joining viewers get the
   // entire film, never a mid-scene start or an independently animated Colossus.
-  p.teleport({x:280,y:70,z:-783},{dimension:d});await wait(60);
-  if(film!==s)return false;
-  if(p.isValid&&filmMember(p))p.teleport(cameraAnchor(first),{dimension:d});await wait(120);
-  if(film!==s)return false;
-  for(const shot of SHOTS)for(const a of [shot.a,shot.b,shot.f])if(!d.getBlock(v(a.map((n,i)=>Math.floor(n+(shot.memory&&i===1?256:0))))))throw Error('Falta cargar una toma.');
   for(const e of d.getEntities({type:PAST.actor}))e.remove();
+  if(!s.intro){actor=d.spawnEntity(PAST.actor,PAST.actorAt);actor.setRotation({x:0,y:180});actor.setProperty('warland:performance',false);actor.setProperty('warland:performance_time',0)}
+  p.teleport(s.intro?{x:280,y:70,z:-783}:cameraAnchor(first),{dimension:d});await wait(s.intro?60:40);
+  if(film!==s)return false;
+  if(p.isValid&&filmMember(p))p.teleport(cameraAnchor(first),{dimension:d});await wait(s.intro?120:20);
+  if(film!==s)return false;
+  for(const shot of (s.intro?SHOTS:[SHOTS[ACTOR_SHOT]]))for(const a of [shot.a,shot.b,shot.f])if(!d.getBlock(v(a.map((n,i)=>Math.floor(n+(shot.memory&&i===1?256:0))))))throw Error('Falta cargar una toma.');
   if(s.intro){if(!safeLanding(d,PAST_INTRO.spawn))throw Error('No hay suelo seco para aparecer.');actor=null}
-  else{actor=d.spawnEntity(PAST.actor,PAST.actorAt);actor.setRotation({x:0,y:180});actor.setProperty('warland:performance',false);actor.setProperty('warland:performance_time',0)}
+
   s.start=Date.now();s.playing=true;
   for(const {p:q}of s.viewers.values()){
-   q.onScreenDisplay.setActionBar(' ');music.update(q,true);q.playSound(s.intro?PAST_INTRO.sound:PAST.sound,{volume:PAST_MUSIC.volume,pitch:1});
+   q.onScreenDisplay.setActionBar('');music.update(q,true);q.playSound(s.intro?PAST_INTRO.sound:'warland.past.colossus',{volume:PAST_MUSIC.volume,pitch:1});
    q.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.6}});
    audit('cinema_started',q,{duration:filmDuration(s),intro:s.intro,native:true,cohort:s.viewers.size});
   }
@@ -211,13 +213,19 @@ system.runInterval(()=>{
    if(!alive(p)||!inPast(p)||heart(p)){if(p.isValid)stopPastFilm(p,'interrupted');else removeViewer(p.id)}
   }
   if(film!==s)return;
-  if(s.playing){const t=(Date.now()-s.start)/1000;
+  if(s.playing){const t=(Date.now()-s.start)/1000,timeline=filmTimeline(s,t);
    const duration=filmDuration(s);
    if(t>=duration){for(const {p}of [...s.viewers.values()])stopPastFilm(p,'finished');return}
-   const c=filmFrame(s,t),index=s.intro&&t>=PAST_INTRO.glitchAt?3:shotAt(t).index,cut=index!==s.index,flash=c.memory!==s.memory;
-   if(!s.intro)lighting.update(dimension(),t-ACTOR_START);
-   if(actor?.isValid)actor.setProperty('warland:performance_time',Math.max(0,Math.min(18.933333,t-ACTOR_START)));
-   if(cut){s.index=index;if(index===ACTOR_SHOT&&actor?.isValid)actor.setProperty('warland:performance',true);audit('cut',s.p,{index,time:t,intact:c.memory})}
+   const c=filmFrame(s,t),index=s.intro&&t>=PAST_INTRO.glitchAt?3:shotAt(timeline).index,cut=index!==s.index,flash=c.memory!==s.memory;
+   if(!s.intro)lighting.update(dimension(),timeline-ACTOR_START);
+   if(actor?.isValid)actor.setProperty('warland:performance_time',Math.max(0,Math.min(18.933333,timeline-ACTOR_START)));
+   if(cut){s.index=index;if(index===ACTOR_SHOT&&actor?.isValid){
+    actor.setProperty('warland:performance',true);
+    // Start an explicit client clip after the actor has been replicated during warmup.
+    // No conditional blend weight or custom client clock can leave it at frame zero.
+    actor.playAnimation('animation.warland.pasado.performance_v2',{blendOutTime:0,controller:'warland_colossus_reel'});
+    audit('actor_playback_started',s.p,{animation:'performance_v2'});
+   }audit('cut',s.p,{index,time:t,intact:c.memory})}
    if(flash){s.memory=c.memory;s.flashes++;audit('memory',s.p,{visible:c.memory,time:t})}
    const next=filmFrame(s,Math.min(t+.05,duration)),smooth=!cut&&!flash&&next.memory===c.memory;
    for(const viewer of [...s.viewers.values()])try{
@@ -237,7 +245,7 @@ system.runInterval(()=>{
    }catch(e){audit('viewer_error',viewer.p,{error:String(e)});stopPastFilm(viewer.p,'error')}
    // Client visibility and departure particles share the animation clock. Keep
    // the hidden actor briefly so packet delivery cannot cut off its last pose.
-   if(t>=ACTOR_DESPAWN&&actor?.isValid){actor.remove();actor=null}
+   if(timeline>=ACTOR_DESPAWN&&actor?.isValid){actor.remove();actor=null}
    if(!s.intro&&t>=duration-1)s.fading=true;
   }
  }
@@ -319,7 +327,7 @@ export function unstuckPast(p,automatic=false){
 async function menu(p){
  const f=new ActionFormData().title('El Pasado').body('Un lugar que permanece en la memoria.').button('Recorrer las cenizas');
  const actions=[()=>enterPast(p,false)];
- if(pastAdmin(p.name)){f.button('Ver introducción · glitch y aparición');actions.push(()=>startPastFilm(p));f.button('Ver Coloso · película anterior');actions.push(()=>startPastFilm(p,false,true));f.button('Antes de la ceniza · vista previa');actions.push(()=>enterPast(p,true))}
+ if(pastAdmin(p.name)){f.button('Ver introducción · glitch y aparición');actions.push(()=>startPastFilm(p));f.button('Ver el Coloso');actions.push(()=>startPastFilm(p,false,true));f.button('Antes de la ceniza · vista previa');actions.push(()=>enterPast(p,true))}
  if(read(p,PAST.returnKey)){f.button('Volver');actions.push(()=>exitPast(p))}
  if(inPast(p)){f.button('Volver a la entrada');actions.push(()=>unstuckPast(p))}
  const r=await f.show(p);if(!r.canceled)await actions[r.selection]?.();

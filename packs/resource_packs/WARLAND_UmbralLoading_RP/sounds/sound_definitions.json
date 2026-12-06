@@ -54,6 +54,17 @@
           "volume": 1
         }
       ]
+    },
+    "warland.past.colossus": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland/past_colossus",
+          "stream": true,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
     }
   }
 }
