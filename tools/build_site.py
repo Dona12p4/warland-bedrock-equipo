@@ -19,7 +19,8 @@ def build_site(root):
         raise RuntimeError('La salida del sitio debe permanecer dentro de .local/site.')
     with tempfile.TemporaryDirectory(prefix='site-build-', dir=local) as temporary:
         stage = Path(temporary)
-        shutil.copytree(root/'packs', stage/'packs')
+        licensed={f['path'] for f in data['files'] if f.get('externalSource')}
+        shutil.copytree(root/'packs', stage/'packs',ignore=lambda folder,names:[name for name in names if (Path(folder)/name).relative_to(root).as_posix() in licensed])
         (stage/'catalogo/models').mkdir(parents=True)
         for name in ('index.html','style.css','app.js','viewer.js','THREE-LICENSE.txt','data.js','coverage.json'):
             shutil.copy2(root/'catalogo'/name, stage/'catalogo'/name)

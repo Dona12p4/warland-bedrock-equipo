@@ -36,6 +36,10 @@ def build(root=ROOT):
     # Sort portable strings so both systems publish the same inventory hash.
     paths=sorted((p for p in packs.rglob('*') if p.is_file()),key=lambda p:rel(p,root))
     docs={rel(p,root):read(p) for p in paths if p.suffix=='.json'}
+    licensed={}
+    for path,doc in docs.items():
+        if path.endswith('/asset-sources.json'):
+            for name,info in doc.get('licensedSounds',{}).items():licensed[rel((root/path).parent/name,root)]=info
     names={};textures={};terrain={};geometries={};animations={};clients={};images={};models={}
     files=[];entries=[];groups=[]
     def image(p,embed=False):
@@ -58,7 +62,7 @@ def build(root=ROOT):
         return None
     for p in paths:
         path=rel(p,root);a=p.relative_to(packs).parts
-        files.append({'path':path,'pack':a[1],'kind':a[2] if len(a)>3 else 'raíz','bytes':p.stat().st_size,'sha256':digest(p)})
+        files.append({'path':path,'pack':a[1],'kind':a[2] if len(a)>3 else 'raíz','bytes':p.stat().st_size,'sha256':digest(p),**({'externalSource':licensed[path]['page']} if path in licensed else {})})
         if p.suffix=='.lang' and p.name in ('es_ES.lang','es_MX.lang','en_US.lang'):
             for line in p.read_text(encoding='utf-8-sig').splitlines():
                 if '=' in line and not line.startswith('#'):
@@ -125,13 +129,14 @@ def build(root=ROOT):
             info={k:v for k,v in node.items() if k!='bones'};info['bones']=list(node.get('bones',{}))
             entry('animations',id,label(id.split('.')[-1]),path,details=info,summary=f"Clip nativo · {node.get('animation_length','duración por expresión')} s",facts={'Huesos':len(node.get('bones',{})),'Bucle':node.get('loop',False)})
         for id,node in j.get('sound_definitions',{}).items():
-            sounds=[]
+            sounds=[];external=None
             sound_root=root.joinpath(*Path(path).parts[:3])
             for s in node.get('sounds',[]):
                 name=s if isinstance(s,str) else s.get('name');a=sound_root/(str(name)+'.ogg')
+                if rel(a,root) in licensed:external=licensed[rel(a,root)];continue
                 if not a.exists():a=sound_root/str(name)
                 if a.is_file():sounds.append(rel(a,root))
-            entry('sounds',id,label(id),path,details=node,audio=sounds,summary='Categoría de audio: '+node.get('category','sin categoría explícita'))
+            entry('sounds',id,external['title'] if external else label(id),path,details=node,audio=sounds,sourceUrl=external['page'] if external else None,summary='Categoría de audio: '+node.get('category','sin categoría explícita')+(' · Mixkit: incorporado al juego; escuchar el original en su página.' if external else ''))
         pe=j.get('particle_effect',{});id=pe.get('description',{}).get('identifier')
         if id:entry('effects',id,label(id),path,details=pe,summary='Partícula nativa Bedrock; configuración actual del emisor.')
         if '/fogs/' in path or '/lighting/' in path or '/atmospherics/' in path:

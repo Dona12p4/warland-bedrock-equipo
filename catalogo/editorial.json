@@ -49,6 +49,14 @@
   },
   "systems": [
     {
+      "name": "Llegada al lobby · dos sonidos",
+      "summary": "Candidato: Reverse Cinematic Impact Trailer acompaña la llegada y Movie Logo Intro Impact marca el suelo. Alternativa: logo sobre negro de 1,2 s seguido del descenso completo con Cinematic Drama Riser. Selección en Administración > El Pasado y llegadas. Deep Cinematic Wind Hum guardado para uso futuro. Audio UI independiente de Música.",
+      "patterns": [
+        "*arrival*",
+        "*past-return*"
+      ]
+    },
+    {
       "name": "El Pasado",
       "summary": "Completo 0.8.12 instalado en WARLAND 3 BETA: Coloso en movimiento y ambiente oscuro comprobados en el cliente. Conserva cueva 353/63/-742, guía por camino seco, ceniza gris ampliada y casa 212/75/-850 derruida. Progreso preservado. Retorno al juego sin franjas y saldo numérico comprobados en el cliente. Servidor conserva 0.7.8.",
       "patterns": [

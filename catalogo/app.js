@@ -9,7 +9,7 @@ const sections=[['inicio','Inicio','⌂'],...Object.entries(topics).map(([id,nam
 let section='inicio',limit=36, filtered=[],viewer=null,detailToken=0;
 async function loadModel(desc){if(!window.WARLAND_MODEL_BANK?.[desc.key])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=desc.asset;s.onload=resolve;s.onerror=()=>reject(Error('No se pudo cargar el modelo'));document.head.append(s);});return window.WARLAND_MODEL_BANK[desc.key];}
 const categoryName=cat=>sections.find(x=>x[0]===cat)?.[1]??cat;
-const href=path=>'../'+path.split('/').map(encodeURIComponent).join('/');
+const href=path=>D.files.find(f=>f.path===path)?.externalSource??'../'+path.split('/').map(encodeURIComponent).join('/');
 const fileLink=path=>`<a class="source-link" href="${esc(href(path))}" target="_blank" rel="noopener">Abrir archivo original ↗</a>`;
 const formatBytes=n=>n>1024*1024?(n/1024/1024).toFixed(1)+' MB':n>1024?Math.ceil(n/1024)+' KB':n+' B';
 const humanDate=iso=>iso?new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeZone:'America/Bogota'}).format(new Date(iso)):'Base compartida';
@@ -59,7 +59,7 @@ async function openDetail(e){
  const facts=e.facts?`<div class="facts">${Object.entries(e.facts).filter(([,v])=>v!==undefined).map(([k,v])=>`<div class="fact">${esc(k)}<b>${esc(typeof v==='object'?JSON.stringify(v):v)}</b></div>`).join('')}</div>`:'';
  const links=e.sources?`<details><summary>${e.sources.length} archivos conectados con este sistema</summary><ul class="source-list">${e.sources.map(p=>`<li><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p)}</a></li>`).join('')}</ul></details>`:'';
  const cmd=commands.length?'<p class="eyebrow">COMANDOS DE REFERENCIA</p>'+commands.map(c=>`<div class="command"><code>${esc(c)}</code><button data-copy="${esc(c)}">Copiar</button></div>`).join(''):'';
- const audio=e.audio?.map(p=>`<div><small>${esc(p.split('/').at(-1))}</small><audio controls preload="none" src="${esc(href(p))}"></audio></div>`).join('')??'';
+ const audio=(e.audio?.map(p=>`<div><small>${esc(p.split('/').at(-1))}</small><audio controls preload="none" src="${esc(href(p))}"></audio></div>`).join('')??'')+(e.sourceUrl?`<a class="source-link" href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">Escuchar en Mixkit ↗</a>`:'');
  const recipe=e.category==='recipes'&&e.details.pattern?`<div class="recipe">${e.details.pattern.flatMap(r=>[...r]).map(c=>`<div>${esc(c===' '?'':e.details.key?.[c]?.item??c)}</div>`).join('')}</div><p>Resultado: ${esc(JSON.stringify(e.details.result))}</p>`:'';
  const image=e.image&&D.images[e.image]?`<img class="detail-image" src="${D.images[e.image]}" alt="Textura de ${esc(e.name)}">`:'';
  const technical=`${fileLink(e.path)}<details><summary>Datos exactos del archivo</summary><pre>${esc(JSON.stringify(e.details??e,null,2))}</pre></details>`;

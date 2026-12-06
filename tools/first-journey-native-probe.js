@@ -64,7 +64,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('two cloud lightning events',sky.bolts===2,sky);
   check('two thunder events',sky.thunder===2,sky);
   check('rotating spiral re-emits',sky.spiralBursts>=5,sky);
-  check('creeper void audio is scheduled on descent',sky.voidPlayed);
+  check('Mixkit Reverse accompanies the full descent',sky.sound==='warland.arrival.reverse'&&sky.descentStarted);
   check('body stays hidden until light arrives',sky.visualHidden);
   await until(()=>!arrivalDebug().active.some(s=>s.id===q.id),240);
   check('survival returned after guide and descent',q.getGameMode()===GameMode.Survival);

@@ -1,6 +1,41 @@
 {
   "systems": [
     {
+      "id": "llegada-audio",
+      "match": "Llegada al lobby · dos sonidos",
+      "name": "Llegada al lobby: dos versiones",
+      "topics": [
+        "lobby"
+      ],
+      "status": "Preparado y probado en laboratorio Bedrock; pendiente de instalar con el mundo cerrado",
+      "sections": [
+        {
+          "title": "Sonidos y tiempos",
+          "items": [
+            "Reverse Cinematic Impact Trailer acompaña la llegada de 11,1 segundos. Movie Logo Intro Impact suena al tocar el suelo, a los 8 segundos.",
+            "Alternativa: logo WARLAND sobre negro durante 1,2 segundos, seguido del mismo descenso completo. Cinematic Drama Riser alcanza su clímax en el aterrizaje, a los 9,2 segundos. Total: 12,3 segundos.",
+            "Deep Cinematic Wind Hum queda guardado localmente para uso futuro. Los nuevos efectos usan la categoría UI, independiente de Música."
+          ]
+        },
+        {
+          "title": "Probar y elegir",
+          "items": [
+            "En la luz del lobby: /warland:llegada_reverse o /warland:llegada_drama. También están en Administración > El Pasado y llegadas.",
+            "/warland:llegada_usar_reverse y /warland:llegada_usar_drama eligen la versión para las llegadas siguientes del mundo; no cambian una secuencia que ya comenzó. Solo administradores.",
+            "Se conserva la entrada por el centro de la espiral y la toma distante a mitad del descenso. No modifica inventarios, camas, modo de juego ni terreno."
+          ]
+        },
+        {
+          "title": "Fuente y comprobación",
+          "items": [
+            "Efectos Mixkit Free Sound Effects License: los audios se incorporan al videojuego. El repositorio y el atlas enlazan a la fuente, sin redistribuir las pistas sueltas.",
+            "Preparar audios locales: python tools/prepare_arrival_audio.py --download. Requiere FFmpeg. El constructor completo y el preparador del laboratorio los obtienen automáticamente si faltan.",
+            "La prueba nativa comprueba sincronización, cierre y concurrencia; no equivale a revisión visual o escucha dentro del cliente."
+          ]
+        }
+      ]
+    },
+    {
       "id": "el-pasado",
       "match": "El Pasado",
       "name": "El Pasado",

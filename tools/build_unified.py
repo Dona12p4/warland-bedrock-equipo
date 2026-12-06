@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, shutil, uuid, zipfile, struct, zlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION=[0,8,12]
+VERSION=[0,8,14]
 BP_ID='0c8a75c4-f955-5e24-bacf-72e9b2cb02ec'
 RP_ID='3493724d-c395-54d4-929c-a229b0398abf'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -42,6 +42,8 @@ def merge(a,b,path=''):
     # No silent priority loss in geometry, UI, sounds, items or terrain indexes.
     raise ValueError('Conflicting content at '+path+': '+repr(a)[:100]+' / '+repr(b)[:100])
 def build(out):
+    from prepare_arrival_audio import ensure
+    ensure()
     out=out.resolve()
     if out.exists():raise RuntimeError('Use a fresh stage, not an existing output: '+str(out))
     report={'version':VERSION,'modules':[],'files':[],'merged':[],'propertyMigration':{},'requiresWorldMigration':True,'installed':False}

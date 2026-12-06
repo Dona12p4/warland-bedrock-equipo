@@ -16,3 +16,5 @@ backups/
 catalogo/data.js
 catalogo/coverage.json
 catalogo/models/
+# Mixkit permits incorporation in the game, not redistribution with source files.
+packs/resource_packs/WARLAND_Lobby_RP/sounds/arrival/*_mixkit.ogg

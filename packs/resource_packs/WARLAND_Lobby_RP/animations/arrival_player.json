@@ -84,6 +84,48 @@
           "scale": 1
         }
       }
+    },
+    "animation.warland.arrival.hidden_intro": {
+      "animation_length": 10.6,
+      "loop": false,
+      "bones": {
+        "root": {
+          "scale": 0
+        },
+        "waist": {
+          "scale": 0
+        },
+        "body": {
+          "scale": 0
+        },
+        "head": {
+          "scale": 0
+        },
+        "hat": {
+          "scale": 0
+        },
+        "cape": {
+          "scale": 0
+        },
+        "leftArm": {
+          "scale": 0
+        },
+        "rightArm": {
+          "scale": 0
+        },
+        "leftLeg": {
+          "scale": 0
+        },
+        "rightLeg": {
+          "scale": 0
+        },
+        "leftItem": {
+          "scale": 0
+        },
+        "rightItem": {
+          "scale": 0
+        }
+      }
     }
   }
 }

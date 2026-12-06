@@ -2539,6 +2539,63 @@
             }
           }
         ]
+      },
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "warland_arrival_intro": {
+              "type": "panel",
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "layer": 600,
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_ARRIVAL|INTRO')",
+                  "target_property_name": "#visible"
+                }
+              ],
+              "controls": [
+                {
+                  "black": {
+                    "type": "image",
+                    "texture": "textures/ui/past_black",
+                    "size": [
+                      "100%",
+                      "100%"
+                    ],
+                    "keep_ratio": false,
+                    "layer": 600
+                  }
+                },
+                {
+                  "logo": {
+                    "type": "image",
+                    "texture": "textures/ui/warland/arrival-beta-emblem",
+                    "size": [
+                      "76%",
+                      "33.333%x"
+                    ],
+                    "max_size": [
+                      570,
+                      190
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "layer": 601
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },

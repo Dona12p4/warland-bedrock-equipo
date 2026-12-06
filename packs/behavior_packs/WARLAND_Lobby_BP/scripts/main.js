@@ -3,7 +3,7 @@ import {ActionFormData} from '@minecraft/server-ui';
 import {lobbyConfig as cfg} from './lobby-config.js';
 import {ARRIVED,insideLight,firstArrivalDecision,safeArrival} from './lobby-policy.js';
 import {currentDay,ensureTimelineLight} from './lobby-timeline-runtime.js';
-import {queueArrival,observeArrivalSpawn,arrivalActive} from './arrival-runtime.js';
+import {queueArrival,observeArrivalSpawn,arrivalActive,selectArrivalVariant} from './arrival-runtime.js';
 const pending=new Map(),sneaking=new Map(),forms=new Set(),visits=new Set();let pulse=0;
 const admin=p=>['danielgamersc','hatsudemiku'].includes(p.name.toLowerCase());
 function audit(action,p,extra={}){console.warn('[WARLAND_LOBBY] '+JSON.stringify({action,gamertag:p?.name,displayName:p?.nameTag,at:new Date().toISOString(),dimension:p?.dimension.id,position:p?.location,...extra}));}
@@ -37,6 +37,13 @@ export async function showGifts(p){
  }catch{return false;}finally{forms.delete(p.id);}
 }
 system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>{
+ for(const variant of ['reverse','drama']){
+  for(const select of [false,true])r.registerCommand({name:'warland:llegada_'+(select?'usar_':'')+variant,description:select?'Elegir audio de llegada para el mundo':'Probar llegada '+variant,permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},o=>{
+   const p=o.sourceEntity;if(!(p instanceof Player)||!admin(p))return{status:CustomCommandStatus.Failure,message:'Solo administradores.'};
+   system.run(()=>{if(!p.isValid)return;if(select){selectArrivalVariant(variant);p.sendMessage('§aLlegada elegida: '+(variant==='drama'?'logo breve y Drama Riser.':'Reverse e impacto.'));}else if(insideLight(p.location,p.dimension.id,cfg))queueArrival(p,'preview',variant);else p.sendMessage('§eEntra en la luz del lobby para probar esta llegada.');});
+   return{status:CustomCommandStatus.Success};
+  });
+ }
  for(const [name,description,action]of [
   ['llegada','Administradores: probar la llegada de luz en el lobby',p=>{if(!admin(p)){p.sendMessage('Â§cSolo administradores.');return;}if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('Â§eEntra en la luz de la Cuna para probar la llegada.');return;}queueArrival(p,'preview');}],
   ['regalos','Recibir los regalos de Dios dentro de la luz',p=>{if(!insideLight(p.location,p.dimension.id,cfg)){p.sendMessage('Â§eEntra en la luz de la Cuna para consultar los regalos.');return;}showGifts(p);}],

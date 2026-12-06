@@ -33,7 +33,7 @@ class CatalogTests(unittest.TestCase):
             if entry['category'] == 'mobs' and not entry['auxiliary']:
                 self.assertIn(entry['id'], self.actual['models'], entry['id'])
             if entry['category'] == 'sounds':
-                self.assertTrue(entry['audio'], entry['id'])
+                self.assertTrue(entry['audio'] or entry.get('sourceUrl','').startswith('https://mixkit.co/'), entry['id'])
                 for source in entry['audio']:
                     self.assertTrue((ROOT/source).is_file())
         for image in self.actual['images'].values():
@@ -126,7 +126,7 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse((site/'stale.txt').exists())
             self.assertFalse((site/'catalogo/models/stale.js').exists())
             self.assertEqual({p.name for p in site.iterdir()}, {'packs','catalogo','docs','index.html','.nojekyll'})
-            self.assertEqual({catalog.rel(p,site) for p in (site/'packs').rglob('*') if p.is_file()}, {f['path'] for f in self.actual['files']})
+            self.assertEqual({catalog.rel(p,site) for p in (site/'packs').rglob('*') if p.is_file()}, {f['path'] for f in self.actual['files'] if not f.get('externalSource')})
 
 
 if __name__ == '__main__': unittest.main()

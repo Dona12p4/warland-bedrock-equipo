@@ -383,6 +383,9 @@ def prepare_lab(root=ROOT, *, online=True, archive=None, pointer=None):
 def _prepare_lab(root=ROOT, *, online=True, archive=None, pointer=None):
     if online:
         fresh(root)
+    audio_builder=root/'tools/prepare_arrival_audio.py'
+    if audio_builder.is_file():
+        subprocess.run([sys.executable,str(audio_builder),'--download'],cwd=root,check=True,capture_output=True)
     check(root)
     closed()
     if archive is None:

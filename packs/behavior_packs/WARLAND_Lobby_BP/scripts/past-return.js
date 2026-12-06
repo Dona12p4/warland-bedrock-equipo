@@ -2,7 +2,7 @@ import {world,system,GameMode,InputPermissionCategory} from '@minecraft/server';
 import {lobbyConfig as cfg} from './lobby-config.js';
 import {ARRIVED,safeArrival} from './lobby-policy.js';
 import {ARRIVAL,HEART_TAG,distance} from './arrival-policy.js';
-import {startArrival,arrivalDebug} from './arrival-runtime.js';
+import {startArrival,arrivalDebug,selectedArrivalVariant} from './arrival-runtime.js';
 
 const wait=t=>new Promise(r=>system.runTimeout(r,t)),active=new Set();
 const area='wl_lobby_past_return';
@@ -26,11 +26,12 @@ export async function returnFromPast(p,mode,canContinue){
    await wait(5);
   }
   if(!ready||arrivalDebug().active.length>=ARRIVAL.maxConcurrent)return false;
-  p.camera.fade({fadeColor:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:.1,holdTime:.2,fadeOutTime:.35}});
+  const variant=selectedArrivalVariant();
+  p.camera.fade({fadeColor:variant==='drama'?{red:0,green:0,blue:0}:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:.1,holdTime:.2,fadeOutTime:.15}});
   p.teleport(cfg.spawn,{dimension:d,rotation:{x:0,y:180}});moved=true;p.setGameMode(mode);
   await wait(ARRIVAL.settle);
   if(!free(p)||p.dimension.id!==d.id||distance(p.location,cfg.spawn)>4)return false;
-  if(!startArrival(p,'past')){
+  if(!startArrival(p,'past',variant)){
    p.teleport(back.location,{dimension:back.dimension,rotation:back.rotation});p.setGameMode(back.mode);moved=false;return false;
   }
   p.setDynamicProperty(ARRIVED,true);return true;

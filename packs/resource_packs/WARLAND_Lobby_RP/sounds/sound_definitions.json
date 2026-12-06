@@ -11,6 +11,39 @@
           "volume": 1
         }
       ]
+    },
+    "warland.arrival.reverse": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/arrival/reverse_mixkit",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.arrival.impact": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/arrival/impact_mixkit",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.arrival.drama": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/arrival/drama_mixkit",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
     }
   }
 }

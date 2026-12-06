@@ -1,0 +1,19 @@
+{
+  "license": "https://mixkit.co/license/#sfxFree",
+  "usage": "Incorporated into the WARLAND game only. Do not publish standalone audio or include audio binaries with source files.",
+  "prepare": "python tools/prepare_arrival_audio.py --download",
+  "licensedSounds": {
+    "sounds/arrival/reverse_mixkit.ogg": {
+      "title": "Reverse cinematic impact trailer",
+      "page": "https://mixkit.co/free-sound-effects/cinematic/"
+    },
+    "sounds/arrival/impact_mixkit.ogg": {
+      "title": "Movie logo intro impact",
+      "page": "https://mixkit.co/free-sound-effects/cinematic/"
+    },
+    "sounds/arrival/drama_mixkit.ogg": {
+      "title": "Cinematic drama riser",
+      "page": "https://mixkit.co/free-sound-effects/cinematic/"
+    }
+  }
+}
