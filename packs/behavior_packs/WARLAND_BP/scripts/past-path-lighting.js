@@ -18,7 +18,7 @@ export function createPathLighting(dimension,store=world){
   try{for(const p of JSON.parse(store.getDynamicProperty(PATH_LIGHT.key)??'[]'))if(valid(p))owned.set(positionKey(p),p);}catch{}
  }
  function update(entries){
-  load();const wanted=new Map(),d=dimension();
+  load();const wanted=new Map();
   for(const {player,route}of entries){
    const motion=guideMotion(route,player.location);if(!motion)continue;
    for(let i=0;i<=motion.steps;i+=3){
@@ -26,6 +26,10 @@ export function createPathLighting(dimension,store=world){
     if(valid(at)&&wanted.size<PATH_LIGHT.max)wanted.set(positionKey(at),at);
    }
   }
+  if(!wanted.size&&!owned.size){save();return;}
+  // A complete pack also loads in worlds that have not imported El Pasado.
+  // Do not request its dimension without a visitor or pending owned light.
+  let d;try{d=dimension();}catch{return;}
   // A departed player's lights cannot remove another player's shared path.
   // Unloaded chunks stay registered and are cleaned once accessible again.
   for(const [key,at]of owned)if(!wanted.has(key))try{

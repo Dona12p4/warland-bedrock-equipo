@@ -8,6 +8,9 @@ const BlockPermutation={resolve:id=>({type:{id}})};
 const context=vm.createContext({world,BlockPermutation});
 for(const name of ['past-guide-motion.js','past-path-lighting.js'])vm.runInContext(fs.readFileSync(new URL(name,root),'utf8').replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,''),context);
 const {createPathLighting,PATH_LIGHT}=vm.runInContext('({createPathLighting,PATH_LIGHT})',context);
+let dimensionReads=0;
+createPathLighting(()=>{dimensionReads++;throw Error('dimension not imported')}).update([]);
+assert.equal(dimensionReads,0,'full pack must load without an imported Past dimension');
 const key=p=>`${p.x},${p.y},${p.z}`;
 function block(p){
  const k=key(p);if(!blocks.has(k))blocks.set(k,{typeId:'minecraft:air',get isAir(){return this.typeId==='minecraft:air'},setPermutation(v){this.typeId=v.type.id}});
