@@ -34,7 +34,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const inv=player.getComponent('minecraft:inventory').container;
   const menus=[];for(let i=0;i<inv.size;i++){const item=inv.getItem(i);if(item?.typeId==='warland:administracion')menus.push(item);}
   check('one menu given automatically',menus.length===1,menus.length);
-  check('menu has player-facing name',menus[0]?.nameTag==='Â§6WARLAND',menus[0]?.nameTag);
+  check('menu has player-facing name',menus[0]?.nameTag==='§6WARLAND',menus[0]?.nameTag);
   inv.setItem(8,new ItemStack('minecraft:diamond',3));
   d.setBlockType({x:10002,y:100,z:10000},'minecraft:end_portal_frame');await wait(12);
   check('new nearby frame removed',d.getBlock({x:10002,y:100,z:10000}).typeId==='minecraft:air');
