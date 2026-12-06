@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor 3D de la película de WARLAND antiguo: reproduce el movimiento aprobado, cierra el puño de golpe y desaparece con el TP. Sus dedos, cámara y reloj compartido corresponden al estudio aislado. La revisión 0.8.6 conserva primera aventura y espectadores simultáneos. Sin combate ni aparición natural; revisión visual del cliente pendiente."
+      "summary": "Actor 3D aprobado, sin combate ni aparición natural. En 0.8.10, «Ver el Coloso» reproduce solo su toma de 18,93 segundos. La revisión real del cliente detectó que sigue inmóvil; movimiento pendiente de corrección, aunque el servidor acepta la orden de animación."
     },
     "warland:impostor": {
       "name": "El Impostor",
@@ -50,7 +50,7 @@
   "systems": [
     {
       "name": "El Pasado",
-      "summary": "Completo 0.8.7 instalado en el mundo normal WARLAND 3 BETA. Primera aventura, ruinas, guía blanca y Coloso 3D nativo conservados. DanielGamerSC y Hatsudemiku pueden elegir creativo, construir y volar; la película restaura su modo anterior. Visitantes en Aventura con protecciones. El servidor sigue en 0.7.8, sin paridad con la beta local.",
+      "summary": "Completo 0.8.10 instalado en WARLAND 3 BETA: aparición prevista en la cueva 353/63/-742, guía por camino seco, ceniza gris ampliada, salida reforzada y casa 212/75/-850 más destruida. Se conserva el creativo administrativo y el progreso. Revisión del cliente: Coloso todavía inmóvil y ambiente de exploración demasiado claro; pendientes. Servidor conserva 0.7.8.",
       "patterns": [
         "*past-*",
         "*past_*",
@@ -106,7 +106,7 @@
     },
     {
       "name": "HUD y menús",
-      "summary": "Warcoins y Keep, menús de inventario y formularios. También la pantalla de carga y las interfaces compartidas. Instalado en mundo normal 0.8.1 (servidor sigue en 0.7.8): objeto WARLAND, Misiones y Asegurar zona primero; contador de misiones encima del saldo, sin clic ficticio en el HUD.",
+      "summary": "Warcoins, Keep y objeto de menú con Misiones y Asegurar zona. 0.8.10 retira el rótulo Misiones del HUD, confirmado en cliente. El indicador de ataque todavía permanecía visible durante la revisión; corrección pendiente.",
       "patterns": [
         "*/ui/*",
         "*personal-hud*",

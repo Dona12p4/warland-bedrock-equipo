@@ -31,3 +31,14 @@ El stage conserva exactamente 38.364 registros ajenos a la delta. Una copia cerr
 Validación: la ejecución nativa `native-r2` terminó correctamente, 204 registros y 494 comprobaciones de recorrido, cámara, Coloso, controles, retorno e inventario, sin errores. Un primer ensayo detectó una celda de ruta aún no disponible; el segundo comprobó el recorrido completo con el mismo código jugable. La suite completa de 79 pruebas tuvo un fallo de codificación de UI; se restauró UTF-8 y pasaron las cinco pruebas de esa suite más las cuatro nuevas. El candidato r2 tenía esa codificación anterior: no instalarlo. Falta una nueva pasada nativa de primera aventura completa y la revisión visual; no iniciar juegos o laboratorios mientras el usuario está usando el equipo.
 
 Archivos de trabajo: `.local/past-review-20261206/`, informe nativo `native-r2/native.json`, delta rebasada `terrain-current-delta.zip`, vista calculada `house-before-after.png`. La vista calculada no es una captura del juego. Se mantienen intactos los exports oficiales 0.8.9 y todos los servidores ajenos. El BDS desechable terminó con `Quit correctly`.
+
+## Instalación 0.8.10 y revisión del cliente (06/12/2026)
+
+El usuario autorizó continuar. Instalado en WARLAND 3 BETA y Shared con respaldo completo cerrado: un BP/RP, mismas UUID, 1.358 archivos exactos. La edición de terreno cambió 1.102 subchunks de El Pasado y conservó 40.164 registros ajenos exactos, incluidos jugadores, inventarios, cuentas y temporada. Se rebasaron dos subchunks para preservar seis celdas modificadas por el usuario. No se reinició progreso ni se modificó el servidor 19152 (archivos todavía 0.7.8).
+
+79 pruebas de proyecto aprobadas. BDS: 204 registros + 494 comprobaciones de regresión y 204 + 80 de primera aventura, sin errores y cierre correcto. Estas pruebas no garantizan la apariencia del cliente.
+
+Revisión visual REAL posterior: el usuario abrió el mundo y ejecutó /warland:cinematica porque el control no pudo enviar clics (SendInput, GetLastError=87). Se observó la toma corta y la ausencia del rótulo Misiones. **El Coloso sigue quieto**, confirmado también por el usuario; no afirmar corregida su reproducción. El indicador de espada permanecía visible y El Pasado volvió a un ambiente azul claro al terminar, con visión nocturna activa. Son fallos pendientes de la entrega instalada, no resultados aprobados. Aparición en cueva y guía aún sin comprobación visual.
+
+Respaldo: backups/past-review-0810-20261206. Informes: outputs/past-review-20261206/installation.json y client-review.json. Addon completo en esa carpeta y exports/WARLAND.mcaddon, SHA256 bd47a51c2949c8f1d4410423dc1d6e9b537c8d77dd043656a625835c5f1353d7. Fuente: .runtime/beta-ready-worktree, rama codex/past-review-20261206. No reinstalar la delta de terreno ni volver a reiniciar jugadores.
+

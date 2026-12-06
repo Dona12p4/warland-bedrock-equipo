@@ -15,46 +15,36 @@
         "viento",
         "tormenta"
       ],
-      "status": "Glitch y aparición directa 0.8.9 instalados en el mundo normal; servidor conserva 0.7.8",
+      "status": "0.8.10 instalado en mundo normal; revisión visual detectó fallos pendientes. Servidor conserva 0.7.8.",
       "sections": [
         {
-          "title": "Primer inicio de la beta",
+          "title": "Primera entrada",
           "items": [
-            "La primera entrada muestra el último plano intacto, un glitch rápido al mismo encuadre destruido y al jugador apareciendo allí. A28,9s recibe el control para buscar la guía; no repite el recorrido ni muestra al Coloso.",
-            "La etapa queda guardada. Reconectar después de la película conserva la búsqueda; terminar la llegada evita repetir la introducción. Los participantes de una preparación comparten la película completa.",
-            "La salida de un espectador no corta la película de los demás. Si ya está reproduciéndose, los nuevos espectadores esperan la siguiente desde el principio."
+            "Último plano intacto y glitch al mismo encuadre destruido; corte a la cueva del bloque 353/63/-742 a los 28 segundos y control a los 28,9. No repite tomas destruidas ni muestra al Coloso automáticamente.",
+            "La etapa de búsqueda se conserva al reconectar. La guía flotante sigue una ruta seca de 178 celdas hacia la salida blanca; atravesarla inicia la llegada al lobby. Aparición y guía aún requieren revisión visual."
           ]
         },
         {
-          "title": "Archivo del Coloso y exploración",
+          "title": "Ver el Coloso",
           "items": [
-            "El Coloso completo queda en el menú administrativo y /warland:cinematica. Conserva modelo, poses, cámara y tiempos; reproducción directa y reloj Molang corregidos. La imagen renderizada todavía requiere confirmación.",
-            "La ceniza se inclina con caída y viento, con256 trazos lejanos y64 cercanos por ráfaga. El agua devuelve al último suelo seco únicamente al entrar en ella; orillas, caídas por el aire y puentes no provocan retorno anticipado.",
-            "Se retiran las 379 imágenes superpuestas. La actuación se calcula en el cliente, con hasta 500 partículas al desaparecer. La iluminación clásica de Bedrock adapta el render externo; la imagen final y los FPS Android no se han revisado."
+            "Administración > El Pasado y llegadas > Ver el Coloso, o /warland:cinematica: únicamente la toma del actor de 18,93 segundos, con su audio. /warland:cinematica_salir interrumpe la reproducción.",
+            "Modelo, poses, dedos, cámara y desaparición conservados. Se intentó reproducción explícita tras precarga. En la revisión real 0.8.10 el actor seguía quieto; no presentar las pruebas del servidor como confirmación visual."
           ]
         },
         {
-          "title": "Cambios instalados",
+          "title": "Ambiente y ruinas",
           "items": [
-            "Entrar a El Pasado deja al jugador a pie, lejos de la salida y con control libre. La guía blanca está en el mundo; no representa al jugador ni lo lleva automáticamente al portal.",
-            "La columna de salida usa textura y color blancos. Hay que buscarla y alcanzarla para regresar al lobby. Permanece oculta durante la película, también si otro jugador explora.",
-            "La llegada del lobby conserva la espiral original. A mitad del descenso se abre la perspectiva y después vuelve al eje para pasar por el techo.",
-            "La actuación del Coloso usa el reloj de la película: espera, gesto de la mano, poder y desaparición. El plano de tres cuartos deja ver la capa y la mano, como la referencia.",
-            "La tormenta amplía su radio a9 bloques lejanos y4 cercanos. Cuatro zonas compartidas y hasta6.912 partículas vivas; sin medir FPS reales en Android."
+            "Ceniza gris, semianchos de 24 y 8 bloques, cuatro zonas compartidas y hasta 6.912 partículas vivas; FPS Android sin medir. Se conserva la inclinación según caída y viento.",
+            "La salida usa un núcleo blanco con tres capas. Casa 212/75/-850: 229 bloques retirados, 42 bordes deteriorados y nueve escombros apoyados. Cierre negro exterior limitado a El Pasado; reloj global conservado.",
+            "La revisión detectó un ambiente azul claro al terminar la película, con visión nocturna activa. La noche de exploración no está aprobada visualmente todavía."
           ]
         },
         {
-          "title": "Acceso y límites",
+          "title": "Progreso y administradores",
           "items": [
-            "Administración > El Pasado y llegadas contiene las pruebas. Las ruinas siguen protegidas, sin botín y sin modificar WARLAND I. Se conservan cama, inventario, modo y retorno manual al origen.",
-            "Completo 0.8.7 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1.354 archivos exactos. Conserva Coloso, garra y corazón; inventarios y progreso intactos. Servidor 19152 en 0.7.8. Pasaron 74 pruebas de proyecto y 204 registros + 313 comprobaciones nativas de El Pasado. Sin revisión visual del cliente ni FPS Android."
-          ]
-        },
-        {
-          "title": "Creativo de administradores",
-          "items": [
-            "DanielGamerSC y Hatsudemiku: /gamemode creative @s. El Pasado conserva el modo elegido y permite construir, usar objetos y volar en creativo. Los visitantes siguen protegidos en Aventura.",
-            "Completo0.8.9 instalado con respaldo en WARLAND 3 BETA y Shared: un BP/RP, 1355 archivos exactos. Conserva creativo administrativo, garra y audio del corazón. Servidor19152 encendido en0.7.8.75 pruebas de proyecto y sondas nativas aprobadas. Sin revisión visual ni FPS Android."
+            "DanielGamerSC y Hatsudemiku conservan el modo elegido; en creativo pueden construir y volar. Visitantes protegidos en Aventura. La película restaura modo, cámara y permisos.",
+            "Instalación con respaldo cerrado: un BP/RP y 1.358 archivos exactos; 1.102 subchunks de terreno modificados, 40.164 registros ajenos idénticos. Inventarios, cuentas, temporada y progreso conservados. No repetir la delta de terreno.",
+            "79 pruebas de proyecto; BDS con 204 registros + 494 comprobaciones de regresión y 204 + 80 de primera aventura. Sin errores nativos. El servidor 19152 no fue modificado ni reiniciado."
           ]
         }
       ]
