@@ -7,13 +7,13 @@
       "topics": [
         "lobby"
       ],
-      "status": "Instalado 0.8.15 en mundo normal, con progreso conservado",
+      "status": "Candidato 0.8.16 sin instalar; mundo normal conserva 0.8.15",
       "sections": [
         {
           "title": "Sonidos y tiempos",
           "items": [
             "Reverse Cinematic Impact Trailer acompaña la llegada de 11,1 segundos. Movie Logo Intro Impact suena al tocar el suelo, a los 8 segundos.",
-            "Alternativa: PNG WARLAND 3 BETA sobre negro durante 6,2 segundos, seguido del mismo descenso completo. Drama alcanza su clímax al aterrizar, a los 14,2 segundos. Total: 17,3 segundos; volumen reforzado con limitador.",
+            "Alternativa: PNG WARLAND 3 BETA compacto (42% del ancho, máximo 300 unidades de UI) sobre negro durante 6,2 segundos, seguido del mismo descenso completo. Drama alcanza su clímax al aterrizar, a los 14,2 segundos. Total: 17,3 segundos; volumen reforzado con limitador.",
             "Deep Cinematic Wind Hum queda guardado localmente para uso futuro. Los nuevos efectos usan la categoría UI, independiente de Música."
           ]
         },
@@ -50,7 +50,7 @@
         "viento",
         "tormenta"
       ],
-      "status": "Instalado 0.8.15 en mundo normal; servidor conserva su estado anterior",
+      "status": "Candidato 0.8.16 sin instalar; mundo normal 0.8.15 y servidor sin cambios",
       "sections": [
         {
           "title": "Primera entrada",
@@ -63,7 +63,7 @@
           "title": "Ver el Coloso",
           "items": [
             "Administración > El Pasado y llegadas > Ver el Coloso, o /warland:cinematica: únicamente la toma del actor de 18,93 segundos, con su audio. /warland:cinematica_salir interrumpe la reproducción.",
-            "La animación fue confirmada en el cliente en 0.8.12. El candidato conserva el gesto y TP, centra la cámara detrás de cabeza/capa/mano y refuerza la luz del puente. La nube de desaparición dura 9–11 segundos y queda visible después de recuperar el control. Nueva apariencia pendiente de revisión del cliente."
+            "La animación fue confirmada en el cliente en 0.8.12. El candidato conserva el gesto y TP: el jugador encuentra su espalda en 275/62/-782, pero la película recupera el ángulo anterior de tres cuartos. Repetir introducción y recorrido vuelve a habilitar ese encuentro. La nube de desaparición dura 9–11 segundos y queda visible después de recuperar el control. Nueva apariencia pendiente de revisión del cliente."
           ]
         },
         {

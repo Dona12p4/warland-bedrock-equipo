@@ -2642,8 +2642,7 @@
                   }
                 }
               ],
-              "alpha": "@hud.anim_title_text_alpha_in",
-              "propagate_alpha": true
+              "alpha": 1.0
             }
           }
         ]

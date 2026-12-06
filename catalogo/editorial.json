@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor 3D aprobado, sin combate ni aparición natural. La toma de 18,93 segundos ya mueve cabeza y brazo, presenta la esfera y desaparece: observado en Minecraft Windows. Se corrigió el rechazo del archivo de animación. No probado en Android. Candidato 0.8.13: encuentro al mirar al actor en el puente; todavía no instalado ni revisado visualmente."
+      "summary": "Actor 3D cinematográfico. Movimiento confirmado en Windows en 0.8.12. Candidato 0.8.16: encuentro de espaldas en 275/62/-782 y recuperación de la toma de tres cuartos anterior. Conserva mano, gesto y rastro de desaparición. Todavía no instalado ni revisado visualmente."
     },
     "warland:impostor": {
       "name": "El Impostor",
@@ -50,7 +50,7 @@
   "systems": [
     {
       "name": "Llegada al lobby · dos sonidos",
-      "summary": "Instalado 0.8.15: Reverse e impacto más audibles; alternativa Drama con PNG Minecraft sobre negro durante 6,2 segundos y descenso completo sincronizado. Pruebas administrativas desde cualquier lugar, sin estar dentro de la luz. Instalado; revisión visual nueva pendiente.",
+      "summary": "Candidato 0.8.16: mismo audio Reverse/Drama y negro de 6,2 segundos, con PNG reducido y separado del título normal. No instalado; mundo normal conserva 0.8.15.",
       "patterns": [
         "*arrival*",
         "*past-return*"
@@ -58,7 +58,7 @@
     },
     {
       "name": "El Pasado",
-      "summary": "Instalado 0.8.15: guía de iluminación real 8–15 cada cinco segundos por las plataformas del parkour, Coloso legible de espaldas, cruce inmediato de la salida con llegada al lobby y ambiente más alto. Conserva ruinas, cueva y progreso de la base instalada 0.8.14. Instalado; revisión visual nueva pendiente.",
+      "summary": "Candidato 0.8.16: encuentro de espaldas en 275/62/-782, película con su ángulo anterior y repetición completa desde la cueva. Conserva guía 8–15 cada cinco segundos, parkour y TP inmediato con llegada. No instalado; mundo normal conserva 0.8.15.",
       "patterns": [
         "*past-*",
         "*past_*",

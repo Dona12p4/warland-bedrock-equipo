@@ -36,6 +36,7 @@ class ArrivalAudioTests(unittest.TestCase):
   logo=intro['controls'][1]['logo'];self.assertLessEqual(float(logo['size'][0][:-1]),45)
   self.assertLessEqual(logo['max_size'][0],300);self.assertTrue(logo['keep_ratio'])
   self.assertLessEqual(float(graphic['size'][0][:-1]),40);self.assertLessEqual(graphic['max_size'][0],260)
+  self.assertEqual(graphic['alpha'],1.0,'Persistent root graphics must not inherit one-shot title factory fades')
   title=hud['hud_title_text'];self.assertFalse(any('warland_arrival_emblem' in c for c in title['controls']))
   for panel in [title]+[next(iter(c.values())) for c in title['controls']]:
    expression=next(b['source_property_name'] for b in panel['bindings'] if b.get('target_property_name')=='#visible')
