@@ -1,9 +1,8 @@
 # Encuentro del Coloso en el puente
 
-Estado: candidato 0.8.13 preparado en segundo plano; NO instalado. La versión
-jugable sigue siendo 0.8.12. No se ha controlado Minecraft ni abierto/copiado la
-DB en uso; los ensayos parten del respaldo cerrado de 0.8.12. El servidor 19152
-permanece encendido con sus archivos 0.7.8.
+Estado: instalado 0.8.13 en WARLAND 3 BETA y Shared, con respaldo cerrado,
+1362 archivos exactos y progreso conservado. El servidor19152 ya estaba detenido
+con pausa registrada; no se modificó su estado ni sus archivos0.7.8.
 
 ## Secuencia
 
@@ -67,10 +66,21 @@ al contactar con agua y la excepción de creativo administrativo.
 Artefactos privados en `outputs/past-bridge-0813-candidate/` de la raíz WARLAND:
 completo, delta combinada de 360 subchunks, verificaciones y plano de bloques.
 El plano es una proyección geométrica del terreno, no una captura de Minecraft.
-`exports/WARLAND.mcaddon` sigue correspondiendo a la versión instalada 0.8.12.
+`exports/WARLAND.mcaddon` ya corresponde a la versión instalada 0.8.13.
 
 Al instalar: comprobar mundo cerrado, respaldo completo y estado vigente;
 rebasar la delta por celdas y detenerse ante un conflicto real. Usar únicamente
 la actualización de packs más terreno del Pasado; nunca repetir el reinicio de
 jugadores ni copiar la DB del laboratorio sobre la partida. No detener 19152 ni
 declarar paridad con él. La publicación/integración en main es independiente.
+
+## Instalación comprobada
+
+Informes en `outputs/past-bridge-0813-install/`. Se rebasaron once subchunks
+para conservar cambios recientes. La revisión encontró una pared de barreras
+nueva que cerraba la salida; el usuario autorizó retirar una sola celda,
+351/65/-751, respaldada aparte. No cambió el paquete ni la ruta; las otras
+barreras se conservaron. El recorrido final de 167 celdas pasó la revisión.
+Los 41305 registros coinciden con los datos anteriores más la delta autorizada:
+40945 registros ajenos exactamente iguales, incluyendo progreso de jugadores.
+La auditoría de datos no sustituye una revisión visual en el cliente.

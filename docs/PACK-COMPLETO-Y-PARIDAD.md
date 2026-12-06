@@ -1,3 +1,17 @@
+## Vigente instalado: encuentro del puente y ruinas 0.8.13 (06/12/2026)
+
+El usuario confirmó Minecraft cerrado y autorizó instalar todo en el mundo normal sin borrar progreso ni cerrar servidor. Instalado en WARLAND 3 BETA y Shared: un BP/RP, mismas UUID,1362 archivos exactos. SHA256 del completo y `exports/WARLAND.mcaddon`:3523daaa38e7a9cd790aca4637a35b4c6de5bf2d49d8cebf3462188e37653e76. Fuente `.runtime/beta-ready-worktree`, rama `codex/past-bridge-encounter`, Base0.6.38/UmbralLoading1.1.33. No reinstalar la delta ni reiniciar jugadores.
+
+Incluye glitch sobre la cueva, encuentro del Coloso en298.5/64/-782.5 tras verlo30ticks, desaparición y retorno individual, salida bloqueada hasta completar, ruinas, luz blanca móvil cada40ticks e iluminación limitada al camino; textos del lobby y letrero pixelado coordinados. Se conserva la actuación aprobada del Coloso y las correcciones0.8.12.
+
+Respaldo completo cerrado `backups/past-bridge-0813-preinstall-20261206`. Delta360 subchunks rebasada sobre11 subchunks con cambios recientes, cero conflictos de celdas. La auditoría encontró una barrera nueva que bloqueaba la cueva; el usuario autorizó expresamente retirar SOLO351/65/-751. Segundo respaldo completo `backups/past-bridge-0813-single-barrier-20261206`; las demás barreras se conservaron. Las167 celdas del recorrido final son secas/transitables.
+
+Comparación real de41305 registros antes/después:360 subchunks de El Pasado cambiados,40945 registros ajenos exactamente iguales. Jugadores, inventarios, Warcoins, misiones, equipos, parcelas, temporada, otras dimensiones y reloj conservados; archivos ajenos a packs/DB idénticos. Informes `outputs/past-bridge-0813-install/installation.json`, `single-barrier-installation.json`, `installed-packs.json`, `final-audit.json`.
+
+Pruebas del mismo paquete:84 casos completos+3 focalizados (85 distintos), BDS204+559 y204+87 sin errores y Quit correctly. Auditoría posterior del mundo instalado por bloques/hashes; no revisión visual de Minecraft ni Android en esta ronda. No se abrió el cliente.
+
+Estado preciso del servidor vigente: al empezar NO había BDS ejecutándose y `collaboration/.local/persistent-server/hold.json` era `{ "hold": true }`. No se detuvo/reinició ni se modificó esa pausa. Sus archivos siguen0.7.8, sin paridad. Durante la auditoría apareció un BDS desechable de otro chat bajo `.codex/worktrees/arrival-audio/`; tampoco se tocó. No afirmar que19152 estaba abierto ni reactivarlo por inferencia. Publicación de la rama no equivale a integrar main/Pages.
+
 ## Preparado, NO instalado: encuentro y ruinas 0.8.13 (06/12/2026)
 
 Orden vigente: trabajar en segundo plano mientras el usuario juega. No controlar ni cerrar Minecraft, no editar/copiar la DB abierta ni detener servidores. El mundo normal WARLAND 3 BETA y Shared siguen en 0.8.12; servidor19152 conserva 0.7.8. `exports/WARLAND.mcaddon` NO se sustituyó.

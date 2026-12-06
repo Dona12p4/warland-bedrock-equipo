@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor 3D aprobado, sin combate ni aparición natural. La toma de 18,93 segundos ya mueve cabeza y brazo, presenta la esfera y desaparece: observado en Minecraft Windows. Se corrigió el rechazo del archivo de animación. No probado en Android. Candidato 0.8.13: encuentro al mirar al actor en el puente; todavía no instalado ni revisado visualmente."
+      "summary": "Actor aprobado, sin combate. En0.8.13 espera mirando alrededor en el puente; al verlo se activa su toma de18.93s y desaparición. La actuación anterior fue observada en Minecraft Windows; la nueva ubicación y el encuentro se comprobaron automáticamente, sin revisión visual ni Android."
     },
     "warland:impostor": {
       "name": "El Impostor",
@@ -50,7 +50,7 @@
   "systems": [
     {
       "name": "El Pasado",
-      "summary": "Completo 0.8.12 instalado en WARLAND 3 BETA: Coloso en movimiento y ambiente oscuro comprobados en el cliente. Conserva cueva 353/63/-742, guía por camino seco, ceniza gris ampliada y casa 212/75/-850 derruida. Progreso preservado. Retorno al juego sin franjas y saldo numérico comprobados en el cliente. Servidor conserva 0.7.8. Candidato 0.8.13 preparado: glitch sobre la cueva, encuentro con visión real en el puente, ruinas adicionales y luz móvil por camino seco. Requiere instalación con mundo cerrado.",
+      "summary": "Completo0.8.13 instalado en WARLAND3BETA: glitch sobre cueva353/63/-742, encuentro del Coloso en el puente, ruinas adicionales y guía blanca móvil por el camino seco. La salida se ilumina al terminar el encuentro. Progreso preservado y167celdas transitables verificadas. El servidor conserva0.7.8; no se modificó su pausa.",
       "patterns": [
         "*past-*",
         "*past_*",
