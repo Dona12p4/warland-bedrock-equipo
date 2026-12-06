@@ -53,7 +53,10 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   // Real API/blocks; no client is controlled. A separate fixture avoids the
   // production guide's own lights and preserves every original cell afterward.
   const lightRoute=Array.from({length:14},(_,i)=>[410+i,136,-850]);
-  const lightCells=lightRoute.map(([x,y,z])=>d.getBlock({x,y:y+1,z}));
+  d.runCommand('tickingarea add circle 416 137 -850 1 guide_fixture true');
+  let lightCells=[];
+  for(let i=0;i<40;i++){lightCells=lightRoute.map(([x,y,z])=>d.getBlock({x,y:y+1,z}));if(lightCells.every(Boolean))break;await wait(5)}
+  check('native guide fixture loaded',lightCells.length===14&&lightCells.every(Boolean));
   const lightBefore=lightCells.map(b=>b.permutation),lightProps=new Map();
   const lightStore={getDynamicProperty:k=>lightProps.get(k),setDynamicProperty:(k,v)=>lightProps.set(k,v)};
   const testLamps=createPathLighting(()=>d,lightStore),fixture={location:{x:410.5,y:136,z:-849.5}};
@@ -66,7 +69,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    check('native path light ownership persists',JSON.parse(lightProps.get(PATH_LIGHT.key)).length===3);
    createPathLighting(()=>d,lightStore).update([]);
    check('native restarted cleanup removes owned lights',lightCells.every(b=>b.typeId!==PATH_LIGHT.type)&&!lightProps.get(PATH_LIGHT.key));
-  }finally{lightCells.forEach((b,i)=>b.setPermutation(lightBefore[i]));}
+  }finally{lightCells.forEach((b,i)=>b.setPermutation(lightBefore[i]));d.runCommand('tickingarea remove guide_fixture');}
   const pulseCheck=createGuidePulse();
   check('native guide accepts path variables and both effects',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick));
   check('native guide suppresses premature repeat',!pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+39));
