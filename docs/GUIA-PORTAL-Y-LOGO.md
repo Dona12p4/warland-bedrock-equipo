@@ -1,6 +1,6 @@
 # Guia, Coloso y llegada 0.8.15
 
-Estado: candidato en preparacion, NO instalado. Base instalada 0.8.14; se preservan las dos variantes de audio, todos los packs y el progreso. Minecraft sigue en uso: no cerrar ni controlar, no abrir la DB oficial. El servidor vigente no se modifica ni reinicia.
+Estado: instalado 0.8.15 con respaldo y Minecraft cerrado. Conserva las dos variantes de audio y todo el progreso de 0.8.14. DB sin abrir, sin control del cliente y sin tocar el servidor. No reinstalar ni reiniciar jugadores.
 
 ## Cambios pedidos
 
@@ -21,4 +21,6 @@ Creado con la herramienta integrada image_gen, transparencia real. Prompt final:
 
 ## Verificacion
 
-Pruebas unitarias, recorrido sobre export cerrado y BDS desechable. No constituyen observacion del cliente ni medicion Android. No se instala sobre una partida abierta. Informes finales se incorporan al cerrar la preparacion.
+Pruebas unitarias, recorrido sobre export cerrado y BDS desechable. No constituyen observacion del cliente ni medicion Android. Instalacion cerrada verificada: 1.366 archivos exactos en mundo y Shared; todos los archivos ajenos a packs/referencias identicos al respaldo. Informes en outputs/past-guide-0815 del proyecto principal. 90 pruebas y sondas nativas finales aprobadas.
+
+La desaparicion incorpora 1.200 particulas de 9–11 s, conservadas despues del regreso del control; ver COLOSO-RASTRO-TP.md.

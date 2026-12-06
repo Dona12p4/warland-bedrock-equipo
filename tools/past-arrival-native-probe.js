@@ -140,8 +140,8 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const colossus=d.getEntities({type:PAST.actor})[0];check('Colossus rotation preserved for rear shot',colossus&&Math.abs(Math.abs(colossus.getRotation().y)-180)<.1);
   for(let t=ACTOR_START;t<ACTOR_VANISH;t+=1){
    const c=cameraAt(t),cam={x:c.position[0],y:c.position[1],z:c.position[2]},focus={x:PAST.actorAt.x,y:PAST.actorAt.y+4.1,z:PAST.actorAt.z+.5};
-   check('three quarter camera clear '+t,air(d.getBlock(cam)),cam);
-   const dx=cam.x-PAST.actorAt.x,dz=cam.z-PAST.actorAt.z;check('camera shows side and back '+t,dx>3.9&&dz>3&&dz/Math.hypot(dx,dz)<.8,{dx,dz});
+   check('rear camera clear '+t,air(d.getBlock(cam)),cam);
+   const dx=cam.x-PAST.actorAt.x,dz=cam.z-PAST.actorAt.z;check('camera hides front and side '+t,dz>8&&Math.abs(dx)/dz<.1,{dx,dz});
    const len=Math.hypot(...['x','y','z'].map(k=>focus[k]-cam[k])),blocked=[];
    for(let u=0;u<len;u+=.25){const at=Object.fromEntries(['x','y','z'].map(k=>[k,cam[k]+(focus[k]-cam[k])*u/len]));const b=d.getBlock(at);if(!air(b))blocked.push({at,type:b?.typeId})}
    check('cape visible without terrain obstruction '+t,!blocked.length,blocked.slice(0,3));
