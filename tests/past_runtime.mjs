@@ -31,9 +31,9 @@ const system={currentTick:100,beforeEvents:startup,run:f=>timeouts.push(f),runTi
 class Player{
  constructor(name){Object.assign(this,{name,id:name,isValid:true,typeId:'minecraft:player',dimension:dims.get('minecraft:overworld'),location:{x:10,y:65,z:20},mode:'creative',properties:new Map(),tags:new Set(),enabled:new Map([['camera',true],['movement',true]]),messages:[]});
  this.inputPermissions={isPermissionCategoryEnabled:c=>this.enabled.get(c),setPermissionCategory:(c,v)=>this.enabled.set(c,v)};
- this.views=[];this.sounds=[];this.particles=[];
+ this.views=[];this.sounds=[];this.particles=[];this.titles=[];
  this.camera={fade(){},clear(){},resetFov(){},setCamera:(preset,options)=>this.views.push({preset,...options}),setFov(){}};
- this.onScreenDisplay={setTitle(){},updateSubtitle(){},setActionBar(){},getHiddenHudElements:()=>[],setHudVisibility(){}};
+ this.onScreenDisplay={setTitle:(t)=>this.titles.push(t),updateSubtitle(){},setActionBar(){},getHiddenHudElements:()=>[],setHudVisibility(){}};
  }
  getDynamicProperty(k){return this.properties.get(k)} setDynamicProperty(k,v){this.properties.set(k,v)}
  hasTag(t){return this.tags.has(t)} addTag(t){this.tags.add(t)} removeTag(t){this.tags.delete(t)}
@@ -82,7 +82,7 @@ assert.equal(await pump(api.exitPast(b)),true);assert.equal(api.pastDebug().regi
 a.enabled.set('camera',false);assert.equal(await pump(api.enterPast(a)),false);a.enabled.set('camera',true);
 a.addTag('warland_lobby_cinematic');assert.equal(await pump(api.enterPast(a)),false);a.removeTag('warland_lobby_cinematic');
 assert.equal(await pump(api.startPastFilm(a,false,true)),true);assert.equal(a.mode,'spectator');assert(!a.enabled.get('movement'));
-api.stopPastFilm(a);assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));assert(!a.hasTag(policy.PAST.filmTag));assert.equal(actors.filter(e=>e.isValid).length,0);
+api.stopPastFilm(a);assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));assert.equal(a.titles.at(-1),'WL_PAST|OFF','Explicit UI reset must replace the cached film packet');assert(!a.hasTag(policy.PAST.filmTag));assert.equal(actors.filter(e=>e.isValid).length,0);
 await pump(api.startPastFilm(a,false,true));props.set('warland:heart_overlay_v1',true);api.stopPastFilm(a,'heart');
 assert(a.getDynamicProperty(policy.PAST.filmKey),'recovery record must survive a higher priority death overlay');
 a.dimension=dims.get('minecraft:overworld');props.set('warland:heart_overlay_v1',false);
@@ -120,7 +120,7 @@ runtimeClock=filmStart+(policy.ACTOR_DESPAWN-policy.ACTOR_START)*1000+.01;filmTi
 function liveClock(e){return e.getProperty('warland:performance_time')}
 assert(!effects.some(e=>e[0]==='warland:past_departure'),'Do not duplicate the client animation departure cloud on the server');
 runtimeClock=filmStart+(policy.PAST.duration-policy.ACTOR_START)*1000+1;filmTick();
-assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));
+assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));assert.equal(a.titles.at(-1),'WL_PAST|OFF','Explicit UI reset must replace the cached film packet');
 assert(!a.hasTag(policy.PAST.filmTag));assert.equal(api.pastDebug().film,null);
 assert.equal(a.sounds.filter(s=>s.id==='warland.past.ambient').length,soundtrackCount,'film completion restarted ambient');
 assert(a.getDynamicProperty('warland:past_music_v1'),'film completion stopped exploring soundtrack');

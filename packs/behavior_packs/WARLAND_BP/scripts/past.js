@@ -7,7 +7,7 @@ import {shoreProbe} from './past-shore.js';
 import {PAST_INTRO,introFrame} from './past-intro-policy.js';
 import {createPastLighting} from './past-lighting.js';
 import {pastArrivalActive,stopPastArrival} from './past-arrival.js';
-import {createPastWind,createPastGuide,stormActive} from './past-environment.js';
+import {createPastWind,createPastGuide,stormActive,reconcilePastVision} from './past-environment.js';
 
 const wait=t=>new Promise(r=>system.runTimeout(r,t)),v=a=>({x:a[0],y:a[1],z:a[2]});
 const permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
@@ -31,6 +31,7 @@ const audit=(action,p,detail={})=>console.warn('[WARLAND_PAST] '+JSON.stringify(
 const dimension=()=>world.getDimension(PAST.dimension);
 function notice(p,text){try{p.sendMessage('§7'+text)}catch{}}
 function fog(p,normal,cinematic=false){
+ reconcilePastVision(p,inPast(p),world.getAbsoluteTime?.()??system.currentTick);
  for(const id of ['wl_past_ruins','wl_past_intact','wl_past_cinema'])try{p.runCommand('fog @s remove '+id)}catch{}
  const name=normal?'intact':cinematic?'cinema':'ruins';
  if(inPast(p))p.runCommand(`fog @s push warland:past_${name} wl_past_${name}`);
@@ -96,7 +97,7 @@ function restoreFilm(p){
  for(const sound of [PAST.sound,PAST_INTRO.sound,'warland.past.colossus'])try{p.runCommand('stopsound @s '+sound)}catch{}
  if(!heart(p)){
   if(inPast(p)){p.setGameMode(explorationMode(p,saved.mode??read(p,PAST.returnKey)?.mode));p.teleport(saved.location??PAST.spawn,{rotation:saved.rotation??{x:0,y:-90}});fog(p,normalPast(p));music.update(p)}
-  p.onScreenDisplay.setTitle('',{subtitle:'',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
+  p.onScreenDisplay.setTitle('WL_PAST|OFF',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
  }
  p.removeTag(PAST.filmTag);
  if(!heart(p))p.setDynamicProperty(PAST.filmKey,undefined);
@@ -255,6 +256,7 @@ system.runInterval(()=>{
  if(!loaded)return;
  const players=world.getAllPlayers(),probePlayer=players.length?players[travelCursor++%players.length]?.id:null;
  for(const p of players)try{
+  reconcilePastVision(p,inPast(p),world.getAbsoluteTime?.()??system.currentTick);
   music.update(p);
   const storm=stormActive(p,filmMember(p)?film:null);wind.update(p,storm);
   if(guide.ready(p,system.currentTick,alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id)&&validReturn(read(p,PAST.returnKey)))){

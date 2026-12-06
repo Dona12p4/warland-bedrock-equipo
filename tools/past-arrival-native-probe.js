@@ -28,13 +28,20 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const inventory=p.getComponent('inventory').container;inventory.setItem(8,new ItemStack('minecraft:diamond',3));
   const spawn=p.getSpawnPoint();
   const menu=pastAdminPage(p);check('admin menu exposes Past arrival',menu.rows.some(r=>r.id==='past-arrival'));
+  p.addEffect('night_vision',6000,{amplifier:1,showParticles:false});
   check('real menu entry starts',await menu.rows.find(r=>r.id==='past-arrival').run());
+  check('Past suppresses native night vision',!p.getEffect('night_vision')&&!!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
   check('entry floor safe',!air(d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}))&&!d.getBlock({...PAST.spawn,y:PAST.spawn.y-1}).isLiquid);
   check('entry body and head clear',air(d.getBlock(PAST.spawn))&&air(d.getBlock({...PAST.spawn,y:PAST.spawn.y+1})));
   for(const [x,y,z]of CAVE_ROUTE){
    const pass=b=>air(b)||['minecraft:vine','minecraft:glow_lichen','minecraft:fern','minecraft:short_grass','minecraft:tallgrass','minecraft:deadbush','minecraft:snow_layer'].includes(b?.typeId);
-   check('dry cave route '+x+','+y+','+z,pass(d.getBlock({x,y,z}))&&pass(d.getBlock({x,y:y+1,z}))&&!d.getBlock({x,y:y-1,z}).isLiquid,{feet:d.getBlock({x,y,z}).typeId,head:d.getBlock({x,y:y+1,z}).typeId,below:d.getBlock({x,y:y-1,z}).typeId});
+   let feet,head,below;
+   for(let attempt=0;attempt<40;attempt++){
+    feet=d.getBlock({x,y,z});head=d.getBlock({x,y:y+1,z});below=d.getBlock({x,y:y-1,z});
+    if(feet&&head&&below)break;await wait(5);
+   }
+   check('dry cave route '+x+','+y+','+z,pass(feet)&&pass(head)&&!!below&&!below.isLiquid,{feet:feet?.typeId,head:head?.typeId,below:below?.typeId});
   }
   d.runCommand('tickingarea add circle 212 70 -850 1 review_house true');await wait(20);
   check('collapsed upper storey is open',air(d.getBlock({x:212,y:73,z:-850})));
@@ -115,6 +122,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('actor retires after client-visible teleport',!colossus.isValid);
   stopPastFilm(p);check('guide returns after film',guide.emit(p)===true);
   check('exit restores original dimension',await exitPast(p)&&p.dimension.id===od.id);
+  check('exit restores unexpired night vision',p.getEffect('night_vision')?.amplifier===1&&p.getEffect('night_vision').duration>0&&p.getEffect('night_vision').duration<6000&&!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('exit restores original mode',p.getGameMode()===GameMode.Creative);
   check('gate scenario enters Past',await enterPast(p,false,true));
   p.teleport(PAST_GUIDE.at);await wait(65);

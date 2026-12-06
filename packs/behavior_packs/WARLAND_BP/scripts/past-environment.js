@@ -4,6 +4,34 @@ import {guideRoutePoint} from './past-guide-route.js';
 export const PAST_GUIDE={at:{x:245.5,y:63,z:-782.5},radius:1.8,holdTicks:20};
 export const PAST_WIND={track:'warland.past.wind',volume:.38,durationSeconds:24,key:'warland:past_wind_v1'};
 
+// Night vision normalizes very dark fog into a bright blue/white veil. Suspend
+// only that effect in this dimension, keeping its expiry across reconnects.
+export const PAST_VISION_KEY='warland:past_suspended_nv_v1';
+export function reconcilePastVision(p,enabled,time){
+ let saved=null;
+ try{saved=JSON.parse(p.getDynamicProperty(PAST_VISION_KEY)??'null')}catch{}
+ if(saved&&(!Number.isFinite(saved.until)||!Number.isFinite(saved.amplifier)))saved=null;
+ const native=p.getEffect?.('night_vision');
+ if((p.getComponent('minecraft:health')?.currentValue??20)<=0){
+  if(saved)p.setDynamicProperty(PAST_VISION_KEY,undefined);
+  return;
+ }
+ if(enabled){
+  if(native){
+   const next={until:native.duration<0?-1:time+native.duration,amplifier:native.amplifier};
+   if(!saved||(saved.until!==-1&&(next.until===-1||next.until>saved.until)))p.setDynamicProperty(PAST_VISION_KEY,JSON.stringify(next));
+   p.removeEffect('night_vision');
+  }
+ }else if(saved){
+  const remaining=saved.until===-1?-1:Math.max(0,saved.until-time);
+  if(remaining!==0&&(!native||(native.duration>=0&&(remaining===-1||native.duration<remaining)))){
+   if(remaining===-1)p.runCommand(`effect @s night_vision infinite ${saved.amplifier} true`);
+   else p.addEffect('night_vision',remaining,{amplifier:saved.amplifier,showParticles:false});
+  }
+  p.setDynamicProperty(PAST_VISION_KEY,undefined);
+ }
+}
+
 // The intact set is above the ruined set during the film. X alone cannot
 // distinguish those acts; use the actual camera state, including preloading.
 export function stormActive(p,scene){

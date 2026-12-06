@@ -4,7 +4,7 @@
   "entities": {
     "warland:pasado_coloso": {
       "name": "Coloso de El Pasado",
-      "summary": "Actor 3D aprobado, sin combate ni aparición natural. En 0.8.10, «Ver el Coloso» reproduce solo su toma de 18,93 segundos. La revisión real del cliente detectó que sigue inmóvil; movimiento pendiente de corrección, aunque el servidor acepta la orden de animación."
+      "summary": "Actor 3D aprobado, sin combate ni aparición natural. La toma de 18,93 segundos ya mueve cabeza y brazo, presenta la esfera y desaparece: observado en Minecraft Windows. Se corrigió el rechazo del archivo de animación. No probado en Android."
     },
     "warland:impostor": {
       "name": "El Impostor",
@@ -50,7 +50,7 @@
   "systems": [
     {
       "name": "El Pasado",
-      "summary": "Completo 0.8.10 instalado en WARLAND 3 BETA: aparición prevista en la cueva 353/63/-742, guía por camino seco, ceniza gris ampliada, salida reforzada y casa 212/75/-850 más destruida. Se conserva el creativo administrativo y el progreso. Revisión del cliente: Coloso todavía inmóvil y ambiente de exploración demasiado claro; pendientes. Servidor conserva 0.7.8.",
+      "summary": "Completo 0.8.12 instalado en WARLAND 3 BETA: Coloso en movimiento y ambiente oscuro comprobados en el cliente. Conserva cueva 353/63/-742, guía por camino seco, ceniza gris ampliada y casa 212/75/-850 derruida. Progreso preservado. Retorno al juego sin franjas y saldo numérico comprobados en el cliente. Servidor conserva 0.7.8.",
       "patterns": [
         "*past-*",
         "*past_*",
@@ -106,7 +106,7 @@
     },
     {
       "name": "HUD y menús",
-      "summary": "Warcoins, Keep y objeto de menú con Misiones y Asegurar zona. 0.8.10 retira el rótulo Misiones del HUD, confirmado en cliente. El indicador de ataque todavía permanecía visible durante la revisión; corrección pendiente.",
+      "summary": "Warcoins, Keep y objeto de menú con Misiones y Asegurar zona. Sin rótulo Misiones en el HUD. Indicador de ataque oculto en reposo, con activación tras golpear y retirada al completar la recarga. Visibilidad y limpieza comprobadas en el cliente; activación por ataque validada automáticamente.",
       "patterns": [
         "*/ui/*",
         "*personal-hud*",

@@ -8,8 +8,8 @@ const p={id:'one',hasTag:t=>tags.has(t),getGameMode:()=>0,getComponent:()=>({cur
 const ctx=vm.createContext({system,world:{getDynamicProperty:()=>false},GameMode:{Survival:0,Adventure:1}});
 vm.runInContext(file('java-combat-rules.js'),ctx);vm.runInContext(file('java-combat-visuals.js'),ctx);
 const api=vm.runInContext('createCombatVisuals()',ctx),s={last:199,lastReset:-1},data={s,weapon:{speed:1.6}};
-api.update(p,data,true);assert.equal(titles.length,0,'joining/switching weapons must not show attack HUD');
-s.last=200;system.currentTick=202;api.update(p,data,true);assert.equal(titles.length,0);
+api.update(p,data,true);assert.deepEqual(titles,['WL_ATK|OFF'],'joining must clear the initial/cached HUD without showing charge');
+s.last=200;system.currentTick=202;api.update(p,data,true);assert.equal(titles.length,1,'item switching must not publish another icon');
 s.last=s.lastReset=202;api.update(p,data,true);assert(titles.at(-1).startsWith('WL_ATK|'));assert.notEqual(titles.at(-1),'WL_ATK|OFF');
 tags.add('warland_past_film');system.currentTick=203;const count=titles.length;api.update(p,data,true);assert.equal(titles.length,count,'attack HUD must not replace film title');
 tags.clear();system.currentTick=300;api.update(p,data,true);assert.equal(titles.at(-1),'WL_ATK|OFF','stale attack fill must clear after film');

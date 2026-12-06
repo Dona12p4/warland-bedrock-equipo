@@ -42,3 +42,19 @@ Revisión visual REAL posterior: el usuario abrió el mundo y ejecutó /warland:
 
 Respaldo: backups/past-review-0810-20261206. Informes: outputs/past-review-20261206/installation.json y client-review.json. Addon completo en esa carpeta y exports/WARLAND.mcaddon, SHA256 bd47a51c2949c8f1d4410423dc1d6e9b537c8d77dd043656a625835c5f1353d7. Fuente: .runtime/beta-ready-worktree, rama codex/past-review-20261206. No reinstalar la delta de terreno ni volver a reiniciar jugadores.
 
+
+## Vigente: Coloso en movimiento y ambiente oscuro 0.8.12 (06/12/2026)
+
+Instalado en **WARLAND 3 BETA** y Shared, un BP/RP con las mismas UUID y 1.358 archivos exactos. Actualización exclusiva de paquetes: DB sin abrir y todos los archivos ajenos a packs/referencias idénticos al respaldo. Sin reinicio de jugadores ni nueva edición del terreno. Servidor 19152 sin modificar ni reiniciar; sus archivos siguen en 0.7.8, sin paridad con esta beta.
+
+Causa real del Coloso: Minecraft Windows 26.65 rechazaba 69 eventos con `bind_to_actor: true`. Se omite ese valor (el enlace al actor es el predeterminado); se conservan los diez `false` de desaparición y todos los canales de las poses aprobadas. Revisión REAL realizada por el agente con lanzamiento por AppID y teclado: cabeza girando, brazo derecho levantándose, esfera morada en la palma y desaparición con nube. Ya no está inmóvil. Las mismas geometría, animación y partículas observadas en 0.8.11 se conservan byte por byte en 0.8.12. No se afirma captura del cierre exacto de cuatro fotogramas ni FPS Android.
+
+Indicador de espada oculto al inicio y en reposo, con activación únicamente después de atacar. Se verificó visualmente su ausencia en reposo y se probó automáticamente la activación/retirada. El Pasado se vio oscuro y neutro, sin velo azul; se suspende solo la visión nocturna dentro de la dimensión y se restaura su duración restante al salir. El reloj global no cambia. Conserva ceniza gris, radio ampliado, cueva 353/63/-742, guía, salida reforzada y casa derruida de 0.8.10.
+
+0.8.12 añade cierre explícito `WL_PAST|OFF` (el título vacío dejaba franjas y HUD oculto) y memoria local del saldo para que no copie códigos ajenos. Revisión visual final completada en 0.8.12: al terminar vuelven hotbar y saldo numérico, se retiran las franjas y no aparecen códigos internos. También se vio el indicador con WL_ATK|50 y su retirada con WL_ATK|OFF; el disparo por ataque se verificó automáticamente, sin afirmar un golpe de supervivencia capturado. El aviso del firewall dejó de bloquear el cliente; no se automatizó ni se cambiaron permisos. No declarar cero errores globales del cliente: permanecen tres avisos antiguos del parser de dimensión y uno del estado vacío del Impostor, ajenos a la animación del Coloso.
+
+Validación: 81 pruebas de proyecto; BDS 1.26.60.6 con 204 registros y 496 comprobaciones, cero errores nativos y Quit correctly. Una primera sonda leyó un chunk de ruta antes de cargar; se corrigió únicamente la espera del ensayo, manteniendo las 178 celdas verificadas. Respaldo final `backups/past-client-0812-20261206`; intermedio 0.8.11 en `backups/past-client-0811-20261206`. Informes `outputs/past-client-0812/`; pruebas visuales iniciales y logs privados en `outputs/past-client-0811/client-review.json`. No reinstalar deltas históricas.
+
+Completo `exports/WARLAND.mcaddon`, SHA256 c8e72ddce123a7df4c16423d6965d1e7a14260d9f9e88db91ef2aab1faf66fd3. Fuente `.runtime/beta-ready-worktree`, rama `codex/past-review-20261206`, Base 0.6.37 / UmbralLoading 1.1.32. Publicar la rama no integra main/Pages. El agente guardó y cerró Minecraft y restauró únicamente content_log_file a 0; las demás opciones se conservaron. Informe final outputs/past-client-0812/client-review.json.
+
+Referencia de UI consultada para la memoria local: https://wiki.bedrock.dev/json-ui/preserve-title-texts.html. La comprobación del cliente es la evidencia de movimiento; BDS por sí solo no lo prueba.

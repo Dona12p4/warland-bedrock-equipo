@@ -4,6 +4,14 @@ ROOT=Path(__file__).resolve().parents[1]
 RP=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'
 
 class PastReviewTests(unittest.TestCase):
+    def test_night_vision_is_suspended_and_restored(self):
+        subprocess.run(['node','tests/past_vision.mjs'],cwd=ROOT,check=True,capture_output=True)
+    def test_client_rejected_particle_parameter_is_absent(self):
+        animations=json.loads((RP/'animations/pasado_coloso.animation.json').read_text(encoding='utf-8'))['animations']
+        for clip in animations.values():
+            for value in clip.get('particle_effects',{}).values():
+                for event in value if isinstance(value,list) else [value]:
+                    self.assertIsNot(event.get('bind_to_actor'),True,'Client 26.65 rejects explicit true; omission keeps the default binding')
     def test_attack_indicator_follows_real_hits(self):
         subprocess.run(['node','tests/combat_visual_attack.mjs'],cwd=ROOT,check=True,capture_output=True)
     def test_storm_has_all_direction_margin_and_gray_tint(self):

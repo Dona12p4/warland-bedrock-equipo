@@ -1396,10 +1396,14 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "((not (#hud_title_text_string = #wl_saved) and not ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string)) and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
+                  "source_property_name": "(not (#hud_title_text_string = #wl_saved) and not ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string))",
                   "target_property_name": "#visible"
                 }
-              ]
+              ],
+              "property_bag": {
+                "#wl_saved": "WL_HUD|K0|0"
+              },
+              "visible": false
             }
           },
           {
@@ -1955,7 +1959,7 @@
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "((not ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string) and not (#hud_title_text_string = 'WL_ATK|OFF')) and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
+                  "source_property_name": "((not ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string)) and (not (#hud_title_text_string = 'WL_ATK|OFF')))",
                   "target_property_name": "#visible"
                 }
               ],
@@ -1970,7 +1974,18 @@
                     "layer": 50,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_empty",
-                    "alpha": 0.7
+                    "alpha": 0.7,
+                    "visible": false,
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_title_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "((not ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string)) and (not (#hud_title_text_string = 'WL_ATK|OFF')))",
+                        "target_property_name": "#visible"
+                      }
+                    ]
                   }
                 },
                 {
@@ -1995,7 +2010,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|0') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2020,7 +2036,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|5') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2045,7 +2062,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|10') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2070,7 +2088,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|15') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2095,7 +2114,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|20') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2120,7 +2140,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|25') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2145,7 +2166,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|30') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2170,7 +2192,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|35') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2195,7 +2218,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|40') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2220,7 +2244,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|45') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2245,7 +2270,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|50') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2270,7 +2296,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|55') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2295,7 +2322,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|60') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2320,7 +2348,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|65') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2345,7 +2374,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|70') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2370,7 +2400,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|75') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2395,7 +2426,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|80') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2420,7 +2452,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|85') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2445,7 +2478,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|90') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2470,7 +2504,8 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|95') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 },
                 {
@@ -2495,10 +2530,12 @@
                         "source_property_name": "((#hud_title_text_string = 'WL_ATK|100') and (not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))))",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "visible": false
                   }
                 }
-              ]
+              ],
+              "visible": false
             }
           }
         ]

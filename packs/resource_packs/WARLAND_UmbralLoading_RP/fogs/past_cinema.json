@@ -8,13 +8,13 @@
       "air": {
         "fog_start": 4,
         "fog_end": 120,
-        "fog_color": "#080B11",
+        "fog_color": "#080808",
         "render_distance_type": "fixed"
       },
       "weather": {
         "fog_start": 4,
         "fog_end": 120,
-        "fog_color": "#080B11",
+        "fog_color": "#080808",
         "render_distance_type": "fixed"
       }
     }

@@ -58586,348 +58586,279 @@
       "particle_effects": {
         "7.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "7.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "7.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "7.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "7.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.4": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "8.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.4": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "9.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.4": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "10.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.4": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "11.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.4": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "12.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.4": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.5": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.6": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.7": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.8": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "13.9": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "14.0": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "14.1": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "14.2": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "14.3": {
           "effect": "power",
-          "locator": "r4_palm",
-          "bind_to_actor": true
+          "locator": "r4_palm"
         },
         "14.533333333": [
           {
