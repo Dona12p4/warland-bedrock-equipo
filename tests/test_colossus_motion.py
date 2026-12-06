@@ -24,7 +24,13 @@ class ColossusMotionTests(unittest.TestCase):
         render=next(iter(read(RP/'render_controllers/pasado_coloso.json')['render_controllers'].values()))
         self.assertIn('14.533333333',render['part_visibility'][0]['*'])
         particles=read(RP/'particles/past_departure_piece.json')['particle_effect']['components']
-        self.assertEqual(particles['minecraft:emitter_rate_instant']['num_particles']*len(events),500)
+        count=particles['minecraft:emitter_rate_instant']['num_particles']*len(events)
+        self.assertGreaterEqual(count,1000)
+        self.assertLessEqual(count,1500,'Bound the single shared burst for the mobile renderer')
+    def test_departure_remains_visible_after_control_returns(self):
+        result=subprocess.run(['node','tests/colossus_departure.mjs'],cwd=ROOT,capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('PASS',result.stdout)
     def test_client_clock_real_expression(self):
         source=(ROOT/'packs/behavior_packs/WARLAND_BP/scripts/past.js').read_text(encoding='utf-8')
         self.assertIn("actor.playAnimation('animation.warland.pasado.performance_v2'",source)

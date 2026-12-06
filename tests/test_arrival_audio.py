@@ -13,7 +13,7 @@ class ArrivalAudioTests(unittest.TestCase):
   d=json.loads(result);animations=json.loads((RP/'animations/arrival_player.json').read_text())['animations']
   self.assertEqual(d['fallback'],'reverse')
   self.assertEqual(d['variants']['reverse']['intro'],0)
-  self.assertLessEqual(d['variants']['drama']['intro'],30)
+  self.assertEqual(d['variants']['drama']['intro'],124)
   self.assertEqual(animations['animation.warland.arrival.hidden_intro']['animation_length'],(d['reveal']+d['variants']['drama']['intro'])/20)
   self.assertFalse(animations['animation.warland.arrival.hidden_intro']['loop'])
   self.assertEqual(d['total'],222,'Do not lengthen the approved descent to fit a 31-second track')
@@ -28,10 +28,29 @@ class ArrivalAudioTests(unittest.TestCase):
   self.assertEqual(visible,"(#hud_title_text_string = 'WL_ARRIVAL|INTRO')")
   self.assertGreater(intro['layer'],250)
 
+ def test_arrival_emblem_uses_readable_transparent_png(self):
+  from PIL import Image
+  root=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'
+  hud=json.loads((root/'ui/hud_screen.json').read_text(encoding='utf8'))
+  def find(o):
+   if isinstance(o,dict):
+    if 'warland_arrival_emblem' in o:return o['warland_arrival_emblem']
+    for value in o.values():
+     result=find(value)
+     if result:return result
+   elif isinstance(o,list):
+    for value in o:
+     result=find(value)
+     if result:return result
+  emblem=find(hud);self.assertEqual(emblem['controls'][0]['logo']['type'],'image')
+  image=Image.open(root/(emblem['controls'][0]['logo']['texture']+'.png'))
+  self.assertEqual(image.mode,'RGBA');self.assertEqual(image.getextrema()[3],(0,255))
+  self.assertGreater(image.width,1000);self.assertGreater(image.width/image.height,2.8);self.assertLess(image.width/image.height,3.2)
+
  @unittest.skipUnless(shutil.which('ffprobe'),'FFprobe required for local prepared assets')
  def test_game_audio_durations_and_music_independence(self):
   definitions=json.loads((RP/'sounds/sound_definitions.json').read_text())['sound_definitions']
-  for key,duration in [('reverse',8),('impact',3.1),('drama',12.3)]:
+  for key,duration in [('reverse',8),('impact',3.1),('drama',17.3)]:
    with self.subTest(key=key):
     definition=definitions['warland.arrival.'+key];self.assertEqual(definition['category'],'ui')
     sound=definition['sounds'][0];self.assertFalse(sound['is3D']);self.assertFalse(sound['stream'])
@@ -39,7 +58,7 @@ class ArrivalAudioTests(unittest.TestCase):
     if not asset.exists():self.skipTest('Run python tools/prepare_arrival_audio.py --download to materialize licensed assets locally')
     data=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',str(asset)]))
     self.assertAlmostEqual(float(data['format']['duration']),duration,delta=.03)
-    self.assertLess(asset.stat().st_size,250000)
+    self.assertLess(asset.stat().st_size,400000)
   self.assertNotIn('warland.arrival.wind_saved',definitions,'Deep wind is saved, not added without the user asking')
 
 if __name__=='__main__':unittest.main()

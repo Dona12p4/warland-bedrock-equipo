@@ -86,7 +86,7 @@
       }
     },
     "animation.warland.arrival.hidden_intro": {
-      "animation_length": 10.6,
+      "animation_length": 15.6,
       "loop": false,
       "bones": {
         "root": {

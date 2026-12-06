@@ -1,4 +1,4 @@
-# Corazón de Cristal y HUD — Bedrock 0.8.15
+# Corazón de Cristal y HUD — Bedrock 0.8.16
 
 La propuesta elegida es una construcción de vidrio blanco vanilla colocada en el centro del lobby. Sus perfiles inclinados se forman escalonando bloques enteros; no se añade un mineral ni un bloque de escalera de vidrio. Tres prismas principales y una esquirla baja rodean la luz central. El interior hueco contiene linternas marinas, con texturas normales del juego.
 

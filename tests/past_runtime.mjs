@@ -91,7 +91,7 @@ const explode={dimension:dims.get(policy.PAST.dimension),cancel:false};before.ex
 const item={source:b,cancel:false};before.itemUse.callbacks.forEach(f=>f(item));assert(!item.cancel,'normal world item use was blocked');
 console.log('PASS: policy, simultaneous visitors, read-only scope, return, cancellation, input ownership, death recovery.');
 let clock=0;const soundCalls=[],mc=api.createPastMusic(()=>clock),listener=new Player('listener');listener.dimension=dims.get(policy.PAST.dimension);listener.playSound=(id,o)=>soundCalls.push([id,o.volume]);
-mc.update(listener);clock=64000;mc.update(listener);assert.equal(soundCalls.length,1,'music restarted when cinema ended');assert.equal(soundCalls[0][1],.5);
+mc.update(listener);clock=64000;mc.update(listener);assert.equal(soundCalls.length,1,'music restarted when cinema ended');assert.equal(soundCalls[0][1],.8);
 clock=302000;mc.update(listener);assert.equal(soundCalls.length,2,'ambient did not loop');
 listener.dimension=dims.get('minecraft:overworld');mc.update(listener);assert(!listener.getDynamicProperty('warland:past_music_v1'));
 const cell=solid=>({typeId:solid?'minecraft:stone':'minecraft:air',isAir:!solid,isLiquid:false});
@@ -167,16 +167,16 @@ runtimeClock+=8000;filmTick();assert.equal(liveActor.animations.length,1,'no res
 assert.equal(liveActor.getProperty('warland:performance'),true);
 assert(Math.abs(liveActor.getProperty('warland:performance_time')-8)<.001);
 const c=policy.cameraAt(policy.ACTOR_START+8),dx=c.position[0]-policy.PAST.actorAt.x,dz=c.position[2]-policy.PAST.actorAt.z;
-assert(dx>3.9&&dz>3&&dz/Math.hypot(dx,dz)<.8,'Reference needs cape AND hand in a side/rear shot');
+assert(dz>8&&Math.abs(dx)/dz<.1,'Colossus must be shown from behind, never side/front');
 api.stopPastFilm(a);await pump(api.exitPast(a));
 console.log('PASS: free exploration, distant white exit, no forced flight and delayed actor clock.');
 
 // A visitor spawns inside the city, outside the gate trigger. Returning through
-// the light takes a one-second dwell and must preserve the original location.
+// the light triggers immediately and must preserve the original location.
 const gate=api.createPastGuide(),gp=new Player('gate');gp.dimension=dims.get(policy.PAST.dimension);
 gp.location={...policy.PAST.spawn};assert(!gate.ready(gp,0));assert(!gate.ready(gp,100));
-gp.location={...api.PAST_GUIDE.at};assert(!gate.ready(gp,100));assert(!gate.emit(gp),'exit must be dark before encounter');gp.setDynamicProperty('warland:past_bridge_seen_v1',true);assert(!gate.ready(gp,101));assert(!gate.ready(gp,120));assert(gate.ready(gp,121));
-assert(!gate.ready(gp,122));assert(!gate.ready(gp,150,false),'busy/dead visitor triggered exit');
+gp.location={...api.PAST_GUIDE.at};assert(!gate.ready(gp,100));assert(!gate.emit(gp),'exit must be dark before encounter');gp.setDynamicProperty('warland:past_bridge_seen_v1',true);assert(gate.ready(gp,101));assert(gate.ready(gp,120));assert(gate.ready(gp,121));
+assert(gate.ready(gp,122));assert(!gate.ready(gp,150,false),'busy/dead visitor triggered exit');
 gp.addTag(policy.PAST.filmTag);assert(!gate.ready(gp,200));assert(!gate.ready(gp,240));gp.removeTag(policy.PAST.filmTag);
 gp.location.x+=policy.PAST.normalOffset;assert(!gate.ready(gp,300));assert(!gate.ready(gp,320),'intact preview must not expose the beacon');assert(!gate.emit(gp));
 gp.location.y+=20;assert(!gate.ready(gp,400),'light shaft teleported a flying visitor');
@@ -193,7 +193,7 @@ wl.getComponent=()=>({currentValue:20});wl.setDynamicProperty(api.PAST_WIND.key,
 assert(commands.slice(beforeStops).includes('stopsound @s warland.past.wind'),'reconnect duplicated wind');
 wl.dimension=dims.get('minecraft:overworld');freshWind.update(wl,true);assert(!wl.getDynamicProperty(api.PAST_WIND.key));
 
-const visit=()=>{intervals.find(x=>x.t===20).f();intervals.find(x=>x.t===5).f()};
+const visit=()=>{for(const x of intervals.filter(x=>[1,5,20].includes(x.t)))x.f()};
 await pump(api.exitPast(a));const gateOrigin={...a.location};await pump(api.enterPast(a));
 assert.equal(await pump(api.exitPast(a,true)),false,'missing Lobby component lost the return record');
 assert(a.getDynamicProperty(policy.PAST.returnKey));
@@ -285,3 +285,6 @@ b.location.x=352.5;system.currentTick+=42;shoreTick();
 assert.equal(JSON.parse(b.getDynamicProperty('warland:past_dry_ground_v1')).x,352.5);
 introDimension.getBlock=shoreBlocks;
 console.log('PASS: dry checkpoint persists and refreshes on odd ticks.');
+
+const cross=api.createPastGuide();gp.location={...api.PAST_GUIDE.at,x:api.PAST_GUIDE.at.x-3};assert(!cross.ready(gp,600));gp.location.x+=6;assert(cross.ready(gp,601),'Fast crossing missed the core');
+const noTrail=gp.particles.length;cross.emit(gp);assert(!gp.particles.slice(noTrail).some(v=>v[0].startsWith('warland:past_path_')),'Removed moving guide is still emitted');

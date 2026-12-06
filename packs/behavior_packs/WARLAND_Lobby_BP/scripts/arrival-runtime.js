@@ -76,7 +76,7 @@ export function observeArrivalSpawn(p,initialSpawn){
  // Run AFTER the native spawn tick. Death overlay owns its six-second flow.
  system.runTimeout(()=>{
   if(!p.isValid)return;
-  try{recoverArrival(p);if(p.hasTag(RESPAWN_TAG))queueArrival(p,'respawn');}catch(e){audit('spawn_error',p,{error:String(e)});}
+  try{if(!jobs.has(p.id))recoverArrival(p);if(p.hasTag(RESPAWN_TAG)&&!jobs.has(p.id))queueArrival(p,'respawn');}catch(e){audit('spawn_error',p,{error:String(e)});}
  },ARRIVAL.settle);
 }
 function eligible(p,reason){

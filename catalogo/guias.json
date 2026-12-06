@@ -7,20 +7,20 @@
       "topics": [
         "lobby"
       ],
-      "status": "Preparado y probado en laboratorio Bedrock; pendiente de instalar con el mundo cerrado",
+      "status": "Instalado 0.8.15 en mundo normal, con progreso conservado",
       "sections": [
         {
           "title": "Sonidos y tiempos",
           "items": [
             "Reverse Cinematic Impact Trailer acompaña la llegada de 11,1 segundos. Movie Logo Intro Impact suena al tocar el suelo, a los 8 segundos.",
-            "Alternativa: logo WARLAND sobre negro durante 1,2 segundos, seguido del mismo descenso completo. Cinematic Drama Riser alcanza su clímax en el aterrizaje, a los 9,2 segundos. Total: 12,3 segundos.",
+            "Alternativa: PNG WARLAND 3 BETA sobre negro durante 6,2 segundos, seguido del mismo descenso completo. Drama alcanza su clímax al aterrizar, a los 14,2 segundos. Total: 17,3 segundos; volumen reforzado con limitador.",
             "Deep Cinematic Wind Hum queda guardado localmente para uso futuro. Los nuevos efectos usan la categoría UI, independiente de Música."
           ]
         },
         {
           "title": "Probar y elegir",
           "items": [
-            "En la luz del lobby: /warland:llegada_reverse o /warland:llegada_drama. También están en Administración > El Pasado y llegadas.",
+            "Desde cualquier lugar: /warland:llegada_reverse o /warland:llegada_drama. Trasladan al lobby e inician la prueba sin exigir entrar en la luz. También están en Administración > El Pasado y llegadas.",
             "/warland:llegada_usar_reverse y /warland:llegada_usar_drama eligen la versión para las llegadas siguientes del mundo; no cambian una secuencia que ya comenzó. Solo administradores.",
             "Se conserva la entrada por el centro de la espiral y la toma distante a mitad del descenso. No modifica inventarios, camas, modo de juego ni terreno."
           ]
@@ -50,20 +50,20 @@
         "viento",
         "tormenta"
       ],
-      "status": "0.8.10 instalado en mundo normal; revisión visual detectó fallos pendientes. Servidor conserva 0.7.8.",
+      "status": "Instalado 0.8.15 en mundo normal; servidor conserva su estado anterior",
       "sections": [
         {
           "title": "Primera entrada",
           "items": [
             "Último plano intacto y glitch al mismo encuadre destruido; corte a la cueva del bloque 353/63/-742 a los 28 segundos y control a los 28,9. No repite tomas destruidas ni muestra al Coloso automáticamente.",
-            "La etapa de búsqueda se conserva al reconectar. La guía flotante sigue una ruta seca de 178 celdas hacia la salida blanca; atravesarla inicia la llegada al lobby. Aparición y guía aún requieren revisión visual."
+            "La búsqueda se conserva al reconectar. Iluminación real de nivel 8 a 15 cada cinco segundos sobre el camino y el parkour original, sin bolita flotante ni desvío por la orilla. El Coloso desbloquea la salida; al tocar su núcleo se inicia inmediatamente el TP y la llegada al lobby si el destino está cargado."
           ]
         },
         {
           "title": "Ver el Coloso",
           "items": [
             "Administración > El Pasado y llegadas > Ver el Coloso, o /warland:cinematica: únicamente la toma del actor de 18,93 segundos, con su audio. /warland:cinematica_salir interrumpe la reproducción.",
-            "Modelo, poses, dedos, cámara y desaparición conservados. Se intentó reproducción explícita tras precarga. En la revisión real 0.8.10 el actor seguía quieto; no presentar las pruebas del servidor como confirmación visual."
+            "La animación fue confirmada en el cliente en 0.8.12. El candidato conserva el gesto y TP, centra la cámara detrás de cabeza/capa/mano y refuerza la luz del puente. La nube de desaparición dura 9–11 segundos y queda visible después de recuperar el control. Nueva apariencia pendiente de revisión del cliente."
           ]
         },
         {
@@ -71,7 +71,7 @@
           "items": [
             "Ceniza gris, semianchos de 24 y 8 bloques, cuatro zonas compartidas y hasta 6.912 partículas vivas; FPS Android sin medir. Se conserva la inclinación según caída y viento.",
             "La salida usa un núcleo blanco con tres capas. Casa 212/75/-850: 229 bloques retirados, 42 bordes deteriorados y nueve escombros apoyados. Cierre negro exterior limitado a El Pasado; reloj global conservado.",
-            "La revisión detectó un ambiente azul claro al terminar la película, con visión nocturna activa. La noche de exploración no está aprobada visualmente todavía."
+            "Se mantiene el ambiente oscuro y neutro, sin alterar el reloj global. Se suspende visión nocturna durante El Pasado y se restaura al salir. Música y viento reforzados; iluminación del camino temporal, sin modificar agua ni plataformas."
           ]
         },
         {
@@ -267,7 +267,7 @@
             "La cámara entra por el centro de la espiral, acompaña la luz y abre una vista distante a mitad del descenso. Después vuelve al eje para atravesar la abertura del techo. El jugador permanece oculto hasta el revelado a los 9,4 segundos y recupera el control a los 11,1 segundos.",
             "Se reproduce en la primera entrada y al cruzar la guía de El Pasado. Al morir, espera a que termine la secuencia del corazón y se activa únicamente si el jugador reaparece en el lobby, sin otro punto personal válido.",
             "Conserva la apariencia, equipo y reglas de inventario. No crea una copia del jugador, no altera su cama y no añade otro período de espectador.",
-            "Los administradores pueden probarla con /warland:llegada dentro de la luz del lobby. La revisión visual del cliente y la instalación oficial se registran por separado."
+            "Los administradores pueden probarla con /warland:llegada desde cualquier lugar. La revisión visual del cliente y la instalación oficial se registran por separado."
           ]
         },
         {

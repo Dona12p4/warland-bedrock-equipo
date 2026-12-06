@@ -14,9 +14,9 @@ ASSETS={
  'drama':(632,'cinematic-drama-riser-632.wav'),
 }
 FILTERS={
- 'reverse':'atempo=1.259625875,atrim=duration=8,afade=t=in:d=0.025,afade=t=out:st=7.85:d=0.15,volume=0.44',
- 'impact':'atrim=start=4.45:end=7.55,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st=2.45:d=0.65,volume=0.42',
- 'drama':'atrim=start=16.75:end=29.05,asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=11.4:d=0.9,volume=0.24',
+ 'reverse':'atempo=1.259625875,atrim=duration=8,afade=t=in:d=0.025,afade=t=out:st=7.85:d=0.15,volume=0.70,alimiter=limit=0.95:level=false',
+ 'impact':'atrim=start=4.45:end=7.55,asetpts=PTS-STARTPTS,afade=t=in:d=0.008,afade=t=out:st=2.45:d=0.65,volume=0.60,alimiter=limit=0.95:level=false',
+ 'drama':'atrim=start=11.75:end=29.05,asetpts=PTS-STARTPTS,afade=t=in:d=0.3,afade=t=out:st=16.4:d=0.9,volume=0.40,alimiter=limit=0.95:level=false',
 }
 SOURCE_HASHES={
  'reverse':'a6a4ef9386147b409e38bac1a94c1feac9d9a32fd366dc8d6cafa774c3431843',
@@ -30,7 +30,7 @@ def prepare(source=None,download=False):
  output=ROOT/'packs/resource_packs/WARLAND_Lobby_RP/sounds/arrival'
  ffmpeg=shutil.which('ffmpeg')
  if not ffmpeg:raise RuntimeError('FFmpeg required for licensed arrival audio')
- report={'license':'https://mixkit.co/license/#sfxFree','originalsNotRedistributed':True,'assets':{},'landingSeconds':{'reverse':8,'drama':9.2},'logoSeconds':1.2,'musicCategory':False}
+ report={'license':'https://mixkit.co/license/#sfxFree','originalsNotRedistributed':True,'assets':{},'landingSeconds':{'reverse':8,'drama':14.2},'logoSeconds':6.2,'musicCategory':False}
  for key,(ident,name) in ASSETS.items():
   raw=cache/name;url=f'https://assets.mixkit.co/active_storage/sfx/{ident}/{ident}.wav'
   if source and (source/name).is_file():shutil.copy2(source/name,raw)

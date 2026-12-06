@@ -137,12 +137,12 @@ export async function exitPast(p,toLobby=false){
  if(busy.has(p.id))return false;
  if(p.getDynamicProperty(PAST.filmKey))stopPastFilm(p);
  const s=read(p,PAST.returnKey);
- if(!validReturn(s)){notice(p,'No hay un punto de regreso guardado.');return false}
+ if(!toLobby&&!validReturn(s)){notice(p,'No hay un punto de regreso guardado.');return false}
  if(toLobby&&(!inPast(p)||typeof lobbyTransfer!=='function')){notice(p,'La llegada al lobby todavía no está disponible.');return false}
  busy.add(p.id);
  try{
   if(toLobby){
-   if(!await lobbyTransfer(p,s.mode,()=>alive(p)&&!heart(p)&&inPast(p))){notice(p,'La llegada está ocupada o aún está cargando. Vuelve a cruzar la luz.');return false}
+   if(!await lobbyTransfer(p,validReturn(s)?s.mode:explorationMode(p),()=>alive(p)&&!heart(p)&&inPast(p))){notice(p,'La llegada está ocupada o aún está cargando. Vuelve a cruzar la luz.');return false}
   }else{
    p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.3,fadeOutTime:.5}});await wait(4);
    if(!alive(p)||heart(p))return false;
@@ -265,9 +265,6 @@ system.runInterval(()=>{
   reconcilePastVision(p,inPast(p),world.getAbsoluteTime?.()??system.currentTick);
   music.update(p);
   const storm=stormActive(p,filmMember(p)?film:null);wind.update(p,storm);
-  if(guide.ready(p,system.currentTick,alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id)&&validReturn(read(p,PAST.returnKey)))){
-   exitPast(p,true).catch(e=>audit('guide_return_error',p,{error:String(e)}));continue;
-  }
   if(!inPast(p)){
    if(!heart(p)&&alive(p)&&p.getDynamicProperty(PAST.filmKey)&&!filmMember(p))restoreFilm(p);
    const s=read(p,PAST.returnKey);
@@ -290,8 +287,19 @@ system.runInterval(()=>{
   }
   if(!pastArrivalActive(p))guide.emit(p);
  }catch(e){audit('visitor_error',p,{error:String(e)})}
- guide.updateLighting(players);
+
 },20);
+// Contact detection is per tick; environment particles remain at one Hz.
+system.runInterval(()=>{
+ if(!loaded)return;
+ for(const p of world.getAllPlayers())try{
+  if(guide.ready(p,system.currentTick,alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id)))
+   exitPast(p,true).catch(e=>audit('guide_return_error',p,{error:String(e)}));
+ }catch(e){audit('guide_return_error',p,{error:String(e)})}
+},1);
+system.runInterval(()=>{
+ if(loaded)guide.updateLighting(world.getAllPlayers(),!!actor?.isValid&&(idleBridge||!!film?.bridge));
+},5);
 // Keep exploring players on the shore without modifying this historical map.
 // Film spectators and the lobby handoff retain their own camera/movement logic.
 system.runInterval(()=>{

@@ -1,51 +1,42 @@
 import {world,BlockPermutation} from '@minecraft/server';
 import {guideMotion} from './past-guide-motion.js';
-
-export const PATH_LIGHT={key:'warland:past_path_lights_v1',type:'minecraft:light_block_8',max:96};
+export const PATH_LIGHT={key:'warland:past_path_lights_v1',type:'minecraft:light_block_8',max:96,cycle:100};
 const positionKey=p=>`${p.x},${p.y},${p.z}`;
 const valid=p=>p&&[p.x,p.y,p.z].every(Number.isInteger)&&p.x>=208&&p.x<432&&p.z>=-896&&p.z<-656&&p.y>=54&&p.y<=140;
-
-// Entries are already filtered for ruined exploration and the encounter gate.
-// This supplies actual classic-renderer illumination, not just a bright sprite.
+const lightType=n=>'minecraft:light_block_'+n;
+export function pathLightLevel(tick,index){return 8+Math.max(0,Math.min(7,Math.floor(((tick%100+100)%100-index*10)/6)));}
+export const BRIDGE_LIGHTS=[{x:296,y:69,z:-779,level:15},{x:301,y:70,z:-779,level:15},{x:298,y:65,z:-778,level:12}];
+// Block light sweeps forward every five seconds; no moving particle sprites.
 export function createPathLighting(dimension,store=world){
  let loaded=false,last='';const owned=new Map();
- function save(){
-  const text=JSON.stringify([...owned.values()]);
-  if(text!==last){store.setDynamicProperty(PATH_LIGHT.key,owned.size?text:undefined);last=text;}
- }
- function load(){
-  if(loaded)return;loaded=true;
-  try{for(const p of JSON.parse(store.getDynamicProperty(PATH_LIGHT.key)??'[]'))if(valid(p))owned.set(positionKey(p),p);}catch{}
- }
- function update(entries){
+ function save(){const text=JSON.stringify([...owned.values()]);if(text!==last){store.setDynamicProperty(PATH_LIGHT.key,owned.size?text:undefined);last=text;}}
+ function load(){if(loaded)return;loaded=true;try{for(const p of JSON.parse(store.getDynamicProperty(PATH_LIGHT.key)??'[]'))if(valid(p))owned.set(positionKey(p),{...p,type:p.type??PATH_LIGHT.type});}catch{}}
+ function update(entries,tick=0,actorVisible=false){
   load();const wanted=new Map();
+  const add=(at,level)=>{const key=positionKey(at);if(valid(at)&&wanted.size<PATH_LIGHT.max&&level>(wanted.get(key)?.level??0))wanted.set(key,{...at,level});};
   for(const {player,route}of entries){
    const motion=guideMotion(route,player.location);if(!motion)continue;
-   for(let i=0;i<=motion.steps;i+=3){
-    const at=Object.fromEntries(['x','y','z'].map(k=>[k,Math.floor(motion.points[i][k])]));
-    if(valid(at)&&wanted.size<PATH_LIGHT.max)wanted.set(positionKey(at),at);
-   }
+   for(let i=0;i<=motion.steps;i+=3)add(Object.fromEntries(['x','y','z'].map(k=>[k,Math.floor(motion.points[i][k])])),pathLightLevel(tick,i/3));
   }
+  if(actorVisible)for(const p of BRIDGE_LIGHTS)add({x:p.x,y:p.y,z:p.z},p.level);
   if(!wanted.size&&!owned.size){save();return;}
-  // A complete pack also loads in worlds that have not imported El Pasado.
-  // Do not request its dimension without a visitor or pending owned light.
   let d;try{d=dimension();}catch{return;}
-  // A departed player's lights cannot remove another player's shared path.
-  // Unloaded chunks stay registered and are cleaned once accessible again.
   for(const [key,at]of owned)if(!wanted.has(key))try{
-   const block=d.getBlock(at);if(!block)continue;
-   if(block.typeId===PATH_LIGHT.type)block.setPermutation(BlockPermutation.resolve('minecraft:air'));
+   const b=d.getBlock(at);if(!b)continue;
+   if(b.typeId===at.type)b.setPermutation(BlockPermutation.resolve('minecraft:air'));
    owned.delete(key);
   }catch{}
-  const add=[];
+  const changes=[];
   for(const [key,at]of wanted)try{
-   const block=d.getBlock(at);if(!block)continue;
-   if(owned.has(key)&&block.typeId!==PATH_LIGHT.type)owned.delete(key);
-   if(!block.isAir)continue;owned.set(key,at);add.push(block);
+   const b=d.getBlock(at);if(!b)continue;
+   const prior=owned.get(key);
+   if(prior&&b.typeId!==prior.type)owned.delete(key);
+   if(!b.isAir&&!owned.has(key))continue;
+   const type=lightType(at.level);if(b.typeId===type)continue;
+   owned.set(key,{x:at.x,y:at.y,z:at.z,type});changes.push({b,type});
   }catch{}
-  // Register before writing: restart cleanup can recover even a partial pass.
   save();
-  for(const block of add)try{block.setPermutation(BlockPermutation.resolve(PATH_LIGHT.type));}catch{}
+  for(const {b,type}of changes)try{b.setPermutation(BlockPermutation.resolve(type));}catch{}
  }
  return {update};
 }

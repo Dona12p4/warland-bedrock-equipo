@@ -1,3 +1,17 @@
+## Vigente instalado: guia, portal y logo 0.8.15 (06/12/2026)
+
+Instalado con Minecraft cerrado y respaldo verificado en **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID, 1.366 archivos exactos. Actualizacion SOLO de packs: DB sin abrir y todos los archivos ajenos a packs/referencias identicos. Inventarios, saldos, parcelas, misiones, temporada y terreno conservados. No repetir reinicios ni deltas historicas. Respaldo `backups/past-guide-0815-preinstall-20261206`; informes `outputs/past-guide-0815/`.
+
+Retirada la bolita movil. Luz real 8 a15 en onda cada5 s sobre el camino y plataformas originales de parkour; se abandona el desvio seco final, sin modificar agua ni plataformas. Coloso con luz local en la espalda, yaw180 y camaras traseras (puente y Ver el Coloso). Modelo/gesto/TP conservados. Incorpora b9dddc1 del chat coordinado:1.200 particulas desligadas, vida9–11 s y rastro4,6–6,6 s despues del retorno del control. Sin medicion Android.
+
+Portal por contacto y cruce entre ticks, sin permanencia ni requisito de origen guardado para ir al lobby. Precarga del destino; TP y llegada en el mismo tick cuando esta cargado. El callback diferido playerSpawn ya no recupera/cancela una llegada activa. Pruebas Reverse/Drama desde cualquier lugar, conservando bloqueos de otra escena/muerte y autorizacion administrativa; no marcan primera entrada completada.
+
+Drama tiene negro y PNG Minecraft durante6,2 s (cinco segundos mas), misma bajada, impacto a14,2 s y fin17,3 s. Reverse conserva11,1 s. Audio mas alto con limitador y mezclas sin saturacion; musica ambiental0,8/viento0,6. PNG RGBA tambien sustituye los labels de llegada. Se conservan originales Mixkit privados/licencia y constructor local.
+
+90 pruebas de proyecto aprobadas. BDS1.26.60.6:204 registros+565 regresion,204+87 primera aventura y204+91 audio/recuperacion/pruebas remotas, cero errores finales y Quit correctly. Los13 archivos de llegada/audio/HUD del final son identicos a la sonda de audio. El primer ensayo de regresion solo fallo en una asercion obsoleta que exigia camara lateral; se sustituyo por la comprobacion trasera solicitada y se repitio. Sin control visual del cliente ni escucha/Android en esta ronda.
+
+Servidor19152 no modificado ni reiniciado: ya estaba detenido y `hold.json` permanece identico. Sus archivos siguen0.7.8; NO hay paridad con esta beta. Fuente `C:/Users/USER/.codex/worktrees/past-guide-portal/WARLAND`, rama `codex/past-guide-portal`, Base0.6.40/LobbyBP1.2.7/UmbralLoading1.1.35. Completo `exports/WARLAND.mcaddon`, SHA25660e38b8087211d1279d161c08b0f0e0380b736147a4a9654782c8b4b3939de8b. Publicar rama no integra main/Pages. Guia `docs/GUIA-PORTAL-Y-LOGO.md`.
+
 ## Vigente: dos llegadas con audio Mixkit 0.8.14 (06/12/2026)
 
 Instalado con respaldo cerrado en **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID, 1.366 archivos exactos. Integra la fuente y conserva el terreno del encuentro/ruinas/guía 0.8.13 que otro chat acababa de instalar. Esta entrega cambia solo 13 archivos de paquetes (4 nuevos); DB sin abrir, inventarios, progreso y TODOS los archivos ajenos a packs/referencias idénticos al respaldo. No reinstalar la delta del puente ni reiniciar jugadores. Servidor19152 sin tocar ni reiniciar, sigue sin paridad con esta beta.

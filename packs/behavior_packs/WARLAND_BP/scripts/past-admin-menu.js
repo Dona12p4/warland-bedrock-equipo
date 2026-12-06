@@ -22,10 +22,10 @@ export function pastAdminPage(p){
    action('past-origin','Regresar a mi punto anterior',()=>exitPast(p)),
   ]:[action('lobby-visit','Visitar el lobby',()=>p.runCommand('warland:lobby'))]),
   action('lobby-arrival','Probar llegada del lobby · desde su luz',()=>p.runCommand('warland:llegada')),
-  action('arrival-reverse','Probar Reverse + impacto · en la luz',()=>p.runCommand('warland:llegada_reverse')),
-  action('arrival-drama','Probar logo breve + Drama · en la luz',()=>p.runCommand('warland:llegada_drama')),
+  action('arrival-reverse','Probar Reverse + impacto',()=>p.runCommand('warland:llegada_reverse')),
+  action('arrival-drama','Probar logo 6,2 s + Drama',()=>p.runCommand('warland:llegada_drama')),
   action('arrival-use-reverse','Usar Reverse en las llegadas',()=>p.runCommand('warland:llegada_usar_reverse')),
-  action('arrival-use-drama','Usar logo breve + Drama en las llegadas',()=>p.runCommand('warland:llegada_usar_drama')),
+  action('arrival-use-drama','Usar logo 6,2 s + Drama en las llegadas',()=>p.runCommand('warland:llegada_usar_drama')),
   {text:'Volver a Administración',page:'main'},
  ]};
 }
