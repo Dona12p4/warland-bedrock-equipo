@@ -4,6 +4,8 @@ import {world,system,GameMode,ItemStack,InputPermissionCategory} from '@minecraf
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {PAST,ACTOR_START,ACTOR_VANISH,cameraAt} from './components/warland_bp/past-policy.js';
 import {CAVE_ROUTE} from './components/warland_bp/past-guide-route.js';
+import {createGuidePulse} from './components/warland_bp/past-guide-motion.js';
+import {createPathLighting,PATH_LIGHT} from './components/warland_bp/past-path-lighting.js';
 import {shoreProbe} from './components/warland_bp/past-shore.js';
 import {safeLanding} from './components/warland_bp/past-travel.js';
 import {enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug} from './components/warland_bp/past.js';
@@ -48,6 +50,27 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   d.runCommand('tickingarea add circle 212 70 -850 1 review_house true');await wait(20);
   check('collapsed upper storey is open',air(d.getBlock({x:212,y:73,z:-850})));
   d.runCommand('tickingarea remove review_house');
+  // Real API/blocks; no client is controlled. A separate fixture avoids the
+  // production guide's own lights and preserves every original cell afterward.
+  const lightRoute=Array.from({length:14},(_,i)=>[410+i,136,-850]);
+  const lightCells=lightRoute.map(([x,y,z])=>d.getBlock({x,y:y+1,z}));
+  const lightBefore=lightCells.map(b=>b.permutation),lightProps=new Map();
+  const lightStore={getDynamicProperty:k=>lightProps.get(k),setDynamicProperty:(k,v)=>lightProps.set(k,v)};
+  const testLamps=createPathLighting(()=>d,lightStore),fixture={location:{x:410.5,y:136,z:-849.5}};
+  try{
+   lightCells.forEach(b=>b.setType('minecraft:air'));lightCells[1].setType('minecraft:stone');lightCells[4].setType('minecraft:water');
+   testLamps.update([{player:fixture,route:lightRoute}]);
+   check('native path light preserves solid block',lightCells[1].typeId==='minecraft:stone');
+   check('native path light preserves water',lightCells[4].typeId==='minecraft:water');
+   check('native path illumination exists',lightCells.filter(b=>b.typeId===PATH_LIGHT.type).length===3);
+   check('native path light ownership persists',JSON.parse(lightProps.get(PATH_LIGHT.key)).length===3);
+   createPathLighting(()=>d,lightStore).update([]);
+   check('native restarted cleanup removes owned lights',lightCells.every(b=>b.typeId!==PATH_LIGHT.type)&&!lightProps.get(PATH_LIGHT.key));
+  }finally{lightCells.forEach((b,i)=>b.setPermutation(lightBefore[i]));}
+  const pulseCheck=createGuidePulse();
+  check('native guide accepts path variables and both effects',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick));
+  check('native guide suppresses premature repeat',!pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+39));
+  check('native guide repeats every forty ticks',pulseCheck.emit(p,CAVE_ROUTE,system.currentTick+40));
   for(let t=0;t<14.54;t+=1){
    const c=bridgeFrame(t),cam={x:c.position[0],y:c.position[1],z:c.position[2]},focus={x:BRIDGE.at.x,y:BRIDGE.at.y+4.3,z:BRIDGE.at.z};
    check('bridge camera clear '+t,air(d.getBlock(cam)),cam);

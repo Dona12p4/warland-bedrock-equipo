@@ -290,6 +290,7 @@ system.runInterval(()=>{
   }
   if(!pastArrivalActive(p))guide.emit(p);
  }catch(e){audit('visitor_error',p,{error:String(e)})}
+ guide.updateLighting(players);
 },20);
 // Keep exploring players on the shore without modifying this historical map.
 // Film spectators and the lobby handoff retain their own camera/movement logic.

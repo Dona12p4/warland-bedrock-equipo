@@ -5,12 +5,12 @@
       "identifier": "warland:past_path_light",
       "basic_render_parameters": {
         "material": "particles_add",
-        "texture": "textures/particle/past_white"
+        "texture": "textures/particle/past_halo"
       }
     },
     "components": {
       "minecraft:emitter_rate_instant": {
-        "num_particles": 2
+        "num_particles": 1
       },
       "minecraft:emitter_lifetime_once": {
         "active_time": 0.01
@@ -22,25 +22,33 @@
           0
         ]
       },
+      "minecraft:particle_initial_speed": 0,
       "minecraft:particle_lifetime_expression": {
-        "max_lifetime": 1.1
+        "max_lifetime": 1.95
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "variable.wl_path_t = math.clamp(variable.particle_age / 1.85 * variable.wl_path_steps, 0, variable.wl_path_steps); return variable.wl_path_x0 + (variable.wl_path_x1 - variable.wl_path_x0) * math.clamp(variable.wl_path_t - 0, 0, 1) + (variable.wl_path_x2 - variable.wl_path_x1) * math.clamp(variable.wl_path_t - 1, 0, 1) + (variable.wl_path_x3 - variable.wl_path_x2) * math.clamp(variable.wl_path_t - 2, 0, 1) + (variable.wl_path_x4 - variable.wl_path_x3) * math.clamp(variable.wl_path_t - 3, 0, 1) + (variable.wl_path_x5 - variable.wl_path_x4) * math.clamp(variable.wl_path_t - 4, 0, 1) + (variable.wl_path_x6 - variable.wl_path_x5) * math.clamp(variable.wl_path_t - 5, 0, 1) + (variable.wl_path_x7 - variable.wl_path_x6) * math.clamp(variable.wl_path_t - 6, 0, 1) + (variable.wl_path_x8 - variable.wl_path_x7) * math.clamp(variable.wl_path_t - 7, 0, 1) + (variable.wl_path_x9 - variable.wl_path_x8) * math.clamp(variable.wl_path_t - 8, 0, 1) + (variable.wl_path_x10 - variable.wl_path_x9) * math.clamp(variable.wl_path_t - 9, 0, 1) + (variable.wl_path_x11 - variable.wl_path_x10) * math.clamp(variable.wl_path_t - 10, 0, 1) + (variable.wl_path_x12 - variable.wl_path_x11) * math.clamp(variable.wl_path_t - 11, 0, 1);",
+          "variable.wl_path_t = math.clamp(variable.particle_age / 1.85 * variable.wl_path_steps, 0, variable.wl_path_steps); return variable.wl_path_y0 + (variable.wl_path_y1 - variable.wl_path_y0) * math.clamp(variable.wl_path_t - 0, 0, 1) + (variable.wl_path_y2 - variable.wl_path_y1) * math.clamp(variable.wl_path_t - 1, 0, 1) + (variable.wl_path_y3 - variable.wl_path_y2) * math.clamp(variable.wl_path_t - 2, 0, 1) + (variable.wl_path_y4 - variable.wl_path_y3) * math.clamp(variable.wl_path_t - 3, 0, 1) + (variable.wl_path_y5 - variable.wl_path_y4) * math.clamp(variable.wl_path_t - 4, 0, 1) + (variable.wl_path_y6 - variable.wl_path_y5) * math.clamp(variable.wl_path_t - 5, 0, 1) + (variable.wl_path_y7 - variable.wl_path_y6) * math.clamp(variable.wl_path_t - 6, 0, 1) + (variable.wl_path_y8 - variable.wl_path_y7) * math.clamp(variable.wl_path_t - 7, 0, 1) + (variable.wl_path_y9 - variable.wl_path_y8) * math.clamp(variable.wl_path_t - 8, 0, 1) + (variable.wl_path_y10 - variable.wl_path_y9) * math.clamp(variable.wl_path_t - 9, 0, 1) + (variable.wl_path_y11 - variable.wl_path_y10) * math.clamp(variable.wl_path_t - 10, 0, 1) + (variable.wl_path_y12 - variable.wl_path_y11) * math.clamp(variable.wl_path_t - 11, 0, 1);",
+          "variable.wl_path_t = math.clamp(variable.particle_age / 1.85 * variable.wl_path_steps, 0, variable.wl_path_steps); return variable.wl_path_z0 + (variable.wl_path_z1 - variable.wl_path_z0) * math.clamp(variable.wl_path_t - 0, 0, 1) + (variable.wl_path_z2 - variable.wl_path_z1) * math.clamp(variable.wl_path_t - 1, 0, 1) + (variable.wl_path_z3 - variable.wl_path_z2) * math.clamp(variable.wl_path_t - 2, 0, 1) + (variable.wl_path_z4 - variable.wl_path_z3) * math.clamp(variable.wl_path_t - 3, 0, 1) + (variable.wl_path_z5 - variable.wl_path_z4) * math.clamp(variable.wl_path_t - 4, 0, 1) + (variable.wl_path_z6 - variable.wl_path_z5) * math.clamp(variable.wl_path_t - 5, 0, 1) + (variable.wl_path_z7 - variable.wl_path_z6) * math.clamp(variable.wl_path_t - 6, 0, 1) + (variable.wl_path_z8 - variable.wl_path_z7) * math.clamp(variable.wl_path_t - 7, 0, 1) + (variable.wl_path_z9 - variable.wl_path_z8) * math.clamp(variable.wl_path_t - 8, 0, 1) + (variable.wl_path_z10 - variable.wl_path_z9) * math.clamp(variable.wl_path_t - 9, 0, 1) + (variable.wl_path_z11 - variable.wl_path_z10) * math.clamp(variable.wl_path_t - 10, 0, 1) + (variable.wl_path_z12 - variable.wl_path_z11) * math.clamp(variable.wl_path_t - 11, 0, 1);"
+        ]
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.28,
-          0.28
+          0.72,
+          1.05
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
-          "texture_width": 32,
-          "texture_height": 32,
+          "texture_width": 64,
+          "texture_height": 64,
           "uv": [
             0,
             0
           ],
           "uv_size": [
-            32,
-            32
+            64,
+            64
           ]
         }
       },
@@ -49,15 +57,12 @@
           1,
           1,
           1,
-          "0.95 * math.min(1, variable.particle_age / 0.1) * math.min(1, (variable.particle_lifetime - variable.particle_age) / 0.1)"
+          "1.0 * math.clamp(variable.particle_age / 0.05, 0, 1) * math.clamp((1.95 - variable.particle_age) / 0.12, 0, 1)"
         ]
       },
-      "minecraft:particle_motion_parametric": {
-        "relative_position": [
-          0,
-          "0.06 * math.sin(variable.particle_age * 240)",
-          0
-        ]
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": false
       }
     }
   }
