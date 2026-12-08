@@ -2,6 +2,7 @@ import {world,system,Player,BlockPermutation,CommandPermissionLevel,CustomComman
 import {ActionFormData} from '@minecraft/server-ui';
 import {timelinePalette,timelineChunks} from './timeline-data.js';
 import {nativePermutation} from './lobby-block-palette.js';
+import {crystalTick,crystalOwns,crystalReady} from './lobby-crystal.js';
 import {timelineAdmin,assertAdvance,weeksFrom,daysAfter,weekOf,dayInWeek,STAGE_TITLES} from './lobby-timeline-policy.js';
 
 const KEY='warland:lobby_timeline_v1',AREA='wl_lobby_timeline',catalog=1;
@@ -24,6 +25,7 @@ function audit(action,who,extra={}){console.warn('[WARLAND_AUDIT] '+JSON.stringi
 function removeArea(){try{d().runCommand('tickingarea remove '+AREA);}catch{}}
 export function requestTimelineAdvance(p,to,expected=currentDay()){
  const s=readState();assertAdvance(p,expected,to,s.day,!!s.job);
+ if(!crystalReady(s.day))throw Error('Acércate al lobby y espera a que termine de prepararse el corazón de cristal.');
  // Persist the intent before the first block edit. Real names, never nameTag permissions.
  const who=actor(p);s.job={from:s.day,to,chunk:0,cursor:0,changed:0,preserved:0,actor:who,startedAt:Date.now(),error:''};save();active=undefined;
  audit('lobby_timeline_started',who,{from:s.day,to});return timelineStatus();
@@ -49,7 +51,7 @@ function matches(block,p){
 export function ensureTimelineLight(){
  const day=currentDay();if(lightDay===day)return;
  try{const b=d().getBlock({x:1240,y:76,z:-1368});if(!b)return;
- if(b.typeId.startsWith('minecraft:light_block_'))b.setType('minecraft:light_block_'+[15,14,11,8,4,1,0][day-1]);
+ if(b.typeId.startsWith('minecraft:light_block_'))b.setType('minecraft:light_block_'+[15,15,14,13,12,11,10][day-1]);
  lightDay=day;}catch{}
 }
 function beginChunk(job){
@@ -72,7 +74,7 @@ function complete(){
 function step(){
  if(fault)return;
  try{
-  const s=readState(),j=s.job;if(!j||j.error)return;
+  const s=readState(),j=s.job;crystalTick(s.day,!!j,crystalWasEdited);if(!j||j.error)return;
   initPalette();if(j.chunk>=timelineChunks.length){complete();return;}
   if(!beginChunk(j)||system.currentTick<readyAt)return;
   const start=Date.now();let count=0;
@@ -80,6 +82,7 @@ function step(){
    const idx=active.work[j.cursor],row=active.data.rows[idx];
    if(active.data.overrides.has(idx)){j.preserved++;j.cursor++;count++;continue;}
    const loc={x:active.c.x*16+row[0],y:row[1],z:active.c.z*16+row[2]};let b;
+   if(crystalOwns(loc)){j.cursor++;count++;continue;}
    try{b=d().getBlock(loc);}catch{}
    if(!b){if(++loadAttempts>100)throw Error('No se pudo cargar una parte del lobby. Puedes reintentar desde el panel.');readyAt=system.currentTick+10;break;}
    loadAttempts=0;const from=perms[row[2+j.from]],to=perms[row[2+j.to]];
@@ -97,6 +100,12 @@ function step(){
   else fault=String(e);
   console.warn('[WARLAND_TIMELINE_PAUSED] '+String(e));
  }
+}
+function crystalWasEdited(loc){
+ const cx=Math.floor(loc.x/16),cz=Math.floor(loc.z/16),i=timelineChunks.findIndex(c=>c.x===cx&&c.z===cz);if(i<0)return false;
+ const c=chunkData(i);if(!c.overrides.size)return false;
+ for(const n of c.overrides){const r=c.rows[n];if(r[0]===loc.x-cx*16&&r[1]===loc.y&&r[2]===loc.z-cz*16)return true;}
+ return false;
 }
 export function retryTimeline(p){if(!timelineAdmin(p))throw Error('Solo administradores autorizados.');const s=readState();if(!s.job)return;s.job.error='';save();active=undefined;fault='';}
 function rememberEdit(e,loc){

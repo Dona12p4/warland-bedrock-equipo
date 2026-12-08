@@ -1,5 +1,7 @@
 import {previewArrival} from './components/warland_lobby_bp/past-return.js';
-import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraft/server';
+import {world,system,GameMode,InputPermissionCategory,ItemStack,DisplaySlotId} from '@minecraft/server';
+import {personalHudDebug} from './components/warland_bp/personal-hud.js';
+
 import * as GameTest from '@minecraft/server-gametest';
 import {lobbyConfig as cfg} from './components/warland_lobby_bp/lobby-config.js';
 import {ARRIVAL,RECOVERY,CINEMATIC_TAG,arrivalFrame} from './components/warland_lobby_bp/arrival-policy.js';
@@ -16,7 +18,13 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   p=GameTest.spawnSimulatedPlayer({dimension:d,...cfg.spawn},'ArrivalAudioA',GameMode.Survival);
   q=GameTest.spawnSimulatedPlayer({dimension:d,...cfg.spawn},'ArrivalAudioB',GameMode.Survival);
   for(const player of [p,q]){player.setDynamicProperty('warland:lobby_arrived_v1',true);player.setDynamicProperty('warland:first_journey_v1','complete');}
-  await wait(12);for(const player of [p,q])recoverArrival(player);
+  await wait(32);for(const player of [p,q])recoverArrival(player);
+  const hud=player=>personalHudDebug().find(v=>v.id===player.id);
+  await until(()=>hud(p)&&hud(q),50);
+  check('Private HUD initialized for both real simulated players',!!hud(p)&&!!hud(q));
+  const objective=world.scoreboard.addObjective('wl_hud_probe','Misiones');objective.setScore('saved',32);world.scoreboard.setObjectiveAtDisplaySlot(DisplaySlotId.Sidebar,{objective});await wait(6);
+  check('Old missions sidebar removed without deleting scores',!world.scoreboard.getObjectiveAtDisplaySlot(DisplaySlotId.Sidebar)&&objective.getScore('saved')===32);
+  const hudBefore=[hud(p).count,hud(q).count];
   const inv=p.getComponent('inventory').container;inv.setItem(8,new ItemStack('minecraft:diamond',3));const spawn=p.getSpawnPoint();
   check('Global selection persists without changing an active sequence',selectArrivalVariant('reverse')==='reverse');
   check('Primary starts',startArrival(p,'preview','reverse'));
@@ -29,6 +37,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const seen={reverseImpact:false,dramaImpact:false,reverseDescent:false,dramaDescent:false,logoEnded:false};
   for(let t=0;t<360;t+=2){
    await wait(2);const r=active(p),a=active(q);
+   if(t===6)check('Private HUD stays hidden during both variants',hud(p).count===hudBefore[0]&&hud(q).count===hudBefore[1]);
    if(t===6)check('Delayed spawn callback cannot cancel active arrival',!!r&&p.hasTag(CINEMATIC_TAG));
    if(r?.descentStarted)seen.reverseDescent=true;if(a?.descentStarted)seen.dramaDescent=true;
    if(a&&!a.intro)seen.logoEnded=true;
@@ -36,9 +45,11 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    if(a?.impactPlayed&&!seen.dramaImpact){check('Drama impact after longer logo',a.elapsed>=160&&a.elapsed<=163,a);seen.dramaImpact=true;}
    if(a?.intro)check('Logo keeps player hidden',a.visualHidden);
   }
+  check('Same balance restored after both variants',hud(p).count===hudBefore[0]+1&&hud(q).count===hudBefore[1]+1,{before:hudBefore,after:[hud(p).count,hud(q).count]});
   check('Both variants descend and impact',Object.values(seen).every(Boolean),seen);
   check('Original distant shot retained',arrivalFrame(110,cfg.spawn).wide>.9);
   check('Original spiral center retained',Math.hypot(arrivalFrame(60,cfg.spawn).location.x-cfg.spawn.x,arrivalFrame(60,cfg.spawn).location.z-cfg.spawn.z)<.3);
+
   for(const player of [p,q]){
    check('Ended and recovery record removed '+player.name,!active(player)&&!player.hasTag(CINEMATIC_TAG)&&!player.getDynamicProperty(RECOVERY));
    check('Camera and movement restored '+player.name,[InputPermissionCategory.Camera,InputPermissionCategory.Movement].every(c=>player.inputPermissions.isPermissionCategoryEnabled(c)));
@@ -60,5 +71,5 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   observeArrivalSpawn(p,false);await wait(10);check('Preview survives delayed native spawn recovery',!!active(p));recoverArrival(p);
   console.warn('[ARRIVAL_AUDIO_RESULT] '+JSON.stringify({passed:true,checks,clientVisualVerified:false,audibleClientVerified:false}));
  }catch(e){console.warn('[ARRIVAL_AUDIO_RESULT] '+JSON.stringify({passed:false,checks,error:String(e),stack:e.stack}));}
- finally{world.setDynamicProperty(ARRIVAL_AUDIO_KEY,before);for(const player of [p,q])try{recoverArrival(player);player.disconnect()}catch{}try{d.runCommand('tickingarea remove wl_arrival_audio_test')}catch{}}
+ finally{world.setDynamicProperty(ARRIVAL_AUDIO_KEY,before);for(const player of [p,q])try{recoverArrival(player);player.disconnect()}catch{}try{world.scoreboard.removeObjective('wl_hud_probe')}catch{}try{d.runCommand('tickingarea remove wl_arrival_audio_test')}catch{}}
 },40));

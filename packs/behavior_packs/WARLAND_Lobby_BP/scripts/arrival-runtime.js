@@ -2,7 +2,7 @@ import {world,system,GameMode,InputPermissionCategory,EasingType,MolangVariableM
 import {lobbyConfig as cfg} from './lobby-config.js';
 import {safeArrival} from './lobby-policy.js';
 import {ARRIVAL,ARRIVAL_TITLE,ARRIVAL_STORM,CINEMATIC_TAG,RESPAWN_TAG,HEART_TAG,RECOVERY,arrivalFrame,lobbyRespawn,distance} from './arrival-policy.js';
-import {ARRIVAL_AUDIO_KEY,ARRIVAL_AUDIO,ARRIVAL_IMPACT,ARRIVAL_INTRO_PACKET,ARRIVAL_OFF_PACKET,ARRIVAL_SOUNDS,arrivalVariant} from './arrival-audio-policy.js';
+import {ARRIVAL_AUDIO_KEY,ARRIVAL_AUDIO,ARRIVAL_IMPACT,ARRIVAL_INTRO_PACKET,ARRIVAL_OFF_PACKET,ARRIVAL_SCENE_PACKET,ARRIVAL_SOUNDS,arrivalVariant} from './arrival-audio-policy.js';
 
 const jobs=new Map(),requests=new Map();
 const permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
@@ -58,7 +58,7 @@ export function startArrival(p,reason='preview',variant=selectedArrivalVariant()
   p.playAnimation('animation.warland.arrival.'+(audio.intro?'hidden_intro':'hidden'),{controller:visualController,blendOutTime:0,stopExpression:'query.any_animation_finished'});
   for(const c of permissions)p.inputPermissions.setPermissionCategory(c,false);
   p.onScreenDisplay.setActionBar('');
-  p.onScreenDisplay.setTitle(' ',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
+  p.onScreenDisplay.setTitle(ARRIVAL_SCENE_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:ARRIVAL.ticks+audio.intro,fadeOutDuration:0});
   p.teleport(s.at,{rotation:{x:0,y:180}});
   const frame=arrivalFrame(0,s.at);p.camera.setCamera('minecraft:free',{location:frame.location,facingLocation:frame.facingLocation});
   if(audio.intro)p.onScreenDisplay.setTitle(ARRIVAL_INTRO_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:audio.intro-4,fadeOutDuration:4});
@@ -102,7 +102,7 @@ system.runInterval(()=>{
    if(!alive(p)||p.hasTag(HEART_TAG)||p.dimension.id!=='minecraft:overworld'||distance(p.location,s.at)>2){finish(p,'interrupted');continue;}
    if(t>=ARRIVAL.ticks){finish(p,'complete');continue;}
    if(t<0)continue;
-   if(!s.scene){s.scene=true;p.onScreenDisplay.setTitle(ARRIVAL_OFF_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});emit(s,'vortex',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});}
+   if(!s.scene){s.scene=true;p.onScreenDisplay.setTitle(ARRIVAL_SCENE_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:ARRIVAL.ticks,fadeOutDuration:0});emit(s,'vortex',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});}
    if(t<=96&&t%12===0){emit(s,'vortex_sparks',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});s.spiralBursts++;}
    for(const [i,storm]of ARRIVAL_STORM.entries()){
     if(t>=storm.tick&&!s.bolts.has(i)){s.bolts.add(i);emit(s,'lightning',{x:s.at.x+storm.offset.x,y:ARRIVAL.cloudY+2.2+storm.offset.y,z:s.at.z+storm.offset.z});audit('lightning',p,{index:i,elapsed:t,y:ARRIVAL.cloudY+storm.offset.y});}

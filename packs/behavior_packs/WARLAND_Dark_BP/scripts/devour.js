@@ -27,6 +27,7 @@ function restore(p,state,returnToStart){
  try{p.playAnimation('animation.warland.player.devour_reset',{controller:'wl_devour_player',blendOutTime:0});}catch{}
  if(p.typeId==='minecraft:player'){
   try{p.camera.clear();p.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,state.movement);p.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,state.camera);}catch{}
+  if(world.getDynamicProperty('warland:heart_overlay_v1')!==true&&!p.hasTag('warland_past_film'))try{p.onScreenDisplay.setTitle('WL_DEVOUR|OFF',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});}catch{}
  }
  if(returnToStart)try{p.teleport(state.back.location,{dimension:world.getDimension(state.back.dimension),rotation:state.back.rotation});}catch{}
  p.setDynamicProperty(KEY,undefined);
@@ -57,7 +58,7 @@ export async function startCapture(attacker,victim,travel){
   s.visual=attacker.dimension.spawnEntity('warland:shadow_devour_visual',s.base);
   s.visual.teleport(s.base,{rotation:s.rotation});
   victim.playAnimation('animation.warland.player.devour',{controller:'wl_devour_player',blendOutTime:.05});
-  if(player){victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,false);victim.camera.setCamera('minecraft:first_person');}
+  if(player){victim.onScreenDisplay.setTitle('WL_DEVOUR|ON',{subtitle:' ',fadeInDuration:0,stayDuration:200,fadeOutDuration:0});victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,false);victim.camera.setCamera('minecraft:first_person');}
   attacker.dimension.playSound('warland.shadow.devour',attacker.location,{volume:1,pitch:1});
   s.travel=travel;return true;
  }catch(e){finish(s,true);throw e;}

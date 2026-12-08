@@ -10,6 +10,18 @@ PNG reducido a42%/max300 sobre negro y38%/max260 en Reverse. Dibujo fuera del st
 
 91 pruebas completas y5 focalizadas finales de HUD. BDS1.26.60.6:204+561 regresion y204+87 primera aventura/multijugador, cero errores, Quit correctly y servidores preexistentes preservados. Los BP y todos los recursos nativos del final son exactos al candidato probado; unica delta posterior: alpha del HUD, verificada por5 pruebas.191 posiciones de camara/visibilidad y luces comprobadas en ZIP cerrado. No control visual del cliente ni Android. Ver `docs/ENCUENTRO-REPETIBLE.md`. Instalar despues solo con cierre y respaldo, packs/Shared sin abrir DB; no reiniciar progreso ni aplicar deltas de terreno historicas. No hay paridad con19152.
 
+## Preparado, no instalado: cristal de vidrio y HUD 0.8.16 (06/12/2026)
+
+El usuario aplazó expresamente la instalación: «DESPUES». No tocar el mundo abierto ni instalar automáticamente cuando se cierre. WARLAND 3 BETA y Shared conservan 0.8.15; servidor19152 no se modificó ni reinició. El export oficial sigue en la versión instalada.
+
+Candidato completo en `C:/Users/USER/.codex/worktrees/arrival-audio/WARLAND/.local/complete-hud-crystal-0.8.16-final`, rama `codex/hud-cristal-lobby`. Un BP/RP, mismas UUID,1368 archivos, SHA2563337ebbeb2fa2564b7fc874024180c3c1dc1706ceab3e9bff24085e52be03393. Integra fb72963 y conserva guía/portal/logo0.8.15, perspectiva trasera, rastro del Coloso y audio (PCM idéntico; serial OGG regenerado).
+
+Centro construido con vidrio blanco vanilla escalonado y linternas marinas interiores; ningún bloque nuevo ni escalera de vidrio personalizada. Siete fases existentes, luz central siempre visible, patio7×7 y cuatro entradas conservados. Migración acotada al cargar el lobby, hasta48celdas/3ms por tick, reanudable; protege contenedores y ediciones de jugadores. Conserva índices y progreso de la cronología manual. Semanas posteriores siguen pendientes.
+
+Solo Warcoins arriba a la derecha; sin Misiones/Keep en el HUD. Panel completo oculto en cinemáticas, incluida llegada, El Pasado, devorar y muerte; recupera saldo sin borrar misiones ni seguro.96 casos de proyecto comprobados (dos fallos iniciales de guía/codificación corregidos y nueve casos afectados repetidos). BDS1.26.60.6:204registros+530cristal,204+95llegadas/HUD y204+565regresión; cero errores finales, Quit correctly. Los27archivos del cristal probados son idénticos en el integrado; el final solo corrige el texto del nombre de los dos manifiestos respecto a la última sonda. Sin revisión visual del cliente ni FPS móvil.
+
+Informes `outputs/hud-crystal-20261206/`; guía `docs/CRISTAL-LOBBY-Y-HUD.md`. No instalar el candidato anterior0.8.15 de este chat, nunca instalado: era anterior a la actualización del otro chat. Para instalar posteriormente, revalidar el vigente, respaldar cerrado y conservar DB/progreso. Publicar la rama no integra main/Pages.
+
 ## Vigente instalado: guia, portal y logo 0.8.15 (06/12/2026)
 
 Instalado con Minecraft cerrado y respaldo verificado en **WARLAND 3 BETA** y Shared. Un BP/RP, mismas UUID, 1.366 archivos exactos. Actualizacion SOLO de packs: DB sin abrir y todos los archivos ajenos a packs/referencias identicos. Inventarios, saldos, parcelas, misiones, temporada y terreno conservados. No repetir reinicios ni deltas historicas. Respaldo `backups/past-guide-0815-preinstall-20261206`; informes `outputs/past-guide-0815/`.

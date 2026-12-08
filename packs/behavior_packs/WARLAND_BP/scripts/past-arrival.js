@@ -17,6 +17,7 @@ export function recoverPastArrival(p,land=true){
   for(const [c,value]of s.permissions??[])p.inputPermissions.setPermissionCategory(c,value);
   p.onScreenDisplay.setHudVisibility(HudVisibility.Reset);
   if(s.hidden?.length)p.onScreenDisplay.setHudVisibility(HudVisibility.Hide,s.hidden);
+  p.onScreenDisplay.setTitle('WL_PAST|OFF',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
   if(inPast(p)){p.setGameMode(s.mode);if(land)p.teleport(PAST.spawn,{rotation:{x:0,y:-90}})}
  }
  try{p.runCommand('fog @s remove wl_past_arrival')}catch{}
@@ -39,6 +40,7 @@ export function startPastArrival(p){
   if(jobs.size===1)p.dimension.runCommand('tickingarea add 224 40 -736 351 220 -673 wl_past_arrival_north true');
   for(const c of permissions)p.inputPermissions.setPermissionCategory(c,false);
   p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
+  p.onScreenDisplay.setTitle('WL_PAST|ARRIVAL',{subtitle:' ',fadeInDuration:0,stayDuration:PAST_ARRIVAL.ticks+40,fadeOutDuration:0});
   p.runCommand('fog @s push warland:past_cinema wl_past_arrival');
   p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.1,holdTime:2,fadeOutTime:.35}});
   const f=pastArrivalFrame(0);p.teleport(f.anchor);
