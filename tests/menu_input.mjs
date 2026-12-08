@@ -23,7 +23,17 @@ system.currentTick=30;component.onUse({source:p,itemStack:item});before.emit('pl
 component.onUse({source:p,itemStack:item});flush();assert.equal(opened.length,5,'reconnection clears debounce');
 system.currentTick=40;component.onUse({source:p,itemStack:item});p.isValid=false;flush();assert.equal(opened.length,5,'invalid player is never called');
 for(const id of ['menu','misiones','territorios','corazones']){system.currentTick+=10;component.onUse({source:q,itemStack:{typeId:'warland:'+id}});flush();assert.equal(opened.at(-1),'b');}
-assert.equal(before.handlers.itemUse,undefined,'do not cancel the custom air-use callback');
+system.currentTick+=10;
+const protectedUse={source:q,itemStack:item,cancel:true};
+const prior=opened.length;
+before.emit('itemUse',protectedUse);flush();
+assert.equal(opened.length,prior+1,'protected air use still opens the menu');
+assert.equal(protectedUse.cancel,true,'never bypass protection');
+component.onUse({source:q,itemStack:item});after.emit('itemUse',{source:q,itemStack:item});flush();
+assert.equal(opened.length,prior+1,'before/component/after share one debounce');
+system.currentTick+=10;
+const ordinaryUse={source:q,itemStack:{typeId:'minecraft:apple'},cancel:false};
+before.emit('itemUse',ordinaryUse);flush();assert.equal(ordinaryUse.cancel,false);assert.equal(opened.length,prior+1);
 
 // Exercise the actual form loop: transient busy, intentional close, persistent
 // busy, and two overlapping requests. Inventory access would throw here.

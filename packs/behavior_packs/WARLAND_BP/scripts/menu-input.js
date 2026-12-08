@@ -26,6 +26,9 @@ export function registerMenuInput(open) {
             onUseOn: e => { use(e.source, e.itemStack); },
         });
     });
+    // Protected areas cancel the underlying item action. Opening this read-only
+    // menu still needs the BEFORE notification; never undo another guard's cancel.
+    world.beforeEvents.itemUse.subscribe(e => { use(e.source, e.itemStack); });
     world.afterEvents.itemUse.subscribe(e => { use(e.source, e.itemStack); });
     world.beforeEvents.playerInteractWithBlock.subscribe(e => {
         if (use(e.player, e.itemStack)) e.cancel = true;

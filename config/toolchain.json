@@ -2,7 +2,7 @@
   "repository": "Dona12p4/warland-bedrock-equipo",
   "mainBranch": "main",
   "approvedVisibility": "public",
-  "clientObserved": "1.26.63.1",
+  "clientObserved": "1.26.7003.0",
   "serverVersion": "1.26.60.6",
   "serverUrl": "https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.60.6.zip",
   "serverSha256": "21620db4f80d0fe206f21cb08f52f4e5f14252ce865ec49ccfbe0d9f93ce88b0",
@@ -15,8 +15,14 @@
     }
   },
   "stableScriptApi": "2.10.0",
-  "baseBetaException": "2.12.0-beta",
+  "baseBetaException": "2.13.0-beta",
   "port": 19152,
   "portV6": 19153,
-  "transport": "nethernet"
+  "transport": "nethernet",
+  "clientValidation": {
+    "serverVersion": "1.26.70.3",
+    "url": "https://www.minecraft.net/bedrockdedicatedserver/bin-win/bedrock-server-1.26.70.3.zip",
+    "sha256": "f6ab4f35d22a74bfe2cb578fe071d58a99ff37bda49baff455319dfd6a9cc82c",
+    "note": "Isolated Windows client compatibility checks only; persistent server 19152 is not upgraded."
+  }
 }

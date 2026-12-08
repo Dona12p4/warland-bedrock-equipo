@@ -14,13 +14,13 @@ def processes():
         "@(Get-CimInstance Win32_Process -Filter \"Name = 'bedrock_server.exe'\" | Select-Object ProcessId,ExecutablePath) | ConvertTo-Json -Compress"],text=True).strip()
     value=json.loads(raw or '[]');return value if isinstance(value,list) else [value]
 
-def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False,closed_world=None,journey_probe=False,claw_probe=False,port=19172,arrival_audio_probe=False,crystal_probe=False,menu_probe=False):
+def run(candidate,source,out,biomes_probe=False,past_world=None,beta_probe=False,closed_world=None,journey_probe=False,claw_probe=False,port=19172,arrival_audio_probe=False,crystal_probe=False,menu_probe=False,expected_server_version='1.26.60.6'):
     candidate=candidate.resolve();source=source.resolve();out=out.resolve()
     if out.exists():raise RuntimeError('Use a fresh isolated output')
     before=processes()
     if any(str(p.get('ExecutablePath','')).lower()==str(source/'bedrock_server.exe').lower() for p in before):raise RuntimeError('Source lab is open')
     version=subprocess.check_output(['powershell','-NoProfile','-Command',f"(Get-Item -LiteralPath '{source / 'bedrock_server.exe'}').VersionInfo.FileVersion"],text=True).strip()
-    if version!='1.26.60.6':raise RuntimeError('Unapproved BDS version')
+    if version!=expected_server_version:raise RuntimeError(f'Expected BDS {expected_server_version}; found {version}')
     ports=subprocess.run(['powershell','-NoProfile','-Command',
         f"if ((Get-NetUDPEndpoint -LocalPort {port},{port+1} -ErrorAction SilentlyContinue) -or (Get-NetTCPConnection -LocalPort {port},{port+1} -State Listen -ErrorAction SilentlyContinue)) {{ exit 1 }}"],capture_output=True)
     if ports.returncode:raise RuntimeError('Test ports are occupied')
@@ -159,6 +159,7 @@ system.runTimeout(()=>{
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--candidate',type=Path,required=True);p.add_argument('--source-server',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
     p.add_argument('--menu-probe',action='store_true')
+    p.add_argument('--expected-server-version',choices=['1.26.60.6','1.26.70.3'],default='1.26.60.6')
     p.add_argument('--crystal-probe',action='store_true')
     p.add_argument('--arrival-audio-probe',action='store_true')
     p.add_argument('--biomes-probe',action='store_true')
@@ -167,4 +168,4 @@ if __name__=='__main__':
     p.add_argument('--closed-world',type=Path)
     p.add_argument('--journey-probe',action='store_true')
     p.add_argument('--claw-probe',action='store_true');p.add_argument('--port',type=int,default=19172)
-    a=p.parse_args();run(a.candidate,a.source_server,a.out,a.biomes_probe,a.past_world,a.beta_probe,a.closed_world,a.journey_probe,a.claw_probe,a.port,a.arrival_audio_probe,a.crystal_probe,a.menu_probe)
+    a=p.parse_args();run(a.candidate,a.source_server,a.out,a.biomes_probe,a.past_world,a.beta_probe,a.closed_world,a.journey_probe,a.claw_probe,a.port,a.arrival_audio_probe,a.crystal_probe,a.menu_probe,a.expected_server_version)
