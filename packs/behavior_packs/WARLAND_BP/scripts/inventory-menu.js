@@ -6,13 +6,14 @@ import { localDay, W3, seasonDay } from './warland3/domain.js';
 import { freeBetaShop } from './beta-policy.js';
 import { teamTag } from './team-style.js';
 import { pastAdminPage } from './past-admin-menu.js';
+import { registerMenuInput } from './menu-input.js';
 export const MENU_ITEMS = [
     { id: 'warland:administracion', name: '§6WARLAND', page: 'main' },
 ];
 const legacyMenus = new Set(['warland:menu', 'warland:misiones', 'warland:territorios', 'warland:corazones']);
 const accessItems = new Set([...legacyMenus, 'warland:administracion', 'warland:umbral']);
 export function createInventoryMenu(ctx) {
-    const busy = new Set(), lastUse = new Map();
+    const busy = new Set();
     const admin = (p) => ADMIN_NAMES.includes(p.name.toLowerCase());
     const beta = () => world.getDynamicProperty('warland:beta') === true;
     function giveItems(p) {
@@ -178,11 +179,21 @@ export function createInventoryMenu(ctx) {
             if (!ctx.ready())
                 throw Error('WARLAND está iniciando.');
             ctx.w3.ensure(p);
+            let opening = true;
             while (true) {
                 const data = pageData(p, page), form = new ActionFormData().title(data.title).body(data.body);
                 for (const row of data.rows)
                     form.button(row.text);
-                const response = await form.show(p);
+                let response = await form.show(p);
+                // A click/touch can briefly leave the client busy. Retry only the
+                // initial opening, for at most half a second; never reopen a
+                // form the player deliberately closed.
+                for (let retry = 0; opening && response.canceled && response.cancelationReason === FormCancelationReason.UserBusy && retry < 5; retry++) {
+                    await new Promise(resolve => system.runTimeout(resolve, 2));
+                    if (!p.isValid) return;
+                    response = await form.show(p);
+                }
+                opening = false;
                 if (response.canceled) {
                     if (response.cancelationReason === FormCancelationReason.UserBusy)
                         ctx.message(p, 'Cierra el chat o inventario y vuelve a usar el menú.');
@@ -214,25 +225,9 @@ export function createInventoryMenu(ctx) {
             busy.delete(p.id);
         }
     }
-    function use(p, item) {
-        if (!item || (!legacyMenus.has(item.typeId) && item.typeId !== MENU_ITEMS[0].id))
-            return false;
-        const now = Date.now();
-        if (now - (lastUse.get(p.id) ?? 0) < 400)
-            return true;
-        lastUse.set(p.id, now);
-        system.run(() => { giveItems(p); void open(p); });
-        return true;
-    }
-    world.beforeEvents.itemUse.subscribe(e => { if (use(e.source, e.itemStack))
-        e.cancel = true; });
-    world.beforeEvents.playerInteractWithBlock.subscribe(e => { if (use(e.player, e.itemStack))
-        e.cancel = true; });
-    world.beforeEvents.playerInteractWithEntity.subscribe(e => { if(e.target.typeId==='warland:cajero')return; if (use(e.player, e.itemStack))
-        e.cancel = true; });
+    registerMenuInput(open);
     world.afterEvents.playerSpawn.subscribe(({ player }) => system.runTimeout(() => { if (ctx.ready())
         giveItems(player); }, 12));
-    world.beforeEvents.playerLeave.subscribe(({ player }) => { lastUse.delete(player.id); });
     system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
         registerAction('menu', p => { void open(p); });
         r.registerCommand({ name: 'warland:menu', description: 'Abrir WARLAND: misiones y asegurar zona', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, origin => {

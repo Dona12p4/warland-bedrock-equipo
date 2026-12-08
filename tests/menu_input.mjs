@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const root=new URL('../packs/behavior_packs/WARLAND_BP/scripts/',import.meta.url);
+const read=n=>fs.readFileSync(new URL(n,root),'utf8').replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,'');
+function events(){const handlers={};return {handlers,proxy:new Proxy({}, {get:(_,key)=>({subscribe:f=>(handlers[key]??=[]).push(f)})}),emit:(key,e)=>{for(const f of handlers[key]??[])f(e);}};}
+const before=events(),after=events(),startup=events(),jobs=[],opened=[];
+const system={currentTick:1,beforeEvents:startup.proxy,run:f=>jobs.push(f)};
+const c=vm.createContext({world:{beforeEvents:before.proxy,afterEvents:after.proxy},system});vm.runInContext(read('menu-input.js'),c);
+const register=vm.runInContext('registerMenuInput',c);register(p=>opened.push(p.id));
+let component;startup.emit('startup',{itemComponentRegistry:{registerCustomComponent(id,value){assert.equal(id,'warland:menu_use');component=value;}}});
+const p={id:'a',isValid:true},q={id:'b',isValid:true},item={typeId:'warland:administracion'};
+const flush=()=>{while(jobs.length)jobs.shift()();};
+component.onUse({source:p,itemStack:item});after.emit('itemUse',{source:p,itemStack:item});flush();assert.deepEqual(opened,['a']);
+component.onUse({source:p,itemStack:item});flush();assert.equal(opened.length,1,'one press cannot duplicate the menu');
+component.onUse({source:q,itemStack:item});flush();assert.deepEqual(opened,['a','b'],'per-player debounce');
+system.currentTick=10;component.onUse({source:p,itemStack:{typeId:'minecraft:apple'}});flush();assert.equal(opened.length,2);
+const block={player:p,itemStack:item,cancel:false};before.emit('playerInteractWithBlock',block);assert(block.cancel);flush();assert.equal(opened.length,3);
+component.onUseOn({source:p,itemStack:item});flush();assert.equal(opened.length,3,'block component shares debounce');
+system.currentTick=20;const bank={player:p,itemStack:item,target:{typeId:'warland:cajero'},cancel:false};before.emit('playerInteractWithEntity',bank);flush();assert.equal(bank.cancel,false);assert.equal(opened.length,3);
+const entity={...bank,target:{typeId:'minecraft:cow'}};before.emit('playerInteractWithEntity',entity);flush();assert(entity.cancel);assert.equal(opened.length,4);
+system.currentTick=30;component.onUse({source:p,itemStack:item});before.emit('playerLeave',{player:p});flush();assert.equal(opened.length,4,'discard requests after disconnect');
+component.onUse({source:p,itemStack:item});flush();assert.equal(opened.length,5,'reconnection clears debounce');
+system.currentTick=40;component.onUse({source:p,itemStack:item});p.isValid=false;flush();assert.equal(opened.length,5,'invalid player is never called');
+for(const id of ['menu','misiones','territorios','corazones']){system.currentTick+=10;component.onUse({source:q,itemStack:{typeId:'warland:'+id}});flush();assert.equal(opened.at(-1),'b');}
+assert.equal(before.handlers.itemUse,undefined,'do not cancel the custom air-use callback');
+
+// Exercise the actual form loop: transient busy, intentional close, persistent
+// busy, and two overlapping requests. Inventory access would throw here.
+const replies=[],messages=[];let shown=0,waited=0,input;
+class Form{title(){return this;}body(){return this;}button(){return this;}async show(){shown++;return replies.shift()??{canceled:true,cancelationReason:'closed'};}}
+Object.assign(c,{ADMIN_NAMES:[],ActionFormData:Form,ModalFormData:Form,FormCancelationReason:{UserBusy:'busy'},ItemTypes:{get:()=>false},registerMenuInput:fn=>input=fn,registerAction(){},performAction(){},W3:{},seasonDay:()=>1,freeBetaShop(){},teamTag(){},localDay(){},pastAdminPage(){}});
+c.world.getDynamicProperty=()=>false;c.system.runTimeout=f=>{waited+=2;f();};vm.runInContext(read('inventory-menu.js'),c);
+const make=vm.runInContext('createInventoryMenu',c);make({ready:()=>true,recordFor:()=>({id:'a'}),w3:{ensure(){},repo:{get:()=>({balance:7,maximumHealth:20})},getSeason:()=>({startedAt:null})},message:(p,s)=>messages.push(s)});
+const player={id:'visitor',name:'Visitor',isValid:true,getComponent(){throw Error('Opening must not replace inventory');}};
+replies.push({canceled:true,cancelationReason:'busy'},{canceled:true,cancelationReason:'closed'});
+await input(player);assert.equal(shown,2);assert.equal(waited,2);assert.equal(messages.length,0);
+shown=0;waited=0;await input(player);assert.equal(shown,1,'explicit close never reopens');assert.equal(waited,0);
+shown=0;waited=0;for(let i=0;i<6;i++)replies.push({canceled:true,cancelationReason:'busy'});await input(player);assert.equal(shown,6);assert.equal(waited,10,'bounded retry');assert.equal(messages.length,1);
+shown=0;await Promise.all([input(player),input(player)]);assert.equal(shown,1,'one form session per player');
+console.log('PASS: menu air/block/entity dispatch, no edible behavior, duplicate suppression, disconnect, legacy IDs, bounded busy retry and no inventory mutation.');
