@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RP = ROOT / 'packs/resource_packs/WARLAND_Lobby_RP'
 
 class ArrivalTests(unittest.TestCase):
+    def test_scene_clock_is_independent_of_interval_parity(self):
+        subprocess.run(['node', 'tests/arrival-clock.test.mjs'], cwd=ROOT, check=True)
+
     @unittest.skipUnless(shutil.which('node'), 'Node is needed for the JavaScript policy checks')
     def test_spawn_policy(self):
         subprocess.run(['node', 'tests/arrival-policy.test.mjs'], cwd=ROOT, check=True, capture_output=True)

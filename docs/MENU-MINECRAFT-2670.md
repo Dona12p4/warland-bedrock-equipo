@@ -17,8 +17,9 @@ el formulario. Nunca se cambia cancel a false. BEFORE, componente y AFTER
 comparten la misma supresion de duplicados. Los cinco objetos siguen sin
 food ni animacion de comer; abrir el menu no reemplaza ni consume la pila.
 
-Solo cambian los manifiestos del BP/RP completo y menu-input.js respecto
-a 0.8.17. El completo conserva 1.370 archivos, con otros 1.367 identicos; audios,
+Solo cambian los manifiestos del BP/RP completo, menu-input.js y el reloj
+de llegada respecto a 0.8.17. El completo conserva 1.370 archivos, con otros
+1.366 identicos; audios,
 ceniza, geometria, camaras, interfaz y estado jugable se conservan.
 
 Validacion en un BDS desechable 1.26.70.3: carga de 204 registros y 44
@@ -38,3 +39,11 @@ repetir deltas historicas o reiniciar inventarios y progreso.
 
 Fuentes de compatibilidad: [versionado de API](https://learn.microsoft.com/en-us/minecraft/creator/documents/scripting/versioning)
 y [cambios de Minecraft 26.70](https://feedback.minecraft.net/hc/en-us/articles/50315932701837-Minecraft-Bedrock-Edition-26-70-Changelog).
+
+El recorrido completo en el motor nuevo descubrio ademas un fallo del reloj
+anterior: intervalo cada dos ticks junto a t%12 y t%2 dejaba chispas/camara
+inmoviles cuando la escena empezaba con la paridad opuesta. Se usa un plazo
+por escena para las chispas y la cadencia existente para la camara. Se
+conservan trayectoria, duracion, sincronizacion musical y presupuesto. La
+prueba ejecuta ambas variantes en ticks pares/impares y confirma movimiento,
+impacto y recuperacion. No se elimina ninguna asercion del recorrido nativo.

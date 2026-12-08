@@ -50,7 +50,7 @@ export function startArrival(p,reason='preview',variant=selectedArrivalVariant()
  if(saved.some(([,enabled])=>!enabled))return false;
  requests.delete(p.id);p.removeTag(RESPAWN_TAG);
  variant=arrivalVariant(variant);const audio=ARRIVAL_AUDIO[variant];
- const s={p,reason,variant,audio,start:system.currentTick+audio.intro,at:{...cfg.spawn},permissions:saved,cameraOwned:true,emissions:0,spiralBursts:0,bolts:new Set(),thunder:new Set()};
+ const s={p,reason,variant,audio,start:system.currentTick+audio.intro,at:{...cfg.spawn},permissions:saved,cameraOwned:true,emissions:0,spiralBursts:0,nextSpiral:0,bolts:new Set(),thunder:new Set()};
  // Hide the rendered bones, including head and attachments. Never move items,
  // change skin, add invisibility or change physical scale/game mode.
  p.setDynamicProperty(RECOVERY,JSON.stringify({permissions:saved,cameraOwned:true,visualOwned:true}));jobs.set(p.id,s);p.addTag(CINEMATIC_TAG);
@@ -103,7 +103,7 @@ system.runInterval(()=>{
    if(t>=ARRIVAL.ticks){finish(p,'complete');continue;}
    if(t<0)continue;
    if(!s.scene){s.scene=true;p.onScreenDisplay.setTitle(ARRIVAL_SCENE_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:ARRIVAL.ticks,fadeOutDuration:0});emit(s,'vortex',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});}
-   if(t<=96&&t%12===0){emit(s,'vortex_sparks',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});s.spiralBursts++;}
+   if(t<=96&&t>=s.nextSpiral){emit(s,'vortex_sparks',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});s.spiralBursts++;s.nextSpiral=t+12;}
    for(const [i,storm]of ARRIVAL_STORM.entries()){
     if(t>=storm.tick&&!s.bolts.has(i)){s.bolts.add(i);emit(s,'lightning',{x:s.at.x+storm.offset.x,y:ARRIVAL.cloudY+2.2+storm.offset.y,z:s.at.z+storm.offset.z});audit('lightning',p,{index:i,elapsed:t,y:ARRIVAL.cloudY+storm.offset.y});}
     if(t>=storm.soundTick&&!s.thunder.has(i)){s.thunder.add(i);p.playSound('ambient.weather.thunder',{volume:storm.volume*.3,pitch:storm.pitch});audit('thunder',p,{index:i,elapsed:t});}
@@ -114,7 +114,9 @@ system.runInterval(()=>{
    if(t>=ARRIVAL.reveal&&!s.revealed){s.revealed=true;revealPlayer(p);emit(s,'embers');p.playSound('random.orb',{volume:.3,pitch:.7});audit('revealed',p,{elapsed:t});}
    if(t>=ARRIVAL.returnView&&!s.returning){s.returning=true;p.camera.fade({fadeColor:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:.12,holdTime:.04,fadeOutTime:.3}});}
    if(t>=ARRIVAL.returnView+4&&!s.cleared){p.camera.clear();s.cleared=true;}
-   else if(t%2===0&&t<ARRIVAL.returnView){const f=arrivalFrame(t,s.at);p.camera.setCamera('minecraft:free',{location:f.location,facingLocation:f.facingLocation,easeOptions:{easeTime:.1,easeType:EasingType.Linear}});}
+   // This interval already runs every two ticks. A second modulo against the
+   // scene start would freeze every camera whose start has opposite parity.
+   else if(t<ARRIVAL.returnView){const f=arrivalFrame(t,s.at);p.camera.setCamera('minecraft:free',{location:f.location,facingLocation:f.facingLocation,easeOptions:{easeTime:.1,easeType:EasingType.Linear}});}
   }catch(e){audit('sequence_error',p,{error:String(e)});finish(p,'error');}
  }
 },2);

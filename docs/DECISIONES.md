@@ -1,3 +1,9 @@
+## 08/12/2026 - Compatibilidad del menu con Minecraft 26.70
+
+El usuario comunica que el palito no abre y `/warland:menu` resulta desconocido en WARLAND 3 BETA. Se comprueba Windows 1.26.7003.0; el BDS oficial 1.26.70.3 reproduce que 0.8.17 solicita la API beta retirada 2.12.0-beta y no puede crear contexto. La correccion 0.8.18 adapta la excepcion Beta existente de Base a 2.13.0-beta, con minimo 1.26.70. No activa otros experimentos ni actualiza el servidor persistente. Pruebas de carga y comando deben usar el motor que realmente tiene el cliente.
+
+Se conserva el palito no comestible y se atiende BEFORE sin quitar cancelaciones de zonas protegidas. Se prueba el comando real y el uso como visitante de El Pasado; las pruebas anteriores solo atendian uso simulado en un Overworld libre. Ver docs/MENU-MINECRAFT-2670.md. La instalacion requiere respaldo cerrado y conserva datos; no hay control visual autorizado ni medicion Android.
+
 ## 06/12/2026: audio de llegada y variante de logo breve
 
 El usuario confirmó Reverse durante la bajada y Movie impact al suelo. La segunda variante usa un logo breve sobre negro y conserva el descenso; no se extiende la cinemática para reproducir todo el Drama riser. Deep wind se guarda sin mezclar. Los recursos individuales se mantienen fuera de Git/Pages según la licencia de Mixkit. Entrega0.8.14 instalada solo en mundo normal y Shared, conservando0.8.13 y sin modificar19152. Ver LLEGADA-AUDIO-MIXKIT.md.
