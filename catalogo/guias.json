@@ -1,6 +1,33 @@
 {
   "systems": [
     {
+      "id": "menu-no-consumible",
+      "match": "WARLAND - Base",
+      "name": "Palito WARLAND y menu",
+      "topics": [
+        "lobby",
+        "economia"
+      ],
+      "status": "Candidato conjunto 0.8.17; instalacion coordinada pendiente",
+      "sections": [
+        {
+          "title": "Abrir WARLAND",
+          "items": [
+            "Usa el palito WARLAND con clic derecho o el boton tactil Abrir menu. No es comida y no se consume. Tambien funciona /warland:menu.",
+            "Conserva Misiones, Asegurar zona, Corazones y las opciones correspondientes al jugador. Los accesos antiguos siguen reconocidos.",
+            "Una pulsacion solicita un solo menu. Un cierre voluntario se respeta y no se reemplaza la pila en la mano al abrir."
+          ]
+        },
+        {
+          "title": "Entrega conjunta",
+          "items": [
+            "Integra el cristal de vidrio y HUD de Warcoins, el encuentro de espaldas con camara aprobada, la repeticion del trayecto, logo compacto y ceniza hasta cuatro chunks.",
+            "No reinicia inventarios, saldos, misiones, parcelas, equipos o temporada. Servidor 19152 sin modificar."
+          ]
+        }
+      ]
+    },
+    {
       "id": "llegada-audio",
       "match": "Llegada al lobby · dos sonidos",
       "name": "Llegada al lobby: dos versiones",

@@ -10,7 +10,7 @@ import {safeLanding} from './components/warland_bp/past-travel.js';
 import {enterPast,exitPast,startPastFilm,stopPastFilm,pastDebug} from './components/warland_bp/past.js';
 import {pastArrivalActive,pastArrivalDebug,startPastArrival,stopPastArrival} from './components/warland_bp/past-arrival.js';
 import {PAST_ARRIVAL,pastArrivalFrame} from './components/warland_bp/past-arrival-policy.js';
-import {createPastGuide,PAST_GUIDE} from './components/warland_bp/past-environment.js';
+import {createPastGuide,PAST_GUIDE,emitPastAsh} from './components/warland_bp/past-environment.js';
 import {arrivalDebug} from './components/warland_lobby_bp/arrival-runtime.js';
 import {ARRIVAL,arrivalFrame} from './components/warland_lobby_bp/arrival-policy.js';
 import {lobbyConfig} from './components/warland_lobby_bp/lobby-config.js';
@@ -35,6 +35,8 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('real menu entry starts',await menu.rows.find(r=>r.id==='past-arrival').run());
   check('Past suppresses native night vision',!p.getEffect('night_vision')&&!!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
+  for(const id of ['warland:past_ash','warland:past_ash_near','warland:past_ash_far']){p.spawnParticle(id,p.location);check('native private ash request '+id,true);}
+  emitPastAsh(p,p.location,60);await wait(6);check('native private ash helper including drift executes',true);
   // A native dimension transfer can finish before the chunk exposes block handles.
   // Wait for loaded handles, then keep the same floor/body assertions.
   let entryFloor,entryBody,entryHead;

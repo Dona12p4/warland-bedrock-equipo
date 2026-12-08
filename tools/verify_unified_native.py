@@ -143,7 +143,7 @@ system.runTimeout(()=>{
             # Only the process created above receives stop. Existing servers are untouched.
             proc.stdin.write('stop\n');proc.stdin.flush();stopping=True
         if stopping and time.monotonic()>deadline+40:raise RuntimeError('Test BDS did not confirm exit; do not force or copy PID '+str(proc.pid))
-    log=''.join(lines);errors=[l for l in log.splitlines() if re.search(r'\bERROR\]',l,re.I)]
+    log=''.join(lines);errors=[l for l in log.splitlines() if (re.search(r'\bERROR\]',l,re.I) or 'storm_error' in l)]
     after=processes();preserved=all(p in after for p in before)
     report={'passed':bool(result and result.get('passed') and (not menu_probe or menu_result and menu_result.get('passed')) and (not crystal_probe or crystal_result and crystal_result.get('passed')) and (not arrival_audio_probe or arrival_audio_result and arrival_audio_result.get('passed')) and (not claw_probe or claw_result and claw_result.get('passed')) and (not biomes_probe or biomes_result and biomes_result.get('passed')) and (not past_world or past_result and past_result.get('passed')) and (not beta_probe or beta_result and beta_result.get('passed')) and (not journey_probe or journey_result and journey_result.get('passed')) and not errors and proc.returncode==0 and 'Quit correctly' in log and preserved),
         'menuResult':menu_result,'crystalResult':crystal_result,'arrivalAudioResult':arrival_audio_result,'clawResult':claw_result,'journeyResult':journey_result,'betaResult':beta_result, 'biomesResult':biomes_result,
