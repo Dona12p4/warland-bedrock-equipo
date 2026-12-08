@@ -18,7 +18,7 @@ comparten la misma supresion de duplicados. Los cinco objetos siguen sin
 food ni animacion de comer; abrir el menu no reemplaza ni consume la pila.
 
 Solo cambian los manifiestos del BP/RP completo y menu-input.js respecto
-a 0.8.17. Los 1.370 archivos restantes se comparan por hash; audios,
+a 0.8.17. El completo conserva 1.370 archivos, con otros 1.367 identicos; audios,
 ceniza, geometria, camaras, interfaz y estado jugable se conservan.
 
 Validacion en un BDS desechable 1.26.70.3: carga de 204 registros y 44

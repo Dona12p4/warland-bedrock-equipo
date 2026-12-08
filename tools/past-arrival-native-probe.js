@@ -18,6 +18,7 @@ import {pastAdminPage} from './components/warland_bp/past-admin-menu.js';
 const checks=[],wait=t=>new Promise(r=>system.runTimeout(r,t));
 const check=(name,ok,detail)=>{checks.push({name,passed:!!ok,detail});if(!ok)throw Error(name+' '+JSON.stringify(detail))};
 const air=b=>!!b&&(b.isAir||/^minecraft:light(_block(_[0-9]+)?)?$/.test(b.typeId));
+const loadedBlock=(d,at)=>{try{return d.getBlock(at)}catch(e){if(String(e).startsWith('LocationInUnloadedChunkError:'))return undefined;throw e;}};
 const transparent=b=>air(b)||!!b&&/^minecraft:(?:[a-z_]*glass(?:_pane)?)$/.test(b.typeId);
 world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
  let p,q;
@@ -35,22 +36,22 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('real menu entry starts',await menu.rows.find(r=>r.id==='past-arrival').run());
   check('Past suppresses native night vision',!p.getEffect('night_vision')&&!!p.getDynamicProperty('warland:past_suspended_nv_v1'));
   check('enters on foot',!pastArrivalActive(p)&&p.getGameMode()===GameMode.Creative);
-  for(const id of ['warland:past_ash','warland:past_ash_near','warland:past_ash_far']){p.spawnParticle(id,p.location);check('native private ash request '+id,true);}
-  emitPastAsh(p,p.location,60);await wait(6);check('native private ash helper including drift executes',true);
   // A native dimension transfer can finish before the chunk exposes block handles.
   // Wait for loaded handles, then keep the same floor/body assertions.
   let entryFloor,entryBody,entryHead;
   for(let attempt=0;attempt<40;attempt++){
-   entryFloor=d.getBlock({...PAST.spawn,y:PAST.spawn.y-1});entryBody=d.getBlock(PAST.spawn);entryHead=d.getBlock({...PAST.spawn,y:PAST.spawn.y+1});
+   entryFloor=loadedBlock(d,{...PAST.spawn,y:PAST.spawn.y-1});entryBody=loadedBlock(d,PAST.spawn);entryHead=loadedBlock(d,{...PAST.spawn,y:PAST.spawn.y+1});
    if(entryFloor&&entryBody&&entryHead)break;await wait(5);
   }
   check('entry floor safe',!!entryFloor&&!air(entryFloor)&&!entryFloor.isLiquid,{type:entryFloor?.typeId});
   check('entry body and head clear',air(entryBody)&&air(entryHead));
+  for(const id of ['warland:past_ash','warland:past_ash_near','warland:past_ash_far']){p.spawnParticle(id,p.location);check('native private ash request '+id,true);}
+  emitPastAsh(p,p.location,60);await wait(6);check('native private ash helper including drift executes',true);
   for(const [x,y,z]of CAVE_ROUTE){
    const pass=b=>air(b)||['minecraft:vine','minecraft:glow_lichen','minecraft:fern','minecraft:short_grass','minecraft:tallgrass','minecraft:deadbush','minecraft:snow_layer'].includes(b?.typeId);
    let feet,head,below;
    for(let attempt=0;attempt<40;attempt++){
-    feet=d.getBlock({x,y,z});head=d.getBlock({x,y:y+1,z});below=d.getBlock({x,y:y-1,z});
+    feet=loadedBlock(d,{x,y,z});head=loadedBlock(d,{x,y:y+1,z});below=loadedBlock(d,{x,y:y-1,z});
     if(feet&&head&&below)break;await wait(5);
    }
    check('dry cave route '+x+','+y+','+z,pass(feet)&&pass(head)&&!!below&&!below.isLiquid,{feet:feet?.typeId,head:head?.typeId,below:below?.typeId});
@@ -63,7 +64,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   const lightRoute=Array.from({length:14},(_,i)=>[410+i,136,-850]);
   d.runCommand('tickingarea add circle 416 137 -850 1 guide_fixture true');
   let lightCells=[];
-  for(let i=0;i<40;i++){lightCells=lightRoute.map(([x,y,z])=>d.getBlock({x,y:y+1,z}));if(lightCells.every(Boolean))break;await wait(5)}
+  for(let i=0;i<40;i++){lightCells=lightRoute.map(([x,y,z])=>loadedBlock(d,{x,y:y+1,z}));if(lightCells.every(Boolean))break;await wait(5)}
   check('native guide fixture loaded',lightCells.length===14&&lightCells.every(Boolean));
   const lightBefore=lightCells.map(b=>b.permutation),lightProps=new Map();
   const lightStore={getDynamicProperty:k=>lightProps.get(k),setDynamicProperty:(k,v)=>lightProps.set(k,v)};
