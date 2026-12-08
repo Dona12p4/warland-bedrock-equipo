@@ -10,6 +10,8 @@ Integra AMBOS candidatos0.8.16 que nunca se instalaron por separado: encuentro27
 
 Instalacion SOLO de paquetes/referencias: DB sin abrir, todos los archivos no-pack identicos, sin reinicio de inventarios, saldos, parcelas, misiones, equipos, temporada o terreno. No aplicar deltas historicas ni importar DB de laboratorio. El constructor de cristal actuara al cargar el lobby, como estaba aprobado. Servidor19152 no actualizado ni reiniciado, sigue0.7.8 con hold=true; no hay paridad y no se debe afirmar abierto. Sin control del cliente en esta ronda. Publicar la rama no integra main/Pages.
 
+Auditoria independiente final: `outputs/ash-four-chunks-20261208/final-audit.json` y `installed-packs.json` confirman mundo/Shared exactos,17archivos no-pack conservados y `exports/WARLAND.mcaddon` con el mismo SHA final. No quedan candidatos0.8.16 pendientes de instalar.
+
 ## Preparado, NO instalado: encuentro y repeticion 0.8.16 (06/12/2026)
 
 El usuario juega y ordena trabajar en segundo plano: no controlar ni cerrar Minecraft, no abrir/copiar/modificar su DB, no instalar ni detener servidores. Mundo normal WARLAND 3 BETA y Shared siguen0.8.15; export oficial conservado. Servidor19152 sin tocar.
