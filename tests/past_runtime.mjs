@@ -205,11 +205,11 @@ assert.equal(a.dimension.id,'minecraft:overworld','walking into guide did not re
 assert(!a.getDynamicProperty(api.PAST_WIND.key));assert(!a.getDynamicProperty('warland:past_music_v1'));
 
 dims.get(policy.PAST.dimension).getBlock=({y})=>cell(y<63);
-await pump(api.startPastFilm(a));let from=effects.length;visit();
-assert(!effects.slice(from).some(e=>e[0].startsWith('warland:past_ash')),'intact opening emitted ash');
+await pump(api.startPastFilm(a));let from=a.particles.length;visit();
+assert(!a.particles.slice(from).some(e=>e[0].startsWith('warland:past_ash')),'intact opening emitted ash');
 assert(!a.getDynamicProperty(api.PAST_WIND.key),'intact opening played wind');
 runtimeClock+=27500;filmTick();visit();assert(a.getDynamicProperty(api.PAST_WIND.key));
-assert(effects.slice(from).some(e=>e[0]==='warland:past_ash'),'ruined act missing storm');
+assert(a.particles.slice(from).some(e=>e[0]==='warland:past_ash'),'ruined act missing storm');
 api.stopPastFilm(a);assert(a.getDynamicProperty(api.PAST_WIND.key),'exploring lost wind after film');
 await pump(api.exitPast(a));
 console.log('PASS: gate dwell/return, intact gate, protected film, storm act boundary, wind loop/reconnect/death/exit.');
@@ -217,11 +217,11 @@ console.log('PASS: gate dwell/return, intact gate, protected film, storm act bou
 // A simultaneous explorer must not make the gate visible in someone else's film.
 await pump(api.startPastFilm(a,false,true));await pump(api.enterPast(b));b.setDynamicProperty('warland:past_bridge_seen_v1',true);
 let filmParticles=a.particles.length,explorerParticles=b.particles.length,globalEffects=effects.length;
-visit();assert.equal(a.particles.length,filmParticles,'gate leaked into film');
-assert(b.particles.length>explorerParticles,'explorer lost return guide');
+visit();assert(!a.particles.slice(filmParticles).some(e=>e[0].startsWith('warland:past_guide')),'gate leaked into film');
+assert(b.particles.slice(explorerParticles).some(e=>e[0].startsWith('warland:past_guide')),'explorer lost return guide');
 assert(!effects.slice(globalEffects).some(e=>e[0].startsWith('warland:past_guide')),'gate was broadcast');
 const emitter=api.createPastGuide();assert.equal(emitter.emit(a),false);assert.equal(emitter.emit(b),true);
-api.stopPastFilm(a);filmParticles=a.particles.length;visit();assert(a.particles.length>filmParticles,'guide did not resume after movie');
+api.stopPastFilm(a);filmParticles=a.particles.length;visit();assert(a.particles.slice(filmParticles).some(e=>e[0].startsWith('warland:past_guide')),'guide did not resume after movie');
 await pump(api.exitPast(a));await pump(api.exitPast(b));
 console.log('PASS: guide is private, hidden in both film acts, and returns while exploring.');
 
@@ -306,3 +306,33 @@ console.log('PASS: dry checkpoint persists and refreshes on odd ticks.');
 
 const cross=api.createPastGuide();gp.location={...api.PAST_GUIDE.at,x:api.PAST_GUIDE.at.x-3};assert(!cross.ready(gp,600));gp.location.x+=6;assert(cross.ready(gp,601),'Fast crossing missed the core');
 const noTrail=gp.particles.length;cross.emit(gp);assert(!gp.particles.slice(noTrail).some(v=>v[0].startsWith('warland:past_path_')),'Removed moving guide is still emitted');
+
+// Every participant gets a private storm; a nearby crowd must neither amplify
+// the first viewer's particles nor starve visitors after the old four-cell cap.
+const ashVisitors=Array.from({length:20},(_,i)=>{
+ const p=new Player('ash_'+i);p.dimension=dims.get(policy.PAST.dimension);
+ p.location={x:250+(i%5)*30,y:64,z:-780+Math.floor(i/5)*12};return p;
+});
+const excluded=['intact','other_dimension','dead','waiting_film'].map(name=>{
+ const p=new Player(name);p.dimension=dims.get(policy.PAST.dimension);p.location={x:250,y:64,z:-780};return p;
+});
+excluded[0].location.x+=policy.PAST.normalOffset;
+excluded[1].dimension=dims.get('minecraft:overworld');
+excluded[2].getComponent=()=>({currentValue:0});
+excluded[3].addTag(policy.PAST.filmTag);
+const savedPlayers=players.splice(0,players.length,...ashVisitors,...excluded);
+const oldTick=system.currentTick,stormTick=intervals.find(x=>x.t===5&&x.f.toString().includes('emitPastAsh')).f;
+const worldParticleCount=effects.length,commandCount=commands.length;
+try{
+ system.currentTick=120;stormTick();
+ for(const p of ashVisitors){
+  assert.deepEqual(p.particles.map(e=>e[0]),['warland:past_ash','warland:past_ash_near','warland:past_ash_far','warland:past_drift']);
+  const far=p.particles[2][1];assert.equal(far.x,p.location.x);assert.equal(far.z,p.location.z);
+ }
+ for(const p of excluded)assert.equal(p.particles.length,0,'storm leaked into '+p.name);
+ ashVisitors[19].location.x+=7;system.currentTick+=5;stormTick();
+ assert.equal(ashVisitors[19].particles.filter(e=>e[0]==='warland:past_ash_far').at(-1)[1].x,ashVisitors[19].location.x,'outer layer stopped following the last player');
+ assert.equal(effects.length,worldParticleCount,'private ash was broadcast to other players');
+ assert.equal(commands.length,commandCount,'ash must not load chunks or modify the world');
+}finally{players.splice(0,players.length,...savedPlayers);system.currentTick=oldTick;}
+console.log('PASS: 20 private ash fields, no four-viewer limit, moving centers and intact/death/film/dimension exclusions.');

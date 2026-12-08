@@ -41,6 +41,15 @@ export function reconcilePastVision(p,enabled,time){
 export function stormActive(p,scene){
  return inPast(p)&&!normalPast(p)&&(!p.hasTag(PAST.filmTag)||!!scene?.playing&&scene.memory===false);
 }
+// World-space particles sent only to this viewer. Other players never multiply
+// the local density, and the fifth distant visitor no longer loses the storm.
+export function emitPastAsh(p,at,tick){
+ const above={...at,y:at.y+3};
+ p.spawnParticle('warland:past_ash',above);
+ p.spawnParticle('warland:past_ash_near',at);
+ p.spawnParticle('warland:past_ash_far',above);
+ if(tick%60<5)p.spawnParticle('warland:past_drift',{...at,y:Math.max(62.4,at.y-1.5)});
+}
 export function createPastWind(now=Date.now){
  const due=new Map();
  function stop(p){

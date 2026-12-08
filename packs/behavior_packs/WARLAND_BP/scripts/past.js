@@ -8,7 +8,7 @@ import {shoreProbe} from './past-shore.js';
 import {PAST_INTRO,introFrame} from './past-intro-policy.js';
 import {createPastLighting} from './past-lighting.js';
 import {pastArrivalActive,stopPastArrival} from './past-arrival.js';
-import {createPastWind,createPastGuide,stormActive,reconcilePastVision} from './past-environment.js';
+import {createPastWind,createPastGuide,stormActive,emitPastAsh,reconcilePastVision} from './past-environment.js';
 
 const wait=t=>new Promise(r=>system.runTimeout(r,t)),v=a=>({x:a[0],y:a[1],z:a[2]});
 const permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
@@ -325,21 +325,16 @@ system.runInterval(()=>{
   }
  }catch(e){audit('shore_error',p,{error:String(e)})}
 },2);
-// Four spatially shared cells, four bursts/second. Short world-space streaks
-// give a dense ash squall without a dimension-wide emitter or screen overlay.
+// Four private bursts/second per eligible viewer: dense nearby ash and a light
+// outer layer reaching 64 blocks. No terrain scans or forced distant chunks.
 system.runInterval(()=>{
  if(!loaded)return;
- const cells=new Set();
  for(const p of world.getAllPlayers())try{
   const scene=filmMember(p)?film:null;
   if(!alive(p)||pastArrivalActive(p)||!stormActive(p,scene))continue;
   let at={...p.location,y:p.location.y+2};
   if(scene?.playing){const c=filmFrame(scene,(Date.now()-scene.start)/1000);if(c.memory)continue;at=v(c.position)}
-  const key=Math.floor(at.x/12)+':'+Math.floor(at.y/8)+':'+Math.floor(at.z/12);
-  if(cells.has(key)||cells.size>=4)continue;cells.add(key);
-  p.dimension.spawnParticle('warland:past_ash',{x:Math.floor(at.x/12)*12+6,y:at.y+3,z:Math.floor(at.z/12)*12+6});
-  p.dimension.spawnParticle('warland:past_ash_near',at);
-  if(system.currentTick%60<5)p.dimension.spawnParticle('warland:past_drift',{...at,y:Math.max(62.4,at.y-1.5)});
+  emitPastAsh(p,at,system.currentTick);
  }catch(e){audit('storm_error',p,{error:String(e)})}
 },5);
 export function unstuckPast(p,automatic=false){

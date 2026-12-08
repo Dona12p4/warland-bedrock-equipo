@@ -34,7 +34,7 @@ class PastTests(unittest.TestCase):
     def test_atmosphere_budget_and_world_collision(self):
         rp=ROOT/'packs/resource_packs/WARLAND_UmbralLoading_RP'
         counts=[]
-        for name in ['past_ash','past_ash_near']:
+        for name in ['past_ash','past_ash_near','past_ash_far']:
             c=json.loads((rp/f'particles/{name}.json').read_text())['particle_effect']['components']
             self.assertTrue(c['minecraft:particle_motion_collision']['expire_on_contact'])
             self.assertNotIn('minecraft:emitter_local_space',c)
@@ -44,14 +44,14 @@ class PastTests(unittest.TestCase):
             self.assertEqual(billboard['facing_camera_mode'],'direction_y')
             self.assertEqual(billboard['direction']['mode'],'derive_from_velocity')
         drift=json.loads((rp/'particles/past_drift.json').read_text())['particle_effect']['components']
-        drift_alive=drift['minecraft:emitter_rate_instant']['num_particles']*math.ceil(drift['minecraft:particle_lifetime_expression']['max_lifetime']/3)*4
+        drift_alive=drift['minecraft:emitter_rate_instant']['num_particles']*math.ceil(drift['minecraft:particle_lifetime_expression']['max_lifetime']/3)
         guide_alive=0
         for name in ['beam','halo','core','sparks']:
             c=json.loads((rp/f'particles/past_guide_{name}.json').read_text())['particle_effect']['components']
             self.assertNotIn('minecraft:emitter_local_space',c)
             self.assertNotIn('minecraft:particle_appearance_lighting',c)
             guide_alive+=c['minecraft:emitter_rate_instant']['num_particles']*math.ceil(c['minecraft:particle_lifetime_expression']['max_lifetime'])*2
-        self.assertLessEqual(sum(counts)*4+drift_alive+guide_alive,7050)
+        self.assertLessEqual(sum(counts)+drift_alive+guide_alive,3500)
         sound=json.loads((rp/'sounds/sound_definitions.json').read_text())['sound_definitions']['warland.past.wind']['sounds'][0]
         self.assertTrue(sound['stream']);self.assertFalse(sound['is3D'])
         self.assertLess((rp/(sound['name']+'.ogg')).stat().st_size,150000)
