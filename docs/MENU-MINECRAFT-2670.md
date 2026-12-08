@@ -47,3 +47,8 @@ por escena para las chispas y la cadencia existente para la camara. Se
 conservan trayectoria, duracion, sincronizacion musical y presupuesto. La
 prueba ejecuta ambas variantes en ticks pares/impares y confirma movimiento,
 impacto y recuperacion. No se elimina ninguna asercion del recorrido nativo.
+
+Instalado con respaldo cerrado el 08/12/2026. Auditoria final: mundo y Shared
+exactos, 17 archivos no-pack identicos; export con el SHA del candidato.
+101 pruebas de proyecto y sondas finales 204+44+95 y 204+87 aprobadas.
+Informes privados en outputs/menu-client-2670. Confirmacion cliente pendiente.
