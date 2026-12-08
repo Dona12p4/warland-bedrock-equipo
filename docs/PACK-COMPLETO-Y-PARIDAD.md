@@ -1,3 +1,15 @@
+## Instalado: menu no consumible y entrega conjunta 0.8.17 (08/12/2026)
+
+Instalacion unica coordinada, autorizada por el usuario en el chat de ceniza. Minecraft cerrado y respaldo verificado en `backups/ash-four-chunks-20261208`. WARLAND 3 BETA y Shared contienen un solo BP/RP, mismas UUID y 1.370 archivos exactos. Fuente `C:/Users/USER/.codex/worktrees/past-guide-portal/WARLAND`, rama `codex/menu-no-consumible`, commit jugable c05cf7f; candidato `.local/complete-menu-ash-0.8.17`, SHA256 c9de1595094df50315fe4568dc5eaee2e53f4ec53f390c555201b9943d3bd369. Base0.6.42/HUD1.1.37, Lobby1.2.8 y Dark0.15.3.
+
+El palito WARLAND y cuatro accesos antiguos ya no son comida: sin food, eat ni duracion artificial. Componente de uso en aire/bloque, boton tactil conservado, apertura sin reemplazar la pila y supresion de duplicados por jugador. Reintento limitado de UserBusy durante diez ticks; cerrar voluntariamente se respeta. IDs y `/warland:menu` conservados. Prueba real `useItemInSlot` de cinco IDs en tres modos y uso sobre bloque; no revision visual del cliente.
+
+Integra AMBOS candidatos0.8.16 que nunca se instalaron por separado: encuentro275/62/-782 de espaldas y pelicula aprobada en tres cuartos, repeticion completa/cueva, logo compacto fuera del titulo vanilla; cristal vanilla con siete fases y migracion acotada que conserva cambios; HUD solo Warcoins oculto durante escenas. Incorpora ceniza privada hasta64bloques de1f0fd48, sin tope de cuatro zonas, presupuesto3.264particulas de ceniza por cliente. No modifica niebla, modelo, gesto, desaparicion de1.200particulas ni audios0.8.15. No se midio FPS movil.
+
+100pruebas completas y check31modulos/1.456archivos. Mismo candidato en BDS1.26.60.6:204+565regresion,204+530cristal+38menu,204+87primera aventura y204+95llegadas/HUD; cero errores/storm_error, Quit correctly. Correspondencia5.480comparaciones sin diferencias salvo instrumentacion de ensayo. Informe `outputs/menu-no-consumible-0817/`; instalacion `outputs/ash-four-chunks-20261208/installation.json`.
+
+Instalacion SOLO de paquetes/referencias: DB sin abrir, todos los archivos no-pack identicos, sin reinicio de inventarios, saldos, parcelas, misiones, equipos, temporada o terreno. No aplicar deltas historicas ni importar DB de laboratorio. El constructor de cristal actuara al cargar el lobby, como estaba aprobado. Servidor19152 no actualizado ni reiniciado, sigue0.7.8 con hold=true; no hay paridad y no se debe afirmar abierto. Sin control del cliente en esta ronda. Publicar la rama no integra main/Pages.
+
 ## Preparado, NO instalado: encuentro y repeticion 0.8.16 (06/12/2026)
 
 El usuario juega y ordena trabajar en segundo plano: no controlar ni cerrar Minecraft, no abrir/copiar/modificar su DB, no instalar ni detener servidores. Mundo normal WARLAND 3 BETA y Shared siguen0.8.15; export oficial conservado. Servidor19152 sin tocar.

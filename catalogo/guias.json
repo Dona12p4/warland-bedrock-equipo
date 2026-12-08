@@ -8,7 +8,7 @@
         "lobby",
         "economia"
       ],
-      "status": "Candidato conjunto 0.8.17; instalacion coordinada pendiente",
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.17; servidor 19152 sin actualizar",
       "sections": [
         {
           "title": "Abrir WARLAND",
@@ -34,7 +34,7 @@
       "topics": [
         "lobby"
       ],
-      "status": "Candidato 0.8.16 sin instalar; mundo normal conserva 0.8.15",
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.17; servidor 19152 sin actualizar",
       "sections": [
         {
           "title": "Sonidos y tiempos",
@@ -110,7 +110,7 @@
         "viento",
         "tormenta"
       ],
-      "status": "Candidato 0.8.16 sin instalar; mundo normal 0.8.15 y servidor sin cambios",
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.17; servidor 19152 sin actualizar",
       "sections": [
         {
           "title": "Primera entrada",
@@ -476,7 +476,7 @@
           ]
         }
       ],
-      "status": "Preparado 0.8.16; pendiente de instalar"
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.17; servidor 19152 sin actualizar"
     },
     {
       "id": "umbral",
