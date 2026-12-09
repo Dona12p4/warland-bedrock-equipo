@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, shutil, uuid, zipfile, struct, zlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION=[0,8,18]
+VERSION=[0,8,19]
 BP_ID='0c8a75c4-f955-5e24-bacf-72e9b2cb02ec'
 RP_ID='3493724d-c395-54d4-929c-a229b0398abf'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -44,6 +44,8 @@ def merge(a,b,path=''):
 def build(out):
     from prepare_arrival_audio import ensure
     ensure()
+    from prepare_past_glitch import ensure as ensure_glitch
+    ensure_glitch()
     out=out.resolve()
     if out.exists():raise RuntimeError('Use a fresh stage, not an existing output: '+str(out))
     report={'version':VERSION,'modules':[],'files':[],'merged':[],'propertyMigration':{},'requiresWorldMigration':True,'installed':False}
@@ -88,6 +90,7 @@ def build(out):
             if (dst/'scripts/components/warland_lobby_bp/past-return.js').is_file():
                 if not (dst/'scripts/components/warland_bp/past.js').is_file():raise ValueError('Past return needs the complete Base component')
                 entry+="import {registerPastLobbyTransfer} from './components/warland_bp/past.js';\nimport {returnFromPast} from './components/warland_lobby_bp/past-return.js';\nregisterPastLobbyTransfer(returnFromPast);\n"
+                entry+="import {pastArrivalMusic} from './components/warland_bp/past.js';\nimport {registerArrivalMusic} from './components/warland_lobby_bp/arrival-runtime.js';\nregisterArrivalMusic(pastArrivalMusic);\n"
             if (dst/'scripts/components/warland_bp/first-journey.js').is_file():
                 entry+="import {requestFirstJourney} from './components/warland_bp/first-journey.js';\nimport {registerFirstJourney} from './components/warland_lobby_bp/main.js';\nregisterFirstJourney(requestFirstJourney);\n"
             if (dst/'scripts/components/warland_clawmachine_bp/index.js').is_file():

@@ -2,12 +2,13 @@
   "format_version": "1.14.0",
   "sound_definitions": {
     "warland.player.heart_break": {
-      "category": "ui",
+      "category": "player",
       "sounds": [
         {
           "name": "sounds/warland/heart_break",
           "stream": false,
-          "volume": 1
+          "volume": 1,
+          "is3D": false
         }
       ]
     },
@@ -61,6 +62,17 @@
         {
           "name": "sounds/warland/past_colossus",
           "stream": true,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.past.glitch": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/warland/past_glitch_mixkit",
+          "stream": false,
           "is3D": false,
           "volume": 1
         }

@@ -32,13 +32,13 @@ class Player{
  constructor(name){Object.assign(this,{name,id:name,isValid:true,typeId:'minecraft:player',dimension:dims.get('minecraft:overworld'),location:{x:10,y:65,z:20},mode:'creative',properties:new Map(),tags:new Set(),enabled:new Map([['camera',true],['movement',true]]),messages:[]});
  this.inputPermissions={isPermissionCategoryEnabled:c=>this.enabled.get(c),setPermissionCategory:(c,v)=>this.enabled.set(c,v)};
  this.views=[];this.sounds=[];this.particles=[];this.titles=[];
- this.camera={fade(){},clear(){},resetFov(){},setCamera:(preset,options)=>this.views.push({preset,...options}),setFov(){}};
+ this.camera={fade(o){assert(Object.values(o.fadeTime).every(t=>t>=0&&t<=10),'Native fade times must be between 0 and 10');},clear(){},resetFov(){},setCamera:(preset,options)=>this.views.push({preset,...options}),setFov(){}};
  this.onScreenDisplay={setTitle:(t)=>this.titles.push(t),updateSubtitle(){},setActionBar(){},getHiddenHudElements:()=>[],setHudVisibility(){}};
  }
  getDynamicProperty(k){return this.properties.get(k)} setDynamicProperty(k,v){this.properties.set(k,v)}
  hasTag(t){return this.tags.has(t)} addTag(t){this.tags.add(t)} removeTag(t){this.tags.delete(t)}
  getComponent(){return {currentValue:20}} getGameMode(){return this.mode} setGameMode(v){this.mode=v}
- getRotation(){return {x:0,y:20}} sendMessage(t){this.messages.push(t)} runCommand(c){commands.push(c)} playSound(id,options){this.sounds.push({id,...options})}
+ getRotation(){return {x:0,y:20}} sendMessage(t){this.messages.push(t)} runCommand(c){commands.push(c)} playSound(id,options){this.sounds.push({id,...options});return {id:String(this.sounds.length),stop(){},fade(){}}}
  teleport(l,o={}){this.location={...l};if(o.dimension)this.dimension=o.dimension}
  clearVelocity(){}
  spawnParticle(...a){this.particles.push(a)}
@@ -90,9 +90,9 @@ intervals.find(x=>x.t===20).f();assert.equal(a.mode,'creative');assert(!a.getDyn
 const explode={dimension:dims.get(policy.PAST.dimension),cancel:false};before.explosion.callbacks.forEach(f=>f(explode));assert(explode.cancel);
 const item={source:b,cancel:false};before.itemUse.callbacks.forEach(f=>f(item));assert(!item.cancel,'normal world item use was blocked');
 console.log('PASS: policy, simultaneous visitors, read-only scope, return, cancellation, input ownership, death recovery.');
-let clock=0;const soundCalls=[],mc=api.createPastMusic(()=>clock),listener=new Player('listener');listener.dimension=dims.get(policy.PAST.dimension);listener.playSound=(id,o)=>soundCalls.push([id,o.volume]);
+let clock=0;const soundCalls=[],mc=api.createPastMusic(()=>clock),listener=new Player('listener');listener.dimension=dims.get(policy.PAST.dimension);listener.playSound=(id,o)=>{soundCalls.push([id,o.volume]);assert.equal(o.loopCount,-1);return {id:"loop",stop(){},fade(){}}};
 mc.update(listener);clock=64000;mc.update(listener);assert.equal(soundCalls.length,1,'music restarted when cinema ended');assert.equal(soundCalls[0][1],.8);
-clock=302000;mc.update(listener);assert.equal(soundCalls.length,2,'ambient did not loop');
+clock=302000;mc.update(listener);assert.equal(soundCalls.length,1,'native loop must not restart the musical bed');
 listener.dimension=dims.get('minecraft:overworld');mc.update(listener);assert(!listener.getDynamicProperty('warland:past_music_v1'));
 const cell=solid=>({typeId:solid?'minecraft:stone':'minecraft:air',isAir:!solid,isLiquid:false});
 const flat={getBlock:({y})=>cell(y<64)};
@@ -202,7 +202,7 @@ api.registerPastLobbyTransfer(async(p,mode,valid)=>{assert(valid());lobbyPlays++
 a.setDynamicProperty('warland:past_bridge_seen_v1',true);a.location={...api.PAST_GUIDE.at};system.currentTick+=20;visit();system.currentTick+=20;visit();
 await pump(Promise.resolve().then(async()=>{for(let i=0;i<10;i++){for(const f of timeouts.splice(0))f();await Promise.resolve()}}));
 assert.equal(a.dimension.id,'minecraft:overworld','walking into guide did not return');assert.deepEqual(a.location,lobbyDestination);assert.notDeepEqual(a.location,gateOrigin);assert.equal(lobbyPlays,1);assert.equal(a.mode,'creative');
-assert(!a.getDynamicProperty(api.PAST_WIND.key));assert(!a.getDynamicProperty('warland:past_music_v1'));
+assert(!a.getDynamicProperty(api.PAST_WIND.key));assert(a.getDynamicProperty('warland:past_music_v1'),'music must survive the lobby handoff');
 
 dims.get(policy.PAST.dimension).getBlock=({y})=>cell(y<63);
 await pump(api.startPastFilm(a));let from=a.particles.length;visit();
@@ -232,10 +232,20 @@ introDimension.getBlock=({y})=>cell(y<63);
 a.setDynamicProperty('warland:first_journey_v1','film');
 assert(await pump(api.startPastFilm(a,true)));
 const introStart=runtimeClock;assert(api.pastDebug().film.intro);assert.equal(actors.filter(e=>e.isValid).length,0);
+// Sample just before, at, and after ordinary edits: no tween between shots.
+for(const boundary of [13+23/30,20+19/30]){
+ runtimeClock=introStart+(boundary-.06)*1000;filmTick();
+ runtimeClock=introStart+(boundary-.02)*1000;filmTick();assert(!a.views.at(-1).easeOptions,'camera anticipates a cut');
+ runtimeClock=introStart+(boundary+.01)*1000;filmTick();assert(!a.views.at(-1).easeOptions,'camera flies between shots');
+}
+const cueBegin=a.sounds.length;
 for(const t of [27.49,27.51,27.66,27.76,27.91,27.97]){
  runtimeClock=introStart+t*1000;filmTick();assert.equal(a.mode,'spectator');
 }
 runtimeClock=introStart+28050;filmTick();
+assert(!a.views.at(-1).easeOptions,'cave reveal must not interpolate through the roof');
+assert.equal(a.sounds.slice(cueBegin).filter(s=>s.id==='warland.past.glitch').length,1);
+assert.equal(a.sounds.slice(cueBegin).filter(s=>s.id==='ambient.weather.thunder').length,1);
 assert.equal(a.mode,'adventure');assert.deepEqual(a.location,{...introPolicy.spawn});assert(!a.enabled.get('movement'));
 assert(api.pastDebug().film.revealed.includes(a.name));assert.equal(api.pastDebug().film.presentation,'native');
 runtimeClock=introStart+introPolicy.duration*1000+1;filmTick();

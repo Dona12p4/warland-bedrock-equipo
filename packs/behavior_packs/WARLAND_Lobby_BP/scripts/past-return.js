@@ -28,7 +28,7 @@ export async function returnFromPast(p,mode,canContinue,options={}){
   }
   if(!ready||arrivalDebug().active.length>=ARRIVAL.maxConcurrent)return false;
   const variant=options.variant??selectedArrivalVariant();
-  p.camera.fade({fadeColor:variant==='drama'?{red:0,green:0,blue:0}:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:.1,holdTime:.2,fadeOutTime:.15}});
+  p.camera.fade({fadeColor:variant==='drama'?{red:0,green:0,blue:0}:{red:1,green:.96,blue:.84},fadeTime:{fadeInTime:0,holdTime:.2,fadeOutTime:.15}});
   p.teleport(cfg.spawn,{dimension:d,rotation:{x:0,y:180}});moved=true;p.setGameMode(mode);
   if(!free(p)||p.dimension.id!==d.id||distance(p.location,cfg.spawn)>4)return false;
   if(!startArrival(p,options.reason??'past',variant)){

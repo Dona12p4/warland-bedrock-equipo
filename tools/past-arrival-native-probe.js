@@ -180,7 +180,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    check('lobby light visible '+t,!blocked.length,blocked.slice(0,3));
   }
   check('Past return record cleared after handoff',!p.getDynamicProperty(PAST.returnKey));
-  check('Past ambient stopped before Lobby sequence',!p.getDynamicProperty('warland:past_music_v1')&&!p.getDynamicProperty('warland:past_wind_v1'));
+  check('Past ambient continues through Lobby sequence',!!p.getDynamicProperty('warland:past_music_v1')&&!p.getDynamicProperty('warland:past_wind_v1'));
   await wait(ARRIVAL.ticks+15);
   check('lobby cinematic ends without replay',!arrivalDebug().active.some(s=>s.id===p.id)&&arrivalDebug().pending===0,arrivalDebug());
   check('lobby hands back control',p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera)&&p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));

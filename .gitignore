@@ -18,3 +18,5 @@ catalogo/coverage.json
 catalogo/models/
 # Mixkit permits incorporation in the game, not redistribution with source files.
 packs/resource_packs/WARLAND_Lobby_RP/sounds/arrival/*_mixkit.ogg
+
+packs/resource_packs/WARLAND_UmbralLoading_RP/sounds/warland/past_glitch_mixkit.ogg

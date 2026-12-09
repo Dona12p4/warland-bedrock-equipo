@@ -3,7 +3,7 @@ import {BRIDGE,bridgeVisible,bridgeFrame} from './components/warland_bp/past-enc
 import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {FIRST_JOURNEY,requestFirstJourney} from './components/warland_bp/first-journey.js';
-import {pastDebug,startPastFilm} from './components/warland_bp/past.js';
+import {pastDebug,startPastFilm,pastMusicDebug} from './components/warland_bp/past.js';
 import {PAST} from './components/warland_bp/past-policy.js';
 import {PAST_INTRO,introFrame} from './components/warland_bp/past-intro-policy.js';
 import {PAST_GUIDE,createPastGuide} from './components/warland_bp/past-environment.js';
@@ -23,6 +23,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   q=spawnSimulatedPlayer({dimension:d,...spawn},'Journey Second',GameMode.Survival);
   await until(()=>pastDebug().film?.playing);
   const f=pastDebug().film;
+  const musicId=pastMusicDebug(q)?.soundId;check('Native background handle created once',typeof musicId==='string',pastMusicDebug(q));
   check('both newcomers share complete movie',f.viewers.includes(p.name)&&f.viewers.includes(q.name),f);
   check('no lobby descent before movie',arrivalDebug().active.length===0,arrivalDebug());
   check('movie in old WARLAND',p.dimension.id===PAST.dimension&&q.dimension.id===PAST.dimension);
@@ -50,6 +51,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('real player appears on dry ground',q.getGameMode()===GameMode.Adventure&&Math.hypot(q.location.x-PAST_INTRO.spawn.x,q.location.z-PAST_INTRO.spawn.z)<.05,q.location);
   check('camera still frames player briefly before release',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   await until(()=>q.getDynamicProperty(FIRST_JOURNEY)==='guide',1600);
+  check('Same sound continues from intro to exploration',pastMusicDebug(q)?.soundId===musicId,pastMusicDebug(q));
   check('movie ends in walking ruins',q.dimension.id===PAST.dimension&&q.getGameMode()===GameMode.Adventure);
   check('exit remains dark after introduction',!createPastGuide().emit(q));
   check('walking starts exactly where player was revealed',Math.hypot(q.location.x-PAST_INTRO.spawn.x,q.location.z-PAST_INTRO.spawn.z)<.05&&Math.abs(q.location.y-PAST_INTRO.spawn.y)<.1,q.location);
@@ -64,6 +66,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   await until(()=>pastDebug().film?.bridge,100);
   check('encounter owns camera only after seeing actor',!q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
   await until(()=>q.getDynamicProperty(BRIDGE.key)===true,480);
+  check('Same sound continues through Colossus encounter',pastMusicDebug(q)?.soundId===musicId,pastMusicDebug(q));
   check('encounter returns near approach',Math.hypot(q.location.x-292.5,q.location.z+781.5)<1,q.location);
   check('exit lights after disappearance',createPastGuide().emit(q));
   check('encounter restores first person control',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
@@ -72,12 +75,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('guide starts real lobby arrival',q.dimension.id===d.id&&q.getDynamicProperty(FIRST_JOURNEY)==='complete');
   await until(()=>arrivalDebug().active.find(s=>s.id===q.id)?.elapsed>=64,100);
   const sky=arrivalDebug().active.find(s=>s.id===q.id);
+  check('Same sound survives dimension handoff and descent',sky.continuousMusic&&pastMusicDebug(q)?.soundId===musicId&&pastMusicDebug(q)?.phase==='arrival',pastMusicDebug(q));
   check('two cloud lightning events',sky.bolts===2,sky);
   check('two thunder events',sky.thunder===2,sky);
   check('rotating spiral re-emits',sky.spiralBursts>=5,sky);
   check('Mixkit Reverse accompanies the full descent',sky.sound==='warland.arrival.reverse'&&sky.descentStarted);
   check('body stays hidden until light arrives',sky.visualHidden);
   await until(()=>!arrivalDebug().active.some(s=>s.id===q.id),240);
+  check('Native fade begins only after arrival ends',pastMusicDebug(q)?.phase==='fading'&&pastMusicDebug(q)?.soundId===musicId,pastMusicDebug(q));
+  await wait(105);check('Background stops after four-second fade',pastMusicDebug(q)===null&&!q.getDynamicProperty('warland:past_music_v1'));
   check('survival returned after guide and descent',q.getGameMode()===GameMode.Survival);
   check('controls released at end',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera)&&q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   check('reconnect does not restart completed journey',arrive(q,true)==='keep');

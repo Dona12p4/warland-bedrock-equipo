@@ -5,6 +5,8 @@ import {ARRIVAL,ARRIVAL_TITLE,ARRIVAL_STORM,CINEMATIC_TAG,RESPAWN_TAG,HEART_TAG,
 import {ARRIVAL_AUDIO_KEY,ARRIVAL_AUDIO,ARRIVAL_IMPACT,ARRIVAL_INTRO_PACKET,ARRIVAL_OFF_PACKET,ARRIVAL_SCENE_PACKET,ARRIVAL_SOUNDS,arrivalVariant} from './arrival-audio-policy.js';
 
 const jobs=new Map(),requests=new Map();
+let pastMusic=null;
+export function registerArrivalMusic(handler){pastMusic=handler}
 const permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
 const visualController='wl_arrival_player';
 const revealPlayer=p=>p.playAnimation('animation.warland.arrival.restore',{controller:visualController,blendOutTime:0,stopExpression:'query.any_animation_finished'});
@@ -13,7 +15,7 @@ const audit=(action,p,extra={})=>console.warn('[WARLAND_ARRIVAL] '+JSON.stringif
 export const arrivalActive=p=>jobs.has(p.id)||p.hasTag(CINEMATIC_TAG);
 export const selectedArrivalVariant=()=>arrivalVariant(world.getDynamicProperty(ARRIVAL_AUDIO_KEY));
 export function selectArrivalVariant(value){world.setDynamicProperty(ARRIVAL_AUDIO_KEY,arrivalVariant(value));return selectedArrivalVariant();}
-export const arrivalDebug=()=>({active:[...jobs.values()].map(s=>({id:s.p.id,reason:s.reason,variant:s.variant,elapsed:system.currentTick-s.start,intro:system.currentTick<s.start,emissions:s.emissions,thunder:s.thunder.size,bolts:s.bolts.size,spiralBursts:s.spiralBursts,sound:s.audio.sound,impactPlayed:!!s.impact,descentStarted:!!s.descent,visualHidden:!s.revealed})),pending:requests.size});
+export const arrivalDebug=()=>({active:[...jobs.values()].map(s=>({id:s.p.id,reason:s.reason,variant:s.variant,elapsed:system.currentTick-s.start,intro:system.currentTick<s.start,emissions:s.emissions,thunder:s.thunder.size,bolts:s.bolts.size,spiralBursts:s.spiralBursts,sound:s.audio.sound,continuousMusic:!!s.continuousMusic,impactPlayed:!!s.impact,descentStarted:!!s.descent,visualHidden:!s.revealed})),pending:requests.size});
 
 export function recoverArrival(p){
  // Persisted ownership lets a disconnect, script reload or failed camera call
@@ -33,6 +35,7 @@ function finish(p,reason){
  const s=jobs.get(p.id);if(!s)return;
  jobs.delete(p.id);
  try{recoverArrival(p);}catch(e){audit('recovery_deferred',p,{error:String(e)});}
+ if(s.continuousMusic)pastMusic?.finish(p,reason);
  audit('finished',p,{reason,emissions:s.emissions});
 }
 function emit(s,name,at=s.at){
@@ -55,6 +58,7 @@ export function startArrival(p,reason='preview',variant=selectedArrivalVariant()
  // change skin, add invisibility or change physical scale/game mode.
  p.setDynamicProperty(RECOVERY,JSON.stringify({permissions:saved,cameraOwned:true,visualOwned:true}));jobs.set(p.id,s);p.addTag(CINEMATIC_TAG);
  try{
+  s.continuousMusic=!!pastMusic?.begin(p,reason);
   p.playAnimation('animation.warland.arrival.'+(audio.intro?'hidden_intro':'hidden'),{controller:visualController,blendOutTime:0,stopExpression:'query.any_animation_finished'});
   for(const c of permissions)p.inputPermissions.setPermissionCategory(c,false);
   p.onScreenDisplay.setActionBar('');
@@ -63,7 +67,7 @@ export function startArrival(p,reason='preview',variant=selectedArrivalVariant()
   const frame=arrivalFrame(0,s.at);p.camera.setCamera('minecraft:free',{location:frame.location,facingLocation:frame.facingLocation});
   if(audio.intro)p.onScreenDisplay.setTitle(ARRIVAL_INTRO_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:audio.intro-4,fadeOutDuration:4});
   else {emit(s,'vortex',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});s.scene=true;}
-  p.playSound(audio.sound,{volume:audio.volume,pitch:1});
+  p.playSound(audio.sound,{volume:audio.volume*(s.continuousMusic ? .35 : 1),pitch:1});
   audit('soundtrack',p,{variant,sound:audio.sound,landingTick:audio.intro+ARRIVAL.impact});
   audit('started',p,{reason,variant});return true;
  }catch(e){audit('start_error',p,{error:String(e)});finish(p,'start_error');return false;}
