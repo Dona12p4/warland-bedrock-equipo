@@ -78,7 +78,7 @@
     },
     {
       "name": "El Pasado",
-      "summary": "Candidato 0.8.16: encuentro de espaldas en 275/62/-782, película con su ángulo anterior y repetición completa desde la cueva. Conserva guía 8–15 cada cinco segundos, parkour y TP inmediato con llegada. No instalado; mundo normal conserva 0.8.15.",
+      "summary": "Continuidad 0.8.19 preparada: misma música desde El Pasado hasta el final de la llegada, con desvanecimiento de cuatro segundos. Cortes sin desplazamientos intermedios, cuatro golpes de glitch, trueno de cueva y Coloso en espera respirando con los puños cerrados. Conserva gesto y TP aprobados, guía, partículas y progreso.",
       "patterns": [
         "*past-*",
         "*past_*",
@@ -116,7 +116,7 @@
     },
     {
       "name": "Corazones, muerte y seguro",
-      "summary": "Salud persistente, seguro individual y animación global de corazón. Incluye el período de espectador y la vuelta al punto de reaparición.",
+      "summary": "Salud persistente, seguro individual y animación global de corazón. Sonido ajustado al nivel del tótem vanilla, conservando graves y evitando saturación; volumen de Jugadores y sin atenuación al moverse. Período de espectador y reaparición conservados.",
       "patterns": [
         "*heart-*",
         "*health*",

@@ -1,0 +1,11 @@
+{
+  "license": "https://mixkit.co/license/modal/sfxFree/",
+  "usage": "Incorporado al juego WARLAND. No redistribuir el efecto suelto ni incluirlo con la fuente.",
+  "prepare": "python tools/prepare_past_glitch.py",
+  "licensedSounds": {
+    "sounds/warland/past_glitch_mixkit.ogg": {
+      "title": "Small electric glitch - cuatro pulsos sincronizados",
+      "page": "https://mixkit.co/free-sound-effects/glitch/"
+    }
+  }
+}

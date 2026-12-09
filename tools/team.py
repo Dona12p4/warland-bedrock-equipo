@@ -386,6 +386,8 @@ def _prepare_lab(root=ROOT, *, online=True, archive=None, pointer=None):
     audio_builder=root/'tools/prepare_arrival_audio.py'
     if audio_builder.is_file():
         subprocess.run([sys.executable,str(audio_builder),'--download'],cwd=root,check=True,capture_output=True)
+    glitch_builder=root/'tools/prepare_past_glitch.py'
+    if glitch_builder.is_file():subprocess.run([sys.executable,str(glitch_builder)],cwd=root,check=True,capture_output=True)
     check(root)
     closed()
     if archive is None:

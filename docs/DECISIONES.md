@@ -165,3 +165,8 @@ El Coloso ya usaba yaw180, pero el plano anterior estaba a unos 51 grados del ej
 El usuario ordenó instalar el conjunto. La interrupción de instalación y reapertura de19152 quedan autorizadas para esta entrega; no cambia la orden de mantenerlo encendido después. No controlar Minecraft para una revisión estética.
 
 - Instalación0.7.7 completada con respaldo cerrado y paridad en ambos destinos. Servidor19152 reabierto; no reactivar revisión visual ni detener los estudios19160/19178.
+
+
+## 08/12/2026: continuidad cinematográfica y nivel del corazón
+
+El usuario pide la misma música desde El Pasado hasta acabar la llegada, con salida gradual; suprime saltos involuntarios, incluido el inicio, pero conserva el glitch deliberado. Cuatro golpes cortos de glitch y trueno al aparecer dentro de la cueva. El Coloso espera respirando y con puños cerrados; no se cambia su actuación aprobada. Añade igualar la intensidad del corazón al tótem vanilla. Implementación en docs/CONTINUIDAD-EL-PASADO.md. Trabajo sin controlar el cliente, sin DB abierta ni servidor. Entrega completa 0.8.19, instalación solo con cierre y respaldo.
