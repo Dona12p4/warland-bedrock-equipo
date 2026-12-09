@@ -1,4 +1,4 @@
-import json, subprocess, unittest
+import hashlib, json, subprocess, unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ASSET='packs/resource_packs/WARLAND_UmbralLoading_RP/animations/pasado_coloso.animation.json'
@@ -6,9 +6,10 @@ class PastContinuityTests(unittest.TestCase):
  def test_music_lifecycle(self):
   subprocess.run(['node','tests/past_music_continuity.mjs'],cwd=ROOT,check=True,capture_output=True)
  def test_idle_and_approved_performance(self):
-  old=json.loads(subprocess.check_output(['git','show','483d8c4:'+ASSET],cwd=ROOT))['animations']
   new=json.loads((ROOT/ASSET).read_text(encoding='utf8'))['animations']
-  self.assertEqual(old['animation.warland.pasado.performance_v2'],new['animation.warland.pasado.performance_v2'])
+  # Approved performance from 483d8c4; stable even in a shallow CI checkout.
+  canonical=json.dumps(new['animation.warland.pasado.performance_v2'],sort_keys=True,separators=(',',':')).encode()
+  self.assertEqual(hashlib.sha256(canonical).hexdigest(),'5ddc3b3b5923f2b84fb1287790eabc18e298f5ddf4b80fd2aa3fb68ac999671c')
   b=new['animation.warland.pasado.idle']['bones']
   self.assertGreater(max(v[1] for v in b['torso']['position'].values()),.8)
   self.assertEqual(b['torso']['position']['0.0'],b['torso']['position']['8.0'])
