@@ -78,7 +78,7 @@
     },
     {
       "name": "El Pasado",
-      "summary": "Continuidad 0.8.19 preparada: misma música desde El Pasado hasta el final de la llegada, con desvanecimiento de cuatro segundos. Cortes sin desplazamientos intermedios, cuatro golpes de glitch, trueno de cueva y Coloso en espera respirando con los puños cerrados. Conserva gesto y TP aprobados, guía, partículas y progreso.",
+      "summary": "Continuidad 0.8.19 instalada en WARLAND 3 BETA y Shared: misma música desde El Pasado hasta el final de la llegada, con desvanecimiento de cuatro segundos. Cortes sin desplazamientos intermedios, cuatro golpes de glitch, trueno de cueva y Coloso en espera respirando con los puños cerrados. Conserva gesto y TP aprobados, guía, partículas y progreso.",
       "patterns": [
         "*past-*",
         "*past_*",

@@ -8,7 +8,7 @@
         "lobby",
         "economia"
       ],
-      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.18, Minecraft 26.70; servidor 19152 sin actualizar",
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.19, Minecraft 26.70; servidor 19152 sin actualizar",
       "sections": [
         {
           "title": "Abrir WARLAND",
@@ -115,7 +115,7 @@
         "viento",
         "tormenta"
       ],
-      "status": "Preparado 0.8.19; todavía no instalado. Mundo normal y Shared conservan 0.8.18; servidor 19152 sin actualizar.",
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.19. Servidor 19152 conserva 0.7.8; sin revisión visual/escucha en cliente ni Android en esta ronda.",
       "sections": [
         {
           "title": "Música, cortes y Coloso",
@@ -482,7 +482,8 @@
             "Usa el control de audio Jugadores, como el tótem, y no pierde volumen al moverse durante la animación. La muestra vanilla solo se usó como referencia local."
           ]
         }
-      ]
+      ],
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.19. Servidor 19152 conserva 0.7.8; sin revisión visual/escucha en cliente ni Android en esta ronda."
     },
     {
       "id": "hud",

@@ -1,6 +1,6 @@
 # Continuidad de El Pasado y sonido del corazón
 
-Entrega 0.8.19, sobre la instalación 0.8.18 de Minecraft Windows 26.70. Un solo BP/RP, UUID conservados. No contiene modificaciones de terreno ni reinicios de jugadores.
+Instalado en WARLAND 3 BETA y Shared: entrega 0.8.19, sobre la instalación 0.8.18 de Minecraft Windows 26.70. Un solo BP/RP, UUID conservados. No contiene modificaciones de terreno ni reinicios de jugadores.
 
 La música ambiental conserva un único `SoundInstance` por jugador, con bucle nativo. No se vuelve a iniciar al comenzar el Coloso ni se detiene al cruzar la salida. El controlador de llegada recibe el mismo reproductor y, al terminar, ejecuta un desvanecimiento de cuatro segundos. El viento se retira al salir de las ruinas. Los efectos de mano y TP conservan su archivo y tiempos; los efectos de subida de Reverse/Drama quedan a 35% durante este recorrido para acompañar la música. Las pruebas independientes de esas variantes conservan su volumen anterior.
 
@@ -15,3 +15,5 @@ El corazón mantiene sus tres segundos y refuerzo de graves. Se midió contra `r
 La comprobación nativa del recorrido sigue el identificador del mismo sonido desde la introducción hasta el desvanecimiento. Incluye dos jugadores, desconexión, encuentro, portal, llegada y recuperación del control. Las pruebas automáticas verifican los cuatro golpes, los cortes, el estado de audio y la conservación de la actuación. Esto no equivale a una escucha o revisión visual del cliente ni a una medición de FPS en Android.
 
 Instalar únicamente los paquetes y referencias sobre 0.8.18, con Minecraft cerrado y respaldo verificado. No abrir la DB ni importar un mundo de laboratorio. El servidor 19152 queda fuera de esta entrega; no iniciarlo ni reiniciarlo. Informes de instalación y auditoría en `outputs/past-continuity-0819` de la raíz local.
+
+Instalación terminada con respaldo cerrado: 1.371 archivos de paquete exactos y 23 archivos ajenos a paquetes conservados. Export y auditoría coinciden. Pruebas: 104 de proyecto; BDS 204+93, 204+565+1 y 204+95+1. Main/Pages no integrados. No repetir el instalador ni aplicar deltas históricas.

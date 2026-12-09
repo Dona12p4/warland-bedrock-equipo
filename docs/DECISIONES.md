@@ -170,3 +170,5 @@ El usuario ordenó instalar el conjunto. La interrupción de instalación y reap
 ## 08/12/2026: continuidad cinematográfica y nivel del corazón
 
 El usuario pide la misma música desde El Pasado hasta acabar la llegada, con salida gradual; suprime saltos involuntarios, incluido el inicio, pero conserva el glitch deliberado. Cuatro golpes cortos de glitch y trueno al aparecer dentro de la cueva. El Coloso espera respirando y con puños cerrados; no se cambia su actuación aprobada. Añade igualar la intensidad del corazón al tótem vanilla. Implementación en docs/CONTINUIDAD-EL-PASADO.md. Trabajo sin controlar el cliente, sin DB abierta ni servidor. Entrega completa 0.8.19, instalación solo con cierre y respaldo.
+
+- Instalacion0.8.19 completada con respaldo cerrado:1.371archivos exactos,23no-pack identicos,DB sin abrir,servidor sin tocar. Export y auditoria final coinciden.
