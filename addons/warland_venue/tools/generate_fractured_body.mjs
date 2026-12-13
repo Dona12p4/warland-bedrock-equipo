@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+const root=path.resolve(import.meta.dirname,'..');
+const source=path.resolve(root,'../models_src/meteorito/revisiones/revision_08/estudio.json');
+const text=fs.readFileSync(source,'utf8'),study=JSON.parse(text);
+const shapeText=fs.readFileSync(path.join(root,'src/events/meteor/ShapeData.ts'),'utf8');
+const match=shapeText.match(/= (.*) as const/);if(!match)throw Error('No se reconoce ShapeData');
+const positions=JSON.parse(match[1]).map((p,i)=>({...p,y:p.y+6,index:i+1}));
+const key=p=>`${p.x},${p.y},${p.z}`,keys=new Set(),counts=new Map();
+if(study.cellsMap.length!==281||study.cellsMap.filter(c=>c.core).length!==24)throw Error('R8 debe conservar281celdas y24núcleos');
+const cells=study.cellsMap.map(c=>{
+ if(keys.has(key(c.p)))throw Error('CeldaR8 duplicada');keys.add(key(c.p));
+ if(!['masa','fragmento_1','fragmento_2','fragmento_3'].includes(c.part))throw Error('ParteR8 desconocida');
+ counts.set(c.part,(counts.get(c.part)??0)+1);
+ const source=positions[c.surfaceIndex-1];
+ if(!source||key(source)!==key(c.sourcePosition)||c.core&&c.part!=='masa')throw Error('Material o núcleoR8 inválido');
+ return {p:c.p,part:c.part,core:c.core,sourcePosition:c.sourcePosition};
+});
+if(JSON.stringify([...counts.values()])!==JSON.stringify([270,5,3,3]))throw Error('DistribuciónR8 inesperada');
+const hash=createHash('sha256').update(text).digest('hex');
+const output=`// Generado desde estudio R8 aprobado como dirección. No renumera SurfaceData.\nimport type {Vec} from '../../core/Types.js';\nexport type FracturedPart='masa'|'fragmento_1'|'fragmento_2'|'fragmento_3';\nexport type FracturedCell={p:Vec;part:FracturedPart;core:boolean;sourcePosition:Vec;supportExtension?:boolean};\nexport const FRACTURED_SOURCE_SHA256=${JSON.stringify(hash)};\nexport const FRACTURED_CELLS:readonly FracturedCell[]=${JSON.stringify(cells)};\n`;
+fs.writeFileSync(path.join(root,'src/events/meteor/FracturedBodyData.ts'),output);
+console.log(`FracturedBody: ${cells.length} celdas,24núcleos; fuente ${hash.slice(0,12)}`);

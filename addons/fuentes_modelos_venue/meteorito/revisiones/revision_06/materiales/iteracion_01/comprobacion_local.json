@@ -1,0 +1,28 @@
+{
+  "status": "Primera muestra para render; no validada",
+  "atlas_size": [
+    512,
+    512
+  ],
+  "atlas_alpha_identical_to_r3": true,
+  "model_source_unchanged": true,
+  "textures": {
+    "rock": {
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "colors": 7
+    },
+    "core": {
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "colors": 11
+    }
+  },
+  "writes_scope": "revision_06/materiales"
+}

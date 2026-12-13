@@ -1,0 +1,13 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "shadow_daggers.geo.json": "2ff660d4394b528b8fe866613991801010f980be5caf50f3340e22d39f119bda",
+    "shadow_daggers.animation.json": "f0327f3373a650fc6a9c24303512ec0526da8c7c9e972543863da31487199a99",
+    "shadow_daggers.attachable.json": "d8927925a3c8f1575c08cce6bffc9d561f0e2d35249bc6948a49daca39a9c621",
+    "shadow_daggers.render_controllers.json": "fac3141913fcaac2dd875b004b8a0d69eff33d00b12da2ef37cbfab7698ba0b6",
+    "presentacion.json": "5c9e8b3b4e71e589e63c6b680f02148cac715a3ff31a75a4d7cfa95f60d29e38"
+  },
+  "official_commit": "15701fa9c13923f12662984c32c124327e40e3d3",
+  "status": "Estructura y referencias comprobables automáticamente. Encuadre FP/TP y visibilidad en cliente: No probado."
+}

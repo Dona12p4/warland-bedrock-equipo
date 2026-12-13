@@ -1,0 +1,11 @@
+{
+  "source": "previews/armas/revision_01/fuentes/arco_de_horizonte.png",
+  "source_sha256": "80ece9e40b0ca13cc7b8b59af10ee468c5f0199b2964c79f94ed277a88e032fa",
+  "method": "32px nearest, alfa binario; cuerda y flecha de carga derivadas, paleta de roca intacta",
+  "textures": {
+    "horizon_bow_standby.png": "8b51b1edc480475f66460f999f9be0c316752dcd902b7c70caf8e8b27ef82de7",
+    "horizon_bow_pulling_0.png": "f40a8a6dcec93815544d1b6003bddd1d3366ff4fdcd5598971240000127c3690",
+    "horizon_bow_pulling_1.png": "751e7472fec26589ca81992017546fd6490fc4cdebeb472264206609e1e2d0f3",
+    "horizon_bow_pulling_2.png": "d24c4f6db03fbe12a1ff685b3b2971fdcdeda86e6c3d77958bd65092854fd188"
+  }
+}

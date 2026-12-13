@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.warland_venue.shadow_daggers": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "v.is_enchanted ? material.enchanted : material.default"
+        }
+      ],
+      "textures": [
+        "texture.default",
+        "texture.enchanted"
+      ],
+      "part_visibility": [
+        {
+          "dagger_fp_right": "c.is_first_person"
+        },
+        {
+          "dagger_fp_left": "c.is_first_person && v.venue_daggers_left"
+        },
+        {
+          "dagger_tp_right": "!c.is_first_person"
+        },
+        {
+          "dagger_tp_left": "!c.is_first_person && v.venue_daggers_left"
+        }
+      ]
+    }
+  }
+}

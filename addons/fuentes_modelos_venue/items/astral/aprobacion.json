@@ -1,0 +1,21 @@
+{
+  "approval": "Usuario: Ya estan bien los doa a\u00f1adelo al juego ya",
+  "assets": {
+    "raw_light_ingot": {
+      "source": "previews/progresion_astral/revision_01/iconos_16/raw_light_ingot.png",
+      "sha256": "97e6558c03f3fd949f8f4ca758ee8dd9578ee61bccc515d13de02a4b3204ead5"
+    },
+    "raw_dark_ingot": {
+      "source": "previews/progresion_astral/revision_01/iconos_16/raw_dark_ingot.png",
+      "sha256": "6acd0ca2694f55bf9915c16c7c12a12b2d3689449b8397210be57eddeb645d54"
+    },
+    "light_ingot": {
+      "source": "previews/progresion_astral/revision_04/iconos_16/light_ingot.png",
+      "sha256": "52e54c5e1f57009632394c127e3a7d0aa72e68f037fe35f8fee7df9ca2685e82"
+    },
+    "dark_ingot": {
+      "source": "previews/progresion_astral/revision_04/iconos_16/dark_ingot.png",
+      "sha256": "cc24175ca528859f1702281742a8ba4b309605b532682e3ce81dacf2176a52d8"
+    }
+  }
+}

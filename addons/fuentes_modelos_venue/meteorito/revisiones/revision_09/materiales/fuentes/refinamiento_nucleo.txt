@@ -1,0 +1,1 @@
+Herramienta: imagegen integrada. Fuente de refinamiento: primera propuesta de núcleo. Aumentar moderadamente legibilidad hastaaprox20% de veta, primerosdosrenglones de roca, trama16 lógica, sin bloom ni relieve; conservar griscarbón y acentos turquesa. El generador devuelve raster ampliado; export final16 con cobertura25% y paleta discreta. Hash fuente final en materiales.json.

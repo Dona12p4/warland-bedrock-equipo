@@ -1,0 +1,32 @@
+[
+  {
+    "name": "animation.warland_venue.geode_colossus.idle",
+    "length": 4,
+    "loop": "loop",
+    "sample_rate": 30
+  },
+  {
+    "name": "animation.warland_venue.geode_colossus.walk",
+    "length": 3.2,
+    "loop": "loop",
+    "sample_rate": 30
+  },
+  {
+    "name": "animation.warland_venue.geode_colossus.stomp",
+    "length": 2.6,
+    "loop": "once",
+    "sample_rate": 30
+  },
+  {
+    "name": "animation.warland_venue.geode_colossus.shake",
+    "length": 1.4,
+    "loop": "once",
+    "sample_rate": 30
+  },
+  {
+    "name": "animation.warland_venue.geode_colossus.petrify",
+    "length": 4,
+    "loop": "hold",
+    "sample_rate": 30
+  }
+]

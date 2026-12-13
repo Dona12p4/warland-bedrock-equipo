@@ -1,0 +1,11 @@
+{
+  "base_revision": "revision_01",
+  "method": "Palas y cuerda R1 intactas; máscara de flecha vanilla rotada90°, acentos turquesa en punta/plumas; asta vanilla conservada",
+  "textures": {
+    "horizon_bow_standby.png": "8b51b1edc480475f66460f999f9be0c316752dcd902b7c70caf8e8b27ef82de7",
+    "horizon_bow_pulling_0.png": "2728a05bdc538a428e5e4df6bdc864703790317db185933a3db3f5fb4fbe6586",
+    "horizon_bow_pulling_1.png": "71a93b6b8eb54057b1dbd03420afe3bc1fd004010b7f65f87a59f9591fa9ddda",
+    "horizon_bow_pulling_2.png": "f789f28d6f89c382f606cdf1067eb45652f1a4f751b62b9e3119e5c647fbee07"
+  },
+  "arrow_source_sha256": "28751e79f7d47baff49f60b2a2d178c06a4247acafa62b9a073db296bbe9ac63"
+}

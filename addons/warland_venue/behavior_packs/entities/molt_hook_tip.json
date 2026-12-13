@@ -1,0 +1,82 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_venue:molt_hook_tip",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland_venue:fiber_length": {
+          "type": "float",
+          "range": [
+            -0.001,
+            45.001
+          ],
+          "default": 0.001,
+          "client_sync": true
+        },
+        "warland_venue:fiber_pitch": {
+          "type": "float",
+          "range": [
+            -90.001,
+            90.001
+          ],
+          "default": 0.001,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:collision_box": {
+        "width": 0,
+        "height": 0
+      },
+      "minecraft:type_family": {
+        "family": [
+          "warland_venue_visual"
+        ]
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "all",
+            "deals_damage": false
+          }
+        ]
+      },
+      "minecraft:timer": {
+        "looping": false,
+        "time": 6,
+        "time_down_event": {
+          "event": "warland_venue:retract",
+          "target": "self"
+        }
+      }
+    },
+    "component_groups": {
+      "warland_venue:retired": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "warland_venue:retract": {
+        "add": {
+          "component_groups": [
+            "warland_venue:retired"
+          ]
+        }
+      }
+    }
+  }
+}

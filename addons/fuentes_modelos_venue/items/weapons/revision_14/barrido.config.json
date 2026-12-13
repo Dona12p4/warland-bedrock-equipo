@@ -1,0 +1,36 @@
+{
+  "cooldown_category": "warland_venue:void_scythe_attack",
+  "phases": {
+    "prepare": 0.28,
+    "sweep": 0.27,
+    "recover": 0.45
+  },
+  "fp": {
+    "prepare_yaw": -32,
+    "sweep_yaw": 58,
+    "prepare_position": [
+      -2.5,
+      0.6,
+      -1.2
+    ],
+    "sweep_position": [
+      3.5,
+      -0.35,
+      1.6
+    ]
+  },
+  "tp": {
+    "prepare_yaw": -20,
+    "sweep_yaw": 40,
+    "prepare_position": [
+      0,
+      0,
+      0
+    ],
+    "sweep_position": [
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "dagas.bbmodel": "d3e6fbeec336cf8f901e75ef15bc641a37f7e78a54aafe6ab3baf8d0b2b1732c",
+    "presentacion.json": "b3a95c18b51eaddfaa974e6f13d6bc6996b71e0db9b0ef00ba7f587402cbc09d",
+    "operaciones_mcp.json": "0f675acaa96ba641602967639070e016b014fcb842c26bd024726e783ab6913b",
+    "blockbench.geo.json": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+    "blockbench.animation.json": "872e6cf57fe47590effcf68a7b6530d314f892c0dcb05fccda7a456f01efea1a",
+    "shadow_daggers.geo.json": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+    "shadow_daggers.animation.json": "974eed9a529f59cedebdc55a214098b65158ab824e676821e7644ee2612f0b98",
+    "shadow_daggers.attachable.json": "dc5d7e4167173e90cda345f563f260a5fc9702ec74003923ffbb2dff84af2edb",
+    "shadow_daggers.render_controllers.json": "185aca66b44047ebaf2eb0139c5bcc980aec175669da7e921d810216a83d1437",
+    "fidelidad_r4.json": "9d9181e1c390cd919c4e505bbbddf26459c9f72de5ec54a87e25108e05666e40",
+    "preservacion_r7.json": "529c179401492251c1efedab5ba614cc65c91c4697702a77f4a35e1fe9d4d43f"
+  },
+  "source_approval": "Forma R4 y visibilidad R7 aceptadas. R8 ajusta tamaño y centro de agarre TP según vídeo Arma.",
+  "method": "MCP edit sobre copia R7: 6 canales de pose/escala; export_geometry idéntica byte a byte. Formatos de recursos conservados.",
+  "triangles_visible_upper_bound": 672,
+  "status": "Por validar: tamaño FP/TP y agarre del mango dentro de la mano."
+}

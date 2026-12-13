@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import path from 'node:path';import {pathToFileURL} from 'node:url';
+import {FORGE_OFFERS,FORGE_ICONS} from '../src/config/ForgeCatalog.js';
+const parent=path.resolve(import.meta.dirname,'..'),root=path.basename(parent)==='.test'?path.dirname(parent):parent;
+const art=await import(pathToFileURL(path.resolve(root,'../models_src/herrero/revision_05/integracion.mjs')));
+const runtime=await import(pathToFileURL(path.join(root,'tools/herrero_assets.mjs')));
+test('Forja: iconos del catálogo existen; interacción solo altera BP del herrero, sin cambiar arte o formato',()=>{
+ for(const offer of FORGE_OFFERS)assert.ok(fs.existsSync(path.join(root,'resource_packs',FORGE_ICONS[offer]+'.png')));
+ const previous=art.smithResources(),current=runtime.smithResources();
+ const file='behavior_packs/entities/smith_preview_npc.json';
+ for(const key of Object.keys(previous))if(key!==file)assert.deepEqual(current[key],previous[key],key);
+ assert.equal(current[file].format_version,previous[file].format_version);
+ const npc=current[file]['minecraft:entity'];assert.equal(npc.description.identifier,'warland_venue:smith_preview_npc');
+ const interaction=npc.components['minecraft:interact'].interactions[0];
+ assert.equal(interaction.use_item,false);assert.equal(interaction.hurt_item,0);
+ assert.ok(npc.events[interaction.on_interact.event]);assert.ok(npc.components['minecraft:collision_box'].width>0);
+ assert.deepEqual(npc.components['minecraft:physics'],previous[file]['minecraft:entity'].components['minecraft:physics']);
+ assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,file),'utf8')),current[file]);
+});

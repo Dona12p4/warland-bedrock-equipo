@@ -1,0 +1,26 @@
+{
+  "revision": "09",
+  "status": "Integración aprobada; aspecto en Bedrock por validar",
+  "tile_size": 16,
+  "atlas_size": 512,
+  "method": "Fuentes imagegen; export cobertura25% para vetas, paleta discreta, sprite nearest y alfa128. Atlas periódico1px/texel con máscara R6.",
+  "files": {
+    "rock.png": "90051def43257b67a2b46ad7d9f17576871a435e2b062c3c55cc57086b3a0dfb",
+    "core.png": "f11649e3ecd4d5843683a0c12a1ab88e1d29bf3f660055ed2d52c4bd3ef7ee33",
+    "fragment.png": "e02c0e73b1e4f633781db85c04dbed2e44137200ab9e4d9c582b4bcd1b74fb7c",
+    "meteorito_astral.png": "0d4316c0f8017f105bac7879fdd2c6178d4653f26ff548d958ec5ecb64e8f65d",
+    "meteorito_corteza.png": "9492cb0f1bc30391794adfc2981c980e3cd5efc1d248f8ba4be6d4bf68ea6e00"
+  },
+  "sources": {
+    "corteza.png": "2a65aa651a02bbc9e348dd328ea012bbbaf390f00b1744580a1f51c25d6000a5",
+    "nucleo.png": "1bf29c47750e09baf9520025d5fd25abbc972bd5a515cf54bf55669e5a35dcce",
+    "fragmento.png": "bfff788be7d53e44681a8ec51fc6dd9d93c94206f350a610b32d83aee0fb7bad"
+  },
+  "fragment_crop": {
+    "x0": 439,
+    "y0": 136,
+    "x1": 1106,
+    "y1": 889,
+    "side": 754
+  }
+}

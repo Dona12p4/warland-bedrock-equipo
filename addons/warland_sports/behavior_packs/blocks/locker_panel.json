@@ -1,0 +1,159 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:locker_panel",
+      "states": {
+        "warland:door": [
+          "legacy",
+          "lower_east",
+          "upper_east",
+          "lower_west",
+          "upper_west",
+          "open_east",
+          "open_west"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_locker_panel",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:custom_components": [
+        "warland:locker_door"
+      ]
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:door') == 'lower_east'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_locker_plain",
+              "render_method": "opaque"
+            },
+            "east": {
+              "texture": "warland_locker_lower",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:door') == 'upper_east'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_locker_plain",
+              "render_method": "opaque"
+            },
+            "east": {
+              "texture": "warland_locker_upper",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:door') == 'lower_west'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_locker_plain",
+              "render_method": "opaque"
+            },
+            "west": {
+              "texture": "warland_locker_lower",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:door') == 'upper_west'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_locker_plain",
+              "render_method": "opaque"
+            },
+            "west": {
+              "texture": "warland_locker_upper",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:door') == 'open_east'",
+        "components": {
+          "minecraft:geometry": "geometry.warland.locker_open",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_locker_interior",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:light_dampening": 0,
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:door') == 'open_west'",
+        "components": {
+          "minecraft:geometry": "geometry.warland.locker_open",
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_locker_interior",
+              "render_method": "opaque"
+            }
+          },
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:light_dampening": 0,
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.warland_venue.shadow_daggers_pair",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "dagger_right",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "binding": "q.item_slot_to_bone_name('main_hand')",
+          "texture_meshes": [
+            {
+              "texture": "default",
+              "local_pivot": [
+                3.75,
+                0,
+                3.75
+              ],
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -135,
+                90
+              ],
+              "use_pixel_depth": false
+            }
+          ]
+        },
+        {
+          "name": "dagger_left_fp",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "binding": "q.item_slot_to_bone_name('main_hand')",
+          "texture_meshes": [
+            {
+              "texture": "default",
+              "local_pivot": [
+                3.75,
+                0,
+                3.75
+              ],
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -45,
+                90
+              ],
+              "use_pixel_depth": false
+            }
+          ]
+        },
+        {
+          "name": "dagger_left_tp",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "binding": "q.item_slot_to_bone_name('off_hand')",
+          "texture_meshes": [
+            {
+              "texture": "default",
+              "local_pivot": [
+                3.75,
+                0,
+                3.75
+              ],
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                -45,
+                90
+              ],
+              "use_pixel_depth": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

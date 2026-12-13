@@ -1,0 +1,19 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland_venue.geode_colossus": {
+      "geometry": "Geometry.default",
+      "textures": [
+        "Texture.default"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "crystal_*": "q.property('warland_venue:pose') == 7 && q.life_time - v.mortar_start < 1.52 ? Material.charged : Material.default"
+        }
+      ]
+    }
+  }
+}

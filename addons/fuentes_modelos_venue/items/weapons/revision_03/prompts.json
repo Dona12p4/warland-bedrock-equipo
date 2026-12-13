@@ -1,0 +1,10 @@
+{
+  "tool": "imagegen integrado",
+  "mode": "edit",
+  "transparent_background": true,
+  "references": [
+    "revision_02/astral_spear_entity_preview.png",
+    "previews/armas/revision_01/fuentes/lanza_astral.png"
+  ],
+  "instruction": "Conservar orientación entidad arriba-izquierda y proporción larga vanilla; recuperar hoja turquesa facetada, filo cian claro, engaste cian sobre metal oscuro y remate turquesa del diseño R1. Pixel art en cuadrícula lógica32, sin halo, partículas ni texto. Exportación técnica posterior32 y alfa binaria."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "giro_mango": -80,
+    "rotation": [
+      -174.98,
+      75.1,
+      64.18
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "fino80"
+  },
+  {
+    "giro_mango": -82,
+    "rotation": [
+      -167.62,
+      74.8,
+      71.8
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "fino82"
+  },
+  {
+    "giro_mango": -84,
+    "rotation": [
+      -160.67,
+      74.25,
+      79.02
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "fino84"
+  }
+]

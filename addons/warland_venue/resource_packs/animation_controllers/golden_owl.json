@@ -1,0 +1,239 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.golden_owl": {
+      "initial_state": "reposo",
+      "states": {
+        "reposo": {
+          "blend_transition": 0.16,
+          "animations": [
+            "reposo"
+          ],
+          "transitions": [
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "despegue": {
+          "blend_transition": 0.16,
+          "animations": [
+            "despegue"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "planeo": {
+          "blend_transition": 0.16,
+          "animations": [
+            "planeo"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "aterrizaje": {
+          "blend_transition": 0.16,
+          "animations": [
+            "aterrizaje"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "vortice": {
+          "blend_transition": 0.16,
+          "animations": [
+            "vortice"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "picado": {
+          "blend_transition": 0.16,
+          "animations": [
+            "picado"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "andanada": {
+          "blend_transition": 0.16,
+          "animations": [
+            "andanada"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "estatua": {
+          "blend_transition": 0,
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

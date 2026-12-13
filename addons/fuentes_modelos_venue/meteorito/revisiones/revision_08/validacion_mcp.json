@@ -1,0 +1,147 @@
+{
+  "scope": "Validación estructural de .bbmodel, no validación Bedrock",
+  "models": [
+    {
+      "file": "cuerpo_fracturado.bbmodel",
+      "revision": "32c389fa36024868",
+      "format": "bedrock",
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "passed": true
+      },
+      "gates": [
+        {
+          "id": "outliner",
+          "label": "Outliner references resolve and UUIDs are unique",
+          "severity": "error",
+          "ran": true,
+          "violations": []
+        },
+        {
+          "id": "unlisted_nodes",
+          "label": "Every group and element is placed in the outliner",
+          "severity": "warning",
+          "ran": true,
+          "violations": []
+        },
+        {
+          "id": "degenerate",
+          "label": "No sliver or inverted cubes",
+          "severity": "warning",
+          "ran": true,
+          "violations": []
+        },
+        {
+          "id": "interpenetration",
+          "label": "Parts of different groups do not pass through each other",
+          "severity": "warning",
+          "ran": true,
+          "violations": []
+        }
+      ],
+      "self_test": [
+        {
+          "gate": "outliner",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "(outliner): added a reference to a node that does not exist"
+        },
+        {
+          "gate": "unlisted_nodes",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "rock_-2_0_-4: removed it from the outliner"
+        },
+        {
+          "gate": "degenerate",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "rock_-2_0_-4: made it 0.05 units thick"
+        },
+        {
+          "gate": "interpenetration",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "rock_0_0_-6: moved it inside rock_-2_0_-4"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "file": "cuerpo_pendiente.bbmodel",
+      "revision": "f821d5775a834a19",
+      "format": "bedrock",
+      "summary": {
+        "errors": 0,
+        "warnings": 0,
+        "passed": true
+      },
+      "gates": [
+        {
+          "id": "outliner",
+          "label": "Outliner references resolve and UUIDs are unique",
+          "severity": "error",
+          "ran": true,
+          "violations": []
+        },
+        {
+          "id": "unlisted_nodes",
+          "label": "Every group and element is placed in the outliner",
+          "severity": "warning",
+          "ran": true,
+          "violations": []
+        },
+        {
+          "id": "degenerate",
+          "label": "No sliver or inverted cubes",
+          "severity": "warning",
+          "ran": true,
+          "violations": []
+        },
+        {
+          "id": "interpenetration",
+          "label": "Parts of different groups do not pass through each other",
+          "severity": "warning",
+          "ran": true,
+          "violations": []
+        }
+      ],
+      "self_test": [
+        {
+          "gate": "outliner",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "(outliner): added a reference to a node that does not exist"
+        },
+        {
+          "gate": "unlisted_nodes",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "rock_-2_0_-4: removed it from the outliner"
+        },
+        {
+          "gate": "degenerate",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "rock_-2_0_-4: made it 0.05 units thick"
+        },
+        {
+          "gate": "interpenetration",
+          "discriminates": true,
+          "clean_violations": 0,
+          "injected_violations": 1,
+          "injected": "rock_0_0_-6: moved it inside rock_-2_0_-4"
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

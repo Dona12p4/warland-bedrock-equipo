@@ -1,0 +1,45 @@
+{
+  "base": "../../../../../addon/behavior_packs/scripts/events/meteor/AdaptiveCraterPlan.js",
+  "baseSha256": "68c8d44ffe3252f3b98b157eeb4f673b7d3d1f03a21abfe2c871ab1b4b4a42ec",
+  "bridgeSha256": "ecdcef571c75e64df11ea7d043ceafb7cce3e83d11c306e4c8a17095fdaec1ce",
+  "edits": [
+    [
+      "export function adaptiveCraterPlan(slot, samples, environmentHint, rounded = false, fullBody = false) {",
+      "export function adaptiveCraterPlan(slot, samples, environmentHint, rounded = false, fullBody = false, bodyFactory) {"
+    ],
+    [
+      "const body = rounded ? roundedBodyPlan(slot, virtual, environmentHint, craterSurveyCells(), fullBody) : surfaceBodyPlan(slot, virtual, environmentHint, craterSurveyCells());",
+      "const body = bodyFactory ? bodyFactory(slot, virtual, environmentHint) : rounded ? roundedBodyPlan(slot, virtual, environmentHint, craterSurveyCells(), fullBody) : surfaceBodyPlan(slot, virtual, environmentHint, craterSurveyCells());"
+    ]
+  ],
+  "imports": [
+    {
+      "before": "../../config/Constants.js",
+      "after": "../../../../../addon/behavior_packs/scripts/config/Constants.js"
+    },
+    {
+      "before": "../../core/Types.js",
+      "after": "../../../../../addon/behavior_packs/scripts/core/Types.js"
+    },
+    {
+      "before": "../../core/Fluids.js",
+      "after": "../../../../../addon/behavior_packs/scripts/core/Fluids.js"
+    },
+    {
+      "before": "./CraterSurvey.js",
+      "after": "../../../../../addon/behavior_packs/scripts/events/meteor/CraterSurvey.js"
+    },
+    {
+      "before": "./SurfaceBodyPlan.js",
+      "after": "../../../../../addon/behavior_packs/scripts/events/meteor/SurfaceBodyPlan.js"
+    },
+    {
+      "before": "./RoundedBodyPlan.js",
+      "after": "../../../../../addon/behavior_packs/scripts/events/meteor/RoundedBodyPlan.js"
+    },
+    {
+      "before": "./TerrainPlan.js",
+      "after": "../../../../../addon/behavior_packs/scripts/events/meteor/TerrainPlan.js"
+    }
+  ]
+}

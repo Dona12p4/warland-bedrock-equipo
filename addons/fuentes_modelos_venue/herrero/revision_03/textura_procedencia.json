@@ -1,0 +1,38 @@
+{
+  "source": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/entity/villager/smith.png",
+  "native_sha256": "e8589e668345ea6a732f485ffd6861a0bbf1475a2ee4c086c2a12f519189047f",
+  "atlas_sha256": "fc731a9c1d0a0fc336d84ef5de8d7095e1acfa99f443a2b4bc1f186fb8b6c023",
+  "regions": {
+    "face": [
+      8,
+      8,
+      16,
+      18
+    ],
+    "skin": [
+      48,
+      26,
+      52,
+      30
+    ],
+    "apron": [
+      6,
+      44,
+      14,
+      60
+    ],
+    "trousers": [
+      4,
+      26,
+      8,
+      34
+    ],
+    "boots": [
+      4,
+      30,
+      8,
+      34
+    ]
+  },
+  "density": "UV conservadas; texeles nativos sin suavizado; detalles astrales R1 conservados"
+}

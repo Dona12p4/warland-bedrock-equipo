@@ -1,0 +1,237 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.geode_colossus": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "shake": {
+          "animations": [
+            "shake"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "stomp": {
+          "animations": [
+            "stomp"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "petrify": {
+          "animations": [
+            "petrify"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "desplome": {
+          "animations": [
+            "desplome"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "desplome_espejo": {
+          "animations": [
+            "desplome_espejo"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "mortero": {
+          "animations": [
+            "mortero"
+          ],
+          "on_entry": [
+            "v.mortar_start = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

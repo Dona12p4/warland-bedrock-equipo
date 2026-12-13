@@ -1,0 +1,35 @@
+{
+  "cooldown_category": "warland_venue:void_scythe_attack",
+  "phases": {
+    "prepare": 0.3,
+    "sweep": 0.3,
+    "recover": 0.4
+  },
+  "sweep_degrees": 180,
+  "fp": {
+    "prepare_position": [
+      -2,
+      -1,
+      1
+    ],
+    "sweep_position": [
+      5,
+      -1,
+      1
+    ]
+  },
+  "tp": {
+    "prepare_position": [
+      0,
+      0,
+      0
+    ],
+    "sweep_position": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sampling_steps": 120,
+  "interpolation": "catmullrom"
+}

@@ -1,0 +1,10 @@
+{
+  "source": "guadana.bbmodel",
+  "method": "Blockbench MCP: create/edit, export_bedrock_geometry, export_bedrock_animation. Coordenadas X y rotaciones X/Y convertidas por codec.",
+  "files": {
+    "guadana.bbmodel": "a42f77508db3b52661b6048ab656d6751a9723498fe4a9822594133cd45b9305",
+    "void_scythe.geo.json": "0e74866f1e178941334f333a3d357ac0e34cfb8c256483f800a48bc67c564869",
+    "void_scythe.animation.json": "b58a9bcb40287440d2d7a937612d5c4f81425d66bb5d8ecff59c60f27251594d"
+  },
+  "bounds_contract": "El generador aplica visible_box del bbmodel sobre los bounds automáticos del exportador MCP, para cubrir ambas poses."
+}

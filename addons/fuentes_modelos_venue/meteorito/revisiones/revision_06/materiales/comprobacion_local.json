@@ -1,0 +1,37 @@
+{
+  "status": "Tercera muestra para render; no validada",
+  "atlas_size": [
+    512,
+    512
+  ],
+  "atlas_alpha_identical_to_r3": true,
+  "model_source_unchanged": true,
+  "unchanged_from_iteration02": [
+    "rock.png",
+    "core.png",
+    "meteorito_astral_emissive.png",
+    "meteorito_astral_mer.png"
+  ],
+  "main_atlas_pixels_changed_from_iteration02": 39040,
+  "main_atlas_total_pixels": 124416,
+  "textures": {
+    "rock": {
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "colors": 7
+    },
+    "core": {
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "colors": 13
+    }
+  },
+  "writes_scope": "revision_06/materiales",
+  "previous_iteration_preserved": "iteracion_02"
+}

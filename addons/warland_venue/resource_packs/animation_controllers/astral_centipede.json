@@ -1,0 +1,234 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.astral_centipede": {
+      "initial_state": "reposo",
+      "states": {
+        "reposo": {
+          "animations": [
+            "reposo"
+          ],
+          "transitions": [
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "marcha": {
+          "animations": [
+            "marcha"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "sacudida": {
+          "animations": [
+            "sacudida"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "ataque": {
+          "animations": [
+            "ataque"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "enterrarse": {
+          "animations": [
+            "enterrarse"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "alerta": {
+          "animations": [
+            "alerta"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "latigazo": {
+          "animations": [
+            "latigazo"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "emboscada": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "emboscada": {
+          "animations": [
+            "emboscada"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "sacudida": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "ataque": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "enterrarse": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "alerta": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "latigazo": "q.property('warland_venue:pose') == 6"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

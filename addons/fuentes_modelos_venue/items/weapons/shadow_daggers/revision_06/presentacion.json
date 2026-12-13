@@ -1,0 +1,235 @@
+{
+  "revision": "R6",
+  "status": "Corrección de visibilidad; cliente Por validar",
+  "source": "../revision_04/dagas_propuesta.bbmodel",
+  "grip_pivot_bb": [
+    0,
+    24,
+    0
+  ],
+  "grip_rotation_bb": [
+    -125,
+    0,
+    0
+  ],
+  "poses_bb": {
+    "first_person": {
+      "daggers_fp_pose": {
+        "rotation": [
+          -22.038153,
+          54.2413,
+          -59.244248
+        ],
+        "position": [
+          -0.66,
+          2.19,
+          0.86
+        ],
+        "scale": 1
+      },
+      "dagger_fp_right": {
+        "rotation": [
+          15.069291,
+          -0.0,
+          15.619392
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0.8
+      },
+      "dagger_fp_left": {
+        "rotation": [
+          15.069291,
+          -0.0,
+          -15.619392
+        ],
+        "position": [
+          -10.5,
+          0,
+          0
+        ],
+        "scale": 0.8
+      },
+      "dagger_tp_right": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_tp_left": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      }
+    },
+    "third_person": {
+      "daggers_fp_pose": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_fp_right": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_fp_left": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_tp_right": {
+        "rotation": [
+          90.0,
+          45.0,
+          90.0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      },
+      "dagger_tp_left": {
+        "rotation": [
+          90.0,
+          -27.0,
+          -90.0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 1
+      }
+    }
+  },
+  "study": {
+    "native_fp_euler_bb": [
+      -95,
+      45,
+      115
+    ],
+    "common_frame_bb": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "target_fp_right": [
+      [
+        -0.9630714939260058,
+        0.2599870009749187,
+        -0.07000040650738365
+      ],
+      [
+        0.2692457940008188,
+        0.9299535034872093,
+        -0.2503860694302569
+      ],
+      [
+        0.0,
+        -0.2599870009749187,
+        -0.9656121163925335
+      ]
+    ],
+    "target_fp_left": [
+      [
+        -0.9630714939260058,
+        -0.2599870009749187,
+        0.07000040650738365
+      ],
+      [
+        -0.2692457940008188,
+        0.9299535034872093,
+        -0.2503860694302569
+      ],
+      [
+        0.0,
+        -0.2599870009749187,
+        -0.9656121163925335
+      ]
+    ],
+    "left_screen_offset_bb": [
+      10.5,
+      0,
+      0
+    ],
+    "native_tp_right_bb": [
+      18,
+      0,
+      0
+    ],
+    "native_tp_left_bb": [
+      0,
+      0,
+      0
+    ],
+    "limitation": "Cámara ortográfica y padre nativo aproximados. No sustituye prueba de cliente."
+  },
+  "shape": "28 cubos R4 por daga; 4 copias de cámara, 56 cubos visibles con offhand vacío; PNG y UV sin cambios",
+  "previous_source": "../revision_05/dagas.bbmodel",
+  "hold_scales": {
+    "daggers_fp_pose": "v.venue_daggers_fp ? 1 : 0",
+    "dagger_fp_right": 0.8,
+    "dagger_fp_left": "v.venue_daggers_left ? 0.8 : 0",
+    "dagger_tp_right": "v.venue_daggers_fp ? 0 : 1",
+    "dagger_tp_left": "!v.venue_daggers_fp && v.venue_daggers_left ? 1 : 0"
+  },
+  "visibility_method": "Un clip hold siempre activo; escala heredada para FP y escala directa para TP. Sin part_visibility."
+}

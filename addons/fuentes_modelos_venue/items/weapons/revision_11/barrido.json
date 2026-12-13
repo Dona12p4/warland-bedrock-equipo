@@ -1,0 +1,122 @@
+[
+  {
+    "giro_mango": -90,
+    "rotation": [
+      -143.43,
+      71.41,
+      97.04
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "menos90"
+  },
+  {
+    "giro_mango": -75,
+    "rotation": [
+      166.43,
+      74.73,
+      44.94
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "menos75"
+  },
+  {
+    "giro_mango": -60,
+    "rotation": [
+      129.61,
+      66.32,
+      6.15
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "menos60"
+  },
+  {
+    "giro_mango": 60,
+    "rotation": [
+      111.86,
+      -46.54,
+      -47.24
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "mas60"
+  },
+  {
+    "giro_mango": 75,
+    "rotation": [
+      120.85,
+      -60.04,
+      -58.37
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "mas75"
+  },
+  {
+    "giro_mango": 90,
+    "rotation": [
+      143.43,
+      -71.41,
+      -82.96
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "mas90"
+  }
+]

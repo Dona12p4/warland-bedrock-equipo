@@ -1,0 +1,90 @@
+{
+  "scope": "Comprobación automática de propuesta; no validación en cliente",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "embedded_png_identical_to_r1": true,
+  "cubes_pair": 56,
+  "cubes_per_dagger": 28,
+  "faces_checked_opaque": 336,
+  "triangles_pair_approx": 672,
+  "uv_rectangles": [
+    [
+      4,
+      24,
+      7,
+      25
+    ],
+    [
+      4,
+      24,
+      7,
+      27
+    ],
+    [
+      6,
+      21,
+      9,
+      22
+    ],
+    [
+      8,
+      18,
+      10,
+      19
+    ],
+    [
+      10,
+      18,
+      14,
+      21
+    ],
+    [
+      11,
+      20,
+      14,
+      21
+    ],
+    [
+      13,
+      13,
+      18,
+      18
+    ],
+    [
+      18,
+      9,
+      23,
+      14
+    ],
+    [
+      18,
+      11,
+      21,
+      14
+    ],
+    [
+      21,
+      4,
+      23,
+      6
+    ],
+    [
+      21,
+      6,
+      24,
+      7
+    ],
+    [
+      22,
+      5,
+      26,
+      9
+    ],
+    [
+      26,
+      4,
+      28,
+      6
+    ]
+  ],
+  "status_game": "No probado; no integrado"
+}

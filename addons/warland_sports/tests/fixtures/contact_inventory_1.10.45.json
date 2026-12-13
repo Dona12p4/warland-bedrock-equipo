@@ -1,0 +1,791 @@
+{
+  "base_version": "1.10.45",
+  "purpose": "Inventario literal previo, no catálogo compartido ni propuesta de igualar tolerancias",
+  "files": {
+    "src/ultimate/DiscPlayerContact.ts": {
+      "sha256": "1fed6bc98c20e4241651e655ef760b83cd40501d38345f905238701bb0a6ec41",
+      "literals": [
+        {
+          "line": 5,
+          "kind": "string",
+          "exact": "\"catch\""
+        },
+        {
+          "line": 6,
+          "kind": "string",
+          "exact": "\"block\""
+        },
+        {
+          "line": 7,
+          "kind": "string",
+          "exact": "\"catch\""
+        },
+        {
+          "line": 19,
+          "kind": "number",
+          "exact": "2"
+        },
+        {
+          "line": 20,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 20,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 21,
+          "kind": "number",
+          "exact": "1e-9"
+        },
+        {
+          "line": 21,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 23,
+          "kind": "number",
+          "exact": "4"
+        },
+        {
+          "line": 24,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 26,
+          "kind": "number",
+          "exact": "2"
+        },
+        {
+          "line": 27,
+          "kind": "number",
+          "exact": "2"
+        },
+        {
+          "line": 29,
+          "kind": "number",
+          "exact": "0.2"
+        },
+        {
+          "line": 29,
+          "kind": "number",
+          "exact": "2.15"
+        },
+        {
+          "line": 30,
+          "kind": "number",
+          "exact": "1e-9"
+        },
+        {
+          "line": 36,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 36,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 36,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 46,
+          "kind": "number",
+          "exact": "20"
+        },
+        {
+          "line": 47,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 52,
+          "kind": "number",
+          "exact": "8"
+        },
+        {
+          "line": 53,
+          "kind": "number",
+          "exact": "3.2"
+        },
+        {
+          "line": 55,
+          "kind": "number",
+          "exact": "0.8"
+        },
+        {
+          "line": 55,
+          "kind": "number",
+          "exact": "1.25"
+        },
+        {
+          "line": 57,
+          "kind": "string",
+          "exact": "\"block\""
+        },
+        {
+          "line": 57,
+          "kind": "string",
+          "exact": "\"catch\""
+        },
+        {
+          "line": 58,
+          "kind": "number",
+          "exact": "1e-7"
+        },
+        {
+          "line": 58,
+          "kind": "number",
+          "exact": "1e-7"
+        },
+        {
+          "line": 58,
+          "kind": "string",
+          "exact": "\"block\""
+        },
+        {
+          "line": 58,
+          "kind": "string",
+          "exact": "\"block\""
+        },
+        {
+          "line": 60,
+          "kind": "string",
+          "exact": "\"block\""
+        }
+      ]
+    },
+    "src/soccer/SoccerFootContact.ts": {
+      "sha256": "f935c7e919e63f3d5efa3d13721dc18b81c7678195cffb76b4a11d5966aeaccf",
+      "literals": [
+        {
+          "line": 15,
+          "kind": "number",
+          "exact": "0.18"
+        },
+        {
+          "line": 18,
+          "kind": "number",
+          "exact": "0.18"
+        },
+        {
+          "line": 22,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 24,
+          "kind": "number",
+          "exact": "0.0001"
+        },
+        {
+          "line": 24,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 24,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 24,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 28,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 28,
+          "kind": "number",
+          "exact": "0.65"
+        },
+        {
+          "line": 28,
+          "kind": "number",
+          "exact": "0.6"
+        },
+        {
+          "line": 29,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 29,
+          "kind": "number",
+          "exact": "0.01"
+        },
+        {
+          "line": 29,
+          "kind": "number",
+          "exact": "0.99"
+        },
+        {
+          "line": 32,
+          "kind": "string",
+          "exact": "\"dummy\""
+        },
+        {
+          "line": 34,
+          "kind": "number",
+          "exact": "5"
+        },
+        {
+          "line": 35,
+          "kind": "string",
+          "exact": "\"§ePrueba con dummy: balón detenido para recogerlo.\""
+        },
+        {
+          "line": 46,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 46,
+          "kind": "number",
+          "exact": "3"
+        },
+        {
+          "line": 46,
+          "kind": "number",
+          "exact": "0.85"
+        },
+        {
+          "line": 46,
+          "kind": "number",
+          "exact": "0.3"
+        },
+        {
+          "line": 47,
+          "kind": "number",
+          "exact": "0.85"
+        },
+        {
+          "line": 47,
+          "kind": "number",
+          "exact": "0.85"
+        },
+        {
+          "line": 48,
+          "kind": "number",
+          "exact": "0.3"
+        },
+        {
+          "line": 49,
+          "kind": "number",
+          "exact": "2"
+        },
+        {
+          "line": 49,
+          "kind": "number",
+          "exact": "0.3"
+        },
+        {
+          "line": 49,
+          "kind": "number",
+          "exact": "2"
+        },
+        {
+          "line": 54,
+          "kind": "number",
+          "exact": "0.85"
+        },
+        {
+          "line": 54,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 54,
+          "kind": "number",
+          "exact": "0.85"
+        },
+        {
+          "line": 56,
+          "kind": "number",
+          "exact": "5"
+        },
+        {
+          "line": 59,
+          "kind": "string",
+          "exact": "\"§ePrueba con dummy: ¡caño!\""
+        },
+        {
+          "line": 60,
+          "kind": "string",
+          "exact": "\"§e¡Caño!\""
+        },
+        {
+          "line": 69,
+          "kind": "string",
+          "exact": "\"dummy\""
+        },
+        {
+          "line": 69,
+          "kind": "string",
+          "exact": "\"foot\""
+        },
+        {
+          "line": 71,
+          "kind": "number",
+          "exact": "0.08"
+        },
+        {
+          "line": 72,
+          "kind": "number",
+          "exact": "0.08"
+        },
+        {
+          "line": 73,
+          "kind": "number",
+          "exact": "0.3"
+        },
+        {
+          "line": 75,
+          "kind": "number",
+          "exact": "0.65"
+        },
+        {
+          "line": 75,
+          "kind": "number",
+          "exact": "0.5"
+        },
+        {
+          "line": 75,
+          "kind": "number",
+          "exact": "0.05"
+        },
+        {
+          "line": 75,
+          "kind": "number",
+          "exact": "0.65"
+        },
+        {
+          "line": 75,
+          "kind": "number",
+          "exact": "0.5"
+        },
+        {
+          "line": 76,
+          "kind": "number",
+          "exact": "5"
+        }
+      ]
+    },
+    "src/soccer/SoccerTouch.ts": {
+      "sha256": "f856e71e618b1acd2c1745c05b0c0ccea64be7196809cebdfc9d582a89a000e0",
+      "literals": [
+        {
+          "line": 8,
+          "kind": "string",
+          "exact": "\"warland:soccer_touch_v1\""
+        },
+        {
+          "line": 9,
+          "kind": "number",
+          "exact": "0.6"
+        },
+        {
+          "line": 11,
+          "kind": "number",
+          "exact": "-0.3"
+        },
+        {
+          "line": 12,
+          "kind": "number",
+          "exact": "2.1"
+        },
+        {
+          "line": 15,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 15,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 17,
+          "kind": "string",
+          "exact": "\"x\""
+        },
+        {
+          "line": 18,
+          "kind": "string",
+          "exact": "\"y\""
+        },
+        {
+          "line": 19,
+          "kind": "string",
+          "exact": "\"z\""
+        },
+        {
+          "line": 22,
+          "kind": "number",
+          "exact": "0.000001"
+        },
+        {
+          "line": 31,
+          "kind": "template",
+          "exact": "`${Math.random().toString(36).slice(2)}${Math.random().toString(36).slice(2)}`"
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"placement\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"kick\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"dribble\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"header\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"foot\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"keeper\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"keeper_throw\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"dummy\""
+        },
+        {
+          "line": 33,
+          "kind": "string",
+          "exact": "\"unknown\""
+        },
+        {
+          "line": 34,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 34,
+          "kind": "string",
+          "exact": "\"red\""
+        },
+        {
+          "line": 34,
+          "kind": "string",
+          "exact": "\"blue\""
+        },
+        {
+          "line": 42,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 42,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 43,
+          "kind": "string",
+          "exact": "\"unknown\""
+        },
+        {
+          "line": 45,
+          "kind": "string",
+          "exact": "\"minecraft:player\""
+        },
+        {
+          "line": 49,
+          "kind": "string",
+          "exact": "\"minecraft:player\""
+        },
+        {
+          "line": 51,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 51,
+          "kind": "string",
+          "exact": "\"minecraft:player\""
+        },
+        {
+          "line": 53,
+          "kind": "string",
+          "exact": "\"field\""
+        },
+        {
+          "line": 55,
+          "kind": "string",
+          "exact": "\"active\""
+        },
+        {
+          "line": 61,
+          "kind": "string",
+          "exact": "\"Huella no confirmada\""
+        },
+        {
+          "line": 71,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 71,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 74,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 76,
+          "kind": "string",
+          "exact": "\"Huella no confirmada\""
+        },
+        {
+          "line": 88,
+          "kind": "string",
+          "exact": "\"field\""
+        },
+        {
+          "line": 88,
+          "kind": "string",
+          "exact": "\"none\""
+        },
+        {
+          "line": 88,
+          "kind": "string",
+          "exact": "\"práctica sin partido\""
+        },
+        {
+          "line": 88,
+          "kind": "string",
+          "exact": "\"cancha ambigua o no disponible\""
+        },
+        {
+          "line": 91,
+          "kind": "string",
+          "exact": "\"active\""
+        },
+        {
+          "line": 91,
+          "kind": "string",
+          "exact": "\"práctica sin partido\""
+        },
+        {
+          "line": 93,
+          "kind": "string",
+          "exact": "\"autoría no disponible\""
+        },
+        {
+          "line": 95,
+          "kind": "string",
+          "exact": "\"string\""
+        },
+        {
+          "line": 95,
+          "kind": "string",
+          "exact": "\"autoría desconocida\""
+        },
+        {
+          "line": 97,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 97,
+          "kind": "string",
+          "exact": "\"autoría desconocida o anterior a la recarga\""
+        },
+        {
+          "line": 98,
+          "kind": "string",
+          "exact": "\"dummy\""
+        },
+        {
+          "line": 98,
+          "kind": "string",
+          "exact": "\"contacto de dummy\""
+        },
+        {
+          "line": 98,
+          "kind": "string",
+          "exact": "\"autoría desconocida\""
+        },
+        {
+          "line": 99,
+          "kind": "string",
+          "exact": "\"el último jugador no pertenece a este partido\""
+        },
+        {
+          "line": 101,
+          "kind": "string",
+          "exact": "\"la afiliación o el equipo cambiaron\""
+        },
+        {
+          "line": 103,
+          "kind": "string",
+          "exact": "\"no se pudo verificar la autoría o el partido\""
+        },
+        {
+          "line": 106,
+          "kind": "template",
+          "exact": "`${session}:${state.entity.id}:${system.currentTick}`"
+        },
+        {
+          "line": 119,
+          "kind": "number",
+          "exact": "0.04"
+        },
+        {
+          "line": 119,
+          "kind": "number",
+          "exact": "0.12"
+        },
+        {
+          "line": 124,
+          "kind": "number",
+          "exact": "0.0001"
+        },
+        {
+          "line": 124,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 124,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 124,
+          "kind": "number",
+          "exact": "1"
+        },
+        {
+          "line": 135,
+          "kind": "string",
+          "exact": "\"string\""
+        },
+        {
+          "line": 138,
+          "kind": "template",
+          "exact": "`${actor.typeId} (${actor.id}), distancia horizontal ${distance.toFixed(2)} bloques`"
+        },
+        {
+          "line": 139,
+          "kind": "string",
+          "exact": "\"; \""
+        },
+        {
+          "line": 139,
+          "kind": "template",
+          "exact": "`; barrido de caja ±${margin.toFixed(2)}, cambio de velocidad horizontal ${velocityChange?.toFixed(2) ?? \"sin muestra\"}; tramo X/Z ${from.x.toFixed(2)}/${from.z.toFixed(2)} → ${to.x.toFixed(2)}/${to.z.toFixed(2)}`"
+        },
+        {
+          "line": 142,
+          "kind": "string",
+          "exact": "\"warland:test_dummy\""
+        },
+        {
+          "line": 142,
+          "kind": "string",
+          "exact": "\"dummy\""
+        },
+        {
+          "line": 142,
+          "kind": "string",
+          "exact": "\"unknown\""
+        },
+        {
+          "line": 144,
+          "kind": "string",
+          "exact": "\"unknown\""
+        },
+        {
+          "line": 153,
+          "kind": "number",
+          "exact": "0"
+        },
+        {
+          "line": 157,
+          "kind": "string",
+          "exact": "\"el último jugador no pertenece a este partido\""
+        },
+        {
+          "line": 158,
+          "kind": "string",
+          "exact": "\"§eJugada de práctica: no estás unido a este partido; el marcador no cambia.\""
+        },
+        {
+          "line": 159,
+          "kind": "string",
+          "exact": "\"no se pudo confirmar el marcador\""
+        },
+        {
+          "line": 160,
+          "kind": "string",
+          "exact": "\"§eNo se pudo confirmar el marcador. Revisa el resultado antes de continuar.\""
+        },
+        {
+          "line": 161,
+          "kind": "template",
+          "exact": "`§eJugada sin punto: ${result.reason}. El marcador no cambia.`"
+        },
+        {
+          "line": 163,
+          "kind": "template",
+          "exact": "`§7[Fútbol] Posible contacto: ${result.detail}. Motivo: ${result.reason}.`"
+        },
+        {
+          "line": 168,
+          "kind": "string",
+          "exact": "\"no se pudo confirmar el marcador\""
+        },
+        {
+          "line": 168,
+          "kind": "string",
+          "exact": "\"§eNo se pudo confirmar el marcador. Revisa el resultado antes de continuar.\""
+        },
+        {
+          "line": 168,
+          "kind": "template",
+          "exact": "`§eJugada sin punto: ${result.reason}. El marcador no cambia.`"
+        },
+        {
+          "line": 169,
+          "kind": "template",
+          "exact": "`[Warland Soccer] Jugada sin punto: ${result.reason}`"
+        }
+      ]
+    }
+  }
+}

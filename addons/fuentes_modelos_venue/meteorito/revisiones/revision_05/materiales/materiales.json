@@ -1,0 +1,45 @@
+{
+  "status": "Propuesta R5; no publicada ni validada",
+  "reference": "venue/referencias/moodboard.jpeg",
+  "palette": {
+    "fissure": "#14131B",
+    "shadow": "#24222E",
+    "low": "#302D3B",
+    "slate": "#3C3947",
+    "slate2": "#4A4655",
+    "edge": "#5D5868",
+    "glint": "#746C7E",
+    "dormant": "#533B61",
+    "violetBank": "#35213F",
+    "violetDark": "#4D236C",
+    "violet": "#8842C6",
+    "violetBright": "#B563ED",
+    "violetLight": "#E8C5FF",
+    "cyanBank": "#15343C",
+    "cyanDark": "#087A7A",
+    "cyan": "#00BCA8",
+    "cyanBright": "#4DE7D5",
+    "cyanLight": "#C2FFF3"
+  },
+  "rules": [
+    "16×16 opaco para bloques; atlas512×512 conserva layout/UV R3",
+    "Grano agrupado, fracturas cortas, biseles selectivos y variaciones de orientación en atlas",
+    "Violeta principal y cian en ramas secundarias; sin gradientes suaves",
+    "Corteza no emisiva; matriz del núcleo oscura y mineral, ventanas north/east conservadas",
+    "No cambia geometría, animaciones, núcleos, luz8, loot, IDs ni runtime"
+  ],
+  "research": [
+    "https://blockbench.net/wiki/guides/minecraft-style-guide/",
+    "https://www.slynyrd.com/blog/2018/2/15/pixelblog-2-texture"
+  ],
+  "model_source_sha256": "a6f085c50cb1287adb512dd5a91ed545cdb5ed771a49936f2bd81ddec9bc0d49",
+  "original_atlas_sha256": "d2aa834c8781bcc985e290d2a061b681f143969786754d4d0d562b64d3c99c2b",
+  "files": {
+    "rock.png": "05e1d5616924b190c867584477c64ff6ab7ca60c915508df8c9bad199574216d",
+    "core.png": "14db0d53da653bc0e9eb848d3795f6cae68210c95e21bf1171357c6f7d251f41",
+    "meteorito_astral.png": "d40b31178b05be46b9f545d76dc64311eeecd924eabe9764f6e3c9317659aa90",
+    "meteorito_astral_emissive.png": "f86ecbf6550b4f79629c46b33fd3ff2993f2acd2604d353c2822996919ca45f6",
+    "meteorito_astral_mer.png": "3f7bd1a24f3d024a11b7bf6c4ad2ad801ab4be5b8f359ddc5e7de89ca86feeb7"
+  },
+  "comparison": "comparativa_2d.png: arribaR4, abajoR5; izquierda corteza/derecha núcleo. Escalado nearest, no render Bedrock."
+}

@@ -1,0 +1,82 @@
+import {ForgeError,canonical,sameItem,type ForgeItem,type ForgePlan,type SlotChange} from './ForgePlan.js';
+import {assertForgeRecord,type ForgeRecord} from './ForgeRecovery.js';
+
+// Contrato de esquema 2: el combustible pertenece al mismo plan que los lingotes.
+export const FORGE_FUEL={typeId:'minecraft:blaze_powder',count:2} as const;
+export const FORGE_RECEIPT='warland_venue:forge_purchase_id';
+export type PurchaseRecord=Omit<ForgeRecord,'schema'> & {schema:2;sample:boolean;visitId?:string};
+export interface PurchaseIO{read(slot:number):ForgeItem|null;write(change:SlotChange):void;save(record:PurchaseRecord):void;}
+
+export function withForgeFuel(plan:ForgePlan,slots:ReadonlyArray<ForgeItem|null>):ForgePlan{
+ let remaining:number=FORGE_FUEL.count;
+ const fuel:SlotChange[]=[];
+ for(let slot=0;slot<slots.length&&remaining;slot++){
+  const item=slots[slot];if(!item||item.typeId!==FORGE_FUEL.typeId)continue;
+  if(plan.changes.some(c=>c.slot===slot)||!Number.isInteger(item.amount)||item.amount<1)throw new ForgeError('changed');
+  const paid=Math.min(item.amount,remaining);remaining-=paid;
+  fuel.push({slot,before:item,after:paid===item.amount?null:{...item,amount:item.amount-paid}});
+ }
+ if(remaining)throw new ForgeError('materials');
+ return {...plan,changes:[...plan.changes.slice(0,-1),...fuel,plan.changes.at(-1)!]};
+}
+export function assertPurchase(value:unknown):asserts value is PurchaseRecord{
+ const r=value as PurchaseRecord;
+ if(!r||r.schema!==2||typeof r.sample!=='boolean'||!r.plan||!Array.isArray(r.plan.changes)||!Number.isInteger(r.applied)||r.applied<0||r.applied>r.plan.changes.length)throw Error('Recibo de compra incompatible.');
+ if(r.visitId!==undefined&&(typeof r.visitId!=='string'||!r.visitId||r.visitId.length>160))throw Error('Visita de compra incompatible.');
+ const slots=new Set<number>();let paid=0;
+ const changes:SlotChange[]=[];
+ for(const c of r.plan.changes){
+  if(!c||!Number.isInteger(c.slot)||c.slot<0||c.slot>=36||slots.has(c.slot))throw Error('Ranura de compra incompatible.');slots.add(c.slot);
+  if(c.before?.typeId!==FORGE_FUEL.typeId){changes.push(c);continue;}
+  if(c.slot===r.plan.baseSlot||!Number.isInteger(c.before.amount)||c.before.amount<1||c.before.amount>64||!c.before.metadata)throw Error('Combustible incompatible.');
+  if(c.after!==null&&(!c.after||c.after.typeId!==FORGE_FUEL.typeId||!Number.isInteger(c.after.amount)||c.after.amount<1||c.after.amount>=c.before.amount||canonical(c.after.metadata)!==canonical(c.before.metadata)))throw Error('Resto de combustible incompatible.');
+  paid+=c.before.amount-(c.after?.amount??0);
+ }
+ if(paid!==FORGE_FUEL.count||r.plan.changes.at(-1)?.slot!==r.plan.baseSlot||canonical(r).length>100000)throw Error('Coste de combustible incompatible.');
+ // El validador anterior conserva exactamente sus reglas; no se reinterpreta esquema 1.
+ const applied=r.plan.changes.slice(0,r.applied).filter(c=>c.before?.typeId!==FORGE_FUEL.typeId).length;
+ assertForgeRecord({...r,schema:1,applied,plan:{...r.plan,changes}});
+ if(r.stage==='committed'&&r.applied!==r.plan.changes.length||r.stage==='aborted'&&r.applied!==0)throw Error('Progreso de compra incompatible.');
+ const result=r.plan.changes.at(-1)!.after;
+ if((result?.metadata.properties as Record<string,unknown>|undefined)?.[FORGE_RECEIPT]!==r.id)throw Error('Salida sin recibo propio.');
+}
+const terminal=(r:PurchaseRecord)=>['committed','aborted','conflict'].includes(r.stage);
+/** Solo transiciones before -> after. No devuelve materiales ni reconstruye piezas perdidas. */
+function finish(record:PurchaseRecord,io:PurchaseIO):PurchaseRecord{
+ let current:PurchaseRecord={...record,stage:'applying'};io.save(current);
+ for(let i=0;i<current.plan.changes.length;i++){
+  const change=current.plan.changes[i]!,now=io.read(change.slot);
+  if(!sameItem(now,change.after)){
+   if(!sameItem(now,change.before))throw new ForgeError('changed');
+   try{io.write(change);}catch(error){if(!sameItem(io.read(change.slot),change.after))throw error;}
+   if(!sameItem(io.read(change.slot),change.after))throw Error('Compra no confirmada.');
+  }
+  current={...current,applied:i+1};io.save(current);
+ }
+ current={...current,stage:'committed'};io.save(current);return current;
+}
+export function applyPurchase(record:PurchaseRecord,io:PurchaseIO):PurchaseRecord{
+ assertPurchase(record);
+ if(record.stage!=='prepared'||record.applied!==0)throw Error('Compra ya iniciada.');
+ if(!record.plan.changes.every(c=>sameItem(io.read(c.slot),c.before)))throw new ForgeError('changed');
+ io.save(record);return finish(record,io);
+}
+/** Debe ejecutarse antes de permitir otra compra; jamás cobrar sobre un tercer estado. */
+export function recoverPurchase(record:PurchaseRecord,io:PurchaseIO):PurchaseRecord{
+ assertPurchase(record);if(terminal(record))return record;
+ const states=record.plan.changes.map(c=>({before:sameItem(io.read(c.slot),c.before),after:sameItem(io.read(c.slot),c.after)}));
+ let stage:PurchaseRecord['stage']|undefined;
+ if(states.some(s=>!s.before&&!s.after))stage='conflict';
+ else if(states.every(s=>s.after))stage='committed';
+ else if(states.every(s=>s.before))stage='aborted';
+ if(stage){const result={...record,stage,applied:stage==='committed'?record.plan.changes.length:stage==='aborted'?0:record.applied};io.save(result);return result;}
+ return finish(record,io);
+}
+
+/** Revisión explícita: solo reabre un conflicto si TODAS las ranuras vuelven a estados conocidos. */
+export function retryPurchase(record:PurchaseRecord,io:PurchaseIO):PurchaseRecord{
+ assertPurchase(record);
+ if(record.stage!=='conflict')return recoverPurchase(record,io);
+ if(!record.plan.changes.every(c=>sameItem(io.read(c.slot),c.before)||sameItem(io.read(c.slot),c.after)))return record;
+ return recoverPurchase({...record,stage:'applying'},io);
+}

@@ -1,0 +1,257 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "warland_meteor.fall": {
+      "category": "neutral",
+      "min_distance": 64,
+      "max_distance": 80,
+      "sounds": [
+        {
+          "name": "sounds/warland_meteor/fall",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_meteor.impact": {
+      "category": "neutral",
+      "min_distance": 64,
+      "max_distance": 80,
+      "sounds": [
+        {
+          "name": "sounds/warland_meteor/impact",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_meteor.fall_v3": {
+      "category": "neutral",
+      "min_distance": 64,
+      "max_distance": 80,
+      "sounds": [
+        {
+          "name": "sounds/warland_meteor/fall_v3",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.rift_pulse": {
+      "category": "block",
+      "min_distance": 3,
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rift_pulse",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.rift_cross": {
+      "category": "block",
+      "min_distance": 3,
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rift_cross",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.astral_centipede_marcha": {
+      "category": "neutral",
+      "max_distance": 40,
+      "sounds": [
+        "sounds/warland_venue/astral_centipede_marcha"
+      ]
+    },
+    "warland_venue.astral_centipede_ataque": {
+      "category": "neutral",
+      "max_distance": 40,
+      "sounds": [
+        "sounds/warland_venue/astral_centipede_ataque"
+      ]
+    },
+    "warland_venue.astral_centipede_enterrarse": {
+      "category": "neutral",
+      "max_distance": 40,
+      "sounds": [
+        "sounds/warland_venue/astral_centipede_enterrarse"
+      ]
+    },
+    "warland_venue.astral_centipede_latigazo": {
+      "category": "hostile",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/astral_centipede_latigazo"
+      ]
+    },
+    "warland_venue.astral_centipede_emboscada": {
+      "category": "hostile",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/astral_centipede_emboscada"
+      ]
+    },
+    "warland_venue.geode_colossus_walk": {
+      "category": "neutral",
+      "max_distance": 40,
+      "sounds": [
+        "sounds/warland_venue/geode_colossus_walk"
+      ]
+    },
+    "warland_venue.geode_colossus_stomp": {
+      "category": "neutral",
+      "max_distance": 40,
+      "sounds": [
+        "sounds/warland_venue/geode_colossus_stomp"
+      ]
+    },
+    "warland_venue.geode_colossus_desplome": {
+      "category": "hostile",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/geode_colossus_desplome"
+      ]
+    },
+    "warland_venue.geode_colossus_mortero": {
+      "category": "hostile",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/geode_colossus_mortero"
+      ]
+    },
+    "warland_venue.coastal_desembarco": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_desembarco"
+      ]
+    },
+    "warland_venue.coastal_reposo": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_reposo"
+      ]
+    },
+    "warland_venue.coastal_marcha": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_marcha"
+      ]
+    },
+    "warland_venue.coastal_roquedo": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_roquedo"
+      ]
+    },
+    "warland_venue.coastal_nado": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_nado"
+      ]
+    },
+    "warland_venue.coastal_garfio": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_garfio"
+      ]
+    },
+    "warland_venue.coastal_barrido": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_barrido"
+      ]
+    },
+    "warland_venue.coastal_muda": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_muda"
+      ]
+    },
+    "warland_venue.coastal_carga_de_costado": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_carga_de_costado"
+      ]
+    },
+    "warland_venue.coastal_chorro_de_salmuera": {
+      "category": "neutral",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_chorro_de_salmuera"
+      ]
+    },
+    "warland_venue.coastal_molt_hook_cast": {
+      "category": "player",
+      "max_distance": 42,
+      "sounds": [
+        "sounds/warland_venue/coastal_molt_hook_cast"
+      ]
+    },
+    "warland_venue.owl_reposo": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_reposo"
+      ]
+    },
+    "warland_venue.owl_despegue": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_despegue"
+      ]
+    },
+    "warland_venue.owl_planeo": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_planeo"
+      ]
+    },
+    "warland_venue.owl_aterrizaje": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_aterrizaje"
+      ]
+    },
+    "warland_venue.owl_vortice": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_vortice"
+      ]
+    },
+    "warland_venue.owl_picado": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_picado"
+      ]
+    },
+    "warland_venue.owl_andanada": {
+      "category": "neutral",
+      "max_distance": 48,
+      "sounds": [
+        "sounds/warland_venue/owl_andanada"
+      ]
+    },
+    "warland_venue.totem_roar": {
+      "category": "player",
+      "min_distance": 6,
+      "max_distance": 40,
+      "sounds": [
+        "sounds/warland_venue/totem_roar"
+      ]
+    }
+  }
+}

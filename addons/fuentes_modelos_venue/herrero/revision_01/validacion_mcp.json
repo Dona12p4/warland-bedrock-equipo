@@ -1,0 +1,38 @@
+{
+  "herrero": {
+    "geometry": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"revision\": \"26aedb170802a193\",\n  \"format\": \"bedrock\",\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"passed\": true\n  },\n  \"gates\": [\n    {\n      \"id\": \"outliner\",\n      \"label\": \"Outliner references resolve and UUIDs are unique\",\n      \"severity\": \"error\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"unlisted_nodes\",\n      \"label\": \"Every group and element is placed in the outliner\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"degenerate\",\n      \"label\": \"No sliver or inverted cubes\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    }\n  ],\n  \"self_test\": [\n    {\n      \"gate\": \"outliner\",\n      \"discriminates\": true,\n      \"clean_violations\": 0,\n      \"injected_violations\": 1,\n      \"injected\": \"(outliner): added a reference to a node that does not exist\"\n    },\n    {\n      \"gate\": \"unlisted_nodes\",\n      \"discriminates\": true,\n      \"clean_violations\": 0,\n      \"injected_violations\": 1,\n      \"injected\": \"pantalon_derecha: removed it from the outliner\"\n    },\n    {\n      \"gate\": \"degenerate\",\n      \"discriminates\": true,\n      \"clean_violations\": 0,\n      \"injected_violations\": 1,\n      \"injected\": \"pantalon_derecha: made it 0.0225 units thick\"\n    }\n  ],\n  \"notes\": []\n}"
+        }
+      ]
+    },
+    "animation": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"revision\": \"26aedb170802a193\",\n  \"checked\": [\n    \"animation.warland_venue.herrero.estudio_reposo\",\n    \"animation.warland_venue.herrero.estudio_forja\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"passed\": true\n  },\n  \"gates\": [\n    {\n      \"id\": \"animated_bones_exist\",\n      \"label\": \"Animators target groups that exist\",\n      \"severity\": \"error\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"keyframe_timing\",\n      \"label\": \"Keyframes lie inside the clip and do not collide\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"ground_sink\",\n      \"label\": \"No part sinks below the ground during a clip\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"detachment\",\n      \"label\": \"Attached groups stay attached to their parent during a clip\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    }\n  ],\n  \"skipped_channels\": [],\n  \"approximated_bezier\": [],\n  \"capped_clips\": []\n}"
+        }
+      ]
+    }
+  },
+  "campamento": {
+    "geometry": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"revision\": \"c961aa011a634732\",\n  \"format\": \"bedrock\",\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"passed\": true\n  },\n  \"gates\": [\n    {\n      \"id\": \"outliner\",\n      \"label\": \"Outliner references resolve and UUIDs are unique\",\n      \"severity\": \"error\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"unlisted_nodes\",\n      \"label\": \"Every group and element is placed in the outliner\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"degenerate\",\n      \"label\": \"No sliver or inverted cubes\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    }\n  ],\n  \"self_test\": [\n    {\n      \"gate\": \"outliner\",\n      \"discriminates\": true,\n      \"clean_violations\": 0,\n      \"injected_violations\": 1,\n      \"injected\": \"(outliner): added a reference to a node that does not exist\"\n    },\n    {\n      \"gate\": \"unlisted_nodes\",\n      \"discriminates\": true,\n      \"clean_violations\": 0,\n      \"injected_violations\": 1,\n      \"injected\": \"suelo_-3_-3: removed it from the outliner\"\n    },\n    {\n      \"gate\": \"degenerate\",\n      \"discriminates\": true,\n      \"clean_violations\": 0,\n      \"injected_violations\": 1,\n      \"injected\": \"suelo_-3_-3: made it 0.0225 units thick\"\n    }\n  ],\n  \"notes\": []\n}"
+        }
+      ]
+    },
+    "animation": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"revision\": \"c961aa011a634732\",\n  \"checked\": [\n    \"animation.warland_venue.herrero.estudio_reposo\",\n    \"animation.warland_venue.herrero.estudio_forja\"\n  ],\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"passed\": true\n  },\n  \"gates\": [\n    {\n      \"id\": \"animated_bones_exist\",\n      \"label\": \"Animators target groups that exist\",\n      \"severity\": \"error\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"keyframe_timing\",\n      \"label\": \"Keyframes lie inside the clip and do not collide\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"ground_sink\",\n      \"label\": \"No part sinks below the ground during a clip\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"detachment\",\n      \"label\": \"Attached groups stay attached to their parent during a clip\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    }\n  ],\n  \"skipped_channels\": [],\n  \"approximated_bezier\": [],\n  \"capped_clips\": []\n}"
+        }
+      ]
+    }
+  }
+}

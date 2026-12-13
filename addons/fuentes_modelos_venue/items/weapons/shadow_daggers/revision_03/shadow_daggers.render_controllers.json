@@ -1,0 +1,25 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.warland_venue.shadow_daggers": {
+      "geometry": "geometry.default",
+      "materials": [
+        {
+          "*": "v.is_enchanted ? material.enchanted : material.default"
+        }
+      ],
+      "textures": [
+        "texture.default",
+        "texture.enchanted"
+      ],
+      "part_visibility": [
+        {
+          "dagger_left_fp*": "v.venue_daggers_left && c.is_first_person"
+        },
+        {
+          "dagger_left_tp*": "v.venue_daggers_left && !c.is_first_person"
+        }
+      ]
+    }
+  }
+}

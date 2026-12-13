@@ -1,0 +1,165 @@
+{
+  "format_version": "1.16.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.warland_venue.horizon_bow_pulling_0",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightitem",
+          "texture_meshes": [
+            {
+              "local_pivot": [
+                6,
+                0,
+                6
+              ],
+              "position": [
+                2,
+                1,
+                -1
+              ],
+              "rotation": [
+                0,
+                -135,
+                90
+              ],
+              "texture": "bow_pulling_0",
+              "use_pixel_depth": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.warland_venue.horizon_bow_pulling_1",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightitem",
+          "texture_meshes": [
+            {
+              "local_pivot": [
+                6,
+                0,
+                6
+              ],
+              "position": [
+                2.01,
+                1,
+                -1
+              ],
+              "rotation": [
+                0,
+                -135,
+                90
+              ],
+              "texture": "bow_pulling_1",
+              "use_pixel_depth": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.warland_venue.horizon_bow_pulling_2",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightitem",
+          "texture_meshes": [
+            {
+              "local_pivot": [
+                6,
+                0,
+                6
+              ],
+              "position": [
+                2.01,
+                1,
+                -1
+              ],
+              "rotation": [
+                0,
+                -135,
+                90
+              ],
+              "texture": "bow_pulling_2",
+              "use_pixel_depth": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.warland_venue.horizon_bow_standby",
+        "texture_width": 16,
+        "texture_height": 16,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 4,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "rightitem",
+          "texture_meshes": [
+            {
+              "local_pivot": [
+                6,
+                0,
+                6
+              ],
+              "position": [
+                2,
+                1,
+                -2
+              ],
+              "rotation": [
+                0,
+                -135,
+                90
+              ],
+              "texture": "default",
+              "use_pixel_depth": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

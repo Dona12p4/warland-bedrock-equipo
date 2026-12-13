@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland_meteor:shadow_daggers",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/items/warland_meteor_shadow_daggers",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.shadow_daggers_pair"
+      },
+      "animations": {
+        "first_person": "animation.warland_venue.shadow_daggers.first_person",
+        "third_person": "animation.warland_venue.shadow_daggers.third_person"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.venue_daggers_left = c.item_slot == 'main_hand' && c.owning_entity->q.is_item_name_any('slot.weapon.mainhand', 'warland_meteor:shadow_daggers') && !c.owning_entity->q.is_item_equipped('off_hand');"
+        ],
+        "animate": [
+          {
+            "first_person": "c.is_first_person"
+          },
+          {
+            "third_person": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.shadow_daggers"
+      ]
+    }
+  }
+}

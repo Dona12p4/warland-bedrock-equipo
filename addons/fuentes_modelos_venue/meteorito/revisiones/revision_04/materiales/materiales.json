@@ -1,0 +1,41 @@
+{
+  "status": "Materiales R4 integrados en 0.1.10; Por validar visualmente",
+  "reference": "venue/referencias/moodboard.jpeg",
+  "palette": {
+    "fissure": "#24242D",
+    "shadow": "#2E303A",
+    "low": "#363843",
+    "slate": "#3D3F4B",
+    "slate2": "#454753",
+    "edge": "#515360",
+    "glint": "#5C6070",
+    "dormant": "#42374B",
+    "violetBank": "#271A33",
+    "violetDark": "#3B185F",
+    "violet": "#7B2CBF",
+    "violetBright": "#A040FF",
+    "violetLight": "#CD9DFF",
+    "cyanBank": "#173B41",
+    "cyanDark": "#00605B",
+    "cyan": "#00B49D",
+    "cyanBright": "#00F0D0",
+    "cyanLight": "#8EF5E9"
+  },
+  "rules": [
+    "16×16 opaco para bloques; atlas512×512 conserva layout/UV R3",
+    "Tres planos amplios, contraste moderado, dos incisiones y labios discontinuos; sin red de juntas",
+    "Violeta principal y cian en ramas secundarias; sin gradientes suaves",
+    "Corteza no emisiva; matriz oscura del núcleo al48%; ventanas north/east conservadas",
+    "No cambia geometría, animaciones, núcleos, luz8, loot, IDs ni runtime"
+  ],
+  "model_source_sha256": "a6f085c50cb1287adb512dd5a91ed545cdb5ed771a49936f2bd81ddec9bc0d49",
+  "original_atlas_sha256": "d2aa834c8781bcc985e290d2a061b681f143969786754d4d0d562b64d3c99c2b",
+  "files": {
+    "rock.png": "d84144558b13ef4b17a54a0a6177d3907d67c5d61d21e96f3aae82ef87f95eea",
+    "core.png": "305568fbd81c8e4eef84c27b6f49550e8228a0936fa40901c26c5d9a20db56d9",
+    "meteorito_astral.png": "fca3912b5dec77d41d78580bb2ffb3e2c0fe31b16be9adf398ba773e16072c53",
+    "meteorito_astral_emissive.png": "57e82461efe6f522735e4a09d78da2efa134213d4a914ed316bc61abb4c45e96",
+    "meteorito_astral_mer.png": "3f7bd1a24f3d024a11b7bf6c4ad2ad801ab4be5b8f359ddc5e7de89ca86feeb7"
+  },
+  "comparison": "comparativa_2d.png: arriba0.1.9, abajoR4; izquierda corteza/derecha núcleo. Escalado nearest, no render Bedrock."
+}

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "warland.preview.point": {
+      "category": "player",
+      "sounds": [
+        "sounds/warland/samples/point"
+      ]
+    },
+    "warland.preview.catch": {
+      "category": "player",
+      "sounds": [
+        "sounds/warland/samples/catch"
+      ]
+    },
+    "warland.preview.deflection": {
+      "category": "player",
+      "sounds": [
+        "sounds/warland/samples/deflection"
+      ]
+    },
+    "warland.preview.foul": {
+      "category": "player",
+      "sounds": [
+        "sounds/warland/samples/foul"
+      ]
+    },
+    "warland.sport.disc_throw": {
+      "category": "player",
+      "sounds": [
+        "sounds/warland/sport/disc_throw"
+      ]
+    },
+    "warland.sport.ball_kick": {
+      "category": "player",
+      "sounds": [
+        "sounds/warland/sport/ball_kick"
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+# Prueba del lote B — 1.10.36
+
+Pendiente de validar en Bedrock. Usar PC y móvil, dos personas, mundo de prueba y ambos paquetes 1.10.36. Grabar la pantalla y copiar el texto exacto de los avisos. El marcador y el tiempo deben verse en la barra de acción para los miembros dentro de la cancha. Para los demás, consultar la ficha.
+
+Resultado de cada caso: [ ] Pasa [ ] Falla [ ] No probado · dispositivo: Movil y PC · observación y aviso: ____.
+
+1. **Duración y cierre.** Con el interruptor de herramientas «Duración y marcador de fútbol» activado, registrar una cancha, iniciar y elegir 1 minuto. Unirse, marcar y esperar el final. Debe anunciar una vez el resultado, liberar los miembros y conservar el marcador. Resultado: pasa correctamente, el tiempo esta bien y termina diciendo el marcador y avisando que se agotoo el tiempo.
+2. **Dos canchas.** Iniciar otra cancha con 5 minutos y comprobar que sigue activa tras finalizar la de 1 minuto. Repetir con 10, 15, 20 y sin límite, comprobando el selector y cierre manual. Resultado: Pasa correctamente, se cierra el partido y tira el marcador global de ese partido.
+3. **Pausa y recarga.** Apagar el interruptor durante un partido con reloj, esperar, reactivarlo y verificar que no descontó ese intervalo. Desconectar y reconectar, guardar y recargar el mundo y comprobar continuidad. Resultado: Pasa correctamente, cuand desactivo la funcion se para el tiempo y la vuelvo a activar y sigue donde se dejó, me desconecte del server y el tiempo siguio contando normalmente, todo funciona correctamente.
+4. **Interruptor apagado.** Iniciar un partido sin selector de duración y cerrarlo manualmente. Las correcciones A1 siguen activas. Resultado: Si se desactiva la opcion no pide partidos con tiempos ni nada, pasa la prueba.
+5. **Regresión corta A1.** Probar gol de miembro, intento de no miembro con aviso, roce sin toque a 0,8 bloques y caño con rival. Registrar el margen elegido y avisos exactos. Resultado: Todo funciona correctamente lo probe en el A1 y en este y esta bien.
+
+Observaciones y vídeo: Me gustaria que las opciones ya fueran globales porque pasaron las pruebas, que no sea necesario activarlas desde un menu ya que es tedioso y no es inmersivo desde las pruebas todo funciona por lo que se puede agragar correcatemnte
+
+6. **Marcador visible y prioridad.** Con jugadores unidos en dos canchas, comprobar en PC y móvil que cada uno ve solo su marcador y tiempo. Salir de los límites y comprobar que deja de actualizarse; consultar la ficha desde fuera. Las cargas y avisos deben verse por encima y el marcador regresar después. Con Ultimate seleccionado, probar conteo, lanzamientos y avisos sin interferencia. Repetir con «Sin límite». Resultado: funciona bien, cree una cancha con un tiempo sin limite y otra con un minuto y me pase para cada una y su tiempo era independiente igual que el marcador de cada cancha.
+7. **Cierre, error y recarga.** Tras un minuto verificar un solo anuncio y que nadie pueda sumar al partido terminado. Comprobar el resultado, que los miembros quedan libres y que la otra cancha sigue activa. Repetir tras guardar y recargar; si aparece un aviso inesperado copiarlo. Resultado: Pasa no tira avisos ni errores raros, todo funciono correctamente.

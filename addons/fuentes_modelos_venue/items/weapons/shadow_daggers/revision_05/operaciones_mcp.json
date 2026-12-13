@@ -1,0 +1,9823 @@
+[
+  {
+    "op": "set_model_properties",
+    "model_identifier": "warland_venue.shadow_daggers_pair"
+  },
+  {
+    "op": "add_group",
+    "name": "daggers_fp",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      -125,
+      0,
+      0
+    ]
+  },
+  {
+    "op": "add_group",
+    "name": "daggers_fp_pose",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "parent": "daggers_fp"
+  },
+  {
+    "op": "add_group",
+    "name": "dagger_fp_right",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "parent": "daggers_fp_pose"
+  },
+  {
+    "op": "add_group",
+    "name": "dagger_fp_left",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "parent": "daggers_fp_pose"
+  },
+  {
+    "op": "add_group",
+    "name": "daggers_tp_right",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      -125,
+      0,
+      0
+    ]
+  },
+  {
+    "op": "add_group",
+    "name": "dagger_tp_right",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "parent": "daggers_tp_right"
+  },
+  {
+    "op": "add_group",
+    "name": "daggers_tp_left",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      -125,
+      0,
+      0
+    ]
+  },
+  {
+    "op": "add_group",
+    "name": "dagger_tp_left",
+    "origin": [
+      0,
+      24,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "parent": "daggers_tp_left"
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_alma_mango",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.43,
+      22.15,
+      -0.41
+    ],
+    "to": [
+      0.43,
+      25.85,
+      0.41
+    ],
+    "origin": [
+      0.0,
+      24,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_cuero",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          4,
+          24,
+          7,
+          27
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          7,
+          24,
+          4,
+          27
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.515,
+      22.425,
+      -0.455
+    ],
+    "to": [
+      0.515,
+      25.575,
+      0.405
+    ],
+    "origin": [
+      0.0,
+      24,
+      -0.025
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_venda_0",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      25.01,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      25.29,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      25.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_venda_1",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      24.26,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      24.54,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      24.4,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_venda_2",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      23.51,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.79,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      23.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_venda_3",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      22.76,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.04,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      22.9,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_collar",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.58,
+      25.445,
+      -0.5
+    ],
+    "to": [
+      0.58,
+      25.795,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      25.62,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_pomo",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.59,
+      21.94,
+      -0.5
+    ],
+    "to": [
+      0.59,
+      22.42,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_pomo_centro",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      45
+    ],
+    "from": [
+      -0.16,
+      22.02,
+      -0.57
+    ],
+    "to": [
+      0.16,
+      22.34,
+      -0.48
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      -0.525
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_guardia",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.375,
+      25.81,
+      -0.38
+    ],
+    "to": [
+      1.375,
+      26.23,
+      0.38
+    ],
+    "origin": [
+      0.0,
+      26.02,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_guardia_facet",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          10,
+          18,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          14,
+          18,
+          10,
+          21
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.175,
+      25.98,
+      -0.45
+    ],
+    "to": [
+      1.175,
+      26.18,
+      -0.35
+    ],
+    "origin": [
+      0.0,
+      26.08,
+      -0.4
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_guardia_punta_izq",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15
+    ],
+    "from": [
+      -1.5,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      -1.12,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      -1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_guardia_punta_der",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15
+    ],
+    "from": [
+      1.12,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      1.5,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_sello_frontal",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      -0.55
+    ],
+    "to": [
+      0.19,
+      26.25,
+      -0.41
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      -0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_sello_posterior",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      0.41
+    ],
+    "to": [
+      0.19,
+      26.25,
+      0.55
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_hoja_0",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          13,
+          13,
+          18,
+          18
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          13,
+          13,
+          18
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -0.8814039965821377
+    ],
+    "from": [
+      -0.855,
+      26.2898461629,
+      -0.19
+    ],
+    "to": [
+      0.895,
+      29.0101538371,
+      0.19
+    ],
+    "origin": [
+      0.02,
+      27.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_filo_0",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -0.8814039965821377
+    ],
+    "from": [
+      -1.0298893688,
+      26.3042290763,
+      -0.1
+    ],
+    "to": [
+      -0.7998893688,
+      29.0245367504,
+      0.1
+    ],
+    "origin": [
+      -0.9148893688,
+      27.6643829134,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_lomo_0",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -0.8814039965821377
+    ],
+    "from": [
+      0.7699006094,
+      26.2769246151,
+      -0.23
+    ],
+    "to": [
+      0.9499006094,
+      28.9972322892,
+      0.23
+    ],
+    "origin": [
+      0.8599006094,
+      27.6370784522,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_hoja_1",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          9,
+          23,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          23,
+          9,
+          18,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      -0.59,
+      28.8840149255,
+      -0.19
+    ],
+    "to": [
+      0.91,
+      31.4159850745,
+      0.19
+    ],
+    "origin": [
+      0.16,
+      30.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_filo_1",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      -0.7609801241,
+      28.9646129379,
+      -0.1
+    ],
+    "to": [
+      -0.5309801241,
+      31.4965830869,
+      0.1
+    ],
+    "origin": [
+      -0.6459801241,
+      30.2305980124,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_lomo_1",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      0.781451591,
+      28.8128697664,
+      -0.23
+    ],
+    "to": [
+      0.961451591,
+      31.3448399154,
+      0.23
+    ],
+    "origin": [
+      0.871451591,
+      30.0788548409,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_reflejo_filo",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      -0.6959801241,
+      30.2405980124,
+      -0.14
+    ],
+    "to": [
+      -0.5959801241,
+      31.0205980124,
+      -0.09
+    ],
+    "origin": [
+      -0.6459801241,
+      30.6305980124,
+      -0.115
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_hoja_2",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          22,
+          5,
+          26,
+          9
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          5,
+          22,
+          9
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15.255118703057772
+    ],
+    "from": [
+      -0.12,
+      31.2598684312,
+      -0.19
+    ],
+    "to": [
+      1.13,
+      33.0901315688,
+      0.19
+    ],
+    "origin": [
+      0.505,
+      32.175,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_filo_2",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15.255118703057772
+    ],
+    "from": [
+      -0.3234866987,
+      31.4471510899,
+      -0.1
+    ],
+    "to": [
+      -0.0934866987,
+      32.8774142275,
+      0.1
+    ],
+    "origin": [
+      -0.2084866987,
+      32.1622826587,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_lomo_2",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15.255118703057772
+    ],
+    "from": [
+      0.9315871734,
+      31.1116763975,
+      -0.23
+    ],
+    "to": [
+      1.1115871734,
+      32.5419395352,
+      0.23
+    ],
+    "origin": [
+      1.0215871734,
+      31.8268079663,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_punta_filo",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      39
+    ],
+    "from": [
+      0.25,
+      32.63,
+      -0.12
+    ],
+    "to": [
+      1.25,
+      33.63,
+      0.12
+    ],
+    "origin": [
+      0.75,
+      33.13,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_punta_nucleo",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      39
+    ],
+    "from": [
+      0.38,
+      32.69,
+      -0.155
+    ],
+    "to": [
+      1.16,
+      33.51,
+      0.135
+    ],
+    "origin": [
+      0.77,
+      33.1,
+      -0.01
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_right_incrustacion",
+    "parent": "dagger_fp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -1
+    ],
+    "from": [
+      -0.04,
+      26.79,
+      -0.2735
+    ],
+    "to": [
+      0.11,
+      27.31,
+      -0.2185
+    ],
+    "origin": [
+      0.035,
+      27.05,
+      -0.246
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_alma_mango",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.43,
+      22.15,
+      -0.41
+    ],
+    "to": [
+      0.43,
+      25.85,
+      0.41
+    ],
+    "origin": [
+      0.0,
+      24,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_cuero",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          4,
+          24,
+          7,
+          27
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          7,
+          24,
+          4,
+          27
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.515,
+      22.425,
+      -0.455
+    ],
+    "to": [
+      0.515,
+      25.575,
+      0.405
+    ],
+    "origin": [
+      0.0,
+      24,
+      -0.025
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_venda_0",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      25.01,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      25.29,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      25.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_venda_1",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      24.26,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      24.54,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      24.4,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_venda_2",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      23.51,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.79,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      23.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_venda_3",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      22.76,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.04,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      22.9,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_collar",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.58,
+      25.445,
+      -0.5
+    ],
+    "to": [
+      0.58,
+      25.795,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      25.62,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_pomo",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.59,
+      21.94,
+      -0.5
+    ],
+    "to": [
+      0.59,
+      22.42,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_pomo_centro",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -45
+    ],
+    "from": [
+      -0.16,
+      22.02,
+      -0.57
+    ],
+    "to": [
+      0.16,
+      22.34,
+      -0.48
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      -0.525
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_guardia",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.375,
+      25.81,
+      -0.38
+    ],
+    "to": [
+      1.375,
+      26.23,
+      0.38
+    ],
+    "origin": [
+      0.0,
+      26.02,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_guardia_facet",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          10,
+          18,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          14,
+          18,
+          10,
+          21
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.175,
+      25.98,
+      -0.45
+    ],
+    "to": [
+      1.175,
+      26.18,
+      -0.35
+    ],
+    "origin": [
+      0.0,
+      26.08,
+      -0.4
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_guardia_punta_izq",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15
+    ],
+    "from": [
+      1.12,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      1.5,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_guardia_punta_der",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15
+    ],
+    "from": [
+      -1.5,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      -1.12,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      -1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_sello_frontal",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      -0.55
+    ],
+    "to": [
+      0.19,
+      26.25,
+      -0.41
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      -0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_sello_posterior",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      0.41
+    ],
+    "to": [
+      0.19,
+      26.25,
+      0.55
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_hoja_0",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          13,
+          13,
+          18,
+          18
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          13,
+          13,
+          18
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0.8814039965821377
+    ],
+    "from": [
+      -0.895,
+      26.2898461629,
+      -0.19
+    ],
+    "to": [
+      0.855,
+      29.0101538371,
+      0.19
+    ],
+    "origin": [
+      -0.02,
+      27.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_filo_0",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0.8814039965821377
+    ],
+    "from": [
+      0.7998893688,
+      26.3042290763,
+      -0.1
+    ],
+    "to": [
+      1.0298893688,
+      29.0245367504,
+      0.1
+    ],
+    "origin": [
+      0.9148893688,
+      27.6643829134,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_lomo_0",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0.8814039965821377
+    ],
+    "from": [
+      -0.9499006094,
+      26.2769246151,
+      -0.23
+    ],
+    "to": [
+      -0.7699006094,
+      28.9972322892,
+      0.23
+    ],
+    "origin": [
+      -0.8599006094,
+      27.6370784522,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_hoja_1",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          9,
+          23,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          23,
+          9,
+          18,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      -0.91,
+      28.8840149255,
+      -0.19
+    ],
+    "to": [
+      0.59,
+      31.4159850745,
+      0.19
+    ],
+    "origin": [
+      -0.16,
+      30.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_filo_1",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      0.5309801241,
+      28.9646129379,
+      -0.1
+    ],
+    "to": [
+      0.7609801241,
+      31.4965830869,
+      0.1
+    ],
+    "origin": [
+      0.6459801241,
+      30.2305980124,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_lomo_1",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      -0.961451591,
+      28.8128697664,
+      -0.23
+    ],
+    "to": [
+      -0.781451591,
+      31.3448399154,
+      0.23
+    ],
+    "origin": [
+      -0.871451591,
+      30.0788548409,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_reflejo_filo",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      0.5959801241,
+      30.2405980124,
+      -0.14
+    ],
+    "to": [
+      0.6959801241,
+      31.0205980124,
+      -0.09
+    ],
+    "origin": [
+      0.6459801241,
+      30.6305980124,
+      -0.115
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_hoja_2",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          22,
+          5,
+          26,
+          9
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          5,
+          22,
+          9
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15.255118703057772
+    ],
+    "from": [
+      -1.13,
+      31.2598684312,
+      -0.19
+    ],
+    "to": [
+      0.12,
+      33.0901315688,
+      0.19
+    ],
+    "origin": [
+      -0.505,
+      32.175,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_filo_2",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15.255118703057772
+    ],
+    "from": [
+      0.0934866987,
+      31.4471510899,
+      -0.1
+    ],
+    "to": [
+      0.3234866987,
+      32.8774142275,
+      0.1
+    ],
+    "origin": [
+      0.2084866987,
+      32.1622826587,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_lomo_2",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15.255118703057772
+    ],
+    "from": [
+      -1.1115871734,
+      31.1116763975,
+      -0.23
+    ],
+    "to": [
+      -0.9315871734,
+      32.5419395352,
+      0.23
+    ],
+    "origin": [
+      -1.0215871734,
+      31.8268079663,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_punta_filo",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -39
+    ],
+    "from": [
+      -1.25,
+      32.63,
+      -0.12
+    ],
+    "to": [
+      -0.25,
+      33.63,
+      0.12
+    ],
+    "origin": [
+      -0.75,
+      33.13,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_punta_nucleo",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -39
+    ],
+    "from": [
+      -1.16,
+      32.69,
+      -0.155
+    ],
+    "to": [
+      -0.38,
+      33.51,
+      0.135
+    ],
+    "origin": [
+      -0.77,
+      33.1,
+      -0.01
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_fp_left_incrustacion",
+    "parent": "dagger_fp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      1
+    ],
+    "from": [
+      -0.11,
+      26.79,
+      -0.2735
+    ],
+    "to": [
+      0.04,
+      27.31,
+      -0.2185
+    ],
+    "origin": [
+      -0.035,
+      27.05,
+      -0.246
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_alma_mango",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.43,
+      22.15,
+      -0.41
+    ],
+    "to": [
+      0.43,
+      25.85,
+      0.41
+    ],
+    "origin": [
+      0.0,
+      24,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_cuero",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          4,
+          24,
+          7,
+          27
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          7,
+          24,
+          4,
+          27
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.515,
+      22.425,
+      -0.455
+    ],
+    "to": [
+      0.515,
+      25.575,
+      0.405
+    ],
+    "origin": [
+      0.0,
+      24,
+      -0.025
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_venda_0",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      25.01,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      25.29,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      25.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_venda_1",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      24.26,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      24.54,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      24.4,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_venda_2",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      23.51,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.79,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      23.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_venda_3",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      22.76,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.04,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      22.9,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_collar",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.58,
+      25.445,
+      -0.5
+    ],
+    "to": [
+      0.58,
+      25.795,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      25.62,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_pomo",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.59,
+      21.94,
+      -0.5
+    ],
+    "to": [
+      0.59,
+      22.42,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_pomo_centro",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      45
+    ],
+    "from": [
+      -0.16,
+      22.02,
+      -0.57
+    ],
+    "to": [
+      0.16,
+      22.34,
+      -0.48
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      -0.525
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_guardia",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.375,
+      25.81,
+      -0.38
+    ],
+    "to": [
+      1.375,
+      26.23,
+      0.38
+    ],
+    "origin": [
+      0.0,
+      26.02,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_guardia_facet",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          10,
+          18,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          14,
+          18,
+          10,
+          21
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.175,
+      25.98,
+      -0.45
+    ],
+    "to": [
+      1.175,
+      26.18,
+      -0.35
+    ],
+    "origin": [
+      0.0,
+      26.08,
+      -0.4
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_guardia_punta_izq",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15
+    ],
+    "from": [
+      -1.5,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      -1.12,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      -1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_guardia_punta_der",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15
+    ],
+    "from": [
+      1.12,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      1.5,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_sello_frontal",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      -0.55
+    ],
+    "to": [
+      0.19,
+      26.25,
+      -0.41
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      -0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_sello_posterior",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      0.41
+    ],
+    "to": [
+      0.19,
+      26.25,
+      0.55
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_hoja_0",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          13,
+          13,
+          18,
+          18
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          13,
+          13,
+          18
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -0.8814039965821377
+    ],
+    "from": [
+      -0.855,
+      26.2898461629,
+      -0.19
+    ],
+    "to": [
+      0.895,
+      29.0101538371,
+      0.19
+    ],
+    "origin": [
+      0.02,
+      27.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_filo_0",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -0.8814039965821377
+    ],
+    "from": [
+      -1.0298893688,
+      26.3042290763,
+      -0.1
+    ],
+    "to": [
+      -0.7998893688,
+      29.0245367504,
+      0.1
+    ],
+    "origin": [
+      -0.9148893688,
+      27.6643829134,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_lomo_0",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -0.8814039965821377
+    ],
+    "from": [
+      0.7699006094,
+      26.2769246151,
+      -0.23
+    ],
+    "to": [
+      0.9499006094,
+      28.9972322892,
+      0.23
+    ],
+    "origin": [
+      0.8599006094,
+      27.6370784522,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_hoja_1",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          9,
+          23,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          23,
+          9,
+          18,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      -0.59,
+      28.8840149255,
+      -0.19
+    ],
+    "to": [
+      0.91,
+      31.4159850745,
+      0.19
+    ],
+    "origin": [
+      0.16,
+      30.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_filo_1",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      -0.7609801241,
+      28.9646129379,
+      -0.1
+    ],
+    "to": [
+      -0.5309801241,
+      31.4965830869,
+      0.1
+    ],
+    "origin": [
+      -0.6459801241,
+      30.2305980124,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_lomo_1",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      0.781451591,
+      28.8128697664,
+      -0.23
+    ],
+    "to": [
+      0.961451591,
+      31.3448399154,
+      0.23
+    ],
+    "origin": [
+      0.871451591,
+      30.0788548409,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_reflejo_filo",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -5.710593137499644
+    ],
+    "from": [
+      -0.6959801241,
+      30.2405980124,
+      -0.14
+    ],
+    "to": [
+      -0.5959801241,
+      31.0205980124,
+      -0.09
+    ],
+    "origin": [
+      -0.6459801241,
+      30.6305980124,
+      -0.115
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_hoja_2",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          22,
+          5,
+          26,
+          9
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          5,
+          22,
+          9
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15.255118703057772
+    ],
+    "from": [
+      -0.12,
+      31.2598684312,
+      -0.19
+    ],
+    "to": [
+      1.13,
+      33.0901315688,
+      0.19
+    ],
+    "origin": [
+      0.505,
+      32.175,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_filo_2",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15.255118703057772
+    ],
+    "from": [
+      -0.3234866987,
+      31.4471510899,
+      -0.1
+    ],
+    "to": [
+      -0.0934866987,
+      32.8774142275,
+      0.1
+    ],
+    "origin": [
+      -0.2084866987,
+      32.1622826587,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_lomo_2",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15.255118703057772
+    ],
+    "from": [
+      0.9315871734,
+      31.1116763975,
+      -0.23
+    ],
+    "to": [
+      1.1115871734,
+      32.5419395352,
+      0.23
+    ],
+    "origin": [
+      1.0215871734,
+      31.8268079663,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_punta_filo",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      39
+    ],
+    "from": [
+      0.25,
+      32.63,
+      -0.12
+    ],
+    "to": [
+      1.25,
+      33.63,
+      0.12
+    ],
+    "origin": [
+      0.75,
+      33.13,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_punta_nucleo",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      39
+    ],
+    "from": [
+      0.38,
+      32.69,
+      -0.155
+    ],
+    "to": [
+      1.16,
+      33.51,
+      0.135
+    ],
+    "origin": [
+      0.77,
+      33.1,
+      -0.01
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_right_incrustacion",
+    "parent": "dagger_tp_right",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -1
+    ],
+    "from": [
+      -0.04,
+      26.79,
+      -0.2735
+    ],
+    "to": [
+      0.11,
+      27.31,
+      -0.2185
+    ],
+    "origin": [
+      0.035,
+      27.05,
+      -0.246
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_alma_mango",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          8,
+          18,
+          10,
+          19
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.43,
+      22.15,
+      -0.41
+    ],
+    "to": [
+      0.43,
+      25.85,
+      0.41
+    ],
+    "origin": [
+      0.0,
+      24,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_cuero",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          4,
+          24,
+          7,
+          27
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          7,
+          24,
+          4,
+          27
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          4,
+          24,
+          7,
+          25
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.515,
+      22.425,
+      -0.455
+    ],
+    "to": [
+      0.515,
+      25.575,
+      0.405
+    ],
+    "origin": [
+      0.0,
+      24,
+      -0.025
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_venda_0",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      25.01,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      25.29,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      25.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_venda_1",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      24.26,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      24.54,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      24.4,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_venda_2",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      23.51,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.79,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      23.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_venda_3",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          6,
+          21,
+          9,
+          22
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.56,
+      22.76,
+      -0.475
+    ],
+    "to": [
+      0.56,
+      23.04,
+      0.475
+    ],
+    "origin": [
+      0.0,
+      22.9,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_collar",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.58,
+      25.445,
+      -0.5
+    ],
+    "to": [
+      0.58,
+      25.795,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      25.62,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_pomo",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -0.59,
+      21.94,
+      -0.5
+    ],
+    "to": [
+      0.59,
+      22.42,
+      0.5
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_pomo_centro",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -45
+    ],
+    "from": [
+      -0.16,
+      22.02,
+      -0.57
+    ],
+    "to": [
+      0.16,
+      22.34,
+      -0.48
+    ],
+    "origin": [
+      0.0,
+      22.18,
+      -0.525
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_guardia",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.375,
+      25.81,
+      -0.38
+    ],
+    "to": [
+      1.375,
+      26.23,
+      0.38
+    ],
+    "origin": [
+      0.0,
+      26.02,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_guardia_facet",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          10,
+          18,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          14,
+          18,
+          10,
+          21
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          11,
+          20,
+          14,
+          21
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "from": [
+      -1.175,
+      25.98,
+      -0.45
+    ],
+    "to": [
+      1.175,
+      26.18,
+      -0.35
+    ],
+    "origin": [
+      0.0,
+      26.08,
+      -0.4
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_guardia_punta_izq",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15
+    ],
+    "from": [
+      1.12,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      1.5,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_guardia_punta_der",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -15
+    ],
+    "from": [
+      -1.5,
+      25.845,
+      -0.37
+    ],
+    "to": [
+      -1.12,
+      26.395,
+      0.37
+    ],
+    "origin": [
+      -1.31,
+      26.12,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_sello_frontal",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      -0.55
+    ],
+    "to": [
+      0.19,
+      26.25,
+      -0.41
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      -0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_sello_posterior",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -45
+    ],
+    "from": [
+      -0.19,
+      25.87,
+      0.41
+    ],
+    "to": [
+      0.19,
+      26.25,
+      0.55
+    ],
+    "origin": [
+      0.0,
+      26.06,
+      0.48
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_hoja_0",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          13,
+          13,
+          18,
+          18
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          13,
+          13,
+          18
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0.8814039965821377
+    ],
+    "from": [
+      -0.895,
+      26.2898461629,
+      -0.19
+    ],
+    "to": [
+      0.855,
+      29.0101538371,
+      0.19
+    ],
+    "origin": [
+      -0.02,
+      27.65,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_filo_0",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0.8814039965821377
+    ],
+    "from": [
+      0.7998893688,
+      26.3042290763,
+      -0.1
+    ],
+    "to": [
+      1.0298893688,
+      29.0245367504,
+      0.1
+    ],
+    "origin": [
+      0.9148893688,
+      27.6643829134,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_lomo_0",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      0.8814039965821377
+    ],
+    "from": [
+      -0.9499006094,
+      26.2769246151,
+      -0.23
+    ],
+    "to": [
+      -0.7699006094,
+      28.9972322892,
+      0.23
+    ],
+    "origin": [
+      -0.8599006094,
+      27.6370784522,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_hoja_1",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          9,
+          23,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          23,
+          9,
+          18,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      -0.91,
+      28.8840149255,
+      -0.19
+    ],
+    "to": [
+      0.59,
+      31.4159850745,
+      0.19
+    ],
+    "origin": [
+      -0.16,
+      30.15,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_filo_1",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      0.5309801241,
+      28.9646129379,
+      -0.1
+    ],
+    "to": [
+      0.7609801241,
+      31.4965830869,
+      0.1
+    ],
+    "origin": [
+      0.6459801241,
+      30.2305980124,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_lomo_1",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      -0.961451591,
+      28.8128697664,
+      -0.23
+    ],
+    "to": [
+      -0.781451591,
+      31.3448399154,
+      0.23
+    ],
+    "origin": [
+      -0.871451591,
+      30.0788548409,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_reflejo_filo",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          26,
+          4,
+          28,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      5.710593137499644
+    ],
+    "from": [
+      0.5959801241,
+      30.2405980124,
+      -0.14
+    ],
+    "to": [
+      0.6959801241,
+      31.0205980124,
+      -0.09
+    ],
+    "origin": [
+      0.6459801241,
+      30.6305980124,
+      -0.115
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_hoja_2",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          22,
+          5,
+          26,
+          9
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          26,
+          5,
+          22,
+          9
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15.255118703057772
+    ],
+    "from": [
+      -1.13,
+      31.2598684312,
+      -0.19
+    ],
+    "to": [
+      0.12,
+      33.0901315688,
+      0.19
+    ],
+    "origin": [
+      -0.505,
+      32.175,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_filo_2",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15.255118703057772
+    ],
+    "from": [
+      0.0934866987,
+      31.4471510899,
+      -0.1
+    ],
+    "to": [
+      0.3234866987,
+      32.8774142275,
+      0.1
+    ],
+    "origin": [
+      0.2084866987,
+      32.1622826587,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_lomo_2",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          4,
+          23,
+          6
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      15.255118703057772
+    ],
+    "from": [
+      -1.1115871734,
+      31.1116763975,
+      -0.23
+    ],
+    "to": [
+      -0.9315871734,
+      32.5419395352,
+      0.23
+    ],
+    "origin": [
+      -1.0215871734,
+      31.8268079663,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_punta_filo",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -39
+    ],
+    "from": [
+      -1.25,
+      32.63,
+      -0.12
+    ],
+    "to": [
+      -0.25,
+      33.63,
+      0.12
+    ],
+    "origin": [
+      -0.75,
+      33.13,
+      0
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_punta_nucleo",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          18,
+          11,
+          21,
+          14
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      -39
+    ],
+    "from": [
+      -1.16,
+      32.69,
+      -0.155
+    ],
+    "to": [
+      -0.38,
+      33.51,
+      0.135
+    ],
+    "origin": [
+      -0.77,
+      33.1,
+      -0.01
+    ]
+  },
+  {
+    "op": "add_cube",
+    "name": "dagger_tp_left_incrustacion",
+    "parent": "dagger_tp_left",
+    "box_uv": false,
+    "texture": "atlas_aprobado_R1",
+    "faces": {
+      "north": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "east": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "south": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "west": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "up": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      },
+      "down": {
+        "uv": [
+          21,
+          6,
+          24,
+          7
+        ],
+        "texture": 0
+      }
+    },
+    "rotation": [
+      0,
+      0,
+      1
+    ],
+    "from": [
+      -0.11,
+      26.79,
+      -0.2735
+    ],
+    "to": [
+      0.04,
+      27.31,
+      -0.2185
+    ],
+    "origin": [
+      -0.035,
+      27.05,
+      -0.246
+    ]
+  },
+  {
+    "op": "add_animation",
+    "name": "animation.warland_venue.shadow_daggers.first_person",
+    "length": 1,
+    "loop": "loop",
+    "snapping": 20
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      -22.038153,
+      54.2413,
+      -59.244248
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      -0.66,
+      2.19,
+      0.86
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "daggers_fp_pose",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      1,
+      1,
+      1
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      15.069291,
+      -0.0,
+      15.619392
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_fp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      15.069291,
+      -0.0,
+      -15.619392
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      -10.5,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_fp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_tp_right",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_tp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_tp_left",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.first_person",
+    "bone": "dagger_tp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "add_animation",
+    "name": "animation.warland_venue.shadow_daggers.third_person",
+    "length": 1,
+    "loop": "loop",
+    "snapping": 20
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "daggers_fp_pose",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_fp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_fp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      90.0,
+      45.0,
+      90.0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_tp_right",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_tp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      1,
+      1,
+      1
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      90.0,
+      -27.0,
+      -90.0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_tp_left",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      0,
+      0,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.third_person",
+    "bone": "dagger_tp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      1,
+      1,
+      1
+    ],
+    "interpolation": "linear"
+  }
+]

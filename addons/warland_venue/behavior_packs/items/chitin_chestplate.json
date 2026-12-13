@@ -1,0 +1,49 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:chitin_chestplate"
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "warland_meteor_chitin_chestplate"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:chitin_chestplate.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 592
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "warland_meteor:chitin_chestplate"
+            ],
+            "repair_amount": "context.other->query.remaining_durability"
+          },
+          {
+            "items": [
+              "warland_meteor:astral_repair_core"
+            ],
+            "repair_amount": "query.max_durability"
+          }
+        ]
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 10
+      },
+      "minecraft:fire_resistant": {
+        "value": true
+      }
+    }
+  }
+}

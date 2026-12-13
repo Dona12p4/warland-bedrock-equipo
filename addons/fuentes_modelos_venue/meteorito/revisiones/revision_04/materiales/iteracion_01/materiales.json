@@ -1,0 +1,41 @@
+{
+  "status": "Propuesta R4; no publicada ni validada",
+  "reference": "venue/referencias/moodboard.jpeg",
+  "palette": {
+    "fissure": "#12131A",
+    "shadow": "#232631",
+    "low": "#2B2E3B",
+    "slate": "#383C49",
+    "slate2": "#454A57",
+    "edge": "#5C6070",
+    "glint": "#777D8C",
+    "dormant": "#493650",
+    "violetBank": "#30203E",
+    "violetDark": "#3B185F",
+    "violet": "#7B2CBF",
+    "violetBright": "#A040FF",
+    "violetLight": "#CD9DFF",
+    "cyanBank": "#173B41",
+    "cyanDark": "#00605B",
+    "cyan": "#00B49D",
+    "cyanBright": "#00F0D0",
+    "cyanLight": "#8EF5E9"
+  },
+  "rules": [
+    "16×16 opaco para bloques; atlas512×512 conserva layout/UV R3",
+    "Placas irregulares tileables, sin marco de16px",
+    "Violeta principal y cian en ramas secundarias; sin gradientes suaves",
+    "Corteza no emisiva; núcleo conserva ventanas north/east del atlas",
+    "No cambia geometría, animaciones, núcleos, luz8, loot, IDs ni runtime"
+  ],
+  "model_source_sha256": "a6f085c50cb1287adb512dd5a91ed545cdb5ed771a49936f2bd81ddec9bc0d49",
+  "original_atlas_sha256": "d2aa834c8781bcc985e290d2a061b681f143969786754d4d0d562b64d3c99c2b",
+  "files": {
+    "rock.png": "fb9bd6fa22500fd83989b9bf40cf724a536f2dcdf7685288813fc8a3a5a85f3b",
+    "core.png": "90e4180b54c7a3c62d06b6e6c7c2e9d3286613abc96fe00d1f1f3580491f16e0",
+    "meteorito_astral.png": "c5d04b9725082f1d5819db6fa531779ab4b2c01b84ad995043e69ea3f91c4082",
+    "meteorito_astral_emissive.png": "57e82461efe6f522735e4a09d78da2efa134213d4a914ed316bc61abb4c45e96",
+    "meteorito_astral_mer.png": "3f7bd1a24f3d024a11b7bf6c4ad2ad801ab4be5b8f359ddc5e7de89ca86feeb7"
+  },
+  "comparison": "comparativa_2d.png: arriba0.1.9, abajoR4; izquierda corteza/derecha núcleo. Escalado nearest, no render Bedrock."
+}

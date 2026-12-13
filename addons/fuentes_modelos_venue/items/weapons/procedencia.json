@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-03",
+  "status": "Dise\u00f1o R1 aprobado; exportaci\u00f3n y render en cliente por validar",
+  "method": "ImageMagick 32x32 point resize, alpha threshold50%; sin repintado ni nueva generaci\u00f3n",
+  "items": {
+    "astral_spear": {
+      "source": "venue/previews/armas/revision_01/fuentes/lanza_astral.png",
+      "source_sha256": "256309790cc128d7c8b40bd96d03562ba41d028e95cf95fab4d949834a9efef1",
+      "sha256": "8f1f626e4347d742ab9e9ad4cb882fb639c6ff71dfd63b6474e7e97ae091e7e6",
+      "dimensions": [
+        32,
+        32
+      ],
+      "preview": "astral_spear_preview.png"
+    },
+    "void_scythe": {
+      "source": "venue/previews/armas/revision_01/fuentes/guadana_del_vacio.png",
+      "source_sha256": "010f231a09090e20282881cd80ec9677a7127bb1831b1d5165092c84ced0da68",
+      "sha256": "22d6cb10322dc562abb208187a6ce3d7d860d7fc5ab43f088c31ad4a36bdc964",
+      "dimensions": [
+        32,
+        32
+      ],
+      "preview": "void_scythe_preview.png"
+    }
+  },
+  "official_sources": {
+    "netherite_spear.jsonc": {
+      "sha256": "919bf283789b07cf70c9243fcd44e729bc09565c91a45ab8dcc3b5695913bb96"
+    },
+    "spear.animation.json": {
+      "sha256": "8446937efe10c463d0fa1b514f4dc416c9cdd2dd6d241dc957e947203eb62df9"
+    },
+    "spear.animation_controllers.json": {
+      "sha256": "d9c21ff87b777f0ddea579e6aab85502da56308b443de2cf266164d2377ac9e5"
+    },
+    "spear.geo.json": {
+      "sha256": "792b03858b4fda9ac807968da6a3f8e897ea2fba681f5dacdbe793e81f2a9b27"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "dagas.bbmodel": "3e52bdab33803b821deb2497531058851d4d11166521ad1677e938ee5226ffc5",
+    "presentacion.json": "c50fe39846e9b9de6c2d768b58da61289a7810bb30835d8b3558705cb5181174",
+    "muestras_ataque.json": "fbfa842b28addd0c02033d5d2061b0083fd860ddf4a90b03c0bd0c1224a12c89",
+    "operaciones_mcp.json": "319e8519b35f3a141ab13e5905a6ba28a8878b5abbfff639d4edb99aa1fdf55d",
+    "blockbench.geo.json": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+    "blockbench.animation.json": "f57029513e7f8699d674d1b7036e4463b016bbaa2fd5d472e10384d370da2715",
+    "shadow_daggers.geo.json": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+    "shadow_daggers.animation.json": "6c5292ac2c74b0c4d462e85fcaaa1a4d5ef5f34ff37eec69771fe697e79e7483",
+    "shadow_daggers.attachable.json": "58f65424b7bf704620f65dee7143f51eaa45b16c94371e2a5d07688d3771fdb7",
+    "shadow_daggers.render_controllers.json": "185aca66b44047ebaf2eb0139c5bcc980aec175669da7e921d810216a83d1437",
+    "fidelidad_r4.json": "9d9181e1c390cd919c4e505bbbddf26459c9f72de5ec54a87e25108e05666e40",
+    "preservacion_r8.json": "36311ca4770b8d2f3270c3935acac891932bdea207a90841a056649c3f871ed0"
+  },
+  "source_approval": "Forma R4, agarre TP R8 y visibilidad conservados. Reposo FP tipo espada y corte doble visual autorizados.",
+  "method": "MCP edit/export sobre copia R8; fase desde attack_time público, sin reloj nuevo. Compensación FP estimada .70 con f=sin(180p).",
+  "triangles_visible_upper_bound": 672,
+  "status": "Por validar: movimiento FP real con nativo, corte doble y agarre durante animación."
+}

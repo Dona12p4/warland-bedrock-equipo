@@ -1,0 +1,13 @@
+{
+  "tool": "Blockbench MCP export_bedrock_geometry/export_bedrock_animation, ejecutadas dos veces sobre dagas.bbmodel",
+  "results": {
+    "blockbench.geo.json": {
+      "sha256": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+      "second_export_identical_bytes": true
+    },
+    "blockbench.animation.json": {
+      "sha256": "a00f32a57a4174ee72fbf2c56bde13b76b8f79911e9a8ad4e0008ef2a432bb2a",
+      "second_export_identical_bytes": true
+    }
+  }
+}

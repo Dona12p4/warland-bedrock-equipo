@@ -1,0 +1,23 @@
+{
+  "meteorito_astral.bbmodel": "1657bcf0cbe08d0c443a787bce5ca843c2c8757cff5af02691b080f15e5c1693",
+  "comparativa_materiales.bbmodel": "59f51f97336ef85e681197974c8b0924b1a5db85d8ffa069f2713acc12b71333",
+  "exports/meteorito_astral.geo.json": "22e5b6ca03099e040fc8301f12c9decb39d365f4c8fddfdc2ce62a4c8d0b0708",
+  "exports/meteorito_astral.animation.json": "650373df81a17f0f24443df9525cccb6dfad09be8dc7261c7444cc81e796cb18",
+  "textures/blocks/core.png": "1c54c3c0c01fe65278cbbaa3a6b91f23c2fa148dbefd5435df8d261322a95283",
+  "textures/blocks/core_mer.png": "b77893858fe7279104dc4e43d4250fc1363a5791d887505d711eb65a076b111f",
+  "textures/blocks/rock.png": "945ec2a191cfd3db83290cbd94592e162d2e8635ec99c3d92c11e550abc9ec87",
+  "textures/comparativa_materiales.png": "4d1fb661c6796b5502e68ff0042b7c0f07046d07b3181cb0fa17b8b2b2d01c2e",
+  "textures/meteorito_astral.png": "d2aa834c8781bcc985e290d2a061b681f143969786754d4d0d562b64d3c99c2b",
+  "textures/meteorito_astral_emissive.png": "d4b6e28b9ae52e74547f78e34490d970f41b3f6d85f4b9ee9bd94e01a0d6a2e1",
+  "textures/meteorito_astral_mer.png": "4057897f71630932b6053df19260847b1775df9e25dd163772f5bfedc3285969",
+  "textures/particle/chispa_pixel.png": "a98bb388ca8dc3a19bc11f92f864cf8158812ad173145adeede1fe402017594b",
+  "textures/particle/humo_pixel.png": "4206d0dc0862180cb85353ad22719885fcb837e008e9b6540ac9ddfd560500c2",
+  "exports/textures/particle/estela_astral.png": "a98bb388ca8dc3a19bc11f92f864cf8158812ad173145adeede1fe402017594b",
+  "exports/textures/particle/humo_caida.png": "4206d0dc0862180cb85353ad22719885fcb837e008e9b6540ac9ddfd560500c2",
+  "exports/textures/particle/onda_astral.png": "a98bb388ca8dc3a19bc11f92f864cf8158812ad173145adeede1fe402017594b",
+  "exports/textures/particle/polvo_impacto.png": "4206d0dc0862180cb85353ad22719885fcb837e008e9b6540ac9ddfd560500c2",
+  "exports/particles/estela_astral.json": "44a542de7d92c7e22d5ae1a1b0e22e6df6af39763cbc95c944f3ced29c55b418",
+  "exports/particles/humo_caida.json": "181663723d4f28078fa2909126be9dd850812ba658a9066e286f4a56c75f818a",
+  "exports/particles/onda_astral.json": "4ce60ed181a4dc1d5b673dd4910734ad191ea0841a5c6f769bbbb644c4c0a4df",
+  "exports/particles/polvo_impacto.json": "6b796b0228a52f732d5d6625981405c92c811c1e48973e8f8353d577596b95cc"
+}

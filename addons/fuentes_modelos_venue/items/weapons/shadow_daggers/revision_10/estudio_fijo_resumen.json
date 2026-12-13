@@ -1,0 +1,152 @@
+[
+  {
+    "case": "r9_sincronizado",
+    "sides": {
+      "right": {
+        "max_frame_step_uv": 0.019493464270283645,
+        "path_length_uv": 0.5501669197147483,
+        "minimum_face_cosine": 0.7418474871958491,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.7386080808453449,
+          0.9594291617818212
+        ]
+      },
+      "left": {
+        "max_frame_step_uv": 0.015565344203397157,
+        "path_length_uv": 0.4550511093444776,
+        "minimum_face_cosine": 0.9417473646019632,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.8199999995667743,
+          0.9991318393364825
+        ]
+      }
+    }
+  },
+  {
+    "case": "r10_gesto_suave",
+    "sides": {
+      "right": {
+        "max_frame_step_uv": 0.17382544937821062,
+        "path_length_uv": 1.859853667081701,
+        "minimum_face_cosine": 0.2871107415126418,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.5728006295691297,
+          0.9045759051222404
+        ]
+      },
+      "left": {
+        "max_frame_step_uv": 0.22226726732217297,
+        "path_length_uv": 1.8600312894845168,
+        "minimum_face_cosine": 0.470630540450804,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.6814638112943217,
+          0.9549644582580303
+        ]
+      }
+    }
+  },
+  {
+    "case": "r10_ambas_suaves_20hz",
+    "sides": {
+      "right": {
+        "max_frame_step_uv": 0.17382544937821062,
+        "path_length_uv": 0.8309782349567524,
+        "minimum_face_cosine": 0.2871107415126418,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.5728006295691297,
+          0.8507242853852213
+        ]
+      },
+      "left": {
+        "max_frame_step_uv": 0.22226726732217297,
+        "path_length_uv": 0.6895091660929387,
+        "minimum_face_cosine": 0.470630540450804,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.6886284163934172,
+          0.8499743488126696
+        ]
+      }
+    }
+  },
+  {
+    "case": "r10_ambas_suaves_continuo",
+    "sides": {
+      "right": {
+        "max_frame_step_uv": 0.020046452468272163,
+        "path_length_uv": 0.49840593728190097,
+        "minimum_face_cosine": 0.7498870683076648,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.6962385707070827,
+          0.8589127977476692
+        ]
+      },
+      "left": {
+        "max_frame_step_uv": 0.015565344203397157,
+        "path_length_uv": 0.29067655148398125,
+        "minimum_face_cosine": 0.9550454392743373,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.7690047994752571,
+          0.859308254306922
+        ]
+      }
+    }
+  },
+  {
+    "case": "r10_comp_atras",
+    "sides": {
+      "right": {
+        "max_frame_step_uv": 0.19049806434595587,
+        "path_length_uv": 1.1954662686180182,
+        "minimum_face_cosine": 0.2871107415126418,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.5728006295691297,
+          0.8963982669373949
+        ]
+      },
+      "left": {
+        "max_frame_step_uv": 0.22155590853883664,
+        "path_length_uv": 1.4213829267057656,
+        "minimum_face_cosine": 0.470630540450804,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.6266621393992479,
+          0.9891929138372133
+        ]
+      }
+    }
+  },
+  {
+    "case": "r10_comp_adelante",
+    "sides": {
+      "right": {
+        "max_frame_step_uv": 0.12538959962658044,
+        "path_length_uv": 1.3848394322448752,
+        "minimum_face_cosine": 0.5080387981622825,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.534868311239845,
+          1.0512238840423196
+        ]
+      },
+      "left": {
+        "max_frame_step_uv": 0.21869588819514424,
+        "path_length_uv": 1.5545736620915607,
+        "minimum_face_cosine": 0.8151874749869812,
+        "fully_outside_frames": 0,
+        "guard_y_range_uv": [
+          0.5789029854887796,
+          1.0676317320752213
+        ]
+      }
+    }
+  }
+]

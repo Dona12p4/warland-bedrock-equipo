@@ -1,0 +1,18 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "dagas.bbmodel": "167d504abe556d0987efbe2878a91d6d9ed2c0c2695e2a27f21d496f28ac9d8c",
+    "presentacion.json": "657b32d535304a44f1e5e036e3350449c8ecaaf7f7779d4a3a3063bf8b90157e",
+    "filas.json": "84c4ca419c1061b1670821bcfa37c516858eab3dfef631d0b6860f94c3a87cbc",
+    "blockbench.geo.json": "41aa54b16b26c41c111f78441ed5b4fea20532170826d66e098708da1c0913d6",
+    "blockbench.animation.json": "57512bd5009b11ac6871fb1c8b0cdf26f3a7d0d86f343b7c6f863e758cd701ee",
+    "shadow_daggers.geo.json": "7206ea51879a0b9c2247f34be5ed1331df1a752ca7ecea542579742a8e9e907f",
+    "shadow_daggers.animation.json": "20ace94d2226f8dd91872feb616fda9fb0db0ff29c1f5f739ee60a830c7639f6",
+    "shadow_daggers.attachable.json": "d8927925a3c8f1575c08cce6bffc9d561f0e2d35249bc6948a49daca39a9c621",
+    "shadow_daggers.render_controllers.json": "46e6a272b8fd5f5aa373dbd9a05e9be7305d662f3effb09424311a9707f6c780"
+  },
+  "method": "Blockbench MCP create/edit + export_bedrock_geometry/export_bedrock_animation; adaptación de límites visibles y format_version de animación, sin cambiar primitivas.",
+  "triangles_visible_upper_bound": 672,
+  "status": "Modelo y estudio comprobados; encuadre y movimiento en cliente No probado."
+}

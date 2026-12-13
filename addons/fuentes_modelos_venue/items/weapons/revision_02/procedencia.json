@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-03",
+  "method": "Imagegen retexturizado; ImageMagick nearest y alpha exacto vanilla, sin repintado por c\u00f3digo",
+  "items": [
+    {
+      "kind": "item",
+      "file": "astral_spear_item.png",
+      "size": 16,
+      "sha256": "0004227d5a74987207adf8c195bfac5cea575196024c1c7afd7072ca64860a7c",
+      "vanilla_file": "vanilla_item_netherite_spear.png",
+      "vanilla_sha256": "b18daf573a39b022412d624233b44697f3a620430da65e9f6f9681cb08c6809e",
+      "alpha_sha256": "4d508566c6866b6b7e425e55fd08a5958a6221de06a60d03e746a77bb16e3d11",
+      "visible_pixels": 74,
+      "silhouette_matches_vanilla": true,
+      "generated_source": "generated_item.png",
+      "generated_sha256": "d7cd1f79d10bf8eb8b9aac8ffe9ada637206b9ad04d937a547781b5fa9152a0b"
+    },
+    {
+      "kind": "entity",
+      "file": "astral_spear_entity.png",
+      "size": 32,
+      "sha256": "ad09df5fd85cfee76539bd197d1555b9b33abbe15d07f7ed19301640e8b10074",
+      "vanilla_file": "vanilla_entity_netherite_spear.png",
+      "vanilla_sha256": "2935208bf11136bfc8c567d7c8be7869993f97fed293a285a6d81c7c3704fe43",
+      "alpha_sha256": "02caaf640222a3691b1fbadb83418334d818e1a2bb0d4d62c30c762cc8d14665",
+      "visible_pixels": 122,
+      "silhouette_matches_vanilla": true,
+      "generated_source": "generated_entity.png",
+      "generated_sha256": "b1c3d9f63af77a48633eb8688a44bd0b2bf09d81cccb15d01bd339ebac9825e8"
+    }
+  ]
+}

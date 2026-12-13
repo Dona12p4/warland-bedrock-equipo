@@ -1,0 +1,39 @@
+{
+  "variants": [
+    {
+      "variante": 1,
+      "geometry_texture_source_unchanged": true,
+      "third_person_source_R9_unchanged": true,
+      "overlay_animation_ids": [
+        "animation.warland_venue.scythe.held_first_person"
+      ],
+      "sha256": "bb5f38728834bf61a547ee69d0e0899d9837eb5768183c64a38525efa519f484",
+      "max_shaft_axis_error_after_rounding": 7.754313792590617e-05
+    },
+    {
+      "variante": 2,
+      "geometry_texture_source_unchanged": true,
+      "third_person_source_R9_unchanged": true,
+      "overlay_animation_ids": [
+        "animation.warland_venue.scythe.held_first_person"
+      ],
+      "sha256": "1e6987d0e2e0ec2d782f401136aba1b60b129028e035f8e54bc317fc5f36869a",
+      "max_shaft_axis_error_after_rounding": 8.882082679223524e-05
+    },
+    {
+      "variante": 3,
+      "geometry_texture_source_unchanged": true,
+      "third_person_source_R9_unchanged": true,
+      "overlay_animation_ids": [
+        "animation.warland_venue.scythe.held_first_person"
+      ],
+      "sha256": "d62b4245ad42c538756b3cf4d84d6cad0da9d106f8f8c9617fc889e5018280aa",
+      "max_shaft_axis_error_after_rounding": 5.9658142853413754e-05
+    }
+  ],
+  "protected_files_unchanged": 410,
+  "runtime_modified": false,
+  "server_modified": false,
+  "client_validated": false,
+  "blockbench_geometry_checks_pass": true
+}

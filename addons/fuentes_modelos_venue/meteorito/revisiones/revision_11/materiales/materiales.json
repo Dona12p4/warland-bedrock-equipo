@@ -1,0 +1,58 @@
+{
+  "revision": "11",
+  "status": "Roca R9 intacta; brillo solo en grietas, por validar en cliente",
+  "method": "Sustitución de tres tonos violeta guiada por imagegen. Roca y cian R9 idénticos. Misma distribución, alfa, dimensiones y UV.",
+  "palette": {
+    "68,63,77": [
+      68,
+      63,
+      77
+    ],
+    "80,74,90": [
+      80,
+      74,
+      90
+    ],
+    "46,43,54": [
+      46,
+      43,
+      54
+    ],
+    "57,53,66": [
+      57,
+      53,
+      66
+    ],
+    "91,84,100": [
+      91,
+      84,
+      100
+    ],
+    "148,93,185": [
+      224,
+      87,
+      247
+    ],
+    "174,118,211": [
+      241,
+      161,
+      255
+    ],
+    "83,181,182": [
+      83,
+      181,
+      182
+    ],
+    "120,76,157": [
+      176,
+      50,
+      220
+    ]
+  },
+  "files": {
+    "rock.png": "90051def43257b67a2b46ad7d9f17576871a435e2b062c3c55cc57086b3a0dfb",
+    "core.png": "5e8726416d65df98e9736b29c4b6e6b6c1625b1ed2068c212785d495e5eec37a",
+    "meteorito_astral.png": "ff02903f4c615ba6bff50614dbfb1cb987d36b3b03d4f3a76787679cb4af06ed",
+    "meteorito_corteza.png": "9492cb0f1bc30391794adfc2981c980e3cd5efc1d248f8ba4be6d4bf68ea6e00"
+  }
+}

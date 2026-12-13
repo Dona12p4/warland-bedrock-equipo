@@ -1,0 +1,107 @@
+[
+  {
+    "file": "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_05/estudio_fp.bbmodel",
+    "operations": [
+      {
+        "op": "remove_node",
+        "target": "daggers_tp_right"
+      },
+      {
+        "op": "remove_node",
+        "target": "daggers_tp_left"
+      },
+      {
+        "op": "add_group",
+        "name": "padre_nativo_aproximado_fp",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          -95,
+          45,
+          115
+        ]
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_fp",
+        "parent": "padre_nativo_aproximado_fp"
+      }
+    ]
+  },
+  {
+    "file": "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_05/estudio_tp.bbmodel",
+    "operations": [
+      {
+        "op": "remove_node",
+        "target": "daggers_fp"
+      },
+      {
+        "op": "add_group",
+        "name": "mano_derecha_aproximada",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          18,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "add_group",
+        "name": "mano_izquierda_aproximada",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_tp_right",
+        "parent": "mano_derecha_aproximada"
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_tp_left",
+        "parent": "mano_izquierda_aproximada"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.third_person",
+        "bone": "mano_derecha_aproximada",
+        "channel": "position",
+        "time": 0,
+        "value": [
+          -4,
+          0,
+          0
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.third_person",
+        "bone": "mano_izquierda_aproximada",
+        "channel": "position",
+        "time": 0,
+        "value": [
+          4,
+          0,
+          0
+        ],
+        "interpolation": "linear"
+      }
+    ]
+  }
+]

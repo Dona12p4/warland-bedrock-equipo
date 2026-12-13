@@ -1,0 +1,4012 @@
+{
+  "regions": [
+    {
+      "cube": "pantalon_derecha",
+      "face": "north",
+      "material": "trousers",
+      "uv": [
+        2,
+        2,
+        6,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_derecha",
+      "face": "east",
+      "material": "trousers",
+      "uv": [
+        8,
+        2,
+        12,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_derecha",
+      "face": "south",
+      "material": "trousers",
+      "uv": [
+        14,
+        2,
+        18,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_derecha",
+      "face": "west",
+      "material": "trousers",
+      "uv": [
+        20,
+        2,
+        24,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_derecha",
+      "face": "up",
+      "material": "trousers",
+      "uv": [
+        26,
+        2,
+        30,
+        6
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_derecha",
+      "face": "down",
+      "material": "trousers",
+      "uv": [
+        32,
+        2,
+        36,
+        6
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_derecha",
+      "face": "north",
+      "material": "boots",
+      "uv": [
+        38,
+        2,
+        42,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_derecha",
+      "face": "east",
+      "material": "boots",
+      "uv": [
+        44,
+        2,
+        49,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_derecha",
+      "face": "south",
+      "material": "boots",
+      "uv": [
+        51,
+        2,
+        55,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_derecha",
+      "face": "west",
+      "material": "boots",
+      "uv": [
+        57,
+        2,
+        62,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_derecha",
+      "face": "up",
+      "material": "boots",
+      "uv": [
+        64,
+        2,
+        68,
+        7
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_derecha",
+      "face": "down",
+      "material": "boots",
+      "uv": [
+        70,
+        2,
+        74,
+        7
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_derecha",
+      "face": "north",
+      "material": "leather_dark",
+      "uv": [
+        76,
+        2,
+        80,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_derecha",
+      "face": "east",
+      "material": "leather_dark",
+      "uv": [
+        82,
+        2,
+        83,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_derecha",
+      "face": "south",
+      "material": "leather_dark",
+      "uv": [
+        85,
+        2,
+        89,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_derecha",
+      "face": "west",
+      "material": "leather_dark",
+      "uv": [
+        91,
+        2,
+        92,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_derecha",
+      "face": "up",
+      "material": "leather_dark",
+      "uv": [
+        94,
+        2,
+        98,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_derecha",
+      "face": "down",
+      "material": "leather_dark",
+      "uv": [
+        100,
+        2,
+        104,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_izquierda",
+      "face": "north",
+      "material": "trousers",
+      "uv": [
+        106,
+        2,
+        110,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_izquierda",
+      "face": "east",
+      "material": "trousers",
+      "uv": [
+        112,
+        2,
+        116,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_izquierda",
+      "face": "south",
+      "material": "trousers",
+      "uv": [
+        118,
+        2,
+        122,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_izquierda",
+      "face": "west",
+      "material": "trousers",
+      "uv": [
+        124,
+        2,
+        128,
+        11
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_izquierda",
+      "face": "up",
+      "material": "trousers",
+      "uv": [
+        130,
+        2,
+        134,
+        6
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "pantalon_izquierda",
+      "face": "down",
+      "material": "trousers",
+      "uv": [
+        136,
+        2,
+        140,
+        6
+      ],
+      "source": "villager/plains: leg",
+      "crop": [
+        4,
+        26,
+        8,
+        35
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_izquierda",
+      "face": "north",
+      "material": "boots",
+      "uv": [
+        142,
+        2,
+        146,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_izquierda",
+      "face": "east",
+      "material": "boots",
+      "uv": [
+        148,
+        2,
+        153,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_izquierda",
+      "face": "south",
+      "material": "boots",
+      "uv": [
+        155,
+        2,
+        159,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_izquierda",
+      "face": "west",
+      "material": "boots",
+      "uv": [
+        161,
+        2,
+        166,
+        6
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_izquierda",
+      "face": "up",
+      "material": "boots",
+      "uv": [
+        168,
+        2,
+        172,
+        7
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "bota_izquierda",
+      "face": "down",
+      "material": "boots",
+      "uv": [
+        174,
+        2,
+        178,
+        7
+      ],
+      "source": "villager/plains: boot",
+      "crop": [
+        4,
+        34,
+        8,
+        38
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_izquierda",
+      "face": "north",
+      "material": "leather_dark",
+      "uv": [
+        180,
+        2,
+        184,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_izquierda",
+      "face": "east",
+      "material": "leather_dark",
+      "uv": [
+        186,
+        2,
+        187,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_izquierda",
+      "face": "south",
+      "material": "leather_dark",
+      "uv": [
+        189,
+        2,
+        193,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_izquierda",
+      "face": "west",
+      "material": "leather_dark",
+      "uv": [
+        195,
+        2,
+        196,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_izquierda",
+      "face": "up",
+      "material": "leather_dark",
+      "uv": [
+        198,
+        2,
+        202,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "borde_bota_izquierda",
+      "face": "down",
+      "material": "leather_dark",
+      "uv": [
+        204,
+        2,
+        208,
+        3
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "camisa",
+      "face": "north",
+      "material": "violet_cloth",
+      "uv": [
+        210,
+        2,
+        218,
+        14
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "camisa",
+      "face": "east",
+      "material": "violet_cloth",
+      "uv": [
+        220,
+        2,
+        226,
+        14
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "camisa",
+      "face": "south",
+      "material": "violet_cloth",
+      "uv": [
+        228,
+        2,
+        236,
+        14
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "camisa",
+      "face": "west",
+      "material": "violet_cloth",
+      "uv": [
+        238,
+        2,
+        244,
+        14
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "camisa",
+      "face": "up",
+      "material": "violet_cloth",
+      "uv": [
+        246,
+        2,
+        254,
+        8
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "camisa",
+      "face": "down",
+      "material": "violet_cloth",
+      "uv": [
+        256,
+        2,
+        264,
+        8
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "mandil",
+      "face": "north",
+      "material": "apron",
+      "uv": [
+        266,
+        2,
+        274,
+        18
+      ],
+      "source": "toolsmith: apron front",
+      "crop": [
+        6,
+        44,
+        14,
+        60
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mandil",
+      "face": "east",
+      "material": "leather",
+      "uv": [
+        276,
+        2,
+        277,
+        18
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mandil",
+      "face": "south",
+      "material": "leather",
+      "uv": [
+        279,
+        2,
+        287,
+        18
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mandil",
+      "face": "west",
+      "material": "leather",
+      "uv": [
+        289,
+        2,
+        290,
+        18
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mandil",
+      "face": "up",
+      "material": "leather",
+      "uv": [
+        292,
+        2,
+        300,
+        3
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mandil",
+      "face": "down",
+      "material": "leather",
+      "uv": [
+        302,
+        2,
+        310,
+        3
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cinturon",
+      "face": "north",
+      "material": "leather_dark",
+      "uv": [
+        312,
+        2,
+        320,
+        4
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cinturon",
+      "face": "east",
+      "material": "leather_dark",
+      "uv": [
+        322,
+        2,
+        329,
+        4
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cinturon",
+      "face": "south",
+      "material": "leather_dark",
+      "uv": [
+        331,
+        2,
+        339,
+        4
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cinturon",
+      "face": "west",
+      "material": "leather_dark",
+      "uv": [
+        341,
+        2,
+        348,
+        4
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cinturon",
+      "face": "up",
+      "material": "leather_dark",
+      "uv": [
+        350,
+        2,
+        358,
+        9
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cinturon",
+      "face": "down",
+      "material": "leather_dark",
+      "uv": [
+        360,
+        2,
+        368,
+        9
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hebilla",
+      "face": "north",
+      "material": "steel",
+      "uv": [
+        370,
+        2,
+        372,
+        4
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hebilla",
+      "face": "east",
+      "material": "steel",
+      "uv": [
+        374,
+        2,
+        375,
+        4
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hebilla",
+      "face": "south",
+      "material": "steel",
+      "uv": [
+        377,
+        2,
+        379,
+        4
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hebilla",
+      "face": "west",
+      "material": "steel",
+      "uv": [
+        381,
+        2,
+        382,
+        4
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hebilla",
+      "face": "up",
+      "material": "steel",
+      "uv": [
+        384,
+        2,
+        386,
+        3
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hebilla",
+      "face": "down",
+      "material": "steel",
+      "uv": [
+        388,
+        2,
+        390,
+        3
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_-3",
+      "face": "north",
+      "material": "leather",
+      "uv": [
+        392,
+        2,
+        393,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_-3",
+      "face": "east",
+      "material": "leather",
+      "uv": [
+        395,
+        2,
+        396,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_-3",
+      "face": "south",
+      "material": "leather",
+      "uv": [
+        398,
+        2,
+        399,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_-3",
+      "face": "west",
+      "material": "leather",
+      "uv": [
+        401,
+        2,
+        402,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_-3",
+      "face": "up",
+      "material": "leather",
+      "uv": [
+        404,
+        2,
+        405,
+        3
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_-3",
+      "face": "down",
+      "material": "leather",
+      "uv": [
+        407,
+        2,
+        408,
+        3
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_2",
+      "face": "north",
+      "material": "leather",
+      "uv": [
+        410,
+        2,
+        411,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_2",
+      "face": "east",
+      "material": "leather",
+      "uv": [
+        413,
+        2,
+        414,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_2",
+      "face": "south",
+      "material": "leather",
+      "uv": [
+        416,
+        2,
+        417,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_2",
+      "face": "west",
+      "material": "leather",
+      "uv": [
+        419,
+        2,
+        420,
+        5
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_2",
+      "face": "up",
+      "material": "leather",
+      "uv": [
+        422,
+        2,
+        423,
+        3
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "tirante_2",
+      "face": "down",
+      "material": "leather",
+      "uv": [
+        425,
+        2,
+        426,
+        3
+      ],
+      "source": "toolsmith: leather",
+      "crop": [
+        6,
+        44,
+        14,
+        50
+      ],
+      "tint": null
+    },
+    {
+      "cube": "broche_luz",
+      "face": "north",
+      "material": "teal",
+      "uv": [
+        428,
+        2,
+        429,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.46,
+        0.42,
+        1
+      ]
+    },
+    {
+      "cube": "broche_luz",
+      "face": "east",
+      "material": "teal",
+      "uv": [
+        431,
+        2,
+        432,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.46,
+        0.42,
+        1
+      ]
+    },
+    {
+      "cube": "broche_luz",
+      "face": "south",
+      "material": "teal",
+      "uv": [
+        434,
+        2,
+        435,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.46,
+        0.42,
+        1
+      ]
+    },
+    {
+      "cube": "broche_luz",
+      "face": "west",
+      "material": "teal",
+      "uv": [
+        437,
+        2,
+        438,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.46,
+        0.42,
+        1
+      ]
+    },
+    {
+      "cube": "broche_luz",
+      "face": "up",
+      "material": "teal",
+      "uv": [
+        440,
+        2,
+        441,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.46,
+        0.42,
+        1
+      ]
+    },
+    {
+      "cube": "broche_luz",
+      "face": "down",
+      "material": "teal",
+      "uv": [
+        443,
+        2,
+        444,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.46,
+        0.42,
+        1
+      ]
+    },
+    {
+      "cube": "broche_sombra",
+      "face": "north",
+      "material": "violet",
+      "uv": [
+        446,
+        2,
+        447,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.76,
+        0.36,
+        1
+      ]
+    },
+    {
+      "cube": "broche_sombra",
+      "face": "east",
+      "material": "violet",
+      "uv": [
+        449,
+        2,
+        450,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.76,
+        0.36,
+        1
+      ]
+    },
+    {
+      "cube": "broche_sombra",
+      "face": "south",
+      "material": "violet",
+      "uv": [
+        452,
+        2,
+        453,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.76,
+        0.36,
+        1
+      ]
+    },
+    {
+      "cube": "broche_sombra",
+      "face": "west",
+      "material": "violet",
+      "uv": [
+        455,
+        2,
+        456,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.76,
+        0.36,
+        1
+      ]
+    },
+    {
+      "cube": "broche_sombra",
+      "face": "up",
+      "material": "violet",
+      "uv": [
+        458,
+        2,
+        459,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.76,
+        0.36,
+        1
+      ]
+    },
+    {
+      "cube": "broche_sombra",
+      "face": "down",
+      "material": "violet",
+      "uv": [
+        461,
+        2,
+        462,
+        3
+      ],
+      "source": "iron texels: small astral accent",
+      "crop": [
+        5,
+        5,
+        7,
+        7
+      ],
+      "tint": [
+        0.76,
+        0.36,
+        1
+      ]
+    },
+    {
+      "cube": "cabeza_base",
+      "face": "north",
+      "material": "face",
+      "uv": [
+        464,
+        2,
+        472,
+        12
+      ],
+      "source": "villager: face",
+      "crop": [
+        8,
+        8,
+        16,
+        18
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabeza_base",
+      "face": "east",
+      "material": "skin",
+      "uv": [
+        474,
+        2,
+        482,
+        12
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabeza_base",
+      "face": "south",
+      "material": "hair",
+      "uv": [
+        484,
+        2,
+        492,
+        12
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "cabeza_base",
+      "face": "west",
+      "material": "skin",
+      "uv": [
+        494,
+        2,
+        502,
+        12
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabeza_base",
+      "face": "up",
+      "material": "skin",
+      "uv": [
+        2,
+        20,
+        10,
+        28
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabeza_base",
+      "face": "down",
+      "material": "skin",
+      "uv": [
+        12,
+        20,
+        20,
+        28
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabello",
+      "face": "north",
+      "material": "hair",
+      "uv": [
+        22,
+        20,
+        30,
+        22
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "cabello",
+      "face": "east",
+      "material": "hair",
+      "uv": [
+        32,
+        20,
+        40,
+        22
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "cabello",
+      "face": "south",
+      "material": "hair",
+      "uv": [
+        42,
+        20,
+        50,
+        22
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "cabello",
+      "face": "west",
+      "material": "hair",
+      "uv": [
+        52,
+        20,
+        60,
+        22
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "cabello",
+      "face": "up",
+      "material": "hair",
+      "uv": [
+        62,
+        20,
+        70,
+        28
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "cabello",
+      "face": "down",
+      "material": "hair",
+      "uv": [
+        72,
+        20,
+        80,
+        28
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "nariz",
+      "face": "north",
+      "material": "skin",
+      "uv": [
+        82,
+        20,
+        84,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "nariz",
+      "face": "east",
+      "material": "skin",
+      "uv": [
+        86,
+        20,
+        88,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "nariz",
+      "face": "south",
+      "material": "skin",
+      "uv": [
+        90,
+        20,
+        92,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "nariz",
+      "face": "west",
+      "material": "skin",
+      "uv": [
+        94,
+        20,
+        96,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "nariz",
+      "face": "up",
+      "material": "skin",
+      "uv": [
+        98,
+        20,
+        100,
+        22
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "nariz",
+      "face": "down",
+      "material": "skin",
+      "uv": [
+        102,
+        20,
+        104,
+        22
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "patilla_d",
+      "face": "north",
+      "material": "hair",
+      "uv": [
+        106,
+        20,
+        107,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_d",
+      "face": "east",
+      "material": "hair",
+      "uv": [
+        109,
+        20,
+        115,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_d",
+      "face": "south",
+      "material": "hair",
+      "uv": [
+        117,
+        20,
+        118,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_d",
+      "face": "west",
+      "material": "hair",
+      "uv": [
+        120,
+        20,
+        126,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_d",
+      "face": "up",
+      "material": "hair",
+      "uv": [
+        128,
+        20,
+        129,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_d",
+      "face": "down",
+      "material": "hair",
+      "uv": [
+        131,
+        20,
+        132,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_i",
+      "face": "north",
+      "material": "hair",
+      "uv": [
+        134,
+        20,
+        135,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_i",
+      "face": "east",
+      "material": "hair",
+      "uv": [
+        137,
+        20,
+        143,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_i",
+      "face": "south",
+      "material": "hair",
+      "uv": [
+        145,
+        20,
+        146,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_i",
+      "face": "west",
+      "material": "hair",
+      "uv": [
+        148,
+        20,
+        154,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_i",
+      "face": "up",
+      "material": "hair",
+      "uv": [
+        156,
+        20,
+        157,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "patilla_i",
+      "face": "down",
+      "material": "hair",
+      "uv": [
+        159,
+        20,
+        160,
+        26
+      ],
+      "source": "villager: texture clusters, brown tint",
+      "crop": [
+        24,
+        8,
+        32,
+        18
+      ],
+      "tint": [
+        0.075,
+        0.24,
+        0.43
+      ]
+    },
+    {
+      "cube": "manga_derecho",
+      "face": "north",
+      "material": "teal_cloth",
+      "uv": [
+        162,
+        20,
+        166,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.46,
+        0.2,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_derecho",
+      "face": "east",
+      "material": "teal_cloth",
+      "uv": [
+        168,
+        20,
+        172,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.46,
+        0.2,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_derecho",
+      "face": "south",
+      "material": "teal_cloth",
+      "uv": [
+        174,
+        20,
+        178,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.46,
+        0.2,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_derecho",
+      "face": "west",
+      "material": "teal_cloth",
+      "uv": [
+        180,
+        20,
+        184,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.46,
+        0.2,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_derecho",
+      "face": "up",
+      "material": "teal_cloth",
+      "uv": [
+        186,
+        20,
+        190,
+        24
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.46,
+        0.2,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_derecho",
+      "face": "down",
+      "material": "teal_cloth",
+      "uv": [
+        192,
+        20,
+        196,
+        24
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.46,
+        0.2,
+        1.08
+      ]
+    },
+    {
+      "cube": "brazo_piel_derecho",
+      "face": "north",
+      "material": "skin",
+      "uv": [
+        198,
+        20,
+        202,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_derecho",
+      "face": "east",
+      "material": "skin",
+      "uv": [
+        204,
+        20,
+        208,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_derecho",
+      "face": "south",
+      "material": "skin",
+      "uv": [
+        210,
+        20,
+        214,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_derecho",
+      "face": "west",
+      "material": "skin",
+      "uv": [
+        216,
+        20,
+        220,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_derecho",
+      "face": "up",
+      "material": "skin",
+      "uv": [
+        222,
+        20,
+        226,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_derecho",
+      "face": "down",
+      "material": "skin",
+      "uv": [
+        228,
+        20,
+        232,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_derecho",
+      "face": "north",
+      "material": "leather_dark",
+      "uv": [
+        234,
+        20,
+        238,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_derecho",
+      "face": "east",
+      "material": "leather_dark",
+      "uv": [
+        240,
+        20,
+        244,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_derecho",
+      "face": "south",
+      "material": "leather_dark",
+      "uv": [
+        246,
+        20,
+        250,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_derecho",
+      "face": "west",
+      "material": "leather_dark",
+      "uv": [
+        252,
+        20,
+        256,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_derecho",
+      "face": "up",
+      "material": "leather_dark",
+      "uv": [
+        258,
+        20,
+        262,
+        24
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_derecho",
+      "face": "down",
+      "material": "leather_dark",
+      "uv": [
+        264,
+        20,
+        268,
+        24
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hombrera",
+      "face": "north",
+      "material": "steel",
+      "uv": [
+        270,
+        20,
+        274,
+        22
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hombrera",
+      "face": "east",
+      "material": "steel",
+      "uv": [
+        276,
+        20,
+        280,
+        22
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hombrera",
+      "face": "south",
+      "material": "steel",
+      "uv": [
+        282,
+        20,
+        286,
+        22
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hombrera",
+      "face": "west",
+      "material": "steel",
+      "uv": [
+        288,
+        20,
+        292,
+        22
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hombrera",
+      "face": "up",
+      "material": "steel",
+      "uv": [
+        294,
+        20,
+        298,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "hombrera",
+      "face": "down",
+      "material": "steel",
+      "uv": [
+        300,
+        20,
+        304,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "manga_izquierdo",
+      "face": "north",
+      "material": "violet_cloth",
+      "uv": [
+        306,
+        20,
+        310,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_izquierdo",
+      "face": "east",
+      "material": "violet_cloth",
+      "uv": [
+        312,
+        20,
+        316,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_izquierdo",
+      "face": "south",
+      "material": "violet_cloth",
+      "uv": [
+        318,
+        20,
+        322,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_izquierdo",
+      "face": "west",
+      "material": "violet_cloth",
+      "uv": [
+        324,
+        20,
+        328,
+        25
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_izquierdo",
+      "face": "up",
+      "material": "violet_cloth",
+      "uv": [
+        330,
+        20,
+        334,
+        24
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "manga_izquierdo",
+      "face": "down",
+      "material": "violet_cloth",
+      "uv": [
+        336,
+        20,
+        340,
+        24
+      ],
+      "source": "plains: cloth, astral tint",
+      "crop": [
+        22,
+        26,
+        30,
+        38
+      ],
+      "tint": [
+        0.76,
+        0.16,
+        1.08
+      ]
+    },
+    {
+      "cube": "brazo_piel_izquierdo",
+      "face": "north",
+      "material": "skin",
+      "uv": [
+        342,
+        20,
+        346,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_izquierdo",
+      "face": "east",
+      "material": "skin",
+      "uv": [
+        348,
+        20,
+        352,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_izquierdo",
+      "face": "south",
+      "material": "skin",
+      "uv": [
+        354,
+        20,
+        358,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_izquierdo",
+      "face": "west",
+      "material": "skin",
+      "uv": [
+        360,
+        20,
+        364,
+        27
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_izquierdo",
+      "face": "up",
+      "material": "skin",
+      "uv": [
+        366,
+        20,
+        370,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "brazo_piel_izquierdo",
+      "face": "down",
+      "material": "skin",
+      "uv": [
+        372,
+        20,
+        376,
+        24
+      ],
+      "source": "villager: skin texels",
+      "crop": [
+        12,
+        1,
+        16,
+        8
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_izquierdo",
+      "face": "north",
+      "material": "leather_dark",
+      "uv": [
+        378,
+        20,
+        382,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_izquierdo",
+      "face": "east",
+      "material": "leather_dark",
+      "uv": [
+        384,
+        20,
+        388,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_izquierdo",
+      "face": "south",
+      "material": "leather_dark",
+      "uv": [
+        390,
+        20,
+        394,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_izquierdo",
+      "face": "west",
+      "material": "leather_dark",
+      "uv": [
+        396,
+        20,
+        400,
+        22
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_izquierdo",
+      "face": "up",
+      "material": "leather_dark",
+      "uv": [
+        402,
+        20,
+        406,
+        24
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "muneca_izquierdo",
+      "face": "down",
+      "material": "leather_dark",
+      "uv": [
+        408,
+        20,
+        412,
+        24
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_mano",
+      "face": "north",
+      "material": "wood",
+      "uv": [
+        414,
+        20,
+        415,
+        30
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_mano",
+      "face": "east",
+      "material": "wood",
+      "uv": [
+        417,
+        20,
+        418,
+        30
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_mano",
+      "face": "south",
+      "material": "wood",
+      "uv": [
+        420,
+        20,
+        421,
+        30
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_mano",
+      "face": "west",
+      "material": "wood",
+      "uv": [
+        423,
+        20,
+        424,
+        30
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_mano",
+      "face": "up",
+      "material": "wood",
+      "uv": [
+        426,
+        20,
+        427,
+        21
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_mano",
+      "face": "down",
+      "material": "wood",
+      "uv": [
+        429,
+        20,
+        430,
+        21
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_mano",
+      "face": "north",
+      "material": "steel",
+      "uv": [
+        432,
+        20,
+        437,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_mano",
+      "face": "east",
+      "material": "steel",
+      "uv": [
+        439,
+        20,
+        443,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_mano",
+      "face": "south",
+      "material": "steel",
+      "uv": [
+        445,
+        20,
+        450,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_mano",
+      "face": "west",
+      "material": "steel",
+      "uv": [
+        452,
+        20,
+        456,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_mano",
+      "face": "up",
+      "material": "steel",
+      "uv": [
+        458,
+        20,
+        463,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_mano",
+      "face": "down",
+      "material": "steel",
+      "uv": [
+        465,
+        20,
+        470,
+        24
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "canto_mano",
+      "face": "north",
+      "material": "dark_steel",
+      "uv": [
+        472,
+        20,
+        473,
+        23
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_mano",
+      "face": "east",
+      "material": "dark_steel",
+      "uv": [
+        475,
+        20,
+        480,
+        23
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_mano",
+      "face": "south",
+      "material": "dark_steel",
+      "uv": [
+        482,
+        20,
+        483,
+        23
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_mano",
+      "face": "west",
+      "material": "dark_steel",
+      "uv": [
+        485,
+        20,
+        490,
+        23
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_mano",
+      "face": "up",
+      "material": "dark_steel",
+      "uv": [
+        492,
+        20,
+        493,
+        25
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_mano",
+      "face": "down",
+      "material": "dark_steel",
+      "uv": [
+        495,
+        20,
+        496,
+        25
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "mango_espalda",
+      "face": "north",
+      "material": "wood",
+      "uv": [
+        498,
+        20,
+        499,
+        37
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_espalda",
+      "face": "east",
+      "material": "wood",
+      "uv": [
+        501,
+        20,
+        502,
+        37
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_espalda",
+      "face": "south",
+      "material": "wood",
+      "uv": [
+        504,
+        20,
+        505,
+        37
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_espalda",
+      "face": "west",
+      "material": "wood",
+      "uv": [
+        507,
+        20,
+        508,
+        37
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_espalda",
+      "face": "up",
+      "material": "wood",
+      "uv": [
+        2,
+        39,
+        3,
+        40
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "mango_espalda",
+      "face": "down",
+      "material": "wood",
+      "uv": [
+        5,
+        39,
+        6,
+        40
+      ],
+      "source": "vanilla spruce planks: grain",
+      "crop": [
+        3,
+        1,
+        7,
+        15
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_espalda",
+      "face": "north",
+      "material": "steel",
+      "uv": [
+        8,
+        39,
+        17,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_espalda",
+      "face": "east",
+      "material": "steel",
+      "uv": [
+        19,
+        39,
+        21,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_espalda",
+      "face": "south",
+      "material": "steel",
+      "uv": [
+        23,
+        39,
+        32,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_espalda",
+      "face": "west",
+      "material": "steel",
+      "uv": [
+        34,
+        39,
+        36,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_espalda",
+      "face": "up",
+      "material": "steel",
+      "uv": [
+        38,
+        39,
+        47,
+        41
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "cabezal_espalda",
+      "face": "down",
+      "material": "steel",
+      "uv": [
+        49,
+        39,
+        58,
+        41
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": null
+    },
+    {
+      "cube": "canto_espalda",
+      "face": "north",
+      "material": "dark_steel",
+      "uv": [
+        60,
+        39,
+        61,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_espalda",
+      "face": "east",
+      "material": "dark_steel",
+      "uv": [
+        63,
+        39,
+        66,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_espalda",
+      "face": "south",
+      "material": "dark_steel",
+      "uv": [
+        68,
+        39,
+        69,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_espalda",
+      "face": "west",
+      "material": "dark_steel",
+      "uv": [
+        71,
+        39,
+        74,
+        43
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_espalda",
+      "face": "up",
+      "material": "dark_steel",
+      "uv": [
+        76,
+        39,
+        77,
+        42
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "canto_espalda",
+      "face": "down",
+      "material": "dark_steel",
+      "uv": [
+        79,
+        39,
+        80,
+        42
+      ],
+      "source": "vanilla iron block: interior texels",
+      "crop": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "tint": [
+        0.54,
+        0.04,
+        0.55
+      ]
+    },
+    {
+      "cube": "correa_espalda",
+      "face": "north",
+      "material": "leather_dark",
+      "uv": [
+        82,
+        39,
+        83,
+        51
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "correa_espalda",
+      "face": "east",
+      "material": "leather_dark",
+      "uv": [
+        85,
+        39,
+        86,
+        51
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "correa_espalda",
+      "face": "south",
+      "material": "leather_dark",
+      "uv": [
+        88,
+        39,
+        89,
+        51
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "correa_espalda",
+      "face": "west",
+      "material": "leather_dark",
+      "uv": [
+        91,
+        39,
+        92,
+        51
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "correa_espalda",
+      "face": "up",
+      "material": "leather_dark",
+      "uv": [
+        94,
+        39,
+        95,
+        40
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    },
+    {
+      "cube": "correa_espalda",
+      "face": "down",
+      "material": "leather_dark",
+      "uv": [
+        97,
+        39,
+        98,
+        40
+      ],
+      "source": "toolsmith: belt leather",
+      "crop": [
+        7,
+        50,
+        13,
+        55
+      ],
+      "tint": null
+    }
+  ],
+  "sha256": "0077a6ec51c9901f42e4e73193dd6b2f95aaf42cfb51cad34f84d93182514d3b",
+  "method": "Native texels, nearest neighbour, unchanged R4 UV; restrained tint only on hair/cloth/small accents"
+}

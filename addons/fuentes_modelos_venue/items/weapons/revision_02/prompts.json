@@ -1,0 +1,15 @@
+{
+  "tool": "image_gen.imagegen",
+  "entries": [
+    {
+      "id": "item",
+      "prompt": "Edit target is FIRST image: exact vanilla Minecraft netherite spear inventory texture on a 16x16 pixel grid enlarged 20x. SECOND image supplies only the approved astral turquoise/dark-slate colors. Retexture ONLY the first image colors into the astral theme. Preserve its exact pixel silhouette, pixel positions, shaft width and length, tip pointing TOP RIGHT and handle BOTTOM LEFT, empty corner margins, entire square canvas framing. Blade turquoise #00B49D with cyan #00E0D0 and tiny pale-cyan highlights, dark teal edge, shaft dark netherite/slate, not wood brown. Simple vanilla pixel art 16x16 logical grid, enlarged nearest-neighbor, no new ornament, no fins, no crystal cluster, no added pixels, no glows or particles or lettering. Do NOT copy the shape of second image. Keep actual transparent background. Do not crop or center the subject differently.",
+      "source": "/home/TheDarkness6859/.codex/generated_images/01a23cdc-3368-7211-9704-7ecef3da0766/exec-69b45743-9cf8-444d-8de4-f761c2c2e301.png"
+    },
+    {
+      "id": "entity",
+      "prompt": "Edit target is FIRST image: exact vanilla Minecraft netherite spear held ENTITY texture on a 32x32 pixel grid enlarged20x. SECOND image supplies only approved astral turquoise/dark-slate colors. Retexture ONLY first image colors into the astral theme. Preserve its exact pixel silhouette, pixel positions, very slender shaft width and full length, blade pointing TOP LEFT and handle BOTTOM RIGHT, entire square canvas framing, original pixel coordinates. Blade turquoise #00B49D with cyan #00E0D0 and tiny pale-cyan highlights, dark teal edge, shaft dark netherite/slate rather than wood brown. Simple vanilla pixel art 32x32 logical grid, enlarged nearest-neighbor. Absolutely no new ornament, no fins, no crystal cluster, no added pixels, no glow, no particles or lettering. Do NOT use the shape or diagonal direction of second image. Keep actual transparent background. Do not crop or center the subject differently.",
+      "source": "/home/TheDarkness6859/.codex/generated_images/01a23cdc-3368-7211-9704-7ecef3da0766/exec-a16d0be7-ad24-4819-8b1b-380c1232193b.png"
+    }
+  ]
+}

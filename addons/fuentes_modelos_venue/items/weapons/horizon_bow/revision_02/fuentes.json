@@ -1,0 +1,25 @@
+{
+  "commit": "15701fa9c13923f12662984c32c124327e40e3d3",
+  "files": {
+    "arrow.png": {
+      "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/textures/items/arrow.png",
+      "sha256": "28751e79f7d47baff49f60b2a2d178c06a4247acafa62b9a073db296bbe9ac63"
+    },
+    "bow_standby.png": {
+      "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/textures/items/bow_standby.png",
+      "sha256": "113ac4abb7fdd72d9949b4636a79130d672f1b54b76a103e1238ad5ea757ba11"
+    },
+    "bow_pulling_0.png": {
+      "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/textures/items/bow_pulling_0.png",
+      "sha256": "e1ea29167c13e10d6627822f74054455d0b4100dd34b3c23f43404a1ee20e15d"
+    },
+    "bow_pulling_1.png": {
+      "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/textures/items/bow_pulling_1.png",
+      "sha256": "1371c3c15e0a2a83b7bb311083e4c31091d269b45a757fbfe8e2474b5e1b9b59"
+    },
+    "bow_pulling_2.png": {
+      "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/15701fa9c13923f12662984c32c124327e40e3d3/resource_pack/textures/items/bow_pulling_2.png",
+      "sha256": "83f9bcf4f10b7a8b6ed54c8472bf995637b8a7cfbd22aef10f3959417d414e94"
+    }
+  }
+}

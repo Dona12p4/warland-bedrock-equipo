@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"revision\": \"9d9b6e7122a40083\",\n  \"format\": \"bedrock\",\n  \"summary\": {\n    \"errors\": 0,\n    \"warnings\": 0,\n    \"passed\": true\n  },\n  \"gates\": [\n    {\n      \"id\": \"outliner\",\n      \"label\": \"Outliner references resolve and UUIDs are unique\",\n      \"severity\": \"error\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"unlisted_nodes\",\n      \"label\": \"Every group and element is placed in the outliner\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    },\n    {\n      \"id\": \"degenerate\",\n      \"label\": \"No sliver or inverted cubes\",\n      \"severity\": \"warning\",\n      \"ran\": true,\n      \"violations\": []\n    }\n  ],\n  \"notes\": []\n}"
+    }
+  ]
+}

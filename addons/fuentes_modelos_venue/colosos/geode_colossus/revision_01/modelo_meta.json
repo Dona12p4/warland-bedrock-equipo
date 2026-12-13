@@ -1,0 +1,35 @@
+{
+  "cubes": 203,
+  "bones": [
+    "root",
+    "body",
+    "front_left",
+    "front_left_foot",
+    "front_right",
+    "front_right_foot",
+    "back_left",
+    "back_left_foot",
+    "back_right",
+    "back_right_foot",
+    "head",
+    "geode",
+    "crystal_00",
+    "crystal_01",
+    "crystal_02",
+    "crystal_03",
+    "crystal_04",
+    "crystal_05",
+    "crystal_06",
+    "crystal_07",
+    "crystal_08",
+    "crystal_09",
+    "crystal_10",
+    "tail"
+  ],
+  "atlas": [
+    256,
+    256
+  ],
+  "units_per_block": 16,
+  "preview_only": true
+}

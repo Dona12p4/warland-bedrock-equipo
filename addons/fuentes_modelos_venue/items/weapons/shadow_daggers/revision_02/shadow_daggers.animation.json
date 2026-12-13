@@ -1,0 +1,67 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.warland_venue.shadow_daggers.first_person": {
+      "loop": true,
+      "bones": {
+        "dagger_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        "dagger_left_fp": {
+          "position": [
+            3.586,
+            4.5203,
+            -10.5218
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1
+        }
+      }
+    },
+    "animation.warland_venue.shadow_daggers.third_person": {
+      "loop": true,
+      "bones": {
+        "dagger_right": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1
+        },
+        "dagger_left_tp": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": 1
+        }
+      }
+    }
+  }
+}

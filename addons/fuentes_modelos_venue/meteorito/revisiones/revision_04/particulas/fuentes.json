@@ -1,0 +1,43 @@
+{
+  "source_version": "0.1.9",
+  "scope": "Propuesta visual R4; sin despliegue ni cambio de emisores/timing/recuentos",
+  "files": {
+    "estela_humo_v2.json": {
+      "source_sha256": "f09d52586e823b3598b947965ad1105aa42177f2ef6311c108a063a9fe98c0a0",
+      "proposal_sha256": "3b52e4798ab4625119b0877fcd38c3dc5095fa5efab7ad6ab08f96d4fc32539b",
+      "count": 7,
+      "life_before": 1.8,
+      "life_after": 1.6,
+      "texture": "textures/particle/humo_caida.png"
+    },
+    "estela_chispas_v2.json": {
+      "source_sha256": "4a10c3518b16174fbe4fad6ec0e3fd3cf151dba612f56c6df6d28e73b863f368",
+      "proposal_sha256": "28fe33799e3fd88f419473e72b986a62dbe158c019b99e466390380d5c79f169",
+      "count": 5,
+      "life_before": 1.2,
+      "life_after": 1.0,
+      "texture": "textures/particle/estela_astral.png"
+    },
+    "polvo_relevo.json": {
+      "source_sha256": "7d6961daa5ac0044a38266e81b747e9b65a154e3f64bc609bf4d99a2f5224dd8",
+      "proposal_sha256": "b4e7a8661d7c6fdee8e0c0485b32bf205099b9114f80def4c682d6896627e6a5",
+      "count": 32,
+      "life_before": 1.8,
+      "life_after": 0.85,
+      "texture": "textures/particle/humo_explosion.png"
+    },
+    "cobertura_relevo.json": {
+      "source_sha256": "8e4410aa4e60751ffc7b07a9cf7523125ed32a75cd0a0b3f9c1fd6ded09319f4",
+      "proposal_sha256": "07006d6d4b6120b892e489db3c94edc1b490d9fbfde676bd1292b7ff77b6ec97",
+      "count": 48,
+      "life_before": 1.1,
+      "life_after": 0.75,
+      "texture": "textures/particle/humo_explosion.png"
+    }
+  },
+  "sprites": {
+    "textures/particle/humo_caida.png": "4206d0dc0862180cb85353ad22719885fcb837e008e9b6540ac9ddfd560500c2",
+    "textures/particle/estela_astral.png": "a98bb388ca8dc3a19bc11f92f864cf8158812ad173145adeede1fe402017594b",
+    "textures/particle/humo_explosion.png": "4206d0dc0862180cb85353ad22719885fcb837e008e9b6540ac9ddfd560500c2"
+  }
+}

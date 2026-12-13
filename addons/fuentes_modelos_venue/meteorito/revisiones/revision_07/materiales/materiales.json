@@ -1,0 +1,37 @@
+{
+  "status": "Candidato R7 para material legible; no validado en Bedrock",
+  "source": "../../revision_06/materiales/generar_materiales.mjs",
+  "source_png_sha256": "74d532cfc9108f16c50ce7f91cb5bf9e8d5c61d5020c50645b9a9bbe335071ed",
+  "rock_png_sha256": "7c311cd9994787169c8deec81c8e678b0be3d3599a9023fd9111be76844af723",
+  "palette": {
+    "fissure": "#1A181F",
+    "shadow": "#29262F",
+    "low": "#34313B",
+    "slate": "#3C3944",
+    "slate2": "#48444F",
+    "edge": "#5D5864",
+    "glint": "#716A78",
+    "dormant": "#29262F",
+    "violetBank": "#302238",
+    "violetDark": "#4F2A70",
+    "violet": "#8B43C4",
+    "violetBright": "#B46DE4",
+    "violetLight": "#DEB5F7",
+    "cyanBank": "#19323D",
+    "cyanDark": "#087D7D",
+    "cyan": "#00BCA8",
+    "cyanBright": "#57E8D4",
+    "cyanLight": "#B5FFF0"
+  },
+  "dimensions": [
+    512,
+    512
+  ],
+  "alpha": "idéntico a R6",
+  "rules": [
+    "Mismos planos, escala, fracturas y geometría; ventanas lilas sustituidas por corteza de su campo original",
+    "La entidad mantiene su PNG R6; esta variante sólo se usa en roca de bloques con readable=true",
+    "Núcleo utiliza recortes claros del atlas R6 original; no usa tiles rechazados",
+    "Sin cambios de forma, posición de mineral, cantidad24, herramienta, sello ni loot"
+  ]
+}

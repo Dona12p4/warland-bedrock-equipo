@@ -1,0 +1,22 @@
+{
+  "villager.png": {
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/entity/villager2/villager.png",
+    "sha256": "8e085403ad169cc63558201c8379f5bb5282aa79127375d5f9d8cf0059d7399b"
+  },
+  "toolsmith.tga": {
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/entity/villager2/professions/toolsmith.tga",
+    "sha256": "0839f065cda14e8b779e6b4f1926a60d81a3cdc9a659c743f7a35f5819611597"
+  },
+  "iron_block.png": {
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/blocks/iron_block.png",
+    "sha256": "666e570940a1967728bd02cf1b62d2f122f5d12e9e9e97d12e5007bc58542512"
+  },
+  "planks_spruce.png": {
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/blocks/planks_spruce.png",
+    "sha256": "c3cdf25c69f94d1ec4e8e447610a220e493701a442aef85f21c4c14fce151eb8"
+  },
+  "biome_plains.png": {
+    "url": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/entity/villager2/biomes/biome_plains.png",
+    "sha256": "19c0f1d9b48cf19237d764b0d04b371118b8711568f18f0667ce53a6cc7e8692"
+  }
+}

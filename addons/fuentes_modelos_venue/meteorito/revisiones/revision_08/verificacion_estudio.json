@@ -1,0 +1,119 @@
+{
+  "scope": "Comprobaciones de geometría/material de estudio; no validación Bedrock",
+  "models": [
+    {
+      "name": "cuerpo_fracturado.bbmodel",
+      "sha256": "32c389fa3602486811b52d578efc166019831d741ef713248c7ade49b5f9ddcb",
+      "cells": 281,
+      "cores": 24,
+      "visible_cores": [
+        [
+          0,
+          2,
+          -2
+        ],
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          -3,
+          1,
+          3
+        ]
+      ],
+      "interior_cores": 21,
+      "parts": [
+        {
+          "part": "fragmento_1",
+          "cells": 5,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        },
+        {
+          "part": "fragmento_2",
+          "cells": 3,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        },
+        {
+          "part": "fragmento_3",
+          "cells": 3,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        },
+        {
+          "part": "masa",
+          "cells": 270,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        }
+      ],
+      "max_fragment_corner_radius": 6.708203932499369,
+      "uv_alpha_minimum": 255,
+      "texture_hashes": [
+        "7c311cd9994787169c8deec81c8e678b0be3d3599a9023fd9111be76844af723",
+        "74d532cfc9108f16c50ce7f91cb5bf9e8d5c61d5020c50645b9a9bbe335071ed"
+      ],
+      "grid": "cubos16×16×16 sin rotación ni solapamiento"
+    },
+    {
+      "name": "cuerpo_pendiente.bbmodel",
+      "sha256": "f821d5775a834a194d20f8882ca12fecfb3b48282d3bddd12ecf928e62ac1881",
+      "cells": 289,
+      "cores": 24,
+      "visible_cores": [
+        [
+          0,
+          2,
+          -2
+        ],
+        [
+          2,
+          1,
+          -1
+        ],
+        [
+          -3,
+          1,
+          3
+        ]
+      ],
+      "interior_cores": 21,
+      "parts": [
+        {
+          "part": "fragmento_1",
+          "cells": 6,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        },
+        {
+          "part": "fragmento_2",
+          "cells": 3,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        },
+        {
+          "part": "fragmento_3",
+          "cells": 3,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        },
+        {
+          "part": "masa",
+          "cells": 277,
+          "connected_components": 1,
+          "all_columns_grounded": true
+        }
+      ],
+      "max_fragment_corner_radius": 6.708203932499369,
+      "uv_alpha_minimum": 255,
+      "texture_hashes": [
+        "7c311cd9994787169c8deec81c8e678b0be3d3599a9023fd9111be76844af723",
+        "74d532cfc9108f16c50ce7f91cb5bf9e8d5c61d5020c50645b9a9bbe335071ed"
+      ],
+      "grid": "cubos16×16×16 sin rotación ni solapamiento"
+    }
+  ]
+}

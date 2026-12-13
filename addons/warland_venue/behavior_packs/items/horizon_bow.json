@@ -1,0 +1,69 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:horizon_bow"
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "warland_meteor_horizon_bow"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:horizon_bow.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": {
+        "value": true
+      },
+      "minecraft:interact_button": false,
+      "minecraft:use_animation": "bow",
+      "minecraft:use_modifiers": {
+        "use_duration": 72000,
+        "movement_modifier": 0.35
+      },
+      "minecraft:shooter": {
+        "ammunition": [
+          {
+            "item": "minecraft:arrow",
+            "search_inventory": true,
+            "use_offhand": true,
+            "use_in_creative": true
+          }
+        ],
+        "max_draw_duration": 0.8,
+        "scale_power_by_draw_duration": true,
+        "charge_on_draw": false
+      },
+      "minecraft:durability": {
+        "max_durability": 384
+      },
+      "minecraft:enchantable": {
+        "slot": "bow",
+        "value": 1
+      },
+      "minecraft:tags": {
+        "tags": [
+          "minecraft:is_bow"
+        ]
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "warland_meteor:horizon_bow"
+            ],
+            "repair_amount": "context.other->query.remaining_durability"
+          },
+          {
+            "items": [
+              "warland_meteor:astral_repair_core"
+            ],
+            "repair_amount": "query.max_durability"
+          }
+        ]
+      }
+    }
+  }
+}

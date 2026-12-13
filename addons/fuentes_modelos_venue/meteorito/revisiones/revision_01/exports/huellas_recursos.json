@@ -1,0 +1,9 @@
+{
+  "meteorito_astral.bbmodel": "f82db37ca774d4f5a39d79f295ce671e2009e15c3899d344e45fedebc348869a",
+  "textures/meteorito_astral.png": "d92e3a8e870dbdfb118ca0a2f3eeea3974f54da96249ae0fc306956828b963af",
+  "exports/meteorito_astral.geo.json": "9cb2bc404d35f803cb3cccfb8eeced0e6ec03d33671882402ade06509eb42f22",
+  "exports/meteorito_astral.animation.json": "2406abaa07f0fc4c9b050546848be1879e23f2134510275267703bfc71f280d1",
+  "exports/particles/estela_astral.json": "4b436e8e4eba9f8b1b91bfd9b8b5407eef7992498acfa9e944642a3d642a6665",
+  "exports/particles/humo_caida.json": "f1c652985484c62f28ef60ec47ea0beaad38894ce77786099e28a842c6ea0337",
+  "exports/particles/polvo_impacto.json": "03ab3ec9274ca7f5f0e6d87818dbdbd5cc3aef0adf93c169e4d89b177a8d8435"
+}

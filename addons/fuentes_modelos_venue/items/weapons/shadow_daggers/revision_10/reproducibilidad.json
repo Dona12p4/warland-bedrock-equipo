@@ -1,0 +1,12 @@
+{
+  "animation": {
+    "identical": true,
+    "sha256": "debe6e6749a779344bd7f78713bedf43ab3dbba3390de68d8ac0e1589b856568"
+  },
+  "geo": {
+    "identical": true,
+    "sha256": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739"
+  },
+  "source_model_sha256": "4b57cedd73b2c5fcd999faa2e2e68c2c607df4c79492c70189338340017fc6c3",
+  "bridge": "anim_time_update de cada clip copiado de BB al JSON final; formato final1.10.0"
+}

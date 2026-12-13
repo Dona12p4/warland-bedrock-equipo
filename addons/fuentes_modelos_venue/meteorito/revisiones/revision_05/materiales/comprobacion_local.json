@@ -1,0 +1,27 @@
+{
+  "status": "Comprobación local; no validación Bedrock",
+  "atlas_size": [
+    512,
+    512
+  ],
+  "atlas_alpha_identical_to_r3": true,
+  "model_source_unchanged": true,
+  "textures": {
+    "rock": {
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "colors": 8
+    },
+    "core": {
+      "size": [
+        16,
+        16
+      ],
+      "opaque": true,
+      "colors": 14
+    }
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "revision": "R8",
+  "status": "Posiciones R7 aceptadas; tamaño y agarre TP R8 Por validar",
+  "source": "../revision_04/dagas_propuesta.bbmodel",
+  "grip_pivot_bb": [
+    0,
+    24,
+    0
+  ],
+  "grip_rotation_bb": [
+    -125,
+    0,
+    0
+  ],
+  "poses_bb": {
+    "first_person": {
+      "daggers_fp_pose": {
+        "rotation": [
+          -22.038153,
+          54.2413,
+          -59.244248
+        ],
+        "position": [
+          -0.66,
+          2.19,
+          0.86
+        ],
+        "scale": 1
+      },
+      "dagger_fp_right": {
+        "rotation": [
+          15.069291,
+          -0.0,
+          15.619392
+        ],
+        "position": [
+          1.5,
+          1,
+          0
+        ],
+        "scale": 0.85
+      },
+      "dagger_fp_left": {
+        "rotation": [
+          15.069291,
+          -0.0,
+          -15.619392
+        ],
+        "position": [
+          -20.5,
+          1,
+          0
+        ],
+        "scale": 0.85
+      },
+      "dagger_tp_right": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_tp_left": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      }
+    },
+    "third_person": {
+      "daggers_fp_pose": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_fp_right": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_fp_left": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "scale": 0
+      },
+      "dagger_tp_right": {
+        "rotation": [
+          90,
+          -83,
+          -90
+        ],
+        "position": [
+          0,
+          1.679517,
+          -0.655152
+        ],
+        "scale": 1.1
+      },
+      "dagger_tp_left": {
+        "rotation": [
+          90,
+          65,
+          90
+        ],
+        "position": [
+          0,
+          1.679517,
+          -0.655152
+        ],
+        "scale": 1.1
+      }
+    }
+  },
+  "study": {
+    "native_fp_euler_bb": [
+      -95,
+      45,
+      115
+    ],
+    "common_frame_bb": [
+      [
+        -1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "target_fp_right": [
+      [
+        -0.9630714939260058,
+        0.2599870009749187,
+        -0.07000040650738365
+      ],
+      [
+        0.2692457940008188,
+        0.9299535034872093,
+        -0.2503860694302569
+      ],
+      [
+        0.0,
+        -0.2599870009749187,
+        -0.9656121163925335
+      ]
+    ],
+    "target_fp_left": [
+      [
+        -0.9630714939260058,
+        -0.2599870009749187,
+        0.07000040650738365
+      ],
+      [
+        -0.2692457940008188,
+        0.9299535034872093,
+        -0.2503860694302569
+      ],
+      [
+        0.0,
+        -0.2599870009749187,
+        -0.9656121163925335
+      ]
+    ],
+    "left_screen_offset_bb": [
+      22,
+      0,
+      0
+    ],
+    "native_tp_right_bb": [
+      18,
+      0,
+      0
+    ],
+    "native_tp_left_bb": [
+      0,
+      0,
+      0
+    ],
+    "limitation": "Cámara ortográfica y padre nativo aproximados. No sustituye prueba de cliente.",
+    "target_tp_long_axis_bb": [
+      0,
+      -0.17364817766693033,
+      -0.984807753012208
+    ],
+    "target_tp_cutting_edge_bb": [
+      0,
+      -0.984807753012208,
+      0.17364817766693033
+    ],
+    "tp_correction": "Rx_world(-38°) × pose_world_R6 × Ry_local(180°). Compensa padre derecho18°BB/izquierdo0°BB y agarre-125°BB.",
+    "fp_screen_target_estimate": {
+      "right": 0.73,
+      "left": 0.29,
+      "basis": "Capturas Arma.mp4 R6: derecha ≈.70, izquierda ≈.50. Separación aumenta 10.5→22 en mismo marco; FOV y movimiento pueden variar."
+    }
+  },
+  "shape": "28 cubos R4 por daga; 4 copias de cámara, 56 cubos visibles con offhand vacío; PNG y UV sin cambios",
+  "previous_source": "../revision_07/dagas.bbmodel",
+  "hold_scales": {
+    "daggers_fp_pose": "v.venue_daggers_fp ? 1 : 0",
+    "dagger_fp_right": 0.85,
+    "dagger_fp_left": "v.venue_daggers_left ? 0.85 : 0",
+    "dagger_tp_right": "v.venue_daggers_fp ? 0 : 1.1",
+    "dagger_tp_left": "!v.venue_daggers_fp && v.venue_daggers_left ? 1.1 : 0"
+  },
+  "visibility_method": "Un clip hold siempre activo; escala heredada para FP y escala directa para TP. Sin part_visibility.",
+  "size_reference": {
+    "r4_length_y_rotated_vertices": 11.893233176253403,
+    "tp_scale": 1.1,
+    "tp_length_model_units": 13.082556493878744,
+    "fp_scale": 0.85,
+    "fp_length_model_units": 10.109248199815392,
+    "vanilla_sprite_pixels": [
+      16,
+      16
+    ],
+    "vanilla_equipped_world_scale": "No expuesta en el recurso oficial consultado. Mitad visual de espada es estimación pendiente de cliente.",
+    "source": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/textures/items/iron_sword.png"
+  },
+  "grip_reference": {
+    "source": "https://raw.githubusercontent.com/Mojang/bedrock-samples/main/resource_pack/models/entity/mobs.json",
+    "basis": "Coordenadas Blockbench relativas al locator de ítem, antes del movimiento del brazo.",
+    "slim_right_arm_bounds": [
+      [
+        -2,
+        -3,
+        -3
+      ],
+      [
+        1,
+        9,
+        1
+      ]
+    ],
+    "slim_left_arm_bounds": [
+      [
+        -1,
+        -3,
+        -3
+      ],
+      [
+        2,
+        9,
+        1
+      ]
+    ],
+    "steve_arm_bounds": [
+      [
+        -2,
+        -3,
+        -3
+      ],
+      [
+        2,
+        9,
+        1
+      ]
+    ],
+    "hand_proxy_y": [
+      -3,
+      0
+    ],
+    "hand_proxy_note": "Aproximación de palma: tres unidades inferiores del cubo de brazo. No es un hueso ni volumen oficial independiente.",
+    "desired_hilt_arm_delta": [
+      0,
+      -1.5,
+      -1
+    ],
+    "tp_child_position_bb": [
+      0,
+      1.679517,
+      -0.655152
+    ],
+    "derivation": "inverse(Rx(-125°)) × [0,-1.5,-1]. Traslación sobre padre del hueso; no aplicar su rotación final de pose al offset.",
+    "slim_center_x_error": 0.5,
+    "guard_center_local": [
+      0,
+      2.12,
+      0
+    ],
+    "limitation": "Binding de cliente y manos/animaciones finales requieren prueba en Bedrock; volumen de mano aproximado."
+  }
+}

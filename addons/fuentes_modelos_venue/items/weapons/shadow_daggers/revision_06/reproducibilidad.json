@@ -1,0 +1,13 @@
+{
+  "tool": "Blockbench MCP export_geometry/export_animation sobre dagas.bbmodel",
+  "results": {
+    "blockbench.geo.json": {
+      "sha256": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+      "second_export_identical_bytes": true
+    },
+    "blockbench.animation.json": {
+      "sha256": "9107f33e458442140d862e7480b9018eb70c9a723608ae2f101297adcc1fb880",
+      "second_export_identical_bytes": true
+    }
+  }
+}

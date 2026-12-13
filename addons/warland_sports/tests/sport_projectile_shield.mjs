@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+let code = readFileSync(new URL("../behavior_packs/scripts/bedrock/SportProjectileShield.js", import.meta.url), "utf8").replace(/^import .*;\s*$/gm, "").replace(/^export /gm, "");
+code += "\nglobalThis.api={rememberSportVelocity,detachNearbyHooks};";
+const handlers = {}, system = { currentTick: 5, runInterval() {} };
+const world = { afterEvents: { projectileHitEntity: { subscribe(fn) { handlers.hit = fn; } }, entityRemove: { subscribe(fn) { handlers.remove = fn; } } } };
+let hooks = [], v = { x: 1, y: 0.1, z: 0 };
+const dimension = { getEntities() { return hooks; } };
+const ball = { id: "b", typeId: "warland:soccer_ball_entity", dimension, location: {}, isValid: () => true, getVelocity: () => v,
+  clearVelocity() { v = { x: 0, y: 0, z: 0 }; }, applyImpulse(value) { v = { ...value }; } };
+const ctx = { world, system, Set, Map }; runInNewContext(code, ctx); const a = ctx.api;
+a.rememberSportVelocity(ball); v = { x: -5, y: 8, z: 0 };
+handlers.hit({ projectile: { typeId: "minecraft:arrow" }, getEntityHit: () => ({ entity: ball }) });
+assert.equal(v.x, 1); assert.equal(v.y, 0.1, "arrow impact restores the saved sport velocity");
+let removed = false; hooks = [{ remove() { removed = true; } }]; v = { x: 4, y: 10, z: 0 };
+a.detachNearbyHooks(ball); assert.equal(removed, true); assert.equal(v.x, 1); assert.equal(v.y, 0.1, "nearby hook is detached and velocity restored");
+handlers.remove({ removedEntityId: "b" }); v = { x: 0, y: 3, z: 0 };
+handlers.hit({ projectile: { typeId: "minecraft:arrow" }, getEntityHit: () => ({ entity: ball }) });
+assert.equal(v.y, 3, "missing snapshot is not replaced with a guessed velocity");
+console.log("Sports projectile shield checks passed");

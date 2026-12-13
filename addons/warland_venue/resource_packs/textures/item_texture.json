@@ -1,0 +1,138 @@
+{
+  "resource_pack_name": "warland_venue",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "warland_venue_bestiario": {
+      "textures": "textures/items/warland_venue_bestiario"
+    },
+    "warland_venue_agenda": {
+      "textures": "textures/ui/warland_venue/agenda/book"
+    },
+    "warland_meteor_astral_repair_core": {
+      "textures": "textures/items/warland_meteor_astral_repair_core"
+    },
+    "warland_meteor_fragment": {
+      "textures": "textures/items/warland_meteor_fragment"
+    },
+    "warland_meteor_raw_light_ingot": {
+      "textures": "textures/items/warland_meteor_raw_light_ingot"
+    },
+    "warland_meteor_light_ingot": {
+      "textures": "textures/items/warland_meteor_light_ingot"
+    },
+    "warland_meteor_raw_dark_ingot": {
+      "textures": "textures/items/warland_meteor_raw_dark_ingot"
+    },
+    "warland_meteor_dark_ingot": {
+      "textures": "textures/items/warland_meteor_dark_ingot"
+    },
+    "warland_meteor_astral_spear": {
+      "textures": "textures/items/warland_meteor_astral_spear"
+    },
+    "warland_meteor_void_scythe": {
+      "textures": "textures/items/warland_meteor_void_scythe"
+    },
+    "warland_meteor_horizon_bow": {
+      "textures": "textures/items/warland_meteor_horizon_bow_standby"
+    },
+    "warland_meteor_shadow_daggers": {
+      "textures": "textures/items/warland_meteor_shadow_daggers"
+    },
+    "warland_meteor_centipede_fragment": {
+      "textures": "textures/items/warland_meteor_centipede_fragment"
+    },
+    "warland_meteor_tempered_chitin": {
+      "textures": "textures/items/warland_meteor_tempered_chitin"
+    },
+    "warland_meteor_colossus_fragment": {
+      "textures": "textures/items/warland_meteor_colossus_fragment"
+    },
+    "warland_meteor_vitrified_geode": {
+      "textures": "textures/items/warland_meteor_vitrified_geode"
+    },
+    "warland_meteor_raw_resonant_geode_alloy": {
+      "textures": "textures/items/warland_meteor_raw_resonant_geode_alloy"
+    },
+    "warland_meteor_resonant_geode_ingot": {
+      "textures": "textures/items/warland_meteor_resonant_geode_ingot"
+    },
+    "warland_meteor_raw_tempered_chitin_alloy": {
+      "textures": "textures/items/warland_meteor_raw_tempered_chitin_alloy"
+    },
+    "warland_meteor_tempered_chitin_ingot": {
+      "textures": "textures/items/warland_meteor_tempered_chitin_ingot"
+    },
+    "warland_meteor_geode_helmet": {
+      "textures": "textures/items/warland_meteor_geode_helmet"
+    },
+    "warland_meteor_geode_chestplate": {
+      "textures": "textures/items/warland_meteor_geode_chestplate"
+    },
+    "warland_meteor_geode_leggings": {
+      "textures": "textures/items/warland_meteor_geode_leggings"
+    },
+    "warland_meteor_geode_boots": {
+      "textures": "textures/items/warland_meteor_geode_boots"
+    },
+    "warland_meteor_telluric_hammer": {
+      "textures": "textures/items/warland_meteor_telluric_hammer"
+    },
+    "warland_meteor_chitin_helmet": {
+      "textures": "textures/items/warland_meteor_chitin_helmet"
+    },
+    "warland_meteor_chitin_chestplate": {
+      "textures": "textures/items/warland_meteor_chitin_chestplate"
+    },
+    "warland_meteor_chitin_leggings": {
+      "textures": "textures/items/warland_meteor_chitin_leggings"
+    },
+    "warland_meteor_chitin_boots": {
+      "textures": "textures/items/warland_meteor_chitin_boots"
+    },
+    "warland_meteor_chitin_staff": {
+      "textures": "textures/items/warland_meteor_chitin_staff"
+    },
+    "warland_meteor_astral_light_helmet": {
+      "textures": "textures/items/warland_meteor_astral_light_helmet"
+    },
+    "warland_meteor_astral_light_chestplate": {
+      "textures": "textures/items/warland_meteor_astral_light_chestplate"
+    },
+    "warland_meteor_astral_light_leggings": {
+      "textures": "textures/items/warland_meteor_astral_light_leggings"
+    },
+    "warland_meteor_astral_light_boots": {
+      "textures": "textures/items/warland_meteor_astral_light_boots"
+    },
+    "warland_meteor_astral_dark_helmet": {
+      "textures": "textures/items/warland_meteor_astral_dark_helmet"
+    },
+    "warland_meteor_astral_dark_chestplate": {
+      "textures": "textures/items/warland_meteor_astral_dark_chestplate"
+    },
+    "warland_meteor_astral_dark_leggings": {
+      "textures": "textures/items/warland_meteor_astral_dark_leggings"
+    },
+    "warland_meteor_astral_dark_boots": {
+      "textures": "textures/items/warland_meteor_astral_dark_boots"
+    },
+    "warland_venue_molt_hook": {
+      "textures": "textures/items/warland_venue_molt_hook"
+    },
+    "warland_venue_molt_claw": {
+      "textures": "textures/items/warland_venue_molt_claw"
+    },
+    "warland_venue_zephyr_cloak": {
+      "textures": "textures/items/warland_venue_zephyr_cloak"
+    },
+    "warland_venue_zephyr_panel": {
+      "textures": "textures/items/warland_venue_zephyr_panel"
+    },
+    "warland_venue_zephyr_feather": {
+      "textures": "textures/items/warland_venue_zephyr_feather"
+    },
+    "warland_venue_primordial_totem": {
+      "textures": "textures/items/warland_venue_primordial_totem"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "source_model_sha256": "66d80af6a6c6ea10bcb4d723eaa800f96afffb7a3460e5db7156e66d8ea5f186",
+  "geometry_mcp_identical_bytes": true,
+  "geometry_resource_identical_bytes": true,
+  "unchanged_model_fields": [
+    "elements",
+    "groups",
+    "outliner",
+    "textures",
+    "resolution"
+  ],
+  "source_geometry_sha256": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+  "current_geometry_sha256": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+  "attachable_and_controller_identical_bytes": true,
+  "changed_channels": [
+    "dagger_fp_right/scale",
+    "dagger_fp_left/scale",
+    "dagger_tp_right/position",
+    "dagger_tp_left/position",
+    "dagger_tp_right/scale",
+    "dagger_tp_left/scale"
+  ]
+}

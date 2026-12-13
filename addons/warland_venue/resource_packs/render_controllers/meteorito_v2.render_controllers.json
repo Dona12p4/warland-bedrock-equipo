@@ -1,0 +1,33 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland_meteor_v2": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "((q.property('warland_venue:handoff') / 10.0) > 0.0 && (q.property('warland_venue:handoff') / 10.0) < 1.0) ? Material.fade : Material.default"
+        },
+        {
+          "nucleo": "((q.property('warland_venue:handoff') / 10.0) > 0.0 && (q.property('warland_venue:handoff') / 10.0) < 1.0) ? Material.fade : Material.glow"
+        },
+        {
+          "pulso_*": "((q.property('warland_venue:handoff') / 10.0) > 0.0 && (q.property('warland_venue:handoff') / 10.0) < 1.0) ? Material.fade : Material.glow"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "color": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": "1.0 - (q.property('warland_venue:handoff') / 10.0)"
+      },
+      "part_visibility": [
+        {
+          "*": "(q.property('warland_venue:handoff') / 10.0) < 1.0"
+        }
+      ]
+    }
+  }
+}

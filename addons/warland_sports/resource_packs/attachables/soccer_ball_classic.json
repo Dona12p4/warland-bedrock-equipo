@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland:soccer_ball",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/soccer_ball_classic"
+      },
+      "geometry": {
+        "default": "geometry.warland.soccer_ball_held"
+      },
+      "render_controllers": [
+        "controller.render.soccer_ball_held"
+      ],
+      "animations": {
+        "first_person": "animation.soccer.ball_first_person"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "first_person": "context.is_first_person == 1.0"
+          }
+        ]
+      }
+    }
+  }
+}

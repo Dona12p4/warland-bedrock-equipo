@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-03",
+  "method": "Icono: copia byte a byte de PNG aprobado R1. Entidad: misma imagen reflejada horizontalmente, píxeles/alfa idénticos tras deshacer reflexión. Sin imagegen, reducción, recorte ni repintado.",
+  "source": "../../../../previews/armas/revision_01/fuentes/lanza_astral.png",
+  "source_sha256": "256309790cc128d7c8b40bd96d03562ba41d028e95cf95fab4d949834a9efef1",
+  "pixels_unchanged": true,
+  "items": [
+    {
+      "kind": "item",
+      "file": "astral_spear_item.png",
+      "size": 1254,
+      "sha256": "256309790cc128d7c8b40bd96d03562ba41d028e95cf95fab4d949834a9efef1"
+    },
+    {
+      "kind": "entity",
+      "file": "astral_spear_entity.png",
+      "size": 1254,
+      "sha256": "25afef50fbe470405f691cf7aefd1eb6d0b2942b60fd46cdc70f2d270261dfcc"
+    }
+  ]
+}

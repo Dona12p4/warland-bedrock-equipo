@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:rift_brute",
+      "materials": {
+        "default": "piglin_brute"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/rift_brute"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.rift_brute"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "rest",
+          {
+            "walk": "q.ground_speed > 0.05"
+          },
+          "actions"
+        ]
+      },
+      "animations": {
+        "rest": "animation.warland_venue.rift_brute.rest",
+        "walk": "animation.warland_venue.rift_brute.walk",
+        "strike": "animation.warland_venue.rift_brute.strike",
+        "actions": "controller.animation.warland_venue.rift_claw",
+        "look": "animation.common.look_at_target"
+      },
+      "render_controllers": [
+        "controller.render.piglin_brute"
+      ],
+      "enable_attachables": false
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "status": "Arte R1 aprobado; render de herramienta nativo Por validar en cliente.",
+  "source": "previews/armas/revision_01/fuentes/dagas_de_sombra.png",
+  "source_sha256": "8c37e18c6f2736bd92be6342ec5bbc28b42e0ba4d3a6bf36757999284774f345",
+  "method": "Primera componente alfa>=128 (arriba/izquierda); recorte y nearest-neighbor. Sin repintado.",
+  "bounds": [
+    218,
+    245,
+    836,
+    842
+  ],
+  "dimensions": [
+    32,
+    32
+  ],
+  "visible_size": [
+    26,
+    25
+  ],
+  "textures": {
+    "shadow_daggers.png": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147"
+  }
+}

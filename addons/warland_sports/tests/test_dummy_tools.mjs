@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+let code=readFileSync(new URL('../behavior_packs/scripts/bedrock/TestDummyTools.js',import.meta.url),'utf8').replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
+code+='\nglobalThis.api={dummyTestsEnabled,setDummyTestsEnabled,nearbyTestDummies,createDummy,removeLoadedDummies};';
+const store=new Map(), entities=[], sportsWorldState={number:k=>store.get(k)??0,set:(k,v)=>store.set(k,v)};
+const dimension={spawnEntity(type,location){const e={type,location,tags:[],removed:false,setRotation(r){this.rotation=r;},addTag(t){this.tags.push(t);return true;},remove(){this.removed=true;}};entities.push(e);return e;},getEntities({type}){return entities.filter(e=>e.type===type&&!e.removed);}};
+const world={getDimension:()=>dimension,afterEvents:{entityLoad:{subscribe(){}}}};const context={world,system:{runInterval(){}},sportsWorldState,Object};runInNewContext(code,context);const a=context.api, player={location:{x:3,y:5,z:7},dimension};
+assert.equal(a.dummyTestsEnabled(),false);a.setDummyTestsEnabled(true);assert.equal(a.dummyTestsEnabled(),true);a.setDummyTestsEnabled(false);assert.equal(a.dummyTestsEnabled(),false);
+assert(a.createDummy(player,'red'));assert(a.createDummy(player,'blue'));assert(a.createDummy(player,'neutral'));assert.deepEqual(entities.map(e=>e.type),['warland:test_dummy_red','warland:test_dummy_blue','warland:test_dummy']);assert.deepEqual(entities.map(e=>e.tags.join()),['warland_red','warland_blue','']);assert.equal(entities[0].location.x,4);assert.equal(entities[0].rotation.y,90);
+let queries=0;const queryDim={getEntities(options){queries++;return dimension.getEntities(options);}};
+assert.equal(a.nearbyTestDummies(queryDim,player.location,3).length,0);assert.equal(queries,0,'disabled mode performs no entity query');
+a.setDummyTestsEnabled(true);assert.equal(a.nearbyTestDummies(queryDim,player.location,3).length,3);assert.equal(queries,3);a.setDummyTestsEnabled(false);
+entities.push({type:'minecraft:pig',removed:false});const result=a.removeLoadedDummies();assert.equal(result.removed,3);assert.equal(entities[3].removed,false);
+console.log('Dummy tools checks passed');

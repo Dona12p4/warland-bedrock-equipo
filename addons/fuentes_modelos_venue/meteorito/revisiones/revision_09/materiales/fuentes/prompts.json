@@ -1,0 +1,14 @@
+[
+  {
+    "key": "rock",
+    "prompt": "Extract and finish ONLY the CORTEZA square texture from the approved reference sheet, not the isometric cube. Preserve its muted gray-violet stone colors, broken small rock plates and modest dark fissures. Produce one square edge-to-edge flat Minecraft block texture, EXACTLY 16 by 16 logical square pixels enlarged uniformly with nearest neighbor to fill the whole output. No margins, no border, no text, no lighting gradients, no cubes, no purple/cyan ore. The final texture must be designed for a 16x16 vanilla block, 5-7 flat gray-violet colors, hard pixel edges, restrained local contrast. Do not turn it into glossy cartoon panels or detailed high resolution noise. Single tile only. Every logical pixel is solid one color; no subpixel shapes or antialiasing. Preserve the approved visual identity."
+  },
+  {
+    "key": "core",
+    "prompt": "Extract and finish ONLY the NÚCLEO ASTRAL square texture from the approved reference sheet, not the cube. Produce one square edge-to-edge flat Minecraft 16x16 logical pixel ore texture enlarged uniformly nearest neighbor to fill whole output. Same muted gray-violet mottled stone as the approved CORTEZA; thin branching lilac-purple mineral veins, modest dark fissures and only 2-3 tiny teal accent pixels. About 16-20% of the 256 pixels should clearly read as lilac ore. Purple veins are jagged narrow 1-pixel lines with 1-2 thicker junctions. No neon glow, no bloom, no bright white, no giant outlines. No margin, no text, no cubes, no lighting gradients. 9-12 discrete solid colors, exact crisp square pixel grid, no antialiasing. This is an actual game tile derived from the approved design, not a presentation board."
+  },
+  {
+    "key": "fragment",
+    "prompt": "Extract ONLY the approved FRAGMENTO ASTRAL inventory sprite from the reference sheet, preserving its original long narrow diagonal lower-left to upper-right echo-shard-like silhouette, asymmetric fractured tip and notch, dark charcoal purple body, small lilac interior mark and two tiny teal accents. Create a single pixel art inventory icon on a GENUINELY TRANSPARENT background, no checkerboard baked in, no slot, no labels, no shadow, no floor, no glow. EXACTLY 16x16 logical pixels enlarged uniformly nearest neighbor; sprite fits inside with 1-pixel transparent padding at each edge. Narrow broken sliver about 4 pixels wide along its axis, not a square or rounded gemstone; 6-8 discrete colors, hard staircase pixel edges, no gradients or antialiasing. Preserve the sprite design in the approved sheet; do not copy Minecraft's vanilla echo shard."
+  }
+]

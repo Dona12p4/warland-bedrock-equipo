@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:rift_archer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/rift_archer",
+        "perch": "textures/entity/warland_venue/rift_perch_archer"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.rift_archer",
+        "perch": "geometry.warland_venue.rift_perch_archer"
+      },
+      "animations": {
+        "rest": "animation.warland_venue.rift_archer.rest",
+        "walk": "animation.warland_venue.rift_archer.walk",
+        "release": "animation.warland_venue.rift_archer.release",
+        "actions": "controller.animation.warland_venue.rift_arrow",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "rest",
+          {
+            "walk": "q.variant == 0"
+          },
+          "actions"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.rift_archer"
+      ]
+    }
+  }
+}

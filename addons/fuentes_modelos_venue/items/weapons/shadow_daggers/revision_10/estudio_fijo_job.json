@@ -1,0 +1,61 @@
+{
+  "model": "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_10/dagas.bbmodel",
+  "samples": [
+    "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_09/muestras_ataque.json",
+    "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_10/muestras_ataque.json"
+  ],
+  "output": "/tmp/venue65/render",
+  "report": "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_10/estudio_fijo_metricas.json",
+  "width": 640,
+  "height": 360,
+  "cases": [
+    {
+      "name": "r9_sincronizado",
+      "source": 0,
+      "lag": 0,
+      "smooth": false,
+      "quantize": false,
+      "compSmooth": false
+    },
+    {
+      "name": "r10_gesto_suave",
+      "source": 1,
+      "lag": 0,
+      "smooth": true,
+      "quantize": true,
+      "compSmooth": false
+    },
+    {
+      "name": "r10_ambas_suaves_20hz",
+      "source": 1,
+      "lag": 0,
+      "smooth": true,
+      "quantize": true,
+      "compSmooth": true
+    },
+    {
+      "name": "r10_ambas_suaves_continuo",
+      "source": 1,
+      "lag": 0,
+      "smooth": true,
+      "quantize": false,
+      "compSmooth": true
+    },
+    {
+      "name": "r10_comp_atras",
+      "source": 1,
+      "lag": -0.14285714285714285,
+      "smooth": true,
+      "quantize": false,
+      "compSmooth": true
+    },
+    {
+      "name": "r10_comp_adelante",
+      "source": 1,
+      "lag": 0.14285714285714285,
+      "smooth": true,
+      "quantize": false,
+      "compSmooth": true
+    }
+  ]
+}

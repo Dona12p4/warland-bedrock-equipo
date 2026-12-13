@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"rootDir": ".", "outDir": ".test", "allowJs": true},
+  "include": ["src/core/**/*.ts", "src/config/**/*.ts", "src/events/meteor/Shape.ts", "tests/*.js"]
+}

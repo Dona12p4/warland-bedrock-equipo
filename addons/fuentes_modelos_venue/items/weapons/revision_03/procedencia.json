@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-03",
+  "method": "Imagegen edición R2 según arte R1; exportación nearest, alfa binaria; icono reflejado desde entidad para orientación vanilla. No repintado por código.",
+  "generated_source": "generated_spear.png",
+  "generated_sha256": "db670dbf0d607e37433828aa98d2716a1a22fa7a8ec98d4c4e3eaff5b572e030",
+  "references": [
+    "../revision_02/astral_spear_entity_preview.png",
+    "../../../../previews/armas/revision_01/fuentes/lanza_astral.png"
+  ],
+  "items": [
+    {
+      "kind": "item",
+      "file": "astral_spear_item.png",
+      "size": 32,
+      "sha256": "d3a2bcc5df0634afb8d977c4a0c20336b1ced0a72d41542186b32974eac2fc33"
+    },
+    {
+      "kind": "entity",
+      "file": "astral_spear_entity.png",
+      "size": 32,
+      "sha256": "36efd254bcd0ed8d478e701033c58cdee8a22580f9e925d66b6b376f70d34cd4"
+    }
+  ]
+}

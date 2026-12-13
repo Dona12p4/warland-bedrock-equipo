@@ -1,0 +1,127 @@
+{
+  "format_version": "1.10.0",
+  "animations": {
+    "animation.warland_venue.shadow_daggers.first_person": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "dagger_right_pose": {
+          "rotation": {
+            "0.0": [
+              "-80.021164",
+              "-31.409167",
+              "129.532719"
+            ]
+          },
+          "position": {
+            "0.0": [
+              "0.66",
+              "2.19",
+              "0.86"
+            ]
+          },
+          "scale": {
+            "0.0": [
+              "0.8",
+              "0.8",
+              "0.8"
+            ]
+          }
+        },
+        "dagger_left_fp_pose": {
+          "rotation": {
+            "0.0": [
+              "-110.773245",
+              "-39.401799",
+              "130.458408"
+            ]
+          },
+          "position": {
+            "0.0": [
+              "4.843707",
+              "9.220573",
+              "12.220794"
+            ]
+          },
+          "scale": {
+            "0.0": [
+              "0.8",
+              "0.8",
+              "0.8"
+            ]
+          }
+        },
+        "dagger_left_tp_pose": {
+          "scale": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        }
+      }
+    },
+    "animation.warland_venue.shadow_daggers.third_person": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "dagger_right_pose": {
+          "rotation": {
+            "0.0": [
+              "-45",
+              "0",
+              "180"
+            ]
+          },
+          "position": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "scale": {
+            "0.0": [
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        "dagger_left_tp_pose": {
+          "rotation": {
+            "0.0": [
+              "27",
+              "0",
+              "0"
+            ]
+          },
+          "position": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          },
+          "scale": {
+            "0.0": [
+              "1",
+              "1",
+              "1"
+            ]
+          }
+        },
+        "dagger_left_fp_pose": {
+          "scale": {
+            "0.0": [
+              "0",
+              "0",
+              "0"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

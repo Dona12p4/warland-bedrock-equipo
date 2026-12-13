@@ -1,0 +1,284 @@
+{
+	"meta": {
+		"format_version": "5.0",
+		"model_format": "bedrock",
+		"box_uv": false
+	},
+	"name": "Corteza y núcleo · revisión 02",
+	"model_identifier": "",
+	"visible_box": [
+		1,
+		1,
+		0
+	],
+	"resolution": {
+		"width": 32,
+		"height": 16
+	},
+	"elements": [
+		{
+			"name": "warland_meteor_rock",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				-24,
+				0,
+				-8
+			],
+			"to": [
+				-8,
+				16,
+				8
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				-16,
+				8,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"east": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"south": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"west": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"up": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				},
+				"down": {
+					"uv": [
+						0,
+						0,
+						16,
+						16
+					],
+					"texture": 0
+				}
+			},
+			"type": "cube",
+			"uuid": "e2013b4e-bcb6-403f-ac01-c93909e45de2"
+		},
+		{
+			"name": "warland_meteor_core",
+			"box_uv": false,
+			"rescale": false,
+			"locked": false,
+			"light_emission": 0,
+			"render_order": "default",
+			"allow_mirror_modeling": true,
+			"from": [
+				8,
+				0,
+				-8
+			],
+			"to": [
+				24,
+				16,
+				8
+			],
+			"autouv": 0,
+			"color": 0,
+			"origin": [
+				16,
+				8,
+				0
+			],
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						32,
+						16
+					],
+					"texture": 1
+				},
+				"east": {
+					"uv": [
+						16,
+						0,
+						32,
+						16
+					],
+					"texture": 1
+				},
+				"south": {
+					"uv": [
+						16,
+						0,
+						32,
+						16
+					],
+					"texture": 1
+				},
+				"west": {
+					"uv": [
+						16,
+						0,
+						32,
+						16
+					],
+					"texture": 1
+				},
+				"up": {
+					"uv": [
+						16,
+						0,
+						32,
+						16
+					],
+					"texture": 1
+				},
+				"down": {
+					"uv": [
+						16,
+						0,
+						32,
+						16
+					],
+					"texture": 1
+				}
+			},
+			"type": "cube",
+			"uuid": "3d5dbfcd-f549-423e-80cf-42ca5378783c"
+		}
+	],
+	"groups": [
+		{
+			"name": "muestras",
+			"uuid": "7dc665de-f4c9-4e07-90b7-6b73d9edb7ab",
+			"origin": [
+				0,
+				0,
+				0
+			],
+			"rotation": [
+				0,
+				0,
+				0
+			],
+			"export": true,
+			"visibility": true,
+			"mirror_uv": false,
+			"reset": false,
+			"color": 0,
+			"autouv": 0,
+			"shade": true,
+			"locked": false
+		}
+	],
+	"outliner": [
+		{
+			"uuid": "7dc665de-f4c9-4e07-90b7-6b73d9edb7ab",
+			"isOpen": false,
+			"children": [
+				"e2013b4e-bcb6-403f-ac01-c93909e45de2",
+				"3d5dbfcd-f549-423e-80cf-42ca5378783c"
+			]
+		}
+	],
+	"textures": [
+		{
+			"uuid": "b58911a1-93ec-4c83-95e5-953fa80dca82",
+			"name": "muestras_roca",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAD1ElEQVR4nHWVz4pdRRDGf1XV55y5ExGCUUIwEDIokyyC4EJBsnGVB3AeIMwTzH4Ws3A/DyCDD3C3LgQREkNAFASjxDGSATdOoguj+TP3ntNd5aLPvc7EsZbV1V1fVX31tbxx7s2IAFMDBI9M0zTgSkSgapgauQwACCBiDKUHgmZ+lgjHpOPK+ffYWN/i+uZl7uwdMN3f5eEf90jS0PvReF9QSfR+VN9fJI9wIAAYhoGUEh4FQYgITBOmCY8gl4FkCWBM3hJkfnr0NdP9Xe7sHXB98zIb61usvX4Nx0nakbTDwxl8RtIOgGSqFZkYyRJ9LqgYHg6AjuelDHgEKoJoInAa61BJgKDSLB992RRl8Bkejoqi0uI4na2SalMhWQNj0lIylmri+XBEzj0iCiJM2jO451o9BTAAGl0hopwK4K/+EBFDEM40r1G8B6idWSQEaovdaduO2ewIjyBZg4iiqngEfZ7VqsYuGUGOORRO5cCPh18hYpjUkc7yMyAwaXAKyY+hLl5o246S85hEIAKPAg6IjDwRFvecGnta8u9/+xKVhEdeEhAKoJTRpwCiMhKqIALujorRpI4SheKFEoUhz5dAT8xY7NTWt3qGEgM5BkoMzP1FvR/9WEiQvNTHxAQRxd0JgmSJCF+uYikFM1t2pngFu5jnaXbl/PsA3H3niO6zWyRtloBLVF4lALOESiIo9H1PahrcHXena1Yq2pGUyRK5ZIRMBFy78CH3H93l58ffMmUX9uoY2NtaAvl8+7ASGnjliwdknxMET268SzJLFYk1RCgkoU0d/TCnW5kw6VYZ8kAEhBdezJ9jqvTDHFVjY32L6f904PrmZQB21s6ys31z9H66PH+6fRO5eOGtGIYBlVqhR6FrV1BVhr4fKQepaRDg2YunRDjZM5Nuwu1PfuXO3sGpiRf+zY8P2Vm7WsE8vL+M21m7SgoPJiurlJIJHEOZ93MmK6sggokx5B7v66ybtq0Ei2DWz5aqd9yO+6b7u9z4CC6u15E82Pzg37jtg8qBPGRUFdXEs+d/Mpms8vT5E0ytkg2hSVXlvASCYNYwaY3p/u6JeS86sFjFe4e3xvUb7VjsdH+XlEuu8qgt4QWzRET9E9ydZInivtz7KkCZXAJTY//xN5V8o22snwTTSEuJ+k+AnIj95ffvkIvn3w5VGUdQ5bUfekwNd8esGcN9lI1A0FGGhVfzJVSMS+eu/keIfji8TaMTACIyInW1axEDoKQ+H+HuiArhQWoSgix9aexIqd8ExQsR49csyqz8vVS1l03FSNoRUVhIV4meYfHRofwD6esrQnGxuJIAAAAASUVORK5CYII=",
+			"path": "",
+			"width": 32,
+			"height": 16,
+			"uv_width": 32,
+			"uv_height": 16,
+			"folder": "",
+			"namespace": "",
+			"id": "0",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "default",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"relative_path": ""
+		},
+		{
+			"uuid": "e9814e4e-938e-441d-8a28-df17dce62b71",
+			"name": "muestras_nucleo",
+			"source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAD1ElEQVR4nHWVz4pdRRDGf1XV55y5ExGCUUIwEDIokyyC4EJBsnGVB3AeIMwTzH4Ws3A/DyCDD3C3LgQREkNAFASjxDGSATdOoguj+TP3ntNd5aLPvc7EsZbV1V1fVX31tbxx7s2IAFMDBI9M0zTgSkSgapgauQwACCBiDKUHgmZ+lgjHpOPK+ffYWN/i+uZl7uwdMN3f5eEf90jS0PvReF9QSfR+VN9fJI9wIAAYhoGUEh4FQYgITBOmCY8gl4FkCWBM3hJkfnr0NdP9Xe7sHXB98zIb61usvX4Nx0nakbTDwxl8RtIOgGSqFZkYyRJ9LqgYHg6AjuelDHgEKoJoInAa61BJgKDSLB992RRl8Bkejoqi0uI4na2SalMhWQNj0lIylmri+XBEzj0iCiJM2jO451o9BTAAGl0hopwK4K/+EBFDEM40r1G8B6idWSQEaovdaduO2ewIjyBZg4iiqngEfZ7VqsYuGUGOORRO5cCPh18hYpjUkc7yMyAwaXAKyY+hLl5o246S85hEIAKPAg6IjDwRFvecGnta8u9/+xKVhEdeEhAKoJTRpwCiMhKqIALujorRpI4SheKFEoUhz5dAT8xY7NTWt3qGEgM5BkoMzP1FvR/9WEiQvNTHxAQRxd0JgmSJCF+uYikFM1t2pngFu5jnaXbl/PsA3H3niO6zWyRtloBLVF4lALOESiIo9H1PahrcHXena1Yq2pGUyRK5ZIRMBFy78CH3H93l58ffMmUX9uoY2NtaAvl8+7ASGnjliwdknxMET268SzJLFYk1RCgkoU0d/TCnW5kw6VYZ8kAEhBdezJ9jqvTDHFVjY32L6f904PrmZQB21s6ys31z9H66PH+6fRO5eOGtGIYBlVqhR6FrV1BVhr4fKQepaRDg2YunRDjZM5Nuwu1PfuXO3sGpiRf+zY8P2Vm7WsE8vL+M21m7SgoPJiurlJIJHEOZ93MmK6sggokx5B7v66ybtq0Ei2DWz5aqd9yO+6b7u9z4CC6u15E82Pzg37jtg8qBPGRUFdXEs+d/Mpms8vT5E0ytkg2hSVXlvASCYNYwaY3p/u6JeS86sFjFe4e3xvUb7VjsdH+XlEuu8qgt4QWzRET9E9ydZInivtz7KkCZXAJTY//xN5V8o22snwTTSEuJ+k+AnIj95ffvkIvn3w5VGUdQ5bUfekwNd8esGcN9lI1A0FGGhVfzJVSMS+eu/keIfji8TaMTACIyInW1axEDoKQ+H+HuiArhQWoSgix9aexIqd8ExQsR49csyqz8vVS1l03FSNoRUVhIV4meYfHRofwD6esrQnGxuJIAAAAASUVORK5CYII=",
+			"path": "",
+			"width": 32,
+			"height": 16,
+			"uv_width": 32,
+			"uv_height": 16,
+			"folder": "",
+			"namespace": "",
+			"id": "1",
+			"particle": false,
+			"use_as_default": false,
+			"layers_enabled": false,
+			"sync_to_project": "",
+			"render_mode": "emissive",
+			"render_sides": "auto",
+			"frame_time": 1,
+			"frame_order_type": "loop",
+			"frame_order": "",
+			"frame_interpolate": false,
+			"visible": true,
+			"internal": true,
+			"saved": false,
+			"relative_path": ""
+		}
+	],
+	"variable_placeholders": "",
+	"variable_placeholder_buttons": [],
+	"timeline_setups": [],
+	"unhandled_root_fields": {},
+	"ai_used": true,
+	"ai_agents": "codex-mcp-client"
+}

@@ -1,0 +1,48 @@
+{
+  "scope": "Comprobaciones t\u00e9cnicas de estudio, no validaci\u00f3n de Bedrock",
+  "models": {
+    "herrero": {
+      "elements": 33,
+      "geo_identifier": "geometry.warland_venue.nomad_blacksmith_estudio",
+      "geo_format": "1.12.0",
+      "animation_format": "1.8.0",
+      "matching_texture": true,
+      "animation_bones_exist": true,
+      "sha256": "26aedb170802a19325968b0e4349d635cd49a7ab91d8d6b5945c5b241cc63a03"
+    },
+    "campamento": {
+      "elements": 168,
+      "geo_identifier": "geometry.warland_venue.nomad_camp_estudio",
+      "geo_format": "1.12.0",
+      "animation_format": "1.8.0",
+      "matching_texture": true,
+      "animation_bones_exist": true,
+      "sha256": "c961aa011a6347323a5e847266a02c3a491f2c7ae242559cb89cfaa0801249f7"
+    }
+  },
+  "published_package": {
+    "version": "0.1.65",
+    "sha256": "be3b23c6481f9073f68f2612903e8f30de97f40e898a8918f8b1b67e95a605bc"
+  },
+  "pack_comparison": {
+    "files_compared": 182,
+    "mismatches": []
+  },
+  "atlas_sha256": "b42519ac7b4dc468e52e552eb15cab8773bf94027a4d6096839276a29a04bc9b",
+  "gallery_links_exist": true,
+  "video": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "width": 1440,
+        "height": 1000,
+        "r_frame_rate": "30/1"
+      }
+    ],
+    "format": {
+      "duration": "6.400000"
+    }
+  },
+  "renderer_warnings": []
+}

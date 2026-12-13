@@ -1,0 +1,21 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "dagas.bbmodel": "66d80af6a6c6ea10bcb4d723eaa800f96afffb7a3460e5db7156e66d8ea5f186",
+    "presentacion.json": "2929a5371a666051d0815676bc5339d634f11be9e4a6d0471a97a87c1e9ecb54",
+    "operaciones_mcp.json": "1ae2079e9f7c5f71bee6a5ea68c19b5ecff710ce698f31ee84282ccb99da757a",
+    "blockbench.geo.json": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+    "blockbench.animation.json": "413d66679ec88c8ffb75c6e9ce81ad822df3ccf76e8b19a2d07687b8e4aef14e",
+    "shadow_daggers.geo.json": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+    "shadow_daggers.animation.json": "fd5b2bde1c7bbd68840d74785ef34b15c6bcfb76c584ee90a1258b1e55a67205",
+    "shadow_daggers.attachable.json": "dc5d7e4167173e90cda345f563f260a5fc9702ec74003923ffbb2dff84af2edb",
+    "shadow_daggers.render_controllers.json": "185aca66b44047ebaf2eb0139c5bcc980aec175669da7e921d810216a83d1437",
+    "fidelidad_r4.json": "9d9181e1c390cd919c4e505bbbddf26459c9f72de5ec54a87e25108e05666e40",
+    "preservacion_r6.json": "52c35b503948fd83b5a73d7527aaa191efee20084ce07dc522c82a9b1b13046e"
+  },
+  "source_approval": "Forma R4 y visibilidad R6 aceptadas. R7 ajusta lados FP, filo TP y tamaño según vídeo Arma.",
+  "method": "MCP edit sobre copia R6: 8 canales de pose/escala; export_geometry idéntica byte a byte. Formatos de recursos conservados.",
+  "triangles_visible_upper_bound": 672,
+  "status": "Por validar: separación FP, filo abajo TP y tamaño aparente frente a espada vanilla."
+}

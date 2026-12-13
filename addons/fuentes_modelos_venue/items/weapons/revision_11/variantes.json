@@ -1,0 +1,68 @@
+[
+  {
+    "giro_mango": -75,
+    "rotation": [
+      166.43,
+      74.73,
+      44.94
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "menos75",
+    "numero": 1,
+    "recomendada": false
+  },
+  {
+    "giro_mango": -82,
+    "rotation": [
+      -167.62,
+      74.8,
+      71.8
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "fino82",
+    "numero": 2,
+    "recomendada": true
+  },
+  {
+    "giro_mango": -90,
+    "rotation": [
+      -143.43,
+      71.41,
+      97.04
+    ],
+    "position": [
+      0.66,
+      2.19,
+      0.86
+    ],
+    "scale": [
+      0.8,
+      0.8,
+      0.8
+    ],
+    "error_eje_sin_redondear": 0.0,
+    "id": "menos90",
+    "numero": 3,
+    "recomendada": false
+  }
+]

@@ -1,0 +1,12 @@
+entity.warland:test_dummy.name=Dummy · Neutro
+item.spawn_egg.entity.warland:test_dummy.name=Generar dummy · Neutro
+entity.warland:test_dummy_red.name=Dummy · Rojo
+item.spawn_egg.entity.warland:test_dummy_red.name=Generar dummy · Rojo
+entity.warland:test_dummy_blue.name=Dummy · Azul
+item.spawn_egg.entity.warland:test_dummy_blue.name=Generar dummy · Azul
+tile.warland:locker_panel.name=Locker panel
+item.warland:team_jersey_red.name=Red team jersey
+item.warland:team_jersey_blue.name=Blue team jersey
+tile.warland:locker_plinth.name=Locker base
+
+tile.warland:locker_bench.name=Locker room bench

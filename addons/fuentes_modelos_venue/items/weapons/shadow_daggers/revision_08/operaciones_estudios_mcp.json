@@ -1,0 +1,852 @@
+[
+  {
+    "file": "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_08/estudio_tp_antes.bbmodel",
+    "operations": [
+      {
+        "op": "remove_node",
+        "target": "daggers_fp"
+      },
+      {
+        "op": "add_texture",
+        "name": "referencia_palma",
+        "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAK0lEQVR4nGO4tb2Xpohh1IJRC0YtGLVg1IJRC0YtGLVg1IJRC0YtGCoWAADCdXh5ROy4sgAAAABJRU5ErkJggg==",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "op": "add_texture",
+        "name": "referencia_antebrazo",
+        "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKklEQVR4nGNIqZlMU8QwasGoBaMWjFowasGoBaMWjFowasGoBaMWDBULAB9azExZQjUuAAAAAElFTkSuQmCC",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "op": "add_group",
+        "name": "brazo_aproximado_right",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          18,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_tp_right",
+        "parent": "brazo_aproximado_right"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "brazo_aproximado_right",
+        "channel": "position",
+        "time": 0,
+        "value": [
+          -4,
+          0,
+          0
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "dagger_tp_right",
+        "channel": "scale",
+        "time": 0,
+        "value": [
+          0.85,
+          0.85,
+          0.85
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "add_cube",
+        "name": "palma_aproximado_right",
+        "parent": "brazo_aproximado_right",
+        "from": [
+          -2,
+          21,
+          -3
+        ],
+        "to": [
+          1,
+          24,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_palma",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          }
+        }
+      },
+      {
+        "op": "add_cube",
+        "name": "antebrazo_aproximado_right",
+        "parent": "brazo_aproximado_right",
+        "from": [
+          -2,
+          24,
+          -3
+        ],
+        "to": [
+          1,
+          30,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_antebrazo",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          }
+        }
+      },
+      {
+        "op": "add_group",
+        "name": "brazo_aproximado_left",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_tp_left",
+        "parent": "brazo_aproximado_left"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "brazo_aproximado_left",
+        "channel": "position",
+        "time": 0,
+        "value": [
+          4,
+          0,
+          0
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "dagger_tp_left",
+        "channel": "scale",
+        "time": 0,
+        "value": [
+          0.85,
+          0.85,
+          0.85
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "add_cube",
+        "name": "palma_aproximado_left",
+        "parent": "brazo_aproximado_left",
+        "from": [
+          -1,
+          21,
+          -3
+        ],
+        "to": [
+          2,
+          24,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_palma",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          }
+        }
+      },
+      {
+        "op": "add_cube",
+        "name": "antebrazo_aproximado_left",
+        "parent": "brazo_aproximado_left",
+        "from": [
+          -1,
+          24,
+          -3
+        ],
+        "to": [
+          2,
+          30,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_antebrazo",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "file": "/var/home/TheDarkness6859/Documentos/warland_3/venue/models_src/items/weapons/shadow_daggers/revision_08/estudio_tp_despues.bbmodel",
+    "operations": [
+      {
+        "op": "remove_node",
+        "target": "daggers_fp"
+      },
+      {
+        "op": "add_texture",
+        "name": "referencia_palma",
+        "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAK0lEQVR4nGO4tb2Xpohh1IJRC0YtGLVg1IJRC0YtGLVg1IJRC0YtGCoWAADCdXh5ROy4sgAAAABJRU5ErkJggg==",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "op": "add_texture",
+        "name": "referencia_antebrazo",
+        "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAKklEQVR4nGNIqZlMU8QwasGoBaMWjFowasGoBaMWjFowasGoBaMWDBULAB9azExZQjUuAAAAAElFTkSuQmCC",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "op": "add_group",
+        "name": "brazo_aproximado_right",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          18,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_tp_right",
+        "parent": "brazo_aproximado_right"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "brazo_aproximado_right",
+        "channel": "position",
+        "time": 0,
+        "value": [
+          -4,
+          0,
+          0
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "dagger_tp_right",
+        "channel": "scale",
+        "time": 0,
+        "value": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "add_cube",
+        "name": "palma_aproximado_right",
+        "parent": "brazo_aproximado_right",
+        "from": [
+          -2,
+          21,
+          -3
+        ],
+        "to": [
+          1,
+          24,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_palma",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          }
+        }
+      },
+      {
+        "op": "add_cube",
+        "name": "antebrazo_aproximado_right",
+        "parent": "brazo_aproximado_right",
+        "from": [
+          -2,
+          24,
+          -3
+        ],
+        "to": [
+          1,
+          30,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_antebrazo",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          }
+        }
+      },
+      {
+        "op": "add_group",
+        "name": "brazo_aproximado_left",
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "op": "update_node",
+        "target": "daggers_tp_left",
+        "parent": "brazo_aproximado_left"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "brazo_aproximado_left",
+        "channel": "position",
+        "time": 0,
+        "value": [
+          4,
+          0,
+          0
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "set_keyframe",
+        "animation": "animation.warland_venue.shadow_daggers.hold",
+        "bone": "dagger_tp_left",
+        "channel": "scale",
+        "time": 0,
+        "value": [
+          1.1,
+          1.1,
+          1.1
+        ],
+        "interpolation": "linear"
+      },
+      {
+        "op": "add_cube",
+        "name": "palma_aproximado_left",
+        "parent": "brazo_aproximado_left",
+        "from": [
+          -1,
+          21,
+          -3
+        ],
+        "to": [
+          2,
+          24,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_palma",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 1
+          }
+        }
+      },
+      {
+        "op": "add_cube",
+        "name": "antebrazo_aproximado_left",
+        "parent": "brazo_aproximado_left",
+        "from": [
+          -1,
+          24,
+          -3
+        ],
+        "to": [
+          2,
+          30,
+          1
+        ],
+        "origin": [
+          0,
+          24,
+          0
+        ],
+        "box_uv": false,
+        "texture": "referencia_antebrazo",
+        "faces": {
+          "north": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "south": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "east": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "west": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "up": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          },
+          "down": {
+            "uv": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "texture": 2
+          }
+        }
+      }
+    ]
+  }
+]

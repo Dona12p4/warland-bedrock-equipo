@@ -1,0 +1,169 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_venue:rift_invoker",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland_venue:showing_strike": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "warland_venue:showing_cast": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "warland_rift_attacker",
+          "illager",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:health": {
+        "value": 24,
+        "max": 24
+      },
+      "minecraft:movement": {
+        "value": 0.25
+      },
+      "minecraft:attack": {
+        "damage": 4
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.85
+      },
+      "minecraft:physics": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "avoid_damage_blocks": true,
+        "can_path_over_water": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": false,
+        "reselect_targets": true,
+        "within_radius": 28,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "warland_rift_core"
+            },
+            "max_dist": 28
+          },
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 4
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 2,
+        "track_target": true,
+        "speed_multiplier": 1.12,
+        "on_attack": {
+          "event": "warland_venue:show_strike",
+          "target": "self"
+        }
+      }
+    },
+    "component_groups": {
+      "warland_venue:strike_window": {
+        "minecraft:timer": {
+          "time": 0.58,
+          "looping": false,
+          "time_down_event": {
+            "event": "warland_venue:end_strike",
+            "target": "self"
+          }
+        }
+      },
+      "warland_venue:cast_window": {
+        "minecraft:timer": {
+          "time": 0.85,
+          "looping": false,
+          "time_down_event": {
+            "event": "warland_venue:end_cast",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "events": {
+      "warland_venue:show_strike": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "warland_venue:showing_cast",
+              "value": false
+            },
+            "add": {
+              "component_groups": [
+                "warland_venue:strike_window"
+              ]
+            },
+            "set_property": {
+              "warland_venue:showing_strike": true
+            }
+          }
+        ]
+      },
+      "warland_venue:end_strike": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:strike_window"
+          ]
+        },
+        "set_property": {
+          "warland_venue:showing_strike": false
+        }
+      },
+      "warland_venue:show_cast": {
+        "add": {
+          "component_groups": [
+            "warland_venue:cast_window"
+          ]
+        },
+        "set_property": {
+          "warland_venue:showing_cast": true,
+          "warland_venue:showing_strike": false
+        },
+        "remove": {
+          "component_groups": [
+            "warland_venue:strike_window"
+          ]
+        }
+      },
+      "warland_venue:end_cast": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:cast_window"
+          ]
+        },
+        "set_property": {
+          "warland_venue:showing_cast": false
+        }
+      }
+    }
+  }
+}

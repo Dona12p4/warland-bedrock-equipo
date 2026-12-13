@@ -1,0 +1,1 @@
+scriptevent warland:create_stadium operator_function

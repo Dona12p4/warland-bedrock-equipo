@@ -1,0 +1,11 @@
+{
+  "files": {
+    "guadana.bbmodel": "d587965ed583d073a1ae5b7ea21c3d7d7c00a4f9142ff11db9bfce0ffea4446d",
+    "void_scythe.geo.json": "8e6282105a3deaaedce2b0c11909b4f6511c9501c90631e2d595eafc6ce319c6",
+    "void_scythe.animation.json": "260c5f3ce09fa78e8331cbd2dc046849e4bed726b668028e4c3625d1e5841229",
+    "barrido.config.json": "b0f517b72b4320ee3c4b0fcf5f915a715474f2a6392294c9b806ffb3eaef471b",
+    "barrido.json": "f12cecc6bec6cd94ec6517315da788f78e6f79a8b7d7fa584ce040cbf4669b6b",
+    "reloj.mjs": "ac1dc45373cb70484818390ebdf18184034431bd2dd012cc0ad7e8c30df1374e",
+    "compensacion_tp.mjs": "cb1f663600c1d2ee2e8bb9c41914a8ddb09de0dc027538178c339b7695018c68"
+  }
+}

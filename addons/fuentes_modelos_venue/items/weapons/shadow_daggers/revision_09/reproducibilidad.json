@@ -1,0 +1,20 @@
+{
+  "tool": "Blockbench MCP export_geometry/export_animation; adaptaci\u00f3n de fase copiada desde anim_time_update del .bbmodel",
+  "results": {
+    "blockbench.geo.json": {
+      "sha256": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+      "second_export_identical_bytes": true
+    },
+    "blockbench.animation.json": {
+      "sha256": "f57029513e7f8699d674d1b7036e4463b016bbaa2fd5d472e10384d370da2715",
+      "second_export_identical_bytes": true
+    },
+    "shadow_daggers.animation.json": {
+      "sha256": "6c5292ac2c74b0c4d462e85fcaaa1a4d5ef5f34ff37eec69771fe697e79e7483",
+      "second_export_with_explicit_metadata_bridge_identical_bytes": true
+    },
+    "fp_study_endpoints": {
+      "identical_png_bytes": true
+    }
+  }
+}

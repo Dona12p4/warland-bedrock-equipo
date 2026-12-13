@@ -1,0 +1,49 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.warland_venue.scythe.held_first_person": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"scythe_pose": {
+					"rotation": {
+						"0.0": [
+							"-143.43",
+							"71.41",
+							"97.04"
+						]
+					},
+					"position": {
+						"0.0": [
+							"0.66",
+							"2.19",
+							"0.86"
+						]
+					},
+					"scale": {
+						"0.0": [
+							"0.8",
+							"0.8",
+							"0.8"
+						]
+					}
+				}
+			}
+		},
+		"animation.warland_venue.scythe.held_third_person": {
+			"loop": true,
+			"animation_length": 1,
+			"bones": {
+				"scythe_pose": {
+					"rotation": {
+						"0.0": [
+							"-45",
+							"0",
+							"180"
+						]
+					}
+				}
+			}
+		}
+	}
+}

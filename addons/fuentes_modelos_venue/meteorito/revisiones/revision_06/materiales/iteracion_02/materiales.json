@@ -1,0 +1,46 @@
+{
+  "status": "Propuesta R6 iteración02; no publicada ni validada",
+  "reference": "venue/referencias/referenicas.mp4",
+  "palette": {
+    "fissure": "#1A181F",
+    "shadow": "#29262F",
+    "low": "#34313B",
+    "slate": "#3C3944",
+    "slate2": "#48444F",
+    "edge": "#5D5864",
+    "glint": "#716A78",
+    "dormant": "#4B355E",
+    "violetBank": "#302238",
+    "violetDark": "#4F2A70",
+    "violet": "#8B43C4",
+    "violetBright": "#B46DE4",
+    "violetLight": "#DEB5F7",
+    "cyanBank": "#19323D",
+    "cyanDark": "#087D7D",
+    "cyan": "#00BCA8",
+    "cyanBright": "#57E8D4",
+    "cyanLight": "#B5FFF0"
+  },
+  "rules": [
+    "16×16 opaco para bloques; atlas512×512 conserva layout/UV R3",
+    "Placas amplias por campo3D con bordes abiertos y mordidas; bandas minerales4–10px localizadas, sin tile16 repetido en entidad",
+    "Tile de bloque con tres fragmentos de tamaños distintos y uniones abiertas, sin rombos cerrados",
+    "Núcleo conserva red/islas; máximos claros limitados a nudos, cauces violeta/cian saturados",
+    "Corteza no emisiva; paleta carbón/pizarra neutra; ventanas north/east conservadas",
+    "No cambia geometría, animaciones, núcleos, luz8, loot, IDs ni runtime"
+  ],
+  "research": [
+    "https://blockbench.net/wiki/guides/minecraft-style-guide/",
+    "https://www.slynyrd.com/blog/2018/2/15/pixelblog-2-texture"
+  ],
+  "model_source_sha256": "a6f085c50cb1287adb512dd5a91ed545cdb5ed771a49936f2bd81ddec9bc0d49",
+  "original_atlas_sha256": "d2aa834c8781bcc985e290d2a061b681f143969786754d4d0d562b64d3c99c2b",
+  "files": {
+    "rock.png": "7e1ab97b625d5b2907c9369b03aa430b40c7793f696f851f967b801e027ce12d",
+    "core.png": "cda3877054994ecadee3d18e6c7284f3571c1253a3f44e7e39a900b1cf509d89",
+    "meteorito_astral.png": "2bfefa5d125bdf29dbc47502c739f20b72d21b1ded6551ade2cca4be5f7650c3",
+    "meteorito_astral_emissive.png": "28b58d472ae685a4957aea1248ebaddc81b6059251a79c25462a5ce0fc6c84f4",
+    "meteorito_astral_mer.png": "05b5b8efd3dea79d48a8a05fb045cacf2a1e481f0f079b3722f93fa85e625938"
+  },
+  "comparison": "comparativa_2d.png: arribaR5, abajoR6; izquierda corteza/derecha núcleo. Escalado nearest, no render Bedrock."
+}

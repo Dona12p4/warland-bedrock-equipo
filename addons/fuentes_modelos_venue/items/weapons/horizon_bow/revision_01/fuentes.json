@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Mojang/bedrock-samples",
+  "commit": "15701fa9c13923f12662984c32c124327e40e3d3",
+  "files": {
+    "bow.json": "61507948e0c109d74f1120bbf7188f0ff39a982846362b61c19ec481c49e0b1a",
+    "bow.animation.json": "4c3ba6fad01e578c1c3c9b71ba8ade1084c08b39433a4816c853cb5db73374a8",
+    "bow.geo.json": "4498bf7c2ca9f3d21982a47bbc1b544805220c739926c4090778d25a05844c69",
+    "bow.render_controllers.json": "b9dc5d9715f0d001d5337610cbd7b318aabfa4ec701ad698f0e2953189a98c62",
+    "arrow.json": "d1bc290a307477822563424a6cd18b9a1e746d4becfae768748f00f2a162c3fb"
+  }
+}

@@ -1,0 +1,14 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
+let now = 0;
+const source = readFileSync(new URL("../behavior_packs/scripts/core/ActionBar.js", import.meta.url), "utf8").replace(/^export /gm, "");
+const { ActionBar } = runInNewContext(`(()=>{${source}\nreturn {ActionBar};})()`, { Map, Date: { now: () => now } });
+const messages = [], player = { id: "player", onScreenDisplay: { setActionBar: text => messages.push(text) } };
+ActionBar.showScore(player, "score");
+ActionBar.show(player, "power");
+now = 1000; ActionBar.showScore(player, "score");
+assert.equal(messages.at(-1), "power", "power bar has priority");
+now = 2001; ActionBar.showScore(player, "score");
+assert.equal(messages.at(-1), "score", "score returns after the priority interval");
+console.log("Soccer score action-bar priority checks passed");

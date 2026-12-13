@@ -1,0 +1,26 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "calcular_ataque.py": "ef9a270700f7cc19b21e75f30b5767e8c225ddddb63bbe328b147bdcf89b385d",
+    "preparar_metadatos_bb.py": "face97f8aa49c26f4d6602a4d0307dc9dc9b3b9b32fc7004000453a2e0132ac1",
+    "finalizar_exportacion.py": "dc858415eae21adb22fe167446b88077fb89893001525de1a57ceb0ed6020376",
+    "dagas.bbmodel": "4b57cedd73b2c5fcd999faa2e2e68c2c607df4c79492c70189338340017fc6c3",
+    "presentacion.json": "1a1f41574aa8597946706747d278471208b20728b4be7d493ebf7819f7a238ae",
+    "muestras_ataque.json": "bf9cbf805dbc2494ea8a3006e730ba57a0a70efdcf3f5cb7c563bed146483a0e",
+    "operaciones_mcp.json": "9a4703fd49256d312d3b9d45bd16053605f208c525e8e22c9665c123e4b3bed2",
+    "blockbench.geo.json": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+    "blockbench.animation.json": "debe6e6749a779344bd7f78713bedf43ab3dbba3390de68d8ac0e1589b856568",
+    "shadow_daggers.geo.json": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+    "shadow_daggers.animation.json": "d02b83be82c54f986e44dd5c0d0091732dedaa3da0fe62a4b9d5fdaca2d42178",
+    "shadow_daggers.attachable.json": "47cd23ce372bbdddad28a25ed9d2d0d343e454efa5a50efe9834644d5fcbd9d6",
+    "shadow_daggers.render_controllers.json": "185aca66b44047ebaf2eb0139c5bcc980aec175669da7e921d810216a83d1437",
+    "fidelidad_r4.json": "9d9181e1c390cd919c4e505bbbddf26459c9f72de5ec54a87e25108e05666e40",
+    "preservacion_r9.json": "3593ffaa79fe0d5dac2885de87e181fad197d4d19f74d4a932369d5933bee8f4",
+    "reloj.mjs": "0432333f2dbf2b4829bebf766aad26d994f30a9b34b6226d36ed87b6a2576a11"
+  },
+  "source_approval": "Forma R4, agarre/tamaños/reposos R9 intactos. Cambio limitado al gesto y fase visual.",
+  "method": "MCP edit/export sobre copia R9. Compensación y gesto comparten fase visual suave, separados en huesos disjuntos. Duración visual derivada de DAGGERS_ATTACK_SECONDS.",
+  "triangles_visible_upper_bound": 672,
+  "status": "Estudio; por validar en cliente. No integrado hasta revisión."
+}

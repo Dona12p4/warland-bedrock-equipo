@@ -1,0 +1,1 @@
+Built-in imagegen, edición de core.png R9 como guía de paleta. Conservar roca gris violácea y cian; aclarar únicamente grietas magentas con reflejos lilas. Sin nuevas grietas, bloom ni degradados. Exportación técnica: tres sustituciones RGB, sin remuestrear ni mover ningún texel. La guía generada no reemplaza la cuadrícula original.

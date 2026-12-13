@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:light_ingot",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "warland_meteor_light_ingot",
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:light_ingot.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

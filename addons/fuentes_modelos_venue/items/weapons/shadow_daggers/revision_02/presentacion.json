@@ -1,0 +1,21 @@
+{
+  "first_person": {
+    "dagger_right": {"position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1},
+    "dagger_left_fp": {"position": [3.586, 4.5203, -10.5218], "rotation": [0, 0, 0], "scale": 1}
+  },
+  "third_person": {
+    "dagger_right": {"position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1},
+    "dagger_left_tp": {"position": [0, 0, 0], "rotation": [0, 0, 0], "scale": 1}
+  },
+  "mesh": {
+    "local_pivot": [3.75, 0, 3.75],
+    "right_rotation": [0, -135, 90],
+    "left_rotation": [0, -45, 90],
+    "position": [0, 0, 0]
+  },
+  "study": {
+    "native_fp_euler_bb": [-95, 45, 115],
+    "left_screen_offset_bb": [12, 0, 0],
+    "note": "Preset FP usado en estudios anteriores. Local = R^T * desplazamiento; X se invierte al exportar BB -> Bedrock. Aproximación, no captura del cliente."
+  }
+}

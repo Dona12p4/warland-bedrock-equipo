@@ -1,0 +1,45 @@
+{
+  "status": "Propuesta R6; no publicada ni validada",
+  "reference": "venue/referencias/referenicas.mp4",
+  "palette": {
+    "fissure": "#161922",
+    "shadow": "#222630",
+    "low": "#2D323E",
+    "slate": "#383E4A",
+    "slate2": "#454C58",
+    "edge": "#5A6270",
+    "glint": "#6C7583",
+    "dormant": "#4B355E",
+    "violetBank": "#302238",
+    "violetDark": "#4F2A70",
+    "violet": "#8B43C4",
+    "violetBright": "#B46DE4",
+    "violetLight": "#DEB5F7",
+    "cyanBank": "#19323D",
+    "cyanDark": "#087D7D",
+    "cyan": "#00BCA8",
+    "cyanBright": "#57E8D4",
+    "cyanLight": "#B5FFF0"
+  },
+  "rules": [
+    "16×16 opaco para bloques; atlas512×512 conserva layout/UV R3",
+    "Placas amplias por campo3D; grano subordinado y biseles fragmentados; sin tile16 repetido en entidad",
+    "Núcleo con islas minerales, violeta dominante y acentos cian; sin transición de color ni halo añadido",
+    "Corteza no emisiva; matriz del núcleo oscura y mineral, ventanas north/east conservadas",
+    "No cambia geometría, animaciones, núcleos, luz8, loot, IDs ni runtime"
+  ],
+  "research": [
+    "https://blockbench.net/wiki/guides/minecraft-style-guide/",
+    "https://www.slynyrd.com/blog/2018/2/15/pixelblog-2-texture"
+  ],
+  "model_source_sha256": "a6f085c50cb1287adb512dd5a91ed545cdb5ed771a49936f2bd81ddec9bc0d49",
+  "original_atlas_sha256": "d2aa834c8781bcc985e290d2a061b681f143969786754d4d0d562b64d3c99c2b",
+  "files": {
+    "rock.png": "8528986fa42b9015571d9e4fac2777b8f3368d76bb4ee3037ef9543dbc68a638",
+    "core.png": "fc21fdde07b5ce8171db3a32045b12e88fab715c7a4f326968715dfca1869946",
+    "meteorito_astral.png": "1a3de7ddb9360216c4832cc380a206f95b8ec8ff02cafb290fcff3d26c37966b",
+    "meteorito_astral_emissive.png": "2346400e2dedad56fe3d8e70e5d34a2bf5139237b7ff862f8d264a5619be49d3",
+    "meteorito_astral_mer.png": "05b5b8efd3dea79d48a8a05fb045cacf2a1e481f0f079b3722f93fa85e625938"
+  },
+  "comparison": "comparativa_2d.png: arribaR5, abajoR6; izquierda corteza/derecha núcleo. Escalado nearest, no render Bedrock."
+}

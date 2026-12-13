@@ -1,0 +1,16 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland_venue.golden_owl": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "q.property('warland_venue:owl_pose') == 7 ? Texture.stone : Texture.default"
+      ]
+    }
+  }
+}

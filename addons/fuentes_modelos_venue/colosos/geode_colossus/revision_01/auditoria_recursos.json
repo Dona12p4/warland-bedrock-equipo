@@ -1,0 +1,19 @@
+{
+  "cubes": 203,
+  "bones": 24,
+  "texture_size": [
+    256,
+    256
+  ],
+  "alpha_extrema": [
+    255,
+    255
+  ],
+  "faces": 1218,
+  "errors": [],
+  "files_sha256": {
+    "coloso_geoda.png": "f3c21ddf2ef99cf622ec0cf76151a3e88e69f07cacd9dd5f7b9f6ee486517501",
+    "coloso_geoda.bbmodel": "ba3aac147680b474be5c638e331c5d935300950a4c8a770c4d052e5b1d43f11f",
+    "coloso_geoda_blockbench4.bbmodel": "41d902a33f7013ab04619d835e3289b355b4d6969e9e96a32778d9b49b9669e5"
+  }
+}

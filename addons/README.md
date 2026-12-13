@@ -1,0 +1,17 @@
+# Addons de Dark
+
+Importación de los proyectos locales del 12 de diciembre de 2026. Fuentes y paquetes BP/RP copiados byte por byte. Las dependencias instalables y los archivos temporales de pruebas quedan fuera del repositorio.
+
+## Warland Sports 1.10.50
+
+Addon independiente para Minecraft Bedrock con Ultimate Frisbee y fútbol. Incluye canchas, equipos, partidos, marcador, temporizadores, menús administrativos y herramientas de prueba. La descripción literal del manifiesto es «Ultimate Frisbee y Futbol para Minecraft Bedrock».
+
+El proyecto está en `warland_sports/`, con fuentes TypeScript, JavaScript compilado en el BP, RP, modelos, pruebas y herramientas de construcción originales. La documentación de método, decisiones, versiones y pruebas está en `warland_sports/documentacion/`. Consultar sus manifiestos y documentación para los requisitos exactos y las validaciones pendientes.
+
+## Warland Venue 0.1.144
+
+Addon independiente de eventos y equipamiento para Warland 3. Contiene meteoritos, progresión del mineral astral, forja del herrero, armas y armaduras, colosos errantes, Grietas del Vacío con oleadas, botín y encantamientos propios, agenda y bestiario. La versión 0.1.144 incorpora el gorila de la selva y el Tótem del Rugido Primordial. La descripción literal del manifiesto es «Impacto Astral · paquete independiente · pendiente de pruebas».
+
+El proyecto está en `warland_venue/`, con fuentes TypeScript, BP/RP compilados, pruebas y generadores originales. Las fuentes de modelos se conservan en `fuentes_modelos_venue/`; para reproducir los generadores que usan rutas relativas, colocar ese directorio como `models_src/` junto al directorio del proyecto. La documentación original está en `warland_venue/documentacion/`. Sus manifiestos requieren motor mínimo 1.26.70 y API estable @minecraft/server 2.12.0. La revisión en cliente de la última entrega permanece pendiente.
+
+Esta rama conserva los dos proyectos para revisión. La activación conjunta con los paquetes del mundo compartido requiere revisar sus dependencias, versiones y reglas de compatibilidad.

@@ -1,0 +1,35 @@
+{
+  "normalization": "Retira sólo traslación del pivote; redondea a 8 decimales, conserva cada tamaño/rotación/cara/UV/inflate. Orden por nombre de pieza.",
+  "source_model_sha256": "6e447b346623fd66c6385d68d9c5ac82a3bfc4246219ef7890e35ef5c69e4745",
+  "source_preview_sha256": "fea2b31f1af68e8f310e0d88722c9e866cf12430867330112dee64adb4cc3fd8",
+  "copies": {
+    "dagger_fp_right": {
+      "source": "daga_derecha",
+      "cubes": 28,
+      "normalized_sha256": "eb5faa27127e765af7ccd954b3ff9ee9d42408a1a2da118076ac0ace937fd205",
+      "source_normalized_sha256": "eb5faa27127e765af7ccd954b3ff9ee9d42408a1a2da118076ac0ace937fd205",
+      "identical": true
+    },
+    "dagger_fp_left": {
+      "source": "daga_izquierda",
+      "cubes": 28,
+      "normalized_sha256": "24133a746451712cf1a3fe43e8226ccaefe51c44a7efe6e7b4aa2fe86cad30cf",
+      "source_normalized_sha256": "24133a746451712cf1a3fe43e8226ccaefe51c44a7efe6e7b4aa2fe86cad30cf",
+      "identical": true
+    },
+    "dagger_tp_right": {
+      "source": "daga_derecha",
+      "cubes": 28,
+      "normalized_sha256": "eb5faa27127e765af7ccd954b3ff9ee9d42408a1a2da118076ac0ace937fd205",
+      "source_normalized_sha256": "eb5faa27127e765af7ccd954b3ff9ee9d42408a1a2da118076ac0ace937fd205",
+      "identical": true
+    },
+    "dagger_tp_left": {
+      "source": "daga_izquierda",
+      "cubes": 28,
+      "normalized_sha256": "24133a746451712cf1a3fe43e8226ccaefe51c44a7efe6e7b4aa2fe86cad30cf",
+      "source_normalized_sha256": "24133a746451712cf1a3fe43e8226ccaefe51c44a7efe6e7b4aa2fe86cad30cf",
+      "identical": true
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "active": {
+    "data": [
+      [
+        "warland:soccer_centers_overworld",
+        "[{\"x\":0,\"y\":0,\"z\":0}]"
+      ]
+    ],
+    "messages": [],
+    "timers": [
+      80
+    ],
+    "sounds": [
+      "random.levelup"
+    ],
+    "calls": [
+      [
+        "overworld",
+        "soccer",
+        "red"
+      ]
+    ],
+    "stopped": true,
+    "goalArmed": false,
+    "freeUntil": 180,
+    "goalPauseUntil": 180
+  },
+  "practice": {
+    "data": [
+      [
+        "warland:soccer_centers_overworld",
+        "[{\"x\":0,\"y\":0,\"z\":0}]"
+      ],
+      [
+        "warland:soccer_red_score",
+        1
+      ]
+    ],
+    "messages": [
+      "§6§l¡GOL!§r §cRojo 1 §f- §9Azul 0 §7· práctica §eSaque desde el centro en 4 segundos."
+    ],
+    "timers": [
+      80
+    ],
+    "sounds": [
+      "random.levelup"
+    ],
+    "calls": [
+      [
+        "overworld",
+        "soccer",
+        "red"
+      ]
+    ],
+    "stopped": true,
+    "goalArmed": false,
+    "freeUntil": 180,
+    "goalPauseUntil": 180
+  }
+}

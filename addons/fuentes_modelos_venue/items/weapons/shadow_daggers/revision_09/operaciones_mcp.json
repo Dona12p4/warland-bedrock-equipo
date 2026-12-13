@@ -1,0 +1,6853 @@
+[
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.0,
+    "value": [
+      -22.038153,
+      54.2413,
+      -59.244248
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.0,
+    "value": [
+      -0.66,
+      2.19,
+      0.86
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.0,
+    "value": [
+      15.069291,
+      -0.0,
+      23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.0,
+    "value": [
+      1.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.0,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.0,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.0,
+    "value": [
+      90,
+      -83,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "position",
+    "time": 0.0,
+    "value": [
+      0,
+      1.679517,
+      -0.655152
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.0,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "position",
+    "time": 0.0,
+    "value": [
+      0,
+      1.679517,
+      -0.655152
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.015625,
+    "value": [
+      -19.176047,
+      44.178206,
+      -58.246634
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.015625,
+    "value": [
+      -0.521331,
+      0.903697,
+      0.370196
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.015625,
+    "value": [
+      14.900783,
+      -0.041608,
+      22.791653
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.015625,
+    "value": [
+      1.509546,
+      -0.495661,
+      -0.002604
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.015625,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.015625,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.015625,
+    "value": [
+      90,
+      -82.687576,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.015625,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.03125,
+    "value": [
+      -17.502232,
+      34.670897,
+      -56.115102
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.03125,
+    "value": [
+      -0.570127,
+      -0.266743,
+      0.055106
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.03125,
+    "value": [
+      14.432298,
+      -0.157291,
+      22.211718
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.03125,
+    "value": [
+      1.536087,
+      -0.483597,
+      -0.009842
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.03125,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.03125,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.03125,
+    "value": [
+      90,
+      -81.81897,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.03125,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.046875,
+    "value": [
+      -17.210767,
+      26.452982,
+      -53.600136
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.046875,
+    "value": [
+      -0.715332,
+      -1.302716,
+      -0.126834
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.046875,
+    "value": [
+      13.719413,
+      -0.333366,
+      21.32728
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.046875,
+    "value": [
+      1.576475,
+      -0.465239,
+      -0.020857
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.046875,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.046875,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.046875,
+    "value": [
+      90,
+      -80.497177,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.046875,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.0625,
+    "value": [
+      -17.887352,
+      19.899955,
+      -51.11967
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.0625,
+    "value": [
+      -0.886664,
+      -2.186755,
+      -0.202228
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.0625,
+    "value": [
+      12.817751,
+      -0.55621,
+      20.205191
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.0625,
+    "value": [
+      1.627563,
+      -0.442017,
+      -0.03479
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.0625,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.0625,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.0625,
+    "value": [
+      90,
+      -78.825195,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.0625,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.078125,
+    "value": [
+      -18.99624,
+      15.050036,
+      -48.95095
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.078125,
+    "value": [
+      -1.043249,
+      -2.901062,
+      -0.199394
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.078125,
+    "value": [
+      11.78299,
+      -0.81227,
+      18.912623
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.078125,
+    "value": [
+      1.686205,
+      -0.415361,
+      -0.050783
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.078125,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.078125,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.078125,
+    "value": [
+      90,
+      -76.906021,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.078125,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.09375,
+    "value": [
+      -20.106847,
+      11.722454,
+      -47.259497
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.09375,
+    "value": [
+      -1.166435,
+      -3.4392,
+      -0.150247
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.09375,
+    "value": [
+      10.670837,
+      -1.088034,
+      17.517479
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.09375,
+    "value": [
+      1.749252,
+      -0.386703,
+      -0.067978
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.09375,
+    "value": [
+      14.914749,
+      0.038159,
+      -22.808925
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.09375,
+    "value": [
+      -20.508755,
+      -0.49602,
+      -0.002388
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.09375,
+    "value": [
+      90,
+      -74.842651,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.09375,
+    "value": [
+      90,
+      64.71347,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.109375,
+    "value": [
+      -20.966544,
+      9.642982,
+      -46.101766
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.109375,
+    "value": [
+      -1.249548,
+      -3.811258,
+      -0.082663
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.109375,
+    "value": [
+      9.536981,
+      -1.369961,
+      16.088659
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.109375,
+    "value": [
+      1.813559,
+      -0.357473,
+      -0.085516
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.109375,
+    "value": [
+      14.405983,
+      0.163789,
+      -22.179112
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.109375,
+    "value": [
+      -20.537578,
+      -0.482919,
+      -0.010249
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.109375,
+    "value": [
+      90,
+      -72.738083,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.109375,
+    "value": [
+      90,
+      63.770179,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.125,
+    "value": [
+      -21.485645,
+      8.527915,
+      -45.444673
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.125,
+    "value": [
+      -1.290649,
+      -4.040632,
+      -0.014896
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.125,
+    "value": [
+      8.437027,
+      -1.644407,
+      14.696187
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.125,
+    "value": [
+      1.875977,
+      -0.329102,
+      -0.102539
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.125,
+    "value": [
+      13.611321,
+      0.36007,
+      -21.192968
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.125,
+    "value": [
+      -20.582599,
+      -0.462455,
+      -0.022527
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.125,
+    "value": [
+      90,
+      -70.695312,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.125,
+    "value": [
+      90,
+      62.296751,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.140625,
+    "value": [
+      -21.6851,
+      8.12246,
+      -45.198965
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.140625,
+    "value": [
+      -1.28902,
+      -4.157798,
+      0.044534
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.140625,
+    "value": [
+      7.426442,
+      -1.897538,
+      13.411189
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.140625,
+    "value": [
+      1.933359,
+      -0.303019,
+      -0.118189
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.140625,
+    "value": [
+      12.602203,
+      0.609516,
+      -19.93637
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.140625,
+    "value": [
+      -20.639778,
+      -0.436465,
+      -0.038121
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.140625,
+    "value": [
+      90,
+      -68.817337,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.140625,
+    "value": [
+      90,
+      60.425456,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.15625,
+    "value": [
+      -21.641344,
+      8.210397,
+      -45.252572
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.15625,
+    "value": [
+      -1.244062,
+      -4.194831,
+      0.093681
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.15625,
+    "value": [
+      6.560517,
+      -2.115298,
+      12.305728
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.15625,
+    "value": [
+      1.982559,
+      -0.280655,
+      -0.131607
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.15625,
+    "value": [
+      11.450137,
+      0.894734,
+      -18.495723
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.15625,
+    "value": [
+      -20.705072,
+      -0.406786,
+      -0.055929
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.15625,
+    "value": [
+      90,
+      -67.207153,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.15625,
+    "value": [
+      90,
+      58.288563,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.171875,
+    "value": [
+      -21.444985,
+      8.612049,
+      -45.495195
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.171875,
+    "value": [
+      -1.155265,
+      -4.181723,
+      0.133639
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.171875,
+    "value": [
+      5.894382,
+      -2.283418,
+      11.452511
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.171875,
+    "value": [
+      2.02043,
+      -0.263441,
+      -0.141935
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.171875,
+    "value": [
+      10.226665,
+      1.198369,
+      -16.958544
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.171875,
+    "value": [
+      -20.77444,
+      -0.375255,
+      -0.074847
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.171875,
+    "value": [
+      90,
+      -65.967758,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.171875,
+    "value": [
+      90,
+      56.018342,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.1875,
+    "value": [
+      -21.176848,
+      9.180191,
+      -45.832292
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.1875,
+    "value": [
+      -1.022422,
+      -4.14427,
+      0.166157
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.1875,
+    "value": [
+      5.483073,
+      -2.387507,
+      10.92445
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.1875,
+    "value": [
+      2.043823,
+      -0.252808,
+      -0.148315
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.1875,
+    "value": [
+      9.003273,
+      1.502997,
+      -15.413811
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.1875,
+    "value": [
+      -20.84384,
+      -0.343709,
+      -0.093774
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.1875,
+    "value": [
+      90,
+      -65.202148,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.1875,
+    "value": [
+      90,
+      53.747064,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.203125,
+    "value": [
+      -20.898136,
+      9.797002,
+      -46.190456
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.203125,
+    "value": [
+      -0.845761,
+      -4.103116,
+      0.192655
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.203125,
+    "value": [
+      5.379715,
+      -2.413601,
+      10.797959
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.203125,
+    "value": [
+      2.049441,
+      -0.250166,
+      -0.149798
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.203125,
+    "value": [
+      7.851297,
+      1.790996,
+      -13.952077
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.203125,
+    "value": [
+      -20.909231,
+      -0.313986,
+      -0.111608
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.203125,
+    "value": [
+      90,
+      -65.00523,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.203125,
+    "value": [
+      90,
+      51.606996,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.21875,
+    "value": [
+      -20.649581,
+      10.372019,
+      -46.517298
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.21875,
+    "value": [
+      -0.625942,
+      -4.073593,
+      0.214209
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.21875,
+    "value": [
+      5.55671,
+      -2.365436,
+      11.241084
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.21875,
+    "value": [
+      2.03049,
+      -0.255812,
+      -0.142943
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.21875,
+    "value": [
+      6.841854,
+      2.044455,
+      -12.66534
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.21875,
+    "value": [
+      -20.966571,
+      -0.287922,
+      -0.127247
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.21875,
+    "value": [
+      90,
+      -65.182649,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.21875,
+    "value": [
+      90,
+      49.73041,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.234375,
+    "value": [
+      -20.454986,
+      10.840276,
+      -46.7786
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.234375,
+    "value": [
+      -0.364,
+      -4.06603,
+      0.231948
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.234375,
+    "value": [
+      5.968138,
+      -2.253637,
+      12.27034
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.234375,
+    "value": [
+      1.986448,
+      -0.26893,
+      -0.127013
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.234375,
+    "value": [
+      6.045818,
+      2.24515,
+      -11.646695
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.234375,
+    "value": [
+      -21.011819,
+      -0.267355,
+      -0.139587
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.234375,
+    "value": [
+      90,
+      -65.594954,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.234375,
+    "value": [
+      90,
+      48.249575,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.25,
+    "value": [
+      -20.326,
+      11.160149,
+      -46.954663
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.25,
+    "value": [
+      -0.061282,
+      -4.086325,
+      0.247458
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.25,
+    "value": [
+      6.590781,
+      -2.084856,
+      13.825911
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.25,
+    "value": [
+      1.919825,
+      -0.288776,
+      -0.102915
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.25,
+    "value": [
+      5.533894,
+      2.374633,
+      -10.989748
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.25,
+    "value": [
+      -21.040932,
+      -0.254122,
+      -0.147527
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.25,
+    "value": [
+      90,
+      -66.218659,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.25,
+    "value": [
+      90,
+      47.296761,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.265625,
+    "value": [
+      -20.266346,
+      11.31079,
+      -47.036906
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.265625,
+    "value": [
+      0.280555,
+      -4.136584,
+      0.262951
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.265625,
+    "value": [
+      7.401459,
+      -1.865795,
+      15.847599
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.265625,
+    "value": [
+      1.83313,
+      -0.3146,
+      -0.071558
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.265625,
+    "value": [
+      5.376168,
+      2.414566,
+      -10.789079
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.265625,
+    "value": [
+      -21.049821,
+      -0.250053,
+      -0.149935
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.265625,
+    "value": [
+      90,
+      -67.030273,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.265625,
+    "value": [
+      90,
+      47.001675,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.28125,
+    "value": [
+      -20.274812,
+      11.289306,
+      -47.025203
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.28125,
+    "value": [
+      0.659492,
+      -4.215748,
+      0.281155
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.28125,
+    "value": [
+      8.376974,
+      -1.603129,
+      18.275029
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.28125,
+    "value": [
+      1.728872,
+      -0.345655,
+      -0.033847
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.28125,
+    "value": [
+      5.55671,
+      2.365436,
+      -11.241084
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.28125,
+    "value": [
+      -21.03049,
+      -0.255812,
+      -0.142943
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.28125,
+    "value": [
+      90,
+      -68.006309,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.28125,
+    "value": [
+      90,
+      47.182649,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.296875,
+    "value": [
+      -20.34688,
+      11.107832,
+      -46.926
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.296875,
+    "value": [
+      1.073059,
+      -4.320196,
+      0.304931
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.296875,
+    "value": [
+      9.494051,
+      -1.303443,
+      21.047825
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.296875,
+    "value": [
+      1.609559,
+      -0.381195,
+      0.009308
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.296875,
+    "value": [
+      6.01423,
+      2.241127,
+      -12.385578
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.296875,
+    "value": [
+      -20.981515,
+      -0.2704,
+      -0.125229
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.296875,
+    "value": [
+      90,
+      -69.123277,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.296875,
+    "value": [
+      90,
+      47.641135,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.3125,
+    "value": [
+      -20.475289,
+      10.790635,
+      -46.751101
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.3125,
+    "value": [
+      1.392416,
+      -4.312752,
+      0.31516
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.3125,
+    "value": [
+      10.729312,
+      -0.973186,
+      24.105771
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.3125,
+    "value": [
+      1.477701,
+      -0.420472,
+      0.057002
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.3125,
+    "value": [
+      6.718912,
+      2.050182,
+      -14.145722
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.3125,
+    "value": [
+      -20.906119,
+      -0.292858,
+      -0.097958
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.3125,
+    "value": [
+      90,
+      -70.35769,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.3125,
+    "value": [
+      90,
+      48.346971,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.328125,
+    "value": [
+      -20.649888,
+      10.371293,
+      -46.516889
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.328125,
+    "value": [
+      1.713003,
+      -4.293293,
+      0.326292
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.328125,
+    "value": [
+      12.059255,
+      -0.618652,
+      27.388949
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.328125,
+    "value": [
+      1.335808,
+      -0.462738,
+      0.108325
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.328125,
+    "value": [
+      7.640991,
+      1.801209,
+      -16.444173
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.328125,
+    "value": [
+      -20.807524,
+      -0.322227,
+      -0.062296
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.328125,
+    "value": [
+      90,
+      -71.686057,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.328125,
+    "value": [
+      90,
+      49.269992,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.34375,
+    "value": [
+      -20.857224,
+      9.889965,
+      -46.243751
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.34375,
+    "value": [
+      2.039498,
+      -4.265281,
+      0.33801
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.34375,
+    "value": [
+      13.460258,
+      -0.245983,
+      30.837848
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.34375,
+    "value": [
+      1.186387,
+      -0.507246,
+      0.162371
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.34375,
+    "value": [
+      8.750655,
+      1.502757,
+      -19.203381
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.34375,
+    "value": [
+      -20.688951,
+      -0.357546,
+      -0.019408
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.34375,
+    "value": [
+      90,
+      -73.08489,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.34375,
+    "value": [
+      90,
+      50.380032,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.359375,
+    "value": [
+      -21.080258,
+      9.390784,
+      -45.955476
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.359375,
+    "value": [
+      2.369435,
+      -4.22482,
+      0.347975
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.359375,
+    "value": [
+      14.908601,
+      0.138813,
+      34.393458
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.359375,
+    "value": [
+      1.031948,
+      -0.55325,
+      0.218232
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.359375,
+    "value": [
+      10.017977,
+      1.163235,
+      -22.345859
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.359375,
+    "value": [
+      -20.553624,
+      -0.397857,
+      0.02954
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.359375,
+    "value": [
+      90,
+      -74.530701,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.359375,
+    "value": [
+      90,
+      51.646928,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.375,
+    "value": [
+      -21.298534,
+      8.919431,
+      -45.678448
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.375,
+    "value": [
+      2.700592,
+      -4.168705,
+      0.353215
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.375,
+    "value": [
+      16.380491,
+      0.529814,
+      37.997336
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.375,
+    "value": [
+      0.875,
+      -0.6,
+      0.275
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.375,
+    "value": [
+      11.412874,
+      0.790849,
+      -25.79441
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.375,
+    "value": [
+      -20.404763,
+      -0.442198,
+      0.083384
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.375,
+    "value": [
+      90,
+      -76.0,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.375,
+    "value": [
+      90,
+      53.040515,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.390625,
+    "value": [
+      -21.489005,
+      8.520984,
+      -45.440504
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.390625,
+    "value": [
+      3.031054,
+      -4.094666,
+      0.350419
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.390625,
+    "value": [
+      17.852108,
+      0.921138,
+      41.591643
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.390625,
+    "value": [
+      0.718052,
+      -0.64675,
+      0.331768
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.390625,
+    "value": [
+      12.90509,
+      0.393584,
+      -29.472323
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.390625,
+    "value": [
+      -20.245592,
+      -0.489611,
+      0.140956
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.390625,
+    "value": [
+      90,
+      -77.469299,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.390625,
+    "value": [
+      90,
+      54.530628,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.40625,
+    "value": [
+      -21.627607,
+      8.238119,
+      -45.269435
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.40625,
+    "value": [
+      3.359238,
+      -4.001477,
+      0.336271
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.40625,
+    "value": [
+      19.29965,
+      1.306882,
+      45.119158
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.40625,
+    "value": [
+      0.563613,
+      -0.692754,
+      0.387629
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.40625,
+    "value": [
+      14.464212,
+      -0.020773,
+      -33.303527
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.40625,
+    "value": [
+      -20.079332,
+      -0.539135,
+      0.201093
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.40625,
+    "value": [
+      90,
+      -78.91511,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.40625,
+    "value": [
+      90,
+      56.087104,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.421875,
+    "value": [
+      -21.691452,
+      8.109741,
+      -45.191197
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.421875,
+    "value": [
+      3.683849,
+      -3.888926,
+      0.307745
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.421875,
+    "value": [
+      20.699378,
+      1.681062,
+      48.523264
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.421875,
+    "value": [
+      0.414192,
+      -0.737262,
+      0.441675
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.421875,
+    "value": [
+      16.059716,
+      -0.444583,
+      -37.212711
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.421875,
+    "value": [
+      -19.909206,
+      -0.589811,
+      0.262628
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.421875,
+    "value": [
+      90,
+      -80.313943,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.421875,
+    "value": [
+      90,
+      57.679776,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.4375,
+    "value": [
+      -21.661408,
+      8.170004,
+      -45.22797
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.4375,
+    "value": [
+      4.003771,
+      -3.757666,
+      0.26232
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.4375,
+    "value": [
+      22.027651,
+      2.037569,
+      51.747904
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.4375,
+    "value": [
+      0.272299,
+      -0.779528,
+      0.492998
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.4375,
+    "value": [
+      17.661015,
+      -0.870286,
+      -41.125391
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.4375,
+    "value": [
+      -19.738435,
+      -0.640679,
+      0.324396
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.4375,
+    "value": [
+      90,
+      -81.64231,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.4375,
+    "value": [
+      90,
+      59.278482,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.453125,
+    "value": [
+      -21.524668,
+      8.447646,
+      -45.396324
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.453125,
+    "value": [
+      4.317899,
+      -3.608969,
+      0.198086
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.453125,
+    "value": [
+      23.260963,
+      2.370128,
+      54.737517
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.453125,
+    "value": [
+      0.140441,
+      -0.818805,
+      0.540692
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.453125,
+    "value": [
+      19.237536,
+      -1.290307,
+      -44.967947
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.453125,
+    "value": [
+      -19.570242,
+      -0.690779,
+      0.385232
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.453125,
+    "value": [
+      90,
+      -82.876723,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.453125,
+    "value": [
+      90,
+      60.853056,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.46875,
+    "value": [
+      -21.27688,
+      8.96547,
+      -45.705717
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.46875,
+    "value": [
+      4.624932,
+      -3.444424,
+      0.113733
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.46875,
+    "value": [
+      24.375945,
+      2.672283,
+      57.436945
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.46875,
+    "value": [
+      0.021128,
+      -0.854345,
+      0.583847
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.46875,
+    "value": [
+      20.758785,
+      -1.696975,
+      -48.667601
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.46875,
+    "value": [
+      -19.407848,
+      -0.739152,
+      0.44397
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.46875,
+    "value": [
+      90,
+      -83.993691,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.46875,
+    "value": [
+      90,
+      62.373334,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.484375,
+    "value": [
+      -20.923443,
+      9.739817,
+      -46.157584
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.484375,
+    "value": [
+      4.923162,
+      -3.265623,
+      0.008478
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.484375,
+    "value": [
+      25.349372,
+      2.937406,
+      59.791321
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.484375,
+    "value": [
+      -0.08313,
+      -0.8854,
+      0.621558
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.484375,
+    "value": [
+      22.194404,
+      -2.08244,
+      -52.152365
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.484375,
+    "value": [
+      -19.254477,
+      -0.784837,
+      0.499444
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.484375,
+    "value": [
+      90,
+      -84.969727,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.484375,
+    "value": [
+      90,
+      63.809151,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.5,
+    "value": [
+      -20.479673,
+      10.779941,
+      -46.745171
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.5,
+    "value": [
+      5.210299,
+      -3.073859,
+      -0.118034
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.5,
+    "value": [
+      26.158133,
+      3.15872,
+      61.745931
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.5,
+    "value": [
+      -0.169825,
+      -0.911224,
+      0.652915
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.5,
+    "value": [
+      23.51422,
+      -2.438626,
+      -55.350932
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.5,
+    "value": [
+      -19.11335,
+      -0.826875,
+      0.550491
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.5,
+    "value": [
+      90,
+      -85.781341,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.5,
+    "value": [
+      90,
+      65.130343,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.515625,
+    "value": [
+      -19.969734,
+      12.087296,
+      -47.454178
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.515625,
+    "value": [
+      5.483356,
+      -2.869881,
+      -0.265776
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.515625,
+    "value": [
+      26.77919,
+      3.329363,
+      63.246059
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.515625,
+    "value": [
+      -0.236448,
+      -0.93107,
+      0.677013
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.515625,
+    "value": [
+      24.688256,
+      -2.757202,
+      -58.192542
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.515625,
+    "value": [
+      -18.987689,
+      -0.864306,
+      0.595942
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.515625,
+    "value": [
+      90,
+      -86.405046,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.515625,
+    "value": [
+      90,
+      66.306745,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.53125,
+    "value": [
+      -19.424449,
+      13.654879,
+      -48.26413
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.53125,
+    "value": [
+      5.738652,
+      -2.653734,
+      -0.434301
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.53125,
+    "value": [
+      27.189516,
+      3.442453,
+      64.23681
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.53125,
+    "value": [
+      -0.28049,
+      -0.944188,
+      0.692943
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.53125,
+    "value": [
+      25.686728,
+      -3.029602,
+      -60.606798
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.53125,
+    "value": [
+      -18.880716,
+      -0.89617,
+      0.634635
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.53125,
+    "value": [
+      90,
+      -86.817351,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.53125,
+    "value": [
+      90,
+      67.308194,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.546875,
+    "value": [
+      -18.878285,
+      15.466834,
+      -49.150279
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.546875,
+    "value": [
+      5.971924,
+      -2.424726,
+      -0.622589
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.546875,
+    "value": [
+      27.366024,
+      3.491188,
+      64.662913
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.546875,
+    "value": [
+      -0.299441,
+      -0.949834,
+      0.699798
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.546875,
+    "value": [
+      26.479994,
+      -3.247078,
+      -62.523454
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.546875,
+    "value": [
+      -18.795653,
+      -0.921508,
+      0.665402
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.546875,
+    "value": [
+      90,
+      -86.99477,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.546875,
+    "value": [
+      90,
+      68.104523,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.5625,
+    "value": [
+      -18.36595,
+      17.498568,
+      -50.08576
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.5625,
+    "value": [
+      6.178552,
+      -2.181555,
+      -0.828826
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.5625,
+    "value": [
+      27.343408,
+      3.484529,
+      64.581516
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.5625,
+    "value": [
+      -0.29591,
+      -0.948978,
+      0.69841
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.5625,
+    "value": [
+      27.038484,
+      -3.400794,
+      -63.87217
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.5625,
+    "value": [
+      -18.735723,
+      -0.939359,
+      0.687079
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.5625,
+    "value": [
+      90,
+      -86.990912,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.5625,
+    "value": [
+      90,
+      68.665569,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.578125,
+    "value": [
+      -17.919098,
+      19.717518,
+      -51.043683
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.578125,
+    "value": [
+      6.353881,
+      -1.9226,
+      -1.050169
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.578125,
+    "value": [
+      27.233709,
+      3.452613,
+      64.211005
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.578125,
+    "value": [
+      -0.279785,
+      -0.944946,
+      0.692139
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.578125,
+    "value": [
+      27.332597,
+      -3.481955,
+      -64.582221
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.578125,
+    "value": [
+      -18.704148,
+      -0.948764,
+      0.6985
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.578125,
+    "value": [
+      90,
+      -86.955078,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.578125,
+    "value": [
+      90,
+      68.961168,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.59375,
+    "value": [
+      -17.563576,
+      22.08462,
+      -51.998899
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.59375,
+    "value": [
+      6.493595,
+      -1.646355,
+      -1.282584
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.59375,
+    "value": [
+      27.046471,
+      3.398187,
+      63.578596
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.59375,
+    "value": [
+      -0.252267,
+      -0.938067,
+      0.681437
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.59375,
+    "value": [
+      27.358515,
+      -3.488926,
+      -64.632539
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.59375,
+    "value": [
+      -18.701869,
+      -0.949533,
+      0.699273
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.59375,
+    "value": [
+      90,
+      -86.893926,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.59375,
+    "value": [
+      90,
+      68.995847,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.609375,
+    "value": [
+      -17.317511,
+      24.556344,
+      -52.929284
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.609375,
+    "value": [
+      6.594075,
+      -1.351938,
+      -1.520838
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.609375,
+    "value": [
+      26.787801,
+      3.323095,
+      62.704893
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.609375,
+    "value": [
+      -0.214259,
+      -0.928565,
+      0.666656
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.609375,
+    "value": [
+      27.258529,
+      -3.459833,
+      -64.294835
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.609375,
+    "value": [
+      -18.716567,
+      -0.945858,
+      0.693557
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.609375,
+    "value": [
+      90,
+      -86.809464,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.609375,
+    "value": [
+      90,
+      68.963185,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.625,
+    "value": [
+      -17.190389,
+      27.087076,
+      -53.816473
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.625,
+    "value": [
+      6.652722,
+      -1.03958,
+      -1.758685
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.625,
+    "value": [
+      26.463795,
+      3.229193,
+      61.61046
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.625,
+    "value": [
+      -0.166667,
+      -0.916667,
+      0.648148
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.625,
+    "value": [
+      27.065676,
+      -3.403767,
+      -63.643463
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.625,
+    "value": [
+      -18.744911,
+      -0.938772,
+      0.682535
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.625,
+    "value": [
+      90,
+      -86.703704,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.625,
+    "value": [
+      90,
+      68.900198,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.640625,
+    "value": [
+      -17.183095,
+      29.63156,
+      -54.646128
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.640625,
+    "value": [
+      6.668155,
+      -0.710991,
+      -1.989243
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.640625,
+    "value": [
+      26.080548,
+      3.118342,
+      60.315836
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.640625,
+    "value": [
+      -0.110394,
+      -0.902598,
+      0.626264
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.640625,
+    "value": [
+      26.787801,
+      -3.323095,
+      -62.704893
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.640625,
+    "value": [
+      -18.785741,
+      -0.928565,
+      0.666656
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.640625,
+    "value": [
+      90,
+      -86.578653,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.640625,
+    "value": [
+      90,
+      68.809464,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.65625,
+    "value": [
+      -17.288783,
+      32.147115,
+      -55.407831
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.65625,
+    "value": [
+      6.640301,
+      -0.369531,
+      -2.20549
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.65625,
+    "value": [
+      25.644155,
+      2.992399,
+      58.841551
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.65625,
+    "value": [
+      -0.046345,
+      -0.886586,
+      0.601356
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.65625,
+    "value": [
+      26.432733,
+      -3.2202,
+      -61.505536
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.65625,
+    "value": [
+      -18.837895,
+      -0.915526,
+      0.646374
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.65625,
+    "value": [
+      90,
+      -86.436321,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.65625,
+    "value": [
+      90,
+      68.693567,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.671875,
+    "value": [
+      -17.494337,
+      34.595421,
+      -56.094773
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.671875,
+    "value": [
+      6.570336,
+      -0.020132,
+      -2.400807
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.671875,
+    "value": [
+      25.160721,
+      2.853214,
+      57.208141
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.671875,
+    "value": [
+      0.024577,
+      -0.868856,
+      0.573776
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.671875,
+    "value": [
+      26.0083,
+      -3.097471,
+      -60.071767
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.671875,
+    "value": [
+      -18.900212,
+      -0.899947,
+      0.62214
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.671875,
+    "value": [
+      90,
+      -86.278718,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.671875,
+    "value": [
+      90,
+      68.555084,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.6875,
+    "value": [
+      -17.782187,
+      36.943756,
+      -56.703335
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.6875,
+    "value": [
+      6.460516,
+      0.330998,
+      -2.569442
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.6875,
+    "value": [
+      24.636357,
+      2.702624,
+      55.436162
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.6875,
+    "value": [
+      0.101466,
+      -0.849633,
+      0.543874
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.6875,
+    "value": [
+      25.52233,
+      -2.957292,
+      -58.429952
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.6875,
+    "value": [
+      -18.971531,
+      -0.882117,
+      0.594405
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.6875,
+    "value": [
+      90,
+      -86.107853,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.6875,
+    "value": [
+      90,
+      68.396598,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.703125,
+    "value": [
+      -18.132236,
+      39.165648,
+      -57.232665
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.703125,
+    "value": [
+      6.31391,
+      0.676845,
+      -2.706856
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.703125,
+    "value": [
+      24.07719,
+      2.542451,
+      53.5462
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.703125,
+    "value": [
+      0.183419,
+      -0.829145,
+      0.512004
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.703125,
+    "value": [
+      24.982664,
+      -2.802035,
+      -56.606469
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.703125,
+    "value": [
+      -19.05069,
+      -0.862327,
+      0.563621
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.703125,
+    "value": [
+      90,
+      -85.925736,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.703125,
+    "value": [
+      90,
+      68.220689,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.71875,
+    "value": [
+      -18.523681,
+      41.241013,
+      -57.684279
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.71875,
+    "value": [
+      6.134087,
+      1.010132,
+      -2.809864
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.71875,
+    "value": [
+      23.489359,
+      2.374498,
+      51.558881
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.71875,
+    "value": [
+      0.269531,
+      -0.807617,
+      0.478516
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.71875,
+    "value": [
+      24.397157,
+      -2.634055,
+      -54.627725
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.71875,
+    "value": [
+      -19.136529,
+      -0.840868,
+      0.530239
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.71875,
+    "value": [
+      90,
+      -85.734375,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.71875,
+    "value": [
+      90,
+      68.029936,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.734375,
+    "value": [
+      -18.936581,
+      43.155867,
+      -58.061701
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.734375,
+    "value": [
+      5.924795,
+      1.323874,
+      -2.876622
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.734375,
+    "value": [
+      22.879021,
+      2.200551,
+      49.494881
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.734375,
+    "value": [
+      0.358899,
+      -0.785275,
+      0.443762
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.734375,
+    "value": [
+      23.773683,
+      -2.45568,
+      -52.520177
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.734375,
+    "value": [
+      -19.227885,
+      -0.818029,
+      0.494711
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.734375,
+    "value": [
+      90,
+      -85.53578,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.734375,
+    "value": [
+      90,
+      67.826921,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.75,
+    "value": [
+      -19.353061,
+      44.901757,
+      -58.370105
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.75,
+    "value": [
+      5.689659,
+      1.611851,
+      -2.906448
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.75,
+    "value": [
+      22.252344,
+      2.022378,
+      47.374931
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.75,
+    "value": [
+      0.450617,
+      -0.762346,
+      0.408093
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.75,
+    "value": [
+      23.120136,
+      -2.269218,
+      -50.310342
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.75,
+    "value": [
+      -19.323599,
+      -0.7941,
+      0.457489
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.75,
+    "value": [
+      90,
+      -85.331962,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.75,
+    "value": [
+      90,
+      67.614225,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.765625,
+    "value": [
+      -19.758104,
+      46.475024,
+      -58.615968
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.765625,
+    "value": [
+      5.431928,
+      1.868966,
+      -2.899571
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.765625,
+    "value": [
+      21.615513,
+      1.841727,
+      45.219826
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.765625,
+    "value": [
+      0.543783,
+      -0.739054,
+      0.371862
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.765625,
+    "value": [
+      22.444431,
+      -2.076947,
+      -48.024813
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.765625,
+    "value": [
+      -19.422508,
+      -0.769373,
+      0.419025
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.765625,
+    "value": [
+      90,
+      -85.124928,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.765625,
+    "value": [
+      90,
+      67.394426,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.78125,
+    "value": [
+      -20.13995,
+      47.876012,
+      -58.806689
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.78125,
+    "value": [
+      5.154293,
+      2.091478,
+      -2.856833
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.78125,
+    "value": [
+      20.974724,
+      1.660333,
+      43.050423
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.78125,
+    "value": [
+      0.63749,
+      -0.715627,
+      0.33542
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.78125,
+    "value": [
+      21.754505,
+      -1.881122,
+      -45.690265
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.78125,
+    "value": [
+      -19.523452,
+      -0.744137,
+      0.379769
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.78125,
+    "value": [
+      90,
+      -84.916688,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.78125,
+    "value": [
+      90,
+      67.170107,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.796875,
+    "value": [
+      -20.490145,
+      49.108298,
+      -58.950194
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.796875,
+    "value": [
+      4.858764,
+      2.277097,
+      -2.779418
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.796875,
+    "value": [
+      20.336183,
+      1.479918,
+      40.887648
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.796875,
+    "value": [
+      0.730836,
+      -0.692291,
+      0.299119
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.796875,
+    "value": [
+      21.05831,
+      -1.683974,
+      -43.333461
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.796875,
+    "value": [
+      -19.625269,
+      -0.718683,
+      0.340173
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.796875,
+    "value": [
+      90,
+      -84.709252,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.796875,
+    "value": [
+      90,
+      66.943847,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.8125,
+    "value": [
+      -20.803307,
+      50.177996,
+      -59.054532
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.8125,
+    "value": [
+      4.546625,
+      2.424974,
+      -2.668617
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.8125,
+    "value": [
+      19.706107,
+      1.302193,
+      38.752494
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.8125,
+    "value": [
+      0.822917,
+      -0.669271,
+      0.26331
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.8125,
+    "value": [
+      20.363815,
+      -1.487719,
+      -40.981259
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.8125,
+    "value": [
+      -19.726798,
+      -0.693301,
+      0.30069
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.8125,
+    "value": [
+      90,
+      -84.50463,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.8125,
+    "value": [
+      90,
+      66.718227,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.828125,
+    "value": [
+      -21.076729,
+      51.093172,
+      -59.127496
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.828125,
+    "value": [
+      4.218442,
+      2.535612,
+      -2.525679
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.828125,
+    "value": [
+      19.090715,
+      1.128862,
+      36.666021
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.828125,
+    "value": [
+      0.912827,
+      -0.646793,
+      0.228345
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.828125,
+    "value": [
+      19.679,
+      -1.294553,
+      -38.660613
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.828125,
+    "value": [
+      -19.826877,
+      -0.668281,
+      0.26177
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.828125,
+    "value": [
+      90,
+      -84.304829,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.828125,
+    "value": [
+      90,
+      66.495828,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.84375,
+    "value": [
+      -21.309874,
+      51.863366,
+      -59.176283
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.84375,
+    "value": [
+      3.874131,
+      2.610704,
+      -2.351727
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.84375,
+    "value": [
+      18.49623,
+      0.961625,
+      34.649352
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.84375,
+    "value": [
+      0.999662,
+      -0.625084,
+      0.194576
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.84375,
+    "value": [
+      19.011854,
+      -1.106667,
+      -36.398567
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.84375,
+    "value": [
+      -19.924347,
+      -0.643913,
+      0.223865
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.84375,
+    "value": [
+      90,
+      -84.111861,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.84375,
+    "value": [
+      90,
+      66.279229,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.859375,
+    "value": [
+      -21.503866,
+      52.49922,
+      -59.207236
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.859375,
+    "value": [
+      3.513064,
+      2.652943,
+      -2.147742
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.859375,
+    "value": [
+      17.928879,
+      0.802181,
+      32.72367
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.859375,
+    "value": [
+      1.08252,
+      -0.60437,
+      0.162354
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.859375,
+    "value": [
+      18.37037,
+      -0.926242,
+      -34.222254
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.859375,
+    "value": [
+      -20.018044,
+      -0.620489,
+      0.187427
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.859375,
+    "value": [
+      90,
+      -83.927734,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.859375,
+    "value": [
+      90,
+      66.071012,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.875,
+    "value": [
+      -21.661023,
+      53.012215,
+      -59.225682
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.875,
+    "value": [
+      3.134205,
+      2.665794,
+      -1.914606
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.875,
+    "value": [
+      17.394883,
+      0.652231,
+      30.910209
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.875,
+    "value": [
+      1.160494,
+      -0.584877,
+      0.13203
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.875,
+    "value": [
+      17.762541,
+      -0.755461,
+      -32.158889
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.875,
+    "value": [
+      -20.106809,
+      -0.598298,
+      0.152907
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.875,
+    "value": [
+      90,
+      -83.754458,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.875,
+    "value": [
+      90,
+      65.873757,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.890625,
+    "value": [
+      -21.78447,
+      53.414476,
+      -59.235861
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.890625,
+    "value": [
+      2.736271,
+      2.653263,
+      -1.653181
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.890625,
+    "value": [
+      16.900464,
+      0.513479,
+      29.230248
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.890625,
+    "value": [
+      1.232681,
+      -0.56683,
+      0.103957
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.890625,
+    "value": [
+      17.196358,
+      -0.596509,
+      -30.235758
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.890625,
+    "value": [
+      -20.18948,
+      -0.57763,
+      0.120758
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.890625,
+    "value": [
+      90,
+      -83.594042,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.890625,
+    "value": [
+      90,
+      65.690044,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.90625,
+    "value": [
+      -21.877848,
+      53.718652,
+      -59.240954
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.90625,
+    "value": [
+      2.317915,
+      2.619642,
+      -1.364405
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.90625,
+    "value": [
+      16.451838,
+      0.387632,
+      27.705101
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.90625,
+    "value": [
+      1.298177,
+      -0.550456,
+      0.078487
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.90625,
+    "value": [
+      16.679808,
+      -0.451576,
+      -28.480204
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.90625,
+    "value": [
+      -20.264896,
+      -0.558776,
+      0.091429
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.90625,
+    "value": [
+      90,
+      -83.448495,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.90625,
+    "value": [
+      90,
+      65.522454,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.921875,
+    "value": [
+      -21.945108,
+      53.937828,
+      -59.24319
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.921875,
+    "value": [
+      1.839549,
+      2.633714,
+      -0.946889
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.921875,
+    "value": [
+      16.055216,
+      0.276408,
+      26.356104
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.921875,
+    "value": [
+      1.356078,
+      -0.535981,
+      0.05597
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.921875,
+    "value": [
+      16.220872,
+      -0.32286,
+      -26.919612
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.921875,
+    "value": [
+      -20.331895,
+      -0.542026,
+      0.065374
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.921875,
+    "value": [
+      90,
+      -83.319828,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.921875,
+    "value": [
+      90,
+      65.373567,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.9375,
+    "value": [
+      -21.990392,
+      54.085474,
+      -59.244004
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.9375,
+    "value": [
+      1.299326,
+      2.701139,
+      -0.397153
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.9375,
+    "value": [
+      15.716807,
+      0.181525,
+      25.204605
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.9375,
+    "value": [
+      1.405478,
+      -0.52363,
+      0.036758
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.9375,
+    "value": [
+      15.827525,
+      -0.212566,
+      -25.581392
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.9375,
+    "value": [
+      -20.389316,
+      -0.527671,
+      0.043044
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.9375,
+    "value": [
+      90,
+      -83.210048,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.9375,
+    "value": [
+      90,
+      65.245964,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.953125,
+    "value": [
+      -22.017961,
+      54.175406,
+      -59.244223
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.953125,
+    "value": [
+      0.770286,
+      2.70207,
+      0.084795
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.953125,
+    "value": [
+      15.442812,
+      0.104711,
+      24.271945
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.953125,
+    "value": [
+      1.445475,
+      -0.513631,
+      0.021204
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.953125,
+    "value": [
+      15.507732,
+      -0.12291,
+      -24.492957
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.953125,
+    "value": [
+      -20.435998,
+      -0.516,
+      0.024889
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.953125,
+    "value": [
+      90,
+      -83.121166,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.953125,
+    "value": [
+      90,
+      65.142226,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.96875,
+    "value": [
+      -22.03216,
+      54.221741,
+      -59.244252
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.96875,
+    "value": [
+      0.261194,
+      2.625057,
+      0.471576
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.96875,
+    "value": [
+      15.23943,
+      0.047695,
+      23.579445
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.96875,
+    "value": [
+      1.475164,
+      -0.506209,
+      0.009658
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.96875,
+    "value": [
+      15.269457,
+      -0.056113,
+      -23.681697
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.96875,
+    "value": [
+      -20.470781,
+      -0.507305,
+      0.011363
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.96875,
+    "value": [
+      90,
+      -83.055191,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.96875,
+    "value": [
+      90,
+      65.064932,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 0.984375,
+    "value": [
+      -22.037403,
+      54.238852,
+      -59.244249
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 0.984375,
+    "value": [
+      -0.218614,
+      2.458112,
+      0.737409
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 0.984375,
+    "value": [
+      15.112858,
+      0.012213,
+      23.148389
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0.984375,
+    "value": [
+      1.49364,
+      -0.50159,
+      0.002473
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 0.984375,
+    "value": [
+      15.120658,
+      -0.0144,
+      -23.174956
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0.984375,
+    "value": [
+      -20.492502,
+      -0.501875,
+      0.002916
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0.984375,
+    "value": [
+      90,
+      -83.014133,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0.984375,
+    "value": [
+      90,
+      65.016663,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "rotation",
+    "time": 1.0,
+    "value": [
+      -22.038153,
+      54.2413,
+      -59.244248
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "position",
+    "time": 1.0,
+    "value": [
+      -0.66,
+      2.19,
+      0.86
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "rotation",
+    "time": 1.0,
+    "value": [
+      15.069291,
+      -0.0,
+      23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 1.0,
+    "value": [
+      1.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "rotation",
+    "time": 1.0,
+    "value": [
+      15.069291,
+      -0.0,
+      -23
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 1.0,
+    "value": [
+      -20.5,
+      -0.5,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 1.0,
+    "value": [
+      90,
+      -83,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 1.0,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "daggers_fp_pose",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "v.venue_daggers_fp ? 1 : 0",
+      "v.venue_daggers_fp ? 1 : 0",
+      "v.venue_daggers_fp ? 1 : 0"
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0.95,
+      0.95,
+      0.95
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "v.venue_daggers_left ? 0.95 : 0",
+      "v.venue_daggers_left ? 0.95 : 0",
+      "v.venue_daggers_left ? 0.95 : 0"
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "v.venue_daggers_fp ? 0 : 1.1",
+      "v.venue_daggers_fp ? 0 : 1.1",
+      "v.venue_daggers_fp ? 0 : 1.1"
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "!v.venue_daggers_fp && v.venue_daggers_left ? 1.1 : 0",
+      "!v.venue_daggers_fp && v.venue_daggers_left ? 1.1 : 0",
+      "!v.venue_daggers_fp && v.venue_daggers_left ? 1.1 : 0"
+    ],
+    "interpolation": "linear"
+  }
+]

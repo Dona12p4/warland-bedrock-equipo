@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:molt_hook_tip",
+      "geometry": {
+        "default": "geometry.warland_venue.molt_hook_tip"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/molt_hook"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "tether": "animation.warland_venue.molt_hook_tip.tether"
+      },
+      "scripts": {
+        "animate": [
+          "tether"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "status": "Comprobaciones automáticas de estudio; no integrado ni validado en Bedrock",
+  "checks": 29,
+  "records": [
+    {
+      "name": "Fuente fija281; 24núcleos y material index1..335 conservado",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Puente sin factoría reproduce exactamente planner anterior",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "plano: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "plano: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "plano: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "ladera: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "ladera: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "ladera: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "valle: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "valle: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "valle: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "agua: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "agua: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "agua: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "lava: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "lava: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "lava: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "arena: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "arena: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "arena: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "acantilado_12: plan único; muestras intactas;24núcleos; material estable",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "acantilado_12: fragmentos apoyados despuésdelcorredor y radio7",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "acantilado_12: profundidad exterior<=3, masa crítica y limpieza existente",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Plano:282vs281 es extensión técnica explícita, no modificación del arte",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Valle: rescata tercera pieza con desplazamientoXZ, sin pillar ni nuevo mineral",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Contenedor y datos protegidos causan rechazo concreto; muestras intactas",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Sondeo incompleto nunca se interpreta como aire",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Exclusiones: reutilizar guardia existente sin reducir margen",
+      "status": "pasa_automatico"
+    },
+    {
+      "name": "Grafo de imports puro; fuente de puente fijada por hash",
+      "status": "pasa_automatico"
+    }
+  ],
+  "scope": "Sin escrituras en addon, paquetes ni servidor; fixtures sintéticos, no capturas del motor",
+  "scenarios": [
+    {
+      "name": "plano",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 282,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "kept",
+          "shift": 2,
+          "cells": 5
+        },
+        {
+          "part": "fragmento_2",
+          "status": "kept",
+          "shift": 2,
+          "cells": 3
+        },
+        {
+          "part": "fragmento_3",
+          "status": "kept",
+          "shift": 2,
+          "cells": 4
+        }
+      ],
+      "extensionCells": 1,
+      "finalCells": 433,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 67.49571500000002,
+      "coresWithOpenFace": 3
+    },
+    {
+      "name": "ladera",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 296,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "kept",
+          "shift": 2,
+          "cells": 6
+        },
+        {
+          "part": "fragmento_2",
+          "status": "relocated_after_corridor",
+          "dx": 0,
+          "dz": 0,
+          "shift": 2,
+          "cells": 3,
+          "attempts": 1,
+          "previous": {
+            "part": "fragmento_2",
+            "status": "omitted_after_corridor",
+            "shift": 3,
+            "cells": 3,
+            "reason": "El mundo final proyectado no conserva todos sus apoyos",
+            "unsupported": [
+              {
+                "x": 5,
+                "y": 2,
+                "z": 0
+              },
+              {
+                "x": 5,
+                "y": 2,
+                "z": 1
+              }
+            ]
+          }
+        },
+        {
+          "part": "fragmento_3",
+          "status": "kept",
+          "shift": 1,
+          "cells": 4
+        }
+      ],
+      "extensionCells": 15,
+      "finalCells": 465,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 107.07585700000004,
+      "coresWithOpenFace": 3
+    },
+    {
+      "name": "valle",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 282,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "kept",
+          "shift": 2,
+          "cells": 5
+        },
+        {
+          "part": "fragmento_2",
+          "status": "relocated_after_corridor",
+          "dx": 0,
+          "dz": 0,
+          "shift": 2,
+          "cells": 3,
+          "attempts": 1,
+          "previous": {
+            "part": "fragmento_2",
+            "status": "omitted_after_corridor",
+            "shift": 3,
+            "cells": 3,
+            "reason": "El mundo final proyectado no conserva todos sus apoyos",
+            "unsupported": [
+              {
+                "x": 5,
+                "y": 2,
+                "z": 0
+              },
+              {
+                "x": 5,
+                "y": 2,
+                "z": 1
+              }
+            ]
+          }
+        },
+        {
+          "part": "fragmento_3",
+          "status": "relocated_after_corridor",
+          "dx": 1,
+          "dz": -1,
+          "shift": 3,
+          "cells": 4,
+          "attempts": 8,
+          "previous": {
+            "part": "fragmento_3",
+            "status": "omitted_after_corridor",
+            "shift": 3,
+            "cells": 4,
+            "reason": "El mundo final proyectado no conserva todos sus apoyos",
+            "unsupported": [
+              {
+                "x": -4,
+                "y": 2,
+                "z": -5
+              },
+              {
+                "x": -3,
+                "y": 1,
+                "z": -5
+              }
+            ]
+          }
+        }
+      ],
+      "extensionCells": 1,
+      "finalCells": 476,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 101.735005,
+      "coresWithOpenFace": 3
+    },
+    {
+      "name": "agua",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 282,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "kept",
+          "shift": 2,
+          "cells": 5
+        },
+        {
+          "part": "fragmento_2",
+          "status": "kept",
+          "shift": 2,
+          "cells": 3
+        },
+        {
+          "part": "fragmento_3",
+          "status": "kept",
+          "shift": 2,
+          "cells": 4
+        }
+      ],
+      "extensionCells": 1,
+      "finalCells": 414,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 64.91744100000005,
+      "coresWithOpenFace": 3
+    },
+    {
+      "name": "lava",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 282,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "kept",
+          "shift": 2,
+          "cells": 5
+        },
+        {
+          "part": "fragmento_2",
+          "status": "kept",
+          "shift": 2,
+          "cells": 3
+        },
+        {
+          "part": "fragmento_3",
+          "status": "kept",
+          "shift": 2,
+          "cells": 4
+        }
+      ],
+      "extensionCells": 1,
+      "finalCells": 414,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 44.409889999999905,
+      "coresWithOpenFace": 3
+    },
+    {
+      "name": "arena",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 307,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "kept",
+          "shift": 2,
+          "cells": 5
+        },
+        {
+          "part": "fragmento_2",
+          "status": "relocated_after_corridor",
+          "dx": 0,
+          "dz": 0,
+          "shift": 2,
+          "cells": 3,
+          "attempts": 1,
+          "previous": {
+            "part": "fragmento_2",
+            "status": "omitted_after_corridor",
+            "shift": 3,
+            "cells": 3,
+            "reason": "El mundo final proyectado no conserva todos sus apoyos",
+            "unsupported": [
+              {
+                "x": 5,
+                "y": 2,
+                "z": 0
+              },
+              {
+                "x": 5,
+                "y": 2,
+                "z": 1
+              }
+            ]
+          }
+        },
+        {
+          "part": "fragmento_3",
+          "status": "kept",
+          "shift": 1,
+          "cells": 4
+        }
+      ],
+      "extensionCells": 26,
+      "finalCells": 462,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 81.29691400000002,
+      "coresWithOpenFace": 3
+    },
+    {
+      "name": "acantilado_12",
+      "status": "estudio_no_integrado",
+      "centerOffsetY": -3,
+      "ownCells": 274,
+      "cores": 24,
+      "fragments": [
+        {
+          "part": "fragmento_1",
+          "status": "omitted_after_relocation",
+          "reason": "Sin apoyo y salida seguros en25desplazamientosXZ, sin nueva excavación",
+          "attempts": 25,
+          "previous": {
+            "part": "fragmento_1",
+            "status": "omitted_before_corridor",
+            "reason": "Desnivel de apoyo mayor que una celda",
+            "shift": 2
+          }
+        },
+        {
+          "part": "fragmento_2",
+          "status": "omitted_after_relocation",
+          "reason": "Sin apoyo y salida seguros en25desplazamientosXZ, sin nueva excavación",
+          "attempts": 25,
+          "previous": {
+            "part": "fragmento_2",
+            "status": "omitted_before_corridor",
+            "reason": "El apoyo sale de la adaptación acotada",
+            "shift": -9
+          }
+        },
+        {
+          "part": "fragmento_3",
+          "status": "kept",
+          "shift": 2,
+          "cells": 4
+        }
+      ],
+      "extensionCells": 1,
+      "finalCells": 362,
+      "sampleCells": 24033,
+      "finishPrototypeMs": 59.05662800000027,
+      "coresWithOpenFace": 3,
+      "warning": "Límite pendiente: conserva menos de2fragmentos; no es cumplimiento universal"
+    }
+  ],
+  "sourceStudySha256": "2fb4186c46454f5a24170060602512c8cfd81405a380eddfe21ab7a7a0db7383",
+  "dependencies": {
+    "FracturedBodyPrototype.mjs": "04ff31d3954307b85531387b9ff70e74e2c40197c9823a324336f53afa86d24b",
+    "../../../../../addon/behavior_packs/scripts/config/Constants.js": "a3aede04591ec4f6c084c3d392e8ba78f123118a6a888c09f0007435d223ade1",
+    "../../../../../addon/behavior_packs/scripts/config/Version.js": "e9d18431f29ee97df583b3b845282470841979427b621d6eea46d04f39fe74b1",
+    "../../../../../addon/behavior_packs/scripts/core/Types.js": "6704f6ed89a7347e63b54a87304f5d1d2222c5e38a9f1bab40d4b6980277ba7c",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/SurfaceMaterial.js": "723765a645a1657a4dde723c546dd11e6b8e8329c57f7cc36280f9f97e26fa87",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/SurfaceData.js": "54d541b4b8eadfab47a771ec568232eb9b0955695c971b3b2965a1f561361b9d",
+    "../../../../../addon/behavior_packs/scripts/config/Settings.js": "a0f3db0f27901a7ee7f3bd0a9d2a08a4d5bdc07d4344856f54a76e63dd2d3d80",
+    "../../../../../addon/behavior_packs/scripts/core/Fluids.js": "5f2b50c979b7cfa2b2c11a060960e3f9f621105cba8594f7337f082d0b439f73",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/TerrainPlan.js": "8841e33df69868ad5dbf5b69ba27ec7a48cd8c5e0abdffc51d79cc2d52ecf8c9",
+    "../../../../../addon/behavior_packs/scripts/core/Vegetation.js": "b3ddf5c447204f848409ef294eb0408c085f26332cc7566bbb68748fe041c57d",
+    "../../../../../addon/behavior_packs/scripts/config/TerrainSafety.js": "da334a8cead1a926745f7b49bb3251fd038bf3e526c230f16f03fd5b244a25fc",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/Shape.js": "f2149ad2e261257150e8dfdc8b1c18c6aa243359b49de6c1ca2a456e1cc50f88",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/ShapeData.js": "c4888131ee1121d8e865498e14ef4761e292a0819b8540da0c97acd476d98fdf",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/CrystalRimPlan.js": "c1e671456e7c74d59c9f8b1d4546787ac59ff8948a71e906edc9a833b7c85407",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/CraterSurvey.js": "eee1fc7b5f7040cc54bbabb4e04a4d7ffa62a142c6f0489ac091831e88adaacd",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/CanopyPlan.js": "1f0b1e499cff8c6bfd8798c1ba9600a0fb819d1ac11dad04b28dbc7fbeb7e19a",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/ImpactScenePlan.js": "2dbcdfb3ea78c6a8e36a07cfad0f53eb18b13c50e5246450d6c57cb018daddb5",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/AdaptiveCraterPlan.js": "68c8d44ffe3252f3b98b157eeb4f673b7d3d1f03a21abfe2c871ab1b4b4a42ec",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/SurfaceBodyPlan.js": "546e67346eac312949a5092c6e906599ab75c28fb7e71065b1c934dbf8031cee",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/RoundedBodyPlan.js": "64f0f650bff77042e95ddd15a49d03a2dcc60c88e1ca22b123d3040e90834fe9",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/ImpactFormation.js": "ad3c346f629b666496dd43d3a29e7a3bc003db5de1188b19a297fe71d87c8fc4",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/TrajectoryData.js": "8972194b21adbf20c1eb9a6711e0662da58d4cb12740a591146071880053b5a5",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/PresentationPlan.js": "d5b51a91245a5117d31324ac602a7179d4b95fd825a5692ae0d7ebde908652fb",
+    "../../../../../addon/behavior_packs/scripts/events/meteor/ContactGeometryData.js": "49c1485e3f966f9e5ae7a5deea5ecdbddeae5a1c17e6ee800f938053927d517d",
+    "../../../../../addon/behavior_packs/scripts/config/PresentationV3.js": "d019fd8e4852ec03b8a06c5dd48e49fdc7c8c8e776632a55d6f1d1c75323ff8a",
+    "FracturedCraterBridge.mjs": "ecdcef571c75e64df11ea7d043ceafb7cce3e83d11c306e4c8a17095fdaec1ce"
+  }
+}

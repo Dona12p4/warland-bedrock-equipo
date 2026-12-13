@@ -1,0 +1,41 @@
+{
+  "cooldown_category": "warland_venue:void_scythe_attack",
+  "phases": {
+    "prepare": 0.25,
+    "sweep": 0.25,
+    "recover": 0.5
+  },
+  "fp": {
+    "prepare_yaw": -18,
+    "sweep_yaw": 45,
+    "prepare_position": [
+      -1.8,
+      -0.25,
+      -0.6
+    ],
+    "sweep_position": [
+      6,
+      -2,
+      1
+    ],
+    "prepare_roll": 8,
+    "sweep_roll": -25
+  },
+  "tp": {
+    "prepare_yaw": -18,
+    "sweep_yaw": 40,
+    "prepare_position": [
+      0,
+      0,
+      0
+    ],
+    "sweep_position": [
+      0,
+      0,
+      0
+    ],
+    "prepare_roll": 5,
+    "sweep_roll": -22
+  },
+  "follow_through": 0.1
+}

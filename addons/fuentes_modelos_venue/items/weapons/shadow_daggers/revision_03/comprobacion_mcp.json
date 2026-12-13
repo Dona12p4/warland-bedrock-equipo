@@ -1,0 +1,56 @@
+{
+  "revision": "167d504abe556d09",
+  "format": "bedrock",
+  "summary": {
+    "errors": 0,
+    "warnings": 0,
+    "passed": true
+  },
+  "gates": [
+    {
+      "id": "outliner",
+      "label": "Outliner references resolve and UUIDs are unique",
+      "severity": "error",
+      "ran": true,
+      "violations": []
+    },
+    {
+      "id": "unlisted_nodes",
+      "label": "Every group and element is placed in the outliner",
+      "severity": "warning",
+      "ran": true,
+      "violations": []
+    },
+    {
+      "id": "degenerate",
+      "label": "No sliver or inverted cubes",
+      "severity": "warning",
+      "ran": true,
+      "violations": []
+    }
+  ],
+  "self_test": [
+    {
+      "gate": "outliner",
+      "discriminates": true,
+      "clean_violations": 0,
+      "injected_violations": 1,
+      "injected": "(outliner): added a reference to a node that does not exist"
+    },
+    {
+      "gate": "unlisted_nodes",
+      "discriminates": true,
+      "clean_violations": 0,
+      "injected_violations": 1,
+      "injected": "dagger_right_row_0: removed it from the outliner"
+    },
+    {
+      "gate": "degenerate",
+      "discriminates": true,
+      "clean_violations": 0,
+      "injected_violations": 1,
+      "injected": "dagger_right_row_0: made it 0.1 units thick"
+    }
+  ],
+  "notes": []
+}

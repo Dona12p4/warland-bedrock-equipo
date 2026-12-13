@@ -1,0 +1,119 @@
+{
+  "atlas_sha256": "ff02903f4c615ba6bff50614dbfb1cb987d36b3b03d4f3a76787679cb4af06ed",
+  "map_sha256": "e805e520086a289a6e0b731cbf4eba8fe0124d8432c5a175176af72302560eb4",
+  "positions": 335,
+  "geometries": 351,
+  "appearance_combinations": 336,
+  "block_state_combinations": 4032,
+  "default": "surface_a=b=c=0 usa tile R10; readable=false conserva UV y estados históricos",
+  "states": {
+    "warland_meteor:surface_a": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "warland_meteor:surface_b": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "warland_meteor:surface_c": [
+      0,
+      1,
+      2
+    ],
+    "warland_meteor:readable": [
+      false,
+      true
+    ]
+  },
+  "core_patches": [
+    [
+      52,
+      54
+    ],
+    [
+      70,
+      54
+    ],
+    [
+      52,
+      70
+    ],
+    [
+      70,
+      70
+    ],
+    [
+      196,
+      54
+    ],
+    [
+      214,
+      54
+    ],
+    [
+      196,
+      70
+    ],
+    [
+      214,
+      70
+    ]
+  ],
+  "core_variants": 8,
+  "readable_rock_sha256": "9492cb0f1bc30391794adfc2981c980e3cd5efc1d248f8ba4be6d4bf68ea6e00",
+  "readable_core_patches": [
+    [
+      58,
+      58
+    ],
+    [
+      66,
+      48
+    ],
+    [
+      48,
+      70
+    ],
+    [
+      80,
+      52
+    ],
+    [
+      202,
+      58
+    ],
+    [
+      210,
+      48
+    ],
+    [
+      192,
+      66
+    ],
+    [
+      224,
+      52
+    ]
+  ],
+  "readable_core_variant": "surface_a % 8",
+  "notes": "Geometría de entidad intacta; materiales R10. Readable reserva vetas lilas en bloques core; roca usa tile16 R10 sin señales minerales. La distribución de24núcleos depende del plan y no cambia. El relevo revela vetas reales; no hay coincidencia exacta con ventanas decorativas de caída. Culling antiguo sin culling_shape1.26.30; comprobar cliente."
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland_meteor:raw_tempered_chitin_alloy"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "FFF",
+      "FCF",
+      "FFF"
+    ],
+    "key": {
+      "F": {
+        "item": "warland_meteor:centipede_fragment"
+      },
+      "C": {
+        "item": "minecraft:blaze_powder"
+      }
+    },
+    "unlock": [
+      {
+        "item": "warland_meteor:centipede_fragment"
+      }
+    ],
+    "result": {
+      "item": "warland_meteor:raw_tempered_chitin_alloy",
+      "count": 1
+    }
+  }
+}

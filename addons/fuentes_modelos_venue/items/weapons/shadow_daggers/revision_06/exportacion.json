@@ -1,0 +1,21 @@
+{
+  "source_texture": "../revision_01/shadow_daggers.png",
+  "texture_sha256": "a096539a703806ecc5b0afe401e5b0a4b664c90170841471921dc24491fad147",
+  "files": {
+    "dagas.bbmodel": "28220ce173aa615dd0f37bf98eab05ec57439a39305dc302bd8b8afd87d2ad0d",
+    "presentacion.json": "34d91df91311b9e95c6932816fe1b4e40b540faef6b6ce936ad1f755fdedbb1a",
+    "operaciones_mcp.json": "8b1a86acb05b1d2644a55fce5fad6f0de7eb703125b116f1924a2ae1b64b7914",
+    "blockbench.geo.json": "15132ea1b6e4c16df926da2ab118d7069ddce0a9df933d3e9a3532db0e945739",
+    "blockbench.animation.json": "9107f33e458442140d862e7480b9018eb70c9a723608ae2f101297adcc1fb880",
+    "shadow_daggers.geo.json": "bb914f4456143893dadecd4c8dea0c80d463cd04865d76331e810f10771aae93",
+    "shadow_daggers.animation.json": "974d6abf0e7bcb4c4e17b25a09df05d4cc0bab87909152a1d5324119bcc725bb",
+    "shadow_daggers.attachable.json": "dc5d7e4167173e90cda345f563f260a5fc9702ec74003923ffbb2dff84af2edb",
+    "shadow_daggers.render_controllers.json": "185aca66b44047ebaf2eb0139c5bcc980aec175669da7e921d810216a83d1437",
+    "fidelidad_r4.json": "9d9181e1c390cd919c4e505bbbddf26459c9f72de5ec54a87e25108e05666e40",
+    "preservacion_r5.json": "8aeaa24f51532bf246975d759c13f893a50e234eb5bb79510983e7efdf34c0f4"
+  },
+  "source_approval": "Forma R4 aprobada. Corrección de visibilidad tras prueba R5 con ambas dagas invisibles.",
+  "method": "Copia R5, MCP edit elimina dos clips y crea hold único con escalas Molang; export_geometry idéntica byte a byte. Animación RP mantiene formato 1.10.0.",
+  "triangles_visible_upper_bound": 672,
+  "status": "Por validar: visibilidad real FP/TP, offhand y cambios de cámara en Bedrock."
+}

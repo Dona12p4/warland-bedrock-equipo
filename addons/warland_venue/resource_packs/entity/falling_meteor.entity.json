@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_meteor:falling_meteor",
+      "materials": {
+        "default": "entity_alphatest",
+        "glow": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/warland_meteor/meteorito_astral"
+      },
+      "geometry": {
+        "default": "geometry.warland_meteor.meteorito_astral"
+      },
+      "animations": {
+        "fall": "animation.warland_meteor.caida"
+      },
+      "scripts": {
+        "animate": [
+          "fall"
+        ]
+      },
+      "particle_effects": {
+        "escombros_impacto": "warland_meteor:escombros_impacto",
+        "estela_astral": "warland_meteor:estela_astral",
+        "flash_impacto": "warland_meteor:flash_impacto",
+        "humo_caida": "warland_meteor:humo_caida",
+        "humo_explosion": "warland_meteor:humo_explosion",
+        "onda_astral": "warland_meteor:onda_astral",
+        "polvo_impacto": "warland_meteor:polvo_impacto"
+      },
+      "render_controllers": [
+        "controller.render.warland_meteor"
+      ]
+    }
+  }
+}

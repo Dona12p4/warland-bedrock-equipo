@@ -1,0 +1,316 @@
+[
+  {
+    "revision": "c39baa880206dd13",
+    "format": "bedrock",
+    "summary": {
+      "errors": 0,
+      "warnings": 36,
+      "passed": true
+    },
+    "gates": [
+      {
+        "id": "outliner",
+        "label": "Outliner references resolve and UUIDs are unique",
+        "severity": "error",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "unlisted_nodes",
+        "label": "Every group and element is placed in the outliner",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "degenerate",
+        "label": "No sliver or inverted cubes",
+        "severity": "warning",
+        "ran": true,
+        "violations": [
+          {
+            "message": "dagger_fp_right_pomo_centro is 0.32×0.32×0.09; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_pomo_centro"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_guardia_facet is 2.35×0.2×0.1; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_guardia_facet"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_sello_frontal is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_sello_frontal"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_sello_posterior is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_sello_posterior"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_lomo_0 is 0.18×2.72×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_lomo_0"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_lomo_1 is 0.18×2.532×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_lomo_1"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_reflejo_filo is 0.1×0.78×0.05; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_reflejo_filo"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_lomo_2 is 0.18×1.43×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_lomo_2"
+            ]
+          },
+          {
+            "message": "dagger_fp_right_incrustacion is 0.15×0.52×0.055; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_right_incrustacion"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_pomo_centro is 0.32×0.32×0.09; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_pomo_centro"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_guardia_facet is 2.35×0.2×0.1; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_guardia_facet"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_sello_frontal is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_sello_frontal"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_sello_posterior is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_sello_posterior"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_lomo_0 is 0.18×2.72×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_lomo_0"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_lomo_1 is 0.18×2.532×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_lomo_1"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_reflejo_filo is 0.1×0.78×0.05; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_reflejo_filo"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_lomo_2 is 0.18×1.43×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_lomo_2"
+            ]
+          },
+          {
+            "message": "dagger_fp_left_incrustacion is 0.15×0.52×0.055; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_fp_left_incrustacion"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_pomo_centro is 0.32×0.32×0.09; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_pomo_centro"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_guardia_facet is 2.35×0.2×0.1; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_guardia_facet"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_sello_frontal is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_sello_frontal"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_sello_posterior is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_sello_posterior"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_lomo_0 is 0.18×2.72×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_lomo_0"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_lomo_1 is 0.18×2.532×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_lomo_1"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_reflejo_filo is 0.1×0.78×0.05; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_reflejo_filo"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_lomo_2 is 0.18×1.43×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_lomo_2"
+            ]
+          },
+          {
+            "message": "dagger_tp_right_incrustacion is 0.15×0.52×0.055; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_right_incrustacion"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_pomo_centro is 0.32×0.32×0.09; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_pomo_centro"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_guardia_facet is 2.35×0.2×0.1; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_guardia_facet"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_sello_frontal is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_sello_frontal"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_sello_posterior is 0.38×0.38×0.14; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_sello_posterior"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_lomo_0 is 0.18×2.72×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_lomo_0"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_lomo_1 is 0.18×2.532×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_lomo_1"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_reflejo_filo is 0.1×0.78×0.05; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_reflejo_filo"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_lomo_2 is 0.18×1.43×0.46; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_lomo_2"
+            ]
+          },
+          {
+            "message": "dagger_tp_left_incrustacion is 0.15×0.52×0.055; an axis is thinner than 0.2.",
+            "targets": [
+              "dagger_tp_left_incrustacion"
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": []
+  },
+  {
+    "revision": "c39baa880206dd13",
+    "checked": [
+      "animation.warland_venue.shadow_daggers.hold",
+      "animation.warland_venue.shadow_daggers.compensation"
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 2,
+      "passed": true
+    },
+    "gates": [
+      {
+        "id": "animated_bones_exist",
+        "label": "Animators target groups that exist",
+        "severity": "error",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "keyframe_timing",
+        "label": "Keyframes lie inside the clip and do not collide",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "ground_sink",
+        "label": "No part sinks below the ground during a clip",
+        "severity": "warning",
+        "ran": true,
+        "violations": [
+          {
+            "message": "animation.warland_venue.shadow_daggers.hold: dagger_tp_right_punta_filo sinks 2.97 units below ground y=18.26 at 0.5s.",
+            "targets": [
+              "dagger_tp_right_punta_filo"
+            ]
+          },
+          {
+            "message": "animation.warland_venue.shadow_daggers.compensation: dagger_fp_right_punta_filo sinks 4.04 units below ground y=18.26 at 0.817s.",
+            "targets": [
+              "dagger_fp_right_punta_filo"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "detachment",
+        "label": "Attached groups stay attached to their parent during a clip",
+        "severity": "warning",
+        "ran": false,
+        "skipped_reason": "No group touches geometry of its parent group at rest.",
+        "violations": []
+      }
+    ],
+    "skipped_channels": [
+      "animation.warland_venue.shadow_daggers.hold / dagger_fp_left / scale",
+      "animation.warland_venue.shadow_daggers.hold / dagger_tp_right / scale",
+      "animation.warland_venue.shadow_daggers.hold / dagger_tp_left / scale",
+      "animation.warland_venue.shadow_daggers.compensation / daggers_fp_pose / scale"
+    ],
+    "approximated_bezier": [],
+    "capped_clips": []
+  }
+]

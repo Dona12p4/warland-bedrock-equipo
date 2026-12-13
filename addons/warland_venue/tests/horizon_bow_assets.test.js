@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import fs from 'node:fs';
+import {pathToFileURL} from 'node:url';
+const parent=path.resolve(import.meta.dirname,'..'),root=path.basename(parent)==='.test'?path.dirname(parent):parent;
+const {HORIZON_ID,HORIZON_ITEM,HORIZON_RESOURCES,HORIZON_ATLAS,writeHorizonBowAssets}=await import(pathToFileURL(path.join(root,'tools/horizon_bow_assets.mjs')).href);
+test('Arco: disparo y flecha nativos, sin arma de melee ni sustitución de entidades vanilla',()=>{
+  const c=HORIZON_ITEM['minecraft:item'].components;
+  assert.equal(HORIZON_ID,'warland_meteor:horizon_bow');assert.equal(HORIZON_ITEM.format_version,'1.26.20');
+  assert.equal(c['minecraft:shooter'].ammunition[0].item,'minecraft:arrow');
+  assert.equal(c['minecraft:use_animation'],'bow');assert.equal(c['minecraft:interact_button'],false);
+  assert.equal(c['minecraft:durability'].max_durability,384);assert.equal(c['minecraft:enchantable'].slot,'bow');
+  assert.equal(c['minecraft:damage'],undefined);assert.equal(c['minecraft:cooldown'],undefined);
+  assert.ok(!Object.keys(HORIZON_RESOURCES).some(p=>p.includes('/entities/')));
+});
+test('Arco: attachable, geometrías, clips, texturas y exportación coinciden con su espacio de nombres',()=>{
+  const d=HORIZON_RESOURCES['resource_packs/attachables/horizon_bow.json']['minecraft:attachable'].description;
+  const g=HORIZON_RESOURCES['resource_packs/models/entity/horizon_bow.geo.json']['minecraft:geometry'];
+  const a=HORIZON_RESOURCES['resource_packs/animations/horizon_bow.animation.json'].animations;
+  assert.equal(d.identifier,HORIZON_ID);
+  for(const id of Object.values(d.geometry))assert.ok(g.some(e=>e.description.identifier===id));
+  for(const id of Object.values(d.animations))assert.ok(a[id]);
+  const rc=HORIZON_RESOURCES['resource_packs/render_controllers/horizon_bow.render_controllers.json'].render_controllers[d.render_controllers[0]];
+  for(const ref of rc.arrays.geometries['array.bow_geo_frames'])assert.ok(d.geometry[ref.replace('geometry.','')],ref);
+  for(const ref of rc.arrays.textures['array.bow_texture_frames'])assert.ok(d.textures[ref.replace('texture.','')],ref);
+  for(const geo of g)for(const bone of geo.bones)for(const mesh of bone.texture_meshes??[])assert.equal(mesh.use_pixel_depth,false);
+  const seconds=HORIZON_ITEM['minecraft:item'].components['minecraft:shooter'].max_draw_duration;
+  assert.equal(seconds,.8);
+  assert.ok(d.scripts.pre_animation.some(x=>x.includes('/ '+(20*seconds)+'.0')));
+  assert.ok(d.scripts.pre_animation.some(x=>x.includes('v.bow_tex_idx')));
+  const written={},copied={};writeHorizonBowAssets({write:(p,v)=>written[p]=v,copy:(from,to)=>copied[to]=from});
+  assert.equal(Object.keys(copied).length,4);assert.equal(Object.keys(written).length,7);
+  assert.ok(copied['resource_packs/'+HORIZON_ATLAS.warland_meteor_horizon_bow.textures+'.png']);
+  for(const [file,value] of Object.entries(HORIZON_RESOURCES))assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,file),'utf8')),value);
+});

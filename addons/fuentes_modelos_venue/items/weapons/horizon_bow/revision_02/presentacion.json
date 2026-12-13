@@ -1,0 +1,15 @@
+{
+  "scale": 1.1538461538461537,
+  "basis": {
+    "custom_visible_pixels": 26,
+    "custom_texture_pixels": 32,
+    "model_uv_units": 16,
+    "vanilla_visible_pixels": 15,
+    "vanilla_texture_pixels": 16
+  },
+  "arrow_nock_pixel": [
+    11,
+    11
+  ],
+  "scope": "Escala de rightitem en wield, FP y TP; posiciones/rotaciones/carga y habilidades conservadas."
+}

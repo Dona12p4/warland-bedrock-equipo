@@ -1,0 +1,910 @@
+{
+  "fecha": "2026-11-30",
+  "revision_visual": "02",
+  "estado": "Por validar visualmente por el usuario",
+  "alcance": "Arte y previsualizaciones; no ejecutado en Bedrock",
+  "geometria": {
+    "revision": "1657bcf0cbe08d0c",
+    "format": "bedrock",
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": true
+    },
+    "gates": [
+      {
+        "id": "outliner",
+        "label": "Outliner references resolve and UUIDs are unique",
+        "severity": "error",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "unlisted_nodes",
+        "label": "Every group and element is placed in the outliner",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "degenerate",
+        "label": "No sliver or inverted cubes",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "floating",
+        "label": "Every part touches the main body",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      }
+    ],
+    "notes": []
+  },
+  "animaciones": {
+    "revision": "1657bcf0cbe08d0c",
+    "checked": [
+      "animation.warland_meteor.pulso",
+      "animation.warland_meteor.caida",
+      "animation.warland_meteor.impacto"
+    ],
+    "summary": {
+      "errors": 0,
+      "warnings": 0,
+      "passed": true
+    },
+    "gates": [
+      {
+        "id": "animated_bones_exist",
+        "label": "Animators target groups that exist",
+        "severity": "error",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "keyframe_timing",
+        "label": "Keyframes lie inside the clip and do not collide",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "ground_sink",
+        "label": "No part sinks below the ground during a clip",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      },
+      {
+        "id": "detachment",
+        "label": "Attached groups stay attached to their parent during a clip",
+        "severity": "warning",
+        "ran": true,
+        "violations": []
+      }
+    ],
+    "skipped_channels": [],
+    "approximated_bezier": [],
+    "capped_clips": []
+  },
+  "parametros_comprobacion": {
+    "sample_rate": 60,
+    "ground_y": 0,
+    "sink_tolerance_model_units": 1.5
+  },
+  "poses": [
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 0,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            -120,
+            320,
+            -48
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -120,
+            320,
+            -48
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            -120,
+            392,
+            -48
+          ],
+          "rotation": [
+            -22,
+            -100,
+            12
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -197.643,
+          316.075,
+          -124.331
+        ],
+        "max": [
+          -43.063,
+          467.925,
+          30.453
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 1.5,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            -107.24,
+            285.974,
+            -42.896
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -107.24,
+            285.974,
+            -42.896
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            -107.24,
+            357.974,
+            -42.896
+          ],
+          "rotation": [
+            -14.826,
+            -67.391,
+            8.087
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -184.213,
+          282.305,
+          -120.643
+        ],
+        "max": [
+          -25.811,
+          434.335,
+          31.756
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 2.3,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            -90,
+            240,
+            -36
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -90,
+            240,
+            -36
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            -90,
+            312,
+            -36
+          ],
+          "rotation": [
+            -11,
+            -50,
+            6
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -165.609,
+          236.33,
+          -118.033
+        ],
+        "max": [
+          -7.15,
+          388.293,
+          38.16
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 3.5,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            -50.529,
+            134.745,
+            -20.212
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            -50.529,
+            134.745,
+            -20.212
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            -50.529,
+            206.745,
+            -20.212
+          ],
+          "rotation": [
+            -5.261,
+            -23.913,
+            2.87
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -126.154,
+          132.193,
+          -96.655
+        ],
+        "max": [
+          24.949,
+          281.699,
+          54.201
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 4.6,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            72,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72,
+          0,
+          -77
+        ],
+        "max": [
+          77,
+          144,
+          77
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 4.65,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            70.2,
+            0
+          ],
+          "rotation": [
+            0.8,
+            0,
+            -0.4
+          ],
+          "position": [
+            0,
+            -1.8,
+            0
+          ],
+          "scale": [
+            1,
+            0.975,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72.164,
+          -0.606,
+          -76.87
+        ],
+        "max": [
+          77.155,
+          140.894,
+          77.101
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 4.7,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            68.04,
+            0
+          ],
+          "rotation": [
+            1.5,
+            0,
+            -0.8
+          ],
+          "position": [
+            0,
+            -3.96,
+            0
+          ],
+          "scale": [
+            1,
+            0.945,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72.318,
+          -1.129,
+          -76.751
+        ],
+        "max": [
+          77.298,
+          137.013,
+          77.172
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 4.75,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            1.2,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.2,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            71.4,
+            0
+          ],
+          "rotation": [
+            0.7,
+            0,
+            -0.3
+          ],
+          "position": [
+            0,
+            -1.8,
+            0
+          ],
+          "scale": [
+            1,
+            0.975,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72.123,
+          0.676,
+          -76.887
+        ],
+        "max": [
+          77.117,
+          142.013,
+          77.09
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 4.8,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            1.4,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1.4,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            73.976,
+            0
+          ],
+          "rotation": [
+            -0.5,
+            0,
+            0.25
+          ],
+          "position": [
+            0,
+            0.576,
+            0
+          ],
+          "scale": [
+            1,
+            1.008,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72.105,
+          1.089,
+          -77.199
+        ],
+        "max": [
+          76.96,
+          146.911,
+          77.067
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 4.85,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            1,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            1,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            73,
+            0
+          ],
+          "rotation": [
+            -0.25,
+            0,
+            0.1
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72.042,
+          0.854,
+          -77.1
+        ],
+        "max": [
+          76.984,
+          145.169,
+          77.034
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 5.1,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            72,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72,
+          0,
+          -77
+        ],
+        "max": [
+          77,
+          144,
+          77
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    },
+    {
+      "revision": "1657bcf0cbe08d0c",
+      "animation": "animation.warland_meteor.caida",
+      "time": 6,
+      "bones": [
+        {
+          "bone": "raiz",
+          "world_pivot": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "bone": "cuerpo",
+          "world_pivot": [
+            0,
+            72,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "bounds": {
+        "min": [
+          -72,
+          0,
+          -77
+        ],
+        "max": [
+          77,
+          144,
+          77
+        ]
+      },
+      "skipped_channels": [],
+      "approximated_bezier": []
+    }
+  ],
+  "limites": [
+    "Microhundimiento visual intencionado de hasta 1.129 unidades, aproximadamente 0.071 bloques, según muestreo.",
+    "Las partículas del vídeo son una aproximación local que lee recursos reales; no una ejecución de Bedrock.",
+    "Emisión del núcleo vista mediante el material emissive de Blockbench; el RP y sus materiales aún no están integrados.",
+    "Sonido de impacto y sustitución por bloques pendientes de la etapa de integración.",
+    "Sin resultados de juego [PC], [móvil], [ind] o [multi]."
+  ]
+}

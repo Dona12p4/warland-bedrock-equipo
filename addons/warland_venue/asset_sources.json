@@ -1,0 +1,21 @@
+{
+  "revision": "11",
+  "source_sha256": "a92895ae777ba36bfe7aeb34c738146716dab570d1add659176e149b94359003",
+  "voxel_cells": 335,
+  "source": "../models_src/meteorito/revisiones/revision_11/meteorito_astral.bbmodel",
+  "geometry_source": "../models_src/meteorito/exports/meteorito_astral.geo.json",
+  "animation_source": "../models_src/meteorito/exports/meteorito_astral.animation.json",
+  "materials_source": "../models_src/meteorito/revisiones/revision_11/materiales/generar_materiales.mjs",
+  "readable_material_source": "../models_src/meteorito/revisiones/revision_11/materiales/generar_materiales.mjs",
+  "readable_rock_sha256": "9492cb0f1bc30391794adfc2981c980e3cd5efc1d248f8ba4be6d4bf68ea6e00",
+  "surface_source": "tools/meteor_surface.mjs",
+  "surface_atlas_sha256": "ff02903f4c615ba6bff50614dbfb1cb987d36b3b03d4f3a76787679cb4af06ed",
+  "particles_source": "../models_src/meteorito/revisiones/revision_04/particulas",
+  "trail_particles_source": "assets/particles/estela_{humo,chispas}_v2.json",
+  "fracture_particles_source": "assets/particles/polvo_fractura.json",
+  "impact_flash_source": "assets/particles/flash_impacto.json",
+  "body_shape_source": "../models_src/meteorito/revisiones/revision_08/estudio.json",
+  "body_shape_revision": "08",
+  "body_shape_source_cells": 281,
+  "notes": "Las335celdas de superficie son índices históricos de material, no la cantidad de cuerpo nuevo. R8 conserva24núcleos pero cambia sus posiciones en impactos nuevos. Entidad y bloques usan materiales R11 aprobados; geometría intacta. Readable=true usa corteza sin vetas lilas y recortes claros sólo en24núcleos reales; cantidad, herramienta, sello y loot se conservan. Readable=false conserva UV y estados históricos con apariencia R11. El relevo revela las vetas reales, sin coincidencia exacta con ventanas decorativas de caída. Triple0 usa tiles R11. Sin PBR."
+}

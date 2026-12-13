@@ -1,0 +1,83 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_meteor:gorilla",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland_venue:gorilla_pose": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 3000,
+        "max": 3000
+      },
+      "minecraft:type_family": {
+        "family": [
+          "warland_colossus",
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:boss": {
+        "name": "entity.warland_meteor:gorilla.name",
+        "hud_range": 100,
+        "should_darken_sky": false
+      },
+      "minecraft:collision_box": {
+        "width": 3.2,
+        "height": 3.5
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "warland_venue:short_health": {
+        "minecraft:health": {
+          "value": 500,
+          "max": 500
+        }
+      }
+    },
+    "events": {
+      "warland_venue:short": {
+        "add": {
+          "component_groups": [
+            "warland_venue:short_health"
+          ]
+        }
+      }
+    }
+  }
+}

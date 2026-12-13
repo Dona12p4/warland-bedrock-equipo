@@ -1,0 +1,106 @@
+[
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      0.65,
+      0.65,
+      0.65
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_right",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      1.5,
+      1,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "v.venue_daggers_left ? 0.65 : 0",
+      "v.venue_daggers_left ? 0.65 : 0",
+      "v.venue_daggers_left ? 0.65 : 0"
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_fp_left",
+    "channel": "position",
+    "time": 0,
+    "value": [
+      -20.5,
+      1,
+      0
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "v.venue_daggers_fp ? 0 : 0.85",
+      "v.venue_daggers_fp ? 0 : 0.85",
+      "v.venue_daggers_fp ? 0 : 0.85"
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_right",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      90,
+      -83,
+      -90
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "scale",
+    "time": 0,
+    "value": [
+      "!v.venue_daggers_fp && v.venue_daggers_left ? 0.85 : 0",
+      "!v.venue_daggers_fp && v.venue_daggers_left ? 0.85 : 0",
+      "!v.venue_daggers_fp && v.venue_daggers_left ? 0.85 : 0"
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "op": "set_keyframe",
+    "animation": "animation.warland_venue.shadow_daggers.hold",
+    "bone": "dagger_tp_left",
+    "channel": "rotation",
+    "time": 0,
+    "value": [
+      90,
+      65,
+      90
+    ],
+    "interpolation": "linear"
+  }
+]

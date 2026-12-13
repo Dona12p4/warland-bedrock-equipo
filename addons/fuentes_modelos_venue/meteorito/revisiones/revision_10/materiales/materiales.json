@@ -1,0 +1,58 @@
+{
+  "revision": "10",
+  "status": "Aclarado solicitado; percepción en cliente por validar",
+  "method": "Sustitución discreta de paleta guiada por imagegen; verde de lila claro limitado a167 para conservar señal violeta. Misma distribución, alfa, dimensiones y UV deR9.",
+  "palette": {
+    "68,63,77": [
+      97,
+      92,
+      108
+    ],
+    "80,74,90": [
+      117,
+      111,
+      130
+    ],
+    "46,43,54": [
+      54,
+      51,
+      63
+    ],
+    "57,53,66": [
+      77,
+      73,
+      86
+    ],
+    "91,84,100": [
+      125,
+      118,
+      138
+    ],
+    "148,93,185": [
+      204,
+      128,
+      244
+    ],
+    "174,118,211": [
+      231,
+      167,
+      252
+    ],
+    "83,181,182": [
+      115,
+      234,
+      226
+    ],
+    "120,76,157": [
+      178,
+      109,
+      224
+    ]
+  },
+  "files": {
+    "rock.png": "28f1a358140eef55fd7acbcec8fd7d6364bcee7d6b560d369424cd076e762b93",
+    "core.png": "c8e0a99a0792f3b270ab49aa32a95be19a77206c22e69af48388e2a11bf55f87",
+    "meteorito_astral.png": "55afc06dec8b30b0a291b36f1d280b429efb211a069cc65a08ade9ffe145119b",
+    "meteorito_corteza.png": "c719e5fed6951d70768b111d714e0568cb5bb583aef2b41b0f4897083b4a9ff9"
+  }
+}
