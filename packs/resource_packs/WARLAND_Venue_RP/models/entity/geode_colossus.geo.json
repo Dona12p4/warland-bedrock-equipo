@@ -1674,7 +1674,14 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "duel_left": [
+              -19,
+              3,
+              -29
+            ]
+          }
         },
         {
           "name": "front_right",
@@ -2234,7 +2241,14 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "duel_right": [
+              19,
+              3,
+              -29
+            ]
+          }
         },
         {
           "name": "back_left",
@@ -8905,7 +8919,14 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "duel_front": [
+              8,
+              80,
+              -8
+            ]
+          }
         },
         {
           "name": "crystal_01",
@@ -9291,7 +9312,14 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "duel_crest": [
+              -4,
+              85,
+              2
+            ]
+          }
         },
         {
           "name": "crystal_02",
@@ -10449,7 +10477,14 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "duel_rear": [
+              10,
+              74,
+              13
+            ]
+          }
         },
         {
           "name": "crystal_05",

@@ -4,7 +4,8 @@
     "description": {
       "identifier": "warland:grebas_raiz",
       "menu_category": {
-        "category": "equipment"
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.leggings"
       }
     },
     "components": {

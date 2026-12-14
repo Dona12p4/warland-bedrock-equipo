@@ -4,7 +4,8 @@
     "description": {
       "identifier": "warland:coraza_eco",
       "menu_category": {
-        "category": "equipment"
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.chestplate"
       }
     },
     "components": {

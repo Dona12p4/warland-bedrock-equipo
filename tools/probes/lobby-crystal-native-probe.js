@@ -1,8 +1,9 @@
 import {world,system,BlockPermutation} from '@minecraft/server';
 import {crystalData as data} from './components/warland_lobby_bp/crystal-data.js';
-import {crystalReady,crystalStatus} from './components/warland_lobby_bp/lobby-crystal.js';
+import {crystalMaterial,crystalReady,crystalStatus} from './components/warland_lobby_bp/lobby-crystal.js';
 import {currentDay,timelineStatus,requestTimelineAdvance,ensureTimelineLight} from './components/warland_lobby_bp/lobby-timeline-runtime.js';
 import {nativePermutation} from './components/warland_lobby_bp/lobby-block-palette.js';
+import {safeArrival} from './components/warland_lobby_bp/lobby-policy.js';
 const checks=[],wait=t=>new Promise(r=>system.runTimeout(r,t));
 const check=(name,ok,detail)=>{checks.push({name,passed:!!ok,detail});if(!ok)throw Error(name+' '+JSON.stringify(detail));};
 const until=async(fn,max=6000)=>{for(let t=0;t<max;t+=5){if(fn())return true;await wait(5)}return false;};
@@ -14,10 +15,14 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('All seven stages resolve native block permutations',p.length===data.palette.length);
   check('Migration finishes on real saved lobby',await until(()=>crystalReady(currentDay()),600),crystalStatus());
   const validate=day=>{
+   const glassUnderfoot=d.getBlock({x:1240,y:71,z:-1368}).typeId;
+   const hue=['white','light_blue','cyan','blue','purple','gray','black','orange','magenta','red','yellow'][day<=7?day-1:7+Math.floor((day-8)/7)];
+   check('Glass directly under spawn '+day,glassUnderfoot==='minecraft:'+hue+'_stained_glass',glassUnderfoot);
+   check('Safe landing on tinted glass '+day,safeArrival(d,{x:1240.5,y:72,z:-1367.5}),glassUnderfoot);
    const s=crystalStatus(),edits=new Set(s.edits);let mismatch=0,glass=0;
    for(let i=0;i<data.rows.length;i++){
     if(edits.has(i))continue;const r=data.rows[i],b=d.getBlock({x:r[0]+1240,y:r[1]+64,z:r[2]-1368});
-    if(b.typeId!==p[r[day+9]].type.id)mismatch++;
+    if(b.typeId!==crystalMaterial(r,day,p).type.id)mismatch++;
     if(b.typeId==='minecraft:white_stained_glass')glass++;
    }
    check('Native glass construction agrees with day '+day,mismatch===0&&glass>200,{mismatch,glass,preserved:edits.size});

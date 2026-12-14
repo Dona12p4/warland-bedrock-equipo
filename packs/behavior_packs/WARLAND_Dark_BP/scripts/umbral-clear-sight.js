@@ -128,21 +128,18 @@ export function reconcileNightVision(p,time=now()){
  // Only remove our own effect on exit. A later externally supplied effect
  // remains independent; it must not be mistaken for our temporary light.
  const owns=ownedUntil>0&&native?.amplifier===0&&native.duration>=0&&Math.abs(native.duration-(ownedUntil-time))<=12;
- if(inUmbral(p)){
-  if(native&&!owns)saved=preserveNative(p,native,time,saved);
-  if(clearSightActive(p,time)){
+ // Vanilla vision lights nearby blocks. Only Claridad II/Eco open the distant fog.
+ if(inUmbral(p)&&clearSightActive(p,time)){
+   if(native&&!owns)saved=preserveNative(p,native,time,saved);
+   const refresh=!native||owns||native.duration>=0&&native.duration<401;
    // Renew in batches. Never grant the potion or extend its timer.
    const until=Math.max(Number(p.getDynamicProperty(CLEAR_KEY)??0),echoArmor(p)?time+400:0)+400;
    // The extra 20 s are removed when the potion expires. Keeping the native
    // timer above its flashing threshold avoids brightness pulses at the end.
-   if(!owns||ownedUntil<(echoArmor(p)?time+430:until)){
+   if(refresh&&(!owns||ownedUntil<(echoArmor(p)?time+430:until))){
     p.addEffect('night_vision',Math.max(401,until-time),{amplifier:0,showParticles:false});
     p.setDynamicProperty(NATIVE_KEY,until);
    }
-  }else{
-   if(native)p.removeEffect('night_vision');
-   if(ownedUntil)p.setDynamicProperty(NATIVE_KEY,undefined);
-  }
  }else{
   if(owns){p.removeEffect('night_vision');native=undefined;}
   if(ownedUntil)p.setDynamicProperty(NATIVE_KEY,undefined);

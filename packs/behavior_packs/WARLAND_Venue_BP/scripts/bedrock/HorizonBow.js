@@ -1,5 +1,5 @@
-import { showEquipmentHint } from './EquipmentHud.js';
 import { tickPlayers } from './TickPlayers.js';
+import { actionBar } from './ActionBar.js';
 import { world, system, Player } from '@minecraft/server';
 import { BOW as C, BOW_TEXT as T, bowHudText } from '../config/HorizonBow.js';
 import { advanceFlight, matchingArrow, shouldApplyAnchor, readGravity } from '../equipment/HorizonFlight.js';
@@ -46,7 +46,14 @@ function ownerAvailable(p, dimension) { try {
 catch {
     return false;
 } }
-function occupied(owner) { return fields.has(owner) || [...flights.values()].some(f => f.player.id === owner && f.active); }
+function occupied(owner) {
+    if (fields.has(owner))
+        return true;
+    for (const f of flights.values())
+        if (f.active && f.player.id === owner)
+            return true;
+    return false;
+}
 function payAnchor(r) {
     if (!r.active)
         return false;
@@ -131,6 +138,8 @@ function observe(e) {
             return;
         // Owner puede publicarse al tick siguiente: conservar candidato, nunca inferir por jugador cercano.
         const owner = projectile(e)?.owner;
+        if (owner && !(owner instanceof Player))
+            return;
         candidates.set(e.id, { entity: e, id: e.id, owner: owner?.id ?? '', tick: system.currentTick, dimension: e.dimension.id, origin: copy(e.location) });
     }
     catch { /* Una entidad ya eliminada no se atribuye. */ }
@@ -152,10 +161,15 @@ function hit(event) {
 }
 function update() {
     const tick = system.currentTick;
-    for (const c of candidates.values())
+    for (const [id, c] of candidates)
         try {
-            if (!c.owner && c.entity.isValid)
-                c.owner = projectile(c.entity)?.owner?.id ?? '';
+            if (c.owner || !c.entity.isValid)
+                continue;
+            const owner = projectile(c.entity)?.owner;
+            if (owner instanceof Player)
+                c.owner = owner.id;
+            else if (owner)
+                candidates.delete(id);
         }
         catch { /* Aún no atribuible. */ }
     for (const [owner, r] of releases) {
@@ -163,7 +177,7 @@ function update() {
         if (tick - r.tick < C.matchTicks)
             continue;
         releases.delete(owner);
-        const id = matchingArrow(r, [...candidates.values()]);
+        const id = matchingArrow(r, candidates.values());
         if (!id)
             continue;
         const c = candidates.get(id);
@@ -236,11 +250,11 @@ function update() {
                 const seconds = Math.ceil(remainingCooldown(p.getDynamicProperty(C.cooldownKey), now()) / 1000), message = feedback.get(p.id);
                 if (message && message.until <= tick)
                     feedback.delete(p.id);
-                showEquipmentHint(p, bowHudText(seconds, feedback.get(p.id)?.text ?? (fields.has(p.id) ? T.field : occupied(p.id) ? T.flight : undefined)));
+                actionBar(p, 'weapon', bowHudText(seconds, feedback.get(p.id)?.text ?? (fields.has(p.id) ? T.field : occupied(p.id) ? T.flight : undefined)));
             }
             catch {
                 try {
-                    showEquipmentHint(p, T.invalidCooldown);
+                    actionBar(p, 'weapon', T.invalidCooldown);
                 }
                 catch { }
             }
@@ -263,12 +277,13 @@ export function registerHorizonBow() {
     world.afterEvents.playerLeave.subscribe(({ playerId }) => cancelOwner(playerId));
     world.afterEvents.entityDie.subscribe(({ deadEntity }) => { if (deadEntity instanceof Player)
         cancelOwner(deadEntity.id); });
-    world.afterEvents.entityLoad.subscribe(({ entity }) => { try {
-        restoreHorizonGravity(entity);
-    }
-    catch (error) {
-        console.warn('[Venue/arco recuperación] ' + String(error));
-    } });
+    world.afterEvents.entityLoad.subscribe(({ entity }) => { if (entity.typeId === C.arrow)
+        try {
+            restoreHorizonGravity(entity);
+        }
+        catch (error) {
+            console.warn('[Venue/arco recuperación] ' + String(error));
+        } });
     // Recuperar solo nuestras flechas cargadas; sin escanear flechas vanilla del mundo.
     for (const name of ['overworld', 'nether', 'the_end'])
         try {

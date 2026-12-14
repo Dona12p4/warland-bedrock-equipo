@@ -53,11 +53,21 @@ def git(*args, root=ROOT):
 
 def cfg(root=ROOT):
     conf = read(root / 'config/toolchain.json')
-    # Opt-in for the disposable Linux check. Do not migrate persistent labs.
-    if os.getenv('WARLAND_VALIDATE_LINUX') == '1' and server_platform() == 'linux':
-        validation = conf['clientValidation']
-        conf['serverVersion'] = validation['serverVersion']
-        conf['serverPlatforms']['linux'] = validation['linux']
+    # Match new labs to the engine tested with these scripts. Never select
+    # a new binary over a registered server or change a persistent world.
+    validation = conf.get('clientValidation')
+    if validation:
+        local = root / '.local'
+        record = local / 'server-version.json'
+        if record.is_file():
+            current = read(record).get('version') == validation['serverVersion']
+        else:
+            current = not (local / 'server').exists()
+        if current:
+            conf['serverVersion'] = validation['serverVersion']
+            conf['serverUrl'] = validation['url']
+            conf['serverSha256'] = validation['sha256']
+            conf['serverPlatforms']['linux'] = validation['linux']
     return conf
 
 @contextmanager

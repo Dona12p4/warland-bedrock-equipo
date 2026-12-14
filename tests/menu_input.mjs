@@ -61,7 +61,7 @@ const inlineIndex=text=>c.paginate(entry).rows.findIndex(r=>r.text===text&&r.gui
 const coreIndex=inlineIndex('núcleos del meteorito');
 replies.push(...[coreIndex,0,inlineIndex('lingote de Luz'),0,inlineIndex('lingote de Oscuridad'),0,0].map(selection=>({selection})));
 await input(player,'library/open/5/warland_meteor:fragment');
-assert.deepEqual(titles,['WL ~ Fragmento astral','WL ~ Núcleo del meteorito','WL ~ Fragmento astral','WL % Lingote de Luz','WL ~ Fragmento astral','WL % Lingote de Oscuridad','WL ~ Fragmento astral','WL > Forja astral']);
+assert.deepEqual(titles,['WL ^ Fragmento astral','WL ~ Núcleo del meteorito','WL ^ Fragmento astral','WL ^ Lingote de Luz','WL ^ Fragmento astral','WL ^ Lingote de Oscuridad','WL ^ Fragmento astral','WL > Forja astral']);
 titles.length=0;replies.push({selection:coreIndex});
 await input(player,'library/open/5/warland_meteor:fragment');
 replies.push({selection:0});await input(player,'library/open/4/warland_meteor:core');

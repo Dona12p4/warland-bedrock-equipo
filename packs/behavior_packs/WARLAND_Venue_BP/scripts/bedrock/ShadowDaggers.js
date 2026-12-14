@@ -1,6 +1,6 @@
-import { showEquipmentHint } from './EquipmentHud.js';
 import { travelBlocked, blockedTravelHint } from './MobilityPolicy.js';
 import { tickPlayers } from './TickPlayers.js';
+import { actionBar } from './ActionBar.js';
 import { world, system, Player, EntityDamageCause, EntitySwingSource } from '@minecraft/server';
 import { SHADOW as C, SHADOW_TEXT as T, shadowHudText, shadowHeading, sweptCells, passableForShadow, shadowMotion, shadowGroundBoost, shadowPhase } from '../equipment/ShadowStep.js';
 import { AbilityClock, readCooldown, reserveCooldown } from '../equipment/Cooldowns.js';
@@ -167,11 +167,11 @@ function update() {
                 feedback.delete(p.id);
             const phase = shadowPhase(readCooldown(p.getDynamicProperty(C.cooldownKey)), now());
             const hint = feedback.get(p.id)?.text;
-            showEquipmentHint(p, phase.phase === 'active' ? `${hint && hint !== T.active ? hint : '§5Paso Umbrío · usa para repetir'} · ${phase.seconds} s` : shadowHudText(phase.seconds, feedback.get(p.id)?.text));
+            actionBar(p, 'weapon', phase.phase === 'active' ? `${hint && hint !== T.active ? hint : '§5Paso Umbrío · usa para repetir'} · ${phase.seconds} s` : shadowHudText(phase.seconds, feedback.get(p.id)?.text));
         }
         catch {
             try {
-                showEquipmentHint(p, T.failed);
+                actionBar(p, 'weapon', T.failed);
             }
             catch { }
         }

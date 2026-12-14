@@ -1,3 +1,5 @@
+import {caveTrails,spectatorSupport} from './cave-trails.js';
+import {caveHabitats} from './umbral-caverns.js';
 import {installUnderground} from './cave-life.js';
 import {umbralMusic,setUmbralMusicLoading} from './umbral-music.js';
 import {routeNotice} from './route-notice.js';
@@ -83,6 +85,7 @@ export function retireDistantNatural(players,tick,entities=world.getDimension('t
  }
  for(const id of distantNatural.keys())if(!seen.has(id))distantNatural.delete(id);return removed;
 }
+const trail=caveTrails(caverns,isGenerated,spectatorSupport(world,system));
 const caveUpdate=installUnderground({caverns,isGenerated});
 const populationClocks=new Map();
 let nextAnchor=0;
@@ -90,7 +93,7 @@ function encounterFloor(x,z,y,cx,cz){
  // Caverns are carved below surfaceAt. Resolve the actual room we are walking in.
  const site=caverns.saved(cx,cz);
  const room=site&&caverns.column(site,Math.floor(x),Math.floor(z));
- if(room&&Math.abs(room.floor+1-y)<=6)return site.version===2?undefined:room.floor;
+ if(room&&Math.abs(room.floor+1-y)<=6)return site.version>=2?undefined:room.floor;
  const t=surfaceAt(x,z);
  if(!t.solid&&Math.abs(t.floor+1-y)<=8)return t.floor;
 }
@@ -168,6 +171,59 @@ async function menu(p){
  },'alarma');
  const privileged=admin(p),a=await f.show(p);if(!a.canceled&&p.isValid&&(!privileged||admin(p)))await actions[a.selection]?.();
 }
+// After the construction ticket closes a long jump can lose its chunk before
+// the client starts streaming it. Hand over only a small landing area.
+const atlasTickets=['wl_dark_landing_0','wl_dark_landing_1'];
+const atlasHolds=new Map();
+function removeLanding(key){
+ try{world.getDimension('the_end').runCommand('tickingarea remove '+key)}catch{}
+ atlasHolds.delete(key);
+}
+world.afterEvents.worldLoad.subscribe(()=>atlasTickets.forEach(removeLanding));
+world.afterEvents.playerLeave.subscribe(({playerId})=>{
+ for(const [key,hold] of atlasHolds)if(hold.id===playerId)removeLanding(key);
+});
+function bufferLanding(p,dimension,at){
+ for(const [key,hold] of atlasHolds)if(hold.id===p.id)removeLanding(key);
+ const key=atlasTickets.find(k=>!atlasHolds.has(k));
+ if(!key)throw Error('Llegadas en curso. Inténtalo en unos segundos.');
+ const x=Math.floor(at.x),z=Math.floor(at.z);
+ const r=dimension.runCommand('tickingarea add circle '+x+' '+at.y+' '+z+' 1 '+key+' true');
+ if(!r.successCount)throw Error('No hay una zona de carga libre.');
+ const hold={id:p.id};atlasHolds.set(key,hold);
+ const release=()=>{if(atlasHolds.get(key)===hold)removeLanding(key)};
+ system.runTimeout(release,100);
+ return release;
+}
+let atlasBuilding=false;
+export async function adminBiomeTrip(p,id,cave){
+ if(atlasBuilding)throw Error('Ya hay una visita al Umbral en curso.');
+ atlasBuilding=true;
+ try{return await travelDark(p,id,cave)}finally{atlasBuilding=false}
+}
+async function travelDark(p,id,cave){
+ const source=p.dimension.id,sourceAt=p.location;
+ const verify=()=>{if(!p.isValid||!admin(p)||p.dimension.id!==source)throw Error('Visita cancelada.')};
+ verify();
+ if(!(cave?caveHabitats:cfg.biomes.catalog).some(row=>row.id===id))throw Error('Destino incorrecto.');
+ const origin=inUmbral(p)?sourceAt:await ensureRealm();
+ verify();
+ const result=cave?await prepareCavern(origin,id):{location:await prepareBiome(origin,id)};
+ verify();
+ const {location,facingLocation}=result;
+ const old=p.getDynamicProperty(RETURN);
+ const away=!inUmbral(p);
+ const dimension=world.getDimension('the_end'),release=bufferLanding(p,dimension,location);
+ try{
+  const x=Math.floor(location.x),z=Math.floor(location.z),y=location.y;
+  if(!naturalGround(dimension.getBlock({x,y:y-1,z})?.typeId)||![y,y+1].every(h=>dimension.getBlock({x,y:h,z})?.isAir))
+   throw Error('La llegada está ocupada.');
+  if(away)p.setDynamicProperty(RETURN,JSON.stringify({dimension:source,location:sourceAt,rotation:p.getRotation()}));
+  p.teleport(location,{dimension,...(facingLocation?{facingLocation}:{})});
+ }catch(e){release();if(away)p.setDynamicProperty(RETURN,old);throw e}
+ applyGenerationFog(p);
+ return location;
+}
 async function biomeMenu(p){
  if(!admin(p)||!inUmbral(p))return;
  const f=new ActionFormData().title('Biomas del Umbral').body('Elige una zona nueva.');
@@ -176,16 +232,28 @@ async function biomeMenu(p){
  const a=await f.show(p);if(a.canceled||!p.isValid||!admin(p))return;
  if(a.selection===cfg.biomes.catalog.length+1)return menu(p);
  if(a.selection===cfg.biomes.catalog.length&&inUmbral(p)){
-  const {location,facingLocation}=await prepareCavern(p.location);
-  if(p.isValid&&admin(p)&&inUmbral(p))p.teleport(location,{facingLocation});
+  const picker=new ActionFormData().title('Cuevas del Vacío');
+  for(const h of caveHabitats)picker.button(h.name);
+  const choice=await picker.show(p);
+  if(choice.canceled||!p.isValid||!admin(p)||!inUmbral(p))return;
+  await adminBiomeTrip(p,caveHabitats[choice.selection].id,true);
   return;
  }
  const b=cfg.biomes.catalog[a.selection];if(!b||!p.isValid||!inUmbral(p))return;p.sendMessage('§7Preparando '+b.name+'…');
- const pos=await prepareBiome(p.location,b.id);if(p.isValid&&inUmbral(p)){p.teleport(pos);p.sendMessage('§7'+b.name+' · '+Math.floor(pos.x)+', '+pos.y+', '+Math.floor(pos.z));}
+ const pos=await adminBiomeTrip(p,b.id,false);if(p.isValid&&inUmbral(p)){p.sendMessage('§7'+b.name+' · '+Math.floor(pos.x)+', '+pos.y+', '+Math.floor(pos.z));}
 }
 system.beforeEvents.startup.subscribe(e=>e.customCommandRegistry.registerCommand({name:'warland:umbral',description:'Viajar a la dimensión oscura o regresar',permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},o=>{if(o.sourceEntity?.typeId==='minecraft:player')system.run(()=>menu(o.sourceEntity).catch(err=>o.sourceEntity.sendMessage('§c'+err)));return {status:CustomCommandStatus.Success};}));
 world.afterEvents.itemUse.subscribe(e=>{if(e.itemStack.typeId==='warland:umbral')menu(e.source).catch(console.warn);});
 world.afterEvents.worldLoad.subscribe(()=>ensureRealm().catch(e=>console.warn('[UMBRAL] Preparación: '+e)));
+// A v3 basin can be below the old rescue altitude. Swimming, jumping or
+// mining here is safe above its sealed bedrock, even without a solid footing.
+function belowMap(p){
+ const {x,y,z}=p.location;
+ if(y>=22)return false;
+ const cx=Math.floor(x/16),cz=Math.floor(z/16);
+ if(y<1||!isGenerated(cx,cz)||caverns.saved(cx,cz)?.version!==3)return true;
+ return p.dimension.getBlock({x:Math.floor(x),y:0,z:Math.floor(z)})?.typeId!=='minecraft:bedrock';
+}
 function safeUnderground(p){
  try{
   const l=p.location,x=Math.floor(l.x),y=Math.floor(l.y),z=Math.floor(l.z);
@@ -194,7 +262,7 @@ function safeUnderground(p){
   const c=caverns.column(site,x,z);
   if(!c||y<c.floor||y+1>c.ceiling)return false;
   const at=dy=>p.dimension.getBlock({x,y:y+dy,z});
-  return !!at(-1)?.isSolid&&[0,1].every(i=>{const b=at(i);return b&&(b.isAir||b.isLiquid)});
+  return (at(-1)?.isSolid||(c.wet&&at(-1)?.isLiquid&&at(-2)?.isSolid))&&[0,1].every(i=>{const b=at(i);return b&&(b.isAir||b.isLiquid)});
  }catch{return false}
 }
 world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{
@@ -205,7 +273,7 @@ world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{
     (q.y<terrainAt(q.x,q.z).floor+1&&!safeUnderground(p)))protectArrival(p);
 });
 world.afterEvents.playerSpawn.subscribe(({player:p})=>system.run(()=>{
- clearFog(p);applyGenerationFog(p);if(inUmbral(p)&&(!isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))||p.location.y<22))protectArrival(p);
+ clearFog(p);applyGenerationFog(p);if(inUmbral(p)&&(!isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))||belowMap(p)))protectArrival(p);
  if(!ItemTypes.get('warland:administracion')&&admin(p)&&!p.getDynamicProperty('warland:umbral_book')){const left=p.getComponent('inventory').container.addItem(new ItemStack('warland:umbral'));if(!left)p.setDynamicProperty('warland:umbral_book',true);}
 }));
 system.runInterval(()=>{
@@ -214,8 +282,10 @@ system.runInterval(()=>{
   if(!inUmbral(p)){if(fog.has(p.id))clearFog(p);continue;}
   if(arriving.has(p.id))continue;
   requestAround(p);
-  if(p.location.y<22&&!deathSpectator(p)){const t=terrainAt(p.location.x,p.location.z);if(isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))&&!t.solid)p.teleport({...p.location,y:t.floor+1});else ensureRealm().then(pos=>{if(p.isValid&&inUmbral(p)&&!deathSpectator(p))p.teleport(pos);});}
+  if(belowMap(p)&&!deathSpectator(p)){const t=terrainAt(p.location.x,p.location.z);if(isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))&&!t.solid)p.teleport({...p.location,y:t.floor+1});else ensureRealm().then(pos=>{if(p.isValid&&inUmbral(p)&&!deathSpectator(p))p.teleport(pos);});}
   applyGenerationFog(p);
+  if(system.currentTick%20<10&&!p.hasTag('warland_heart_spectator')&&!p.getDynamicProperty('warland:devour_recovery'))
+   trail(p,system.currentTick,admin(p)&&String(p.getGameMode()).toLowerCase()==='spectator');
  }catch(e){console.warn('[UMBRAL] '+e);}
  caveUpdate(players,entities,system.currentTick);
  retireDistantNatural(players,system.currentTick,entities);spawnPopulation(players,system.currentTick,Math.random,entities.filter(e=>e.isValid));

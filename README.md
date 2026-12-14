@@ -1,6 +1,6 @@
 # WARLAND 3 · Bedrock
 
-**Beta 0.8.82** · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
+**Beta 0.8.104** · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
 
 La fuente de los 37 módulos está en [packs](packs/). El complemento completo reúne un paquete de comportamiento y uno de recursos. La partida con sus construcciones, inventarios y progreso se guarda por separado. El mundo de pruebas de `world-release.json` tiene su propia fecha de publicación.
 
@@ -28,8 +28,8 @@ Los sonidos de Mixkit con restricciones de redistribución se preparan en local.
 El companero trabaja en Linux instalado directamente y tiene arranque dual Windows. Desde la terminal donde ya usa Codex:
 
 ```bash
-git clone https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo
-cd WARLAND-Equipo
+git clone --branch codex/publicacion-0882 https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
+cd WARLAND-Equipo-104
 bash PREPARAR-EQUIPO.sh
 bash ABRIR-CODEX.sh
 ```

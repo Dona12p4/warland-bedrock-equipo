@@ -34,7 +34,7 @@ class ColosoNativeRiseTests(unittest.TestCase):
     def test_performance_and_cinematic_path_unchanged(self):
         path='packs/resource_packs/WARLAND_UmbralLoading_RP/animations/pasado_coloso.animation.json'
         # Golden references from 7ffcd46, with the approved bridge radius,
-        # music fade and shopping/leisure bounds. Do not depend on local Git history.
+        # music fade, shopping/leisure bounds and the 0.8.104 waiting area. Do not depend on local Git history.
         # Numeric keyframes may use 0, 0.0 or -0.0 for the same pose.
         shot=json.loads((ROOT/path).read_bytes(),parse_int=float,
                         parse_float=lambda x: float(x) or 0.0)['animations'][PREFIX+'performance_v2']
@@ -45,7 +45,7 @@ class ColosoNativeRiseTests(unittest.TestCase):
         self.assertEqual(digest(shot),'f75df487397eaea85eee65cb5f89b066c9e8e681838f6cb4568e69c64b92a212')
         scripts={
             'past-encounter.js':'fe8de2de31e72df369bbe17892c70ff8a665beca38b99b14324768bf6a411f1d',
-            'past-policy.js':'12a89e21b8e9f91b3a396e3c75e1317188b404287051ef2661dcc19ac4e65a93',
+            'past-policy.js':'88bb91aedeb1919237cece273411a657216a274261f8fbe0c557fe3a3e68aa01',
             'past-music.js':'1a174ff52a079dab292b1d3a9dafb0f5c36814457012365625add1294c75e044',
         }
         for name,expected in scripts.items():

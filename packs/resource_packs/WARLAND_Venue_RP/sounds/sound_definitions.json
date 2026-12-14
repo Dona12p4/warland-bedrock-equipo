@@ -133,25 +133,18 @@
         "sounds/warland_venue/coastal_reposo"
       ]
     },
-    "warland_venue.coastal_marcha": {
+    "warland_venue.coastal_pisada": {
       "category": "neutral",
       "max_distance": 42,
       "sounds": [
-        "sounds/warland_venue/coastal_marcha"
+        "sounds/warland_venue/coastal_pisada"
       ]
     },
-    "warland_venue.coastal_roquedo": {
+    "warland_venue.coastal_nado_breve": {
       "category": "neutral",
       "max_distance": 42,
       "sounds": [
-        "sounds/warland_venue/coastal_roquedo"
-      ]
-    },
-    "warland_venue.coastal_nado": {
-      "category": "neutral",
-      "max_distance": 42,
-      "sounds": [
-        "sounds/warland_venue/coastal_nado"
+        "sounds/warland_venue/coastal_nado_breve"
       ]
     },
     "warland_venue.coastal_garfio": {
@@ -251,6 +244,524 @@
       "max_distance": 40,
       "sounds": [
         "sounds/warland_venue/totem_roar"
+      ]
+    },
+    "warland_venue.coloso_fase": {
+      "category": "hostile",
+      "min_distance": 3,
+      "max_distance": 26,
+      "sounds": [
+        "sounds/warland_venue/coloso_fase"
+      ]
+    },
+    "warland_venue.gorilla_carga": {
+      "category": "hostile",
+      "min_distance": 3,
+      "max_distance": 26,
+      "sounds": [
+        "sounds/warland_venue/gorilla_carga"
+      ]
+    },
+    "warland_venue.gorilla_salto": {
+      "category": "hostile",
+      "min_distance": 3,
+      "max_distance": 26,
+      "sounds": [
+        "sounds/warland_venue/gorilla_salto"
+      ]
+    },
+    "warland_venue.gorilla_manotazo": {
+      "category": "hostile",
+      "min_distance": 3,
+      "max_distance": 26,
+      "sounds": [
+        "sounds/warland_venue/gorilla_manotazo"
+      ]
+    },
+    "warland_venue.colossus_geode_entry": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_geode_entry",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_geode_ambient": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_geode_ambient",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_geode_exit": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_geode_exit",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_centipede_entry": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_centipede_entry",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_centipede_ambient": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_centipede_ambient",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_centipede_exit": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_centipede_exit",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_coast_entry": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_coast_entry",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_coast_ambient": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_coast_ambient",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_coast_exit": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_coast_exit",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_owl_entry": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_owl_entry",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_owl_ambient": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_owl_ambient",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_owl_exit": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_owl_exit",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_gorilla_entry": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_gorilla_entry",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_gorilla_ambient": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_gorilla_ambient",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_gorilla_exit": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_gorilla_exit",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.frenzy_geode_colossus": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/frenzy_geode_colossus",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.rage_geode_colossus": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rage_geode_colossus",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_score_geode_alert": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_geode_alert",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.colossus_score_geode_fury": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_geode_fury",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.frenzy_astral_centipede": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/frenzy_astral_centipede",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.rage_astral_centipede": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rage_astral_centipede",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_score_centipede_alert": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_centipede_alert",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.colossus_score_centipede_fury": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_centipede_fury",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.frenzy_coastal_crab": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/frenzy_coastal_crab",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.rage_coastal_crab": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rage_coastal_crab",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_score_coast_alert": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_coast_alert",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.colossus_score_coast_fury": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_coast_fury",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.frenzy_golden_owl": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/frenzy_golden_owl",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.rage_golden_owl": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rage_golden_owl",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_score_owl_alert": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_owl_alert",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.colossus_score_owl_fury": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_owl_fury",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.frenzy_gorilla": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/frenzy_gorilla",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.rage_gorilla": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/rage_gorilla",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.colossus_score_gorilla_alert": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_gorilla_alert",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.colossus_score_gorilla_fury": {
+      "category": "music",
+      "min_distance": 1,
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/colossus_score_gorilla_fury",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.frenzy_open": {
+      "category": "ambient",
+      "min_distance": 4,
+      "max_distance": 42,
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/frenzy_open",
+          "is3D": true
+        }
+      ]
+    },
+    "warland_venue.entry_geode_colossus": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/entry_geode_colossus",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.entry_astral_centipede": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/entry_astral_centipede",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.entry_coastal_crab": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/entry_coastal_crab",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.entry_golden_owl": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/entry_golden_owl",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.entry_gorilla": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/entry_gorilla",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.exit_geode_colossus": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/exit_geode_colossus",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.exit_astral_centipede": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/exit_astral_centipede",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.exit_coastal_crab": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/exit_coastal_crab",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.exit_golden_owl": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/exit_golden_owl",
+          "is3D": false
+        }
+      ]
+    },
+    "warland_venue.exit_gorilla": {
+      "category": "ambient",
+      "sounds": [
+        {
+          "name": "sounds/warland_venue/exit_gorilla",
+          "is3D": false
+        }
       ]
     }
   }

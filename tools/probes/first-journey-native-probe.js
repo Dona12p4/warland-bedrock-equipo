@@ -8,6 +8,7 @@ import {BRIDGE_ROUTE} from './components/warland_bp/past-guide-route.js';
 // Disposable BDS only: real fresh-world journey, two players and reconnect.
 import {world,system,GameMode,InputPermissionCategory,ItemStack,WeatherType} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
+import {ActionFormData} from '@minecraft/server-ui';
 import {FIRST_JOURNEY,requestFirstJourney} from './components/warland_bp/first-journey.js';
 import {pastDebug,startPastFilm,pastMusicDebug,pastThunderTick} from './components/warland_bp/past.js';
 import {PAST} from './components/warland_bp/past-policy.js';
@@ -25,6 +26,14 @@ const check=(name,ok,detail)=>{checks.push({name,passed:!!ok,detail});if(!ok)thr
 async function until(fn,ticks=2400){for(let n=0;n<ticks;n+=5){if(fn())return;await wait(5)}throw Error('Timed out: '+fn)}
 world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
  let p,q,r;
+ // Only the new guest is asked. A simulated player cannot press a form button.
+ const proto=ActionFormData.prototype,{title,show}=proto,notices=new WeakSet(),reads=[];
+ proto.title=function(text){if(text==='WARLAND · Antes de empezar')notices.add(this);return title.call(this,text)};
+ proto.show=async function(player){
+  if(!notices.has(this))return show.call(this,player);
+  reads.push(player.name);
+  return {canceled:false,selection:0};
+ };
  try{
   check('fresh world fixture',world.getDynamicProperty('warland:beta_fresh_start_v1')===true);
   const d=world.getDimension('overworld'),pd=world.getDimension(PAST.dimension),spawn=lobbyConfig.spawn;
@@ -35,10 +44,17 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   p.setDynamicProperty('warland:lobby_arrived_v1',true);
   p.getComponent('inventory').container.setItem(2,new ItemStack('warland:administracion'));
   q=spawnSimulatedPlayer({dimension:d,...spawn},'Journey Second',GameMode.Survival);
-  await until(()=>pastDebug().film?.playing);
-  const f=pastDebug().film;
+  // Measure each viewer when their own clock starts. Waiting on both before
+  // inspecting the first would measure the other player's preload instead.
+  const firstFrame=async player=>{
+   await until(()=>pastDebug(player).film?.playing);
+   return pastDebug(player).film;
+  };
+  const [f,owner]=await Promise.all([firstFrame(q),firstFrame(p)]);
+  check('only newcomer received video and sound recommendations',reads.length===1&&reads[0]===q.name,reads);
+  check('returning viewer starts at frame zero',owner.elapsed<.4,owner);
   const musicId=pastMusicDebug(q)?.soundId;check('Native background handle created once',typeof musicId==='string',pastMusicDebug(q));
-  check('returning Hatsudemiku and a newcomer share the complete movie',f.viewers.includes(p.name)&&f.viewers.includes(q.name),f);
+  check('a returning owner and a newcomer have independent opening clocks',pastDebug(p).film.viewers.includes(p.name)&&f.viewers.includes(q.name)&&!f.viewers.includes(p.name),f);
   check('original city starts clear at the first frame',d.getWeather()===WeatherType.Clear&&f.elapsed<.4&&introFrame(0).position[0]===229,f);
   check('no journal in movie even for returning owner',journals(p)===0&&journals(q)===0);
   check('no lobby descent before movie',arrivalDebug().active.length===0,arrivalDebug());
@@ -163,9 +179,10 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   await wait(1);
   check('one continuous shared actor at the join',actor.isValid&&pd.getEntities({type:PAST.actor}).length===1&&actor.getProperty('warland:handoff')===1&&actor.getProperty('warland:performance')&&pastDebug().film?.playing,{valid:actor.isValid,state:actor.getProperty('warland:rest_state'),weight:actor.getProperty('warland:handoff'),film:pastDebug().film});
   check('ruins did not start rain in the Overworld',d.getWeather()===WeatherType.Clear,{overworld:d.getWeather(),past:pd.getWeather()});
-  d.setWeather(WeatherType.Thunder,1200);
-  await until(()=>d.getWeather()===WeatherType.Thunder,180);
-  check('rain fixture before portal',d.getWeather()===WeatherType.Thunder);
+  // Exercise rain before the transfer without introducing random vanilla lightning during the scene.
+  d.setWeather(WeatherType.Rain,1200);
+  await until(()=>d.getWeather()===WeatherType.Rain,180);
+  check('rain fixture before portal',d.getWeather()===WeatherType.Rain);
   await until(()=>q.getDynamicProperty(BRIDGE.key)===true,480);
   check('Same sound continues through Colossus encounter',pastMusicDebug(q)?.soundId===musicId,pastMusicDebug(q));
   check('encounter returns near approach',Math.hypot(q.location.x-297.5,q.location.z+770.5)<1,q.location);
@@ -202,8 +219,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('controls released at end',q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera)&&q.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement));
   check('reconnect does not restart completed journey',arrive(q,true)==='keep');
   // Replaying the lobby alone remains available without replaying the old world.
+  // A visitor is already in the lobby, so no storm may persist there.
+  d.setWeather(WeatherType.Thunder,1200);await wait(42);
+  // Bedrock interpolates rain strength before reporting Clear. Verify
+  // sustained clear twice and that the actor stayed in the occupied lobby.
+  const transition=d.getWeather();
+  await until(()=>d.getWeather()===WeatherType.Clear,180);
+  await wait(24);
+  check('occupied lobby rejects another storm',q.dimension.id===d.id&&Math.hypot(q.location.x-spawn.x,q.location.z-spawn.z)<=128&&d.getWeather()===WeatherType.Clear,{transition,at:q.location,sky:d.getWeather()});
   d.setWeather(WeatherType.Thunder,1200);
-  await until(()=>d.getWeather()===WeatherType.Thunder,180);
   selectArrivalVariant('drama');
   check('repeat arrival still accepted',queueArrival(q,'preview'));await wait(12);
   check('repeat starts a fresh spiral',arrivalDebug().active.some(s=>s.id===q.id&&s.elapsed<20));
@@ -231,5 +255,5 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('test owner keeps inventory and arrival history',p.getComponent('inventory').container.getItem(21)?.amount===7&&p.getDynamicProperty('warland:lobby_arrived_v1')===true);
   console.warn('[JOURNEY_RESULT] '+JSON.stringify({passed:true,checks,clientVisualVerified:false}));
  }catch(e){console.warn('[JOURNEY_RESULT] '+JSON.stringify({passed:false,error:String(e),stack:e.stack,checks}));}
- finally{for(const x of [p,q,r])try{if(x?.isValid)x.disconnect()}catch{}try{world.getDimension('overworld').runCommand('tickingarea remove journey_lobby')}catch{}}
+ finally{Object.assign(proto,{title,show});for(const x of [p,q,r])try{if(x?.isValid)x.disconnect()}catch{}try{world.getDimension('overworld').runCommand('tickingarea remove journey_lobby')}catch{}}
 },20));

@@ -1,3 +1,5 @@
+import {timelinePermutation as journalStair} from './components/warland_lobby_bp/lobby-timeline-runtime.js';
+import {timelinePalette as journalBlocks} from './components/warland_lobby_bp/timeline-data.js';
 import {world,system,GameMode,ItemStack,ItemLockMode,EquipmentSlot,BlockPermutation} from '@minecraft/server';
 import {ActionFormData,FormCancelationReason} from '@minecraft/server-ui';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
@@ -47,7 +49,7 @@ system.runTimeout(async()=>{
   const guide=key=>journal({teams:[],w3:{},records:new Map()},p,{id:p.id},{},key,true,{});
   const sections=guide('library/preview/2').rows.slice(0,-1);
   const items=sections.flatMap(s=>guide(s.page).rows.slice(0,-1));
-  check('six object categories with forge links',sections.length===6&&items.filter(r=>r.page.startsWith('library/preview/5/')).length===19);
+  check('six object categories with forge links',sections.length===6&&items.filter(r=>r.page.startsWith('library/preview/5/')).length===31);
   const cards=groups.flatMap((_,i)=>i===2?items.filter(r=>r.page.startsWith('library/preview/2/')):guide('library/preview/'+i).rows.slice(0,-1));
   check('journal sections',groups.length===7&&cards.length===entries.length);
   check('unique guide destinations',new Set(cards.map(x=>x.page)).size===cards.length);
@@ -57,7 +59,7 @@ system.runTimeout(async()=>{
   }));
   check('25 illustrated mobs',cards.filter(r=>guide(r.page).rows[0].icon.includes('bitacora/motion_')).length===25);
   const recipes=cards.filter(r=>guide(r.page).recipe);
-  check('20 recipe entries and four intermediate mixes',recipes.length===20,recipes.map(r=>r.text));
+  check('22 recipe entries and four intermediate mixes',recipes.length===22,recipes.map(r=>r.text));
   check('player events and sports',['warland_venue:agenda','warland:soccer_boot','warland:frisbee','warland_meteor:light_ingot'].every(id=>{
    const row=cards.find(r=>r.page.endsWith('/'+id));
    return guide(row.page.replace('preview','open')).title===row.text;
@@ -198,6 +200,11 @@ system.runTimeout(async()=>{
   check('protected Past air use opens exactly one menu',shown.length===pastBefore+1,{forms:shown.length-pastBefore});
   check('Past cancellation is preserved',canceledMenuUse);
   check('protected use does not consume item',inv.getItem(0)?.typeId==='warland:administracion'&&inv.getItem(0)?.amount===1);
+  const stairs=journalBlocks.flatMap((v,i)=>{
+   const name=v.source?.key||v.id||'',m=/stair_(north|south|east|west)/.exec(name);if(!m)return [];
+   const perm=journalStair(i);return [{name,type:perm.type.id,facing:perm.getState('weirdo_direction'),want:({north:3,south:2,east:0,west:1})[m[1]],up:perm.getState('upside_down_bit')}]
+  });
+  check('all staircase variants use native, upright stair blocks',stairs.length>=24&&stairs.every(s=>s.type.endsWith('_stairs')&&s.facing===s.want&&!s.up),stairs);
   const at=lobbyConfig.spawn;
   const arrived=()=>p.dimension.id==='minecraft:overworld'&&Math.hypot(p.location.x-at.x,p.location.y-at.y,p.location.z-at.z)<0.8;
   const originalResponse=ActionFormData.prototype.show;
@@ -233,6 +240,10 @@ system.runTimeout(async()=>{
     let blocked=false;
     try{visitLobby(p)}catch(error){blocked=String(error).includes('grieta')}
     await wait(10);check('no lobby shortcut from the End',blocked&&p.dimension.id==='minecraft:the_end',p.dimension.id);
+    p.setGameMode(GameMode.Creative);p.addEffect('slow_falling',300,{amplifier:0,showParticles:false});
+    dest.runCommand('setblock 8 52 8 stone');p.teleport({x:8.5,y:53,z:8.5});
+    await wait(24);visitLobby(p,target=>target.id===p.id);await wait(215);
+    check('privileged return from End',arrived(),p.location);
    }else{await bookTrip(id);dest.runCommand('tickingarea remove wl_menu_nether');}
   }
   p.teleport({x:11000.5,y:100,z:11000.5},{dimension:d});p.setGameMode(GameMode.Survival);await wait(12);

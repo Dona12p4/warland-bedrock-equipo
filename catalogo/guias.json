@@ -98,7 +98,7 @@
         {
           "title": "Agenda y descubrimientos",
           "items": [
-            "Combina un libro y papel o escribe /warland:agenda. Pasa las páginas para consultar los cuatro eventos. Si falta una fecha, espera a que se programe.",
+            "Combina un libro y papel o escribe /warland:agenda. Pasa las páginas para consultar los cuatro eventos. Si falta una fecha, espera a que se programe. La estrella marca el rumbo desde 24 bloques. Mírala para leer la distancia. Desaparece a menos de 16 bloques.",
             "Combina un libro y una pluma. Mira a un coloso en acción a menos de 40 bloques, sin obstáculos. Al registrar su conducta también se revela su ficha en Criaturas."
           ]
         },
@@ -108,6 +108,14 @@
             "Busca la zona del impacto en el mundo normal. Cuando se abra el núcleo, pica las vetas lilas con diamante o netherita. Cada núcleo entrega un fragmento.",
             "Visita el campamento con el equipo en el inventario. Cada trabajo cuesta además 2 polvos de blaze. Tienes dos trabajos por visita. Consulta Forja astral.",
             "Sigue la Agenda. Hay cinco encuentros en sabana, desierto, playa, picos escarpados y selva. Lleva el Bestiario para consultar tus notas."
+          ]
+        },
+        {
+          "title": "Encuentros con los cinco colosos",
+          "items": [
+            "Activa la guía de colosos y sigue el haz hasta reconocer la criatura. Al acercarte, el indicador se apaga para dejarte ver el terreno.",
+            "Observa las señales de frenesí y ruptura en el combate. El Bestiario guarda tus notas y las láminas de maestría que desbloquees.",
+            "Usa /warland:venue_vista o agáchate al usar la Agenda para ajustar las cinemáticas, la guía, las partículas y el sonido. Con /warland:venue_camara sales de tu propia toma. En Administración puedes probar las estelas altas de la lluvia de meteoritos."
           ]
         },
         {
@@ -474,10 +482,20 @@
         "puente",
         "arrodillado",
         "Sigue la luz",
-        "Busca la luz"
+        "Busca la luz",
+        "brillo",
+        "audio ambiental",
+        "Antes de empezar"
       ],
-      "status": "Recorrido de la versión 0.8.81. Falta comprobar la vista en un celular físico.",
+      "status": "Recorrido previo y recintos del Taller preparados en 0.8.100. Pendiente de revisión visual en el cliente.",
       "sections": [
+        {
+          "title": "Antes de empezar",
+          "items": [
+            "Esperas en modo espectador en El Pasado mientras se carga el terreno. Pulsa Empezar. La pantalla seguirá negra hasta que termine el fundido de la música y esté lista la primera toma. Durante los cuatro segundos en negro recorres las tomas en espectador. Si tocas el agua al caminar, vuelves a la orilla y aparece «[!] No toques el agua». Si pulsas Ajustar primero o cierras el aviso, abre Pausa > Ajustes. El aviso volverá solo.",
+            "En Video, sube el brillo al 100 % y deja visible el HUD. En Audio, activa Audio ambiental, Efectos de sonido, Clima y Jugadores. Se recomiendan audífonos a un volumen cómodo. La introducción incluye destellos y truenos."
+          ]
+        },
         {
           "title": "Repetir la llegada o recuperar la vista",
           "items": [
@@ -985,8 +1003,8 @@
     },
     {
       "id": "particulas-biomas",
-      "match": "Particulas ambientales por bioma",
-      "name": "Particulas ambientales por bioma",
+      "match": "Paisajes del mundo normal y partículas ambientales",
+      "name": "Paisajes del mundo normal y partículas ambientales",
       "topics": [
         "biomas"
       ],
@@ -998,10 +1016,29 @@
         "hojas",
         "luciérnagas",
         "auroras",
+        "paisajes",
+        "oasis",
+        "cerezos",
+        "manglares",
+        "palmeras",
+        "amatista",
+        "zafiros",
+        "musgo",
+        "otoño",
+        "caverna pálida",
         "optimización"
       ],
-      "status": "Instalado con paridad en el complemento completo 0.7.3; revisión visual del cliente y FPS Android pendientes",
+      "status": "Paisajes integrados en el complemento 0.8.92. Revisión visual y FPS de Android pendientes.",
       "sections": [
+        {
+          "title": "Diez paisajes en terreno nuevo",
+          "items": [
+            "Busca los bosques de amatista y zafiros por el tono de sus hojas. En los bosques de otoño y las orillas de los cerezos encontrarás claros, flores y copas densas.",
+            "El oasis del desierto tiene palmeras y pequeños manantiales. También hay palmeras en la costa tropical y la playa. Busca barro y árboles altos en la selva de manglares.",
+            "Explora la caverna pálida para encontrar calcita y toba. Sumérgete en el océano de musgo para ver su fondo verde.",
+            "La generación se limita al mundo normal y conserva la fauna existente. Los operadores pueden buscar un bioma con /locate biome warland:bosque_amatista."
+          ]
+        },
         {
           "title": "Ambiente",
           "items": [
@@ -1188,7 +1225,7 @@
         {
           "title": "Cómo encontrarlo",
           "items": [
-            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador."
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
           ]
         },
         {
@@ -1212,7 +1249,7 @@
         {
           "title": "Cómo encontrarlo",
           "items": [
-            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador."
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
           ]
         },
         {
@@ -1236,7 +1273,7 @@
         {
           "title": "Cómo encontrarlo",
           "items": [
-            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador."
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
           ]
         },
         {
@@ -1260,7 +1297,7 @@
         {
           "title": "Cómo encontrarlo",
           "items": [
-            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador."
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
           ]
         },
         {
@@ -1284,7 +1321,7 @@
         {
           "title": "Cómo encontrarlo",
           "items": [
-            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador."
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
           ]
         },
         {

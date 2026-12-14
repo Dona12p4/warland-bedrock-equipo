@@ -3,7 +3,7 @@ import { VOID_RIFT_CONFIG } from './RiftLayout.js';
 import { COLOSSI } from '../config/Colossi.js';
 import { coastalBiome } from './CoastalCrab.js';
 import { creatures } from './Colossi.js';
-export const speciesLabels = { biome: 'Según el bioma', gorilla: creatures.gorilla.name, golden_owl: creatures.golden_owl.name, coastal_crab: creatures.coastal_crab.name, geode_colossus: creatures.geode_colossus.name, astral_centipede: creatures.astral_centipede.name };
+export const speciesLabels = { biome: 'Hábitat aleatorio', gorilla: creatures.gorilla.name, golden_owl: creatures.golden_owl.name, coastal_crab: creatures.coastal_crab.name, geode_colossus: creatures.geode_colossus.name, astral_centipede: creatures.astral_centipede.name };
 export function migrateSchedule(s, now) {
     if ('nextRift' in s)
         return s;
@@ -17,9 +17,12 @@ export function eligibleSpecies(biome, choice) {
         return 'golden_owl';
     if ((choice === 'biome' || choice === 'coastal_crab') && coastalBiome(biome))
         return 'coastal_crab';
-    for (const kind of ['geode_colossus', 'astral_centipede', 'gorilla'])
-        if ((choice === 'biome' || choice === kind) && creatures[kind].biome === biome)
-            return kind;
+    if ((choice === 'biome' || choice === 'gorilla') && /^minecraft:(?:bamboo_)?jungle(?:_edge|_hills)?(?:_mutated)?$/.test(biome))
+        return 'gorilla';
+    if ((choice === 'biome' || choice === 'geode_colossus') && /^minecraft:savanna(?:_plateau)?(?:_mutated)?$/.test(biome))
+        return 'geode_colossus';
+    if ((choice === 'biome' || choice === 'astral_centipede') && /^minecraft:desert(?:_hills|_mutated)?$/.test(biome))
+        return 'astral_centipede';
 }
 export const initialSchedule = (now) => migrateSchedule({ schema: 1, visits: true, smithAuto: false, smithMode: 'hours', smithHours: 48, smithMeteors: 3, smithMinutes: 35, meteorAuto: false, meteorHours: 168, nextSmith: now + 48 * 3600000, nextMeteor: now + 168 * 3600000, completed: 0, seen: [] }, now);
 export function assertStoredSchedule(v) {

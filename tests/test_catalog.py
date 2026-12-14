@@ -99,6 +99,13 @@ class CatalogTests(unittest.TestCase):
         self.assertLess(len(data), 5_000_000)
         self.assertEqual(self.actual['fingerprint'], catalog.build(ROOT)['fingerprint'])
         generated = json.loads(data.decode().split('=', 1)[1].rstrip(';\n'))
+        indexed = {(e['category'],e['id'],e.get('path')):e for e in self.actual['entries']}
+        for e in generated['entries']:
+            if 'detailKey' not in e: continue
+            self.assertNotIn('details',e)
+            chunk = (ROOT/'catalogo/models'/('detail-'+e['detailKey']+'.js')).read_text(encoding='utf-8')
+            content = json.loads(chunk.split('"]=',1)[1].rstrip(';'))
+            self.assertEqual(content,indexed[e['category'],e['id'],e.get('path')]['details'])
         for model in generated['models'].values():
             self.assertTrue((ROOT/'catalogo'/model['asset']).is_file())
             self.assertNotIn('geometry', model)
@@ -141,6 +148,9 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(report['coverage'], self.actual['coverage'])
             self.assertFalse((site/'stale.txt').exists())
             self.assertFalse((site/'catalogo/models/stale.js').exists())
+            generated = json.loads((site/'catalogo/data.js').read_text(encoding='utf-8').split('=',1)[1].rstrip(';\n'))
+            chunks = {'detail-'+e['detailKey']+'.js' for e in generated['entries'] if 'detailKey' in e}
+            self.assertEqual(chunks,{p.name for p in (site/'catalogo/models').glob('detail-*.js')})
             self.assertEqual({p.name for p in site.iterdir()}, {'packs','catalogo','docs','index.html','.nojekyll'})
             self.assertEqual({catalog.rel(p,site) for p in (site/'packs').rglob('*') if p.is_file()}, {f['path'] for f in self.actual['files'] if not f.get('externalSource')})
 

@@ -112,6 +112,12 @@
     },
     "wl_claridad_umbral": {
       "textures": "textures/items/claridad_ii"
+    },
+    "wl_resina_lucida": {
+      "textures": "textures/items/resina_lucida"
+    },
+    "wl_fulgor_crudo": {
+      "textures": "textures/items/fulgor_crudo"
     }
   }
 }

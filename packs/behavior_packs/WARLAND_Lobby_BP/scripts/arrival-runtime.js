@@ -69,7 +69,7 @@ function emit(s,name,at=s.at){
 // Bedrock takes several seconds to fade an existing storm. Pre-clear on
 // the way to the exit, then cover direct transfers/arrival previews too.
 export function clearArrivalSky(d){
- try{d.setWeather(WeatherType.Clear,1200)}
+ try{d.setWeather(WeatherType.Clear,6000)}
  catch(e){audit('weather_clear_error',null,{error:String(e)})}
 }
 export function startArrival(p,reason='preview',variant=selectedArrivalVariant()){

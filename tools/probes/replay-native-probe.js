@@ -67,7 +67,7 @@ system.runTimeout(async()=>{
   b.teleport({x:8.5,y:53,z:8.5},{dimension:end});
   await until(()=>sound(b),320);
   check('guest can join while host listens',sound(a)===initial&&sound(b)!==other);
-  const route=['Administración','El Pasado y llegadas','Reiniciar ciclo',b.name];
+  const route=['Administración','Dimensiones','El Pasado y llegadas','Reiniciar ciclo',b.name];
   answers=[...route,'Cancelar'];
   performAction('menu',a);await wait(22);
   check('cancel keeps both in Umbral',!answers.length&&!pastDebug().film&&b.getDynamicProperty(FIRST_JOURNEY)==='complete'&&sound(b),trace.slice());

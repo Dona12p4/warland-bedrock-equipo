@@ -18,10 +18,26 @@ system.runTimeout(async()=>{
   p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);
   await wait(45);
   const read=(path,admin=false)=>journal({teams:[],w3:{},records:new Map()},p,{id:p.id},{},path,admin,{});
+  for(const path of ['library/preview/1','library/preview/2/section-armor','library/preview/5']){
+   const all=read(path,true),names=[];
+   let max=0,pages=0;
+   for(let at=0;at<20;at++){
+    const page=paginate(all,at);
+    const now=page.rows.filter(r=>!r.offset&&r.text!=='Volver');
+    max=Math.max(now.length,max);pages++;
+    names.push(...now.map(r=>r.page));
+    if(!page.rows.some(r=>r.offset===1))break;
+   }
+   check('bounded lists '+path,max<=8&&names.join('|')===all.rows.slice(0,-1).map(r=>r.page).join('|'),{pages,max,count:names.length});
+  }
   const categories=read('library/preview/2',true).rows.slice(0,-1);
   const lists=categories.map(c=>read(c.page,true).rows.slice(0,-1));
-  check('six categories for items',categories.length===6&&lists[0].length===9&&lists[1].length===7,categories.map(c=>c.text));
-  check('all 36 canonical item links',new Set(lists.flat().map(row=>row.page)).size===36&&lists.flat().every(r=>r.guideJump&&read(r.page,true).title===r.text));
+  check('six categories for items',categories.length===6&&lists[0].length===33&&lists[1].length===7,categories.map(c=>c.text));
+  check('all 64 canonical item links',new Set(lists.flat().map(row=>row.page)).size===64&&lists.flat().every(r=>r.guideJump&&read(r.page,true).title===r.text));
+  for(const row of [...lists[0],...lists[1]].filter(r=>!r.page.endsWith(':peto_del_osario')&&!r.page.endsWith(':espada_espectral_prueba'))){
+   const card=read(row.page,true),plan=card.visual&&read(card.visual.page,true);
+   check('smith '+row.text,card.visual?.cells?.length===10&&plan?.recipe&&plan.rows.some(r=>r.slot==='station'&&r.empty)&&plan.rows.some(r=>r.slot==='out'&&r.text===row.text));
+  }
   const bag=p.getComponent('minecraft:inventory').container;
   p.setGameMode(GameMode.Creative);
   for(const row of lists[1]){
@@ -37,7 +53,11 @@ system.runTimeout(async()=>{
    const card=read('library/preview/'+r.chapter+'/'+r.id+'/info',true);
    const links=card.rows.slice(1);
    const actual=paginate(card).rows.slice(1);
-   check(r.id,!r.id.startsWith('minecraft:')&&actual.every(row=>row.empty?!row.page:row.guideJump&&row.token.endsWith('§l§r'+row.text)&&!row.page.includes('/minecraft:'))&&card.title===r.title&&card.guide&&card.rows[0].guideBack&&links.every(row=>row.guideJump&&actual.some(x=>x.page===row.page)&&read(row.page,true).title===row.text));
+   if(card.visual){
+    const slots=actual.filter(row=>row.slot);
+    check('embedded '+r.id,slots.length===card.visual.cells.length&&slots.every(row=>row.icon&&row.text==='wl:'+row.slot)&&!actual.some(row=>row.text==='Ver receta'||row.text==='Ver origen'));
+   }
+   check(r.id,!r.id.startsWith('minecraft:')&&actual.every(row=>row.empty?!row.page:row.guideJump&&(row.slot?row.text==='wl:'+row.slot&&!!row.icon:row.token.endsWith('§l§r'+row.text))&&!row.page.includes('/minecraft:'))&&card.title===r.title&&card.guide&&card.rows[0].guideBack&&links.every(row=>row.guideJump&&actual.some(x=>x.page===row.page)&&read(row.page,true).title===row.text));
    count+=links.length;
    if(checks.length%10===0)await wait(1);
   }
@@ -65,9 +85,9 @@ system.runTimeout(async()=>{
    clicked+=targets.length;
    if(clicked%9<3)await wait(1);
   }
-  check('24 recipes and ingredients',recipes===24&&clicked===49,clicked);
+  check('26 recipes and ingredients',recipes===26&&clicked===57,clicked);
   const trace=[],buttons=new WeakMap(),titles=new WeakMap();
-  const choices=['Guía','Forja astral','Fragmento astral','núcleos del meteorito','Volver','lingote de Luz','input','g0','back','back','back','lingote de Oscuridad','input','g0','back','back','back','Volver'];
+  const choices=['Guía','Forja astral','Fragmento astral','núcleos del meteorito','Volver','lingote de Luz','wl:input','wl:g0','Volver','Volver','Volver','lingote de Oscuridad','wl:input','wl:g0','Volver','Volver','Volver','Volver'];
   proto.title=function(t){titles.set(this,t);return title.call(this,t)};
   proto.button=function(...args){if(!buttons.has(this))buttons.set(this,[]);buttons.get(this).push(args[0].replace(/§./g,''));return button.apply(this,args)};
   proto.show=async function(){
@@ -78,7 +98,7 @@ system.runTimeout(async()=>{
   p.runCommand('warland:menu');await wait(54);
   check('command form sequence',trace.length===choices.length+1&&trace.slice(0,-1).every(a=>a[2]>=0),trace);
   check('guide in one tap',trace[1][0]==='WL > Guía'&&trace[1][1]==='Forja astral',trace);
-  check('native back stack',trace[4][0]==='WL ~ Núcleo del meteorito'&&trace[6][0]==='WL % Lingote de Luz'&&trace[7][0]==='WL % Mezcla de Luz'&&trace[8][0]==='WL % Fragmento astral'&&trace[9][0]===trace[7][0]&&trace[10][0]===trace[6][0]&&trace[12][0]==='WL % Lingote de Oscuridad'&&trace[14][0]==='WL % Fragmento astral'&&trace.at(-1)[0]==='WL > Forja astral',trace);
+  check('native back stack',trace[4][0]==='WL ~ Núcleo del meteorito'&&trace[6][0]==='WL ^ Lingote de Luz'&&trace[7][0]==='WL ^ Mezcla de Luz'&&trace[8][0]==='WL ^ Fragmento astral'&&trace[9][0]===trace[7][0]&&trace[10][0]===trace[6][0]&&trace[12][0]==='WL ^ Lingote de Oscuridad'&&trace[14][0]==='WL ^ Fragmento astral'&&trace.at(-1)[0]==='WL > Forja astral',trace);
   console.warn('[MENU_RESULT] '+JSON.stringify({passed:true,checks,links:count,visualVerified:false}));
  }catch(e){console.warn('[MENU_RESULT] '+JSON.stringify({passed:false,error:String(e),stack:e.stack,checks,visualVerified:false}))}
  finally{world.setDynamicProperty(all,previous);Object.assign(proto,{title,button,show});try{p?.disconnect();d.runCommand('tickingarea remove guide_probe')}catch{}}

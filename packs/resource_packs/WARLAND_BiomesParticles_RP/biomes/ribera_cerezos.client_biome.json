@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:ribera_cerezos"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#D88BA8"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#86AE59"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#628BD2"
+      }
+    }
+  }
+}

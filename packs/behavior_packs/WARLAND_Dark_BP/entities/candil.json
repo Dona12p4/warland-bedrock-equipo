@@ -52,14 +52,7 @@
         "can_path_over_water": false,
         "avoid_water": true
       },
-      "minecraft:jump.static": {},
-      "minecraft:behavior.random_stroll": {
-        "priority": 6,
-        "speed_multiplier": 0.52,
-        "xz_dist": 4,
-        "y_dist": 1,
-        "interval": 70
-      }
+      "minecraft:jump.static": {}
     }
   }
 }

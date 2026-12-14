@@ -10,6 +10,21 @@
           ],
           "transitions": [
             {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
               "marcha": "q.property('warland_venue:coast_pose') == 1"
             },
             {
@@ -43,6 +58,21 @@
             "marcha"
           ],
           "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
             {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
@@ -78,6 +108,21 @@
           ],
           "transitions": [
             {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
             {
@@ -111,6 +156,21 @@
             "nado"
           ],
           "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
             {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
@@ -146,6 +206,21 @@
           ],
           "transitions": [
             {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
             {
@@ -179,6 +254,21 @@
             "barrido"
           ],
           "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
             {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
@@ -214,6 +304,21 @@
           ],
           "transitions": [
             {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
             {
@@ -247,6 +352,21 @@
             "muda"
           ],
           "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
             {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
@@ -282,6 +402,21 @@
           ],
           "transitions": [
             {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
             {
@@ -316,6 +451,21 @@
           ],
           "transitions": [
             {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
               "reposo": "q.property('warland_venue:coast_pose') == 0"
             },
             {
@@ -343,6 +493,260 @@
               "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
             }
           ]
+        },
+        "duel_rage": {
+          "animations": [
+            "duel_rage"
+          ],
+          "transitions": [
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "marcha": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 1)"
+            },
+            {
+              "roquedo": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 2)"
+            },
+            {
+              "nado": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 3)"
+            },
+            {
+              "garfio": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 4)"
+            },
+            {
+              "barrido": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 5)"
+            },
+            {
+              "desembarco": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 6)"
+            },
+            {
+              "muda": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 7)"
+            },
+            {
+              "carga_de_costado": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 8)"
+            },
+            {
+              "chorro_de_salmuera": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 9)"
+            },
+            {
+              "reposo": "v.wl_act != 1 && (q.property('warland_venue:coast_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.16,
+          "on_entry": [
+            "v.duel_start = q.life_time;"
+          ]
+        },
+        "duel_special": {
+          "animations": [
+            "duel_special"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "marcha": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 1)"
+            },
+            {
+              "roquedo": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 2)"
+            },
+            {
+              "nado": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 3)"
+            },
+            {
+              "garfio": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 4)"
+            },
+            {
+              "barrido": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 5)"
+            },
+            {
+              "desembarco": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 6)"
+            },
+            {
+              "muda": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 7)"
+            },
+            {
+              "carga_de_costado": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 8)"
+            },
+            {
+              "chorro_de_salmuera": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 9)"
+            },
+            {
+              "reposo": "v.wl_act != 3 && (q.property('warland_venue:coast_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "duel_warn": {
+          "animations": [
+            "duel_warn"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "marcha": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 1)"
+            },
+            {
+              "roquedo": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 2)"
+            },
+            {
+              "nado": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 3)"
+            },
+            {
+              "garfio": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 4)"
+            },
+            {
+              "barrido": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 5)"
+            },
+            {
+              "desembarco": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 6)"
+            },
+            {
+              "muda": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 7)"
+            },
+            {
+              "carga_de_costado": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 8)"
+            },
+            {
+              "chorro_de_salmuera": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 9)"
+            },
+            {
+              "reposo": "v.wl_act != 8 && (q.property('warland_venue:coast_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "duel_break": {
+          "animations": [
+            "duel_break"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "marcha": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 1)"
+            },
+            {
+              "roquedo": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 2)"
+            },
+            {
+              "nado": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 3)"
+            },
+            {
+              "garfio": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 4)"
+            },
+            {
+              "barrido": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 5)"
+            },
+            {
+              "desembarco": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 6)"
+            },
+            {
+              "muda": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 7)"
+            },
+            {
+              "carga_de_costado": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 8)"
+            },
+            {
+              "chorro_de_salmuera": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 9)"
+            },
+            {
+              "reposo": "v.wl_act != 16 && (q.property('warland_venue:coast_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "duel_tension": {
+          "animations": [
+            "reposo",
+            "duel_tension"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "marcha": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 1)"
+            },
+            {
+              "roquedo": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 2)"
+            },
+            {
+              "nado": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 3)"
+            },
+            {
+              "garfio": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 4)"
+            },
+            {
+              "barrido": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 5)"
+            },
+            {
+              "desembarco": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 6)"
+            },
+            {
+              "muda": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 7)"
+            },
+            {
+              "carga_de_costado": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 8)"
+            },
+            {
+              "chorro_de_salmuera": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 9)"
+            },
+            {
+              "reposo": "v.wl_act != 6 && (q.property('warland_venue:coast_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.05
         }
       }
     }

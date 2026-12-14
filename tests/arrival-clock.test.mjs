@@ -24,7 +24,7 @@ for(const parity of [0,1])for(const variant of ['reverse','drama']){
   MolangVariableMap:class{setFloat(){}},console:{warn(){}}});
  vm.runInContext(source,c);const start=vm.runInContext('startArrival',c),debug=vm.runInContext('arrivalDebug',c);
  assert(start(p,'preview',variant));const begin=parity+audio.ARRIVAL_AUDIO[variant].intro;
- assert.deepEqual(skies,[['Clear',1200]]);
+ assert.deepEqual(skies,[['Clear',6000]]);
  for(let tick=parity+1;tick<=begin+64;tick++){system.currentTick=tick;if(tick%2===0)loops.forEach(fn=>fn());}
  assert(debug().active[0].spiralBursts>=5,`${variant} parity ${parity}: sparks cannot depend on global tick alignment`);
  assert(camera.length>=30,`${variant} parity ${parity}: camera must keep moving`);

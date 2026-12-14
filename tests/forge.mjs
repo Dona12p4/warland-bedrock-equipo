@@ -70,25 +70,25 @@ const cv=createCaverns(options),rot=new Set();
 assert(!cv.plan(0,0));
 const oldTerrain=createCaverns({...options,recorded:(x,z)=>x%3===0&&z%3===0});
 let sites=0;
-for(let gx=-90;gx<90;gx++){
- const gz=-9,X=gx*3,Z=gz*3;assert(!oldTerrain.plan(gx,gz));
+for(let gx=-102;gx<=102;gx++){
+ const gz=-9,X=gx*9,Z=gz*9;assert(!oldTerrain.plan(gx,gz));
  const s=cv.admit(X,Z);if(!s)continue;
  const reload=createCaverns({...options,recorded:()=>true});
- assert.deepEqual(s,reload.saved(X+2,Z+2));rot.add(s.r);sites++;
+ assert.deepEqual(s,reload.saved(X+8,Z+8));rot.add(s.r);sites++;
  const walk=new Map(),mineral=[];
  blocks.clear();
  const where=(x,z)=>[x,z].join(':');
- for(let i=2;i>=0;i--)for(let j=2;j>=0;j--){
+ for(let i=8;i>=0;i--)for(let j=8;j>=0;j--){
   const x=X+i,z=Z+j;
   mineral.push(...reload.pockets(x,z));
   for(const _ of reload.draw(s,x,z,(px,lo,pz,hi,id)=>{
    assert.equal(Math.floor(px/16),x);assert.equal(Math.floor(pz/16),z);
-   assert(!ORES.includes(id));assert(lo>=23);
+   assert(!ORES.includes(id));assert(lo>=6);
    for(let y=lo;y<=hi;y++)blocks.set(key({x:px,y,z:pz}),id);
   })){}
  }
- assert.equal(mineral.length,6);
- for(let u=0;u<48;u++)for(let v=0;v<48;v++){
+ assert.equal(mineral.length,s.kind==='opal'?6:0);
+ for(let u=0;u<144;u++)for(let v=0;v<144;v++){
   const {x,z}=localToWorld(s,u,v);assert.deepEqual(worldToLocal(s,x,z),[u,v]);
   const a=cv.column(s,x,z);if(!a)continue;
   if([1,2,3].every(h=>read({x,y:a.floor+h,z})===air))walk.set(where(x,z),a.floor);
@@ -105,8 +105,8 @@ for(let gx=-90;gx<90;gx++){
  for(const p of mineral){assert.equal(cv.column(s,p.x,p.z).kind,'opal');assert(seen.has(where(p.x,p.z)));}
  const vault=engine(DARK,{...terrain,silent:()=>false,pockets:reload.pockets});
  for(day of [7,8,7,8]){
-  for(let i=0;i<3;i++)for(let j=0;j<3;j++)call(vault,X+i,Z+j);
-  assert.equal([...blocks.values()].filter(v=>ORES.includes(v)).length,day>=8?6:0);
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++)call(vault,X+i,Z+j);
+  assert.equal([...blocks.values()].filter(v=>ORES.includes(v)).length,day>=8&&s.kind==='opal'?6:0);
  }
 }
 assert(sites>60);assert.equal(rot.size,4);

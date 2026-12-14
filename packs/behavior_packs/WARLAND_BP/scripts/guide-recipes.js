@@ -50,6 +50,12 @@ export const guideRecipes={
   "warland:opalo_corona",
   "minecraft:gold_ingot"
  ],
+ "warland:umbral_fulgurita": [
+  "warland:fulgor_crudo"
+ ],
+ "warland:umbral_resina": [
+  "warland:resina_lucida"
+ ],
  "warland:vision_umbral": [
   "minecraft:copper_ingot",
   "minecraft:amethyst_shard",
@@ -222,6 +228,28 @@ export const guidePatterns={
    "warland:opalo_corona",
    "minecraft:gold_ingot",
    "minecraft:gold_ingot"
+  ]
+ ],
+ "warland:umbral_fulgurita": [
+  "grid",
+  [
+   "warland:fulgor_crudo",
+   "warland:fulgor_crudo",
+   null,
+   "warland:fulgor_crudo",
+   "warland:fulgor_crudo",
+   null
+  ]
+ ],
+ "warland:umbral_resina": [
+  "grid",
+  [
+   "warland:resina_lucida",
+   "warland:resina_lucida",
+   null,
+   "warland:resina_lucida",
+   "warland:resina_lucida",
+   null
   ]
  ],
  "warland:vision_umbral": [

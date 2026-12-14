@@ -1,19 +1,22 @@
 import {eventNotice} from './EventNotice.js';
+import { actionBar } from './ActionBar.js';
 import { isProtectedTerrainBlock } from '../events/meteor/TerrainPlan.js';
 import { checkPreviewPlayer, confirmPlacement, coords, outline } from './PlacementPreview.js';
 import { riftTrialMenu } from './RiftTrialMenu.js';
 import { registerTrialBooks } from './RiftBookTrial.js';
 import { retireLegacyTrialChests } from './RiftTrialChestRetirement.js';
 import { RIFT_EXPLORATION_CHESTS, RIFT_SEAL_SWITCH, RIFT_SEAL_DOOR, RIFT_HERALD_GATE_Z } from '../config/RiftFootprint.js';
-import { bindRiftActivity } from '../core/RiftActivity.js';
+import { bindRiftActivity, bindRiftSneak } from '../core/RiftActivity.js';
 import { world, system, Player, BlockTypes, BlockVolume, StructureSaveMode, Direction, GameMode, EasingType } from '@minecraft/server';
 import { ActionFormData } from '@minecraft/server-ui';
 import { requireVenueOperator } from './Permissions.js';
 import { showForm } from './Forms.js';
 import { writeConfirmed } from '../core/Persistence.js';
-import { VOID_RIFT_CONFIG as C, offset, contains, chamberBounds, surfaceBounds, landing, floorCenter, candidates, surveyRiftSurface, findRiftExit } from '../core/RiftLayout.js';
+import { journalTime } from '../core/JournalPages.js';
+import { recordVenueEventStart } from './RecentVenueEvents.js';
+import { onRiftReturnPad, withinRepairRadius, VOID_RIFT_CONFIG as C, offset, contains, chamberBounds, surfaceBounds, landing, floorCenter, candidates, surveyRiftSurface, findRiftExit } from '../core/RiftLayout.js';
 import { createRiftWave, enterRiftWave, startRiftWave, tickRiftWave, clearRiftWave, registerRiftWave, recordHeraldDeath, RIFT_WAVE } from './RiftWave.js';
-import { hasOwnedCamera } from './Presentation.js';
+import { cameraLease, claimVenueCamera, followsCamera, releaseVenueCamera, showCameraExitHint } from './VenueCamera.js';
 import { HERALD_ENTRANCE as entrance } from '../config/HeraldEntrance.js';
 import { giveKineticTestBoots } from './KineticLeap.js';
 import { qualifies, registerRiftParticipation } from './RiftParticipation.js';
@@ -27,19 +30,20 @@ const backup = (r, part) => 'warland_venue:backup_' + r.id + '_' + part;
 const say = (message) => eventNotice('[Grieta] ' + message);
 const pause = () => new Promise(res => system.run(res));
 function save(r) { writeConfirmed(world, C.journal, JSON.stringify(r)); }
-export function riftJournalStatus() {
+export function riftJournalStatus(now = Date.now()) {
     if (fault)
         return 'Estado no disponible.';
     if (active?.phase === 'open')
-        return 'Fisura abierta.';
+        return 'Fisura abierta. Cierre en ' + journalTime(active.ends, now) + '.';
     if (active?.phase === 'reward')
-        return 'Reparto de botín.';
+        return 'Reparto de botín. Regreso en ' + journalTime(active.ends, now) + '.';
     if (active)
         return active.phase === 'building' || active.phase === 'saving' ? 'Apertura en curso.' : 'Fisura cerrándose.';
     if (working)
         return 'Buscando una parcela.';
 }
 export const riftBusy = () => working || !!active || fault;
+export const riftForStar = () => fault ? undefined : active;
 const inside = (p) => !!active && contains(p, chamberBounds(active.s));
 function protectedBlock(b) { return inWorld(b.dimension.id) && !!active && (inside(b.location) || contains(b.location, surfaceBounds(active.s, active.band))); }
 export function riftBlocksCombat(target, source) {
@@ -170,36 +174,37 @@ function present(effect) {
         }
     }
 }
-const entranceCamera = 'warland_venue:herald_camera';
-const diveCamera = 'warland_venue:chitin_dive_camera';
 function releaseEntrance(p) {
-    if (!p.isValid || p.getDynamicProperty(entranceCamera) === undefined)
+    if (!p.isValid)
         return;
-    if (!hasOwnedCamera(p) && !p.getDynamicProperty(diveCamera))
-        p.camera.clear();
-    p.setDynamicProperty(entranceCamera, undefined);
+    const lease = cameraLease(p);
+    if (lease?.source === 'herald')
+        releaseVenueCamera(p, lease);
 }
 function showEntrance(p, r) {
-    if (hasOwnedCamera(p) || p.getDynamicProperty(diveCamera))
+    const lease = claimVenueCamera(p, 'herald', r.id, Date.now() + entrance.end * 50);
+    if (!lease)
         return;
     const c = floorCenter(r.s), z = RIFT_HERALD_GATE_Z;
-    const owns = () => p.isValid && active === r && r.phase === 'open' && p.getDynamicProperty(entranceCamera) === r.id &&
-        !p.getDynamicProperty(diveCamera) && !hasOwnedCamera(p);
-    p.setDynamicProperty(entranceCamera, r.id);
     try {
         // Three-quarter angle keeps the tip visible against the stone face.
         p.camera.setCamera('minecraft:free', { location: offset(c, 2.4, 2.35, z + 5.8), facingLocation: offset(c, .15, 1.8, z + 1) });
-        system.runTimeout(() => {
-            if (owns())
-                present(() => p.camera.setCamera('minecraft:free', { location: offset(c, 2.8, 2.35, z + 7.4),
+        showCameraExitHint(p);
+        system.runTimeout(() => present(() => {
+            if (active === r && r.phase === 'open' && followsCamera(p, lease))
+                p.camera.setCamera('minecraft:free', { location: offset(c, 2.8, 2.35, z + 7.4),
                     facingLocation: offset(c, .5, 1.65, z + entrance.landingFromGate),
-                    easeOptions: { easeTime: (entrance.end - entrance.breach - 5) / 20, easeType: EasingType.InOutSine } }));
-        }, entrance.breach);
+                    easeOptions: { easeTime: (entrance.end - entrance.breach - 5) / 20, easeType: EasingType.InOutSine } });
+        }), entrance.breach);
+    }
+    catch (error) {
+        releaseVenueCamera(p, lease);
+        throw error;
     }
     finally {
         system.runTimeout(() => {
-            if (p.isValid && p.getDynamicProperty(entranceCamera) === r.id)
-                present(() => releaseEntrance(p));
+            if (p.isValid)
+                present(() => releaseVenueCamera(p, lease));
         }, entrance.end);
     }
 }
@@ -325,7 +330,7 @@ function finish(r) {
     }
     if (r.phase === 'closing') {
         for (const p of world.getAllPlayers())
-            if (p.getDynamicProperty(entranceCamera) === r.id)
+            if (cameraLease(p)?.value === r.id)
                 present(() => releaseEntrance(p));
         for (const p of d.getPlayers())
             if (inside(p.location) || contains(p.location, surfaceBounds(r.s, r.band), 1))
@@ -479,6 +484,7 @@ async function placeRift(p, mode, authorize, notifySearch, fixed) {
             build(r, site.columns);
             r.phase = 'open';
             save(r);
+            recordVenueEventStart('rift', r.id);
             say('Abierta en ' + [r.s.x, r.s.y, r.s.z].join(', ') + '. Baja al centro de la fisura para entrar.');
             return;
         }
@@ -722,6 +728,25 @@ export function registerVoidRift(isAvailable, isExcluded) {
     }));
     let ambienceStep = 0;
     const canLeavePad = new Set();
+    const usedPad = new WeakMap();
+    bindRiftSneak(p => {
+        if (usedPad.get(p) === system.currentTick)
+            return true;
+        const r = active;
+        if (!r || !visitOpen(r) || !inWorld(p.dimension.id) || !inside(p.location))
+            return false;
+        if (onRiftReturnPad(p.location, landing(r.s)))
+            return true;
+        const wave = r.wave;
+        if (r.phase !== 'open' || wave.phase !== 'defending' || !wave.coreId ||
+            (wave.repairSpent ?? 0) >= C.waves.repair.budgetHp)
+            return false;
+        const core = world.getEntity(wave.coreId);
+        if (!core?.isValid || !withinRepairRadius(p.location, core.location))
+            return false;
+        const hp = core.getComponent('minecraft:health')?.currentValue;
+        return hp !== undefined && hp > 0 && hp < RIFT_WAVE.maxHealth;
+    });
     world.afterEvents.playerLeave.subscribe(({ playerId }) => { forgetRiftChest(playerId); canLeavePad.delete(playerId); nextPortalPulse.delete(playerId); });
     system.runInterval(() => {
         const r = active;
@@ -746,11 +771,13 @@ export function registerVoidRift(isAvailable, isExcluded) {
                     if (!inside(at))
                         continue;
                 }
-                const onPad = Math.abs(at.x - g.x) < 1.5 && Math.abs(at.z - g.z) < 1.3 && Math.abs(at.y - g.y) < 1;
+                const onPad = onRiftReturnPad(at, g);
                 if (!onPad || !p.isSneaking)
                     canLeavePad.add(p.id);
-                else if (canLeavePad.delete(p.id))
+                else if (canLeavePad.delete(p.id)) {
+                    usedPad.set(p, system.currentTick);
                     returnPlayer(p, r);
+                }
             }
             const players = online.filter(p => inside(p.location) && p.getGameMode() !== GameMode.Spectator);
             present(() => ambience(r, online, ambienceStep++));
@@ -761,7 +788,7 @@ export function registerVoidRift(isAvailable, isExcluded) {
                     });
                 const remaining = Math.max(0, Math.ceil((r.ends - Date.now()) / 1000));
                 for (const p of players)
-                    present(() => p.onScreenDisplay.setActionBar('Cofre Astral Sellado · Regreso en ' + remaining + ' s'));
+                    present(() => actionBar(p, 'exit', 'Cofre Astral Sellado · Regreso en ' + remaining + ' s'));
                 return;
             }
             const before = JSON.stringify(r.wave);

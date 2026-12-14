@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "warland_meteor:radiante_cola",
+      "basic_render_parameters": {
+        "material": "particles_add",
+        "texture": "textures/particle/flash_impacto"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 14
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_shape_custom": {
+        "offset": [
+          "variable.wl_origin.x",
+          "variable.wl_origin.y",
+          "variable.wl_origin.z"
+        ],
+        "direction": [
+          "variable.wl_dir.x",
+          "variable.wl_dir.y",
+          "variable.wl_dir.z"
+        ]
+      },
+      "minecraft:particle_initial_speed": "variable.wl_speed * (0.99 - 0.34 * variable.particle_random_1)",
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "variable.wl_life"
+      },
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          0,
+          0
+        ],
+        "linear_drag_coefficient": 0
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.98 + 0.34*variable.particle_random_2",
+          "0.11 - 0.075*variable.particle_random_1"
+        ],
+        "facing_camera_mode": "direction_x",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            6,
+            6
+          ],
+          "uv_size": [
+            4,
+            4
+          ]
+        },
+        "direction": {
+          "mode": "derive_from_velocity",
+          "min_speed_threshold": 0.01
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": {
+          "gradient": {
+            "0.0": [
+              0.58,
+              0.91,
+              1,
+              0
+            ],
+            "0.12": [
+              0.5,
+              0.82,
+              1,
+              0.87
+            ],
+            "0.66": [
+              0.26,
+              0.53,
+              1,
+              0.69
+            ],
+            "1.0": [
+              0.24,
+              0.56,
+              1,
+              0
+            ]
+          },
+          "interpolant": "variable.particle_age / variable.particle_lifetime"
+        }
+      }
+    }
+  }
+}

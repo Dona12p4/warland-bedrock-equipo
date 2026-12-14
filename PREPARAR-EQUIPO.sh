@@ -9,7 +9,9 @@ elif [[ $# -gt 0 ]]; then printf 'Uso: bash PREPARAR-EQUIPO.sh [--solo-codigo]\n
 [[ $EUID -ne 0 ]] || { printf 'Ejecuta este archivo como usuario normal, sin sudo. Solo las dependencias pueden pedir tu contraseña.\n'; exit 1; }
 
 missing=()
-for tool in git gh python3; do command -v "$tool" >/dev/null 2>&1 || missing+=("$tool"); done
+required=(git gh python3)
+if ((code_only == 0)); then required+=(ffmpeg); fi
+for tool in "${required[@]}"; do command -v "$tool" >/dev/null 2>&1 || missing+=("$tool"); done
 if ((${#missing[@]})); then
   if command -v apt-get >/dev/null 2>&1 && command -v sudo >/dev/null 2>&1; then
     printf 'Se instalarán las herramientas que faltan: %s\n' "${missing[*]}"

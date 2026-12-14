@@ -17,10 +17,18 @@
         "recoger": "animation.warland.pescador.recoger",
         "ocultarse": "animation.warland.pescador.ocultarse",
         "emboscada": "animation.warland.pescador.emboscada",
-        "trampa": "animation.warland.pescador.trampa"
+        "trampa": "animation.warland.pescador.trampa",
+        "trepar": "animation.warland.pescador.trepar",
+        "rugido": "animation.warland.pescador.rugido",
+        "salto": "animation.warland.pescador.salto",
+        "agarre": "animation.warland.pescador.agarre",
+        "soltar": "animation.warland.pescador.soltar",
+        "correr": "animation.warland.pescador.correr",
+        "subir": "animation.warland.pescador.subir",
+        "sin_hilo": "animation.warland.pescador.sin_hilo"
       },
       "scripts": {
-        "scale": "1.55",
+        "scale": "query.property('warland:maniobra') >= 9 ? 1.0 : (query.property('warland:maniobra') == 8 ? 0.76 : (query.property('warland:maniobra') == 7 ? 1.08 : 1.55))",
         "animate": [
           {
             "reposo": "query.property('warland:maniobra') == 0"
@@ -36,6 +44,30 @@
           },
           {
             "trampa": "query.property('warland:maniobra') == 4"
+          },
+          {
+            "trepar": "query.property('warland:maniobra') == 5"
+          },
+          {
+            "rugido": "query.property('warland:maniobra') == 6"
+          },
+          {
+            "salto": "query.property('warland:maniobra') == 7"
+          },
+          {
+            "agarre": "query.property('warland:maniobra') == 8"
+          },
+          {
+            "soltar": "query.property('warland:maniobra') == 9"
+          },
+          {
+            "correr": "query.property('warland:maniobra') == 10"
+          },
+          {
+            "subir": "query.property('warland:maniobra') == 11"
+          },
+          {
+            "sin_hilo": "query.property('warland:maniobra') != 11"
           }
         ]
       },

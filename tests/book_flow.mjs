@@ -13,9 +13,9 @@ const p={name:'uno',getDynamicProperty:()=>pin,setDynamicProperty:(_,v)=>pin=v};
 const page=(key,adm=false)=>context.journal(ctx,p,r,acct,key,adm,{});
 const buttons=data=>Array.from(data.rows,r=>r.text);
 assert(!buttons(page('main')).includes('Todas'));
-assert.equal(page('main').rows[4].page,'library/open');
+assert.equal(page('main').rows[2].page,'library/open');
 assert.equal(page('guide').title,'Guía');
-assert.equal(page('library/open').rows.at(-1).page,'main');
+assert.equal(page('library/open').rows.at(-1).page,'profile');
 assert.deepEqual(buttons(page('library/open/0')),['Warcoins','Parcelas','Equipos','Tienda','Volver']);
 const pageIds=id=>Array.from(page('library/open/0/'+id).rows,x=>x.id);
 assert(pageIds('warcoins').includes('warland:cajero')&&!pageIds('warcoins').includes('guide:insurance'));
@@ -58,7 +58,7 @@ for(const group of [1,2,3]){
   assert.deepEqual(Array.from(rows,r=>r.text),['Armaduras','Armas','Materiales','Exploración del Umbral','Accesorios','Utilidades y decoración']);
   const items=rows.flatMap(r=>page(r.page).rows.slice(0,-1));
   assert(items.every(r=>r.guideJump));
-  assert.equal(items.filter(r=>r.page.startsWith('library/open/5/')).length,19);
+  assert.equal(items.filter(r=>r.page.startsWith('library/open/5/')).length,31);
   rows=items.filter(r=>r.page.startsWith('library/open/2/'));
  }
  const confetti=rows.filter(row=>row.page==='library/open/2/hog:confetti_gun');
@@ -93,7 +93,14 @@ for(let i=0;i<=6;i++){
  assert(!buttons(data).some(t=>t.includes('Viajar')));
  const sheet=context.paginate(data,0);
  assert(sheet.footer && sheet.rows[0].text==='Volver');
- assert.deepEqual(Array.from(sheet.rows.slice(1),r=>r.text),Array.from(buttons(data).slice(0,-1)));
+ const selected=[];
+ for(let index=0;index<20;index++){
+  const slice=context.paginate(data,index);
+  assert(slice.rows.length<=11);
+  selected.push(...Array.from(slice.rows.slice(1).filter(r=>!r.offset),r=>r.text));
+  if(!slice.rows.some(r=>r.offset===1))break;
+ }
+ assert.deepEqual(selected,Array.from(buttons(data).slice(0,-1)));
 
 }
 assert.deepEqual(buttons(page('library/open')),['Fundamentos','Criaturas','Objetos','Mundos','Eventos','Forja astral','Deportes','Volver']);
@@ -126,10 +133,10 @@ for(let i=0;i<7;i++){
    assert.equal(group.rows.at(-1).page,'library/preview/2');
    assert.equal(group.title,r.text);
    if(r.text==='Armas')assert.equal(group.rows.length,8);
-   if(r.text==='Armaduras')assert.equal(group.rows.length,10);
+   if(r.text==='Armaduras')assert.equal(group.rows.length,34);
    return group.rows.slice(0,-1);
   });
-  assert.equal(new Set(all.map(r=>r.page)).size,36);
+  assert.equal(new Set(all.map(r=>r.page)).size,64);
   sections=all.filter(r=>r.page.startsWith('library/preview/2/'));
  }
  if(i>3)assert.deepEqual(buttons(page('library/open/'+i)),[...sections.map(row=>row.text),'Volver']);
@@ -218,6 +225,7 @@ for(const r of pages){
  let right=0,bottom=0;
  for(const [i,run] of native.rows.entries()){
   if(!i){assert(run.guideBack);continue}
+  if(run.slot){assert(run.text==='wl:'+run.slot&&(texture(run.icon)||run.icon?.startsWith('textures/items/')||run.icon?.startsWith('textures/blocks/')));continue}
   const x=decode(run.token,'01234567'),y=i+decode(run.token,'89abcdefo');
   assert.equal(run.token.replace(/§./g,''),run.text);
   assert(run.token.includes('§l')===!!run.guideJump);
@@ -239,7 +247,7 @@ for(const r of pages){
 }
 assert.deepEqual(orphan,[]);console.log('Reading height',maxHeight);
 assert(!page('library/preview/2/minecraft:diamond/build',true).recipe);
-assert.equal(pages.length,121);
+assert.equal(pages.length,149);
 assert(!context.paginate(page('library/open/4/event_colossi')).rows.some(r=>r.id==='warland_meteor:geode_colossus'));
 assert(!page('library/open/4/event_colossi').rows.some(r=>r.text==='Coloso de Geoda'));
 props.set('warland_venue:observed_geode_colossus',true);
@@ -288,8 +296,8 @@ while(q.length){
   if(child.recipe)q.push(row.page);
  }
 }
-assert.equal(Object.keys(patterns).length,24);
-assert.equal(checked.size,49);console.log('PASS diagrams',visited.size,checked.size);
+assert.equal(Object.keys(patterns).length,26);
+assert.equal(checked.size,57);console.log('PASS diagrams',visited.size,checked.size);
 assert.equal(page('library/open/5/warland_meteor:colossus_fragment/build').rows[3].slot,'origin_static');
 assert.equal(page('library/preview/5/warland_meteor:colossus_fragment/build',true).rows[3].slot,'origin');
 assert(!page('library/open/2/warland:geoda_eco/build').guide);

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "warland:atlas_sotobosque"
+    },
+    "features": [
+      [
+        "warland:atlas_fern",
+        1
+      ],
+      [
+        "warland:atlas_short_grass",
+        1
+      ]
+    ]
+  }
+}

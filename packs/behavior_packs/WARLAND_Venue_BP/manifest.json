@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Warland Venue 0.1.144 · laboratorio",
+    "name": "Warland Venue 0.1.173 · laboratorio",
     "description": "Impacto Astral · paquete independiente · pendiente de pruebas",
     "uuid": "4c4eb426-3f3f-4c6c-a92b-d94710768b03",
     "version": [
       0,
       1,
-      147
+      173
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         1,
-        147
+        173
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         0,
         1,
-        147
+        173
       ],
       "entry": "scripts/main.js"
     }
@@ -43,7 +43,7 @@
       "version": [
         0,
         1,
-        145
+        173
       ]
     },
     {

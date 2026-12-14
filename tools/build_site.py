@@ -35,6 +35,9 @@ def build_site(root):
         for asset in set(data['images'].values()):
             if asset and asset.startswith('models/'):
                 shutil.copy2(root/'catalogo'/asset,stage/'catalogo'/asset)
+        for key in {e['detailKey'] for e in data['entries'] if 'detailKey' in e}:
+            asset='models/detail-'+key+'.js'
+            shutil.copy2(root/'catalogo'/asset,stage/'catalogo'/asset)
         for model in data['models'].values():
             shutil.copy2(root/'catalogo'/model['asset'], stage/'catalogo'/model['asset'])
         (stage/'docs').mkdir()

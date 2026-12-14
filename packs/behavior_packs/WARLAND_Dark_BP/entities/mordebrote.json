@@ -10,7 +10,7 @@
           "type": "int",
           "range": [
             0,
-            1
+            3
           ],
           "default": 0,
           "client_sync": true
@@ -27,8 +27,8 @@
         ]
       },
       "minecraft:physics": {
-        "has_gravity": false,
-        "has_collision": false
+        "has_collision": true,
+        "has_gravity": true
       },
       "minecraft:pushable": {
         "is_pushable": false,
@@ -39,12 +39,16 @@
         "height": 1.74
       },
       "minecraft:health": {
-        "value": 18,
-        "max": 18
+        "max": 32,
+        "value": 32
       },
       "minecraft:knockback_resistance": {
         "value": 1
-      }
+      },
+      "minecraft:movement": {
+        "value": 0.24
+      },
+      "minecraft:movement.basic": {}
     }
   }
 }

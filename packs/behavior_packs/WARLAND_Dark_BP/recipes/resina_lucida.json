@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:compactar_resina_lucida"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "##",
+      "##"
+    ],
+    "key": {
+      "#": {
+        "item": "warland:resina_lucida"
+      }
+    },
+    "unlock": [
+      {
+        "item": "warland:resina_lucida"
+      }
+    ],
+    "result": {
+      "item": "warland:umbral_resina",
+      "count": 1
+    }
+  }
+}

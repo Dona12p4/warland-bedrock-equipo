@@ -12,6 +12,8 @@ import { SMITH_CAMP_BLOCKS as PLAN } from '../config/SmithCampPlan.js';
 import { SMITH_PREVIEW_MSG as M } from '../config/SmithPreviewMessages.js';
 import { surveySmithCamp, manualSmithSites, smithOutsideExclusions, smithSurface } from '../core/SmithPreviewPlacement.js';
 import { Journal } from '../core/Persistence.js';
+import { journalTime } from '../core/JournalPages.js';
+import { recordVenueEventStart } from './RecentVenueEvents.js';
 import { buildCampSlice, cleanCampSlice, validateCamp, sameOwnedCamp } from '../core/SmithCamp.js';
 import { requireVenueOperator } from './Permissions.js';
 const journal = new Journal(world, validateCamp, C.journalKey);
@@ -218,17 +220,18 @@ function spawnNpc() {
     npc.setDynamicProperty(C.tokenKey, record.token);
 }
 export function smithVisitId(e) { return smithForgeToken(e) ? record?.visit?.id : undefined; }
-export function smithJournalStatus() {
+export function smithJournalStatus(now = Date.now()) {
     if (fault)
         return 'Estado no disponible.';
     if (record?.phase === 'open')
-        return 'Campamento abierto.';
+        return record.visit ? 'Campamento abierto. Cierre en ' + journalTime(record.visit.endsAt, now) + '.' : 'Campamento abierto.';
     if (record?.phase === 'building')
         return 'Campamento en preparación.';
     if (record?.phase === 'cleaning')
         return 'Visita terminada.';
 }
 export function smithBusy() { return busy || fault || !!record && record.phase !== 'idle'; }
+export const smithForStar = () => fault || !loaded ? undefined : record;
 export function smithCampStatus() { return record && record.phase !== 'idle' ? `${record.phase} · ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}${record.visit ? ` · ${Math.max(0, Math.ceil((record.visit.endsAt - Date.now()) / 60000))} min restantes` : ' · manual anterior'}` : 'Sin campamento'; }
 export function smithSanctuaryAnchor() { return record?.visit && record.phase !== 'idle' ? record.anchor : undefined; }
 export function smithBlocksCombat(a, b) { return protectedSmithPair(smithSanctuaryAnchor(), a, b); }
@@ -248,6 +251,7 @@ function tick() {
             buildCampSlice(record, { ...port, blockedByPlayer: c => players.some(p => overlaps(p, c)) });
             if (record.phase === 'open') {
                 spawnNpc();
+                recordVenueEventStart('smith', record.token);
                 notify?.(M.placed);
                 notify = undefined;
             }

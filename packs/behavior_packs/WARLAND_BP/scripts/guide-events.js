@@ -54,7 +54,10 @@ const gear=[
  [meteor+'fragment','Fragmento astral','Extrae los núcleos del meteorito. Reúne 8 fragmentos para preparar un lingote de Luz o un lingote de Oscuridad.',items+'warland_meteor_fragment'],
  ...alloys.map(([id,name,part,center])=>[meteor+id,'Lingote de '+name,'Coloca '+center+' en el centro y rodéalo con 8 '+part+'. Refina la mezcla en el alto horno.',items+'warland_meteor_'+id]),
  ...equipment.map(([id,name,cost,effect])=>[meteor+id,name,cost+' Añade 2 polvos de blaze en el campamento del herrero. '+effect,items+'warland_meteor_'+id+(id==='horizon_bow'?'_standby':'')]),
- ...suits.map(([id,name,effect])=>[meteor+id+'_chestplate','Armadura de '+name,'Netherita + 2 polvos de blaze por pieza. Lingotes de '+({astral_light:'Luz',astral_dark:'Oscuridad',geode:'Geoda Resonante',chitin:'Quitina Templada'})[id]+' por casco, peto, grebas y botas · 2, 3, 2 y 1. Con las cuatro, '+effect[0].toLowerCase()+effect.slice(1),items+'warland_meteor_'+id+'_chestplate']),
+ ...suits.flatMap(([id,name,effect],n)=>['helmet','chestplate','leggings','boots'].map((part,i)=>[
+  meteor+id+'_'+part,['Casco','Peto','Grebas','Botas'][i]+' de '+name,
+  'Herrero Nómada · '+[2,3,2,1][i]+' de '+alloys[n][1]+', '+['casco','peto','grebas','botas'][i]+' de netherita y 2 polvos de blaze. Con las cuatro piezas, '+effect[0].toLowerCase()+effect.slice(1),
+  items+'warland_meteor_'+id+'_'+part])),
  [venue+'molt_hook','Gancho de muda','Combina 1 pinza del Crustáceo costero con 2 hilos. Apunta a la roca para engancharte. Puede amortiguar la caída. No funciona en el Umbral.',items+'warland_venue_molt_hook'],
  [meteor+'zephyr_panel','Paño del Céfiro','Combina 6 plumas del Búho Áureo, 1 membrana de fantasma, 1 lingote de oro y 1 fragmento de amatista. Necesitas dos paños para la capa.',items+'warland_venue_zephyr_panel'],
  [meteor+'zephyr_cloak','Capa de los Céfiros','Combina 2 paños del Céfiro y 1 hilo. Equipa la capa. Salta y vuelve a pulsar salto en el aire para abrirla. Solo puedes volar fuera del Umbral.',items+'warland_venue_zephyr_cloak'],

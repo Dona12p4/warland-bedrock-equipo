@@ -171,7 +171,7 @@ export function createWarland3(ctx) {
                 return { status: CustomCommandStatus.Success };
             });
         };
-        command('misiones', 'Ver la misión diaria', p => performAction('menu', p));
+        command('misiones', 'Misiones diarias y globales', p => performAction('menu', p, 'main'));
         // Compatibilidad con el comando antiguo: informa del estado, sin crear otro pago.
         command('cobrar', 'Consultar recompensa automática de una misión', (p, arg) => {
             const tier = aliases[arg ?? ''];
@@ -256,7 +256,7 @@ export function createWarland3(ctx) {
             saveSeason();
             ctx.audit('season_start', p.name, JSON.stringify(season));
             for (const q of world.getAllPlayers())
-                ctx.message(q, '§6Comienza WARLAND 3. Día 1 de 30.');
+                ctx.message(q, '§6Comienza WARLAND 3.');
         }, 'confirmacion');
         command('primermandato', 'Admin: activar la pérdida de corazones', (p, arg) => {
             if (!operator(p))

@@ -9,8 +9,12 @@ system.runTimeout(async()=>{
  const o=world.scoreboard.getObjective('wl_season');
  let prior;
  try{
-  d.runCommand('tickingarea add circle 1240 72 -1368 1 wl_beam_month true');
+  const area=d.runCommand('tickingarea add circle 1240 72 -1368 2 wl_beam_month true');
+  const anchor={x:1240,y:75,z:-1368};
   await wait(40);
+  for(let n=0;n<120&&!d.isChunkLoaded(anchor);n++)await wait(3);
+  check('the emitting column finished loading',area.successCount===1&&d.isChunkLoaded(anchor),area.successCount);
+  await wait(8);
   if(manualDay()){
    const selected=manualDay(),index=selected<=7?selected:7+Math.floor((selected-1)/7);
    prior=o.getScore('day');
@@ -33,7 +37,10 @@ system.runTimeout(async()=>{
    await wait(1);
    // Choose a tick other than the 20-tick emitter to avoid its shared cached value.
    if(system.currentTick%5===0)await wait(1);
-   o.setScore('day',day);
+   // The crystal also reads the day at the beginning of each tick. Observe
+   // the next pulse, outside the regular season scoreboard refresh.
+   while(system.currentTick%200>=198||system.currentTick%200<11)await wait(1);
+   o.setScore('day',day);await wait(1);
    check('effective day '+day,beamDay()===day,beamDay());
    const emit=(inner,change)=>{
     const ids=[];

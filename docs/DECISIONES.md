@@ -1,3 +1,7 @@
+## Desarrollo desde un clon limpio · 0.8.104
+
+El laboratorio nuevo usa la misma versión del motor que la prueba de integración. Una instalación previa conserva su registro y su mundo. Las cinco fuentes de exploración se preparan por separado, con descarga voluntaria y verificación SHA-256. Se conservan los identificadores y el orden de los 37 módulos. Las sondas de Bedrock están en `tools/probes/`.
+
 ## WARLAND 0.8.82 · Organización de la fuente · 14/12/2026
 
 Conservar las rutas de los 37 módulos y sus identificadores. Agrupar las sondas nativas en `tools/probes/` y documentar los puntos de entrada. Usar referencias de prueba reproducibles en clones nuevos y Bedrock 1.26.70.3 solo para el ensayo aislado en Linux. Las copias persistentes conservan su configuración. Excluir exportaciones, cachés, mundos y materiales de audio restringidos del código público.

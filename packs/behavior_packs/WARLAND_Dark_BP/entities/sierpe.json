@@ -39,8 +39,8 @@
         "height": 1.02
       },
       "minecraft:health": {
-        "value": 24,
-        "max": 24
+        "max": 48,
+        "value": 48
       },
       "minecraft:knockback_resistance": {
         "value": 0.55
@@ -53,14 +53,7 @@
         "can_path_over_water": false,
         "avoid_water": true
       },
-      "minecraft:jump.static": {},
-      "minecraft:behavior.random_stroll": {
-        "priority": 6,
-        "speed_multiplier": 0.52,
-        "xz_dist": 4,
-        "y_dist": 1,
-        "interval": 70
-      }
+      "minecraft:jump.static": {}
     }
   }
 }

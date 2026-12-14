@@ -1,156 +1,220 @@
 // Islands at 160 in the empty territory of El Pasado. Cells are local.
 export const islands={
- casino:{x:8200,z:8200,y:160,w:23,h:21,color:'purple',name:'Salón del Eclipse'},
- paseo:{x:9416,z:8200,y:160,w:18,h:16,color:'blue',name:'Plaza del encuentro'},
+ casino:{x:8200,z:8200,y:160,w:23,h:21,color:'purple',name:'Observatorio del Eclipse'},
+ paseo:{x:9416,z:8200,y:160,w:18,h:16,color:'blue',name:'Plaza de los Dos Soles'},
  futbol:{x:9288,z:8200,y:160,w:43,h:37,color:'red',name:'Estadio Brasa'},
  disco:{x:9544,z:8200,y:160,w:43,h:37,color:'cyan',name:'Estadio Fulgor'}
 };
 export const ring=[[0,-6],[3,-5],[5,-3],[6,0],[5,3],[3,5],[0,6],[-3,5],[-5,3],[-6,0],[-5,-3],[-3,-5]];
 export const symbols=['diamond_block','emerald_block','gold_block','redstone_block','lapis_block'];
-export const tables=[
- {x:0,z:-10,kind:'rodillos',name:'Tres joyas',icon:'textures/blocks/gold_block'},
- {x:-10,z:1,kind:'ruleta',name:'Ruleta de doce luces',icon:'textures/blocks/redstone_block'},
- {x:10,z:2,kind:'memoria',name:'Memoria de nácar',icon:'textures/blocks/amethyst_block'},
- {x:10,z:-7,kind:'reflejos',name:'Pulso de oro',icon:'textures/blocks/emerald_block'}
+const originals=[
+ {x:-4,z:5,kind:'rodillos',name:'Tres joyas',icon:'textures/blocks/gold_block'},
+ {x:5,z:5,kind:'ruleta',name:'Ruleta de doce luces',icon:'textures/blocks/redstone_block'},
+ {x:-5,z:-3,kind:'memoria',name:'Memoria de nácar',icon:'textures/blocks/amethyst_block'},
+ {x:5,z:-3,kind:'reflejos',name:'Pulso de oro',icon:'textures/blocks/emerald_block'}
 ];
+// Taller 03. The plan itself is the final building, both in a new world
+// and after a reset. Sports owns the field, lockers and the first bleachers.
+// Group 1 surrounds the compass. Two complete sets flank the main aisle.
+const banks=[ [[-13,3],[-7,11],[-13,-3],[-8,-8]], [[7,11],[13,3],[8,-8],[13,-3]] ];
+export const tables=[...originals,...banks.flatMap(bank=>bank.map(([x,z],i)=>({...originals[i],x,z})))];
 export function layout(key){
- const {w,h,color}=islands[key],plan=[];
- const cube=(x,y,z,X,Y,Z,id)=>plan.push([x,y,z,X,Y,Z,id.includes(':')?id:'minecraft:'+id]);
+ const {w,h}=islands[key],plan=[],sides=[-1,1];
+ const cube=(x,y,z,X,Y,Z,id)=>plan.push([Math.min(x,X),Math.min(y,Y),Math.min(z,Z),Math.max(x,X),Math.max(y,Y),Math.max(z,Z),id.includes(':')?id:'minecraft:'+id]);
  const put=(x,y,z,id)=>cube(x,y,z,x,y,z,id);
- const base='polished_blackstone_bricks',dark='polished_blackstone',gold='gold_block',white='smooth_quartz',lamp='sea_lantern';
- const stadium=key==='futbol'||key==='disco',tint=color+'_concrete';
- cube(-w,-2,-h,w,-2,h,base);
- cube(-w+2,-3,-h+2,w-2,-3,h-2,dark);
- cube(-w+6,-4,-h+6,w-6,-4,h-6,base);
- cube(-w,-1,-h,w,-1,h,stadium?'stone':dark);
- for(const sign of [-1,1]){
-  for(const vert of [true,false]){
-   const side=(n,y,a,Y,b,id)=>vert?cube(n,y,a,n,Y,b,id):cube(a,y,n,b,Y,n,id);
-   const r=vert?w:h,l=vert?h:w;
-   side(r*sign,0,-l,1,l,base);side(r*sign,2,-l,2,l,tint);
-   side((r-1)*sign,-1,-l+1,-1,l-1,stadium?white:gold);
-   for(let i=4-l;i<l;i+=5)side(r*sign,1,i,1,i,lamp);
-  }
-  for(const back of [-1,1]){
-   const x=(w-3)*sign,z=(h-3)*back;
-   cube(x-1,0,z-1,x+1,1,z+1,base);
-   cube(x,2,z,x,11,z,white);
-   cube(x-1,10,z-1,x+1,10,z+1,tint);
-   cube(x-1,11,z-1,x+1,11,z+1,lamp);
-   cube(x-1,12,z-1,x+1,12,z+1,base);
-   cube(x,13,z,x,14,z,gold);
-  }
- }
- // Return arch is solid underfoot and uses the real animated lobby material.
+ const rim='polished_blackstone_bricks',dark='black_concrete',lo='polished_deepslate',gold='gold_block',brass='waxed_cut_copper',moon='ochre_froglight',sky='sea_lantern',sun='shroomlight',wall='blue_terracotta',cool='dark_prismarine',red='red_concrete',ivory='smooth_quartz';
+ const field=key==='futbol'||key==='disco',hall=key==='casino';
+ const crest=(x,y,z,rows,color)=>rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='#')put(x+i-(row.length>>1),y-j,z,color)}));
+ const lamp=(x,y,z,light=moon)=>{
+  put(x,y-1,z,brass);put(x,y,z,light);put(x,y+1,z,gold);
+ };
  const arch=(x,z,k,trim)=>{
-  for(const s of [-1,1]){
-   cube(x+s*3,0,z,x+s*3,5,z,base);
-   put(x+s*3,1,z,lamp);put(x+s*3,4,z,trim);
+  for(const s of sides){
+   cube(x+s*3,0,z,x+s*3,5,z,rim);
+   put(x+s*3,1,z,sky);put(x+s*3,4,z,trim);
   }
-  cube(x-3,5,z,x+3,5,z,trim);cube(x-2,6,z,x+2,6,z,base);put(x,6,z,lamp);
+  cube(x-3,5,z,x+3,5,z,trim);cube(x-2,6,z,x+2,6,z,rim);put(x,6,z,moon);
   cube(x-2,0,z,x+2,4,z,'warland:umbral_lobby_'+k);
   cube(x-2,-1,z-1,x+2,-1,z+1,trim);
  };
- if(stadium){
-  // Leave the entire existing sport template, the goals and the locker entrance to Sports.
-  arch(0,34,'juegos',tint);
-  for(const a of [-1,1]){
-   cube(a*39,0,-26,a*39,9,26,base);
-   for(let j=-25;j<=25;j+=5){
-    cube(a*38,0,j,a*38,11,j,white);
-    cube(a*38,6,j,a*38,8,j,lamp);
+ cube(-w,-2,-h,w,-2,h,rim);cube(-w+2,-3,-h+2,w-2,-3,h-2,lo);
+ cube(-w+6,-4,-h+6,w-6,-4,h-6,rim);cube(-w,-1,-h,w,-1,h,field?'stone':lo);
+ for(const s of sides){
+  cube(-w,0,s*h,w,1,s*h,rim);cube(s*w,0,-h,s*w,1,h,rim);
+  cube(-w,2,h*s,w,2,h*s,brass);cube(s*w,2,-h,s*w,2,h,brass);
+  for(let x=0;x<w;x+=5)for(const t of sides)put(t*x,1,s*h,moon);
+  for(let z=0;z<h;z+=5)for(const t of sides)put(s*w,1,t*z,moon);
+ }
+ if(field){
+  const disc=key==='disco',color=disc?cool:'brick_block',edge=disc?'cyan_concrete':red,shine=disc?sky:sun;
+  arch(0,34,'juegos',edge);
+  for(const s of sides){
+   // Two uninterrupted entrances on the long sides and a clear centre.
+   for(const q of sides){
+    for(let i=0;i<5;i++){
+     cube(q*8,0,s*(29+i),q*30,3+i,s*(29+i),rim);
+     cube(q*8,4+i,s*(29+i),q*30,4+i,s*(29+i),i===2?ivory:i%2?edge:color);
+     for(const a of [13,25])put(q*a,4+i,s*(29+i),'polished_andesite');
+    }
+    for(let i=0;i<9;i++){
+     if(i===2)continue;
+     cube(s*(33+i),0,q*22,s*(33+i),i,q*31,rim);
+     cube(s*(33+i),i+1,q*22,s*(33+i),i+1,q*31,i===4?ivory:edge);
+    }
+    const x=36*s,z=26*q;
+    cube(x,0,z,x,21,z,'polished_andesite');cube(x-3,20,z,x+3,25,z,dark);
+    cube(x-2,21,z-q,x+2,24,z-q,sky);
+    for(const dx of [-3,3])cube(x+dx,20,z-q,x+dx,25,z-q,edge);
    }
-   cube(a*39,10,-26,a*39,10,26,tint);
-   for(const b of [-1,1]){
-    cube(a>0?9:-29,9,b*30,a>0?29:-9,9,b*30,white);
-    cube(a>0?9:-29,10,b*30,a>0?29:-9,10,b*30,tint);
-    for(let x=10;x<=28;x+=6){cube(a*x,0,b*30,a*x,9,b*30,base);put(a*x,8,b*30,lamp)}
+   for(let i=0;i<9;i++){
+    const x=s*(33+i);
+    if(i<4)continue; // Sports owns goal fencing up to x=36.
+    cube(x,0,-21,x,i-4,21,rim);cube(x,i-3,-21,x,i-3,21,i===6?ivory:i%2?edge:color);
+    for(const z of [-12,0,12])put(x,i-3,z,'polished_andesite');
    }
+   for(let i=0;i<=11;i++){
+    const y=14+Math.floor(i/3),mat=i===0?shine:i%2?color:edge;
+    cube(-37,y,s*(23+i),37,y,s*(23+i),mat);
+    cube(s*(32+Math.min(i,10)),y,-23,s*(32+Math.min(i,10)),y,23,mat);
+   }
+   for(let x=-36;x<=36;x+=6){
+    cube(x,13,s*23,x,13,s*34,rim);cube(x-1,12,s*23,x+1,12,s*23,sky);
+    if(Math.abs(x)>6)cube(x,0,s*34,x,17,s*34,lo);
+    for(let i=0;i<4;i++)put(x,12-i,s*(30+i),brass);
+   }
+   for(let z=-18;z<=18;z+=6){
+    cube(s*42,0,z,s*42,17,z,lo);cube(s*32,13,z,s*42,13,z,edge);
+    cube(s*32,12,z-1,s*32,12,z+1,sky);
+   }
+   cube(s*37,7,-7,s*37,13,7,dark);
+   for(const z of [-4,4])for(let dz=-1;dz<=1;dz++)for(let y=8;y<=12;y++)
+    if(Math.abs(dz)===1||y===8||y===12)put(s*36,y,z+dz,sky);
+   for(const y of [9,11])put(s*36,y,0,shine);
+   cube(5*s,-1,28,5*s,-1,32,edge);put(5*s,0,31,'warland:gruta_mando');
   }
-  // Crossbars frame the stands. The open sky and entire playing volume stay clear.
-  for(const s of [-1,1]){
-   cube(-32,13,s*33,32,13,s*33,base);
-   cube(-32,12,s*33,32,12,s*33,tint);
-   for(let x=-30;x<=30;x+=10){
-    cube(x-3,11,s*33,x+3,11,s*33,lamp);
-    cube(x,9,s*33,x,12,s*33,white);
-    if(Math.abs(x)>5)cube(x,0,s*33,x,12,s*33,base);
-   }
-  }
-  cube(-3,-1,30,3,-1,31,tint);
-  put(5,0,31,'warland:gruta_mando');put(-5,0,31,'warland:gruta_mando');
+  cube(-3,-1,30,3,-1,31,edge);
   return plan;
  }
- const hall=key==='casino';
- for(let x=1-w;x<w;x++)for(let z=1-h;z<h;z++){
-  const r=Math.hypot(x,z);
-  if(Math.abs(r-8)<.53||Math.abs(r-14)<.42)put(x,-1,z,Math.abs(x*z)%7?gold:lamp);
-  else if(Math.abs(x)<=2||Math.abs(z)<=1)put(x,-1,z,(x+z)%7===0?lamp:tint);
-  else if((Math.floor(x/3)+Math.floor(z/3))%2===0)put(x,-1,z,base);
+ // The brass paths and the inlaid compass are part of the floor, not particles.
+ for(let x=-w+1;x<w;x++)for(let z=-h+1;z<h;z++){
+  const a=Math.abs(x),b=Math.abs(z),r=Math.hypot(x,z);
+  let id=(x+z)%2?rim:lo;
+  if(hall){
+   if(Math.abs(r-6)<.48||Math.abs(r-8)<.45)id=gold;
+   else if((a===3||b===3)&&r>8)id=brass;
+   else if(Math.min(a,b)<3&&r>8)id=(a+b)%2?'red_nether_brick':red;
+   else if(r<5&&(!a||!b||a===b))id=a===b?moon:gold;
+   if(a>=8&&a<=10&&Math.abs(b-8)<=11-a)id='cyan_glazed_terracotta';
+  }else if(a===3||b===4)id=gold;
+  put(x,-1,z,id);
  }
- for(const s of [-1,1]){
-  for(let j=-12;j<15;j+=6){
-   const x=(w-3)*s;cube(x-1,0,j-1,x+1,1,j+1,base);
-   cube(x,2,j,x,8,j,tint);cube(x,4,j,x,6,j,lamp);cube(x-1,8,j-1,x+1,8,j+1,gold);
-  }
-  cube((w-3)*s,9,-h+3,(w-3)*s,10,h-3,base);
- }
- arch(0,h-4,hall?'reserva':'juegos',hall?gold:white);
  if(!hall){
-  // Fabric crests and contrasting floor bands present a concrete choice.
-  for(const sign of [-1,1]){
-   const x=sign*10,t=sign<0?'red_concrete':'cyan_concrete';
-   arch(x,-5,'juegos',t);
-   cube(x-2,-1,-3,x+2,-1,4,t);cube(x-2,-1,4,x+2,-1,4,lamp);
-   cube(x-3,7,-5,x+3,11,-5,base);
-   for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)if(sign===1?Math.abs(j)<1+Number(i===0):i*i+j*j<=5)
-    put(x+i,9+j,-4,sign<0&&((i===0&&j===0)||Math.abs(i)+Math.abs(j)>=3)?'black_concrete':sign<0?white:lamp);
+  // Paired curved pediments, illuminated goal and disc silhouettes.
+  for(const s of sides){
+   const x=10*s,t=s<0?red:cool,l=s<0?sun:sky;
+   cube(x-2,-1,-3,x+2,-1,11,t);
+   for(const q of sides){
+    const u=x+4*q;
+    cube(u-1,0,-6,u+1,10,-4,rim);cube(u,1,-3,u,9,-3,t);
+    cube(u,2,-2,u,7,-2,l);
+    for(const y of [0,8,10])cube(u-1,y,-6,u+1,y,-3,gold);
+    lamp(u,12,-5,l);
+   }
+   for(let i=0;i<5;i++){
+    cube(x-6+i,9+i*2,-6,x+6-i,10+i*2,-4,i%2?brass:t);
+    cube(x-6+i,10+i*2,-3,x+6-i,10+i*2,-3,gold);
+   }
+   cube(x-5,7,-3,x+5,16,-3,dark);
+   crest(x,15,-2,s<0?['...###...','.##...##.','##.###.##','#.#####.#','.#.###.#.','##.....##','.##.#.##.','...###...']:['.........','......###','...###..#','.##...###','#...###..','#####....','..##.....','.........'],sky);
+   for(let i=0;i<3;i++){
+    cube(s*(15+i),0,-6,s*(15+i),7-i,-4,t);
+    put(s*(15+i),8-i,-4,gold);cube(s*(15+i),1,-3,s*(15+i),6-i,-3,l);
+   }
+   for(const z of [0,5,10]){cube(14*s,0,z,14*s,2,z,brass);lamp(14*s,4,z,l)}
+   arch(x,-5,'juegos',s<0?red:'cyan_concrete');
   }
-  cube(-2,0,-2,2,0,2,base);cube(-1,1,-1,1,1,1,gold);put(0,2,0,'warland:gruta_mando');
-  return plan;
- }
- // Stepped, inward-sloping roof, luminous rings and a faceted hanging lantern.
- for(let y=0;y<=7;y++){
-  const x=w-3-y*2,z=h-3-y*2;
-  cube(-x,10+y,-z,x,10+y,z,y%2?base:tint);
-  if(y>0)cube(-x+1,9+y,-z+1,x-1,9+y,z-1,'air');
-  for(const s of [-1,1])cube(-x+1,10+y,s*z,x-1,10+y,s*z,y%3===1?gold:base);
- }
- cube(0,11,0,0,17,0,gold);
- for(let i=0;i<ring.length;i++){
-  const [x,z]=ring[i];put(x,10,z,gold);put(x,9,z,lamp);put(x,11,z,base);
-  if(i%3===0)cube(x,11,z,x,15,z,gold);
- }
- cube(-2,10,-2,2,10,2,gold);cube(-1,9,-1,1,11,1,lamp);put(0,8,0,'amethyst_block');
- // A stepped gold eclipse with a dark core on the two side galleries.
- for(const sign of [-1,1]){
-  for(let z=-4;z<=4;z++)for(let y=-3;y<=3;y++){
-   const r=z*z+y*y;
-   if(r<=10)put(sign*(w-2),y+5,z,r>=6?gold:r<=1?lamp:base);
+  cube(-1,0,0,1,0,1,brass);cube(-1,1,0,1,1,1,gold);
+  put(0,2,0,'warland:gruta_mando');put(0,2,1,sky);
+  crest(0,9,0,['...#...','...#...','..###..','#######','..###..','...#...','...#...'],moon);
+  for(const s of sides){
+   cube(s*5,0,-7,s*5,7,-7,rim);cube(s*5,1,-6,s*5,6,-6,brass);
+   cube(s*4,7,-7,s,7,-7,brass);lamp(s*5,8,-7);
   }
-  for(let z=-15;z<=15;z+=6){
-   cube(sign*(w-3),7,z,sign*(w-3),8,z,base);
-   put(sign*(w-3),6,z,lamp);
+  arch(0,h-4,'juegos',ivory);return plan;
+ }
+ // Observatorio. Deep blue colonnade, stained windows, crescent and open dome.
+ function pillar(x,z,h){
+  cube(x-1,0,z-1,x+1,h,z+1,wall);
+  for(const y of [0,1,h-2,h-1,h])cube(x-1,y,z-1,x+1,y,z+1,y===1||y===h-2?gold:brass);
+  for(const s of sides){
+   for(const q of sides)cube(x+s,2,z+q,x+s,h-3,z+q,brass);
+   cube(x,3,z+s,x,h-4,z+s,moon);cube(x+s,3,z,x+s,h-4,z,gold);
   }
  }
- // Slot cabinet; the windows change blocks independently during a spin.
- cube(-5,0,-13,5,6,-13,base);cube(-5,6,-12,5,6,-12,gold);
- cube(-4,7,-13,4,7,-13,tint);cube(-2,8,-13,2,8,-13,gold);put(0,8,-12,lamp);
- for(const sign of [-1,1]){cube(5*sign,0,-12,5*sign,5,-12,tint);cube(4*sign,0,-12,4*sign,5,-12,gold)}
- for(let i=-1;i<=1;i++){
-  put(i*2,3,-12,symbols[i+1]);put(i*2,4,-12,lamp);put(i*2,2,-12,white);
+ for(const s of sides){
+  for(const q of sides){
+   pillar(12*s,8*q,12);
+   for(let j=0;j<3;j++){
+    const x=s*(14+j*2);
+    cube(x,0,8*q,x,4-j,8*q,brass);lamp(x,5-j,8*q);
+   }
+  }
+  for(const z of [-14,-7,0,7,14])pillar(19*s,z,11);
+  for(const z of [-14,-7,0,7]){
+   cube(19*s,10,z,19*s,11,z+7,wall);cube(19*s,12,z,19*s,12,z+7,gold);
+   for(let i=2;i<=5;i++){
+    const top=i===2||i===5?5:7;
+    cube(19*s,1,z+i,19*s,top,z+i,i%2?cool:'blue_concrete');
+    cube(18*s,2,z+i,18*s,top-1,z+i,i%2?sky:'light_blue_stained_glass');
+    put(19*s,top+1,z+i,gold);put(19*s,9,z+i,brass);
+   }
+   lamp(19*s,8,z+3);
+  }
+  for(const x of [5,9,14]){
+   const y=x===5?6:x===9?8:5;
+   cube(s*x,0,-12,s*x,y,-12,brass);lamp(s*x,y+1,-12);
+  }
+  for(let i=0;i<6;i++){
+   const x=19-2*i,z=15-i,y=12+i;
+   cube(-x,y,s*z,x,y,s*z,i%2?brass:wall);
+   cube(s*x,y,-z,s*x,y,z,i%2?brass:wall);
+   cube(s*(x-1),y,-z,s*(x-1),y,z,gold);
+   if(i%2===0)cube(-x,y,s*z,x,y,s*z,gold);
+  }
  }
- cube(-3,0,-11,3,0,-11,base);cube(-3,1,-11,3,1,-11,gold);
- cube(-3,1,-10,3,1,-10,tint);
- for(const [i,[a,b]]of ring.entries()){
-  const x=-10+a,z=1+b;
-  put(x,0,z,base);put(x,1,z,i===0?'emerald_block':i%2?'red_concrete':'black_concrete');
+ for(const x of [-16,-8,0,8,16])pillar(x,-16,12);
+ for(const s of sides)for(let j=0;j<7;j++){
+  const x=s*(8+j),h=7-Math.abs(3-j);
+  cube(x,0,-15,x,h,-15,j%2?cool:'blue_concrete');
+  cube(x,2,-14,x,h-1,-14,j%2?sky:'light_blue_stained_glass');
+  put(x,h+1,-14,gold);
  }
- for(let j=0;j<4;j++){
-  put(8+j*2,0,0,base);put(8+j*2,1,0,symbols[j]);
+ cube(-16,11,-16,16,12,-16,wall);cube(-16,13,-16,16,13,-16,gold);
+ for(let i=0;i<3;i++)cube(-6+i,i,-14,6-i,i,-9-i,i===1?brass:rim);
+ for(let i=-6;i<=6;i++){
+  const y=15-Math.floor(i*i/9);
+  cube(i,1,-14,i,y,-14,i%2?wall:dark);put(i,y+1,-14,gold);
  }
-for(let j=0;j<7;j++){put(7+j,0,-9,j===3?gold:base);put(7+j,1,-9,base)}
- for(const table of tables){put(table.x,0,table.z,base);put(table.x,1,table.z,'warland:gruta_mando')}
+ for(let x=-6;x<=6;x++)for(let y=-6;y<=6;y++){
+  const r=Math.hypot(x,y);
+  if(r<6.4)put(x,y+10,-13,dark);
+  if(Math.abs(r-5.6)<.53)put(x,y+10,-12,(x*y)%3?brass:gold);
+  if(r<=4.3&&Math.hypot(x-1.8,y-1.4)>3.7)put(x,y+10,-12,moon);
+ }
+ crest(2,13,-12,['.#.','###','.#.'],sky);
+ for(const r of [4,6])for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++){
+  if(Math.abs(Math.hypot(x,z)-r)>.48)continue;
+  const y=r===4?13:15;
+  put(x,y,z,gold);
+  if(Math.abs(x)>=3&&(!z||Math.abs(x)===Math.abs(z)))lamp(x,y-2,z);
+ }
+ for(const x of [-14,-8,0,8,14])for(const z of [-5,0,5]){
+  if(!x)continue;
+  const y=Math.abs(x)===8?10:8;
+  cube(x,y+1,z,x,16,z,brass);lamp(x,y,z);
+ }
+ for(const t of tables)put(t.x,0,t.z,'warland:gruta_mando');
+ arch(0,h-4,'reserva',gold);
  return plan;
 }
 export function slot(points){

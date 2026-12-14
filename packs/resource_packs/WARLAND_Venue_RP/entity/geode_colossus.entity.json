@@ -8,7 +8,18 @@
         "charged": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/warland_venue/geode_colossus"
+        "default": "textures/entity/warland_venue/geode_colossus",
+        "frenzy": "textures/entity/warland_venue/geode_colossus_frenzy",
+        "wear1": "textures/entity/warland_venue/geode_colossus_wear1",
+        "wear1_frenzy": "textures/entity/warland_venue/geode_colossus_wear1_frenzy",
+        "wear2": "textures/entity/warland_venue/geode_colossus_wear2",
+        "wear2_frenzy": "textures/entity/warland_venue/geode_colossus_wear2_frenzy",
+        "rare": "textures/entity/warland_venue/geode_colossus_rare",
+        "rare_frenzy": "textures/entity/warland_venue/geode_colossus_rare_frenzy",
+        "rare_wear1": "textures/entity/warland_venue/geode_colossus_rare_wear1",
+        "rare_wear1_frenzy": "textures/entity/warland_venue/geode_colossus_rare_wear1_frenzy",
+        "rare_wear2": "textures/entity/warland_venue/geode_colossus_rare_wear2",
+        "rare_wear2_frenzy": "textures/entity/warland_venue/geode_colossus_rare_wear2_frenzy"
       },
       "geometry": {
         "default": "geometry.warland_venue.geode_colossus"
@@ -23,13 +34,23 @@
         "desplome_espejo": "animation.warland_venue.geode_colossus.desplome_espejo",
         "mortero": "animation.warland_venue.geode_colossus.mortero",
         "motion": "controller.animation.warland_venue.geode_colossus",
-        "terrain": "animation.warland_venue.geode_colossus.terrain"
+        "terrain": "animation.warland_venue.geode_colossus.terrain",
+        "duel_rage": "animation.warland_venue.geode_colossus.duel_rage",
+        "duel_special": "animation.warland_venue.geode_colossus.duel_special",
+        "duel_warn": "animation.warland_venue.geode_colossus.duel_warn",
+        "duel_break": "animation.warland_venue.geode_colossus.duel_break",
+        "duel_tension": "animation.warland_venue.geode_colossus.duel_tension",
+        "wv_reveal": "controller.animation.warland_venue.reveal_geode_colossus",
+        "wv_entry": "animation.warland_venue.entry_geode_colossus",
+        "wv_exit": "animation.warland_venue.exit_geode_colossus"
       },
       "sound_effects": {
         "walk": "warland_venue.geode_colossus_walk",
         "stomp": "warland_venue.geode_colossus_stomp",
         "desplome": "warland_venue.geode_colossus_desplome",
-        "mortero": "warland_venue.geode_colossus_mortero"
+        "mortero": "warland_venue.geode_colossus_mortero",
+        "duel_warn": "warland_venue.frenzy_geode_colossus",
+        "duel_break": "warland_venue.frenzy_open"
       },
       "scripts": {
         "initialize": [
@@ -45,7 +66,17 @@
           "v.foot_y_2 = 0;",
           "v.foot_y_3 = 0;",
           "v.front_grade = 0;",
-          "v.mortar_start = -10;"
+          "v.mortar_start = -10;",
+          "v.duel_start = -10;",
+          "v.wl_timer = 0;",
+          "v.wl_act = 0;",
+          "v.wl_red = 0;",
+          "v.wl_raw = 0;",
+          "v.wl_skin = 0;",
+          "v.wl_wear = 0;",
+          "v.reveal_last = 0;",
+          "v.reveal_since = 0;",
+          "v.reveal_active = 0;"
         ],
         "pre_animation": [
           "v.ground_x = q.position(0);",
@@ -72,16 +103,53 @@
           "v.leg_scale_0 = math.clamp(1 - (v.foot_y_0 - 17 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
           "v.leg_scale_1 = math.clamp(1 - (v.foot_y_1 - 17 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
           "v.leg_scale_2 = math.clamp(1 - (v.foot_y_2 - -25 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
-          "v.leg_scale_3 = math.clamp(1 - (v.foot_y_3 - -25 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);"
+          "v.leg_scale_3 = math.clamp(1 - (v.foot_y_3 - -25 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
+          "v.wl_bank = q.property('warland_venue:duel_phase');",
+          "v.wl_rare = v.wl_bank >= 120;",
+          "v.wl_bank = v.wl_rare ? v.wl_bank - 120 : v.wl_bank;",
+          "v.wl_wear = v.wl_bank >= 80 ? 2 : (v.wl_bank >= 40 ? 1 : 0);",
+          "v.wl_raw = v.wl_bank - 40 * v.wl_wear;",
+          "v.wl_phase = v.wl_raw >= 20 ? v.wl_raw - 20 : v.wl_raw;",
+          "v.wl_red = v.wl_raw >= 28 && v.wl_raw < 36;",
+          "v.wl_skin = v.wl_wear * 2 + v.wl_red + 6 * v.wl_rare;",
+          "v.wl_hit = v.wl_phase >= 4 && v.wl_phase < 8;",
+          "v.wl_act = (v.wl_phase == 1 || v.wl_phase == 5) ? 1 : 0;",
+          "v.wl_act = (v.wl_phase == 3 || v.wl_phase == 7 || v.wl_phase == 15) ? 3 : v.wl_act;",
+          "v.wl_act = ((v.wl_phase == 4 || v.wl_phase == 6) && (q.property('warland_venue:pose') == 0)) ? 6 : v.wl_act;",
+          "v.wl_act = (v.wl_phase >= 8 && v.wl_phase < 12) ? 8 : v.wl_act;",
+          "v.wl_act = v.wl_phase >= 16 ? 16 : v.wl_act;",
+          "v.wl_hot = v.wl_hit || v.wl_act == 8;",
+          "v.wl_timer = v.wl_hot ? v.wl_timer + q.delta_time : 0;",
+          "v.wl_beat = math.sin(360 * math.clamp(v.wl_timer / 0.6, 0, 1));",
+          "v.wl_blink = v.wl_hit ? 0.22 * v.wl_beat * v.wl_beat : 0;",
+          "v.wl_blink = v.wl_act == 8 ? 0.19 : v.wl_blink;",
+          "v.wl_blink = v.wl_act == 16 ? 0.19 : v.wl_blink;",
+          "v.wl_roar = math.clamp((q.life_time - v.duel_start) / 1.6, 0, 1);",
+          "v.wl_blink = v.wl_phase == 1 ? 0.19 * math.sin(180 * v.wl_roar) : v.wl_blink;",
+          "v.reveal_raw = q.property('warland_venue:reveal');",
+          "v.reveal_since = v.reveal_last == v.reveal_raw ? v.reveal_since : q.life_time;",
+          "v.reveal_last = v.reveal_raw;",
+          "v.reveal_active = q.life_time - v.reveal_since < 4.15 ? v.reveal_raw : 0;",
+          "v.reveal_active = v.reveal_active == 3 ? 0 : v.reveal_active;"
         ],
         "animate": [
-          "motion",
-          "terrain"
+          {
+            "motion": "v.reveal_active == 0"
+          },
+          {
+            "terrain": "v.reveal_active == 0"
+          },
+          "wv_reveal"
         ]
       },
       "render_controllers": [
         "controller.render.warland_venue.geode_colossus"
-      ]
+      ],
+      "particle_effects": {
+        "duel_accent": "warland_venue:duel_geode_colossus",
+        "frenzy_heat": "warland_venue:frenzy_heat_geode_colossus",
+        "frenzy_open": "warland_venue:frenzy_open_geode_colossus"
+      }
     }
   }
 }

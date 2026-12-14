@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "warland:atlas_tuff",
+      "places_feature": "warland:atlas_tuff"
+    },
+    "conditions": {
+      "placement_pass": "underground_pass",
+      "minecraft:biome_filter": [
+        {
+          "any_of": [
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "wl_caverna_palida"
+            }
+          ]
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 30,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "y": {
+        "distribution": "uniform",
+        "extent": [
+          -54,
+          50
+        ]
+      }
+    }
+  }
+}

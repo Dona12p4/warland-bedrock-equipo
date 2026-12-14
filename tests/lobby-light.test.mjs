@@ -17,7 +17,7 @@ test('Seven distinct light levels and tints inside and outside, day seven still 
   if(d>1){assert(stageLight(d)<stageLight(d-1));assert(luminance(lightTints[d-1])<luminance(lightTints[d-2]));}
  }
  assert.equal(stageLight(7),2);assert(luminance(lightTints[6])<.1);
- assert.deepEqual([8,15,22,29].map(stageLight),[12,8,13,15]);
+ assert.deepEqual([8,15,22,29].map(stageLight),[12,8,13,3]);
 });
 test('Every lobby beam from day 8 to 30 has an inside and outside weekly tint',()=>{
  assert.deepEqual([8,15,22,29,30].map(lightVariant),[8,9,10,11,11]);

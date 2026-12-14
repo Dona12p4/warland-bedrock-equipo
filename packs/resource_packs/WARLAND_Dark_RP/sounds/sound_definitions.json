@@ -359,6 +359,42 @@
           "is3D": true
         }
       ]
+    },
+    "warland.gruta.pescador_rugido": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_rugido",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_suelo": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_suelo",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_mordida": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_mordida",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
     }
   }
 }

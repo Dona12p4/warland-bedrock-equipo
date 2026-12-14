@@ -1,5 +1,5 @@
-import { showEquipmentHint } from './EquipmentHud.js';
 import { travelBlocked, blockedTravelHint } from './MobilityPolicy.js';
+import { actionBar } from './ActionBar.js';
 import { wearMobilityItem } from './MobilityWear.js';
 import { Direction, EntityDamageCause, GameMode, Player, system, world } from '@minecraft/server';
 import { MOLT_HOOK as C, hookAtLedge, hookDestination, hookDistance, hookExtension, hookPace, hookPull, hookReach, hookTiming, tetherPose } from '../equipment/MoltHook.js';
@@ -82,7 +82,7 @@ function end(id, text) {
         if (p.isValid) {
             p.startItemCooldown(gesture(c.reel), 0);
             if (text)
-                showEquipmentHint(p, text);
+                actionBar(p, 'weapon', text);
         }
     }
 }
@@ -154,7 +154,7 @@ function start(p) {
     if (remainingCooldown(p.getDynamicProperty(C.reuseKey), now) > 0)
         return;
     if (casts.size >= C.maxActive) {
-        showEquipmentHint(p, notes.busy);
+        actionBar(p, 'result', notes.busy);
         return;
     }
     const range = hookReach(readRiftRank(item, 'hook_reach')), reel = readRiftRank(item, 'hook_reel'), timing = hookTiming(reel);
@@ -164,7 +164,7 @@ function start(p) {
     }
     catch { /* Un chunk descargado o el límite del mundo pueden interrumpir el sondeo. */ }
     if (!target) {
-        showEquipmentHint(p, notes.aim(range));
+        actionBar(p, 'result', notes.aim(range));
         return;
     }
     const lastCast = p.getGameMode() !== GameMode.Creative && wearMobilityItem(slot, item);

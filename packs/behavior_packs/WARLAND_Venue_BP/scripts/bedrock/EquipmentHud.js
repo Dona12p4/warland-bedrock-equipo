@@ -2,6 +2,7 @@
 export function showEquipmentHint(player, text) {
     if (player.dimension.id === 'warland:el_pasado' &&
         (player.getDynamicProperty('warland:first_journey_v1') === 'guide' || player.hasTag('warland_past_film')))
-        return;
+        return false;
     player.onScreenDisplay.setActionBar(text);
+    return true;
 }

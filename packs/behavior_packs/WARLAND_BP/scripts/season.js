@@ -4,7 +4,41 @@ import {days,building,mining,denizens,labels} from './season-days.js';
 import {notifyPlayer} from './chat-notice.js';
 import {placeOf} from './recreation.js';
 import {allowed} from './market.js';
-const key='warland:agenda_30_v1',session=new Map(),ticks=new Map();
+const key='warland:agenda_30_v1',ticks=new Map();
+import {operator} from './operators.js';
+export const gifts=[
+ ['apple','Cosecha','12,5 % de probabilidad extra de obtener una manzana al romper hojas de roble o roble oscuro.','apple'],
+ ['guard','Guardia','Derrota 12 monstruos para recibir un tótem adicional.','totem']
+];
+const epoch=()=>JSON.parse(world.getDynamicProperty('warland:beta_season')||world.getDynamicProperty('warland3:season')||'{}').startedAt||1;
+const firstWeek=()=>day()>=1&&day()<=7;
+export const gifted=id=>firstWeek()&&world.getDynamicProperty('warland:gift_'+id)===epoch();
+export function changeGift(p,id,action,expected=gifted(id)){
+ if(!operator(p))throw Error('Solo administradores.');
+ const row=gifts.find(v=>v[0]===id);
+ if(!row||!firstWeek())throw Error('Disponible en la primera semana.');
+ if(gifted(id)!==expected)throw Error('El estado cambió. Abre de nuevo.');
+ if(action==='announce'){
+  if(!expected)throw Error('Activa primero esta ventaja.');
+  for(const q of world.getPlayers())notifyPlayer(q,row[2]);
+ }else if(action==='toggle')world.setDynamicProperty('warland:gift_'+id,expected?undefined:epoch());
+ else throw Error('Opción desconocida.');
+ console.warn('[WARLAND_GIFT] '+JSON.stringify({actor:p.name,id,action}));
+}
+export async function giftsMenu(p){
+ while(p.isValid&&operator(p)){
+  const f=new ActionFormData().title('WL > Ventajas').body(firstWeek()?'Semana 1\n§a● §rActiva':'Solo semana 1');
+  for(const [id,label,,icon]of gifts)f.button((gifted(id)?'§a● §r':'§7○ §r')+label,'textures/items/'+icon);
+  const a=await f.button('Volver','textures/ui/bitacora/back').show(p),row=gifts[a.selection];
+  if(a.canceled||!row||!firstWeek())return;
+  const [id,label,desc]=row,on=gifted(id),date=day(),token=epoch();
+  const options=new ActionFormData().title('WL > '+label).body(id==='apple'?'Manzanas\n+12,5 %':'Un tótem por\n12 monstruos').button(on?'Desactivar':'Activar','textures/ui/bitacora/quest');
+  if(on)options.button('Anunciar','textures/ui/bitacora/next');
+  const choice=await options.button('Volver','textures/ui/bitacora/back').show(p);
+  if(!choice.canceled&&p.isValid&&date===day()&&token===epoch()&&(choice.selection===0||(on&&choice.selection===1)))
+   changeGift(p,id,choice.selection?'announce':'toggle',on);
+ }
+}
 const sleep=t=>new Promise(done=>system.runTimeout(done,t));
 let day;
 const eligible=p=>p?.isValid&&allowed(p)&&p.getGameMode()===GameMode.Survival;
@@ -29,18 +63,18 @@ function give(p,o,k,id,n){
  try{
   if(bag.addItem(reward)){delete o.claimed[k];save(p,o);return false}
  }catch(e){delete o.claimed[k];save(p,o);throw e}
- notifyPlayer(p,labels[id]+' × '+n+' · '+(k==='week'?'Guardia de la semana':'Reto del día '+k));
+ notifyPlayer(p,labels[id]+' × '+n+' · '+(k==='week'?'Guardia':'Reto completado'));
  return true;
 }
 function claim(p,o,n){
  const row=days[n-1];
  if(row&&o.count[n]>=row[2])give(p,o,n,row[4],row[5]);
- if(o.first>=12)give(p,o,'week','totem_of_undying',1);
+ if(gifted('guard')&&o.first>=12)give(p,o,'week','totem_of_undying',1);
 }
 export function advance(p,kind,n=1){
  const t=day(),task=days[t-1];
  if(!task||!kind||!p?.isValid||n<1)return;
- const guard=kind==='hostile'&&t<=7;
+ const guard=kind==='hostile'&&gifted('guard');
  if(!guard&&kind!==task[1])return;
  const o=record(p);
  if(guard&&o.first<12)o.first++;
@@ -61,7 +95,7 @@ async function agenda(p){
    const mark=o.claimed[d]?'§a✓':d===t?'§6▶':'§7·';
    lines.push(mark+' '+d+'  '+name+'§r\n'+action+(t===d?'  §e'+(o.count[d]||0)+'/'+total:'')+'\n§7'+labels[item]+' × '+n+'§r');
   }
-  const head=page===0?'§6Semana de ventajas§r\nLas hojas de roble y roble oscuro pueden soltar manzanas extra al romperlas. Derrota 12 monstruos en la semana para obtener un tótem adicional ('+o.first+'/12).\n\n':'';
+  const head=page===0?gifts.filter(([id])=>gifted(id)).map(([id,,desc])=>desc+(id==='guard'?' ('+o.first+'/12)':'')+'\n\n').join(''):'';
   const status=days[t-1]?'Día '+t:'Fuera de temporada';
   const f=new ActionFormData().title('Agenda · '+status).body(head+lines.join('\n\n')+'\n\n§7Solo cuenta el día activo. Recolección, combate y construcción en Supervivencia.').button('Ver eventos del mundo');
   const pages=[];if(page>0){f.button('Semana anterior');pages.push(page-1)}
@@ -77,12 +111,12 @@ async function agenda(p){
 export function registerSeason(getDay,connect,registerScores){
  day=getDay;connect(agenda);
  registerScores((p,n)=>{advance(p,'arcade');advance(p,'score',n)});
- world.afterEvents.playerLeave.subscribe(({playerId})=>{session.delete(playerId);ticks.delete(playerId)});
+ world.afterEvents.playerLeave.subscribe(({playerId})=>{ticks.delete(playerId)});
  world.afterEvents.playerBreakBlock.subscribe(e=>{
   const p=e.player,b=e.brokenBlockPermutation;
   if(!eligible(p))return;
   const id=b.type.id;advance(p,mining(id));
-  if(day()>=1&&day()<=7&&/^minecraft:(dark_)?oak_leaves$/.test(id)&&Math.random()<.125&&!b.getAllStates().persistent_bit){
+  if(gifted('apple')&&/^minecraft:(dark_)?oak_leaves$/.test(id)&&Math.random()<.125&&!b.getAllStates().persistent_bit){
    p.dimension.spawnItem(new ItemStack('minecraft:apple'),e.block.center());
   }
  });
@@ -97,15 +131,6 @@ export function registerSeason(getDay,connect,registerScores){
   const t=day(),task=days[t-1];if(!task)return;
   for(const p of world.getPlayers()){
    if(!allowed(p))continue;
-   if(session.get(p.id)!==t&&p.dimension.id==='minecraft:overworld'){
-    const o=record(p);
-    if(o.notice!==t){
-     notifyPlayer(p,'Día '+t+' · '+task[3]+'. '+(task[6]||'Recompensa en /warland:agenda')+'.');
-     if(t<=7&&!o.weekNote){notifyPlayer(p,'Semana de ventajas. Rompe hojas de roble para conseguir manzanas extra y derrota 12 monstruos por un tótem.');o.weekNote=true}
-     o.notice=t;save(p,o);
-    }
-    session.set(p.id,t);
-   }
    const kind=task[1];
    if(kind==='minute'||(kind==='dark'&&p.dimension.id==='minecraft:the_end')||kind===placeOf(p)){
     const prev=ticks.get(p.id),v=prev?.t===t?prev.v+1:1;

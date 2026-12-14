@@ -175,8 +175,10 @@ async function show(p, npc, s, form) {
             return response;
         if (attempt === 0)
             notify(p, M.busy);
-        await new Promise(resolve => system.runTimeout(resolve, 5));
+        if (attempt < 3)
+            await new Promise(resolve => system.runTimeout(resolve, 5));
     }
+    notify(p, M.busyEnd);
     return undefined;
 }
 async function selectOffer(p, npc, s) {
@@ -200,7 +202,7 @@ async function selectOffer(p, npc, s) {
                 continue;
             const wear = item.getComponent('minecraft:durability');
             const enchants = item.getComponent('minecraft:enchantable')?.getEnchantments().map(e => `${e.type.id} ${e.level}`).join(', ') ?? '';
-            options.push({ slot, original: snapshot(item), label: pieceLabel(slot, item.nameTag, wear?.damage ?? 0, wear?.maxDurability ?? 0, enchants) + (sample(item, true) ? ' · muestra' : ' · equipo propio') });
+            options.push({ slot, original: snapshot(item), label: pieceLabel(slot, item.nameTag, wear?.damage ?? 0, wear?.maxDurability ?? 0, enchants) + (sample(item, true) ? ' · muestra' : ' · propia') });
         }
         // Una sola pieza no necesita una ventana de elección. La fotografía sigue
         // vinculada a su ranura y se revalida antes de cobrar, igual que con varias.
@@ -249,10 +251,11 @@ async function interact(p, npc, s = session) {
         }
         const assembly = isAssembly(offer) ? offer : undefined;
         const recipe = isAssembly(offer) ? undefined : offer;
-        const base = slot >= 0 ? c.getItem(slot) : undefined;
+        const items = Array.from({ length: c.size }, (_, i) => c.getItem(i));
+        const base = slot >= 0 ? items[slot] : undefined;
         if (slot >= 0 && !sameItem(snapshot(base), original))
             throw new ForgeError('changed');
-        const hasSamples = assembly && ASSEMBLY_RECIPES[assembly].ingredients.every(ingredient => Array.from({ length: c.size }, (_, i) => c.getItem(i)).reduce((n, item) => n + (item?.typeId === ingredient.typeId && sample(item) ? item.amount : 0), 0) >= ingredient.count);
+        const hasSamples = assembly && ASSEMBLY_RECIPES[assembly].ingredients.every(ingredient => items.reduce((n, item) => n + (item?.typeId === ingredient.typeId && sample(item) ? item.amount : 0), 0) >= ingredient.count);
         const personal = !!s.camp && (assembly ? !hasSamples : !sample(base, true));
         if ((!assembly || !s.camp) && !sample(base, !assembly) && !personal) {
             notify(p, M.samplesOnly);
@@ -270,9 +273,15 @@ async function interact(p, npc, s = session) {
             output.setDynamicProperty(FORGE_RECEIPT, purchaseId);
         const label = assembly ? ASSEMBLY_RECIPES[assembly].label : FORGE_RECIPES[recipe].label;
         // Solo cobra materiales del mismo origen que la pieza: propios o muestras.
-        const slots = Array.from({ length: c.size }, (_, i) => { const item = c.getItem(i); return i === slot || (personal ? !sample(item) : sample(item)) ? snapshot(item) : null; });
         // Un null filtrado puede ocultar equipo personal: los huecos vienen del inventario real.
-        const emptySlots = Array.from({ length: c.size }, (_, i) => i).filter(i => c.getItem(i) === undefined);
+        const emptySlots = [];
+        const slots = items.map((item, i) => {
+            if (item === undefined) {
+                emptySlots.push(i);
+                return null;
+            }
+            return i === slot || (personal ? !sample(item) : sample(item)) ? snapshot(item) : null;
+        });
         let plan;
         try {
             plan = assembly ? makeAssemblyPlan(assembly, slots, snapshot(output), emptySlots) : makeForgePlan(recipe, slot, slots, snapshot(output));

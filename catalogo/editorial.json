@@ -88,7 +88,7 @@
     },
     {
       "name": "Venue · Agenda y eventos",
-      "summary": "Consulta los eventos, reconoce las criaturas y sigue las visitas del Herrero Nómada.",
+      "summary": "Sigue el haz de los cinco colosos, registra sus encuentros en el Bestiario y consulta la agenda del Herrero Nómada.",
       "patterns": [
         "*/WARLAND_Venue_BP/*",
         "*/WARLAND_Venue_RP/*"
@@ -196,8 +196,10 @@
     },
     {
       "name": "El Pasado",
-      "summary": "Al terminar la introducción recibes «[Dios]: Sigue la luz» una vez en el chat. «Busca la luz» se mantiene abajo hasta salir de El Pasado. Recorre las ruinas hasta el Titán, espera su desaparición y cruza la luz de salida. La música continúa durante el descenso y se apaga gradualmente en el lobby.",
+      "summary": "Al entrar en El Pasado verás los ajustes recomendados de video y audio. Al pulsar Empezar, recorres las tomas en espectador mientras se apaga la música de carga. El portal azul del lobby lleva a las cuatro máquinas del Observatorio del Eclipse. El violeta lleva a la Plaza de los Dos Soles y a los estadios Brasa y Fulgor. Al terminar la introducción recibes «[Dios]: Sigue la luz» una vez en el chat. «Busca la luz» se mantiene abajo hasta salir de El Pasado. Recorre las ruinas hasta el Titán, espera su desaparición y cruza la luz de salida. La música continúa durante el descenso y se apaga gradualmente en el lobby.",
       "patterns": [
+        "*first-journey*",
+        "*journey-notice*",
         "*past-*",
         "*past_*",
         "*pasado*"
@@ -321,8 +323,8 @@
       ]
     },
     {
-      "name": "Particulas ambientales por bioma",
-      "summary": "85 efectos de MrsTrader integrados en el completo WARLAND; hojas, luciernagas, lluvia, nieve, polvo y ambiente del Nether con limites para movil. No invade el Umbral.",
+      "name": "Paisajes del mundo normal y partículas ambientales",
+      "summary": "Diez biomas propios de WARLAND en terreno nuevo. Bosque de amatista, oasis de desierto, costa tropical, bosque de zafiros, selva de manglares, playa de palmeras, caverna pálida, océano de musgo, bosque de otoño y orilla de los cerezos. Sin fauna adicional. El módulo conserva los 85 efectos de MrsTrader con límites para móvil.",
       "patterns": [
         "*BiomesParticles*"
       ]

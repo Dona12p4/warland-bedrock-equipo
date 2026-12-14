@@ -8,7 +8,8 @@ import {guideRecipes} from './guide-recipes.js';
 import {buildReferences,inlinePage} from './guide-links.js';
 import {available,entries} from './bitacora-guide.js';
 
-const TABS=['Misiones','Parcelas','Equipos','Perfil','Guía','Ir al lobby'];
+const TABS=['Perfil','Misiones','Guía','Equipos','Parcelas','Ir al lobby'];
+const tabs=['profile','main','library/open','roster','plots','visit'];
 const PAGES=['main','plots','roster','profile','guide','visit'];
 const ART='textures/ui/bitacora/';
 const TASKS={easy:'Tiempo conectado',medium:'Enemigos derrotados',hard:'Chunks explorados'};
@@ -26,9 +27,9 @@ export const category=id=>eventCategory.has(id)?eventCategory.get(id):['warcoins
  ['warland:ambar_ancestral','warland:botas_raiz',...guideMetals.map(([id])=>id)].includes(id)?2:
  ['hog:confetti_gun','warland:peto_del_osario','warland:alarma','plush','warland:espada_espectral_prueba','warland:vision_umbral','warland:brujula_umbral_prueba','warland:claridad_umbral','warland:claridad_umbral_i'].includes(id)?2:1;
 const glyphs=['quest','mob_sculk','craft','sanctuary'];
-function visibleCards(day,player){
- if(world.getDynamicProperty?.('warland:guide_all')===true)return entries;
- return available(day,undefined,eventDiscoveries(player,world));
+function visibleCards(day,player,pool=entries){
+ if(world.getDynamicProperty?.('warland:guide_all')===true)return pool;
+ return available(day,undefined,eventDiscoveries(player,world),pool);
 }
 let refs;
 export function guideIndex(){return refs??=buildReferences(entries,category,guideRecipes)}
@@ -44,37 +45,54 @@ const itemGroups=[
 ];
 function itemSection(id){
  const part=id.split(':').at(-1);
- if(/_chestplate$|^coraza_|^botas_raiz$|^peto_del_osario$/.test(part))return 'armor';
+ if(/_(helmet|chestplate|leggings|boots)$|^(capucha|casco|yelmo|diadema|coraza|grebas|botas)_|^peto_del_osario$/.test(part))return 'armor';
  if(['espada_espectral_prueba','astral_spear','horizon_bow','void_scythe','shadow_daggers','telluric_hammer','chitin_staff'].includes(part))return 'weapons';
  if(['vision_umbral','brujula_umbral_prueba','claridad_umbral','claridad_umbral_i'].includes(part))return 'umbral';
  if(['molt_hook','zephyr_cloak','primordial_totem'].includes(part))return 'gear';
  if(['hog:confetti_gun','plush','warland:alarma'].includes(id))return 'other';
  return 'materials';
 }
+// Cache only static membership. Unlocks and personal discoveries are evaluated per request.
+let folders;
+function chapter(i,group){
+ if(!folders){
+  folders=new Map();
+  const push=(k,entry)=>{if(!folders.has(k))folders.set(k,[]);folders.get(k).push(entry)};
+  for(const entry of entries){
+   const id=entry[0],key=category(id);
+   push(key,entry);
+   if(key===2||key===5)push(itemSection(id),entry);
+  }
+ }
+ return folders.get(group?group[0]:i)??[];
+}
 function library(day,page,isAdmin,player){
  const [,mode,folder,item,view]=page.split('/');
  const preview=mode==='preview'&&isAdmin;
- const visible=preview?entries:visibleCards(day,player);
+
  const root='library/'+(preview?'preview':'open'),note=preview?'Vista previa\nSolo admin':'Semana '+(1+Math.floor((day-1)/7))+'\nDía '+((day-1)%7+1);
  if(folder===undefined){
   const rows=groups.map((label,i)=>({text:label,page:root+'/'+i,icon:i<4?ART+glyphs[i]:eventBadges[i-4]}));
   if(isAdmin&&!preview)rows.unshift(link('Vista de administrador','library/preview','admin'));
-  return {title:preview?'Catálogo':'Guía',symbol:'help',body:note,rows:[...rows,link('Volver',preview?'library/open':'main','back')]};
+  return {title:preview?'Catálogo':'Guía',symbol:'help',body:note,rows:[...rows,link('Volver',preview?'library/open':'profile','back')]};
  }
  const i=Number(folder);
  const group=i===2&&itemGroups.find(([key])=>item==='section-'+key);
+ const detail=!group&&item&&!item.startsWith('locked');
+ const pool=detail?entries:chapter(i,group);
+ const visible=preview?pool:visibleCards(day,player,pool);
  if(i===2&&!group&&(!item||(!item.startsWith('locked')&&
      !visible.some(([id])=>id===item)&&!guideIndex().byId.get(item)?.extra))){
   const rows=itemGroups.map(([key,text,icon])=>({text,icon:'textures/items/'+icon,page:root+'/2/section-'+key}));
   return {title:groups[2],symbol:'craft',body:note,rows:[...rows,link('Volver',root,'back')]};
  }
- if(!group&&item&&!item.startsWith('locked')){
+ if(detail){
   const {byId,read}=guideIndex(),seen=new Set(visible.map(row=>row[0]));
   const allowed=r=>r&&(r.extra?(!r.guard||seen.has(r.guard)):seen.has(r.id));
   const entry=byId.get(item);
   if(allowed(entry)&&entry.chapter===i){
    const diagram=view!=='info'&&guideDiagram(item,byId,allowed,view==='build');
-   if(diagram)return diagramForm(diagram,root+'/'+folder,byId);
+   const full=diagram&&(!diagram.smith||view==='build')?diagramForm(diagram,root+'/'+folder,byId):undefined;
    const {id,title,body,icon}=entry;
    const picture=i===1&&icon?.startsWith(ART+'mob_')?icon.replace('/mob_','/motion_'):icon;
    const rows=[{text:'Volver',page:root+'/'+folder,icon:picture||ART+glyphs[i],guideBack:true}];
@@ -83,24 +101,35 @@ function library(day,page,isAdmin,player){
     const r=byId.get(dest);
     if(allowed(r))rows.push({id:dest,text:r.title,page:root+'/'+r.chapter+'/'+dest,icon:r.icon,guideJump:true});
    }
-   const drawing=guideDiagram(id,byId,allowed,true);
-   const visual=drawing&&{text:drawing.type==='source'?'Ver origen':'Ver receta',page:root+'/'+folder+'/'+id+'/build',guideJump:true};
-   return {title,body,runs,visual,detail:true,guide:true,recipe:false,rows};
+   const drawing=full||view==='build'?null:guideDiagram(id,byId,allowed,true);
+   const sheet=full||(drawing&&diagramForm(drawing,root+'/'+folder,byId));
+   const visual=sheet&&{page:root+'/'+folder+'/'+id+'/build',cells:sheet.rows.slice(2)};
+   const article={title,body,runs,visual,detail:true,guide:true,recipe:false,rows};
+   return full?{...full,article}:article;
   }
  }
- const rows=entries.filter(([id])=>group?[2,5].includes(category(id))&&itemSection(id)===group[0]:category(id)===i).map(entry=>{
+ const unlocked=new Set(visible);
+ const rows=chapter(i,group).map(entry=>{
   const [id,label,,icon]=entry;
-  if(visible.includes(entry))return {text:label,page:root+'/'+category(id)+'/'+id,icon:icon||ART+glyphs[i],guideJump:!!group};
+  if(unlocked.has(entry))return {text:label,page:root+'/'+category(id)+'/'+id,icon:icon||ART+glyphs[i],guideJump:!!group};
   const lock=id.startsWith('warland_venue:rift_')?'locked-rift':id.startsWith('warland_venue:')||id.startsWith('warland_meteor:')?'locked-beast':'locked';
   const sprite=icon===ART+'face'?'face':icon?.startsWith(ART+'mob_')?icon.slice(ART.length):i===2?'craft':glyphs[i];
   return {text:'???',icon:ART+'locked_'+sprite,page:root+'/'+i+'/'+lock,guideJump:!!group};
  });
  if(item?.startsWith('locked'))return {title:'???',body:item==='locked-rift'?'Consulta esta ficha cuando haya una grieta abierta o se esté repartiendo su botín. Revisa la Agenda.':item==='locked-beast'?'Observa al coloso en acción a menos de 40 bloques con la vista despejada. El Bestiario guardará tu descubrimiento.':'Se revelará al avanzar la línea del tiempo.',detail:true,rows:[{...link('Volver',root+'/'+i,'locked_help'),guideBack:true}]};
  if(!rows.length)return {title:groups[i],body:'Las fichas aparecerán al desbloquearse en la línea del tiempo.',detail:true,rows:[link('Volver',root,glyphs[i])]};
- return {title:group?group[1]:groups[i],symbol:glyphs[i]||'help',body:note,rows:[...rows,link('Volver',group?root+'/2':root,'back')]};
+ return {guideList:true,title:group?group[1]:groups[i],symbol:glyphs[i]||'help',body:note,rows:[...rows,link('Volver',group?root+'/2':root,'back')]};
 }
 // The scrolling panel keeps a single native index for each action.
-export function paginate(data){
+export function paginate(data,position=0){
+ if(data.guideList&&data.rows.length>9){
+  const size=8,count=Math.ceil((data.rows.length-1)/size),index=Math.min(count-1,Math.max(0,position));
+  const rows=data.rows.slice(index*size,Math.min((index+1)*size,data.rows.length-1));
+  if(index)rows.unshift({text:'Anterior',offset:-1,icon:ART+'back'});
+  if(index+1<count)rows.push({text:'Siguiente',offset:1,icon:ART+'next'});
+  return {...data,body:data.body+'\n'+(index+1)+' / '+count,footer:true,index,rows:[data.rows.at(-1),...rows]};
+ }
+ if(data.article)data=data.article;
  if(data.guide&&!data.recipe)return {...data,...inlinePage(data),index:0};
  if(data.title.startsWith('WARLAND | ')||data.detail||data.recipe)return {...data,index:0};
  return {...data,index:0,footer:true,rows:[data.rows.at(-1),...data.rows.slice(0,-1)]};
@@ -108,12 +137,12 @@ export function paginate(data){
 export function journal(ctx,p,r,a,page,isAdmin,execute){
  const season=ctx.w3?.getSeason?.();
  const index=PAGES.indexOf(page),day=Math.max(readDay?.()??1,Math.min(30,ctx.w3?.getPlayDay?.()??(season?seasonDay(season,Date.now()):0)));
+ if(page==='guide')return library(day,'library/open',isAdmin,p);
+ if(page.startsWith('library/'))return library(day,page,isAdmin,p);
  const team=teamFor(ctx.teams,r.id),leader=team?.owner===r.id;
  const name=id=>ctx.records.get(id)?.name??'Jugador';
  const act=(text,key,arg)=>({text,run:()=>execute.action(key,arg),close:true});
  const back=page=>link('Volver',page,'back');
- if(page==='guide')return library(day,'library/open',isAdmin,p);
- if(page.startsWith('library/'))return library(day,page,isAdmin,p);
  if(page==='members'&&team){
   const online=new Set(world.getAllPlayers().map(q=>q.name));
   return {title:'Miembros',symbol:'team',body:team.name+'§r\n'+countText(team.members.length,'miembro'),rows:[
@@ -149,9 +178,10 @@ export function journal(ctx,p,r,a,page,isAdmin,execute){
   ].map(([text,n,icon])=>({text:text+'   §6'+n,icon:ART+icon,page:'profile'})).concat(back('profile'))};
  }
  if(index<0)return;
- const rows=TABS.map((text,i)=>link(text,i===4?'library/open':PAGES[i]));
+ const rows=TABS.map((text,i)=>link(text,tabs[i]));
  let primary,secondary={text:'§r'},body,stats,art=['missions','plots','teams','profile','guide','lobby'][index];
  if(index===0){
+  secondary=link('Globales','goals');
   ctx.w3.sync(p);
   const today=localDay(Date.now()),current=ctx.w3.repo.get(r.id),missions=current.days[today];
   const k=activeMission(missions);
@@ -178,13 +208,13 @@ export function journal(ctx,p,r,a,page,isAdmin,execute){
   stats=[timeLabel(r.playMs),r.kills,r.mobs,r.deaths,a.balance,a.maximumHealth/2];
   primary={text:'Progreso',page:'progress'};
  }else{
-  if(p.dimension?.id==='minecraft:the_end'){
+  if(!isAdmin&&p.dimension?.id==='minecraft:the_end'){
    body=lines('Viaje bloqueado','Busca la grieta para salir del Umbral.');
-   primary=link('Volver','main');
+   primary=link('Volver','profile');
   }else{
-   body=lines('¿Ir al lobby?','Quédate quieto 10 segundos.');
+   body=lines('¿Ir al lobby?');
    primary={text:'Viajar',run:()=>{if(!transfer)throw Error('Lobby no disponible.');return transfer(p)},close:true};
-   secondary=link('Cancelar','main');
+   secondary=link('Cancelar','profile');
   }
  }
  rows.push({...primary,icon:ART+art},secondary);
@@ -193,5 +223,5 @@ export function journal(ctx,p,r,a,page,isAdmin,execute){
   if(!isAdmin)rows.push({text:'§r'});
   stats.forEach((n,i)=>rows.push({text:'§'+i+'§r'+n}));
  }
- return {title:'WARLAND | '+TABS[index],body,rows};
+ return {title:'WARLAND | '+TABS[tabs.indexOf(page)],body,rows};
 }

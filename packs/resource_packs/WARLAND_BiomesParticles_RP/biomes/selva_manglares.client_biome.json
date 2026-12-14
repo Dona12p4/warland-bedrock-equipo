@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:selva_manglares"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#347A32"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#5F963C"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#38987E"
+      }
+    }
+  }
+}

@@ -1,3 +1,9 @@
+## WARLAND 3 · Fuente compartida 0.8.104
+
+La carpeta `packs/` y el orden de activación corresponden a la integración de las cuevas, el Atlas y los cambios del equipo. Incluyen el sellado de la base de las Pozas de Fulgor. Consulta [los paisajes y viajes](PAISAJES-0892.md), [las cuevas y el equipo](UMBRAL-EQUIPO-08101.md) y [los Colosos](VENUE-COLOSOS-2.md).
+
+Usa [la preparación del equipo](INICIO-OTRA-CUENTA.md) para una copia independiente. Un laboratorio nuevo utiliza Bedrock 1.26.70.3. Se respeta la versión registrada de los laboratorios existentes. El mundo publicado se identifica por `world-release.json`. Las notas que siguen describen entregas históricas.
+
 ## WARLAND 0.8.82 · Organización de la fuente · 14/12/2026
 
 Base de juego `b152e3b` con el Atlas del Umbral, cuevas y juegos, la agenda de temporada y los cambios de la 0.8.81. La instalación local de la beta y Shared se verificó antes de preparar esta rama. El servidor 19152 sigue separado. Esta revisión de código conserva el mundo, los inventarios y el calendario. El mapa de laboratorio se distribuye por separado.

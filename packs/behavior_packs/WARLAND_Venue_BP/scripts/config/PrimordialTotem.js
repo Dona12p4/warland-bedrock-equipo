@@ -3,7 +3,7 @@ export const TOTEM = {
     cooldown: 'warland_venue:totem_roar', key: 'warland_venue:cd_totem_roar',
     cooldownMs: 18000, impactTicks: 15, range: 8, angle: 60, allyRange: 6,
     slowTicks: 100, slowAmplifier: 3, buffTicks: 100, maxTargets: 24,
-    signal: 'animation.warland_venue.totem_signal', particle: 'warland_venue:totem_roar',
+    particle: 'warland_venue:totem_roar',
 };
 export const TOTEM_TEXT = {
     ready: '§a[Rugido listo · Usar / mano secundaria: Agacharse]',

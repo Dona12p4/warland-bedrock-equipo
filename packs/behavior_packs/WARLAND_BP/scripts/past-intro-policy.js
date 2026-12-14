@@ -50,3 +50,16 @@ export function introFrame(seconds){
  }
  return {position,target,fov:last.fov,memory,reveal};
 }
+
+// Thirty samples in camera order, at two ticks per sample. Include the
+// elevated skyline, its ruined twin and the cave even on a slow client.
+export function introPreload(){
+ const {panAt,panEnd,glitchAt,revealAt}=PAST_INTRO;
+ const times=Array.from({length:28},(_,i)=>glitchAt*i/28);
+ times[17]=panAt;times[23]=panEnd;
+ return [...times,glitchAt+.03,revealAt+.1].map(introFrame);
+}
+export function lensPose(frame){
+ const [x,y,z]=frame.position,[tx,ty,tz]=frame.target,dx=tx-x,dz=tz-z;
+ return {feet:{x,y:y-1.62,z},rotation:{x:-Math.atan2(ty-y,Math.hypot(dx,dz))*180/Math.PI,y:-Math.atan2(dx,dz)*180/Math.PI}};
+}

@@ -9,5 +9,20 @@
   },
   "warland_meteor:core": {
     "sound": "amethyst_block"
+  },
+  "warland_venue:trophy_geode_colossus": {
+    "sound": "stone"
+  },
+  "warland_venue:trophy_astral_centipede": {
+    "sound": "stone"
+  },
+  "warland_venue:trophy_golden_owl": {
+    "sound": "stone"
+  },
+  "warland_venue:trophy_coastal_crab": {
+    "sound": "stone"
+  },
+  "warland_venue:trophy_gorilla": {
+    "sound": "stone"
   }
 }

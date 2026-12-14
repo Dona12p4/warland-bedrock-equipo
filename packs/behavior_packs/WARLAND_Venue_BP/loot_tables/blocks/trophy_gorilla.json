@@ -1,0 +1,14 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "warland_venue:trophy_gorilla",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

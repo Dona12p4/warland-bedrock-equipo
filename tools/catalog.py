@@ -229,6 +229,18 @@ def generate(root=ROOT):
             name=hashlib.sha256(png).hexdigest()[:24]+'.png'
             (model_dir/name).write_bytes(png)
             data['images'][key]='models/'+name
+    # Load large technical trees on demand, even from a local file:// catalog.
+    for entry in data['entries']:
+        if entry['category'] not in ('mobs','blocks','settings','interface') or 'details' not in entry:
+            continue
+        details=json.dumps(entry['details'],ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+        if len(details.encode()) <= 65536:
+            continue
+        stamp=hashlib.sha256(details.encode()).hexdigest()[:24]
+        script='window.WARLAND_DETAILS=window.WARLAND_DETAILS||{};window.WARLAND_DETAILS["'+stamp+'"]='+details+';'
+        (model_dir/('detail-'+stamp+'.js')).write_text(script,encoding='utf-8',newline='\n')
+        entry['detailKey']=stamp
+        del entry['details']
     # Geometry and clips are loaded only when opening a 3D card.
     for key,model in list(data['models'].items()):
         model_json=json.dumps(model,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')

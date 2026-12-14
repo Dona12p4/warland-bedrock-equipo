@@ -12,6 +12,7 @@ Ejecuta los comandos desde la raíz del repositorio. Para consultar los modos de
 | Generar el Atlas | [catalog.py](catalog.py) y [build_site.py](build_site.py) | La compilación web queda en la carpeta local del proyecto. |
 | Preparar el complemento | [build_unified.py](build_unified.py) | Une los módulos manteniendo el orden de activación. |
 | Preparar el sonido local | [prepare_arrival_audio.py](prepare_arrival_audio.py) y [prepare_past_glitch.py](prepare_past_glitch.py) | Material con distribución restringida. Consulta la [guía de audio](../docs/LLEGADA-AUDIO-MIXKIT.md). |
+| Preparar estructuras | [prepare_discoveries.py](prepare_discoveries.py) | [Descarga y verificación local](../docs/EXPLORACION-REMOTA.md) de los cinco archivos. |
 | Ensayar el paquete integrado | [verify_unified_native.py](verify_unified_native.py) | Usa las [sondas de Bedrock](probes/) sobre una copia de laboratorio. |
 | Comprobar el arranque en Linux | [verify_linux_lab.py](verify_linux_lab.py) | Descarga la referencia pública del mundo y comprueba el inicio y cierre del laboratorio. |
 

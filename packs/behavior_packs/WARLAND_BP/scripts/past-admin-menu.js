@@ -17,7 +17,7 @@ export function pastAdminPage(p){
   action('past-intact','Antes de la ceniza','plot',()=>enterPast(p,true)),
   action('past-lobby','Llegada al lobby','sanctuary',()=>inPast(p)?exitPast(p,true):p.runCommand('warland:llegada')),
   {id:'past-restart',text:'Reiniciar ciclo',icon:'textures/ui/bitacora/team',page:'past-restart'},
-  {text:'Volver',page:'admin'},
+  {text:'Volver',page:'dimensions'},
  ]};
 }
 

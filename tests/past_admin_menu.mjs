@@ -25,12 +25,18 @@ Object.assign(ctx,{activeMission:()=> 'easy',teamFor(){},localDay:()=>'',W3:{mis
 vm.runInContext(read('guide-events.js'),ctx);
 vm.runInContext(read('bitacora.js'),ctx);
 vm.runInContext(read('inventory-menu.js'),ctx);const make=vm.runInContext('createInventoryMenu',ctx),messages=[];
-const menu=make({ready:()=>true,recordFor:()=>({id:'a'}),teams:[],w3:{ensure(){},sync(){},repo:{get:()=>({days:{'':{easy:{target:600000,progress:0,paid:false}}},balance:0,maximumHealth:20})},getSeason:()=>({startedAt:null,firstMandateAt:null})},message:(p,s)=>messages.push(s)});
-replies.push('Administración','El Pasado y llegadas','Antes de la ceniza');await menu.open(player);assert.equal(forms[0].title,'WARLAND | Misiones');assert.equal(forms[2].title,'WL > El Pasado');assert.deepEqual(forms[0].buttons,['Misiones','Parcelas','Equipos','Perfil','Guía','Ir al lobby','Ver en HUD','§r','Administración']);assert.deepEqual(calls.at(-1),['enter',true]);assert.equal(forms.length,3,'Travel closes the menu before cinematic');
-forms.length=0;await menu.open(player,'beta');assert(forms[0].buttons.includes('El Pasado y llegadas'));
+const menu=make({ready:()=>true,recordFor:()=>({id:'a'}),teams:[],w3:{insurance:{enabled:()=>false},ensure(){},sync(){},repo:{get:()=>({days:{'':{easy:{target:600000,progress:0,paid:false}}},balance:0,maximumHealth:20})},getSeason:()=>({startedAt:null,firstMandateAt:null})},message:(p,s)=>messages.push(s)});
+replies.push('Administración','Dimensiones','El Pasado y llegadas','Antes de la ceniza');
+await menu.open(player);
+assert.equal(forms[0].title,'WARLAND | Perfil');
+assert.deepEqual(forms[0].buttons.slice(0,9),['Perfil','Misiones','Guía','Equipos','Parcelas','Ir al lobby','Progreso','§r','Administración']);
+assert.equal(forms[3].title,'WL > El Pasado');assert.deepEqual(calls.at(-1),['enter',true]);assert.equal(forms.length,4);
+forms.length=0;await menu.open(player,'health');assert(forms[0].buttons.includes('Probar muerte'));
+forms.length=0;await menu.open(player,'events');assert(forms[0].buttons.includes('Lluvia de meteoritos'));
+forms.length=0;await menu.open(player,'main');assert(forms[0].buttons.includes('Globales'));
 forms.length=0;player.name='visitante';await menu.open(player);assert(!forms[0].buttons.includes('Administración'));
 forms.length=0;await menu.open(player,'past');assert.equal(forms.length,0);assert(messages.some(s=>/administradores/.test(s)));
-forms.length=0;player.name='Hatsudemiku';beta=false;replies.push('Administración');await menu.open(player);assert(forms[1].buttons.includes('El Pasado y llegadas'));
+forms.length=0;player.name='Hatsudemiku';beta=false;replies.push('Administración','Dimensiones');await menu.open(player);assert(forms[2].buttons.includes('El Pasado y llegadas'));
 console.log('PASS: Administration/Beta navigation, authorized actions, hidden nonadmin access, travel menu closure, replay guard and return routing.');
 
 // Inspect the owner and delegated menus after all journal changes are merged.
@@ -40,16 +46,16 @@ console.log('PASS: Administration/Beta navigation, authorized actions, hidden no
  vm.runInContext(read('admin-inspector.js'),reader);ctx.roster=reader.roster;
  const other={name:'Prueba',isValid:true,id:'9'};
  ctx.world.getAllPlayers=()=>[player,other];ctx.world.getDynamicPropertyIds=()=>[];
- beta=true;forms.length=0;replies.push('Inventarios');await menu.open(player,'admin');
+ beta=true;forms.length=0;replies.push('Poderes de admin','Inventarios');await menu.open(player,'admin');
  assert.equal(forms.at(-1).title,'WL > Inventarios');assert(forms.at(-1).buttons.includes('Prueba'));
- assert(forms[0].buttons.includes('Administrar OP'));
- forms.length=0;replies.push('Administrar OP');await menu.open(player,'admin');
+ assert(forms[1].buttons.includes('Administrar OP'));
+ forms.length=0;replies.push('Administrar OP');await menu.open(player,'powers');
  assert(forms.at(-1).buttons.includes('Dar OP · Prueba'));
  forms.length=0;await menu.open(player,'admin');assert(!forms.at(-1).buttons.includes('Siguiente'));
- assert(forms.at(-1).buttons.includes('Pruebas de la beta'));
+ assert.deepEqual(forms.at(-1).buttons,['Volver','Línea del tiempo','Dimensiones','Eventos','Salud y seguro','Poderes de admin']);
  for(const f of forms)for(let i=2;i<f.buttons.length;i++)assert(f.icons[i]&&f.icons[i]!=='textures/ui/bitacora/admin',f.buttons[i]);
  ctx.world.getDynamicProperty=k=>k==='warland:operator_9'?'Prueba':true;
- forms.length=0;await menu.open({...player,...other},'admin');
+ forms.length=0;await menu.open({...player,...other},'powers');
  assert(forms[0].buttons.includes('Inventarios'));assert(!forms[0].buttons.includes('Administrar OP'));
  ctx.world.getDynamicProperty=()=>beta;beta=false;
 }
@@ -103,8 +109,8 @@ for (const f of ['policy','runtime']){
 const adm={name:'DanielGamerSC',id:'x',dimension:{id:'overworld'},isValid:true,sendMessage(){}};
 await tc.showTimeline({...adm,name:'visitante'});assert.equal(shown.length,0);
 for(const enabled of [true,false]){
- choices.push(5,0);await tc.showTimeline(adm);
- assert.equal(shown.at(-2)[5],'Semana de administración');
+ choices.push(6,1);await tc.showTimeline(adm);
+ assert.equal(shown.at(-2)[6],'Guía');
  assert.equal(toggles['warland:guide_all']===true,enabled);
  assert.equal(tc.currentDay(),1);assert.deepEqual(Object.keys(toggles),['warland:guide_all']);
 }

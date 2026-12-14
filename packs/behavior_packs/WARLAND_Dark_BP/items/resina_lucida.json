@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:resina_lucida",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "wl_resina_lucida"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "Resina lúcida"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -49,6 +49,26 @@ function render(){
  $('#content').innerHTML=filtered.length?filtered.slice(0,limit).map((e,i)=>list?row(e,i):card(e,i)).join(''):'<div class="empty">No hay coincidencias. Prueba otro nombre o quita el filtro de paquete.</div>';
  $('#more').hidden=filtered.length<=limit;$('#more').textContent=`Mostrar más (${Math.min(limit,filtered.length)} de ${filtered.length})`;
 }
+function loadTechnicalDetails(panel,key){
+ if(!panel||!key||!/^[0-9a-f]{24}$/.test(key))return;
+ const pre=panel.querySelector('pre');
+ let loading=false;
+ panel.addEventListener('toggle',()=>{
+  if(!panel.open||loading)return;
+  loading=true;
+  function render(){
+   const data=window.WARLAND_DETAILS?.[key];
+   if(data!==undefined){pre.textContent=JSON.stringify(data,null,2);return;}
+   loading=false;
+   pre.textContent='No se pudieron cargar los datos. Cierra esta sección y vuelve a abrirla.';
+  }
+  if(window.WARLAND_DETAILS?.[key]!==undefined){render();return;}
+  const script=document.createElement('script');
+  script.src='models/detail-'+key+'.js';
+  script.onload=script.onerror=()=>{script.remove();render();};
+  document.head.append(script);
+ });
+}
 async function openDetail(e){
  const token=++detailToken;
  viewer?.dispose();viewer=null;
@@ -62,9 +82,10 @@ async function openDetail(e){
  const audio=(e.audio?.map(p=>`<div><small>${esc(p.split('/').at(-1))}</small><audio controls preload="none" src="${esc(href(p))}"></audio></div>`).join('')??'')+(e.sourceUrl?`<a class="source-link" href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">Escuchar en Mixkit ↗</a>`:'');
  const recipe=e.category==='recipes'&&e.details.pattern?`<div class="recipe">${e.details.pattern.flatMap(r=>[...r]).map(c=>`<div>${esc(c===' '?'':e.details.key?.[c]?.item??c)}</div>`).join('')}</div><p>Resultado: ${esc(JSON.stringify(e.details.result))}</p>`:'';
  const image=e.image&&D.images[e.image]?`<img class="detail-image" src="${D.images[e.image]}" alt="Textura de ${esc(e.name)}">`:'';
- const technical=`${fileLink(e.path)}<details><summary>Datos exactos del archivo</summary><pre>${esc(JSON.stringify(e.details??e,null,2))}</pre></details>`;
+ const technical=`${fileLink(e.path)}<details data-technical><summary>Datos exactos del archivo</summary><pre>${e.detailKey?'Cargando…':esc(JSON.stringify(e.details??e,null,2))}</pre></details>`;
  const info=`${explanation}${facts}${image}${cmd}${recipe}${audio}${links}${e.resident?`<button data-resident="${esc(e.resident)}">Ver criatura residente →</button>`:''}${e.category==='mobs'?'<p class="native-note">La vida y el daño mostrados son componentes base del JSON. Los scripts y fases pueden modificar el comportamiento durante la partida.</p>':''}${technical}`;
  $('#detail-body').innerHTML=main+(e.model?`<div class="detail-cols"><div><div class="preview" id="model"><div class="preview-caption">ARRASTRA PARA GIRAR · RUEDA PARA ACERCAR</div></div><div class="model-controls"><select id="clip" aria-label="Animación"><option value="">Pose del modelo</option>${D.models[e.model].clips.map(k=>`<option value="${esc(k)}">${esc(k.split('.').at(-1).replaceAll('_',' '))}</option>`).join('')}</select><button id="play-model">Pausar</button><button id="reset-model">Encuadrar</button></div><p class="model-note" id="model-note">Geometría, textura y pistas numéricas de los paquetes actuales. Estados de juego, capas emisivas y expresiones Molang deben comprobarse en Bedrock.</p></div><div>${info}</div></div>`:info);
+ loadTechnicalDetails($('#detail-body [data-technical]'),e.detailKey);
  if(!$('#detail').open)$('#detail').showModal();$('#detail').scrollTop=0;
  if(e.model){try{const model=await loadModel(D.models[e.model]);if(token!==detailToken||!$('#detail').open)return;viewer=window.createWarlandViewer($('#model'),model,D.images);$('#clip').onchange=()=>{const unsupported=viewer.setClip($('#clip').value);$('#model-note').textContent=unsupported?'Este clip contiene expresiones Molang. Aquí se reproducen sus pistas numéricas; la versión completa se comprueba en Bedrock.':'Vista previa de las pistas nativas. La IA, los impactos, el audio y los estados de juego se comprueban en Bedrock.';};$('#play-model').onclick=()=>{$('#play-model').textContent=viewer.toggle()?'Pausar':'Reproducir';};$('#reset-model').onclick=()=>viewer.frame();}catch(err){if(token===detailToken&&$('#model'))$('#model').textContent='No se pudo iniciar el visor 3D: '+err.message;}}
 }

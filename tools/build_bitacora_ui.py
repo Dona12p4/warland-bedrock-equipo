@@ -5,8 +5,8 @@ import json
 RP=Path(__file__).resolve().parents[1]/'packs/resource_packs/WARLAND_Cajero_RP'
 UI=RP/'ui'
 TEX='textures/ui/bitacora/'
-pages=['Misiones','Parcelas','Equipos','Perfil','Guía','Ir al lobby']
-icons=['quest','plot','team','face','help','sanctuary']
+pages=['Perfil','Misiones','Guía','Equipos','Parcelas','Ir al lobby']
+icons=['face','quest','help','team','plot','sanctuary']
 collection='form_buttons'
 def write(name,data):
  (UI/name).write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
@@ -72,13 +72,14 @@ def skin_button(w,h):
 def panel(children):return dict(type='panel',size=[306,174],layer=3,controls=children)
 def centered(t,x,y,w,h):return {**label(t,x,y,w,h),'text_alignment':'center'}
 book_icons={'Guía':'help','Catálogo':'help','Fundamentos':'quest','Criaturas':'mob_sculk','Mis zonas':'plot','Objetos':'craft','Mundos':'sanctuary','Progreso':'face','Miembros':'team','Equipo':'team','Parcelas':'plot','Invitar':'team','Invitaciones':'team','El Pasado':'sanctuary'}
-book_icons.update({'Inventarios':'face','Administrar OP':'crown','Corazones':'life','Pruebas · BETA':'potion2','Eliminar equipo':'team','Reiniciar ciclo':'team'})
+book_icons.update({'Inventarios':'face','Administrar OP':'crown','Corazones':'life','Dimensiones':'sanctuary','Poderes de admin':'crown','Globales':'quest','Por descubrir':'mob_sculk','Eliminar equipo':'team','Reiniciar ciclo':'team'})
 book_icons.update({'Eventos': 'textures/ui/warland_venue/agenda/book', 'Forja astral': 'textures/ui/bitacora/event_smith_preview_npc', 'Deportes': 'textures/items/soccer_ball_classic'})
+book_icons.update({'Línea del tiempo':'textures/items/clock_item','Biomas':'plot','WARLAND':'plot','Umbral':'sanctuary','Cuevas':'sanctuary','Ventajas':'gift','Guardia':'life','Cosecha':'gift','Activar eventos':'quest'})
 def extend(data,base,slots):
  original=data['route']['controls']
  normal=original[0]['normal@server_form.long_form']
  expr=normal['bindings'][1]['source_property_name']
- for tag,kind in [('WL > ','list'),('WL * ','card'),('WL ~ ','reference'),('WL % ','recipe'),('WL $ ','shop'),('WL ! ','purchase')]:
+ for tag,kind in [('WL > ','list'),('WL * ','card'),('WL ~ ','reference'),('WL ^ ','illustrated'),('WL % ','recipe'),('WL $ ','shop'),('WL ! ','purchase')]:
   plain="((#title_text - '"+tag+"') = #title_text)"
   expr='('+expr+' and '+plain+')'
   original.append(ctrl(kind+'@warland_book.'+kind,{'bindings':gate('(not '+plain+')')}))
@@ -86,7 +87,7 @@ def extend(data,base,slots):
    from diagram_ui import diagrams
    diagrams(data,base,globals())
    continue
-  heading={**centered('#text',10,121 if kind in ('card','reference') else 84,96,27),'bindings':linked("(#title_text - '"+tag+"')"),'font_scale_factor':.93}
+  heading={**centered('#text',10,121 if kind in ('card','reference','illustrated') else 84,96,27),'bindings':linked("(#title_text - '"+tag+"')"),'font_scale_factor':.93}
   c=base+[ctrl('heading',heading)]
   if kind=='shop':
    c+=[ctrl('shop_'+str(i),{**image(icon,38,35,40,40,3),'bindings':gate("(#title_text = 'WL $ "+title+"')")})
@@ -124,12 +125,15 @@ def extend(data,base,slots):
   elif kind=='card':
    c+=[ctrl('description',{**label('#form_text',121,33,169,99),'font_scale_factor':.92,'bindings':[dict(binding_name='#form_text')]}),
        ctrl('rows',actions(0,0,306,174,'answer'))]
-  elif kind=='reference':
+  elif kind in ('reference','illustrated'):
    # A separate form route keeps the confirmation and team editor layouts intact.
    # The first collection element holds fixed artwork and Back. The right page
    # scrolls its full text together with all available native destinations.
-   c=[v for v in c if 'stick' not in v]
-   c+=[ctrl('artwork',actions(0,0,306,174,'reference_art')),
+   c=[v for v in c if 'stick' not in v and 'heading' not in v]
+   sheet=kind=='illustrated'
+   title={**heading,'offset':[9,59 if sheet else 123],'size':[98,25]}
+   c.append(ctrl('name_sheet' if sheet else 'name_plain',title))
+   c+=[ctrl('artwork',actions(0,0,306,174,'sheet_art' if sheet else 'reference_art')),
        ctrl('reading@common.scrolling_panel',{
         'anchor_from':'top_left','anchor_to':'top_left','offset':[114,27],'size':[183,135],
         'layer':5,'$show_background':False,'$scrolling_content':'warland_book.reference_body',
@@ -166,8 +170,36 @@ def extend(data,base,slots):
     ctrl('hit',button(118,139,85,21,7))]}),
    ctrl('second',{**box(0,-1,306,174),'bindings':[bind('#form_button_text'),view("(#form_button_text = 'Confirmar')")],'controls':[ctrl('hit',button(207,139,85,21,6))]})]}
  # Fixed artwork and the inline reader share the form collection.
- data['reference_art']={**box(0,0,306,1),'bindings':[bind('#form_button_text'),view("(#form_button_text = 'Volver')")],
-    'controls':data['answer']['controls'][0]['first']['controls'][:2]+[ctrl('back',button(8,4,85,20,7))]}
+ # Left leaf. One compact preview, heading and live 3x3 sheet. Keep the
+ # text scroller and its dynamic width independent of the fixed artwork.
+ # Different factories, one thumbnail per page. The formatted body is
+ # only used for the scroller height. Never infer artwork from a colour code.
+ from copy import deepcopy
+ def back_art(children):
+  return ctrl('book_back',{**box(0,0,306,174),'bindings':[bind('#form_button_text'),view("(#form_button_text = 'Volver')")],
+   'controls':[ctrl('back',button(8,4,85,20,7)),*children]})
+ ordinary=deepcopy(data['answer']['controls'][0]['first']['controls'][:2])
+ ordinary[0]['illustration']['controls'][0]['static'].update(size=[80,80],offset=[18,33],keep_ratio=True)
+ ordinary[1]['creature']['controls'][0]['preview']['offset']=[10,25]
+ data['reference_art']={**box(0,0,306,1),'controls':[back_art(ordinary)]}
+ art=[back_art([ctrl('picture',{**emblem,'size':[32,32],'offset':[42,26],'keep_ratio':True})])]
+ places={'method':(1,82,35,19),'station':(1,82,35,19),
+  'input':(2,40,84,34),'fuel':(3,40,123,34),'alternate':(4,81,127,22),
+  'origin':(2,24,88,66)}
+ for i in range(9):places['g'+str(i)]=(2+i,18+i%3*27,84+i//3*27,25)
+ for key in list(places):
+  if key.startswith('g') or key in ('origin','input'):places[key+'_static']=places[key]
+ for role,(idx,x,y,w) in places.items():
+  plain=role.endswith('_static') or role in ('method','station','fuel','alternate')
+  node=box(x,y-idx,w,w,layer=6) if plain else button(x,y-idx,w,w,9)
+  icons=[ctrl('tile',image('diagram/slot',0,0,w,w,1))]
+  if not plain:
+   icons += [ctrl(st,image('diagram/'+skin,0,0,w,w,2)) for st,skin in [('rest','clear'),('over','hover'),('down','pressed')]]
+  icons.append(ctrl('ingredient',{**emblem,'size':[w-6,w-6],'offset':[3,3]}))
+  node['controls']=icons
+  node['bindings']=node.get('bindings',[])+[bind('#form_button_text'),view("(#form_button_text = 'wl:"+role+"')")]
+  art.append(ctrl(role,node))
+ data['sheet_art']={**box(0,0,306,1),'controls':art}
  # One pixel per factory entry, just like the recipe diagram. The run
  # carries reset formatting codes for X/Y and the active-link flag.
  def present(key,source='#form_button_text'):
@@ -199,7 +231,7 @@ def extend(data,base,slots):
  run={**box(0,0,166,13,'stack_panel'),'orientation':'horizontal',
     'controls':gaps('01234567',True)+[ctrl('plain',plain),ctrl('link',term)]}
  placement={**box(0,0,166,'100%c','stack_panel'),'orientation':'vertical',
-    'bindings':[bind('#form_button_text'),view("(not (#form_button_text = 'Volver'))")],
+    'bindings':[bind('#form_button_text'),view(present('r'))],
     'controls':gaps('89abcdefo')+[ctrl('run',run)]}
  data['reference_entry']={**box(0,0,166,1),'controls':[ctrl('placement',placement)]}
  data['reference_body']={**box(0,0,166,'100%c','stack_panel'),'orientation':'vertical','controls':[
@@ -239,9 +271,10 @@ def build():
  hero=image('lobby',118,33,174,56,3)
  hero.update(bindings=[bind('#form_button_texture','#texture'),bind('#form_button_texture_file_system','#texture_file_system')])
  preview=ctrl('preview',{**hero,'bindings':hero['bindings']+gate("(not (#title_text = 'WARLAND | Perfil'))")})
- slot(6,'primary',['Actualizar','Ver en HUD','Ocultar avance','Uso personal','Asegurar','Ver límites aquí','Crear equipo','Miembros','Progreso','Abrir guía','Viajar'],[preview,ctrl('hit',button(207,139,85,21,6))])
+ slot(6,'primary',['Actualizar','Ver en HUD','Ocultar avance','Uso personal','Asegurar','Ver límites aquí','Crear equipo','Miembros','Progreso','Abrir guía'],[preview,ctrl('hit',button(207,139,85,21,6))])
+ slot(6,'travel',['Viajar'],[ctrl('preview',image('lobby',118,33,174,56,3)),ctrl('hit',button(207,139,85,21,6))])
  slot(6,'delete_plot',['Eliminar'],[preview,ctrl('hit',delete_cross(272,139,20))])
- slot(7,'secondary',['Mis zonas','Gestionar','Invitaciones','Volver','Cancelar'],[ctrl('hit',button(118,139,85,21,7))])
+ slot(7,'secondary',['Globales','Mis zonas','Gestionar','Invitaciones','Volver','Cancelar'],[ctrl('hit',button(118,139,85,21,7))])
  slot(8,'admin',['Administración'],[ctrl('hit',button(257,5,18,18,8))])
  children.append(ctrl('summary',{**label('#form_text',119,95,173,43),'bindings':[dict(binding_name='#form_text')]+gate("(not (#title_text = 'WARLAND | Perfil'))")}))
  children.append(ctrl('profile',{**centered('#form_text',118,29,174,14),'color':[1,.79,.39],'bindings':[dict(binding_name='#form_text')]+gate("(#title_text = 'WARLAND | Perfil')")}))
@@ -285,6 +318,8 @@ def build():
   ctrl('field',{**box(119,96,171,27,'stack_panel',7),'orientation':'vertical','collection_name':'custom_form',
      'controls':[ctrl('input@warland_book.team_field',{'collection_index':0})]}),
   ctrl('submit',accept)])
+ from journey_notice_ui import add_notice
+ add_notice(data,globals())
  write('warland_book.json',data)
 if __name__=='__main__':
  from bitacora_sprites import build as sprites

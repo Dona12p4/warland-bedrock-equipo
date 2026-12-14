@@ -4,7 +4,8 @@
     "description": {
       "identifier": "warland_meteor:void_scythe",
       "menu_category": {
-        "category": "equipment"
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.axe"
       }
     },
     "components": {

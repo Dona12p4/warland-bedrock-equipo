@@ -8,6 +8,7 @@ import team
 
 root=Path(__file__).resolve().parents[1]
 assert team.server_platform()=='linux'
+assert team.cfg(root)['serverVersion'] == team.cfg(root)['clientValidation']['serverVersion']
 archive,pointer=team.world_archive(root)
 team.prepare_lab(root,online=False,archive=archive,pointer=pointer)
 command,server,env=team.server_launch(root)

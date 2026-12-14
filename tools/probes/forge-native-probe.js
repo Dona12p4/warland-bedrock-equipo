@@ -164,28 +164,37 @@ system.runTimeout(async()=>{
   const until=async(fn,ticks)=>{for(let i=0;i<ticks;i+=5){if(fn())return true;await wait(5);}return false;};
   check('timeline online',await until(()=>crystalReady(currentDay()),650));
   const op={name:'DanielGamerSC',nameTag:'Prueba',dimension:d,location:{x:1240,y:72,z:-1368}};
+  // A new lab generates all 56 lobby chunks during the first transition.
+  // Keep every production tick and check; the later moves reuse loaded terrain.
   const goto=async n=>{
+   const firstLoad=timelineStatus().day===1;
    if(manualDay()!==n)requestTimelineAdvance(op,n,currentDay());
-   const pass=await until(()=>{const s=timelineStatus();if(s.job?.error)throw Error(s.job.error);return !s.job&&rootDay()===n&&crystalReady(n)},4100);
+   const pass=await until(()=>{const s=timelineStatus();if(s.job?.error)throw Error(s.job.error);return !s.job&&rootDay()===n&&crystalReady(n)},firstLoad ? 8800 : 5300);
    if(!pass)throw Error('timeline '+JSON.stringify(timelineStatus())+' effective '+rootDay());
    check('effective day '+n,pass);
   };
   await goto(7);
-  await pin(net,901,901,'wl_ore_live');
   const key='warland:forja_salt_v2';
   if(world.getDynamicProperty(key)===undefined)world.setDynamicProperty(key,151);
   const liveSalt=world.getDynamicProperty(key);
   let ix=901;
   while(mix(ix,901,liveSalt^0x6c243e25)%3!==0)ix++;
-  if(ix!==901){net.runCommand('tickingarea remove wl_ore_live');await pin(net,ix,901,'wl_ore_live');}
+  await pin(net,ix,901,'wl_ore_live');
   const ux=ix*16,uz=901*16;
   net.runCommand('fill '+ux+' 15 '+uz+' '+(ux+15)+' 96 '+(uz+15)+' netherrack');
   net.runCommand('fill '+(ux+5)+' 98 '+(uz+5)+' '+(ux+11)+' 103 '+(uz+11)+' air');
   net.runCommand('fill '+(ux+5)+' 97 '+(uz+5)+' '+(ux+11)+' 97 '+(uz+11)+' stone');
   player.setGameMode(GameMode.Creative);
   player.teleport({x:ux+8.5,y:98,z:uz+8.5},{dimension:net});
-  await wait(30);
+  // Crossing dimensions can unload the volume while the player changes dimension.
+  // Only read an entirely loaded volume. Never treat missing blocks as hidden ore.
   const live=()=>scan(net,ix,901,15,96);
+  const ready=()=>{
+   if(!player.isValid||player.dimension.id!==net.id||!net.isChunkLoaded({x:ux+8,y:64,z:uz+8}))return false;
+   try{live();return true}catch(e){if(!String(e).includes('unloaded chunk'))throw e;return false}
+  };
+  await wait(30);
+  check('Nether ore test volume loaded',await until(ready,360));
   check('visitor before unlocking',player.dimension.id===net.id&&!live().length);
   await goto(8);
   check('automatic spawn beside stationary visitor',await until(()=>live().length>=2,135));

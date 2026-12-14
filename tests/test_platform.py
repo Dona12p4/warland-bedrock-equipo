@@ -13,23 +13,32 @@ t=importlib.util.module_from_spec(spec);spec.loader.exec_module(t)
 class PlatformTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.root=Path(self.temp.name)
-        t.write(self.root/'config/toolchain.json',t.cfg(ROOT))
+        t.write(self.root/'config/toolchain.json',t.read(ROOT/'config/toolchain.json'))
     def tearDown(self):self.temp.cleanup()
     def test_each_platform_selects_its_verified_binary(self):
         for host,binary,fragment in [('linux','bedrock_server','bin-linux'),('windows','bedrock_server.exe','bin-win')]:
             with patch.object(t,'server_platform',return_value=host):dist=t.server_distribution(self.root)
             self.assertEqual(dist['executable'],binary);self.assertIn(fragment,dist['url']);self.assertEqual(len(dist['sha256']),64)
-        self.assertEqual(t.cfg(self.root)['serverVersion'],'1.26.60.6')
-    def test_linux_validation_uses_its_own_build_without_upgrading_saved_labs(self):
-        default = t.cfg(self.root)
-        # Isolate the environment without rewriting empty Git values on Windows.
-        with patch.object(os, 'environ', {**os.environ, 'WARLAND_VALIDATE_LINUX': '1'}):
-            with patch.object(t, 'server_platform', return_value='linux'):
-                self.assertEqual(t.cfg(self.root)['serverVersion'], '1.26.70.3')
-                self.assertEqual(t.server_distribution(self.root), dict(default['clientValidation']['linux'], platform='linux'))
-            with patch.object(t, 'server_platform', return_value='windows'):
-                self.assertEqual(t.cfg(self.root), default)
-        self.assertEqual(t.cfg(self.root), default)
+        self.assertEqual(t.cfg(self.root)['serverVersion'],'1.26.70.3')
+
+    def test_new_labs_use_the_validated_distribution_on_both_platforms(self):
+        current = t.read(self.root/'config/toolchain.json')['clientValidation']
+        for host in ('linux', 'windows'):
+            with patch.object(t, 'server_platform', return_value=host):
+                dist = t.server_distribution(self.root)
+                pinned = current['linux'] if host == 'linux' else current
+                self.assertEqual(dist['sha256'], pinned['sha256'])
+                self.assertEqual(dist['url'], pinned['url'])
+        (self.root/'.local/server').mkdir(parents=True)
+        t.write(self.root/'.local/server-version.json', {'version':current['serverVersion']})
+        self.assertEqual(t.cfg(self.root)['serverVersion'], current['serverVersion'])
+
+    def test_registered_or_unknown_labs_are_never_upgraded(self):
+        default = t.read(self.root/'config/toolchain.json')
+        (self.root/'.local/server').mkdir(parents=True)
+        self.assertEqual(t.cfg(self.root),default)
+        t.write(self.root/'.local/server-version.json',{'version':'1.26.60.6'})
+        self.assertEqual(t.cfg(self.root),default)
 
     def test_linux_launch_sets_libraries_without_changing_global_environment(self):
         server=self.root/'.local/server';server.mkdir(parents=True);(server/'bedrock_server').write_bytes(b'ELF test')

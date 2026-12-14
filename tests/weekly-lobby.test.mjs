@@ -49,12 +49,12 @@ test('Choosing a week from the real panel requires confirmation. Restore and rej
   const js=fs.readFileSync(new URL('../packs/behavior_packs/WARLAND_Lobby_BP/scripts/lobby-timeline-'+file+'.js',import.meta.url),'utf8');
   vm.runInContext(js.split('system.beforeEvents.startup.subscribe')[0].replace(/^import .*;$/gm,'').replace(/export /g,''),context);
  }
- choices.push(1,0,1,7,5,1,0); // cancellation returns to day selection
+ choices.push(2,1,2,0,0); // cancellation returns to day selection
  await context.showTimeline(op);
  assert.equal(context.timelineStatus().job,null);
  assert.equal(context.manualDay(),0);
  for(const [week,weekday,day] of [[2,1,8],[5,2,30],[1,1,1],[4,1,22],[3,2,16]]){
-  choices.length=0;choices.push(week-1,weekday-1,0);
+  choices.length=0;choices.push(week,weekday,1);
   await context.showTimeline(op);
   assert.equal(context.timelineStatus().job.to,day);
   vm.runInContext('complete()',context);
@@ -62,7 +62,7 @@ test('Choosing a week from the real panel requires confirmation. Restore and rej
   assert.equal(context.manualDay(),day);
  }
  assert.throws(()=>context.requestTimelineAdvance(op,1,16,false,0));
- choices.push(6,0);await context.showTimeline(op);vm.runInContext('complete()',context);
+ choices.push(7,1);await context.showTimeline(op);vm.runInContext('complete()',context);
  assert.equal(context.manualDay(),0);assert.equal(context.currentDay(),1);
  assert.equal(context.timelineStatus().history.length,6);
  assert.equal(store.size,1);

@@ -19,9 +19,9 @@ function sameEvent(v, id) { if (v.state.event?.id !== id)
 export async function menu(p, v) {
     admin(p);
     const eventId = v.state.event?.id;
-    const form = new ActionFormData().title(UI.title);
+    const form = new ActionFormData().title('WL > Activar eventos').body('Eventos del mundo');
     const actions = [];
-    const button = (label, action) => { form.button(label); actions.push(action); };
+    const button = (label, action) => { form.button(label,'textures/ui/bitacora/'+({'Meteorito':'craft','Grietas del Vacío':'sanctuary','Colosos errantes':'mob_sculk','Herrero y campamento':'plot'}[label]??'quest')); actions.push(action); };
     if (hasOwnedCamera(p))
         button(UI.returnCamera, () => { if (!hasOwnedCamera(p))
             return; clearOwnedCamera(p, true); p.sendMessage(MSG.cameraReturning); });

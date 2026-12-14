@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import vm from 'node:vm';
+import {existsSync} from 'node:fs';
 import test from 'node:test';
 import {clearOutfit} from '../tools/armor-clearance.mjs';
 const rp=new URL('../packs/resource_packs/WARLAND_UmbralLoading_RP/',import.meta.url);
@@ -28,41 +28,12 @@ test('All 21 Java charge packets crop the original sprite under the crosshair',(
  }
  assert.equal(prior,panel.size[0]);
 });
-test('All vanilla swords bind the charge pose, preserve glint and recover at 12 ticks',()=>{
- const geo=read('models/entity/wl_sword_hand.geo.json')['minecraft:geometry'][0];
- const anim=read('animations/wl_sword_hand.animation.json').animations;
- assert.equal(geo.bones[0].name,'rightitem');
- assert.equal(geo.bones[0].texture_meshes[0].texture,'default');
- const grip=geo.bones[0].texture_meshes[0];
- assert.deepEqual(grip.local_pivot,[2.5,0,13.5]);assert.deepEqual(grip.position,[.5,0,0]);
- assert.deepEqual(grip.rotation,[0,45,90]);
+test('Let Bedrock own the hand transform, foil and attack recovery of all seven vanilla swords',()=>{
  for(const material of ['wooden','stone','copper','iron','golden','diamond','netherite']){
-  const d=read('attachables/wl_'+material+'_sword.json')['minecraft:attachable'].description;
-  assert.equal(d.identifier,'minecraft:'+material+'_sword');
-  assert.equal(d.geometry.default,geo.description.identifier);
-  assert.ok(d.textures.enchanted&&d.materials.enchanted);
-  const clip=anim[d.animations.recover].bones.rightitem;
-  assert.equal(clip.scale,.64);
-  assert.deepEqual(d.scripts.animate,[{recover:'c.is_first_person'}]);
-  assert.equal(clip.rotation[0],'24.0 - 17.0 * v.wl_follow');
-  assert.ok(clip.position[1].includes('wl_follow')&&clip.rotation[0].includes('wl_follow'));
-  // Evaluate the arithmetic only. Rendering is a separate client check.
-  const init=new vm.Script(d.scripts.initialize.join('\n'));
-  const tick=new vm.Script(d.scripts.pre_animation.join('\n').replace('c.owning_entity->v.attack_time','input'));
-  for(const fps of [20,30,60,120]){
-   const s=vm.createContext({v:{},c:{is_first_person:true},t:{},q:{delta_time:1/fps},math:{min:Math.min,clamp:(x,a,b)=>Math.min(b,Math.max(a,x))},input:0});
-   init.runInContext(s);tick.runInContext(s);assert.equal(s.v.wl_follow,0);
-   let peak=0;
-   for(let frame=0;frame<=fps*.6;frame++){
-    s.input=frame<fps*.3?(frame+.5)/(fps*.3):0;
-    tick.runInContext(s);
-    peak=Math.max(peak,s.v.wl_follow);
-    if(frame===Math.round(.3*fps))assert.ok(s.v.wl_follow>.5);
-   }
-   assert.ok(peak>.95);assert.ok(s.v.wl_follow<1e-6);
-   s.c.is_first_person=false;s.input=.5;tick.runInContext(s);assert.equal(s.t.wl_attack,0);
-  }
+  assert.equal(existsSync(new URL('attachables/wl_'+material+'_sword.json',rp)),false);
  }
+ assert.equal(existsSync(new URL('models/entity/wl_sword_hand.geo.json',rp)),false);
+ assert.equal(existsSync(new URL('animations/wl_sword_hand.animation.json',rp)),false);
 });
 
 test('Six astral weapons are searchable in Creative, with localized names',()=>{

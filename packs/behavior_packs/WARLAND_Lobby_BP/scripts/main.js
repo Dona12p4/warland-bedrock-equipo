@@ -6,7 +6,7 @@ import {lobbyConfig as cfg} from './lobby-config.js';
 import {ARRIVED,insideLight,firstArrivalDecision,safeArrival} from './lobby-policy.js';
 import {lightVariant,lightTints} from './lobby-timeline-policy.js';
 import {beamDay,ensureTimelineLight,lightFrame} from './lobby-timeline-runtime.js';
-import {queueArrival,observeArrivalSpawn,arrivalActive,selectArrivalVariant} from './arrival-runtime.js';
+import {clearArrivalSky,queueArrival,observeArrivalSpawn,arrivalActive,selectArrivalVariant} from './arrival-runtime.js';
 const pending=new Map(),sneaking=new Map(),forms=new Set(),visits=new Set();let pulse=0;
 const admin=p=>['danielgamersc','hatsudemiku'].includes(p.name.toLowerCase())||typeof world.getDynamicProperty('warland:operator_'+p.id)==='string';
 function audit(action,p,extra={}){console.warn('[WARLAND_LOBBY] '+JSON.stringify({action,gamertag:p?.name,displayName:p?.nameTag,at:new Date().toISOString(),dimension:p?.dimension.id,position:p?.location,...extra}));}
@@ -88,7 +88,12 @@ export function beacon(p,inside,change){
 }
 system.runInterval(()=>{
  const emit=++pulse%4===0,change=lightFrame(emit);
+ let skyChecked=false;
  for(const p of world.getAllPlayers()){
+  if(emit&&!skyChecked&&p.dimension.id==='minecraft:overworld'&&Math.hypot(p.location.x-cfg.spawn.x,p.location.z-cfg.spawn.z)<=128){
+   skyChecked=true;
+   try{if(String(p.dimension.getWeather()).toLowerCase()!=='clear')clearArrivalSky(p.dimension)}catch{}
+  }
   if(arrivalActive(p))continue;
   const inside=insideLight(p.location,p.dimension.id,cfg),was=sneaking.get(p.id)??false;
   if(inside&&p.isSneaking&&!was)showGifts(p);sneaking.set(p.id,p.isSneaking);

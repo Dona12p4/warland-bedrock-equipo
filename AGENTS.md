@@ -1,3 +1,9 @@
+## WARLAND 3 · Fuente compartida 0.8.104
+
+La carpeta `packs/` y el orden de activación corresponden a la integración de las cuevas, el Atlas y los cambios del equipo. Incluyen el sellado de la base de las Pozas de Fulgor. Consulta [los paisajes y viajes](docs/PAISAJES-0892.md), [las cuevas y el equipo](docs/UMBRAL-EQUIPO-08101.md) y [los Colosos](docs/VENUE-COLOSOS-2.md).
+
+Usa [la preparación del equipo](docs/INICIO-OTRA-CUENTA.md) para una copia independiente. Un laboratorio nuevo utiliza Bedrock 1.26.70.3. Se respeta la versión registrada de los laboratorios existentes. El mundo publicado se identifica por `world-release.json`. Las notas que siguen describen entregas históricas.
+
 ## Atlas del Umbral, juegos y temporada · 0.8.82 instalada · 14/12/2026
 
 Actualización autorizada y verificada de WARLAND 3 BETA y Shared desde 0.8.80. Incluye los cambios de guía y movilidad pendientes de la 0.8.81. No reinstalar por separado. Minecraft cerrado y respaldo completo en backups/cuevas-0882-20261214. Los 2.912 archivos del BP y RP únicos corresponden al complemento exports/WARLAND.mcaddon. Respecto de 0.8.80 son 144 altas y 44 modificaciones, sin retiradas. Conservados los 56 archivos ajenos a los paquetes y referencias, incluidos todos los archivos de la base de datos. LevelDB sin abrir, sin cambios de terreno, reinicio de jugadores o avance de calendario durante la instalación. El servidor 19152 continúa separado y sin paridad. Sin publicación en main o Pages.

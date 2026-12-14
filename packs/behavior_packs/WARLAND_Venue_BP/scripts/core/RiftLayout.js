@@ -61,3 +61,9 @@ export function findRiftExit(s, groundAt, accept) {
             return exit;
     }
 }
+export function onRiftReturnPad(at, pad) {
+    return Math.abs(at.x - pad.x) < 1.5 && Math.abs(at.z - pad.z) < 1.3 && Math.abs(at.y - pad.y) < 1;
+}
+export function withinRepairRadius(at, core) {
+    return Math.hypot(at.x - core.x, at.y - core.y, at.z - core.z) <= VOID_RIFT_CONFIG.waves.repair.radius;
+}

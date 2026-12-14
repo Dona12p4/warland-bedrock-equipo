@@ -29,6 +29,7 @@ function person(id,dim){
 test('An equipped cloak folds at the border, cannot reopen and wears only outside',()=>{
  let wear=0;
  const {api,players,events}=runtime('ZephyrCloak','registerZephyrCloak(()=>true);flights',{
+  cameraLease:()=>undefined,usesReducedCameraMotion:()=>false,actionBar:()=>true,
   isZephyrWing:()=>false,Z:{cloak:'warland_meteor:zephyr_cloak',glideSink:[.05]},
   wearMobilityItem:()=>{wear++;return false},readRiftRank:()=>0,
   observeGlideVelocity:(_,velocity)=>({velocity}),glideCeiling:a=>a,glideImpulse:()=>({z:.3})});

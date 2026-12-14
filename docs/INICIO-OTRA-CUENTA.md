@@ -3,7 +3,17 @@
 El proyecto compartido es https://github.com/Dona12p4/warland-bedrock-equipo.
 El catalogo es https://dona12p4.github.io/warland-bedrock-equipo/.
 
-## Que ya esta preparado
+## Actualización 0.8.104
+
+Si ya tienes cambios en `addons-Dark` o en otro clon, deja esa carpeta tal como está. Ejecuta la preparación de abajo en una carpeta nueva. El nombre histórico de la rama de la [propuesta 11](https://github.com/Dona12p4/warland-bedrock-equipo/pull/11) termina en 0882. La versión de juego se indica en [Estado](ESTADO.md).
+
+- Para jugar en el laboratorio usa el clon completo de Git. Un ZIP del código carece del historial y de la referencia `origin/main`.
+- Un laboratorio nuevo descarga Bedrock 1.26.70.3. Una copia que ya tenga Bedrock 1.26.60.6 conserva su versión. No copies la carpeta `.local` entre equipos o entre versiones.
+- En Linux, `bash PREPARAR-EQUIPO.sh` comprueba FFmpeg. Para ejecutar los tests de Python instala las dependencias de `requirements-test.txt` en un entorno virtual. Usa Node 22 o posterior.
+- El laboratorio usa módulos separados. Para producir el complemento unificado, revisa la [preparación de estructuras](EXPLORACION-REMOTA.md) y el [audio](LLEGADA-AUDIO-MIXKIT.md). La grabación privada de carga solo se incorpora con una copia local verificada.
+- Si ves un error guarda la primera línea completa, tu sistema, la salida de `git rev-parse --short HEAD` y el comando que ejecutaste. No compartas archivos de sesión ni la base de datos.
+
+## Antecedentes
 
 - Codigo, paquetes y contexto versionados en GitHub. `AGENTS.md` indica las reglas; `docs/ESTADO.md`, `docs/DECISIONES.md` y `baseline.json` describen la base vigente.
 - Lanzadores para Linux nativo y Windows; servidor de pruebas independiente. No se instala automaticamente sobre el mundo oficial.
@@ -23,8 +33,8 @@ Para Codex CLI, la configuracion duradera de WARLAND esta en el repositorio, no 
 Desde la terminal donde ya tiene Codex instalado:
 
 ```bash
-git clone https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo
-cd WARLAND-Equipo
+git clone --branch codex/publicacion-0882 https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
+cd WARLAND-Equipo-104
 bash PREPARAR-EQUIPO.sh
 bash ABRIR-CODEX.sh
 ```

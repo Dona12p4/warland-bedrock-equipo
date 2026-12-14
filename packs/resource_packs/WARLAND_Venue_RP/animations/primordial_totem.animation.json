@@ -1,453 +1,48 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.warland_venue.totem_rugido_primordial.reposo": {
-      "animation_length": 2,
-      "loop": true,
-      "bones": {
-        "agarre": {
-          "rotation": {
-            "0": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "2": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.5": {
-              "post": [
-                -1,
-                -0.7,
-                -0.6
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.5": {
-              "post": [
-                1,
-                0.7,
-                0.6
-              ],
-              "lerp_mode": "catmullrom"
-            }
-          }
-        }
-      }
-    },
-    "animation.warland_venue.totem_rugido_primordial.paso_del_dosel": {
-      "animation_length": 1.2,
-      "loop": true,
-      "bones": {
-        "agarre": {
-          "position": {
-            "0": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.3": {
-              "post": [
-                0,
-                0.14,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.6": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.9": {
-              "post": [
-                0,
-                0.14,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.2": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            }
-          }
-        },
-        "nudo": {
-          "rotation": {
-            "0": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.3": {
-              "post": [
-                -7,
-                0,
-                3
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.6": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.9": {
-              "post": [
-                7,
-                0,
-                -3
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.2": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            }
-          }
-        }
-      }
-    },
-    "animation.warland_venue.totem_rugido_primordial.rugido": {
-      "animation_length": 2.4,
-      "bones": {
-        "agarre": {
-          "position": {
-            "0": {
-              "post": [
-                "c.is_first_person ? 0 : 0.0",
-                "c.is_first_person ? 0 : 0.0",
-                "c.is_first_person ? 0 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.27": {
-              "post": [
-                "c.is_first_person ? 0.6 : 0.0",
-                "c.is_first_person ? 0.8 : 0.0",
-                "c.is_first_person ? -0.3 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.62": {
-              "post": [
-                "c.is_first_person ? -1.25 : 0.0",
-                "c.is_first_person ? 3 : 0.0",
-                "c.is_first_person ? 0.1 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.76": {
-              "post": [
-                "c.is_first_person ? -2.4 : 0.0",
-                "c.is_first_person ? 3.25 : 0.0",
-                "c.is_first_person ? -1.7 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.9": {
-              "post": [
-                "c.is_first_person ? -1.78 : 0.0",
-                "c.is_first_person ? 3.52 : 0.0",
-                "c.is_first_person ? 0.5 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.18": {
-              "post": [
-                "c.is_first_person ? -1.57 : 0.0",
-                "c.is_first_person ? 3.22 : 0.0",
-                "c.is_first_person ? 1.2 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.65": {
-              "post": [
-                "c.is_first_person ? -0.8 : 0.0",
-                "c.is_first_person ? 1.96 : 0.0",
-                "c.is_first_person ? 0.7 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "2.12": {
-              "post": [
-                "c.is_first_person ? -0.1 : 0.0",
-                "c.is_first_person ? 0.24 : 0.0",
-                "c.is_first_person ? 0.08 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "2.4": {
-              "post": [
-                "c.is_first_person ? 0 : 0.0",
-                "c.is_first_person ? 0 : 0.0",
-                "c.is_first_person ? 0 : 0.0"
-              ],
-              "lerp_mode": "catmullrom"
-            }
-          },
-          "rotation": {
-            "0": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.27": {
-              "post": [
-                -4,
-                6,
-                8
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.62": {
-              "post": [
-                13,
-                -15,
-                -13
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.76": {
-              "post": [
-                20,
-                -23,
-                -22
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.9": {
-              "post": [
-                -9,
-                -6,
-                -10
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.18": {
-              "post": [
-                -7,
-                -4,
-                -7
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.72": {
-              "post": [
-                -3,
-                -2,
-                -4
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "2.4": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            }
-          }
-        },
-        "nudo": {
-          "rotation": {
-            "0": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.62": {
-              "post": [
-                -9,
-                -4,
-                12
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.76": {
-              "post": [
-                18,
-                0,
-                -24
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "0.96": {
-              "post": [
-                -21,
-                0,
-                23
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.2": {
-              "post": [
-                12,
-                0,
-                -14
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.48": {
-              "post": [
-                -6,
-                0,
-                6
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "1.84": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            },
-            "2.4": {
-              "post": [
-                0,
-                0,
-                0
-              ],
-              "lerp_mode": "catmullrom"
-            }
-          }
-        }
-      },
-      "anim_time_update": "math.clamp(v.totem_phase,0.0,2.4)",
-      "loop": "hold_on_last_frame"
-    },
-    "animation.warland_venue.totem_first": {
-      "loop": true,
-      "bones": {
-        "totem_pose": {
-          "rotation": [
-            -20,
-            0,
-            0
-          ],
-          "position": [
-            0.4,
-            1.9,
-            0.6
-          ],
-          "scale": 0.62
-        }
-      }
-    },
-    "animation.warland_venue.totem_third": {
-      "loop": true,
-      "bones": {
-        "totem_pose": {
-          "rotation": [
-            -119,
-            0,
-            0
-          ],
-          "position": [
-            0,
-            1,
-            -0.6
-          ],
-          "scale": 0.7
-        }
-      }
-    },
-    "animation.warland_venue.totem_signal": {
-      "animation_length": 2.4,
-      "timeline": {
-        "0.0": [
-          "v.totem_cast = q.life_time;"
-        ]
-      }
-    },
     "animation.warland_venue.totem_arm_leftArm": {
       "animation_length": 2.4,
       "bones": {
         "leftArm": {
           "rotation": {
             "0.0": [
-              "(v.is_first_person ?? 1.0) ? 0.0 : 0",
+              0,
               0,
               0
             ],
             "0.27": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -6",
               0,
-              4
+              "(v.is_first_person ?? 1.0) ? 0.0 : 4"
             ],
             "0.62": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -28",
               0,
-              -14
+              "(v.is_first_person ?? 1.0) ? 0.0 : -14"
             ],
             "0.76": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -37",
               0,
-              -22
+              "(v.is_first_person ?? 1.0) ? 0.0 : -22"
             ],
             "0.90": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -26",
               0,
-              -15
+              "(v.is_first_person ?? 1.0) ? 0.0 : -15"
             ],
             "1.18": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -23",
               0,
-              -12
+              "(v.is_first_person ?? 1.0) ? 0.0 : -12"
             ],
             "1.65": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -12",
               0,
-              -5
+              "(v.is_first_person ?? 1.0) ? 0.0 : -5"
             ],
             "2.4": [
-              "(v.is_first_person ?? 1.0) ? 0.0 : 0",
+              0,
               0,
               0
             ]
@@ -461,42 +56,42 @@
         "rightArm": {
           "rotation": {
             "0.0": [
-              "(v.is_first_person ?? 1.0) ? 0.0 : 0",
+              0,
               0,
               0
             ],
             "0.27": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -6",
               0,
-              -4
+              "(v.is_first_person ?? 1.0) ? 0.0 : -4"
             ],
             "0.62": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -28",
               0,
-              14
+              "(v.is_first_person ?? 1.0) ? 0.0 : 14"
             ],
             "0.76": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -37",
               0,
-              22
+              "(v.is_first_person ?? 1.0) ? 0.0 : 22"
             ],
             "0.90": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -26",
               0,
-              15
+              "(v.is_first_person ?? 1.0) ? 0.0 : 15"
             ],
             "1.18": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -23",
               0,
-              12
+              "(v.is_first_person ?? 1.0) ? 0.0 : 12"
             ],
             "1.65": [
               "(v.is_first_person ?? 1.0) ? 0.0 : -12",
               0,
-              5
+              "(v.is_first_person ?? 1.0) ? 0.0 : 5"
             ],
             "2.4": [
-              "(v.is_first_person ?? 1.0) ? 0.0 : 0",
+              0,
               0,
               0
             ]

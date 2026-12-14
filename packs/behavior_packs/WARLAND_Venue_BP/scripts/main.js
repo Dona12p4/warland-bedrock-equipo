@@ -1,3 +1,4 @@
+import { registerActionBar } from './bedrock/ActionBar.js';
 import { registerPrimordialTotem, registerPrimordialTotemComponent } from './bedrock/PrimordialTotem.js';
 import { traceCreativeAscent } from './bedrock/FlightTrace.js';
 import { registerZephyrCloak } from './bedrock/ZephyrCloak.js';
@@ -9,14 +10,18 @@ import { registerRiftEnchantCombat } from './bedrock/RiftEnchantCombat.js';
 import { registerVoidRift, openRift, openScheduledRift, riftBusy } from './bedrock/VoidRift.js';
 import { registerKineticLeap } from './bedrock/KineticLeap.js';
 import { colossiBusy } from './core/ColossusActivity.js';
-import { startColossus, registerColossi } from './bedrock/Colossi.js';
+import { startColossus, registerColossi, registerColossusHealth } from './bedrock/Colossi.js';
 import { registerEventSchedule, eventSearchBusy } from './bedrock/EventSchedule.js';
 import { UI } from "./config/Interface.js";
 import { ADMIN_FLAGS } from './config/Settings.js';
 import { system, world, Player, CustomCommandStatus, CustomCommandParamType } from "@minecraft/server";
 import { Venue } from "./bedrock/Venue.js";
 import { menu, inventoryMenu } from "./bedrock/Menu.js";
-import { registerPresentation, clearOwnedCamera } from "./bedrock/Presentation.js";
+import { registerPresentation } from "./bedrock/Presentation.js";
+import { eventStar } from './core/EventStar.js';
+import { smithForStar } from './bedrock/SmithPreview.js';
+import { riftForStar } from './bedrock/VoidRift.js';
+import { registerCameraOptions } from './bedrock/CameraOptions.js';
 import { MSG } from "./config/Messages.js";
 import { VENUE_PERMISSION, requireVenueCommand } from "./bedrock/Permissions.js";
 import { registerColossusGear, registerColossusGearComponents } from './bedrock/ColossusGear.js';
@@ -33,6 +38,7 @@ const player = (origin) => {
     return origin.sourceEntity;
 };
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: r, itemComponentRegistry }) => {
+    registerCameraOptions(r);
     registerJournal(r, itemComponentRegistry, () => venue);
     registerColossusGearComponents(itemComponentRegistry);
     registerMoltHookComponent(itemComponentRegistry);
@@ -89,7 +95,6 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry: r, itemComponent
     command('parcela', 'Autorizar parcela de laboratorio (se excavará terreno)', (o, v, x, y, z) => v.authorizeCoordinates({ x, y, z }, o.sourceEntity?.id ?? 'server'), ['x', 'y', 'z'].map(name => ({ name, type: CustomCommandParamType.Integer })));
     command('excluir', 'Añadir exclusión de Overworld, sin borrar las existentes', (_o, v, x1, y1, z1, x2, y2, z2) => v.exclude({ x: x1, y: y1, z: z1 }, { x: x2, y: y2, z: z2 }), ['x1', 'y1', 'z1', 'x2', 'y2', 'z2'].map(name => ({ name, type: CustomCommandParamType.Integer })));
     command('recuperar', 'Reintentar retirada conservadora', (_o, v) => v.retry(false));
-    command('camara', 'Devolver mi cámara al jugador', (o, _v) => { const p = player(o); clearOwnedCamera(p, true); p.sendMessage(MSG.cameraReturning); });
 });
 function report(origin, error) {
     const text = error instanceof Error ? error.message : String(error), p = origin.sourceEntity;
@@ -99,6 +104,8 @@ function report(origin, error) {
         console.error(text);
 }
 world.afterEvents.worldLoad.subscribe(() => {
+    registerActionBar();
+    registerColossusHealth();
     venue = new Venue(() => !riftBusy() && !smithBusy() && !eventSearchBusy() && !colossiBusy());
     venue.registerSafety();
     registerColossusGear(venue);
@@ -110,7 +117,10 @@ world.afterEvents.worldLoad.subscribe(() => {
     registerHorizonBow();
     registerShadowDaggers();
     registerEventSchedule(venue, startColossus, openScheduledRift);
-    registerColossi(venue);
+    // Los cuatro eventos de Venue comparten un turno de aparición.
+    registerColossi(venue, now =>
+        eventStar('meteor', venue.fault ? undefined : venue.state?.event, now) ??
+        eventStar('rift', riftForStar(), now) ?? eventStar('smith', smithForStar(), now));
     registerVoidRift(() => !venue.fault && !venue.state.event && !venue.isSearching() && !smithBusy() && !eventSearchBusy() && !colossiBusy(), s => venue.state.settings.exclusions.some(a => ['overworld', 'minecraft:overworld'].includes(a.dimension) && s.x + 15 >= a.min.x && s.x - 16 <= a.max.x && s.z + 15 >= a.min.z && s.z - 21 <= a.max.z));
     registerKineticLeap();
     registerZephyrCloak(p => !hasPendingRiftAnvil(p) && canDescribeArmor(p));

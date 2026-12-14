@@ -171,7 +171,7 @@ export function roster(p,page,confirm) {
     const roles=page==='operators';
     requireAccess(p,roles);
     const players=world.getAllPlayers().filter(q=>q.isValid).sort((a,b)=>a.name.localeCompare(b.name));
-    const back={text:'Volver',page:'admin',icon:art+'back'};
+    const back={text:'Volver',page:'powers',icon:art+'back'};
     if(!roles)return {title:'Inventarios',symbol:'face',body:'Ver o retirar',rows:[
         ...players.map(q=>({text:q.name,icon:art+'face',run:()=>{
             console.warn('[WARLAND_AUDIT] '+JSON.stringify({at:Date.now(),action:'inspect_inventory',player:p.name,detail:q.name}));
@@ -187,5 +187,5 @@ export function roster(p,page,confirm) {
     return {title:'Administrar OP',symbol:'crown',body:'Solo dueños\n'+current.length+' con OP',rows:[
         ...current.map(q=>row(q,false)),
         ...players.filter(q=>!owner(q)&&!delegated(q.id)).map(q=>row(q,true)),
-        ...(!current.length && players.every(owner)?[{text:'Sin candidatos',icon:art+'team',page:'admin'}]:[]),back]};
+        ...(!current.length && players.every(owner)?[{text:'Sin candidatos',icon:art+'team',page:'powers'}]:[]),back]};
 }

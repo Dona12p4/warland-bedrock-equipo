@@ -40,11 +40,36 @@
         "height": 0.9
       },
       "minecraft:health": {
-        "value": 60,
-        "max": 60
+        "max": 180,
+        "value": 180
       },
       "minecraft:knockback_resistance": {
         "value": 1.0
+      }
+    },
+    "component_groups": {
+      "warland:alerta": {
+        "minecraft:boss": {
+          "name": "Regente de Nácar",
+          "hud_range": 32,
+          "should_darken_sky": false
+        }
+      }
+    },
+    "events": {
+      "warland:wake": {
+        "add": {
+          "component_groups": [
+            "warland:alerta"
+          ]
+        }
+      },
+      "warland:rest": {
+        "remove": {
+          "component_groups": [
+            "warland:alerta"
+          ]
+        }
       }
     }
   }

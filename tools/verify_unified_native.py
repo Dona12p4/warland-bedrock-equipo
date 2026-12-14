@@ -171,7 +171,7 @@ system.runTimeout(()=>{
         shutil.copy2((PROBES / module),bp/'scripts/lobby-crystal-probe.js')
         with (bp/'scripts/main.js').open('a',encoding='utf-8') as f:f.write("\nimport './lobby-crystal-probe.js';\n")
     if menu_probe:
-        chosen=[name for name in ('pvp','market','fireworks','sports','venue','forge','powers','performance','notices','reset','mining','routes','guide','plots','replay','pastcleanup','arrivalcheck','duobridge','caves','arcade') if os.getenv('WARLAND_'+name.upper()+'_PROBE')=='1']
+        chosen=[name for name in ('pvp','market','fireworks','sports','venue','forge','powers','performance','notices','reset','mining','routes','guide','plots','replay','pastcleanup','arrivalcheck','duobridge','caves','arcade','landscapes','welcome','discoveries','atlasloc','biomevisit','darkatlas') if os.getenv('WARLAND_'+name.upper()+'_PROBE')=='1']
         if len(chosen)>1:raise ValueError('Run only one specialized menu probe at a time')
         module=(chosen[0] if chosen else 'menu')+'-native-probe.js'
         if chosen==['powers']:
@@ -223,7 +223,7 @@ system.runTimeout(()=>{
     with test_runtime(server,reuse_lab,version) as runtime:
         proc=subprocess.Popen([str(runtime/'bedrock_server.exe')],cwd=runtime,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',creationflags=subprocess.CREATE_NO_WINDOW)
-        q=queue.Queue();lines=[];result=None;admin_result=None;coloso_rise_result=None;umbral_population_result=None;continuity_result=None;menu_result=None;crystal_result=None;arrival_audio_result=None;claw_result=None;biomes_result=None;past_result=None;beta_result=None;journey_result=None;stopping=False;deadline=time.monotonic()+(700 if crystal_probe or (menu_probe and os.getenv('WARLAND_FORGE_PROBE')=='1') else 300 if menu_probe else 200)
+        q=queue.Queue();lines=[];result=None;admin_result=None;coloso_rise_result=None;umbral_population_result=None;continuity_result=None;menu_result=None;crystal_result=None;arrival_audio_result=None;claw_result=None;biomes_result=None;past_result=None;beta_result=None;journey_result=None;stopping=False;deadline=time.monotonic()+(1100 if menu_probe and os.getenv('WARLAND_FORGE_PROBE')=='1' else 700 if crystal_probe else 300 if menu_probe else 200)
         def reader():
             for line in proc.stdout:q.put(line)
         threading.Thread(target=reader,daemon=True).start()

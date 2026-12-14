@@ -30,7 +30,7 @@ function referencePages(){
   ['missions','Misiones diarias','En la Bitácora abre Misiones. El tiempo conectado, los enemigos derrotados y los chunks explorados dan Warcoins al completar cada objetivo.','quest',0],
   ['claim_tool','Delimitador','Abre Parcelas y elige Asegurar. Usa el delimitador para confirmar la selección o agáchate al usarlo para cancelar.','plot',0],
   ['hollow','Hondonada Silente','Bioma del Umbral. Busca las vetas de la geoda de Eco en el suelo y presta atención a las vibraciones.','sanctuary',3,'warland:prisma_eco'],
-  ['vault','Bóveda de Nácar','Cueva del Vacío conectada con el Jardín de Esporas. Allí se extrae el ópalo de Corona.','sanctuary',3,'warland:sello_corona'],
+  ['vault','Bóveda de Nácar','Una caverna independiente de cristales y arcos. Allí se extrae el ópalo de Corona.','sanctuary',3,'warland:sello_corona'],
   ['garden','Jardín de Esporas','Sigue el descenso hacia las cuevas del Vacío para alcanzar la Bóveda de Nácar.','sanctuary',3,'warland:sello_corona'],
   ['roots','Raicero Resonante','Es la zona del Umbral donde la Cucaracha Umbral detecta los pasos. Las botas de la armadura de Raíz ayudan a amortiguarlos.','sanctuary',3,'umbral'],
   ['mist','Sepulcro de Niebla','Hábitat del Espectro y del Creeper Fantasma en el Umbral. Consulta sus fichas antes de entrar.','sanctuary',3,'umbral'],
@@ -182,7 +182,9 @@ export function inlinePage({rows:[back,...links],runs,visual}){
  const cited=new Set(parts.map(p=>p.target));
  const more=links.filter(link=>!cited.has(link));
  const lines=[];
- let x=0,y=4,space=false;
+ // Fixed slot positions follow Back. Reserve their one-pixel factory strides.
+ const ingredients=(visual?.cells??[]).map(r=>({...r,name:r.text,text:'wl:'+r.slot}));
+ let x=0,y=4+ingredients.length,space=false;
  function newline(){x=0;y+=14;space=false}
  function put(word,target,reserve=0){
   if(!word)return;
@@ -210,7 +212,6 @@ export function inlinePage({rows:[back,...links],runs,visual}){
   const punctuation=parts[i+1]?.word.match(/^[.,;:?!]+/)?.[0]||'';
   write(part.word,part.target,textWidth(punctuation));
  }
- if(visual){newline();y+=3;write(visual.text,visual)}
  if(more.length){
   newline();y+=5;
   put('Ver también',undefined);newline();
@@ -222,7 +223,7 @@ export function inlinePage({rows:[back,...links],runs,visual}){
  }
  // A form factory consumes one pixel per entry, including Back. Offset that
  // stride, and let the tail fill the remaining height of the scrolling page.
- const rows=[back];
+ const rows=[back,...ingredients];
  for(const {word,x,y,target} of lines){
   // The underline is measured here, never against its enclosing button.
   // Use a separate set of Bedrock material colours, reset before the text.

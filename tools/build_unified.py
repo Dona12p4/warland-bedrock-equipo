@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, shutil, uuid, zipfile, struct, zlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION=[0,8,82]
+VERSION=[0,8,104]
 BP_ID='0c8a75c4-f955-5e24-bacf-72e9b2cb02ec'
 RP_ID='3493724d-c395-54d4-929c-a229b0398abf'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -127,19 +127,34 @@ def build(out):
                 entry+="import {registerClawAccess} from './components/warland_clawmachine_bp/index.js';\nimport {ADMIN_NAMES as clawAdmins} from './components/warland_bp/core.js';\nregisterClawAccess(p=>clawAdmins.includes(p.name.toLowerCase()));\n"
             if (dst/'scripts/components/warland_fireworks_bp/main.js').is_file():
                 entry+="import {operator as festivalOperator} from './components/warland_bp/operators.js';\nimport {registerFestivalAccess} from './components/warland_fireworks_bp/main.js';\nregisterFestivalAccess(festivalOperator);\n"
-            entry+="import {registerJournal} from './components/warland_bp/bitacora.js';\nimport {visitLobby} from './components/warland_lobby_bp/player-visit.js';\nimport {currentDay as journalDay,manualDay,showTimeline} from './components/warland_lobby_bp/lobby-timeline-runtime.js';\nimport {registerWeekControl} from './components/warland_bp/warland3/runtime.js';\nregisterWeekControl({manualDay,showTimeline});\nregisterJournal(visitLobby,journalDay);\n"
+            entry+="import {registerJournal} from './components/warland_bp/bitacora.js';\nimport {visitLobby} from './components/warland_lobby_bp/player-visit.js';\nimport {currentDay as journalDay,manualDay,showTimeline} from './components/warland_lobby_bp/lobby-timeline-runtime.js';\nimport {registerWeekControl} from './components/warland_bp/warland3/runtime.js';\nregisterWeekControl({manualDay,showTimeline});\nimport {operator as journalOperator} from './components/warland_bp/operators.js';\nregisterJournal(p=>visitLobby(p,journalOperator),journalDay);\n"
             if (dst/'scripts/components/warland_venue_bp/bedrock/Equipment.js').is_file():
                 entry+="import {setVenueSecondary} from './components/warland_bp/java-combat.js';\nimport {isScytheSecondary} from './components/warland_venue_bp/bedrock/Equipment.js';\nsetVenueSecondary(isScytheSecondary);\n"
             if (dst/'scripts/components/warland_dark_bp/terrain.js').is_file():
-                entry+="import {registerVeins} from './components/warland_bp/forge-runtime.js';\nimport {rootDay} from './components/warland_bp/main.js';\nimport {oreTerrain} from './components/warland_dark_bp/terrain.js';\nregisterVeins(oreTerrain,rootDay);\nimport {registerSeason} from './components/warland_bp/season.js';\nimport {registerAgenda} from './components/warland_venue_bp/bedrock/PlayerJournal.js';\nimport {onGameComplete} from './components/warland_bp/recreation.js';\nregisterSeason(rootDay,registerAgenda,onGameComplete);\n"
+                entry+="import {registerVeins} from './components/warland_bp/forge-runtime.js';\nimport {rootDay} from './components/warland_bp/main.js';\nimport {oreTerrain} from './components/warland_dark_bp/terrain.js';\nregisterVeins(oreTerrain,rootDay);\nimport {registerSeason,giftsMenu} from './components/warland_bp/season.js';\nimport {registerAdvantages} from './components/warland_lobby_bp/lobby-timeline-runtime.js';\nregisterAdvantages(giftsMenu);\nimport {registerAgenda} from './components/warland_venue_bp/bedrock/PlayerJournal.js';\nimport {onGameComplete} from './components/warland_bp/recreation.js';\nregisterSeason(rootDay,registerAgenda,onGameComplete);\n"
             entry+="import {notifyPlayer,notifyEvent} from './components/warland_bp/chat-notice.js';\n"
             if (dst/'scripts/components/warland_dark_bp/route-notice.js').is_file():
                 entry+="import {registerRouteNotice} from './components/warland_dark_bp/route-notice.js';\nregisterRouteNotice(notifyPlayer);\n"
             if (dst/'scripts/components/warland_venue_bp/bedrock/EventNotice.js').is_file():
                 entry+="import {registerEventNotice} from './components/warland_venue_bp/bedrock/EventNotice.js';\nregisterEventNotice(notifyEvent);\n"
+            if (dst/'scripts/components/warland_venue_bp/events/meteor/RadiantShower.js').is_file():
+                entry+="import {registerAction as registerMeteorAction} from './components/warland_bp/actions.js';\nimport {requireAccess as checkMeteorAdmin,operator as meteorAdmin} from './components/warland_bp/operators.js';\nimport {previewShower} from './components/warland_venue_bp/bedrock/Presentation.js';\nregisterMeteorAction('lluvia_astral',p=>{checkMeteorAdmin(p);previewShower(p,meteorAdmin)});\n"
+            if (dst/'scripts/components/warland_bp/biome-visits.js').is_file():
+                entry+="""import {registerBiomeVisits} from './components/warland_bp/biome-visits.js';
+import {adminBiomeTrip} from './components/warland_dark_bp/main.js';
+import {cfg as darkGuideCfg} from './components/warland_dark_bp/void-config.js';
+import {caveHabitats as guideCaves} from './components/warland_dark_bp/umbral-caverns.js';
+registerBiomeVisits(darkGuideCfg.biomes.catalog,guideCaves,adminBiomeTrip);
+"""
             (dst/'scripts/main.js').write_text(entry,encoding='utf-8')
         write(dst/'manifest.json',manifest)
         (dst/'pack_icon.png').write_bytes(pack_icon())
+    from build_landscapes import build_structures
+    build_structures(out/'WARLAND_BP')
+    from build_discoveries import build_discoveries
+    report['discoveries']=build_discoveries(out/'WARLAND_BP',out/'WARLAND_RP')
+    from prepare_journey_audio import include as include_journey
+    include_journey(stages,report)
     report['merged']=sorted(set(report['merged']))
     report['outputHashes']={p.relative_to(out).as_posix():digest(p) for d in stages.values() for p in d.rglob('*') if p.is_file()}
     write(out/'consolidation.json',report)

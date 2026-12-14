@@ -24,7 +24,7 @@ class GuideMotionTests(unittest.TestCase):
             image=Image.open(resource/(e['description']['basic_render_parameters']['texture']+'.png')).convert('RGBA')
             uv=e['components']['minecraft:particle_appearance_billboard']['uv']
             self.assertEqual(image.size,(uv['texture_width'],uv['texture_height']))
-            colors=[p for p in image.getdata() if p[3]>50]
+            colors=[p for p in image.get_flattened_data() if p[3]>50]
             self.assertTrue(colors)
             self.assertTrue(all(min(p[:3])>=240 for p in colors),'Purple halo cannot become white from a white multiplier')
             self.assertEqual(image.getpixel((0,0))[3],0,'No opaque particle square')

@@ -3,7 +3,7 @@ import { riftBusy } from '../core/RiftActivity.js';
 import { colossiBusy } from '../core/ColossusActivity.js';
 import { world, system, BlockTypes, BlockVolume } from '@minecraft/server';
 import { eventSettings, saveEventSettings } from './EventSettings.js';
-import { countMeteor, smithDue, afterScheduledVisit, eligibleSpecies, speciesLabels } from '../core/EventSchedule.js';
+import { countMeteor, smithDue, afterScheduledVisit, speciesLabels } from '../core/EventSchedule.js';
 import { smithBusy, createSmithPreview } from './SmithPreview.js';
 import { SMITH_VISIT as C, SMITH_VISIT_TEXT as T } from '../config/SmithVisit.js';
 import { clearPreviewSite, smithMarginTypes, smithOutsideExclusions, smithSurface } from '../core/SmithPreviewPlacement.js';
@@ -183,21 +183,18 @@ export function registerEventSchedule(v, startColossus, startRift) {
             }
             if (!s.colossiAuto || now < s.nextColossi)
                 return;
-            const d = dimension(), eligible = d.getPlayers().flatMap(player => {
-                const kind = eligibleSpecies(d.getBiome(player.location).id, s.colossiSpecies);
-                return kind && (kind !== 'golden_owl' || player.location.y >= 110) ? [{ player, kind }] : [];
-            });
-            const origin = eligible[Math.floor(Math.random() * eligible.length)];
+            const origin = dimension().getPlayers()[0];
             if (!origin)
                 return;
             const reserved = Math.round(now + s.colossiHours * 3600000);
             saveEventSettings({ ...s, nextColossi: reserved });
             lastTry = now;
             const current = () => { const live = eventSettings(); return live.colossiAuto && live.nextColossi === reserved && live.colossiSpecies === s.colossiSpecies && live.colossiHours === s.colossiHours; };
-            void startColossus(origin.player, origin.kind, false, 'automatic', current).catch(error => {
-                if (current())
-                    saveEventSettings({ ...eventSettings(), nextColossi: Date.now() + 600000 });
-                console.warn('[Venue/colosos] ' + String(error));
+            void startColossus(origin, s.colossiSpecies, false, 'automatic', current).catch(error => {
+                if (!current())
+                    return;
+                saveEventSettings({ ...eventSettings(), nextColossi: Date.now() + 600000 });
+                console.warn('[Venue/colosos] Búsqueda de 256 a 2048 bloques. Reintento en 10 minutos. ' + String(error));
             });
         }
         catch (error) {

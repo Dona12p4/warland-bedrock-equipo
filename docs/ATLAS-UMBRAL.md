@@ -2,22 +2,22 @@
 
 ## Ruta de juego
 
-En el lobby, atraviesa el portal azul del oeste para llegar al Salón del Eclipse. El portal violeta del este lleva a la Plaza del Encuentro. Los destinos están en zonas separadas de El Pasado, a más de 8.000 bloques del casco histórico. Cada destino se construye cuando alguien lo visita por primera vez. El generador comprueba que el espacio esté libre, guarda el estado de construcción y reutiliza las estructuras terminadas.
+En el lobby, atraviesa el portal azul del oeste para llegar al Observatorio del Eclipse. El portal violeta del este lleva a la Plaza del Encuentro. Los destinos están en zonas separadas de El Pasado, a más de 8.000 bloques del casco histórico. Cada destino se construye cuando alguien lo visita por primera vez. El generador comprueba que el espacio esté libre, guarda el estado de construcción y reutiliza las estructuras terminadas.
 
 | Destino | Centro X, Y, Z | Cómo jugar |
 |---|---|---|
-| Salón del Eclipse | 8200, 160, 8200 | Cada palanca inicia su propio juego. El arco azul devuelve al lobby. |
+| Observatorio del Eclipse | 8200, 160, 8200 | Cada palanca inicia su propio juego. El arco azul devuelve al lobby. |
 | Plaza del Encuentro | 9416, 160, 8200 | Elige en el mando o cruza un arco. El regreso está detrás. |
 | Estadio Brasa | 9288, 160, 8200 | Rojo. Botas, balón y guantes de portero. |
 | Estadio Fulgor | 9544, 160, 8200 | Celeste. Disco para Ultimate. |
 
 El mando derecho entrega el material propio de la cancha. El izquierdo abre el menú deportivo. Hay cinco minutos de espera entre reposiciones, se comprueba el espacio libre y se omiten las piezas que ya llevas. Puedes llevar la Bitácora. Guarda los objetos ajenos a la actividad en las taquillas.
 
-El salón usa puntos personales. Jugar es gratis. Tres joyas da 3 puntos por pareja y 12 por tres iguales. La ruleta premia acertar verde con 12 o rojo o negro con 2. En Memoria de nácar, repite cuatro luces en orden para obtener 2 por color consecutivo. En Pulso de oro, agáchate con la luz en el centro para obtener 6 o a un paso para obtener 2.
+La luna dorada marca el fondo del Observatorio. La rosa de los vientos ocupa el centro de la sala. Las cuatro construcciones se actualizan al visitarlas con la 0.8.95 y conservan los bloques que ya difieren del diseño inicial. El salón usa puntos personales. Jugar es gratis. Tres joyas da 3 puntos por pareja y 12 por tres iguales. La ruleta premia acertar verde con 12 o rojo o negro con 2. En Memoria de nácar, repite cuatro luces en orden para obtener 2 por color consecutivo. En Pulso de oro, agáchate con la luz en el centro para obtener 6 o a un paso para obtener 2.
 
 ## Subsuelo del Umbral
 
-Las tres salas ocupan circuitos de 48 × 48 bloques en regiones nuevas aptas. La orientación y las alturas se guardan. Se conserva el terreno explorado y la generación previa sigue leyendo su versión de cada circuito. El suelo de generación de Y 0 es roca madre. No se hizo un relleno destructivo del terreno antiguo.
+Cada sala nueva se genera bajo una zona de 144 × 144 bloques. Las más antiguas conservan su distribución de 48 × 48. Las bocas nuevas tienen dos formaciones luminosas. En superficie, las partículas marcan también las escaleras de las cuevas grandes ya visitadas. Un administrador en espectador ve las coordenadas de la entrada y, bajo tierra, las de la sala. La distancia indicada es horizontal. Las predicciones de entradas sin explorar se ajustan al cargar el terreno. La orientación y las alturas se guardan. Se conserva el terreno explorado y la generación previa sigue leyendo su versión de cada circuito. El suelo de generación de Y 0 es roca madre. No se hizo un relleno destructivo del terreno antiguo.
 
 En el Umbral, los administradores pueden elegir `/warland:umbral` → **Explorar biomas** → **Cuevas del Vacío**. La forja mantiene la semana dos. Brasa aparece en el Nether, Eco en la Hondonada Silente y Corona en la Bóveda. No se reinicia el calendario para mostrar las vetas.
 
@@ -31,7 +31,7 @@ La geometría de las siete especies coincide con los modelos del estudio. De las
 
 ## Temporada
 
-Usa `/warland:agenda` o el objeto de agenda. El botón de eventos conserva el libro anterior. Cada día activo tiene una meta y una recompensa individual. Al retroceder el calendario no se puede volver a cobrar el mismo día de la temporada. Si falta espacio, deja hueco y abre de nuevo la agenda. En la primera semana, romper hojas naturales de roble o roble oscuro en Supervivencia tiene un 12,5 % de probabilidad de dar una manzana extra. La primera docena de bajas de monstruos de la semana otorga otro tótem. Las tareas de los días 2 y 6 dan un tótem cada una. Los avisos se anuncian con la identificación dorada de Dios y una nota.
+Usa `/warland:agenda` o el objeto de agenda. El botón de eventos conserva el libro anterior. Cada día activo tiene una meta y una recompensa individual. Al retroceder el calendario no se puede volver a cobrar el mismo día de la temporada. Si falta espacio, deja hueco y abre de nuevo la agenda. Durante la primera semana, abre `/warland:linea_del_tiempo` → **Ventajas**. Cada ventaja está desactivada al iniciar la temporada. Elige **Activar** y después **Anunciar** cuando quieras publicar el aviso. Con **Cosecha** activa, romper hojas naturales de roble o roble oscuro en Supervivencia tiene un 12,5 % de probabilidad de dar una manzana extra. Con **Guardia** activa, las primeras 12 bajas de monstruos mientras esté activa otorgan otro tótem. Las tareas de los días 2 y 6 dan un tótem cada una. Los avisos se anuncian con la identificación dorada de Dios y una nota.
 
 | Día | Reto | Meta | Premio |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Usa `/warland:agenda` o el objeto de agenda. El botón de eventos conserva el li
 | 29 | La resistencia | Acaba con 24 monstruos | Tótem de inmortalidad × 1 |
 | 30 | El último amanecer | Juega 30 minutos | Manzana dorada encantada × 1 |
 
-## Comprobaciones de la entrega
+## Comprobaciones originales de la 0.8.82
 
 - 164 pruebas del proyecto, 88 de Node, 37 módulos y 3.040 archivos de fuente validados. La simulación de forja cubrió 106 circuitos en cuatro orientaciones. La Guía se abre directamente. Se quitó el selector de colores del equipo.
 - Nueve rondas Bedrock 1.26.70.3 con 380 verificaciones comunes por ronda. Además pasaron 44 de recreación, 43 de cuevas, 118 de menú, 163 de guía, 20 de parcelas, 23 de deportes, 22 de agenda y eventos, 28 de población y movilidad y 142 de primera aventura.

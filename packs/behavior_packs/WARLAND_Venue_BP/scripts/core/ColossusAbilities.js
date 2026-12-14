@@ -10,6 +10,12 @@ export function colossusImpactDamage(remaining, ceiling) {
     const damage = Math.min(remaining, ceiling);
     return damage + Math.min(damage * 1.75, (ceiling - damage) / 2);
 }
+/** Coastal strikes retain their original raw power. Limit the bonus to 3.3 HP,
+ * tapering off near immunity and near the unarmored damage ceiling. */
+export function coastalImpactDamage(remaining, ceiling) {
+    const damage = Math.min(remaining, ceiling);
+    return damage + Math.min(damage * 4, 3.3, (ceiling - damage) / 2);
+}
 export const globalAttackTicks = 140;
 export const mortarFlightTicks = 30, mortarWarningTicks = 16;
 export const mortarLaunch = (i) => 28 + Math.round(i * .66);
@@ -80,7 +86,7 @@ export class AbilityTriggers {
             if (now - tick > 600)
                 this.attackers.delete(id);
     }
-    choose(kind, players, origin, h, now) {
+    choose(kind, players, origin, h, now, surface) {
         if (kind === 'astral_centipede') {
             const attackers = players.filter(p => this.attackers.has(p.id) && nearest(p.location, origin) <= 18).sort((a, b) => nearest(a.location, origin) - nearest(b.location, origin));
             const inMelee = players.some(p => {
@@ -97,8 +103,8 @@ export class AbilityTriggers {
         }
         if (now >= this.mortarAt) {
             const targets = players.filter(p => {
-                const d = nearest(p.location, origin), v = local(p.location, origin, h);
-                return d <= 16 && (d >= 7 || (v.along < 0 && now - (this.footprints.get(p.id)?.stationarySince ?? now) >= 40));
+                const v = local(p.location, origin, h), d = Math.hypot(v.along, v.side);
+                return Math.abs(v.dy) <= 8 && d <= 16 && (d >= 7 || (v.along < 0 && now - (this.footprints.get(p.id)?.stationarySince ?? now) >= 40));
             });
             if (targets.length)
                 return { kind: 'mortero', side: 1, targets: targets.map(p => p.location) };
@@ -106,7 +112,10 @@ export class AbilityTriggers {
         let left = 0, right = 0;
         for (const p of players) {
             const v = local(p.location, origin, h);
-            if (Math.abs(v.dy) > 2.75 || Math.abs(v.along) > 3 || Math.abs(v.side) < 1.25 || Math.abs(v.side) > 4)
+            if (Math.abs(v.along) > 3 || Math.abs(v.side) < 1.25 || Math.abs(v.side) > 4)
+                continue;
+            const y = surface ? surface(offset(origin, h, v.along, Math.sign(v.side) * 1.75)) : origin.y;
+            if (y === undefined || Math.abs(p.location.y - y) > 2.75)
                 continue;
             if (v.side > 0)
                 right++;
@@ -127,4 +136,40 @@ export class AbilityTriggers {
             for (const v of this.footprints.values())
                 delete v.flankSince;
     }
+}
+// A single front travels one block per tick after the stomp. The telegraph and
+// contact samples share the same immutable path, including terrain height.
+export const fractureTiming = { stomp: 26, duration: 52, reach: 16, radius: 1.35, vertical: 1.8 };
+export function fracturePath(origin, aim, ground) {
+    const dx = aim.x - origin.x, dz = aim.z - origin.z, range = Math.hypot(dx, dz), path = [];
+    if (range < .1 || range > fractureTiming.reach)
+        return path;
+    const length = Math.min(fractureTiming.reach, Math.max(5, Math.ceil(range) + 2));
+    let previous = origin.y;
+    for (let i = 0; i <= length; i++) {
+        const x = origin.x + dx * i / range, z = origin.z + dz * i / range, y = ground(Math.floor(x), Math.floor(z));
+        if (y === undefined || Math.abs(previous - y) > 1)
+            break;
+        path.push({ x, y, z });
+        previous = y;
+    }
+    return path;
+}
+// Return only a geometrically plausible alternative. Terrain, line of sight
+// and the full emerging body are tested by the adapter before committing.
+export function alternateCounter(kind, origin, h, aim) {
+    if (kind === 'emboscada')
+        return inCircle(aim, origin, 5.5, 2.75) ? 'latigazo' : undefined;
+    if (kind === 'latigazo')
+        return inCircle(aim, origin, 5.5, 2.75) ? 'emboscada' : undefined;
+    if (kind === 'desplome')
+        return inCircle(aim, origin, 16, 2.75) ? 'mortero' : undefined;
+    return inCollapse(aim, origin, h, 1) || inCollapse(aim, origin, h, -1) ? 'desplome' : undefined;
+}
+// If repeated ranged pressure is unavoidable, mix in a shorter prediction.
+// Never extend range or change the destination once the wind-up has begun.
+export function shorterLead(aim, observed) {
+    const dx = observed.x - aim.x, dz = observed.z - aim.z;
+    const fraction = Math.min(.25, 1.25 / Math.max(.01, Math.hypot(dx, dz)));
+    return { x: aim.x + dx * fraction, y: aim.y, z: aim.z + dz * fraction };
 }

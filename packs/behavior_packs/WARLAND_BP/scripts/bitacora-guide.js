@@ -4,17 +4,16 @@ import {eventCards,eventPublic} from './guide-events.js';
 export const CALENDAR=Object.freeze({'warland:candil':[2,1],'warland:cascajo':[2,1],'warland:regente':[2,1],'warland:pescador':[2,1],'warland:mordebrote':[2,1],'warland:sierpe':[2,1],'warland:voltaica':[2,1],...eventPublic,...Object.fromEntries(guideMetals.map(([id])=>[id,[2,1]])),'hog:confetti_gun':[1,1],'warland:ambar_ancestral':[2,1],'warland:botas_raiz':[2,1]});
 const illustrated=new Set(['warland:prisma_eco','warland:sello_corona','warland_venue:agenda','warland_venue:bestiario','warland_venue:molt_hook','warland_meteor:zephyr_panel','warland_meteor:zephyr_cloak','warland_meteor:light_ingot','warland_meteor:dark_ingot','warland_meteor:resonant_geode_ingot','warland_meteor:tempered_chitin_ingot']);
 export const entries=[
- ["warland:candil", "Candil", "Pacífico. Lo encontrarás entre las sombrillas del Jardín de Esporas. Si lo lastimas, liberará polen a su alrededor.", "textures/ui/grutas/candil"],
+ ["warland:candil", "Candil", "Pacífico. Lo encontrarás entre las sombrillas del Jardín de Esporas. Si lo lastimas, suelta polen y se esconde.", "textures/ui/grutas/candil"],
  ["warland:cascajo", "Cascajo", "Defiende su caparazón en la Bóveda de Nácar. Si lo provocas, sal del arco de sus pinzas antes del chasquido.", "textures/ui/grutas/cascajo"],
  ["warland:regente", "Regente de Nácar", "Busca pliegues en las paredes y el techo antes de minar Corona. Al romper la veta, esquiva su picado y las escamas. Aléjate durante la onda.", "textures/ui/grutas/regente"],
- ["warland:pescador", "Pescador", "La luz que cuelga del techo del Jardín parece resina. Mira el extremo del filamento. Si ves ojos, retrocede antes de que te arrastre.", "textures/ui/grutas/pescador"],
- ["warland:mordebrote", "Mordebrote", "Permanece enraizado en el Jardín. Cuando se abra la flor, salta atrás para esquivar el mordisco venenoso.", "textures/ui/grutas/mordebrote"],
+ ["warland:pescador", "Pescador", "Tras el rugido salta hacia tu cabeza. Esquiva el salto o pulsa atacar 20 veces para soltarlo. Tus compañeros también pueden golpearlo.", "textures/ui/grutas/pescador"],
+ ["warland:mordebrote", "Mordebrote", "Oculta los ojos y los dientes entre los pétalos. Cuando la flor se gire, esquiva la mordida venenosa.", "textures/ui/grutas/mordebrote"],
  ["warland:sierpe", "Sierpe", "Acecha en la Bóveda de Nácar. Al tomar impulso se compromete con una dirección. Apártate de lado.", "textures/ui/grutas/sierpe"],
  ["warland:voltaica", "Voltaica", "La corriente viaja por el agua conectada de las Pozas de Fulgor. Sube a una piedra cuando escuches el arco eléctrico.", "textures/ui/grutas/voltaica"],
  ...eventCards,
  ['warland:ambar_ancestral','Ámbar ancestral','La Cuna pierde su luz. Busca raíces de roble oscuro colgadas del techo de las cuevas del mundo normal, entre Y −52 y −8. Pica el ámbar colgante con un pico de netherita.','textures/items/ambar_ancestral'],
  ...guideMetals,
- ['warland:botas_raiz','Armadura de Raíz','Equípate con netherita. Con ámbar en la mano, agáchate y usa una mesa de herrería. Capucha y botas cuestan 1 por pieza. Coraza y grebas, 2. Con las 4 piezas recibes un 25 % menos de daño por caída. Tres golpes en menos de 5 s atrapan enemigos a 4 bloques durante 2 s. Recarga de 45 s.','textures/items/coraza_raiz'],
  ['warcoins','Warcoins','Ganas 1 WC cada 30 min y hasta 6 WC al día por misiones. En el cajero puedes depositar o retirar tus Warcoins. Gástalos en la tienda del lobby.','textures/ui/warland_personal/coin'],
  ['claims','Parcelas','Pulsa Asegurar. Apunta a terreno libre o a una parcela del equipo para ampliarla. Golpea para mover, usa para confirmar o agáchate al usar para cancelar.','textures/ui/bitacora/plot'],
  ['teams','Equipos','Cada integrante aporta una parcela. Al salir se libera solo tu parte y se conservan las construcciones. El líder puede invitar y gestionar las zonas.','textures/ui/bitacora/team'],
@@ -43,13 +42,13 @@ export const entries=[
  ['warland:claridad_umbral','Claridad II','Claridad I, 2 zanahorias doradas y 1 perla de Ender.\n\nVisión nocturna y claridad durante 4 min.','textures/items/claridad_ii',true],
  ['hog:confetti_gun','Lanzador de confeti','Arriba, tintes rojo, verde y azul.\nDebajo, papel y pólvora.\n\nApila hasta 64. Cada uso gasta uno.','textures/items/confetti_gun',true],
  ['warland:alarma','Alarma','1 chillador de sculk, 5 lingotes de hierro, 2 de cobre y redstone.\n\nLa señal activa la sirena.','textures/ui/bitacora/alarma',true],
- ['umbral','El Umbral','La bruma limita la vista. Usa Claridad I para ver más lejos o Claridad II para ver en la oscuridad. Sigue la brújula hasta la grieta. Los bloques temporales duran 15 s.','textures/ui/bitacora/mundo_umbral'],
- ['past','El Pasado','En el lobby, el arco azul lleva al Salón del Eclipse. Juega gratis por puntos. El violeta lleva a deportes. En las ruinas, sigue las luces para encontrar la salida. No puedes llevarte objetos ni activar mecanismos.','textures/ui/bitacora/mundo_pasado'],
+ ['umbral','El Umbral','La bruma limita la vista. Usa Claridad I para ver más lejos o Claridad II para ver en la oscuridad. Busca las partículas sobre las escaleras para descubrir las cuevas. La brújula indica la grieta. Los bloques temporales duran 15 s.','textures/ui/bitacora/mundo_umbral'],
+ ['past','El Pasado','El arco azul lleva al Observatorio del Eclipse. Hay 12 máquinas. Cada partida cuesta 2 WC. Consulta los premios antes de confirmar. Tres diamantes dan un tótem. El violeta lleva a la Plaza de los Dos Soles y a los estadios. En las ruinas, sigue las luces para encontrar la salida. No puedes llevarte objetos ni activar mecanismos.','textures/ui/bitacora/mundo_pasado'],
  ['plush','Peluches','En la máquina de garra puedes encontrar caballo, conejo, gato, hámster, perro y rata.','textures/items/peluche_gato']
 ].map(row=>illustrated.has(row[0])?[...row,true]:row);
 const basic=new Set(['warcoins','claims','teams','market']);
-export function available(day,calendar=CALENDAR,discovered){
- return entries.filter(([id])=>{
+export function available(day,calendar=CALENDAR,discovered,pool=entries){
+ return pool.filter(([id])=>{
   if(basic.has(id)||discovered?.has(id))return true;
   if(!Array.isArray(calendar[id]))return false;
   const [week,weekday]=calendar[id];

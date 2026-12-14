@@ -11,20 +11,20 @@ test('Las cuatro islas son disjuntas y nada sale del volumen reservado',()=>{
   for(const [n,d] of Object.entries(islands))if(n!==k)assert(Math.abs(c.x-d.x)>c.w+d.w+8);
   const cells=new Map();
   for(const [x,y,z,X,Y,Z,id] of scope.layout(k)){
-   assert(x<=X&&y<=Y&&z<=Z&&y>=-4&&Y<=20&&x>=-c.w&&X<=c.w&&z>=-c.h&&Z<=c.h,id);
+   assert(x<=X&&y<=Y&&z<=Z&&y>=-4&&Y<=25&&x>=-c.w&&X<=c.w&&z>=-c.h&&Z<=c.h,id);
    for(let i=x;i<=X;i++)for(let j=y;j<=Y;j++)for(let l=z;l<=Z;l++)cells.set([i,j,l].join(),id)
   }
   for(let i=-c.w;i<=c.w;i++)for(let j=-c.h;j<=c.h;j++)assert(cells.has([i,-1,j].join()));
-  if(k==='casino')for(const t of tables)assert.equal(cells.get([t.x,1,t.z].join()),'warland:gruta_mando');
+  if(k==='casino')for(const t of tables)assert.equal(cells.get([t.x,0,t.z].join()),'warland:gruta_mando');
  }
 });
-test('125 resultados de rodillos, doce posiciones de ruleta y cero gasto de monedas',()=>{
+test('125 resultados de rodillos y doce posiciones de ruleta',()=>{
  let n=[0,0,0];
  for(const a of symbols)for(const b of symbols)for(const c of symbols)n[[0,3,12].indexOf(scope.slot([a,b,c]))]++;
  assert.deepEqual(n,[60,60,5]);
  const colors=Array.from({length:12},(_,i)=>scope.roulette(i));
  assert.deepEqual(['Verde','Rojo','Negro'].map(k=>colors.filter(t=>t===k).length),[1,6,5]);
- assert(!read('recreation').includes('warcoin'));
+ assert.equal(tables.length,12);assert.equal(new Set(tables.map(t=>[t.x,t.z].join())).size,12);
 });
 test('La agenda abarca 30 días, avanza y no duplica premios si se retrocede',()=>{
  let current=1;
@@ -42,9 +42,9 @@ test('La agenda abarca 30 días, avanza y no duplica premios si se retrocede',()
   const row=JSON.parse([...data.values()][0]);
   assert.equal(row.claimed[current],true,name);assert.equal(row.count[current],total);
  }
- assert.equal(gifts.length,31);
+ assert.equal(gifts.length,30);
  for(let i=29;i>=0;i--){current=i+1;ctx.advance(player,days[i][1],999)}
- assert.equal(gifts.length,31);assert.equal(gifts.filter(g=>g.id.endsWith('totem_of_undying')).length,4);
+ assert.equal(gifts.length,30);assert.equal(gifts.filter(g=>g.id.endsWith('totem_of_undying')).length,3);
 });
 test('Se reconocen los bloques de los retos',()=>{
  for(const [k,id]of Object.entries({resin:'warland:umbral_resina',rock:'warland:umbral_lutita',metal:'warland:veta_corona',lagoon:'warland:umbral_fulgurita',deep:'minecraft:deepslate',iron:'minecraft:deepslate_iron_ore',log:'minecraft:oak_log',stone:'minecraft:stone',coal:'minecraft:coal_ore',nether:'minecraft:netherrack'}))assert.equal(scope.mining(id),k);
@@ -69,5 +69,7 @@ test('Modelos, poses, materiales y sonidos del subsuelo se resuelven localmente'
  for(const [key,rec]of Object.entries(bank))if(/^warland\.(gruta|regente)\./.test(key))for(const q of rec.sounds){
   const name=q.name||q;assert(fs.existsSync(rp+name+'.ogg'),key);files.add(name);
  }
- assert.equal(files.size,29);
+ assert(files.has('sounds/warland/gruta/pescador_rugido'));
+ for(const cue of ['pescador_suelo','pescador_mordida'])assert(files.has('sounds/warland/gruta/'+cue));
+ assert.equal(files.size,32);
 });

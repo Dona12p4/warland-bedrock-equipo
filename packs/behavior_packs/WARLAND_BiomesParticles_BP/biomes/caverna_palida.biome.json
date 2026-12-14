@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:biome": {
+    "description": {
+      "identifier": "warland:caverna_palida"
+    },
+    "components": {
+      "minecraft:climate": {
+        "downfall": 0.58,
+        "snow_accumulation": [
+          0,
+          0.125
+        ],
+        "temperature": 0.6
+      },
+      "minecraft:surface_builder": {
+        "builder": {
+          "type": "minecraft:overworld",
+          "sea_floor_depth": 7,
+          "sea_floor_material": "minecraft:gravel",
+          "foundation_material": "minecraft:stone",
+          "mid_material": "minecraft:dirt",
+          "top_material": "minecraft:pale_moss_block",
+          "sea_material": "minecraft:water"
+        }
+      },
+      "minecraft:tags": {
+        "tags": [
+          "overworld",
+          "monster",
+          "wl_caverna_palida",
+          "caves"
+        ]
+      },
+      "minecraft:replace_biomes": {
+        "replacements": [
+          {
+            "dimension": "minecraft:overworld",
+            "targets": [
+              "minecraft:dripstone_caves",
+              "minecraft:lush_caves"
+            ],
+            "amount": 0.27,
+            "noise_frequency_scale": 1
+          }
+        ]
+      }
+    }
+  }
+}

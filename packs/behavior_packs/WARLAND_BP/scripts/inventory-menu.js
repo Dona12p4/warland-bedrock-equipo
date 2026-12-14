@@ -1,3 +1,4 @@
+import {goalsPage} from './global-goals.js';
 import { roster } from './admin-inspector.js';
 import { operator, owner } from './operators.js';
 import { world, system, Player, ItemStack, ItemTypes, ItemLockMode, CommandPermissionLevel, CustomCommandStatus } from '@minecraft/server';
@@ -10,7 +11,7 @@ import { registerMenuInput } from './menu-input.js';
 import { journal,paginate } from './bitacora.js';
 export const MENU_ITEMS = [
     // Invisible prefix identifies only this stack to the selected-item HUD.
-    { id: 'warland:administracion', name: '§0§r§6WARLAND', page: 'main' },
+    { id: 'warland:administracion', name: '§0§r§6WARLAND', page: 'profile' },
 ];
 const legacyMenus = new Set(['warland:menu', 'warland:misiones', 'warland:territorios', 'warland:corazones']);
 const accessItems = new Set([...legacyMenus, 'warland:administracion', 'warland:umbral']);
@@ -99,7 +100,7 @@ export function createInventoryMenu(ctx) {
     }
     function render(data){
         const home=data.title.startsWith('WARLAND | ');
-        const title=home?data.title:(data.recipe?'WL % ':data.guide?'WL ~ ':data.detail?'WL * ':'WL > ')+data.title;
+        const title=home?data.title:(data.recipe?'WL % ':data.guide?(data.visual?.cells?.length?'WL ^ ':'WL ~ '):data.detail?'WL * ':'WL > ')+data.title;
         const form=new ActionFormData().title(title).body(data.displayBody??data.body);
         data.rows.forEach((row,i)=>{
             const text=data.recipe?row.slot:row.token??row.text;
@@ -120,10 +121,14 @@ export function createInventoryMenu(ctx) {
             return typeof action==='function'?action(row.text):performAction(action,p,row.text);
         }
     }
+    const restricted=new Set(['admin','dimensions','events','powers','inventories','operators','past','past-restart','health']);
     function pageData(p, page) {
+        if(restricted.has(page)&&!admin(p))throw Error('Solo administradores autorizados.');
+        if(page==='guide'||page.startsWith('library/'))return journal(ctx,p,null,null,page,admin(p));
         const r = ctx.recordFor(p), a = ctx.w3.repo.get(r.id), season = ctx.w3.getSeason();
         const run = (name, arg) => () => performAction(name, p, arg);
-        const back = { text: 'Volver', page: 'main' };
+        const back = {text:'Volver',page:page==='admin'?'profile':'admin'};
+        if(page==='goals'||page==='wildlife')return goalsPage(ctx,p,r,a,page,info);
         const book = journal(ctx,p,r,a,page,admin(p),{
             action:(name,arg)=>performAction(name,p,arg), info:(title,text,icon)=>info(p,title,text,icon),
             confirm:(text,fn)=>confirm(p,text,fn),
@@ -137,54 +142,57 @@ export function createInventoryMenu(ctx) {
         if (page === 'inventories' || page === 'operators') return roster(p,page,(text,fn)=>confirm(p,text,fn));
         if (page === 'past') return pastAdminPage(p);
         if (page === 'past-restart') return journeyPlayers(p,(text,fn)=>confirm(p,text,fn));
-        if (page === 'health' && admin(p) && beta())
+        if (page === 'health' && admin(p))
             return { title: 'Corazones', body: `Vida máxima: ${a.maximumHealth / 2} corazones\n${a.balance} Warcoins\nMandato: ${season.firstMandateAt === null ? 'inactivo' : 'activo'}\nCon Mandato: −1 corazón al morir. Mínimo: ½.`, rows: [
                     ...(beta() ? [{ icon:art+'life', text: freeBetaShop() ? 'Recuperar corazón · Gratis' : 'Comprar 1 corazón · 100 WC', run: () => confirm(p, freeBetaShop() ? 'Recuperar 1 corazón gratis. Límite: 10 corazones.' : 'Recuperar 1 corazón máximo por 100 WC. Límite: 10 corazones.', run('corazon')) }] : []),
                     ...(ctx.w3.insurance.enabled() ? [
                         { icon:'textures/items/totem', text: a.insurance ? 'Seguro activo · 1 muerte' : freeBetaShop() ? 'Seguro · Gratis en beta' : 'Seguro · 40 WC', run: () => a.insurance ? info(p, 'Seguro activo', 'Inventario, armadura y mano secundaria. Una muerte. No conserva experiencia ni evita perder corazones.') :
                                 (ctx.w3.insurance.saleAvailable() || freeBetaShop()) ? confirm(p, freeBetaShop() ? 'Seguro gratuito de prueba para una muerte. No protege experiencia ni corazones.' : '40 WC para conservar tus objetos durante una muerte. No protege experiencia ni corazones.', run('seguro')) : info(p, 'Seguro · En prueba', 'Falta comprobar una muerte real antes de cobrar los 40 WC.') },
                         ...(!ctx.w3.insurance.saleAvailable() && !freeBetaShop() && admin(p) ? [{ text: 'Probar seguro · Gratis', icon: 'textures/items/totem', run: () => confirm(p, 'Activar para tu próxima muerte. Sin coste. Usa objetos de prueba; falta validar el resultado en Minecraft.', run('seguroprueba')) }] : []),
-                    ] : [{ text: 'Seguro · Pendiente', icon: 'textures/ui/bitacora/locked_help', run: () => info(p, 'Seguro pendiente', '40 WC · Una muerte. En validación.') }]), back
+                    ] : [{ text: 'Seguro · Pendiente', icon: 'textures/ui/bitacora/locked_help', run: () => info(p, 'Seguro pendiente', '40 WC · Una muerte. En validación.') }]),
+                    ...(beta()?[
+                     {text:season.firstMandateAt===null?'Activar pérdida al morir':'Desactivar pérdida al morir',icon:art+'life',run:()=>confirm(p,season.firstMandateAt===null?'Activar el Mandato de prueba y situar el calendario real en el día 7.':'Desactivar la pérdida de corazones.',run('betaprueba',season.firstMandateAt===null?'mandato_on':'mandato_off'))},
+                     {text:'Restaurar 10 corazones',icon:'textures/items/apple_golden',run:run('betaprueba','vida20')},
+                     {text:'Probar ½ corazón',icon:art+'life',run:run('betaprueba','vida1')},
+                     {text:'Probar muerte',icon:art+'mob_ghostskull',run:()=>confirm(p,'Morirás. Puedes perder objetos y, con Mandato, 1 corazón máximo.',run('betaprueba','morir'))}
+                    ]:[{text:'Activar Primer Mandato',icon:art+'life',run:()=>confirm(p,'Cada muerte quitará un corazón. Disponible desde el día 7.',run('primermandato','CONFIRMAR'))}]),back
                 ] };
-        if (page === 'admin') {
-            if (!admin(p))
-                throw Error('Solo administradores autorizados.');
-            return { title: 'Administración', body: '', rows: [
-                    { text: 'Línea del tiempo', icon: 'textures/items/clock_item', run: () => { p.runCommand('warland:linea_del_tiempo'); }, close: true },
-                    { text: 'El Pasado y llegadas', icon: 'textures/ui/bitacora/sanctuary', page: 'past' },
-                    { text: 'El Umbral', icon: 'textures/items/ender_eye', run: () => { p.runCommand('warland:umbral'); }, close: true },
-                    ...(beta() ? [{ text: 'Salud y seguro', icon: 'textures/ui/bitacora/life', page: 'health' }] : []),
-                    {text:'Inventarios',icon:'textures/items/bundle',page:'inventories'},
-                    ...(owner(p)?[{text:'Administrar OP',icon:art+'crown',page:'operators'}]:[]),
-                    {text:'Eliminar un equipo', icon: 'textures/ui/bitacora/team',run:()=>choose(p,'Eliminar equipo',ctx.teams.map(t=>t.name),name=>{
-                        const t=ctx.teams.find(t=>t.name===name);
-                        if(t)return confirm(p,'Disolver '+t.name+'§r y liberar sus terrenos. Las construcciones se conservan.',run('disolver',t.id));
-                    })},
-                    { text: 'Modo survival', icon: 'textures/items/diamond_sword', run: run('modo', 'survival') }, { text: 'Modo creativo', icon: 'textures/items/nether_star', run: run('modo', 'creativo') },
-                    ...(beta() ? [{ text: 'Pruebas de la beta', icon: 'textures/items/experience_bottle', page: 'beta' }] : [
-                        { text: 'Iniciar temporada', icon: 'textures/ui/bitacora/guide', run: () => confirm(p, 'Comenzar los 30 días de WARLAND 3.', run('iniciartemporada', 'CONFIRMAR')) },
-                        { text: 'Activar Primer Mandato', icon: 'textures/ui/bitacora/life', run: () => confirm(p, 'Cada muerte quitará 1 corazón (mínimo ½). Disponible desde el día 7.', run('primermandato', 'CONFIRMAR')) },
-                        { text: 'Exportar estadísticas', icon: 'textures/items/book_written', run: run('exportar') },
-                    ]), back
-                ] };
-        }
-        if (page === 'beta') {
-            if (!admin(p) || !beta())
-                throw Error('Solo administradores de la beta.');
-            return { title: 'Pruebas · BETA', body: `Solo este mundo de pruebas.\n${a.maximumHealth / 2} corazones · ${a.balance} WC\nPérdida al morir: ${season.firstMandateAt === null ? 'desactivada' : '−1 corazón (mínimo ½)'}`, rows: [
-                    { text: 'El Pasado y llegadas', icon: 'textures/ui/bitacora/sanctuary', page: 'past' },
-                    { icon:art+'life', text: season.firstMandateAt === null ? 'Activar pérdida al morir' : 'Desactivar pérdida al morir', run: run('betaprueba', season.firstMandateAt === null ? 'mandato_on' : 'mandato_off') },
-                    { text: 'Restaurar 10 corazones', icon: 'textures/items/apple_golden', run: run('betaprueba', 'vida20') },
-                    { text: 'Probar ½ corazón', icon: 'textures/ui/bitacora/life', run: run('betaprueba', 'vida1') },
-                    { text: 'Probar muerte', icon: 'textures/ui/bitacora/mob_ghostskull', run: () => confirm(p, 'Morirás. Puedes perder objetos y, con Mandato, 1 corazón máximo.', run('betaprueba', 'morir')) },
-                    { text: '+500 WC de prueba', icon: 'textures/ui/warland_personal/coin', run: run('betaprueba', 'monedas') },
-                    { text: 'Activar semana y día', icon: 'textures/items/clock_item', run: () => { p.runCommand('warland:linea_del_tiempo'); }, close: true },
-                    { text: 'Volver a preparación', icon: 'textures/items/clock_item', run: run('betaprueba', 'preparacion') }, back
-                ] };
-        }
+        const section=(title,rows,body='')=>({title,body,rows:[...rows,back]});
+        const item=(text,icon,page)=>({text,icon:art+icon,page});
+        const command=(text,icon,name)=>({text,icon,run:()=>p.runCommand('warland:'+name),close:true});
+        if(page==='admin')return section('Administración',[
+            command('Línea del tiempo','textures/items/clock_item','linea_del_tiempo'),
+            item('Dimensiones','sanctuary','dimensions'),
+            item('Eventos','gift','events'),
+            item('Salud y seguro','life','health'),
+            item('Poderes de admin','crown','powers')
+        ]);
+        if(page==='dimensions')return section('Dimensiones',[
+            item('El Pasado y llegadas','sanctuary','past'),
+            command('El Umbral','textures/items/ender_eye','umbral'),
+            {text:'Biomas',icon:art+'plot',run:run('biomas'),close:true}
+        ]);
+        if(page==='events')return section('Eventos',[
+            command('Agenda del mundo',art+'guide','agenda'),
+            command('Activar eventos',art+'quest','venue'),
+            {text:'Lluvia de meteoritos',icon:'textures/items/warland_meteor_fragment',run:run('lluvia_astral'),close:true}
+        ]);
+        if(page==='powers')return section('Poderes de admin',[
+            item('Inventarios','face','inventories'),
+            ...(owner(p)?[item('Administrar OP','crown','operators')]:[]),
+            {text:'Eliminar un equipo',icon:art+'team',run:()=>choose(p,'Eliminar equipo',ctx.teams.map(t=>t.name),name=>{
+                const t=ctx.teams.find(t=>t.name===name);
+                if(t)return confirm(p,'Disolver '+t.name+'§r y liberar sus terrenos. Las construcciones se conservan.',run('disolver',t.id));
+            })},
+            {text:'Supervivencia',icon:'textures/items/diamond_sword',run:run('modo','survival')},
+            {text:'Creativo',icon:'textures/items/nether_star',run:run('modo','creativo')},
+            ...(beta()?[{text:'+500 WC de prueba',icon:'textures/ui/warland_personal/coin',run:run('betaprueba','monedas')}]:[
+                {text:'Exportar estadísticas',icon:'textures/items/book_written',run:run('exportar')}
+            ])
+        ]);
         throw Error('Página no disponible.');
     }
-    async function open(p, page = 'main') {
+    async function open(p, page = 'profile') {
         if (busy.has(p.id))
             return;
         busy.add(p.id);
@@ -211,7 +219,7 @@ export function createInventoryMenu(ctx) {
                         ctx.message(p, 'Cierra el chat o inventario y vuelve a usar el menú.');
                     return;
                 }
-                if (['admin','inventories','operators','past','past-restart','health','beta'].includes(page) && !admin(p)) return;
+                if(restricted.has(page)&&!admin(p))return;
                 const row = data.rows[response.selection ?? -1];
                 if (!row)
                     return;
@@ -252,7 +260,7 @@ export function createInventoryMenu(ctx) {
     world.afterEvents.playerSpawn.subscribe(({ player }) => system.runTimeout(() => { if (ctx.ready() && player.isValid)
         giveItems(player); }, 12));
     system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
-        registerAction('menu', p => { void open(p); });
+        registerAction('menu', (p,tab) => { void open(p,tab==='main'?'main':'profile'); });
         r.registerCommand({ name: 'warland:menu', description: 'Abrir WARLAND: misiones y asegurar zona', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, origin => {
             if (origin.sourceEntity instanceof Player) {
                 const p = origin.sourceEntity;

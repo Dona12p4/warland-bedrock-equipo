@@ -24,7 +24,10 @@ export const pastAdmin=name=>['danielgamersc','hatsudemiku'].includes(String(nam
 export const MARKET=Object.freeze({x:4104,y:160,z:4104});
 export const marketZone=v=>!!v&&Math.abs(v.x-MARKET.x-.5)<64&&Math.abs(v.z-MARKET.z-.5)<64;
 export function inMarket(e){try{return e?.isValid!==false&&e?.dimension?.id===PAST.dimension&&marketZone(e.location)}catch{return false}}
-export const leisureZone=q=>!!q&&Math.abs(q.z-8200)<64&&(Math.abs(q.x-8200)<40||Math.abs(q.x-9416)<200);
+// One dedicated void chunk. Keep waiting players out of the town, ash, border and soundtrack.
+export const vestibule=q=>!!q&&Math.floor(q.x/16)===640&&Math.floor(q.z/16)===512;
+export const waitingInPast=p=>p?.isValid&&p.dimension.id===PAST.dimension&&vestibule(p.location);
+export const leisureZone=q=>vestibule(q)||!!q&&Math.abs(q.z-8200)<64&&(Math.abs(q.x-8200)<40||Math.abs(q.x-9416)<200);
 export function inPast(e){try{return e?.isValid!==false&&e?.dimension?.id===PAST.dimension&&!marketZone(e.location)&&!leisureZone(e.location)}catch{return false}}
 export const normalPast=p=>inPast(p)&&p.location.x>900;
 export const offsetPoint=(p,normal=false)=>({...p,x:p.x+(normal?PAST.normalOffset:0)});

@@ -1,2 +1,2 @@
 // Generado desde package.json por tools/assets.mjs.
-export const VERSION = "0.1.144";
+export const VERSION = "0.1.173";

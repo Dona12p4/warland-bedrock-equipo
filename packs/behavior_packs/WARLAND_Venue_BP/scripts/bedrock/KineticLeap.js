@@ -69,84 +69,87 @@ export function registerKineticLeap() {
     });
     system.runInterval(() => {
         const tick = system.currentTick;
-        for (const p of tickPlayers()) {
-            if (tick % 20 === 0)
-                updateWornTestBoots(p);
-            const id = p.id, lease = armed.get(id);
-            // Only sprinting can arm a jump. Never skip a launch or a pending landing.
-            if (!lease && !flights.has(id) && !p.isSprinting) continue;
-            const y = p.location.y, dimension = p.dimension.id;
-            if (travelBlocked(dimension) || p.isFlying || p.isGliding || p.isClimbing || p.isInWater || p.getComponent('minecraft:riding') ||
-                p.getGameMode() === GameMode.Spectator) {
-                if (lease)
-                    release(p, lease);
-                forget(id);
-                continue;
-            }
-            const flight = flights.get(id);
-            if (flight) {
-                if (dimension !== flight.dimension || Math.abs(y - flight.last) > 4 || flight.touched !== undefined && tick > flight.touched) {
-                    flights.delete(id);
-                }
-                else {
-                    flight.peak = Math.max(flight.peak, y);
-                    flight.last = y;
-                    if (p.isOnGround)
-                        flight.touched ??= tick;
-                }
-            }
-            if (!p.isOnGround) {
-                if (!lease)
+        for (const p of tickPlayers())
+            try {
+                if (!p.isValid)
                     continue;
-                // The vanilla jump has already launched. Only account for it; never write velocity or position.
-                const rise = y - lease.floor;
-                const speed = p.getVelocity().y;
-                const nativeLaunch = .42 + .1 * (KINETIC.amplifiers[lease.level - 1] + 1);
-                const hasJumpInput = p.isJumping || Math.abs(speed - nativeLaunch) < .015;
-                if (lease.dimension === dimension && rise > 0 && rise <= nativeLaunch + .03 && hasJumpInput) {
-                    const now = clock.now(Date.now());
-                    if (remainingCooldown(p.getDynamicProperty(KINETIC.cooldown), now) === 0) {
-                        reserveCooldown(p, KINETIC.cooldown, now, KINETIC.cooldownMs);
-                        flights.set(id, { dimension, start: lease.floor, peak: y, last: y, height: KINETIC.fallAllowance[lease.level - 1] });
+                if (tick % 20 === 0)
+                    updateWornTestBoots(p);
+                const id = p.id, lease = armed.get(id), flight = flights.get(id);
+                if (!lease && !flight && (!p.isSprinting || p.isSneaking || !p.isOnGround))
+                    continue;
+                if (travelBlocked(p.dimension.id) || p.isFlying || p.isGliding || p.isClimbing || p.isInWater || p.getComponent('minecraft:riding') ||
+                    p.getGameMode() === GameMode.Spectator) {
+                    if (lease)
+                        release(p, lease);
+                    forget(id);
+                    continue;
+                }
+                const y = p.location.y, dimension = p.dimension.id;
+                if (flight) {
+                    if (dimension !== flight.dimension || Math.abs(y - flight.last) > 4 || flight.touched !== undefined && tick > flight.touched) {
+                        flights.delete(id);
+                    }
+                    else {
+                        flight.peak = Math.max(flight.peak, y);
+                        flight.last = y;
+                        if (p.isOnGround)
+                            flight.touched ??= tick;
                     }
                 }
-                release(p, lease);
-                continue;
-            }
-            if (!p.isSprinting || p.isSneaking) {
-                if (lease)
+                if (!p.isOnGround) {
+                    if (!lease)
+                        continue;
+                    // The vanilla jump has already launched. Only account for it; never write velocity or position.
+                    const rise = y - lease.floor;
+                    const speed = p.getVelocity().y;
+                    const nativeLaunch = .42 + .1 * (KINETIC.amplifiers[lease.level - 1] + 1);
+                    const hasJumpInput = p.isJumping || Math.abs(speed - nativeLaunch) < .015;
+                    if (lease.dimension === dimension && rise > 0 && rise <= nativeLaunch + .03 && hasJumpInput) {
+                        const now = clock.now(Date.now());
+                        if (remainingCooldown(p.getDynamicProperty(KINETIC.cooldown), now) === 0) {
+                            reserveCooldown(p, KINETIC.cooldown, now, KINETIC.cooldownMs);
+                            flights.set(id, { dimension, start: lease.floor, peak: y, last: y, height: KINETIC.fallAllowance[lease.level - 1] });
+                        }
+                    }
                     release(p, lease);
-                continue;
-            }
-            const boots = p.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Feet);
-            const level = boots?.getDynamicProperty(KINETIC.enchantment);
-            if (!boots?.typeId.endsWith('_boots') || (level !== 1 && level !== 2) ||
-                remainingCooldown(p.getDynamicProperty(KINETIC.cooldown), clock.now(Date.now())) > 0) {
-                if (lease)
+                    continue;
+                }
+                if (!p.isSprinting || p.isSneaking) {
+                    if (lease)
+                        release(p, lease);
+                    continue;
+                }
+                const boots = p.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Feet);
+                const level = boots?.getDynamicProperty(KINETIC.enchantment);
+                if (!boots?.typeId.endsWith('_boots') || (level !== 1 && level !== 2) ||
+                    remainingCooldown(p.getDynamicProperty(KINETIC.cooldown), clock.now(Date.now())) > 0) {
+                    if (lease)
+                        release(p, lease);
+                    continue;
+                }
+                if (lease && lease.level !== level)
                     release(p, lease);
-                continue;
+                const effect = p.getEffect(KINETIC.effect), own = armed.get(id);
+                const amp = KINETIC.amplifiers[level - 1];
+                if (effect && (!own || effect.amplifier !== amp || effect.duration > own.expiresTick - tick + 1)) {
+                    armed.delete(id);
+                    continue;
+                }
+                if (effect && own && effect.duration > 3) {
+                    own.floor = y;
+                    continue;
+                }
+                writing.add(id);
+                try {
+                    if (p.addEffect(KINETIC.effect, KINETIC.effectTicks, { amplifier: amp, showParticles: false }))
+                        armed.set(id, { dimension, floor: y, level, expiresTick: tick + KINETIC.effectTicks });
+                }
+                finally {
+                    writing.delete(id);
+                }
             }
-            if (lease && lease.level !== level)
-                release(p, lease);
-            const effect = p.getEffect(KINETIC.effect), own = armed.get(id);
-            const amp = KINETIC.amplifiers[level - 1];
-            if (effect && (!own || effect.amplifier !== amp || effect.duration > own.expiresTick - tick + 1)) {
-                armed.delete(id);
-                continue;
-            }
-            if (effect && own && effect.duration > 3) {
-                own.floor = y;
-                continue;
-            }
-            writing.add(id);
-            try {
-                if (p.addEffect(KINETIC.effect, KINETIC.effectTicks, { amplifier: amp, showParticles: false }))
-                    armed.set(id, { dimension, floor: y, level, expiresTick: tick + KINETIC.effectTicks });
-            }
-            finally {
-                writing.delete(id);
-            }
-        }
+            catch { /* La actualización de un jugador no detiene las demás; el efecto vence solo. */ }
     }, 1);
 }
 /** Botas desechables del ensayo. El jugador las equipa por su cuenta. */

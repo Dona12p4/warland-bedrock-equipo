@@ -68,3 +68,15 @@ Para conocer lo instalado, empieza por la primera entrada de **Estado**. Las fic
 - [Sports y Venue en WARLAND 3](SPORTS-VENUE.md)
 - [Fireworks en WARLAND](FIREWORKS.md)
 - [Sirena de resonancia](SIRENA-CONTINUA.md)
+
+## Actualizaciones de la beta
+
+- [Música en «Antes de empezar»](AVISO-MUSICAL-0899.md)
+- [Carga musical antes de la primera toma · preparación local 0.8.97 · 14/12/2026](CARGA-MUSICAL.md)
+- [Cráteres del Umbral y fauna · 0.8.88](CRATERES-0888.md)
+- [WARLAND 3 · Cuevas y Bitácora · 0.8.83 en revisión](ESTUDIO-0883.md)
+- [Exploración remota · 0.8.98 instalada](EXPLORACION-REMOTA.md)
+- [Observatorio del Eclipse y Bitácora](OBSERVATORIO-Y-BITACORA.md)
+- [WARLAND 3 · Paisajes del mundo normal](PAISAJES-0892.md)
+- [WARLAND 3 · Cuevas, equipo y cristal · 0.8.101](UMBRAL-EQUIPO-08101.md)
+- [Colosos 2.0 en WARLAND 3 BETA](VENUE-COLOSOS-2.md)

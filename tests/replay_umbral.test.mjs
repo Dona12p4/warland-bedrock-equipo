@@ -63,7 +63,7 @@ function fixture(){
  const a=player('a'),b=player('b'),players=[a,b],calls=[];
  const ctx=vm.createContext({world:{getAllPlayers:()=>players,afterEvents:{playerLeave:{subscribe(){}}}},
   system:{runInterval(){}},InputPermissionCategory:{},PAST:{filmTag:'film'},
-  requireAccess(p){if(!p.isValid||!p.admin)throw Error('denied')},pastDebug:()=>({film:null}),
+  requireAccess(p){if(!p.isValid||!p.admin)throw Error('denied')},pastDebug:()=>({film:null}),releaseRoom(){},restoreLoading(){},
   async startPastFilm(p,first){calls.push([p.id,first]);return true}
  });
  for(const file of ['first-journey','past-admin-menu'])
@@ -122,7 +122,7 @@ test('new connection replays only the named account, never a display name or a l
   a.setDynamicProperty(key,previous);
   assert.equal(ctx.requestFirstJourney(a,true),true);
   assert.equal(ctx.requestFirstJourney(a,true),true);
-  assert.equal(a.getDynamicProperty(key),'film');
+  assert.equal(a.getDynamicProperty(key),previous===undefined?undefined:'film');
   assert.equal(b.getDynamicProperty(key),'complete');
   assert.equal(a.getDynamicProperty('warland:lobby_arrived_v1'),true);
   assert.equal(fades,1);
@@ -156,7 +156,7 @@ test('guide reentry only rescues those stranded in the old gated sectors',async(
   p.setDynamicProperty(key,'guide');
   await ctx.advance({p});
  }
- assert.deepEqual(entered,[[a,false,true]]);
+ assert.deepEqual(entered,[[a,false,true,true]]);
  assert.equal(a.getDynamicProperty(key),'guide');
  assert.equal(b.getDynamicProperty(key),'guide');
 });
@@ -192,4 +192,25 @@ test('End pillars are accepted only at a fully sealed base, never as missing ter
  for(gap of [0,16,31,255])assert.throws(()=>verifyChunkShell(d,1,1),/incompleto/);
  d.isChunkLoaded=()=>false;
  assert.throws(()=>verifyChunkShell(d,1,1),/descargo/);
+});
+
+test('Seal free water only at the bottom of new Umbral chunks and preserve recorded edits',async()=>{
+ const js=source('WARLAND_Dark_BP','umbral-chunk-integrity').replace(/^import .*?;/,
+  'class BlockVolume {constructor(a,b){this.a=a;this.b=b}getMin(){return this.a}getMax(){return this.b}}');
+ const {preservingDimension}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+ for(const recorded of [false,true]){
+  const cells=new Map(),pos=(x,y)=>({x:-368+x,y,z:-1233}),id=p=>p.x+','+p.y;
+  const examples=[[0,0,'water'],[1,0,'flowing_water'],[2,0,'chest'],[3,0,'oak_slab'],[0,1,'water'],[0,54,'water']];
+  for(const [x,y,b]of examples)cells.set(id(pos(x,y)),'minecraft:'+b);
+  const d={isChunkLoaded:()=>true,getBlock:p=>({typeId:cells.get(id(p))}),getBlocks:()=>({
+   getBlockLocationIterator:()=>examples.map(([x,y])=>pos(x,y))
+  }),fillBlocks(v,type){for(let x=v.getMin().x;x<=v.getMax().x;x++)cells.set(id({x,y:v.getMin().y}),type);
+   return {getCapacity:()=>1}}};
+  const g=preservingDimension(d,-23,-78,{recorded});let step;
+  do{step=g.next()}while(!step.done);
+  const repair=step.value;
+  assert.equal(repair.preserved,recorded?6:4);
+  for(const y of [0,1,54])repair.dimension.fillBlocks({getMin:()=>pos(0,y),getMax:()=>pos(3,y)},'minecraft:bedrock');
+  for(const [x,y,b]of examples)assert.equal(cells.get(id(pos(x,y))),'minecraft:'+(!recorded&&!y&&x<2?'bedrock':b));
+ }
 });

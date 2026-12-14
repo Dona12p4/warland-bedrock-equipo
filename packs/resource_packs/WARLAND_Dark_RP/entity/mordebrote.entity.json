@@ -14,7 +14,9 @@
       },
       "animations": {
         "reposo": "animation.warland.mordebrote.reposo",
-        "morder": "animation.warland.mordebrote.morder"
+        "morder": "animation.warland.mordebrote.morder",
+        "carrera": "animation.warland.mordebrote.carrera",
+        "brote": "animation.warland.mordebrote.brote"
       },
       "scripts": {
         "scale": "1.26",
@@ -24,6 +26,12 @@
           },
           {
             "morder": "query.property('warland:maniobra') == 1"
+          },
+          {
+            "carrera": "query.property('warland:maniobra') == 2"
+          },
+          {
+            "brote": "query.property('warland:maniobra') == 3"
           }
         ]
       },

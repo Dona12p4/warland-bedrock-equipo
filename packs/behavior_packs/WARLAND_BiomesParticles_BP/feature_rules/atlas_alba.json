@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "warland:atlas_alba",
+      "places_feature": "warland:atlas_alba"
+    },
+    "conditions": {
+      "placement_pass": "surface_pass",
+      "minecraft:biome_filter": [
+        {
+          "any_of": [
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "wl_bosque_amatista"
+            }
+          ]
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 9,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "y": "query.heightmap(variable.worldx, variable.worldz)"
+    }
+  }
+}

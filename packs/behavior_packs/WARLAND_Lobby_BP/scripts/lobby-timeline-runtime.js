@@ -6,6 +6,8 @@ import {nativePermutation} from './lobby-block-palette.js';
 import {crystalTick,crystalOwns,crystalReady} from './lobby-crystal.js';
 import {timelineAdmin,assertAdvance,weeksFrom,daysAfter,weekOf,dayInWeek,STAGE_TITLES,TIMELINE,WEEK_NAMES,WEEK_INFO,stageLight,dimmingLevel,weeklyIndex,accents} from './lobby-timeline-policy.js';
 
+let showGifts;
+export function registerAdvantages(open){showGifts=open}
 const KEY='warland:lobby_timeline_v1',AREA='wl_lobby_timeline',catalog=1;
 let state,loaded=false,fault='',active,perms,readyAt=0,loadAttempts=0,lightDay=0;
 const forms=new Set(),cache=new Map();
@@ -30,9 +32,9 @@ export function requestTimelineAdvance(p,to,expected=currentDay(),restore=false,
  if(revision!==undefined&&revision!==(s.revision??0))throw Error('La fecha cambió. Vuelve a abrir el panel.');
  if(restore&&(!s.manual||to!==s.previous))throw Error('Revisa la fecha original antes de restaurarla.');
  if(to===s.day&&s.manual&&!restore)throw Error('Ese día ya está activo.');
- if(!crystalReady(s.day))throw Error('Acércate al lobby y espera a que termine de prepararse el corazón de cristal.');
+ if(!crystalReady(beamDay()))throw Error('Acércate al lobby y espera a que termine de prepararse el corazón de cristal.');
  // Persist the intent before the first block edit. Real names, never nameTag permissions.
- const who=actor(p);s.job={from:s.day,to,manual:!restore,chunk:to===s.day?timelineChunks.length:0,cursor:0,changed:0,preserved:0,actor:who,startedAt:Date.now(),error:''};save();active=undefined;
+ const who=actor(p);s.job={eclipse:true,from:s.day,to,manual:!restore,chunk:to===s.day?timelineChunks.length:0,cursor:0,changed:0,preserved:0,actor:who,startedAt:Date.now(),error:''};save();active=undefined;
  audit('lobby_timeline_started',who,{from:s.day,to});return timelineStatus();
 }
 function chunkData(index){
@@ -47,15 +49,26 @@ function chunkData(index){
 function preserve(c,index){if(!c.overrides.has(index)){c.overrides.add(index);world.setDynamicProperty(c.key,JSON.stringify([...c.overrides]));}}
 const weeklyKeys=()=>timelinePalette.map(p=>p.id?.startsWith('warland:cuna_')?p.id.slice(13):undefined);
 let paletteNames;
+const stairPalette=new Set(),historicalStairs=new Map();
+function material(p,i){
+ const src=p.source,stair=/^warland:cuna_(stone_)?stair_(east|west|south|north)__(dark|stained)$/.exec(p.id);
+ if(stair){
+  const rock=stair[3]==='dark'?(stair[1]?'polished_blackstone_brick':'blackstone'):(stair[1]?'stone_brick':'andesite');
+  const result=nativePermutation({id:'minecraft:'+rock+'_stairs',facing:stair[2]});
+  historicalStairs.set(i,p.id);stairPalette.add(i);return result;
+ }
+ if(src?.key?.includes('stair_'))stairPalette.add(i);
+ return src?nativePermutation(src):BlockPermutation.resolve(p.id,p.states);
+}
 function initPalette(){
  paletteNames??=weeklyKeys();
- if(!perms)perms=timelinePalette.map(p=>p.source?nativePermutation(p.source):BlockPermutation.resolve(p.id,p.states))
+ if(!perms)perms=timelinePalette.map(material)
   .concat(accents.map(name=>BlockPermutation.resolve('minecraft:'+name)));
 }
-function phase(c,row,day){
+function phase(c,row,day,classic=false){
  const base=row[2+Math.min(day,7)];
  if(day<=7)return base;
- return weeklyIndex(paletteNames[base],c.x*16+row[0],row[1],c.z*16+row[2],day,base,timelinePalette.length);
+ return weeklyIndex(paletteNames[base],c.x*16+row[0],row[1],c.z*16+row[2],day,base,timelinePalette.length,classic);
 }
 export function timelinePermutation(index){initPalette();return perms[index];}
 function matches(block,p){
@@ -109,7 +122,7 @@ function beginChunk(job){
  if(active?.index===job.chunk)return true;
  if(job.chunk>=timelineChunks.length)return false;
  removeArea();const c=timelineChunks[job.chunk],data=chunkData(job.chunk);
- const work=[];for(let i=0;i<data.rows.length;i++){const row=data.rows[i];if(phase(c,row,job.from)!==phase(c,row,job.to))work.push(i);}
+ const work=[];for(let i=0;i<data.rows.length;i++){const row=data.rows[i];if(phase(c,row,job.from,job.recolour||!job.eclipse)!==phase(c,row,job.to,!job.eclipse))work.push(i);}
  if(!work.length){job.chunk++;job.cursor=0;save();return false;}
  if(job.cursor>work.length)throw Error('Punto de recuperación no válido.');
  const x=c.x*16,z=c.z*16;
@@ -118,6 +131,10 @@ function beginChunk(job){
 }
 function complete(){
  const j=state.job;
+ if(j.eclipse)state.eclipse=true;
+ if(j.recolour){
+  state.job=null;save();removeArea();active=undefined;lightDay=0;ensureTimelineLight();return;
+ }
  if(j.manual===true&&!state.manual)state.previous=j.from;
  if(j.manual===false)delete state.previous;
  // An unfinished legacy job has no manual flag. Let it finish without starting a new clock.
@@ -128,12 +145,17 @@ function complete(){
  dimming=((j.from<j.to&&j.to<=7)||weekOf(j.from)!==weekOf(j.to))?{from:j.from,to:j.to}:null;
  ensureTimelineLight();
  audit('lobby_timeline_completed',j.actor,{from:j.from,to:j.to,changed:j.changed,preserved:j.preserved});
- for(const p of world.getAllPlayers())if(timelineAdmin(p,world))p.sendMessage('§aLobby actualizado · Semana '+weekOf(state.day)+' · Día '+dayInWeek(state.day));
 }
 function step(){
  if(fault)return;
  try{
-  const s=readState(),j=s.job;crystalTick(s.day,!!j,crystalWasEdited);if(!j||j.error)return;
+  const s=readState();
+ // Finish an interrupted old advance with its own palette first. Migrate
+ // only known old blocks, using the same edit-preserving checks as a day change.
+ if(!s.job&&!s.eclipse&&s.day>=29&&world.getAllPlayers().some(p=>p.dimension.id==='minecraft:overworld'&&Math.hypot(p.location.x-1240,p.location.z+1368)<128)){
+  s.job={from:s.day,to:s.day,eclipse:true,recolour:true,chunk:0,cursor:0,changed:0,preserved:0,error:''};save();
+ }
+ const j=s.job;crystalTick(beamDay(),!!j,crystalWasEdited);if(!j||j.error)return;
   initPalette();if(j.chunk>=timelineChunks.length){complete();return;}
   if(!beginChunk(j)||system.currentTick<readyAt)return;
   const start=Date.now();let count=0;
@@ -144,10 +166,10 @@ function step(){
    if(gateOwns(loc)||crystalOwns(loc)){j.cursor++;count++;continue;}
    try{b=d().getBlock(loc);}catch{}
    if(!b){if(++loadAttempts>100)throw Error('No se pudo cargar una parte del lobby. Puedes reintentar desde el panel.');readyAt=system.currentTick+10;break;}
-   loadAttempts=0;const from=perms[phase(active.c,row,j.from)],to=perms[phase(active.c,row,j.to)];
+   loadAttempts=0;const from=perms[phase(active.c,row,j.from,j.recolour||!j.eclipse)],to=perms[phase(active.c,row,j.to,!j.eclipse)];
    if(b.getComponent('minecraft:inventory')){preserve(active.data,idx);j.preserved++;}
    else if(matches(b,to)){/* Already written before a restart/checkpoint. */}
-   else if(matches(b,from)){b.setPermutation(to);j.changed++;}
+   else if(matches(b,from)||b.typeId===historicalStairs.get(phase(active.c,row,j.from,j.recolour||!j.eclipse))){b.setPermutation(to);j.changed++;}
    else{preserve(active.data,idx);j.preserved++;}
    j.cursor++;count++;
   }
@@ -176,6 +198,12 @@ function rememberEdit(e,loc){
 world.afterEvents.playerPlaceBlock.subscribe(e=>rememberEdit(e,e.block.location));
 world.afterEvents.playerBreakBlock.subscribe(e=>rememberEdit(e,e.block.location));
 
+// The book uses the first native form index for its fixed back arrow.
+const calendarForm=title=>new ActionFormData().title('WL > '+title).button('Volver','textures/ui/bitacora/back');
+async function presentCalendar(form,p){
+ const result=await form.show(p);
+ return result.canceled?result:{selection:result.selection-1};
+}
 export async function showTimeline(p,initialWeek){
  if(!timelineAdmin(p,world)||forms.has(p.id))return;forms.add(p.id);
  try{
@@ -184,50 +212,63 @@ export async function showTimeline(p,initialWeek){
    const s=readState(),day=s.day,revision=s.revision??0;
    if(fault)throw Error(fault);
    if(s.job){
-    const j=s.job,form=new ActionFormData().title('Línea del tiempo').body('Semana '+weekOf(j.to)+' · Día '+dayInWeek(j.to)+' · '+Math.floor(j.chunk/timelineChunks.length*100)+' %'+(j.error?'\n\nEl avance está guardado. '+j.error:''));
-    if(j.error)form.button('Reintentar','textures/ui/bitacora/quest');form.button('Cerrar','textures/ui/bitacora/close');const r=await form.show(p);
+    const j=s.job,form=calendarForm('Línea del tiempo').body('Semana '+weekOf(j.to)+' · Día '+dayInWeek(j.to)+' · '+Math.floor(j.chunk/timelineChunks.length*100)+' %'+(j.error?'\n\nEl avance está guardado. '+j.error:''));
+    if(j.error)form.button('Reintentar','textures/ui/bitacora/quest');const r=await presentCalendar(form,p);
     if(!r.canceled&&r.selection===0&&j.error)retryTimeline(p);return;
    }
    if(page==='weeks'){
-    const list=weeksFrom(day),f=new ActionFormData().title('Línea del tiempo').body('Semana '+weekOf(day)+' · Día '+dayInWeek(day)+'\n'+(STAGE_TITLES[day-1]??WEEK_NAMES[weekOf(day)-1])+(s.manual?'\nFecha manual para todos':'\nDesbloqueos según temporada'));
-    for(const w of list)f.button('Semana '+w.week+'\n'+w.title,'textures/ui/bitacora/sanctuary');
-    f.button('Semana de administración','textures/ui/bitacora/crown');
+    const list=weeksFrom(day),f=calendarForm('Línea del tiempo').body('§6Semana '+weekOf(day)+'  ·  Día '+dayInWeek(day)+'  §7'+(s.manual?'Manual':'Auto'));
+    for(const w of list)f.button((w.week===weekOf(day)?'§6':'')+w.week+'  '+w.title,'textures/ui/bitacora/sanctuary');
+    f.button('Guía','textures/ui/bitacora/guide');
     if(s.manual)f.button('Volver al calendario real','textures/items/clock_item');
-    const r=await f.show(p);if(r.canceled)return;
+    if(showGifts)f.button('Ventajas','textures/items/apple');
+    const beta=world.getDynamicProperty('warland:beta')===true;
+    const control=list.length+1+Number(!!s.manual)+Number(!!showGifts);
+    f.button(beta?'Volver a preparación':'Iniciar temporada','textures/ui/bitacora/quest');
+    const r=await presentCalendar(f,p);if(r.canceled)return;
+    if(r.selection===control){
+     const confirm=await calendarForm('Temporada').body(beta?'Reiniciar el reloj de temporada':'Iniciar los 30 días')
+      .button('Confirmar','textures/ui/bitacora/quest').button('Cancelar','textures/ui/bitacora/close').show(p);
+     if(!confirm.canceled&&confirm.selection===1&&p.isValid&&timelineAdmin(p,world)&&(world.getDynamicProperty('warland:beta')===true)===beta){
+      p.runCommand(beta?'warland:betaprueba preparacion':'warland:iniciartemporada CONFIRMAR');
+      return;
+     }
+     continue;
+    }
+    if(showGifts&&r.selection===list.length+1+Number(!!s.manual)){await showGifts(p);continue}
     if(r.selection===list.length){
      const key='warland:guide_all',prior=world.getDynamicProperty(key)===true;
-     const opts=await new ActionFormData().title('Semana de administración')
-      .body('Solo cambia la Guía de todos. El lobby, la fecha y las criaturas se conservan.')
-      .button(prior?'Restaurar calendario':'Desbloquear toda la Guía','textures/ui/bitacora/guide').button('Volver','textures/ui/bitacora/back').show(p);
-     if(!opts.canceled&&opts.selection===0&&timelineAdmin(p,world)&&(world.getDynamicProperty(key)===true)===prior){
+     const opts=await calendarForm('Guía')
+      .body('Visibilidad para todos.')
+      .button(prior?'Restaurar calendario':'Desbloquear toda la Guía','textures/ui/bitacora/guide').show(p);
+     if(!opts.canceled&&opts.selection===1&&timelineAdmin(p,world)&&(world.getDynamicProperty(key)===true)===prior){
       world.setDynamicProperty(key,prior?undefined:true);
       audit('guide_all',actor(p),{enabled:!prior});
-      p.sendMessage(prior?'§7Guía según calendario.':'§6Guía completa para todos.');return;
+      return;
      }
      continue;
     }
     if(r.selection===list.length+1&&s.manual){
      const restore=s.previous;
-     const ask=await new ActionFormData().title('Volver al calendario real')
-      .body('Se recuperará el lobby del día '+restore+' y los desbloqueos volverán a la fecha de temporada. Las grutas generadas y los objetos se conservan.')
+     const ask=await calendarForm('Volver al calendario real')
+      .body('Restaurar el día '+restore+' y seguir la temporada.')
       .button('Restaurar','textures/items/clock_item').button('Cancelar','textures/ui/bitacora/close').show(p);
-     if(!ask.canceled&&ask.selection===0&&p.isValid){requestTimelineAdvance(p,restore,day,true,revision);p.sendMessage('§7Restaurando calendario…');return;}
+     if(!ask.canceled&&ask.selection===1&&p.isValid){requestTimelineAdvance(p,restore,day,true,revision);return;}
      continue;
     }
     if(!list[r.selection])return;
     week=list[r.selection].week;page='days';continue;
    }
    const days=daysAfter(day,week);
-   const f=new ActionFormData().title('Semana '+week+' · '+WEEK_NAMES[week-1]).body(WEEK_INFO[week-1]+'\nElige el día para todos los jugadores.');
-   for(const n of days)f.button((n.label===1?'Activar semana '+week:'Día '+n.label)+(s.manual&&n.active?' · Activo':'')+'\nDía '+n.day+' de 30','textures/items/clock_item');
-   f.button('Volver','textures/ui/bitacora/back');
-   const r=await f.show(p);if(r.canceled)return;
+   const f=calendarForm(WEEK_NAMES[week-1]).body('Semana '+week);
+   for(const n of days)f.button((n.active?'§6':'')+'Día '+n.label+(week===1?'  ·  '+n.title:''),'textures/items/clock_item');
+   const r=await presentCalendar(f,p);if(r.canceled)return;
    const selected=days[r.selection];if(!selected){page='weeks';continue;}
    if(s.manual&&selected.active)continue;
-   const confirm=await new ActionFormData().title('Semana '+week+' · Día '+selected.label)
-    .body((week===1?selected.title+'\n':'')+WEEK_INFO[week-1]+'\n\nEl día '+selected.day+' quedará fijo hasta que lo cambies. Afecta al lobby, la Guía, las nuevas misiones y la dificultad. Se conservan los inventarios, las grutas ya generadas y la regla de muerte.')
+   const confirm=await calendarForm('Semana '+week+' · Día '+selected.label)
+    .body('Fijar esta fecha para todos hasta cambiarla.')
     .button('Activar para todos','textures/ui/bitacora/next').button('Cancelar','textures/ui/bitacora/close').show(p);
-   if(!confirm.canceled&&confirm.selection===0&&p.isValid){requestTimelineAdvance(p,selected.day,day,false,revision);p.sendMessage('§7Actualizando el lobby…');return;}
+   if(!confirm.canceled&&confirm.selection===1&&p.isValid){requestTimelineAdvance(p,selected.day,day,false,revision);return;}
   }
  }catch(e){try{p.sendMessage('§e'+String(e.message??e));}catch{}}finally{forms.delete(p.id);}
 }
@@ -246,3 +287,26 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>r.registerCom
 world.afterEvents.worldLoad.subscribe(()=>system.run(()=>{removeArea();try{readState();ensureTimelineLight();}catch(e){fault=String(e);console.warn('[WARLAND_TIMELINE_PAUSED] '+fault);}}));
 world.afterEvents.playerLeave.subscribe(({playerId})=>forms.delete(playerId));
 system.runInterval(step,1);
+let stairChunks,stairCursor=0;
+function updateStairs(){
+ if(fault||!loaded||state.job)return;
+ const dim=d();
+ if(!dim.getPlayers({location:{x:1240,y:72,z:-1368},maxDistance:112}).length)return;
+ initPalette();
+ if(!stairChunks)stairChunks=timelineChunks.map((c,i)=>({c,i})).filter(({c})=>c.data.split(';').some(s=>stairPalette.has(parseInt(s.split('.')[3],36))));
+ if(stairCursor>=stairChunks.length)return;
+ const {c,i}=stairChunks[stairCursor],center={x:c.x*16+8,y:74,z:c.z*16+8};
+ if(!dim.isChunkLoaded(center)){stairChunks.push(stairChunks.splice(stairCursor,1)[0]);return}
+ const info=chunkData(i);
+ for(const [n,row] of info.rows.entries()){
+  if(!stairPalette.has(row[3])||info.overrides.has(n))continue;
+  const which=phase(c,row,state.day);if(!stairPalette.has(which))continue;
+  const b=dim.getBlock({x:c.x*16+row[0],y:row[1],z:c.z*16+row[2]});
+  if(b&&historicalStairs.has(which)&&b.typeId===historicalStairs.get(which))b.setPermutation(perms[which]);
+ }
+ stairCursor++;
+}
+const stairTimer=system.runInterval(()=>{
+ try{updateStairs();if(stairChunks&&stairCursor>=stairChunks.length)system.clearRun(stairTimer)}
+ catch(e){system.clearRun(stairTimer);console.warn('[LOBBY_STAIRS] '+e)}
+},10);

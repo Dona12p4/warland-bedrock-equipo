@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:costa_tropical"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#319840"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#5CBA42"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#19BBBE"
+      }
+    }
+  }
+}

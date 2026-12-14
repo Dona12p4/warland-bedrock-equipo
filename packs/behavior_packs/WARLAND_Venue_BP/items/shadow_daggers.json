@@ -4,7 +4,8 @@
     "description": {
       "identifier": "warland_meteor:shadow_daggers",
       "menu_category": {
-        "category": "equipment"
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
       }
     },
     "components": {

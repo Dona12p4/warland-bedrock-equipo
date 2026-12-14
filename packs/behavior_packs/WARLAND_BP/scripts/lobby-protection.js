@@ -16,7 +16,7 @@ catch {
 } }
 export function unwantedLobbyMob(e) {
     try {
-        return protectedEntity(e) && !['hog:new_years_firework','minecraft:player','minecraft:armor_stand','warland:cajero','warland:cajero_resguardo','warland:claw_machine'].includes(e.typeId) && !!e.getComponent('minecraft:health');
+        return protectedEntity(e) && !['warland_venue:event_star','hog:new_years_firework','minecraft:player','minecraft:armor_stand','warland:cajero','warland:cajero_resguardo','warland:claw_machine'].includes(e.typeId) && !!e.getComponent('minecraft:health');
     }
     catch {
         return false;
