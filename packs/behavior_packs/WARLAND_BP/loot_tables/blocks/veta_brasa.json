@@ -9,7 +9,55 @@
           "conditions": [
             {
               "condition": "match_tool",
-              "item": "minecraft:netherite_pickaxe"
+              "item": "warland:pico_raiz"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:brasa_en_bruto",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_brasa"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:brasa_en_bruto",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_eco"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:brasa_en_bruto",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_corona"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
             }
           ]
         }

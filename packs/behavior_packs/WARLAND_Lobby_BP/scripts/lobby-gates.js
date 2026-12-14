@@ -1,4 +1,5 @@
 import {world,system,BlockPermutation} from '@minecraft/server';
+import {frameStages,frameAt,gateTitles} from './gate-stages.js';
 import {lobbyConfig} from './lobby-config.js';
 import {oldBlocks,oldGates} from './gate-survey.js';
 
@@ -38,7 +39,7 @@ const plans=gates.map((key,side)=>{
   const at=atGate(side,u,v,y),id=pattern(side,u,v,y);
   const before=oldBlocks[oldGates[side][v-36][y-79].charCodeAt(u+5)-65];
   const target=id.includes(':')?id:'minecraft:'+id;
-  protectedCells.add(xyz(at));cells.push({at,before,target});
+  protectedCells.add(xyz(at));cells.push({at,before,target,frame:frameStages(id,u,v,y)});
  }
  return {key,side,cells};
 });
@@ -104,7 +105,7 @@ const cinematic=p=>p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_past_f
 function leave(p){
  const state=inside.get(p.id);
  if(!state&&!p.hasTag(tag))return;
- inside.delete(p.id);p.removeTag(tag);
+ inside.delete(p.id);p.removeTag(tag);p.removeTag('warland_green_charge');
  if(state){
   const fx=p.getEffect('nausea');
   if(state.until&&fx?.amplifier===0&&Math.abs(fx.duration+system.currentTick-state.until)<=3)p.removeEffect('nausea');
@@ -131,12 +132,17 @@ function contact(p,g,returning=false){
   p.addEffect('nausea',150,{amplifier:0,showParticles:false});s.until=system.currentTick+150;
  }
  // Keep the charge tied to this continuous contact, including while chunks load.
+ if(g.key==='mundo'&&t>=MARKET_HOLD&&!s.drawn){
+  s.drawn=true;
+  p.addTag('warland_green_charge');
+  p.runCommand('scriptevent warland:green_gate travel');
+ }
  if(!returning&&t>=MARKET_HOLD&&funTravel&&(g.key==='juegos'||g.key==='reserva'))funTravel(p,g.key,()=>leave(p),()=>inside.get(p.id)===s);
  if(g.key==='tienda'&&marketGate&&t>=MARKET_HOLD)
   marketGate(p,returning,()=>leave(p),()=>inside.get(p.id)===s);
 }
 world.afterEvents.playerLeave.subscribe(({playerId})=>inside.delete(playerId));
-world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(p.hasTag(tag))leave(p)});
+world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(p.hasTag(tag))leave(p);else if(p.hasTag('warland_green_charge'))p.removeTag('warland_green_charge')});
 function pulse(p){
  if(atReturn&&p.dimension.id!=='minecraft:overworld'&&!cinematic(p)&&atReturn(p)){
   contact(p,plans[0],true);return;
@@ -165,3 +171,68 @@ system.runInterval(()=>{
   if(system.currentTick%100<2)console.warn('[WL_GATE] '+String(e));
  }
 },2);
+
+const frames=plans.map(g=>g.cells.filter(c=>c.frame));
+const editsKey='warland:gate_edits_v1';
+let edits,turn=0,nextGate=0,lastDay=0;
+function gateEdits(){
+ if(!edits)edits=new Set(JSON.parse(world.getDynamicProperty(editsKey)??'[]'));
+ return edits;
+}
+function markEdited(e){
+ if(e.dimension?.id!=='minecraft:overworld'||!gateOwns(e.block.location))return;
+ const k=xyz(e.block.location);
+ if(!gateEdits().has(k)){
+  edits.add(k);world.setDynamicProperty(editsKey,JSON.stringify([...edits]));
+ }
+}
+world.afterEvents.playerPlaceBlock.subscribe(markEdited);
+world.afterEvents.playerBreakBlock.subscribe(markEdited);
+
+const marker='warland:rotulo_portal';
+function ensureTitle(d,g){
+ const center=atGate(g.side,0,37,86);
+ const location={x:center.x+.5,y:86.35,z:center.z+.5};
+ if(!d.isChunkLoaded(center))return;
+ const found=d.getEntities({location,maxDistance:1,type:marker});
+ const name=gateTitles[g.side];
+ const entity=found[0]??d.spawnEntity(marker,location);
+ if(entity.nameTag!==name)entity.nameTag=name;
+ for(const extra of found.slice(1))extra.remove();
+}
+export function maintainGates(day){
+ if(!started||pending.length)return;
+ if(day!==lastDay){
+  lastDay=day;nextGate=0;
+  for(const g of plans){g.index=0;g.done=0;}
+ }
+ if(system.currentTick<nextGate)return;
+ // A slice per loaded gate. Never force-load a chunk for decoration.
+ const busy=plans.some(g=>g.done!==day);
+ nextGate=system.currentTick+(busy?2:30);
+ const g=plans[turn++%4];
+ if(!world.getAllPlayers().some(close)){nextGate=system.currentTick+40;return;}
+ const d=world.getDimension('overworld');
+ try{
+  if(g.done!==day){
+   const list=frames[g.side],skip=gateEdits();
+   for(let n=0;g.index<list.length&&n<24;n++,g.index++){
+    const c=list[g.index];
+    if(skip.has(xyz(c.at)))continue;
+    const block=d.getBlock(c.at);
+    if(!block)return;
+    const next=frameAt(c.frame,day);
+    if(block.typeId!==next&&c.frame.stages.includes(block.typeId)&&!block.isWaterlogged&&!block.getComponent('minecraft:inventory'))
+     block.setType(next);
+   }
+   if(g.index<list.length)return;
+   g.done=day;
+  }
+  ensureTitle(d,g);
+ }catch(e){
+  // A partial arch will finish the next time both sides are loaded.
+  if(!String(e).toLowerCase().includes('unloaded')&&!g.warned){
+   g.warned=true;console.warn('[WL_GATE_FRAME] '+String(e));
+  }
+ }
+}

@@ -55,7 +55,7 @@ class GuideReferences(unittest.TestCase):
     def test_ingredients_come_from_current_recipes(self):
         self.assertEqual(OUT.read_text(encoding='utf8'),guide_recipes())
         recipes=json.loads(guide_recipes().split('=',1)[1].split(';',1)[0])
-        self.assertEqual(len(recipes),26)
+        self.assertEqual(len(recipes),30)
         for metal,center in [('light','echo_shard'),('dark','wither_rose')]:
             product='warland_meteor:'+metal+'_ingot'
             raw='warland_meteor:raw_'+metal+'_ingot'

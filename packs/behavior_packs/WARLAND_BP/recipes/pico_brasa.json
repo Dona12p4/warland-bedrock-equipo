@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:pico_brasa"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:lingote_brasa"
+      }
+    ],
+    "pattern": [
+      "MMM",
+      " S ",
+      " S "
+    ],
+    "key": {
+      "M": {
+        "item": "warland:lingote_brasa"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "warland:pico_brasa",
+      "count": 1
+    }
+  }
+}

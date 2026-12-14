@@ -70,6 +70,18 @@
     },
     "botas_corona": {
       "textures": "textures/items/botas_corona"
+    },
+    "pico_raiz": {
+      "textures": "textures/items/pico_raiz"
+    },
+    "pico_brasa": {
+      "textures": "textures/items/pico_brasa"
+    },
+    "pico_eco": {
+      "textures": "textures/items/pico_eco"
+    },
+    "pico_corona": {
+      "textures": "textures/items/pico_corona"
     }
   }
 }

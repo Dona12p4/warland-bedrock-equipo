@@ -1,6 +1,6 @@
 # WARLAND 3 · Bedrock
 
-**[Revisión 0.8.105](docs/AJUSTES-08105.md)** · [Ramas del equipo](docs/FLUJO-EQUIPO.md) · [Criterios de juego](docs/CRITERIOS-JUGABLES.md) · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
+**[Picos y portales 0.8.106](docs/PICOS-Y-PORTALES.md)** · [Revisión 0.8.105](docs/AJUSTES-08105.md) · [Ramas del equipo](docs/FLUJO-EQUIPO.md) · [Criterios de juego](docs/CRITERIOS-JUGABLES.md) · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
 
 **Mapa del 14 de diciembre** · [Descarga de equipo](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-204314) con el lobby y El Pasado en el día 1. Usa un clon nuevo para probar el mapa sin alterar otra partida. El preparador descarga el ZIP y valida su huella.
 

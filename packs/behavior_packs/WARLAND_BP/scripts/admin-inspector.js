@@ -38,7 +38,7 @@ const special={
     'minecraft:recovery_compass':'textures/items/recovery_compass_item'
 };
 export function itemIcon(type) {
-    if (/^warland:(brasa_en_bruto|geoda_eco|opalo_corona|lingote_brasa|prisma_eco|sello_corona|casco_brasa|yelmo_eco|diadema_corona|(?:coraza|grebas|botas)_(?:brasa|eco|corona)|ambar_ancestral|(?:capucha|coraza|grebas|botas)_raiz)$/.test(type)) return 'textures/items/'+type.slice(8);
+    if (/^warland:(pico_(?:raiz|brasa|eco|corona)|brasa_en_bruto|geoda_eco|opalo_corona|lingote_brasa|prisma_eco|sello_corona|casco_brasa|yelmo_eco|diadema_corona|(?:coraza|grebas|botas)_(?:brasa|eco|corona)|ambar_ancestral|(?:capucha|coraza|grebas|botas)_raiz)$/.test(type)) return 'textures/items/'+type.slice(8);
     if (!type) return cash+'empty';
     if (special[type]) return special[type];
     const name=type.split(':')[1];

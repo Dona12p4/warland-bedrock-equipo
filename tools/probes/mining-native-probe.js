@@ -7,6 +7,7 @@ const wait=t=>new Promise(r=>system.runTimeout(r,t));
 const checks=[],attempts=[];
 const check=(name,ok)=>{checks.push({name,passed:!!ok});if(!ok)throw Error(name);};
 const cases=[['ambar_colgante','ambar_ancestral'],['ambar_en_raiz','ambar_ancestral'],['veta_brasa','brasa_en_bruto'],['veta_eco','geoda_eco'],['veta_corona','opalo_corona']];
+const tiers=['minecraft:netherite_pickaxe',...['raiz','brasa','eco','corona'].map(v=>'warland:pico_'+v)];
 const pos={x:2204,y:96,z:-2000},feet={x:2204.5,y:95,z:-2002.5};
 world.beforeEvents.playerBreakBlock.subscribe(e=>{
  if(e.player.name==='TestMiner')attempts.push([e.block.typeId,e.itemStack?.typeId,e.cancel]);
@@ -40,22 +41,23 @@ system.runTimeout(async()=>{
    d.getBlock(pos).setType(ore);await wait(3);
    check('placed '+block,d.getBlock(pos).typeId===ore);
    const event=(tool,day,dim=d)=>{
-    const e={player:p,cancel:false,block:{dimension:dim,typeId:ore},itemStack:tool?{typeId:'minecraft:'+tool}:undefined};
+    const e={player:p,cancel:false,block:{dimension:dim,typeId:ore},itemStack:tool?{typeId:tool.includes(':')?tool:'minecraft:'+tool}:undefined};
     protectDeposit(e,()=>day);return e.cancel;
    };
-   check('week 1 locked '+block,event('netherite_pickaxe',7));
+   check('week 1 locked '+block,event(tiers[4],7));
    check('empty hand '+block,event(null,8));
    check('wrong item '+block,event('netherite_axe',8));
-   if(!amber)check('old overworld vein locked '+block,event('netherite_pickaxe',8,home));
-   for(const tool of ['wooden','stone','golden','copper','iron','diamond','netherite']){
-    const good=tool==='netherite';
-    check('guard '+block+' '+tool,event(tool+'_pickaxe',8)!==good);
+   if(!amber)check('old overworld vein locked '+block,event(tiers[4],8,home));
+   const required=Math.max(0,cases.findIndex(c=>c[0]===block)-1);
+   for(const tool of [...['wooden','stone','golden','copper','iron','diamond'].map(t=>'minecraft:'+t+'_pickaxe'),...tiers]){
+    const rank=tiers.indexOf(tool),good=rank>=required;
+    check('guard '+block+' '+tool,event(tool,8)!==good);
     // Isolate the new sample from loose drops created by the real pickaxe test.
     const sample={x:2207,y:96,z:-1997};
     for(const e of d.getEntities({type:'minecraft:item',location:pos,maxDistance:9}))e.remove();
     await wait(1);
     check('clean sample '+block+' '+tool,!d.getEntities({type:'minecraft:item',location:sample,maxDistance:3}).length);
-    d.runCommand('loot spawn 2207 96 -1997 mine 2204 96 -2000 '+tool+'_pickaxe');
+    d.runCommand('loot spawn 2207 96 -1997 mine 2204 96 -2000 '+tool);
     await wait(2);
     let amount=0;
     for(const entity of d.getEntities({type:'minecraft:item',location:{x:2207,y:96,z:-1997},maxDistance:3})){
@@ -63,17 +65,24 @@ system.runTimeout(async()=>{
      if(item?.typeId==='warland:'+drop)amount+=item.amount;
      entity.remove();
     }
-    check('native loot '+block+' '+tool+' '+amount,amount===(good?1:0));
+    check('native loot '+block+' '+tool+' '+amount,amount===(rank>required?2:good?1:0));
    }
-   for(const tool of ['diamond','netherite']){
-    p.stopBreakingBlock();bag.setItem(p.selectedSlotIndex,new ItemStack('minecraft:'+tool+'_pickaxe',1));
+   for(const tool of [tiers[required-1]??'minecraft:diamond_pickaxe',tiers[required],tiers[required+1]]){
+    const good=tiers.indexOf(tool)>=required;
+    d.getBlock(pos).setType(ore);
+    p.stopBreakingBlock();bag.setItem(p.selectedSlotIndex,new ItemStack(tool,1));
     p.lookAtBlock(pos);await wait(6);
     const start=attempts.length;
     p.breakBlock(pos);
     for(let t=0;t<130&&attempts.length===start;t+=2)await wait(2);
     p.stopBreakingBlock();await wait(4);
     check('real break event '+tool+' '+block,attempts.length>start);
-    check('retention '+tool+' '+block,d.getBlock(pos).typeId===(tool==='diamond'?ore:'minecraft:air'));
+    check('retention '+tool+' '+block,d.getBlock(pos).typeId===(good?'minecraft:air':ore));
+    if(good){
+     const held=bag.getItem(p.selectedSlotIndex);
+     const damage=held.getComponent('minecraft:durability').damage;
+     check('durability '+held.typeId+' '+block+' '+damage,held.typeId===tool&&damage===1);
+    }
    }
   }
   console.warn('[MENU_RESULT] '+JSON.stringify({passed:true,checks,attempts}));

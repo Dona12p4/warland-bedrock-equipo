@@ -38,6 +38,7 @@ export function guideIndex(){return refs??=buildReferences(entries,category,guid
 const itemGroups=[
  ['armor','Armaduras','coraza_corona'],
  ['weapons','Armas','warland_meteor_astral_spear'],
+ ['picks','Picos','pico_eco'],
  ['materials','Materiales','lingote_brasa'],
  ['umbral','Exploración del Umbral','vision_umbral'],
  ['gear','Accesorios','warland_venue_zephyr_cloak'],
@@ -45,6 +46,7 @@ const itemGroups=[
 ];
 function itemSection(id){
  const part=id.split(':').at(-1);
+ if(id.startsWith('warland:pico_'))return 'picks';
  if(/_(helmet|chestplate|leggings|boots)$|^(capucha|casco|yelmo|diadema|coraza|grebas|botas)_|^peto_del_osario$/.test(part))return 'armor';
  if(['espada_espectral_prueba','astral_spear','horizon_bow','void_scythe','shadow_daggers','telluric_hammer','chitin_staff'].includes(part))return 'weapons';
  if(['vision_umbral','brujula_umbral_prueba','claridad_umbral','claridad_umbral_i'].includes(part))return 'umbral';

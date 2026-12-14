@@ -7,6 +7,7 @@ Para conocer lo instalado, empieza por la primera entrada de **Estado**. Las fic
 ## Versión y colaboración
 
 - [Estado de las entregas](ESTADO.md)
+- [Picos, minerales y portales de la 0.8.106](PICOS-Y-PORTALES.md)
 - [Revisión de juego 0.8.105](AJUSTES-08105.md)
 - [Criterios de juego](CRITERIOS-JUGABLES.md)
 - [Ramas de autor, compañero y versión combinada](FLUJO-EQUIPO.md)

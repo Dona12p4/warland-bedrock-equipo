@@ -42,6 +42,22 @@ export const guideRecipes={
   "minecraft:bone",
   "minecraft:string"
  ],
+ "warland:pico_brasa": [
+  "warland:lingote_brasa",
+  "minecraft:stick"
+ ],
+ "warland:pico_corona": [
+  "warland:sello_corona",
+  "minecraft:stick"
+ ],
+ "warland:pico_eco": [
+  "warland:prisma_eco",
+  "minecraft:stick"
+ ],
+ "warland:pico_raiz": [
+  "warland:ambar_ancestral",
+  "minecraft:stick"
+ ],
  "warland:prisma_eco": [
   "warland:geoda_eco",
   "minecraft:amethyst_shard"
@@ -213,6 +229,62 @@ export const guidePatterns={
    "minecraft:phantom_membrane",
    "minecraft:phantom_membrane",
    "minecraft:phantom_membrane"
+  ]
+ ],
+ "warland:pico_brasa": [
+  "grid",
+  [
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   null,
+   "minecraft:stick",
+   null,
+   null,
+   "minecraft:stick",
+   null
+  ]
+ ],
+ "warland:pico_corona": [
+  "grid",
+  [
+   "warland:sello_corona",
+   "warland:sello_corona",
+   "warland:sello_corona",
+   null,
+   "minecraft:stick",
+   null,
+   null,
+   "minecraft:stick",
+   null
+  ]
+ ],
+ "warland:pico_eco": [
+  "grid",
+  [
+   "warland:prisma_eco",
+   "warland:prisma_eco",
+   "warland:prisma_eco",
+   null,
+   "minecraft:stick",
+   null,
+   null,
+   "minecraft:stick",
+   null
+  ]
+ ],
+ "warland:pico_raiz": [
+  "grid",
+  [
+   "warland:ambar_ancestral",
+   "warland:ambar_ancestral",
+   "warland:ambar_ancestral",
+   null,
+   "minecraft:stick",
+   null,
+   null,
+   "minecraft:stick",
+   null
   ]
  ],
  "warland:prisma_eco": [

@@ -1,3 +1,9 @@
+## Picos y portales · 0.8.106 · 14 de diciembre de 2026
+
+La [progresión minera y los portales](docs/PICOS-Y-PORTALES.md) se integraron con la Guía, el Observatorio, los deportes y la fauna de la 0.8.105. Se verificaron los 5.810 archivos de la entrega unificada en WARLAND 3 BETA, Shared y el complemento exportado. El cambio desde la 0.8.104 conservó los 46 archivos externos a paquetes y referencias, incluidos los 38 de la base de datos. El servidor independiente conserva su versión anterior.
+
+El equipo trabaja con 37 módulos públicos y el mapa de laboratorio sin perfiles personales. La preparación del laboratorio aplica los paquetes del código seleccionado. El mundo jugable y sus respaldos se conservan fuera de GitHub.
+
 ## Revisión 0.8.105 en la rama del autor
 
 Consultar los [cambios de juego](docs/AJUSTES-08105.md), los [criterios que se deben mantener](docs/CRITERIOS-JUGABLES.md) y el [flujo de equipo](docs/FLUJO-EQUIPO.md). La última combinación de partida de referencia es 0.8.104.

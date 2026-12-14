@@ -56,20 +56,26 @@ const foot={x:data.origin[0],y:data.origin[1]+7,z:data.origin[2]};
 const isFoot=p=>p.x===foot.x&&p.y===foot.y&&p.z===foot.z;
 const floorHues=['white','light_blue','cyan','blue','purple','gray','black','orange','magenta','red','yellow'];
 function syncFoot(s,day,wasEdited){
- if(s.footEdited||s.footDay===day)return true;
+ if(s.footSchema===2&&(s.footEdited||s.footDay===day))return true;
  let b;try{b=world.getDimension('overworld').getBlock(foot)}catch{}
  if(!b)return false;
  const tone=floorHues[day<=7?day-1:7+Math.floor((day-8)/7)];
  const id='minecraft:'+tone+'_stained_glass';
- // The original white block at this single coordinate was saved as an
- // override. Adopt it once. New player changes and other materials still win.
- const original=b.typeId==='minecraft:white_stained_glass';
- if((!s.footDay&&!original&&wasEdited(foot))||!floorHues.some(h=>b.typeId==='minecraft:'+h+'_stained_glass'))s.footEdited=true;
- else if(b.typeId!==id){b.setPermutation(BlockPermutation.resolve(id));s.changed++;}
+ // In older saves the glass was painted by a different version of the
+ // timeline. Its override bit also survives a change of day. Re-adopt only
+ // glass from our palette, once, and only directly above the real beacon.
+ const known=floorHues.some(h=>b.typeId==='minecraft:'+h+'_stained_glass');
+ if(known&&s.footSchema!==2&&b.typeId!=='minecraft:white_stained_glass'){
+  let base;try{base=world.getDimension('overworld').getBlock({...foot,y:foot.y-1})}catch{}
+  if(!base)return false;
+  if(base.typeId!=='minecraft:beacon'){s.footEdited=true;s.footSchema=2;save();return true;}
+ }
+ s.footSchema=2;s.footEdited=!known;
+ if(known&&b.typeId!==id){b.setPermutation(BlockPermutation.resolve(id));s.changed++;}
  s.footDay=day;save();return true;
 }
 export function crystalOwns(p){return (isFoot(p)||at(p)!==undefined)&&read().day>0;}
-export function crystalReady(day){const s=read();return s.day===day&&s.target===0&&!fault&&s.tint===3&&(s.footEdited||s.footDay===day);}
+export function crystalReady(day){const s=read();return s.day===day&&s.target===0&&!fault&&s.tint===3&&s.footSchema===2&&(s.footEdited||s.footDay===day);}
 export function crystalStatus(){return {...read(),error:fault,positions:data.rows.length};}
 export function crystalTick(day,timelineBusy=false,wasEdited=()=>false){
  if(fault||timelineBusy||system.currentTick<next)return;
@@ -97,7 +103,7 @@ export function crystalTick(day,timelineBusy=false,wasEdited=()=>false){
 }
 function remember(e){
  if(e.dimension?.id!=='minecraft:overworld')return;
- try{if(isFoot(e.block.location)){read().footEdited=true;save();return;}const i=at(e.block.location);if(i===undefined)return;const s=read();if(!s.edits.includes(i)){s.edits.push(i);save();}}catch(e){fault=String(e);}
+ try{if(isFoot(e.block.location)){read().footEdited=true;read().footSchema=2;save();return;}const i=at(e.block.location);if(i===undefined)return;const s=read();if(!s.edits.includes(i)){s.edits.push(i);save();}}catch(e){fault=String(e);}
 }
 world.afterEvents.playerPlaceBlock.subscribe(remember);
 world.afterEvents.playerBreakBlock.subscribe(remember);

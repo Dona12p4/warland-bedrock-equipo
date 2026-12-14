@@ -184,7 +184,7 @@ def extend(data,base,slots):
  ordinary[1]['creature']['controls'][0]['preview']['offset']=[10,25]
  data['reference_art']={**box(0,0,306,1),'controls':[back_art(ordinary)]}
  art=[back_art([ctrl('picture',{**emblem,'size':[32,32],'offset':[42,26],'keep_ratio':True})])]
- places={'method':(1,82,35,19),'station':(1,82,35,19),
+ places={'method':(1,82,35,19),'pick':(1,82,35,19),'station':(1,82,35,19),
   'input':(2,40,84,34),'fuel':(3,40,123,34),'alternate':(4,81,127,22),
   'origin':(2,24,88,66)}
  for i in range(9):places['g'+str(i)]=(2+i,18+i%3*27,84+i//3*27,25)

@@ -53,9 +53,10 @@ const sources={
  'warland_meteor:centipede_fragment':['warland_meteor:astral_centipede','@drop'],
  'warland_venue:molt_claw':['warland_venue:coastal_crab','@drop'],
  'warland_meteor:zephyr_feather':['warland_meteor:golden_owl','@drop'],
- 'warland:brasa_en_bruto':['/veta_brasa','netherite_pickaxe'],
- 'warland:geoda_eco':['/veta_eco','netherite_pickaxe'],
- 'warland:opalo_corona':['/veta_corona','netherite_pickaxe']
+ 'warland:ambar_ancestral':['/raiz/bud','netherite_pickaxe'],
+ 'warland:brasa_en_bruto':['/veta_brasa','pico_raiz'],
+ 'warland:geoda_eco':['/veta_eco','pico_brasa'],
+ 'warland:opalo_corona':['/veta_corona','pico_eco']
 };
 function pathFor(code){
  return code[0]==='@'?art+code.slice(1):code[0]==='#'?ui+code.slice(1):
@@ -104,7 +105,9 @@ export function guideDiagram(id,byId,allowed,asInput=false){
  add('out',product,'info');
  if(type==='source'){
   const [from,method]=source;
-  add('method',{icon:pathFor(method)},'fixed');
+  const pick='warland:'+method;
+  if(method.startsWith('pico_')&&known(pick))add('pick',item(pick),'build');
+  else add('method',{icon:pathFor(method)},'fixed');
   if(!from.includes(':'))add('origin',{icon:pathFor(from)},'fixed');
   else if(known(from))add('origin',item(from),'info');
   else add('origin',{icon:ui+'locked_help'},'fixed');

@@ -32,8 +32,14 @@ system.runTimeout(async()=>{
   }
   const categories=read('library/preview/2',true).rows.slice(0,-1);
   const lists=categories.map(c=>read(c.page,true).rows.slice(0,-1));
-  check('six categories for items',categories.length===6&&lists[0].length===33&&lists[1].length===7,categories.map(c=>c.text));
-  check('all 64 canonical item links',new Set(lists.flat().map(row=>row.page)).size===64&&lists.flat().every(r=>r.guideJump&&read(r.page,true).title===r.text));
+  check('seven categories for items',categories.length===7&&lists[2].length===4&&lists[0].length===33&&lists[1].length===7,categories.map(c=>c.text));
+  check('all 68 canonical item links',new Set(lists.flat().map(row=>row.page)).size===68&&lists.flat().every(r=>r.guideJump&&read(r.page,true).title===r.text));
+  for(const [i,row] of lists[2].entries()){
+   const recipe=read(row.page,true);
+   check('pick table '+i,recipe.recipe&&recipe.body==='grid'&&recipe.rows.filter(r=>r.icon==='textures/items/stick').length===2);
+   const material=read(recipe.rows.find(r=>r.slot==='g0').page,true);
+   check('material route '+i,material.recipe);
+  }
   for(const row of [...lists[0],...lists[1]].filter(r=>!r.page.endsWith(':peto_del_osario')&&!r.page.endsWith(':espada_espectral_prueba'))){
    const card=read(row.page,true),plan=card.visual&&read(card.visual.page,true);
    check('smith '+row.text,card.visual?.cells?.length===10&&plan?.recipe&&plan.rows.some(r=>r.slot==='station'&&r.empty)&&plan.rows.some(r=>r.slot==='out'&&r.text===row.text));
@@ -85,7 +91,7 @@ system.runTimeout(async()=>{
    clicked+=targets.length;
    if(clicked%9<3)await wait(1);
   }
-  check('26 recipes and ingredients',recipes===26&&clicked===57,clicked);
+  check('30 recipes and ingredients',recipes===30&&clicked===69,clicked);
   const trace=[],buttons=new WeakMap(),titles=new WeakMap();
   const choices=['Guía','Forja astral','Fragmento astral','núcleos del meteorito','Volver','lingote de Luz','wl:input','wl:g0','Volver','Volver','Volver','lingote de Oscuridad','wl:input','wl:g0','Volver','Volver','Volver','Volver'];
   proto.title=function(t){titles.set(this,t);return title.call(this,t)};
