@@ -53,11 +53,11 @@ export function finishSkill(p,kind,score,op){
 export const terms={
  rodillos:'Pareja · 3 WC\nTrío · 10 WC\nTres diamantes también dan un tótem (1 de 125).',
  ruleta:'Rojo (6/12) o negro (5/12) · 4 WC\nVerde (1/12) · 16 WC',
- memoria:'Repite las cuatro luces en orden.',
+ memoria:'Una luz al azar. Si termina en la estrella ganas 6 WC (1 de 4).',
  reflejos:'Agáchate justo cuando la luz llegue al centro.'
 };
 export function offer(kind,coins){
- const skill=kind==='memoria'||kind==='reflejos';
+ const skill=kind==='reflejos';
  return 'Saldo · '+coins+' WC\n'+terms[kind]+(skill?'\nPrimer acierto perfecto del día · 4 WC y una manzana dorada. Luego · 2 WC por acierto perfecto.':'')+
   '\n\nLa entrada cuesta '+FEE+' WC. Si fallas o abandonas, pierdes la entrada.';
 }

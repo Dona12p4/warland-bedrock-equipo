@@ -82,10 +82,40 @@ function lowerCounters(d){
  }
  world.setDynamicProperty(COUNTERS,true);
 }
+// Small fittings stand on the existing worktops, preserving every occupied cell.
+function dressStalls(d){
+ const key='warland:market_fittings_105';
+ if(world.getDynamicProperty(key))return;
+ const fit=(x,y,z,material)=>{
+  const block=d.getBlock({x:C.x+x,y:C.y+y,z:C.z+z});
+  if(!block)throw Error('Puesto sin cargar');
+  if(block.isAir)block.setType('minecraft:'+material);
+ };
+ for(const a of anchors){
+  if(a.shop===undefined)continue;
+  const width=a.shop===1?5:2,trim=['red_concrete','green_concrete','purple_concrete'][a.shop];
+  for(const sign of [-1,1]){
+   const x=a.x+sign*width;
+   for(let y=1;y<=3;y++)fit(x,y,-7,y===1?'spruce_planks':y===2?trim:'bookshelf');
+   fit(x,4,-7,'pearlescent_froglight');
+   fit(x-sign,1,-7,['quartz_block','hay_block','loom'][a.shop]);
+   fit(x-sign,2,-7,['brewing_stand','pumpkin','magenta_wool'][a.shop]);
+   // Leave the six original lanterns and the air above them free.
+   fit(x,4,-4,'stripped_spruce_log');
+  }
+  for(let dx=-width;dx<=width;dx++){
+   fit(a.x+dx,5,-4,dx%2?trim:'white_wool');
+   fit(a.x+dx,5,-3,dx%2?'white_wool':trim);
+  }
+ }
+ world.setDynamicProperty(key,true);
+}
+const retiredKey=type=>'warland:retired_'+type.split(':')[1];
 function models(d){
  const known=d.getEntities({families:['wl_market_set'],location:PAD,maxDistance:50});
  for(const e of known)if(retired.has(e.typeId))e.remove();
  for(const a of anchors){
+  if(world.getDynamicProperty(retiredKey(a.type)))continue;
   const at=pos(a),same=known.filter(e=>e.typeId===a.type);
   if(a.shop!==undefined&&!d.getBlock(at).isAir)at.y++;
   const e=same.shift()??d.spawnEntity(a.type,at);
@@ -157,6 +187,7 @@ async function prepare(d){
  }
  if(!dry(d,PAD))throw Error('Paso de entrada ocupado.');
  lowerCounters(d);
+ dressStalls(d);
  models(d);
  if(!world.getDynamicProperty(SKY))ticket(SKY_AREA,d,skyLow,skyHigh,placeScenery).catch(warn);
  return d;
@@ -231,10 +262,35 @@ export function registerMarket(connect,landing){
  world.beforeEvents.playerInteractWithEntity.subscribe(e=>{
   if(!inMarket(e.player))return;
   e.cancel=true;const p=e.player,n=anchors.find(a=>a.type===e.target.typeId)?.shop;
+  if(editor(p)&&p.isSneaking&&STOCK.has(e.target.typeId)){
+   const actor=e.target;
+   if(e.isFirstEvent!==false)system.run(()=>{
+    if(!actor.isValid||!p.isValid||!editor(p)||!inMarket(p)||p.dimension.id!==actor.dimension.id||Math.hypot(p.location.x-actor.location.x,p.location.z-actor.location.z)>7)return;
+    const key=retiredKey(actor.typeId);
+    actor.remove();world.setDynamicProperty(key,true);
+    p.onScreenDisplay.setActionBar('Retirado · usa el mostrador agachado con la mano vacía para restaurar');
+   });
+   return;
+  }
   if(n!==undefined)system.run(()=>prompt(p,n));
  });
  for(const name of ['playerBreakBlock','playerPlaceBlock','playerInteractWithBlock','itemUse'])world.beforeEvents[name]?.subscribe(e=>{
   const p=e.player??e.source;
+  if(name==='playerInteractWithBlock'&&inMarket(p)&&editor(p)&&p.isSneaking&&!e.itemStack&&e.isFirstEvent!==false){
+   const b=e.block.location;
+   if(b.z===C.z-4&&b.y===C.y+1){
+    const keys=anchors.filter(a=>Math.abs(b.x-C.x-a.x)<(a.shop===1?6:3)&&world.getDynamicProperty(retiredKey(a.type)));
+    if(keys.length){
+     e.cancel=true;
+     system.run(()=>{
+      if(!p.isValid||!inMarket(p)||!editor(p))return;
+      for(const a of keys)world.setDynamicProperty(retiredKey(a.type),undefined);
+      models(p.dimension);
+     });
+     return;
+    }
+   }
+  }
   if(!inMarket(p)||editor(p)||(name==='itemUse'&&protectedMeal(e.itemStack))||(name==='playerInteractWithBlock'&&mealOverGround(e)))return;
   e.cancel=true;
   if(name==='playerInteractWithBlock'&&e.isFirstEvent!==false&&e.block.location.z<=C.z-3){

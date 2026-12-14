@@ -11,7 +11,10 @@ const powers={
 };
 const amber={id:'raiz',head:'capucha',name:'Raíz',material:'ambar_ancestral',unit:'Ámbar ancestral'};
 export const guideMetals=[
- ...metals.map(m=>['warland:'+m.material,m.unit,m.location+' Usa un pico de netherita. '+m.recipe,'textures/items/'+m.material]),
+ ...[amber,...metals].map((m,i)=>['warland:pico_'+m.id,'Pico de '+m.name,
+   ['Extrae Brasa en el Nether.','Extrae Eco en la Hondonada Silente.','Extrae Corona en la Bóveda de Nácar.','Extrae el doble de los cuatro minerales de la forja.'][i]+
+   (i<3?' Duplica '+['el ámbar.','el ámbar y la Brasa.','el ámbar, la Brasa y el Eco.'][i]:'')+' Velocidad de minado '+(10+2*i)+'.','textures/items/pico_'+m.id,true]),
+ ...metals.map((m,i)=>['warland:'+m.material,m.unit,m.location+' Usa un pico de '+['Raíz','Brasa','Eco'][i]+' o superior. '+m.recipe,'textures/items/'+m.material]),
  ...[amber,...metals].flatMap(m=>[m.head,'coraza','grebas','botas'].map((part,i)=>[
  'warland:'+part+'_'+m.id,part[0].toUpperCase()+part.slice(1)+' de '+m.name,
  'Equipa '+['casco','peto','grebas','botas'][i]+' de netherita. Agáchate y usa la mesa de herrería con '+[1,2,2,1][i]+' de '+m.unit+'. Con 4 piezas, '+(powers[m.id]||'daño por caída −25 %. Tres golpes en 5 s atrapan enemigos a 4 bloques durante 2 s. Recarga de 45 s.'),

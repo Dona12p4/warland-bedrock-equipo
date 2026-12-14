@@ -7,6 +7,8 @@ import {sirenVoice} from './components/warland_lobby_bp/siren.js';
 import {enterPast} from './components/warland_bp/past.js';
 import {visitLobby} from './components/warland_lobby_bp/player-visit.js';
 import {lobbyConfig} from './components/warland_lobby_bp/lobby-config.js';
+import {frameAt,frameStages} from './components/warland_lobby_bp/gate-stages.js';
+import {beamDay} from './components/warland_lobby_bp/lobby-timeline-runtime.js';
 import {atGate,pattern,gates} from './components/warland_lobby_bp/lobby-gates.js';
 import {journal,groups,paginate} from './components/warland_bp/bitacora.js';
 import {entries} from './components/warland_bp/bitacora-guide.js';
@@ -49,7 +51,7 @@ system.runTimeout(async()=>{
   const guide=key=>journal({teams:[],w3:{},records:new Map()},p,{id:p.id},{},key,true,{});
   const sections=guide('library/preview/2').rows.slice(0,-1);
   const items=sections.flatMap(s=>guide(s.page).rows.slice(0,-1));
-  check('six object categories with forge links',sections.length===6&&items.filter(r=>r.page.startsWith('library/preview/5/')).length===31);
+  check('seven object categories with forge links',sections.length===7&&items.filter(r=>r.page.startsWith('library/preview/5/')).length===31);
   const cards=groups.flatMap((_,i)=>i===2?items.filter(r=>r.page.startsWith('library/preview/2/')):guide('library/preview/'+i).rows.slice(0,-1));
   check('journal sections',groups.length===7&&cards.length===entries.length);
   check('unique guide destinations',new Set(cards.map(x=>x.page)).size===cards.length);
@@ -59,7 +61,7 @@ system.runTimeout(async()=>{
   }));
   check('25 illustrated mobs',cards.filter(r=>guide(r.page).rows[0].icon.includes('bitacora/motion_')).length===25);
   const recipes=cards.filter(r=>guide(r.page).recipe);
-  check('22 recipe entries and four intermediate mixes',recipes.length===22,recipes.map(r=>r.text));
+  check('26 recipe entries and four intermediate mixes',recipes.length===26,recipes.map(r=>r.text));
   check('player events and sports',['warland_venue:agenda','warland:soccer_boot','warland:frisbee','warland_meteor:light_ingot'].every(id=>{
    const row=cards.find(r=>r.page.endsWith('/'+id));
    return guide(row.page.replace('preview','open')).title===row.text;
@@ -265,10 +267,12 @@ system.runTimeout(async()=>{
   check('can travel even when inside lobby',arrived(),p.location);
   d.runCommand('tickingarea add circle 1240 72 -1368 4 menu_gates true');
   for(let i=0;i<44&&!gates.every((_,side)=>world.getDynamicProperty('warland:gate_v1_'+side));i++)await wait(5);
+  await wait(80); // let the final sliced arch update finish
   for(const [side,key] of gates.entries()){
    let filled=0,miss=[];
    for(let v=36;v<=37;v++)for(let y=79;y<=89;y++)for(let u=-5;u<=5;u++){
-    const loc=atGate(side,u,v,y),want=pattern(side,u,v,y);
+    const loc=atGate(side,u,v,y),original=pattern(side,u,v,y),frame=frameStages(original,u,v,y);
+    const want=frame?frameAt(frame,beamDay()):original;
     const actual=d.getBlock(loc)?.typeId;
     if(actual==='warland:umbral_lobby_'+key)filled++;
     if(actual!==(want.includes(':')?want:'minecraft:'+want))miss.push({loc,want,actual});

@@ -25,7 +25,7 @@ class Raices(unittest.TestCase):
        self.assertGreaterEqual(abs(coord(c)-coord(a)),.125-1e-6,(p.name,i,axis,side))
    if p.stem in ('ambar_en_raiz','ambar_colgante'):
     entries=parse(bp/block['minecraft:loot'])['pools'][0]['entries']
-    self.assertEqual(len(entries),1)
+    self.assertEqual(len(entries),5)
     self.assertEqual(entries[0]['conditions'],[{'condition':'match_tool','item':'minecraft:netherite_pickaxe'}])
    if hanging:
     self.assertFalse(block['minecraft:collision_box'])

@@ -36,7 +36,7 @@ function strike(e,p,power,push=.18,up=.11){
 const dens={
  garden:{candil:[[-3,0],[0,8],[13,-1],[-13,1],[0,-14]],pescador:[[0,0],[18,0],[-18,0]],mordebrote:[[2,1],[0,-8],[0,16],[10,0],[-10,0]]},
  opal:{cascajo:[[3,1],[-12,0],[0,-16],[0,14]],sierpe:[[1,-4],[15,0],[-15,0],[0,18],[0,-19]],regente:[[0,0]]},
- pool:{voltaica:[[4,4],[-10,-9],[15,-10],[-9,-10],[4,5],[14,-9]]}
+ pool:{voltaica:[[4,4],[-10,-9],[15,-10],[-9,-10],[4,5],[14,-9],[6,6],[-12,-7],[17,-9],[-8,-7],[13,-12],[6,3]],sierpe:[[0,10],[0,-13]],mordebrote:[[12,0],[-14,0]]}
 };
 export function den(site,key,index=0){
  const [u,v]=key==='voltaica'?site.last:['regente','cascajo','sierpe'].includes(key)?site.vault:site.first;
@@ -119,6 +119,26 @@ world.afterEvents.entityHitBlock.subscribe(ev=>{
 });
 // The sampled rig, flight arc, launch bones and cue sheet are from the viewer.
 // A gradual yaw over takeoff aims the same arc at the miner without a jump.
+// Sweep each segment of the rendered dive once, including the arc back up.
+// The nearest point on the segment is also the origin of the occlusion check.
+export function sweepPoint(a,b,p){
+ const x=b.x-a.x,y=b.y-a.y,z=b.z-a.z;
+ const t=Math.max(0,Math.min(1,((p.x-a.x)*x+(p.y-a.y)*y+(p.z-a.z)*z)/(x*x+y*y+z*z||1)));
+ return add(a,x*t,y*t,z*t);
+}
+function dive(s,t,at){
+ if(t===41||!s.diveHits){s.diveHits=new Set();s.previousDive=at}
+ const from=s.previousDive,mid=add(from,(at.x-from.x)/2,(at.y-from.y)/2,(at.z-from.z)/2);
+ s.previousDive=at;
+ for(const victim of s.dim.getPlayers({location:mid,maxDistance:5+range(from,at)/2})){
+  if(!active(victim)||s.diveHits.has(victim.id))continue;
+  const chest=add(victim.location,0,1),contact=sweepPoint(from,at,chest);
+  if(dist(contact,chest)>2.36||Math.abs(contact.y-chest.y)>1.98||!clear(s.dim,contact,chest))continue;
+  if(strike(s.mob,victim,7,.26)){
+   s.diveHits.add(victim.id);dust(s.dim,'regente_choque',chest);
+  }
+ }
+}
 function queen(s,t){
  const {a,mob:m,target:p,dim:d,up}=s;
  if(!active(p)||range(a,p.location)>29){
@@ -149,7 +169,7 @@ function queen(s,t){
   if(s.hit)dust(d,'regente_choque',add(goal,0,1.16));
  }
  if(t===9)dust(d,'regente_choque',at);
- if(t===67)hit(offset(planes.face),2.35,2.8,7,.26);
+ if(key==='picado')dive(s,t,at);else s.diveHits=undefined;
  const j=[118,130,142].indexOf(t);
  if(j>=0){
   const g=add(goal,0,1.28);
@@ -427,6 +447,18 @@ function animate(s,t){
   const goal=add(l,-Math.sin(ang)*f,0,Math.cos(ang)*f);
   if(d.getBlock(add(goal,0,-.2))?.isSolid&&d.getBlock(goal)?.isAir&&d.getBlock(add(goal,0,.9))?.isAir)m.tryTeleport(goal,{checkForBlocks:true});
  }
+ // The second pulse is weaker. The first one is still limited to connected water.
+ if(k==='voltaica'&&t===hit+7){dust(d,'regente_onda',head);sfx(d,'arco',l,.53,1.25)}
+ if(k==='voltaica'&&t===hit+16){
+  for(const victim of d.getPlayers({location:l,maxDistance:4.5})){
+   if(active(victim)&&clear(d,head,add(victim.location,0,1)))strike(m,victim,3,.16);
+  }
+  return;
+ }
+ // A short follow-up lash after a visible warning, only in the forward arc.
+ if((k==='sierpe'||k==='mordebrote')&&t===hit+6)dust(d,k==='sierpe'?'vaho':'petalo',head);
+ if((k==='sierpe'||k==='mordebrote')&&t===hit+13&&dist(l,v)<3.15&&Math.abs(l.y-v.y)<2&&
+    Math.abs(((yaw(l,v)-s.yaw+540)%360)-180)<65&&clear(d,head,chest))strike(m,p,3,.15);
  if(t!==hit)return;
  const near=dist(l,v),diff=Math.abs(((yaw(l,v)-s.yaw+540)%360)-180);
  if(k==='candil')dust(d,'polen',head);
@@ -464,14 +496,32 @@ function advance(s){
  s.stride=system.currentTick+2;
  return true;
 }
-function think(s,players,n){
+function think(s,players,n,witnesses=players){
  const {mob:m,dim:d,name:k}=s,l=m.location;
  let p,near=16;
  if(k==='pescador'&&s.wait>n)return;
- if(s.hide>n){pose(m,2);return}
+ if(s.hide>n&&!hurt.has(m.id)){pose(m,2);return}
  const anger=hurt.get(m.id);
  if(anger&&(!active(anger.p)||anger.expires<n))hurt.delete(m.id);
- if(k==='candil'||k==='cascajo')players=hurt.has(m.id)?[anger.p]:[];
+ if(k==='candil'||k==='cascajo'){
+  if(hurt.has(m.id)){players=[anger.p];s.hide=0;s.flee=0}
+  else{
+   const alarm=witnesses.find(q=>range(l,q.location)<7&&clear(d,add(l,0,.6),add(q.location,0,1)));
+   if(alarm){
+    if(!s.flee)s.flee=n+16;
+    if(n>=s.flee||dist(l,s.a)>7){
+     s.flee=0;s.hide=n+(k==='candil'?68:55);s.chase=null;pose(m,2);return;
+    }
+    const angle=yaw(alarm.location,l),dx=-Math.sin(angle*Math.PI/180),dz=Math.cos(angle*Math.PI/180);
+    const dest=add(l,dx,0,dz);
+    if(d.getBlock(add(dest,0,-.2))?.isSolid&&d.getBlock(dest)?.isAir&&d.getBlock(add(dest,0,.8))?.isAir){
+     turn(m,angle);m.applyImpulse({x:dx*.19,y:0,z:dz*.19});s.movingUntil=n+10;pose(m,1);return;
+    }
+    s.hide=n+48;s.flee=0;pose(m,2);return;
+   }
+   s.flee=0;players=[];
+  }
+ }
  for(const item of players){
   const delta=range(l,item.location);
   if(delta<near){near=delta;p=item}
@@ -489,12 +539,12 @@ function think(s,players,n){
   if(prey)attackHead(s,prey,n);
   return;
  }
- if(k==='voltaica'&&p&&!water(d,add(p.location,0,.15))){
+ if(k==='voltaica'&&p&&near>4.5&&!water(d,add(p.location,0,.15))){
   p=players.find(it=>range(l,it.location)<6&&water(d,add(it.location,0,.15)));
   near=p?range(l,p.location):16;
  }
  if(near<attacks[k][3]&&s.wait<=n&&clear(d,add(l,0,.84),add(p.location,0,1))&&
-   (k!=='voltaica'||water(d,add(p.location,0,.15)))){
+   (k!=='voltaica'||near<=4.5||water(d,add(p.location,0,.15)))){
   warning(s,p,n);return;
  }
  if(mobile){
@@ -502,9 +552,11 @@ function think(s,players,n){
    const angle=dist(s.a,l)>5?yaw(l,s.a):Math.random()*360-180;
    s.patrol=n+40+Math.floor(55*Math.random());turn(m,angle);
    const x=-Math.sin(angle*Math.PI/180),z=Math.cos(angle*Math.PI/180),dest=add(l,x,0,z);
-   if(d.getBlock(add(dest,0,-.22))?.isSolid&&d.getBlock(dest)?.isAir&&d.getBlock(add(dest,0,.9))?.isAir)m.applyImpulse({x:x*.135,y:0,z:z*.135});
+   if(d.getBlock(add(dest,0,-.22))?.isSolid&&d.getBlock(dest)?.isAir&&d.getBlock(add(dest,0,.9))?.isAir){
+    m.applyImpulse({x:x*.165,y:0,z:z*.165});s.movingUntil=n+12;
+   }
   }
-  const v=m.getVelocity();let move=Math.hypot(v.x,v.z)>.008;
+  const v=m.getVelocity();let move=Math.hypot(v.x,v.z)>.008||n<s.movingUntil;
   s.chase=null;
   if(p&&near<14&&k!=='candil'&&range(s.a,l)<23){
    turn(m,yaw(l,p.location));
@@ -512,6 +564,7 @@ function think(s,players,n){
     s.chase=p;s.chaseUntil=n+12;move=advance(s);
    }
   }
+  if(move&&Math.hypot(v.x,v.z)>.008)s.movingUntil=n+6;
   if(k==='mordebrote')pose(m,move?2:near>=12?3:0);
   else pose(m,move?(k==='sierpe'?2:1):k==='cascajo'&&p?2:0);
  }
@@ -550,6 +603,13 @@ export function installUnderground({caverns,isGenerated}){
    if(!s.mob.isValid){clearGrip(s);actors.delete(id);hurt.delete(id);continue}
    try{
     if(s.chase&&!s.mode&&n>=s.stride&&!advance(s))s.chase=null;
+    if(!s.mode&&['candil','cascajo','sierpe','mordebrote'].includes(s.name)){
+     const at=s.mob.location;
+     if(s.lastFoot&&dist(s.lastFoot,at)>.012&&!(s.hide>n)){
+      s.movingUntil=n+6;pose(s.mob,['candil','cascajo'].includes(s.name)?1:2);
+     }
+     s.lastFoot=at;
+    }
     const t=n-s.start;
     if(s.name==='pescador'&&s.mode)hunt(s,t);
     else if(s.mode==='regente')queen(s,t);
@@ -567,13 +627,14 @@ export function installUnderground({caverns,isGenerated}){
   try{
    if(people.length)scan(people,entities,tick);
    const targets=people.filter(active);
+  const witnesses=people.filter(p=>p.isValid&&!/spectator/i.test(String(p.getGameMode()))&&!p.hasTag('warland_past_film'));
    for(const [id,s]of actors){
     if(!s.mob.isValid)continue;
     if(s.name==='pescador'&&s.mode)continue;
     if(!people.some(p=>range(s.a,p.location)<45)){
      if(!s.mob.nameTag)s.mob.remove();actors.delete(id);hurt.delete(id);continue;
     }
-    if(s.name==='voltaica'&&range(s.a,s.mob.location)>.05)s.mob.teleport(s.a);if(!s.mode)think(s,targets,tick);
+    if(s.name==='voltaica'&&range(s.a,s.mob.location)>.05)s.mob.teleport(s.a);if(!s.mode)think(s,targets,tick,witnesses);
     if(tick>=s.next&&people.some(p=>range(s.mob.location,p.location)<10)){
      s.next=tick+115+Math.floor(160*Math.random());
      if(s.name!=='regente')sfx(s.dim,s.name+'_idle',s.mob.location,.31,.93+.14*Math.random());

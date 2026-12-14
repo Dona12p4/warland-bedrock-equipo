@@ -89,7 +89,7 @@ test('estrella sin líneas, haz, texto de mapa ni carga remota',()=>{
  const geo=read('models/entity/event_star.geo.json')['minecraft:geometry'][0];
  assert.deepEqual(geo.bones.filter(b=>b.cubes).map(b=>b.name),['star','d0','d1','d2','d3','d4','d5','d6','d7']);
  const policy=readFileSync(new URL('../packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventStars.js',import.meta.url),'utf8');
- assert.doesNotMatch(policy,/teleport|runCommand|setActionBar|getBlock|tickingarea|spawnParticle|setDynamicProperty/i);
+ assert.doesNotMatch(policy,/teleport|runCommand|setActionBar|spawnEntity|tickingarea|setDynamicProperty/i);
  const proxy=read('../../behavior_packs/WARLAND_Venue_BP/entities/event_star.json')['minecraft:entity'];
  assert.equal(proxy.description.is_summonable,true);
  assert.equal(proxy.description.is_spawnable,false);
@@ -97,4 +97,11 @@ test('estrella sin líneas, haz, texto de mapa ni carga remota',()=>{
  assert.ok(proxy.components['minecraft:transient']);
  assert.equal(proxy.description.properties['warland_venue:star_view'].default,0);
  assert.ok(!proxy.components['minecraft:tick_world']);
+});
+
+test('posición física, cono de visión y alcance',async()=>{
+ const {starInView}=await import('../packs/behavior_packs/WARLAND_Venue_BP/scripts/core/EventStar.js');
+ const eye={x:0,y:2,z:0},look={x:0,y:0,z:1};
+ assert.equal(starInView(eye,look,{x:0,y:2,z:22}).distance,22);
+ for(const [x,y,z] of [[0,2,-12],[0,2,97],[23,2,1],[0,23,3]])assert.equal(starInView(eye,look,{x,y,z}),undefined);
 });

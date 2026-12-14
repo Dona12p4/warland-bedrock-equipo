@@ -51,8 +51,21 @@ for(let day=8;day<=30;day++){
  assert.ok(lamps>0);
  assert.deepEqual([0,1,2].map(i=>block(pos(i)).typeId),protectedNames);
 }
+// The legacy save confused the final black pane with a player edit.
+const saved='warland:lobby_crystal_v1';
+const legacy=JSON.parse(props.get(saved));
+delete legacy.footSchema;
+props.set(saved,JSON.stringify({...legacy,footDay:30,footEdited:true}));
+block({...footPos,y:70}).setPermutation(permutation('minecraft:beacon'));
+block(footPos).setPermutation(permutation('minecraft:black_stained_glass'));
+c=runtime();run(30);
+assert.equal(block(footPos).typeId,'minecraft:yellow_stained_glass');
+for(let day=1;day<=7;day++){
+ run(day);
+ assert.equal(block(footPos).typeId,'minecraft:'+['white','light_blue','cyan','blue','purple','gray','black'][day-1]+'_stained_glass');
+}
 block(footPos).setPermutation(permutation('minecraft:blue_stained_glass'));
 subscriptions.playerPlaceBlock({dimension:{id:'minecraft:overworld'},block:{location:footPos}});
-c=runtime();run(7);assert.equal(block(footPos).typeId,'minecraft:blue_stained_glass');
+c=runtime();run(8);assert.equal(block(footPos).typeId,'minecraft:blue_stained_glass');
 const q=pos(20);subscriptions.playerBreakBlock({dimension:{id:'minecraft:overworld'},block:{location:q}});assert.ok(vm.runInContext('crystalStatus().edits.includes(20)',c));
 console.log('Crystal: all seven stages, persistence, unloaded chunks, containers, manual edits and idle verified');

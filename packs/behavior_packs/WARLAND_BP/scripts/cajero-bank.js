@@ -307,7 +307,7 @@ export function createCajeroBank(ctx) {
             throw Error('Ese cajero ya no está disponible.');
         if (p.dimension.id !== e.dimension.id || distance(p.location, e.location) > 6)
             throw Error('Acércate al cajero.');
-        if (readSession(e))
+        if (readSession(e) || reservations.has(e.id))
             throw Error('Termina o cancela la consignación antes de quitarlo.');
         const box = inventory(e);
         if (!box)
@@ -423,6 +423,11 @@ export function createCajeroBank(ctx) {
             catch { }
         }
     }
+    // Creative attack uses the audited path too. Never break a reserved terminal.
+    world.afterEvents.entityHitEntity.subscribe(({damagingEntity:p,hitEntity:atm})=>{
+        if(atm.typeId!==ATM||p.typeId!=='minecraft:player'||p.getGameMode()!==GameMode.Creative||!canManageCajero(p))return;
+        confirmRemoval(p,atm).catch(err=>ctx.message(p,'§e'+err.message));
+    });
     world.beforeEvents.playerInteractWithEntity.subscribe(e => {
         if (e.target.typeId !== ATM && e.target.typeId !== VAULT)
             return;
@@ -443,7 +448,11 @@ export function createCajeroBank(ctx) {
         }
         if (p.isSneaking && canManageCajero(p) && !s) {
             e.cancel = true;
-            system.run(() => show(p, atm));
+            system.run(() => {
+                if (!p.isValid || !atm.isValid) return;
+                if (p.getGameMode() !== GameMode.Creative) return show(p, atm);
+                confirmRemoval(p, atm).catch(err => ctx.message(p,'§e'+err.message));
+            });
             return;
         }
         if (!id || bank.pending(String(id)).length || typeof world.getDynamicProperty(returnKey(String(id))) === 'string') {

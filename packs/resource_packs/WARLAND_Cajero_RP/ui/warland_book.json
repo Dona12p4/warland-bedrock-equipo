@@ -3939,7 +3939,7 @@
             42
           ],
           "layer": 3,
-          "texture": "textures/ui/bitacora/mob_sculk",
+          "texture": "textures/ui/bitacora/creature",
           "bilinear": false,
           "keep_ratio": false,
           "bindings": [
@@ -3997,6 +3997,93 @@
             42
           ],
           "layer": 3,
+          "texture": "textures/items/coraza_corona",
+          "bilinear": false,
+          "keep_ratio": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'WL > Armaduras')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "symbol_6": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            37,
+            36
+          ],
+          "size": [
+            42,
+            42
+          ],
+          "layer": 3,
+          "texture": "textures/items/warland_meteor_astral_spear",
+          "bilinear": false,
+          "keep_ratio": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'WL > Armas')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "symbol_7": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            37,
+            36
+          ],
+          "size": [
+            42,
+            42
+          ],
+          "layer": 3,
+          "texture": "textures/items/lingote_brasa",
+          "bilinear": false,
+          "keep_ratio": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text = 'WL > Materiales')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "symbol_8": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            37,
+            36
+          ],
+          "size": [
+            42,
+            42
+          ],
+          "layer": 3,
           "texture": "textures/ui/bitacora/craft",
           "bilinear": false,
           "keep_ratio": false,
@@ -4013,7 +4100,7 @@
         }
       },
       {
-        "symbol_6": {
+        "symbol_9": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4042,7 +4129,7 @@
         }
       },
       {
-        "symbol_7": {
+        "symbol_10": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4071,7 +4158,7 @@
         }
       },
       {
-        "symbol_8": {
+        "symbol_11": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4100,7 +4187,7 @@
         }
       },
       {
-        "symbol_9": {
+        "symbol_12": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4129,7 +4216,7 @@
         }
       },
       {
-        "symbol_10": {
+        "symbol_13": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4158,7 +4245,7 @@
         }
       },
       {
-        "symbol_11": {
+        "symbol_14": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4187,7 +4274,7 @@
         }
       },
       {
-        "symbol_12": {
+        "symbol_15": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4216,7 +4303,7 @@
         }
       },
       {
-        "symbol_13": {
+        "symbol_16": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4245,7 +4332,7 @@
         }
       },
       {
-        "symbol_14": {
+        "symbol_17": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4274,7 +4361,7 @@
         }
       },
       {
-        "symbol_15": {
+        "symbol_18": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4303,7 +4390,7 @@
         }
       },
       {
-        "symbol_16": {
+        "symbol_19": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4332,7 +4419,7 @@
         }
       },
       {
-        "symbol_17": {
+        "symbol_20": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4361,7 +4448,7 @@
         }
       },
       {
-        "symbol_18": {
+        "symbol_21": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4390,7 +4477,7 @@
         }
       },
       {
-        "symbol_19": {
+        "symbol_22": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4419,7 +4506,7 @@
         }
       },
       {
-        "symbol_20": {
+        "symbol_23": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4432,7 +4519,7 @@
             42
           ],
           "layer": 3,
-          "texture": "textures/ui/bitacora/mob_sculk",
+          "texture": "textures/ui/bitacora/help",
           "bilinear": false,
           "keep_ratio": false,
           "bindings": [
@@ -4448,7 +4535,7 @@
         }
       },
       {
-        "symbol_21": {
+        "symbol_24": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4477,7 +4564,7 @@
         }
       },
       {
-        "symbol_22": {
+        "symbol_25": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4506,7 +4593,7 @@
         }
       },
       {
-        "symbol_23": {
+        "symbol_26": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4535,7 +4622,7 @@
         }
       },
       {
-        "symbol_24": {
+        "symbol_27": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4564,7 +4651,7 @@
         }
       },
       {
-        "symbol_25": {
+        "symbol_28": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4593,7 +4680,7 @@
         }
       },
       {
-        "symbol_26": {
+        "symbol_29": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4622,7 +4709,7 @@
         }
       },
       {
-        "symbol_27": {
+        "symbol_30": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4651,7 +4738,7 @@
         }
       },
       {
-        "symbol_28": {
+        "symbol_31": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4680,7 +4767,7 @@
         }
       },
       {
-        "symbol_29": {
+        "symbol_32": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4709,7 +4796,7 @@
         }
       },
       {
-        "symbol_30": {
+        "symbol_33": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4738,7 +4825,7 @@
         }
       },
       {
-        "symbol_31": {
+        "symbol_34": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4767,7 +4854,7 @@
         }
       },
       {
-        "symbol_32": {
+        "symbol_35": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4796,7 +4883,7 @@
         }
       },
       {
-        "symbol_33": {
+        "symbol_36": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4825,7 +4912,7 @@
         }
       },
       {
-        "symbol_34": {
+        "symbol_37": {
           "type": "image",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
@@ -4876,7 +4963,7 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(((((((((((((((((((((((((((((((((((not (#title_text = 'WL > Guía')) and (not (#title_text = 'WL > Catálogo'))) and (not (#title_text = 'WL > Fundamentos'))) and (not (#title_text = 'WL > Criaturas'))) and (not (#title_text = 'WL > Mis zonas'))) and (not (#title_text = 'WL > Objetos'))) and (not (#title_text = 'WL > Mundos'))) and (not (#title_text = 'WL > Progreso'))) and (not (#title_text = 'WL > Miembros'))) and (not (#title_text = 'WL > Equipo'))) and (not (#title_text = 'WL > Parcelas'))) and (not (#title_text = 'WL > Invitar'))) and (not (#title_text = 'WL > Invitaciones'))) and (not (#title_text = 'WL > El Pasado'))) and (not (#title_text = 'WL > Inventarios'))) and (not (#title_text = 'WL > Administrar OP'))) and (not (#title_text = 'WL > Corazones'))) and (not (#title_text = 'WL > Dimensiones'))) and (not (#title_text = 'WL > Poderes de admin'))) and (not (#title_text = 'WL > Globales'))) and (not (#title_text = 'WL > Por descubrir'))) and (not (#title_text = 'WL > Eliminar equipo'))) and (not (#title_text = 'WL > Reiniciar ciclo'))) and (not (#title_text = 'WL > Eventos'))) and (not (#title_text = 'WL > Forja astral'))) and (not (#title_text = 'WL > Deportes'))) and (not (#title_text = 'WL > Línea del tiempo'))) and (not (#title_text = 'WL > Biomas'))) and (not (#title_text = 'WL > WARLAND'))) and (not (#title_text = 'WL > Umbral'))) and (not (#title_text = 'WL > Cuevas'))) and (not (#title_text = 'WL > Ventajas'))) and (not (#title_text = 'WL > Guardia'))) and (not (#title_text = 'WL > Cosecha'))) and (not (#title_text = 'WL > Activar eventos')))",
+              "source_property_name": "((((((((((((((((((((((((((((((((((((((not (#title_text = 'WL > Guía')) and (not (#title_text = 'WL > Catálogo'))) and (not (#title_text = 'WL > Fundamentos'))) and (not (#title_text = 'WL > Criaturas'))) and (not (#title_text = 'WL > Mis zonas'))) and (not (#title_text = 'WL > Armaduras'))) and (not (#title_text = 'WL > Armas'))) and (not (#title_text = 'WL > Materiales'))) and (not (#title_text = 'WL > Objetos'))) and (not (#title_text = 'WL > Mundos'))) and (not (#title_text = 'WL > Progreso'))) and (not (#title_text = 'WL > Miembros'))) and (not (#title_text = 'WL > Equipo'))) and (not (#title_text = 'WL > Parcelas'))) and (not (#title_text = 'WL > Invitar'))) and (not (#title_text = 'WL > Invitaciones'))) and (not (#title_text = 'WL > El Pasado'))) and (not (#title_text = 'WL > Inventarios'))) and (not (#title_text = 'WL > Administrar OP'))) and (not (#title_text = 'WL > Corazones'))) and (not (#title_text = 'WL > Dimensiones'))) and (not (#title_text = 'WL > Poderes de admin'))) and (not (#title_text = 'WL > Globales'))) and (not (#title_text = 'WL > Por descubrir'))) and (not (#title_text = 'WL > Eliminar equipo'))) and (not (#title_text = 'WL > Reiniciar ciclo'))) and (not (#title_text = 'WL > Eventos'))) and (not (#title_text = 'WL > Forja astral'))) and (not (#title_text = 'WL > Deportes'))) and (not (#title_text = 'WL > Línea del tiempo'))) and (not (#title_text = 'WL > Biomas'))) and (not (#title_text = 'WL > WARLAND'))) and (not (#title_text = 'WL > Umbral'))) and (not (#title_text = 'WL > Cuevas'))) and (not (#title_text = 'WL > Ventajas'))) and (not (#title_text = 'WL > Guardia'))) and (not (#title_text = 'WL > Cosecha'))) and (not (#title_text = 'WL > Activar eventos')))",
               "target_property_name": "#visible"
             }
           ]
@@ -6102,6 +6189,149 @@
               "binding_type": "view",
               "source_property_name": "(#form_button_text = 'method')",
               "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "pick": {
+          "type": "button",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            151,
+            43
+          ],
+          "size": [
+            42,
+            42
+          ],
+          "layer": 6,
+          "default_control": "rest",
+          "hover_control": "over",
+          "pressed_control": "down",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.form_button_click",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.form_button_click",
+              "mapping_type": "focused"
+            }
+          ],
+          "sound_name": "random.click",
+          "sound_volume": 1.0,
+          "sound_pitch": 1.0,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'pick')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "rest": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  42,
+                  42
+                ],
+                "layer": 2,
+                "texture": "textures/ui/bitacora/diagram/clear",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "over": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  42,
+                  42
+                ],
+                "layer": 2,
+                "texture": "textures/ui/bitacora/diagram/hover",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "down": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  42,
+                  42
+                ],
+                "layer": 2,
+                "texture": "textures/ui/bitacora/diagram/pressed",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "icon": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  2,
+                  2
+                ],
+                "size": [
+                  38,
+                  38
+                ],
+                "layer": 5,
+                "texture": "textures/ui/bitacora/help",
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -10538,17 +10768,17 @@
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
-                        5,
-                        3
+                        4,
+                        1
                       ],
                       "size": [
-                        13,
-                        13
+                        16,
+                        16
                       ],
                       "layer": 4,
                       "texture": "textures/ui/bitacora/help",
                       "bilinear": false,
-                      "keep_ratio": false,
+                      "keep_ratio": true,
                       "bindings": [
                         {
                           "binding_name": "#form_button_texture",
@@ -10571,11 +10801,11 @@
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
-                        22,
+                        23,
                         5
                       ],
                       "size": [
-                        143,
+                        142,
                         11
                       ],
                       "layer": 5,
@@ -11904,6 +12134,168 @@
               "binding_type": "view",
               "source_property_name": "(#form_button_text = 'wl:method')",
               "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "pick": {
+          "type": "button",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            82,
+            34
+          ],
+          "size": [
+            19,
+            19
+          ],
+          "layer": 6,
+          "default_control": "rest",
+          "hover_control": "over",
+          "pressed_control": "down",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.form_button_click",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.form_button_click",
+              "mapping_type": "focused"
+            }
+          ],
+          "sound_name": "random.click",
+          "sound_volume": 1.0,
+          "sound_pitch": 1.0,
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_name": "#form_button_text",
+              "binding_name_override": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'wl:pick')",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "tile": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  19,
+                  19
+                ],
+                "layer": 1,
+                "texture": "textures/ui/bitacora/diagram/slot",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "rest": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  19,
+                  19
+                ],
+                "layer": 2,
+                "texture": "textures/ui/bitacora/diagram/clear",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "over": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  19,
+                  19
+                ],
+                "layer": 2,
+                "texture": "textures/ui/bitacora/diagram/hover",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "down": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  19,
+                  19
+                ],
+                "layer": 2,
+                "texture": "textures/ui/bitacora/diagram/pressed",
+                "bilinear": false,
+                "keep_ratio": false
+              }
+            },
+            {
+              "ingredient": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  3
+                ],
+                "size": [
+                  13,
+                  13
+                ],
+                "layer": 4,
+                "texture": "textures/ui/bitacora/help",
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ]
+              }
             }
           ]
         }
@@ -16730,17 +17122,17 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  5,
-                  3
+                  4,
+                  2
                 ],
                 "size": [
-                  13,
-                  13
+                  16,
+                  16
                 ],
                 "layer": 4,
                 "texture": "textures/ui/bitacora/help",
                 "bilinear": false,
-                "keep_ratio": false,
+                "keep_ratio": true,
                 "bindings": [
                   {
                     "binding_name": "#form_button_texture",
@@ -16763,11 +17155,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  22,
+                  23,
                   5
                 ],
                 "size": [
-                  68,
+                  67,
                   11
                 ],
                 "layer": 5,
@@ -16907,17 +17299,17 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  5,
-                  3
+                  4,
+                  2
                 ],
                 "size": [
-                  13,
-                  13
+                  16,
+                  16
                 ],
                 "layer": 4,
                 "texture": "textures/ui/bitacora/help",
                 "bilinear": false,
-                "keep_ratio": false,
+                "keep_ratio": true,
                 "bindings": [
                   {
                     "binding_name": "#form_button_texture",
@@ -16940,11 +17332,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  22,
+                  23,
                   5
                 ],
                 "size": [
-                  68,
+                  67,
                   11
                 ],
                 "layer": 5,
@@ -17084,17 +17476,17 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  5,
-                  3
+                  4,
+                  2
                 ],
                 "size": [
-                  13,
-                  13
+                  16,
+                  16
                 ],
                 "layer": 4,
                 "texture": "textures/ui/bitacora/help",
                 "bilinear": false,
-                "keep_ratio": false,
+                "keep_ratio": true,
                 "bindings": [
                   {
                     "binding_name": "#form_button_texture",
@@ -17117,11 +17509,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  22,
+                  23,
                   5
                 ],
                 "size": [
-                  68,
+                  67,
                   11
                 ],
                 "layer": 5,
@@ -17261,17 +17653,17 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  5,
-                  3
+                  4,
+                  2
                 ],
                 "size": [
-                  13,
-                  13
+                  16,
+                  16
                 ],
                 "layer": 4,
                 "texture": "textures/ui/bitacora/help",
                 "bilinear": false,
-                "keep_ratio": false,
+                "keep_ratio": true,
                 "bindings": [
                   {
                     "binding_name": "#form_button_texture",
@@ -17294,11 +17686,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  22,
+                  23,
                   5
                 ],
                 "size": [
-                  68,
+                  67,
                   11
                 ],
                 "layer": 5,
@@ -17438,17 +17830,17 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  5,
-                  3
+                  4,
+                  2
                 ],
                 "size": [
-                  13,
-                  13
+                  16,
+                  16
                 ],
                 "layer": 4,
                 "texture": "textures/ui/bitacora/help",
                 "bilinear": false,
-                "keep_ratio": false,
+                "keep_ratio": true,
                 "bindings": [
                   {
                     "binding_name": "#form_button_texture",
@@ -17471,11 +17863,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  22,
+                  23,
                   5
                 ],
                 "size": [
-                  68,
+                  67,
                   11
                 ],
                 "layer": 5,

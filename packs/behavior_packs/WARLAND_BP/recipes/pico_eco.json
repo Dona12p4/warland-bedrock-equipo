@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:pico_eco"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:prisma_eco"
+      }
+    ],
+    "pattern": [
+      "MMM",
+      " S ",
+      " S "
+    ],
+    "key": {
+      "M": {
+        "item": "warland:prisma_eco"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "warland:pico_eco",
+      "count": 1
+    }
+  }
+}

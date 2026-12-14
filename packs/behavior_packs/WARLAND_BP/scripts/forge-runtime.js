@@ -1,21 +1,43 @@
-import {world,system,BlockVolume} from '@minecraft/server';
+import {world,system,BlockVolume,GameMode} from '@minecraft/server';
 import {createDeposits,NETHER,DARK,HOME,ORES} from './forge-veins.js';
 import {START} from './root-veins.js';
 import {ORE as AMBER} from './root-grotto.js';
 
-const deposits=new Set([...ORES,AMBER,'warland:ambar_en_raiz']);
-const pick='minecraft:netherite_pickaxe';
-
-// Keep the deposit in place. The loot tables separately validate the harvesting tool.
+// The raw materials unlock the next pick. The native loot table alone
+// awards items, so a blocked break or a second listener cannot duplicate them.
+const needs=new Map([[AMBER,0],['warland:ambar_en_raiz',0],...ORES.map((id,i)=>[id,i+1])]);
+const picks=['minecraft:netherite_pickaxe','warland:pico_raiz','warland:pico_brasa','warland:pico_eco','warland:pico_corona'];
+const names=['netherita','Raíz','Brasa','Eco'];
+const feedback=new Map();
 export function protectDeposit(e,day){
- const id=e.block.typeId;
- if(!deposits.has(id))return;
- const allowed=day()>=START&&(!ORES.includes(id)||e.block.dimension.id!==HOME);
- if(!allowed||e.itemStack?.typeId!==pick){
-  e.cancel=true;
-  const p=e.player;
-  if(allowed)system.run(()=>{if(p.isValid)p.sendMessage('§7Necesitas un pico de netherita para extraer este mineral.');});
+ const id=e.block.typeId,tier=needs.get(id);
+ if(tier===undefined)return;
+ const open=day()>=START&&(tier===0||e.block.dimension.id!==HOME);
+ if(open&&picks.indexOf(e.itemStack?.typeId)>=tier)return;
+ e.cancel=true;
+ const p=e.player;
+ if(!open||system.currentTick<(feedback.get(p.id)??-1))return;
+ feedback.set(p.id,system.currentTick+25);
+ system.run(()=>{if(p.isValid)p.onScreenDisplay.setActionBar('§fPico de '+names[tier]+' o superior');});
+}
+
+// This engine does not consume custom pick durability for our ore blocks.
+// Only charge a completed break, and never charge twice if Bedrock already did.
+function wearPick({player,itemStackBeforeBreak:before,itemStackAfterBreak:after}){
+ if(!before||picks.indexOf(before.typeId)<1||after?.typeId!==before.typeId||player.getGameMode()!==GameMode.Survival)return;
+ const bag=player.getComponent('minecraft:inventory').container;
+ const slot=player.selectedSlotIndex,held=bag.getItem(slot);
+ if(held?.typeId!==before.typeId)return;
+ const durability=held.getComponent('minecraft:durability');
+ if(durability.damage!==before.getComponent('minecraft:durability').damage||
+    durability.damage!==after.getComponent('minecraft:durability').damage)return;
+ const level=held.getComponent('minecraft:enchantable')?.getEnchantment('unbreaking')?.level??0;
+ if(level&&Math.random()>=1/(level+1))return;
+ if(durability.damage+1>=durability.maxDurability){
+  bag.setItem(slot);player.playSound('random.break');return;
  }
+ durability.damage++;
+ bag.setItem(slot,held);
 }
 
 export function veinAdapter(d,terrain,store,day,enqueue,onError,salt){
@@ -64,8 +86,9 @@ export function registerVeins(terrain,getDay){
  }
  world.afterEvents.playerPlaceBlock.subscribe(edited);
  world.afterEvents.playerBreakBlock.subscribe(edited);
+ world.afterEvents.playerBreakBlock.subscribe(wearPick);
  world.beforeEvents.playerBreakBlock.subscribe(e=>protectDeposit(e,today));
- world.afterEvents.playerLeave.subscribe(e=>cursors.delete(e.playerId));
+ world.afterEvents.playerLeave.subscribe(e=>{cursors.delete(e.playerId);feedback.delete(e.playerId)});
  // Shared budget, no ticking areas, retry unloaded chunks after streaming.
  system.runInterval(()=>{
   const players=world.getAllPlayers();

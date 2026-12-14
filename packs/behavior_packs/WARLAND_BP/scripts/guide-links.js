@@ -20,12 +20,12 @@ function referencePages(){
  for(const [id,title] of [['light_ingot','Luz'],['dark_ingot','Oscuridad'],['resonant_geode_alloy','Geoda Resonante'],['tempered_chitin_alloy','Quitina Templada']])
   add('warland_meteor:raw_'+id,'Mezcla de '+title,'Es el resultado de combinar los ingredientes en la mesa de trabajo. Refínala en el alto horno para obtener el lingote de '+title+'.',itemArt+'warland_meteor_raw_'+id,5);
  for(const [id,title,guard,body] of [
-  ['brasa_en_bruto','Brasa en bruto','lingote_brasa','Pica las vetas de Brasa con netherita en el Nether, entre Y 15 y 96. Usa el horno o el alto horno para obtener el lingote de Brasa.'],
-  ['geoda_eco','Geoda de Eco','prisma_eco','Busca las vetas en el suelo de la Hondonada Silente. Pica con netherita y combina la geoda con un fragmento de amatista para fabricar el prisma de Eco.'],
-  ['opalo_corona','Ópalo de Corona','sello_corona','Se extrae en la Bóveda de Nácar con un pico de netherita. Se combina con dos lingotes de oro para crear el sello de Corona.']
+  ['brasa_en_bruto','Brasa en bruto','lingote_brasa','Pica las vetas de Brasa con un pico de Raíz o superior en el Nether, entre Y 15 y 96. Usa el horno o el alto horno para obtener el lingote de Brasa.'],
+  ['geoda_eco','Geoda de Eco','prisma_eco','Busca las vetas en el suelo de la Hondonada Silente. Pica con un pico de Brasa o superior y combina la geoda con un fragmento de amatista para fabricar el prisma de Eco.'],
+  ['opalo_corona','Ópalo de Corona','sello_corona','Se extrae en la Bóveda de Nácar con un pico de Eco o superior. Se combina con dos lingotes de oro para crear el sello de Corona.']
  ])add('warland:'+id,title,body,itemArt+id,2,'warland:'+guard);
  for(const [id,title,body,icon,chapter,guard] of [
-  ['lobby','La Cuna','El lobby reúne los portales. Cruza el arco dorado del norte para ir al Mercado Suspendido.','sanctuary',0],
+  ['lobby','La Cuna','Dorado · Tienda. Violeta · Deportes. Azul · Observatorio. Verde · Viaje aleatorio a tierra firme en un radio de 1.000 bloques.','sanctuary',0],
   ['insurance','Seguro','El seguro de la tienda cuesta 40 WC y conserva los objetos durante una muerte. No protege la experiencia ni los corazones. Se compra en Salud.','life',0],
   ['missions','Misiones diarias','En la Bitácora abre Misiones. El tiempo conectado, los enemigos derrotados y los chunks explorados dan Warcoins al completar cada objetivo.','quest',0],
   ['claim_tool','Delimitador','Abre Parcelas y elige Asegurar. Usa el delimitador para confirmar la selección o agáchate al usarlo para cancelar.','plot',0],

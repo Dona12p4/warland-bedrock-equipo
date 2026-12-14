@@ -13,9 +13,10 @@
         {
           "title": "Dónde encontrar cada veta",
           "items": [
-            "A partir de la semana 2, usa un pico de netherita. Antes solo encontrarás roca.",
+            "Desde la semana 2, extrae ámbar ancestral con netherita. Fabrica cada pico con tres unidades de su material y dos palos.",
+            "Raíz abre Brasa, Brasa abre Eco y Eco abre Corona. Un pico superior duplica el mineral anterior. Corona duplica los cuatro.",
             "Busca Eco en el suelo de la Hondonada Silente, el bioma del Warden en el Umbral. Combina la geoda con un fragmento de amatista para hacer el prisma.",
-            "Busca Brasa entre Y 15 y 96 en la netherrack del Nether. Funde el hierro de Brasa en bruto en el horno o alto horno para hacer el lingote.",
+            "Busca Brasa entre Y 15 y 96 en la netherrack del Nether. Funde la Brasa en bruto en el horno o alto horno para hacer el lingote.",
             "Explora cuevas nuevas del Vacío. Cruza el Jardín de Esporas para llegar a las vetas de Corona en el suelo de la Bóveda de Nácar. Combina el ópalo con dos lingotes de oro en la mesa de trabajo para hacer el sello."
           ]
         },
@@ -313,7 +314,7 @@
           "title": "El despertar",
           "items": [
             "A partir del día 8 de temporada o al activar manualmente la semana 2 o posterior, busca raíces de roble oscuro bajo techos de pizarra profunda del mundo normal entre Y −52 y −8.",
-            "El ámbar colgante entrega un ámbar al usar un pico de netherita. Los troncos son madera normal. Las raíces finas dejan pasar."
+            "El ámbar colgante entrega un ámbar con netherita y dos con cualquiera de los cuatro picos de la forja. Los troncos son madera normal. Las raíces finas dejan pasar."
           ]
         },
         {
@@ -445,7 +446,8 @@
           "title": "Construcción",
           "items": [
             "Vidrio blanco vanilla en bloques escalonados para formar ángulos; no añade un mineral ni una escalera de vidrio nueva. Interior hueco e iluminado.",
-            "Mantiene el patio de 7 × 7, los cuatro accesos y la luz central incluso en la séptima fase."
+            "Mantiene el patio de 7 × 7, los cuatro accesos y la luz central incluso en la séptima fase.",
+            "El vidrio justo encima del faro cambia cada día de la primera semana y luego por semana. En la versión 0.8.106 vuelve a sincronizarse en partidas antiguas."
           ]
         },
         {
@@ -710,6 +712,14 @@
       ],
       "status": "Primera aventura y llegada conservadas en mundo normal 0.8.6; servidor conserva 0.7.8",
       "sections": [
+        {
+          "title": "Puertas de La Cuna · 0.8.106",
+          "items": [
+            "Dorado lleva a la Tienda, violeta a Deportes y azul al Observatorio y su casino.",
+            "Permanece dos segundos en el verde para viajar a tierra firme a entre 160 y 1.000 bloques del centro del lobby. Salir antes cancela el viaje. Se evitan las parcelas y los destinos sin espacio para aterrizar.",
+            "La piedra, los bordes de cuarzo y las lámparas de los cuatro arcos se deterioran con el calendario. La abertura conserva su tamaño."
+          ]
+        },
         {
           "title": "Llegada de WARLAND 3 BETA",
           "items": [

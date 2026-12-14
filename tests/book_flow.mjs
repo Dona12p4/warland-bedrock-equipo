@@ -55,7 +55,7 @@ for(const r of page('library/preview/1',true).rows.slice(0,-1)){
 for(const group of [1,2,3]){
  let rows=page('library/open/'+group).rows.slice(0,-1);
  if(group===2){
-  assert.deepEqual(Array.from(rows,r=>r.text),['Armaduras','Armas','Materiales','Exploración del Umbral','Accesorios','Utilidades y decoración']);
+  assert.deepEqual(Array.from(rows,r=>r.text),['Armaduras','Armas','Picos','Materiales','Exploración del Umbral','Accesorios','Utilidades y decoración']);
   const items=rows.flatMap(r=>page(r.page).rows.slice(0,-1));
   assert(items.every(r=>r.guideJump));
   assert.equal(items.filter(r=>r.page.startsWith('library/open/5/')).length,31);
@@ -96,7 +96,8 @@ for(let i=0;i<=6;i++){
  const selected=[];
  for(let index=0;index<20;index++){
   const slice=context.paginate(data,index);
-  assert(slice.rows.length<=11);
+  assert.equal(slice.rows.length,data.rows.length);
+  assert(!slice.rows.some(r=>r.offset||['Anterior','Siguiente'].includes(r.text)));
   selected.push(...Array.from(slice.rows.slice(1).filter(r=>!r.offset),r=>r.text));
   if(!slice.rows.some(r=>r.offset===1))break;
  }
@@ -132,11 +133,12 @@ for(let i=0;i<7;i++){
    const group=page(r.page,true);
    assert.equal(group.rows.at(-1).page,'library/preview/2');
    assert.equal(group.title,r.text);
+   if(r.text==='Picos')assert.deepEqual(Array.from(group.rows.slice(0,-1),r=>r.text),['Pico de Raíz','Pico de Brasa','Pico de Eco','Pico de Corona']);
    if(r.text==='Armas')assert.equal(group.rows.length,8);
    if(r.text==='Armaduras')assert.equal(group.rows.length,34);
    return group.rows.slice(0,-1);
   });
-  assert.equal(new Set(all.map(r=>r.page)).size,64);
+  assert.equal(new Set(all.map(r=>r.page)).size,68);
   sections=all.filter(r=>r.page.startsWith('library/preview/2/'));
  }
  if(i>3)assert.deepEqual(buttons(page('library/open/'+i)),[...sections.map(row=>row.text),'Volver']);
@@ -151,7 +153,7 @@ for(let i=0;i<7;i++){
 }
 assert.equal(ids.size,vm.runInContext('entries.length',context));
 assert.equal(grids.length,9);
-assert.equal(vm.runInContext('entries.filter(row=>row[4]).length',context),19);
+assert.equal(vm.runInContext('entries.filter(row=>row[4]).length',context),23);
 ctx.teams.push({name:'Test',members:['player'],owner:'player',claims:[],invites:{}});
 assert(!buttons(page('team-manage')).some(s=>/parcela|límites/i.test(s)));
 assert(!buttons(page('land')).some(s=>/equipo|invitar/i.test(s)));
@@ -247,7 +249,7 @@ for(const r of pages){
 }
 assert.deepEqual(orphan,[]);console.log('Reading height',maxHeight);
 assert(!page('library/preview/2/minecraft:diamond/build',true).recipe);
-assert.equal(pages.length,149);
+assert.equal(pages.length,153);
 assert(!context.paginate(page('library/open/4/event_colossi')).rows.some(r=>r.id==='warland_meteor:geode_colossus'));
 assert(!page('library/open/4/event_colossi').rows.some(r=>r.text==='Coloso de Geoda'));
 props.set('warland_venue:observed_geode_colossus',true);
@@ -296,8 +298,8 @@ while(q.length){
   if(child.recipe)q.push(row.page);
  }
 }
-assert.equal(Object.keys(patterns).length,26);
-assert.equal(checked.size,57);console.log('PASS diagrams',visited.size,checked.size);
+assert.equal(Object.keys(patterns).length,30);
+assert.equal(checked.size,69);console.log('PASS diagrams',visited.size,checked.size);
 assert.equal(page('library/open/5/warland_meteor:colossus_fragment/build').rows[3].slot,'origin_static');
 assert.equal(page('library/preview/5/warland_meteor:colossus_fragment/build',true).rows[3].slot,'origin');
 assert(!page('library/open/2/warland:geoda_eco/build').guide);

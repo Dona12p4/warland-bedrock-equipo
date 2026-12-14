@@ -197,14 +197,15 @@ export const FEE=2;
 export function roundQuote(kind,score,diamond,bonus=true){
  if(kind==='rodillos')return {wc:score===12?10:score===3?3:0,item:score===12&&diamond?'totem_of_undying':null};
  if(kind==='ruleta')return {wc:score===12?16:score===2?4:0};
- if(!['memoria','reflejos'].includes(kind))throw Error('Máquina no disponible.');
- const perfect=score===(kind==='memoria'?8:6);
+ if(kind==='memoria')return {wc:score===8?6:0};
+ if(kind!=='reflejos')throw Error('Máquina no disponible.');
+ const perfect=score===6;
  return {wc:perfect?(bonus?4:2):0,item:perfect&&bonus?'golden_apple':null};
 }
 export function buyRound(a,kind,at,op,roll){
  if(a.eclipseItem)throw Error('Recoge tu premio antes de jugar.');
  if(a.balance<FEE)throw Error('Necesitas 2 WC.');
- const instant=kind==='rodillos'||kind==='ruleta';
+ const instant=kind==='rodillos'||kind==='ruleta'||kind==='memoria';
  const win=roundQuote(kind,instant?roll.score:0,roll?.diamond);
  if(a.balance-FEE+win.wc>2147483647)throw Error('Saldo fuera de rango.');
  const tx=post(a,'arcade_round',win.wc-FEE,at,op,{product:kind,fee:FEE,reward:win.wc,prize:win.item});

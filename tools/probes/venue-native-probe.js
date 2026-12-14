@@ -18,59 +18,18 @@ const show=ActionFormData.prototype.show,title=ActionFormData.prototype.title;
 const pos=(x=0,z=0)=>({x:11000.5+x,y:151,z:11000.5+z});
 // Real Bedrock entities, private camera properties and recovery in the empty test arena.
 async function verifyStars(d,p){
- const tracker=createStarTracker(), point={x:-240001,y:68,z:720000};
- const markers=()=>d.getEntities({type:'warland_venue:event_star',location:p.location,maxDistance:32});
- const e={phase:'sealed',id:'star_test',expiresAt:Date.now()+60000,center:point};
- const star=eventStar('meteor',e,Date.now()), inv=p.getComponent('minecraft:inventory').container;
- const before=p.location, item=inv.getItem(8)?.typeId;
- let guest,hidden=false;
- try {
-  guest=spawnSimulatedPlayer({dimension:d,...pos(6,0)},'Star Guest',GameMode.Survival);
-  guest.setDynamicProperty('warland:first_journey_v1','complete');
-  guest.setDynamicProperty('warland:lobby_arrived_v1',true);
-  await wait(35);
-  guest.teleport(pos(6,0),{dimension:d});guest.setGameMode(GameMode.Survival);
-  await wait(5);
-  const both=[p,guest];
-  check('star location initially unloaded',!d.isChunkLoaded(point));
-  tracker.tick(star,both);await wait(3);
-  const first=markers();
-  check('private nearby anchor per viewer',first.length===2 && both.every(x=>tracker.visible(x)));
-  check('private by default',first.length===2 && first.every(a=>a.getProperty('warland_venue:star_view')===0));
-  const axis=(a,k)=>a.getProperty('warland_venue:star_h'+k)*4096+a.getProperty('warland_venue:star_'+k);
-  check('far target precisely recovered',first.length===2 && first.every(a=>axis(a,'x')===point.x && axis(a,'z')===point.z));
-  togglePreference(guest,'beacon');hidden=true;
-  tracker.tick(star,both);await wait(3);
-  check('opt out independent',markers().length===1 && tracker.visible(p) && !tracker.visible(guest));
-  togglePreference(guest,'beacon');hidden=false;
-  guest.setGameMode(GameMode.Spectator);await wait(3);
-  tracker.tick(star,both);
-  check('spectator has no guide',!tracker.visible(guest));
-  guest.setGameMode(GameMode.Survival);await wait(3);
-  p.addTag('warland_lobby_cinematic');tracker.tick(star,both);await wait(2);
-  check('wrong cutscene does not mask other viewer',!tracker.visible(p)&&tracker.visible(guest)&&markers().length===1);
-  p.removeTag('warland_lobby_cinematic');
-  const moving=eventStar('colossus',{phase:'walk',position:pos(5000,200),token:'moving',due:Date.now()+90000},Date.now());
-  tracker.tick(moving,both);await wait(2);
-  const ids=markers().map(x=>x.id);
-  moving.at=pos(5007,200);tracker.tick(moving,both);await wait(3);
-  check('colossus follows without duplicate anchors',ids.length===2 && markers().length===2 &&
-   markers().every(x=>ids.includes(x.id) && axis(x,'x')===Math.round(moving.at.x)));
-  tracker.tick({...moving,at:pos(48,0)},both);await wait(2);
-  check('nearby event remains signposted inside 128',markers().length===2&&tracker.visible(p)&&tracker.visible(guest));
-  tracker.tick({...moving,at:pos(4,0)},both);await wait(2);
-  check('clear on approach',markers().length===0);
-  tracker.tick(star,both);await wait(3);
-  tracker.tick(star,[p]);await wait(2);
-  check('release disconnected viewer',markers().length===1&&!tracker.visible(guest));
-  tracker.tick(eventStar('meteor',e,e.expiresAt),both);await wait(2);
-  check('expire without stale markers',markers().length===0);
-  check('star left destination unloaded',!d.isChunkLoaded(point));
-  check('no travel and no inventory changes',Math.hypot(p.location.x-before.x,p.location.z-before.z)<1 && item===inv.getItem(8)?.typeId);
- } finally {
-  p.removeTag('warland_lobby_cinematic');tracker.tick(undefined,[]);
-  if(guest?.isValid){if(hidden)togglePreference(guest,'beacon');guest.disconnect()}
- }
+ const tracker=createStarTracker(),before=p.location;
+ p.teleport(pos(0,0),{dimension:d,rotation:{x:0,y:0}});
+ await wait(3);
+ const at={...pos(0,9),y:p.getHeadLocation().y};
+ const star={style:4,at};
+ check('body star visible',tracker.tick(star,[p])===1);
+ check('no marker behind',tracker.tick({...star,at:{...at,z:at.z-18}},[p])===0);
+ check('no distant marker',tracker.tick({...star,at:{...at,z:at.z+110}},[p])===0);
+ togglePreference(p,'beacon');
+ try{check('beacon preference',tracker.tick(star,[p])===0)}finally{togglePreference(p,'beacon')}
+ check('no anchor entities',!d.getEntities({type:'warland_venue:event_star',location:p.location,maxDistance:32}).length);
+ p.teleport(before);
 }
 async function verifyVenueScenes(d,p){
  const kinds=['geode_colossus','astral_centipede','coastal_crab','gorilla','golden_owl'];
@@ -135,8 +94,8 @@ async function verifyShower(d){
    await wait(1);
   }
   const heads=shots.filter(s=>s.id==='radiante_cabeza'),tails=shots.filter(s=>s.id==='radiante_cola');
-  check('radiant pair count with stalled frames',heads.length===15&&tails.length===15);
-  check('radiant real timing',heads.map(s=>s.tick).join(',')==='1,2,3,4,6,7,9,21,22,23,24,26,27,29,30');
+  check('radiant pair count with stalled frames',heads.length===75&&tails.length===75);
+  check('radiant real timing',heads.filter((_,i)=>i%5===0).map(s=>s.tick).join(',')==='1,2,3,4,6,7,9,21,22,23,24,26,27,29,30');
   check('radiant paired in air',heads.every((s,i)=>s.tick===tails[i]?.tick&&s.y>scene.center.y+12));
   check('meteor original smoke and sparks',shots.filter(s=>s.id==='estela_humo_v2').length===30&&shots.filter(s=>s.id==='estela_chispas_v2').length===30);
   check('meteor only one visual actor',actor.isValid&&d.getEntities({type:actor.typeId,location:scene.center,maxDistance:150}).length===1);
@@ -176,15 +135,15 @@ async function verifyPreview(d,p){
   world.setDynamicProperty(key,p.name);
   route.push('Administración','Eventos','Lluvia de meteoritos');
   performAction('menu',p);await wait(6);
-  check('admin shower button with icon and menu closes',screens.length===3&&!route.length&&screens[2].some(([s,icon])=>s==='Lluvia de meteoritos'&&icon==='textures/items/warland_meteor_fragment'));
+  check('admin shower button with icon and menu closes',screens.length===4&&!route.length&&screens[3].some(([s,icon])=>s==='Lluvia de meteoritos'&&icon==='textures/items/warland_meteor_fragment'));
   let busy=false;
   try{performAction('lluvia_astral',p)}catch(err){busy=String(err).includes('Ya hay')}
   check('one preview per dimension',busy);
-  await wait(135); // 20 ticks de preparación, 89 hasta la última estrella y 18 de estela.
-  check('preview native particles',shots.length===30&&shots.filter(s=>s.name.endsWith('cabeza')).length===15&&shots.every(s=>s.y>p.location.y+10&&s.dim===d.id));
+  await wait(267); // 20 ticks to prepare, 215 for 54 groups, then the tail.
+  check('preview native particles',shots.length===540&&shots.filter(s=>s.name.endsWith('cabeza')).length===270&&shots.every(s=>s.y>p.location.y+10&&s.dim===d.id));
   check('preview has no meteor actor or damage',!entities.slice(count).includes('warland_meteor:falling_meteor_v2')&&hp()===health);
   performAction('lluvia_astral',p);world.setDynamicProperty(key,undefined);await wait(50);
-  check('revoked operator cancels pending shots',shots.length===30);
+  check('revoked operator cancels pending shots',shots.length===540);
  }finally{
   world.setDynamicProperty(key,old);
   ap.button=button;ap.show=display;Dimension.prototype.spawnParticle=original;
@@ -201,7 +160,10 @@ system.runTimeout(async()=>{
  let error;
  try{
   d.runCommand('tickingarea add circle 11000 151 11000 2 wl_trial true');
-  await wait(30);
+  for(let n=0;n<240;n++){
+   if(d.getBlock(pos(-10,-10))&&d.getBlock(pos(10,20)))break;
+   await wait(3);
+  }
   d.runCommand('fill 10990 150 10990 11010 150 11020 stone');
   d.runCommand('fill 10990 151 10990 11010 160 11020 air');
   p=spawnSimulatedPlayer({dimension:d,...pos()},'Arena Tester',GameMode.Survival);
@@ -258,7 +220,7 @@ system.runTimeout(async()=>{
   p.commandPermissionLevel=CommandPermissionLevel.GameDirectors;
   initial=forms.length;
   p.runCommand('warland:venue');await wait(8);
-  check('operator event menu',forms.length>initial && forms.at(-1)==='Venue · Eventos');
+  check('operator event menu',forms.length>initial && forms.at(-1)==='WL > Activar eventos');
   check('operator status',p.runCommand('warland:venue_estado').successCount>0);
   await wait(6);
   inv.setItem(8,new ItemStack('minecraft:diamond',3));

@@ -22,17 +22,20 @@
         "scale": "1.26",
         "animate": [
           {
-            "reposo": "query.property('warland:maniobra') == 0"
+            "reposo": "(query.property('warland:maniobra') == 0) && !v.wl_moving"
           },
           {
             "morder": "query.property('warland:maniobra') == 1"
           },
           {
-            "carrera": "query.property('warland:maniobra') == 2"
+            "carrera": "v.wl_moving"
           },
           {
             "brote": "query.property('warland:maniobra') == 3"
           }
+        ],
+        "pre_animation": [
+          "v.wl_moving = query.property('warland:maniobra') == 2 || ((query.property('warland:maniobra') == 0) && q.ground_speed > 0.06);"
         ]
       },
       "render_controllers": [

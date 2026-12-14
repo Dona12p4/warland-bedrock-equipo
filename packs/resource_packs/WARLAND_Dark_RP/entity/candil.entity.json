@@ -22,10 +22,10 @@
         "scale": "1.41",
         "animate": [
           {
-            "reposo": "query.property('warland:maniobra') == 0"
+            "reposo": "(query.property('warland:maniobra') == 0) && !v.wl_moving"
           },
           {
-            "caminar": "query.property('warland:maniobra') == 1"
+            "caminar": "v.wl_moving"
           },
           {
             "refugio": "query.property('warland:maniobra') == 2"
@@ -33,6 +33,9 @@
           {
             "esporas": "query.property('warland:maniobra') == 3"
           }
+        ],
+        "pre_animation": [
+          "v.wl_moving = query.property('warland:maniobra') == 1 || ((query.property('warland:maniobra') == 0) && q.ground_speed > 0.06);"
         ]
       },
       "render_controllers": [

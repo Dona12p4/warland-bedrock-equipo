@@ -21,14 +21,17 @@
         "scale": "1.52",
         "animate": [
           {
-            "reposo": "query.property('warland:maniobra') == 0"
+            "reposo": "(query.property('warland:maniobra') == 0) && !v.wl_moving"
           },
           {
             "embestida": "query.property('warland:maniobra') == 1"
           },
           {
-            "reptar": "query.property('warland:maniobra') == 2"
+            "reptar": "v.wl_moving"
           }
+        ],
+        "pre_animation": [
+          "v.wl_moving = query.property('warland:maniobra') == 2 || ((query.property('warland:maniobra') == 0) && q.ground_speed > 0.06);"
         ]
       },
       "render_controllers": [

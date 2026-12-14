@@ -64,15 +64,16 @@ def actions(x,y,w,h,name):
 def skin_button(w,h):
  hit=button(0,0,w,h,9)
  hit['controls'].pop()
- icon=image('help',5,(h-13)//2,13,13,4)
+ icon=image('help',4,(h-16)//2,16,16,4)
+ icon.update(keep_ratio=True)
  icon['bindings']=[bind('#form_button_texture','#texture'),bind('#form_button_texture_file_system','#texture_file_system')]
- t={**label('#form_button_text',22,(h-9)//2,w-25,11),'bindings':[bind('#form_button_text')],'font_scale_factor':.90}
+ t={**label('#form_button_text',23,(h-9)//2,w-26,11),'bindings':[bind('#form_button_text')],'font_scale_factor':.90}
  hit['controls']+=[ctrl('glyph',icon),ctrl('caption',t)]
  return hit
 def panel(children):return dict(type='panel',size=[306,174],layer=3,controls=children)
 def centered(t,x,y,w,h):return {**label(t,x,y,w,h),'text_alignment':'center'}
-book_icons={'Guía':'help','Catálogo':'help','Fundamentos':'quest','Criaturas':'mob_sculk','Mis zonas':'plot','Objetos':'craft','Mundos':'sanctuary','Progreso':'face','Miembros':'team','Equipo':'team','Parcelas':'plot','Invitar':'team','Invitaciones':'team','El Pasado':'sanctuary'}
-book_icons.update({'Inventarios':'face','Administrar OP':'crown','Corazones':'life','Dimensiones':'sanctuary','Poderes de admin':'crown','Globales':'quest','Por descubrir':'mob_sculk','Eliminar equipo':'team','Reiniciar ciclo':'team'})
+book_icons={'Guía':'help','Catálogo':'help','Fundamentos':'quest','Criaturas':'creature','Mis zonas':'plot','Armaduras':'textures/items/coraza_corona','Armas':'textures/items/warland_meteor_astral_spear','Materiales':'textures/items/lingote_brasa','Objetos':'craft','Mundos':'sanctuary','Progreso':'face','Miembros':'team','Equipo':'team','Parcelas':'plot','Invitar':'team','Invitaciones':'team','El Pasado':'sanctuary'}
+book_icons.update({'Inventarios':'face','Administrar OP':'crown','Corazones':'life','Dimensiones':'sanctuary','Poderes de admin':'crown','Globales':'quest','Por descubrir':'help','Eliminar equipo':'team','Reiniciar ciclo':'team'})
 book_icons.update({'Eventos': 'textures/ui/warland_venue/agenda/book', 'Forja astral': 'textures/ui/bitacora/event_smith_preview_npc', 'Deportes': 'textures/items/soccer_ball_classic'})
 book_icons.update({'Línea del tiempo':'textures/items/clock_item','Biomas':'plot','WARLAND':'plot','Umbral':'sanctuary','Cuevas':'sanctuary','Ventajas':'gift','Guardia':'life','Cosecha':'gift','Activar eventos':'quest'})
 def extend(data,base,slots):
@@ -183,7 +184,7 @@ def extend(data,base,slots):
  ordinary[1]['creature']['controls'][0]['preview']['offset']=[10,25]
  data['reference_art']={**box(0,0,306,1),'controls':[back_art(ordinary)]}
  art=[back_art([ctrl('picture',{**emblem,'size':[32,32],'offset':[42,26],'keep_ratio':True})])]
- places={'method':(1,82,35,19),'station':(1,82,35,19),
+ places={'method':(1,82,35,19),'pick':(1,82,35,19),'station':(1,82,35,19),
   'input':(2,40,84,34),'fuel':(3,40,123,34),'alternate':(4,81,127,22),
   'origin':(2,24,88,66)}
  for i in range(9):places['g'+str(i)]=(2+i,18+i%3*27,84+i//3*27,25)

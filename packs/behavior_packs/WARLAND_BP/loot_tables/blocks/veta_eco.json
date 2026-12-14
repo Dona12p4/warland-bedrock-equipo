@@ -9,7 +9,39 @@
           "conditions": [
             {
               "condition": "match_tool",
-              "item": "minecraft:netherite_pickaxe"
+              "item": "warland:pico_brasa"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:geoda_eco",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_eco"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:geoda_eco",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_corona"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
             }
           ]
         }

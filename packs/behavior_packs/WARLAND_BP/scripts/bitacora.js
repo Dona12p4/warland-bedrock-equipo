@@ -26,7 +26,7 @@ export const category=id=>eventCategory.has(id)?eventCategory.get(id):['warcoins
  ['past','umbral'].includes(id)?3:
  ['warland:ambar_ancestral','warland:botas_raiz',...guideMetals.map(([id])=>id)].includes(id)?2:
  ['hog:confetti_gun','warland:peto_del_osario','warland:alarma','plush','warland:espada_espectral_prueba','warland:vision_umbral','warland:brujula_umbral_prueba','warland:claridad_umbral','warland:claridad_umbral_i'].includes(id)?2:1;
-const glyphs=['quest','mob_sculk','craft','sanctuary'];
+const glyphs=['quest','creature','craft','sanctuary'];
 function visibleCards(day,player,pool=entries){
  if(world.getDynamicProperty?.('warland:guide_all')===true)return pool;
  return available(day,undefined,eventDiscoveries(player,world),pool);
@@ -38,6 +38,7 @@ export function guideIndex(){return refs??=buildReferences(entries,category,guid
 const itemGroups=[
  ['armor','Armaduras','coraza_corona'],
  ['weapons','Armas','warland_meteor_astral_spear'],
+ ['picks','Picos','pico_eco'],
  ['materials','Materiales','lingote_brasa'],
  ['umbral','Exploración del Umbral','vision_umbral'],
  ['gear','Accesorios','warland_venue_zephyr_cloak'],
@@ -45,6 +46,7 @@ const itemGroups=[
 ];
 function itemSection(id){
  const part=id.split(':').at(-1);
+ if(id.startsWith('warland:pico_'))return 'picks';
  if(/_(helmet|chestplate|leggings|boots)$|^(capucha|casco|yelmo|diadema|coraza|grebas|botas)_|^peto_del_osario$/.test(part))return 'armor';
  if(['espada_espectral_prueba','astral_spear','horizon_bow','void_scythe','shadow_daggers','telluric_hammer','chitin_staff'].includes(part))return 'weapons';
  if(['vision_umbral','brujula_umbral_prueba','claridad_umbral','claridad_umbral_i'].includes(part))return 'umbral';
@@ -113,7 +115,7 @@ function library(day,page,isAdmin,player){
   const [id,label,,icon]=entry;
   if(unlocked.has(entry))return {text:label,page:root+'/'+category(id)+'/'+id,icon:icon||ART+glyphs[i],guideJump:!!group};
   const lock=id.startsWith('warland_venue:rift_')?'locked-rift':id.startsWith('warland_venue:')||id.startsWith('warland_meteor:')?'locked-beast':'locked';
-  const sprite=icon===ART+'face'?'face':icon?.startsWith(ART+'mob_')?icon.slice(ART.length):i===2?'craft':glyphs[i];
+  const sprite=icon===ART+'face'?'face':icon?.startsWith(ART+'mob_')?icon.slice(ART.length):i===2||i===5?'craft':'help';
   return {text:'???',icon:ART+'locked_'+sprite,page:root+'/'+i+'/'+lock,guideJump:!!group};
  });
  if(item?.startsWith('locked'))return {title:'???',body:item==='locked-rift'?'Consulta esta ficha cuando haya una grieta abierta o se esté repartiendo su botín. Revisa la Agenda.':item==='locked-beast'?'Observa al coloso en acción a menos de 40 bloques con la vista despejada. El Bestiario guardará tu descubrimiento.':'Se revelará al avanzar la línea del tiempo.',detail:true,rows:[{...link('Volver',root+'/'+i,'locked_help'),guideBack:true}]};
@@ -122,13 +124,6 @@ function library(day,page,isAdmin,player){
 }
 // The scrolling panel keeps a single native index for each action.
 export function paginate(data,position=0){
- if(data.guideList&&data.rows.length>9){
-  const size=8,count=Math.ceil((data.rows.length-1)/size),index=Math.min(count-1,Math.max(0,position));
-  const rows=data.rows.slice(index*size,Math.min((index+1)*size,data.rows.length-1));
-  if(index)rows.unshift({text:'Anterior',offset:-1,icon:ART+'back'});
-  if(index+1<count)rows.push({text:'Siguiente',offset:1,icon:ART+'next'});
-  return {...data,body:data.body+'\n'+(index+1)+' / '+count,footer:true,index,rows:[data.rows.at(-1),...rows]};
- }
  if(data.article)data=data.article;
  if(data.guide&&!data.recipe)return {...data,...inlinePage(data),index:0};
  if(data.title.startsWith('WARLAND | ')||data.detail||data.recipe)return {...data,index:0};

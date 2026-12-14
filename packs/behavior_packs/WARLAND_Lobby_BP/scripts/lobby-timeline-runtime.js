@@ -1,4 +1,4 @@
-import {gateOwns} from './lobby-gates.js';
+import {gateOwns,maintainGates} from './lobby-gates.js';
 import {world,system,Player,BlockPermutation,CommandPermissionLevel,CustomCommandStatus} from '@minecraft/server';
 import {ActionFormData} from '@minecraft/server-ui';
 import {timelinePalette,timelineChunks} from './timeline-data.js';
@@ -155,7 +155,13 @@ function step(){
  if(!s.job&&!s.eclipse&&s.day>=29&&world.getAllPlayers().some(p=>p.dimension.id==='minecraft:overworld'&&Math.hypot(p.location.x-1240,p.location.z+1368)<128)){
   s.job={from:s.day,to:s.day,eclipse:true,recolour:true,chunk:0,cursor:0,changed:0,preserved:0,error:''};save();
  }
- const j=s.job;crystalTick(beamDay(),!!j,crystalWasEdited);if(!j||j.error)return;
+  const j=s.job,day=beamDay();
+  // A migration of the same day can take minutes. The terrain pass excludes
+  // the crystal and arches, so do not hold these independent repairs behind it.
+  crystalTick(day,!!j&&!j.recolour,crystalWasEdited);
+  maintainGates(day);
+  if(!j)return;
+  if(j.error)return;
   initPalette();if(j.chunk>=timelineChunks.length){complete();return;}
   if(!beginChunk(j)||system.currentTick<readyAt)return;
   const start=Date.now();let count=0;

@@ -23,7 +23,10 @@ class Forja(unittest.TestCase):
             self.assertTrue((RP/(path+'.png')).is_file())
             drops=read(BP/c['minecraft:loot'])['pools'][0]['entries']
             self.assertEqual({d['name'] for d in drops},{'warland:'+raw})
-            self.assertEqual({d['conditions'][0]['item'] for d in drops},{'minecraft:netherite_pickaxe'})
+            rank=['brasa','eco','corona'].index(ore)
+            self.assertEqual([d['conditions'][0]['item'] for d in drops],['warland:pico_'+m for m in ['raiz','brasa','eco','corona'][rank:]])
+            self.assertNotIn('functions',drops[0])
+            for d in drops[1:]:self.assertEqual(d['functions'],[{'function':'set_count','count':2}])
             for code in [raw,unit]:
                 item=read(BP/'items'/f'{code}.json')['minecraft:item']
                 self.assertEqual(item['description']['identifier'],'warland:'+code)

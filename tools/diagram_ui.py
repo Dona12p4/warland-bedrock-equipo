@@ -4,7 +4,7 @@ def diagrams(data,base,ui):
     # The server sends one action per position, including placeholders. Each
     # factory entry advances a pixel vertically. Cancel that stride by index.
     places={'back':(0,8,4,24,20,4),'out':(1,213,63,60,60,7),
-            'method':(2,151,45,42,42,2),'station':(2,151,45,42,42,2),
+            'method':(2,151,45,42,42,2),'pick':(2,151,45,42,42,2),'station':(2,151,45,42,42,2),
             'origin':(3,45,55,76,76,4),'origin_static':(3,45,55,76,76,4),
             'input':(3,62,36,42,42,5),'fuel':(4,62,108,42,42,5),
             'alternate':(5,155,120,34,34,1)}
