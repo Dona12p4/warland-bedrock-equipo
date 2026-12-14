@@ -22,7 +22,8 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(t.cfg(self.root)['serverVersion'],'1.26.60.6')
     def test_linux_validation_uses_its_own_build_without_upgrading_saved_labs(self):
         default = t.cfg(self.root)
-        with patch.dict(os.environ, {'WARLAND_VALIDATE_LINUX': '1'}):
+        # Isolate the environment without rewriting empty Git values on Windows.
+        with patch.object(os, 'environ', {**os.environ, 'WARLAND_VALIDATE_LINUX': '1'}):
             with patch.object(t, 'server_platform', return_value='linux'):
                 self.assertEqual(t.cfg(self.root)['serverVersion'], '1.26.70.3')
                 self.assertEqual(t.server_distribution(self.root), dict(default['clientValidation']['linux'], platform='linux'))

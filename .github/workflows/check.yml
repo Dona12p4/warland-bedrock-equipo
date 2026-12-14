@@ -16,6 +16,7 @@ jobs:
       - run: python -m pip install -r requirements-test.txt
       - run: python tools/team.py check
       - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.test.mjs
   linux-bedrock:
     needs: check
     runs-on: ubuntu-22.04
@@ -40,6 +41,8 @@ jobs:
           WARLAND_VALIDATE_LINUX: "1"
           GH_TOKEN: ${{ github.token }}
         run: python tools/verify_linux_lab.py
+      - name: Comprobar duración del audio preparado con FFprobe
+        run: python -m unittest discover -s tests -p test_arrival_audio.py -v
       - name: Guardar evidencia sin mundos ni credenciales
         if: always()
         uses: actions/upload-artifact@v4

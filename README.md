@@ -18,6 +18,7 @@ Para comprobar un clon limpio, usa Python 3.10 o posterior y Node.js 22 desde la
 python -m pip install -r requirements-test.txt
 python tools/team.py check
 python -m unittest discover -s tests -v
+node --test "tests/*.test.mjs"
 ```
 
 Los sonidos de Mixkit con restricciones de redistribución se preparan en local. Consulta [la guía de audio](docs/LLEGADA-AUDIO-MIXKIT.md). Cada publicación del [Atlas web](https://dona12p4.github.io/warland-bedrock-equipo/) corresponde a la versión integrada en `main`.
