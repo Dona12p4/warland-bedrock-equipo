@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland_meteor:chitin_boots",
+      "geometry": {
+        "default": "geometry.warland_venue.chitin_boots"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/chitin_armor",
+        "enchanted": "textures/misc/enchanted_actor_glint"
+      },
+      "materials": {
+        "default": "armor",
+        "enchanted": "armor_enchanted"
+      },
+      "animations": {
+        "offset": "animation.armor.boots.offset"
+      },
+      "scripts": {
+        "parent_setup": "v.boot_layer_visible = 0.0;",
+        "animate": [
+          "offset"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.armor"
+      ]
+    }
+  }
+}

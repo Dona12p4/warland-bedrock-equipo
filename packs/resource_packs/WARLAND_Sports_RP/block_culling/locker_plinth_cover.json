@@ -1,0 +1,22 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:block_culling_rules": {
+    "description": {
+      "identifier": "warland:locker_plinth_cover"
+    },
+    "rules": [
+      {
+        "geometry_part": {
+          "bone": "frame"
+        },
+        "direction": "up"
+      },
+      {
+        "geometry_part": {
+          "bone": "lower_front"
+        },
+        "direction": "up"
+      }
+    ]
+  }
+}

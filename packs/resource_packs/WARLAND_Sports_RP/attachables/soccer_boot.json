@@ -1,0 +1,12 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland:soccer_boot",
+      "materials": { "default": "entity_alphatest" },
+      "textures": { "default": "textures/entity/soccer_boot" },
+      "geometry": { "default": "geometry.warland.soccer_boot" },
+      "render_controllers": [ "controller.render.soccer_boot" ]
+    }
+  }
+}

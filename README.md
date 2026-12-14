@@ -1,20 +1,35 @@
-# WARLAND: proyecto compartido Bedrock
+# WARLAND 3 · Bedrock
 
-Esta carpeta es el proyecto que deben abrir ambas personas en Codex. Incluye los paquetes actuales, sus texturas/animaciones y reglas para las dos IA. Las conversaciones personales y credenciales no se comparten.
+**Beta 0.8.104** · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
 
-Repositorio publico por orden del propietario: https://github.com/Dona12p4/warland-bedrock-equipo. Se puede consultar y descargar sin invitacion. **TheDarkness6859** ya tiene permiso de escritura, comprobado el 08/11/2026. Main tiene proteccion remota: comprobacion `check`, una revision y CODEOWNERS; el propietario puede omitirla como administrador.
+La fuente de los 37 módulos está en [packs](packs/). El complemento completo reúne un paquete de comportamiento y uno de recursos. La partida con sus construcciones, inventarios y progreso se guarda por separado. El mundo de pruebas de `world-release.json` tiene su propia fecha de publicación.
 
-**Otra cuenta / otro computador:** leer [Inicio de la otra cuenta](docs/INICIO-OTRA-CUENTA.md). Distingue la conexion de ChatGPT, la autenticacion GitHub y la preparacion local de Linux; no se transfieren sesiones.
+| Para trabajar en | Abre |
+| --- | --- |
+| Mecánicas y lógica | [Comportamientos](packs/behavior_packs/) |
+| Modelos, texturas, sonidos e interfaz | [Recursos](packs/resource_packs/) |
+| Textos de la guía y fichas del Atlas | [Catálogo](catalogo/) |
+| Pruebas y validación | [Pruebas](tests/) y [sondas de Bedrock](tools/probes/) |
+| Preparar el entorno de otro colaborador | [Inicio en otro equipo](docs/INICIO-OTRA-CUENTA.md) |
 
-**Atlas completo:** https://dona12p4.github.io/warland-bedrock-equipo/ — criaturas 3D, clips, objetos, bloques, biomas, sonidos, recetas, comandos, sistemas y todos los archivos de los paquetes. En el PC, abrir **ABRIR-CATALOGO.cmd** para sincronizar y verlo sin servidor local.
+Para comprobar un clon limpio, usa Python 3.10 o posterior y Node.js 22 desde la raíz del proyecto.
+
+```bash
+python -m pip install -r requirements-test.txt
+python tools/team.py check
+python -m unittest discover -s tests -v
+node --test "tests/*.test.mjs"
+```
+
+Los sonidos de Mixkit con restricciones de redistribución se preparan en local. Consulta [la guía de audio](docs/LLEGADA-AUDIO-MIXKIT.md). Cada publicación del [Atlas web](https://dona12p4.github.io/warland-bedrock-equipo/) corresponde a la versión integrada en `main`.
 
 ## Primer uso del companero: Linux y Codex en terminal
 
 El companero trabaja en Linux instalado directamente y tiene arranque dual Windows. Desde la terminal donde ya usa Codex:
 
 ```bash
-git clone https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo
-cd WARLAND-Equipo
+git clone --branch codex/publicacion-0882 https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
+cd WARLAND-Equipo-104
 bash PREPARAR-EQUIPO.sh
 bash ABRIR-CODEX.sh
 ```
@@ -50,24 +65,22 @@ No hay que configurar lenguajes ni copiar mobs a mano. Iniciar sesion en ChatGPT
 
 Al haber un snapshot nuevo del mapa, el laboratorio se respalda y usa la copia nueva. Si solo cambian packs, se preservan su terreno, DB e inventarios. Cada tarea en worktree tiene `.local` independiente; cambiar el puerto en `.local/user.json` para ejecutar dos a la vez.
 
-## Publicar un cambio oficial (propietario)
+## Proponer cambios
 
-1. Ejecutar `python tools/team.py sync` y `python tools/team.py capture-installed "RUTA_DEL_MUNDO_OFICIAL"` con el mundo cerrado; revisar el diff, actualizar ESTADO/DECISIONES y pasar pruebas. La captura se niega si hay cambios del repositorio aun no incorporados a la base instalada. No ejecutar el build 0.4.2 del proyecto historico sobre esta base.
-2. Integrar el codigo revisado a main. Los hooks bloquean pushes accidentales a main: el propietario puede usar `WARLAND_OWNER_PUSH=1` en su entorno tras revisar. Ademas se aplican las reglas remotas de main. GitHub Actions reconstruye y publica el atlas al actualizar main; comprobar que termine la publicacion. Agregar descripciones de mecanicas nuevas en `catalogo/editorial.json`.
-3. Para compartir tambien el progreso/mapa: cerrar Minecraft y BDS; ejecutar `python tools/team.py snapshot "RUTA_DEL_MUNDO_OFICIAL" --label "Mapa actualizado"`. Hace una copia completa verificada, no modifica el original. Rechaza packs distintos de los de este repositorio para no publicar una base incoherente.
-4. Ejecutar `python tools/team.py publish-world ".local/releases/CARPETA_INDICADA"`, revisar y commitear `world-release.json`. La publicacion es publica, como el repositorio. El companero la obtiene en la siguiente actualizacion/prueba.
+1. Sincroniza el repositorio con el árbol limpio antes de editar. Crea una rama de trabajo y conserva la distribución modular de [packs](packs/).
+2. Revisa el diff, actualiza el [estado](docs/ESTADO.md) y las [decisiones](docs/DECISIONES.md), y ejecuta las pruebas.
+3. Envía la rama a GitHub y abre una solicitud de revisión para `main`. La integración, la instalación en una partida y la publicación de una copia del mundo son acciones independientes.
 
-No hay un observador que copie partidas abiertas ni commits sin publicar. Una modificacion no es compartida hasta publicarla. Ninguna herramienta de este kit despliega sobre el mundo oficial. Para llevar una prueba a oficial se prepara una delta de packs con respaldo y revision, conservando DB/inventarios; nunca importar el mapa de pruebas sobre la partida real.
+El complemento se construye desde las fuentes modulares. Evita usar el paquete instalado como sustituto de esas fuentes. Para una entrega, consulta [Paquete completo y paridad](docs/PACK-COMPLETO-Y-PARIDAD.md). Los archivos de trabajo, mundos, respaldos y exportaciones locales quedan fuera de Git.
 
-## Que contiene
+## Otros archivos de referencia
 
-- `packs/`: base editable de 25 BP/RP instalados, con assets. JavaScript y JSON Bedrock.
 - `pack-order/`: activacion y versiones del mundo, en orden.
 - `baseline.json`: inventario y hashes de la base inicial.
 - `world-release.json`: puntero verificado al snapshot publicado, sin guardar DB en Git.
 - `catalogo/`: HTML, visor 3D y descripciones; datos generados desde packs al capturar, sincronizar, comprobar o publicar mundo. Los datos generados no se commitean para evitar conflictos.
 - `tools/build_site.py` y `.github/workflows/pages.yml`: publicacion automatica del atlas desde main. Solo incluye packs, catalogo y documentos de estado; excluye datos locales y credenciales. La cobertura total es de archivos de packs, no de todas las pruebas manuales ni de prototipos no instalados.
-- `docs/`: estado, decisiones y referencia historica; AGENTS.md es compacto para que la IA pueda leerlo completo.
+- `docs/`: estado, decisiones y referencia histórica.
 - `.local/`: mundos, BDS, descargas, respaldo, configuracion personal. Ignorado por Git.
 
 Solo RP recibe identificadores propios dentro del laboratorio para separar la cache visual del mundo oficial. Los UUID BP y sus datos persistentes se conservan. No se registran packs en Shared ni se modifican instalaciones existentes. Las versiones y experimentos de la base se conservan.

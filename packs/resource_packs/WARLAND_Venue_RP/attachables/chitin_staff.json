@@ -1,0 +1,50 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland_meteor:chitin_staff",
+      "geometry": {
+        "default": "geometry.warland_venue.chitin_staff"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/chitin_staff",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "animations": {
+        "held_first": "animation.warland_venue.chitin_staff.held_first",
+        "held_third": "animation.warland_venue.chitin_staff.held_third",
+        "cast_first": "animation.warland_venue.chitin_staff.cast_first",
+        "cast_third": "animation.warland_venue.chitin_staff.cast_third"
+      },
+      "scripts": {
+        "initialize": [
+          "v.gear_equipped_at = (c.owning_entity->q.life_time);"
+        ],
+        "pre_animation": [
+          "t.now = (c.owning_entity->q.life_time); t.start = ((c.owning_entity->v.venue_chitin_staff_cast_at) ?? -9999.0); t.remaining = (c.owning_entity->q.cooldown_time_remaining('warland_venue:chitin_staff_gesture')); t.elapsed = t.start > 0.0 && t.start >= v.gear_equipped_at - 0.06 && t.now - t.start >= 0.0 && t.now - t.start <= 2.85 ? t.now - t.start : (t.remaining > 0.0 && t.now - v.gear_equipped_at + 0.06 >= 2.85 - t.remaining ? 2.85 - t.remaining : -1.0); v.gear_phase = t.elapsed;"
+        ],
+        "animate": [
+          {
+            "held_first": "c.is_first_person"
+          },
+          {
+            "held_third": "!c.is_first_person"
+          },
+          {
+            "cast_first": "c.is_first_person && v.gear_phase >= 0.0"
+          },
+          {
+            "cast_third": "!c.is_first_person && v.gear_phase >= 0.0"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

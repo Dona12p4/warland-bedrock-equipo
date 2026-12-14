@@ -1,3 +1,4 @@
+import { operator } from './operators.js';
 import { world, system, Player, ItemStack, GameMode, CommandPermissionLevel, CustomCommandStatus } from '@minecraft/server';
 import { ActionFormData } from '@minecraft/server-ui';
 import { cashWithdrawalForm } from './cajero-inventory-view.js';
@@ -5,7 +6,6 @@ import { CashLedger, cashAmount, CASH_COIN, CASH_DEPOSIT_SLOTS } from './warland
 import { insuredItem } from './warland3/insurance.js';
 import { bedrockSeasonStore } from './warland3/bedrock-store.js';
 import { updateWarcoinSidebar } from './warcoins-sidebar.js';
-import { ADMIN_NAMES } from './core.js';
 const ATM = 'warland:cajero', VAULT = 'warland:cajero_resguardo', ITEM = 'warland:warcoins_fisicos', SERIAL = 'warland:cash_serial', SESSION = 'warland:cash_session';
 const CONTROL = 'warland:cajero_control', UI_SLOT = 'warland:cash_ui_slot', UI_ENTITY = 'warland:cash_ui_entity', UI_NONCE = 'warland:cash_ui_nonce';
 const sites = [{ x: 1252, y: 71, z: -1369, yaw: 90 }, { x: 1229, y: 71, z: -1369, yaw: -90 }];
@@ -13,7 +13,7 @@ const inventory = (e) => e.getComponent('minecraft:inventory')?.container;
 const serial = (i) => i?.typeId === ITEM ? i.getDynamicProperty(SERIAL) : undefined;
 const readSession = (e) => { const s = e.getDynamicProperty(SESSION); return typeof s === 'string' ? JSON.parse(s) : undefined; };
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-export const canManageCajero = (p) => ADMIN_NAMES.includes(p.name.toLowerCase());
+export const canManageCajero = (p) => operator(p);
 export function createCajeroBank(ctx) {
     const bank = new CashLedger(bedrockSeasonStore, ctx.w3.repo), busy = new Set(), migrationQueue = new Set(), reservations = new Map();
     let recovered = false, placementChecked = false, uiCounter = 0;

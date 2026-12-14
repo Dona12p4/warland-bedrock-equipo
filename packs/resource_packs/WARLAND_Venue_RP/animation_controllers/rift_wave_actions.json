@@ -1,0 +1,91 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.rift_claw": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "strike": "q.property('warland_venue:showing_strike')"
+            }
+          ]
+        },
+        "strike": {
+          "animations": [
+            "strike"
+          ],
+          "transitions": [
+            {
+              "ready": "!(q.property('warland_venue:showing_strike')) && q.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.06
+        }
+      }
+    },
+    "controller.animation.warland_venue.rift_arrow": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "release": "v.attack_time > 0.0"
+            }
+          ]
+        },
+        "release": {
+          "animations": [
+            "release"
+          ],
+          "transitions": [
+            {
+              "ready": "!(v.attack_time > 0.0) && q.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.06
+        }
+      }
+    },
+    "controller.animation.warland_venue.rift_spell": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "cast": "q.property('warland_venue:showing_cast')"
+            },
+            {
+              "strike": "q.property('warland_venue:showing_strike')"
+            }
+          ]
+        },
+        "cast": {
+          "animations": [
+            "cast"
+          ],
+          "transitions": [
+            {
+              "ready": "!(q.property('warland_venue:showing_cast')) && q.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.06
+        },
+        "strike": {
+          "animations": [
+            "strike"
+          ],
+          "transitions": [
+            {
+              "cast": "q.property('warland_venue:showing_cast')"
+            },
+            {
+              "ready": "!(q.property('warland_venue:showing_strike')) && q.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.06
+        }
+      }
+    }
+  }
+}

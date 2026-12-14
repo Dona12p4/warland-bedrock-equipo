@@ -6,27 +6,18 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "Administración"
+        "value": "WARLAND"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "blaze_rod"
+          "default": "warland_bitacora"
         }
       },
       "minecraft:max_stack_size": 1,
-      "minecraft:hand_equipped": false,
+      "minecraft:hand_equipped": true,
       "minecraft:allow_off_hand": false,
-      "minecraft:food": {
-        "nutrition": 0,
-        "saturation_modifier": 0,
-        "can_always_eat": true
-      },
-      "minecraft:use_modifiers": {
-        "use_duration": 1.6,
-        "movement_modifier": 1
-      },
-      "minecraft:use_animation": "eat",
-      "minecraft:interact_button": "Abrir menú"
+      "minecraft:interact_button": "Abrir menú",
+      "warland:menu_use": {}
     }
   }
 }

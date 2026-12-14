@@ -1,0 +1,48 @@
+{
+  "format_version": "1.20.60",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland_meteor:zephyr_cloak",
+      "materials": {
+        "default": "armor",
+        "enchanted": "armor_enchanted"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.zephyr_cloak"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/zephyr_cloak",
+        "enchanted": "textures/misc/enchanted_actor_glint"
+      },
+      "animations": {
+        "reposo": "animation.warland_meteor.zephyr_cloak.reposo",
+        "despliegue": "animation.warland_meteor.zephyr_cloak.despliegue",
+        "repliegue": "animation.warland_meteor.zephyr_cloak.repliegue",
+        "planeo": "animation.warland_meteor.zephyr_cloak.planeo",
+        "aleteo": "animation.warland_meteor.zephyr_cloak.aleteo",
+        "rafaga": "animation.warland_meteor.zephyr_cloak.rafaga",
+        "offset": "animation.armor.chestplate.offset",
+        "movement": "controller.animation.warland_venue.zephyr_cloak"
+      },
+      "scripts": {
+        "parent_setup": "v.chest_layer_visible = 0.0;",
+        "pre_animation": [
+          "v.zephyr_look = math.lerp((v.zephyr_look ?? 0.0), (c.owning_entity->q.head_x_rotation(0)), math.clamp(q.delta_time * 7.0, 0.0, 1.0)); v.zephyr_flap = math.hermite_blend(math.clamp((-v.zephyr_look - 6.0) / 24.0, 0.0, 1.0)); t.age = (c.owning_entity->q.life_time) - ((c.owning_entity->v.zephyr_update) ?? -100.0); t.local = (c.owning_entity->q.cooldown_time_remaining('slot.armor.chest')); v.zephyr_mode = (c.owning_entity->q.is_on_ground) ? 0.0 : t.age < 2.0 ? ((c.owning_entity->v.zephyr_state) ?? 0.0) : (t.local > 1.6 ? 2.0 : (t.local > 0.05 ? 1.0 : 0.0));"
+        ],
+        "animate": [
+          {
+            "offset": "!c.is_first_person"
+          },
+          {
+            "movement": "!c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.armor": "!c.is_first_person"
+        }
+      ]
+    }
+  }
+}

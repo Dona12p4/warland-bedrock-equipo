@@ -5,7 +5,11 @@
       "identifier": "minecraft:player",
       "is_summonable": false,
       "is_spawnable": false,
-      "spawn_category": "creature"
+      "spawn_category": "creature",
+      "properties": {
+        "warland:brasa_heat": { "type": "int", "range": [0, 5], "default": 0, "client_sync": true },
+        "warland:echo_worn": { "type": "bool", "default": false }
+      }
     },
     "components": {
       "minecraft:attack": {
@@ -326,6 +330,7 @@
       }
     },
     "component_groups": {
+      "warland:quiet_set": { "minecraft:vibration_damper": {} },
       "minecraft:add_raid_omen": {
         "minecraft:spell_effects": {
           "add_effects": [
@@ -482,6 +487,14 @@
       }
     },
     "events": {
+      "warland:quiet_on": {
+        "add": { "component_groups": ["warland:quiet_set"] },
+        "set_property": { "warland:echo_worn": true }
+      },
+      "warland:quiet_off": {
+        "remove": { "component_groups": ["warland:quiet_set"] },
+        "set_property": { "warland:echo_worn": false }
+      },
       "minecraft:clear_add_raid_omen": {
         "add": {
           "component_groups": [

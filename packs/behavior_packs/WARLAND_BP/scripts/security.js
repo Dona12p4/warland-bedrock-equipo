@@ -1,3 +1,5 @@
+import {protectedMeal,mealOverGround} from './protected-food.js';
+import {recordSecurity} from './report-journal.js';
 import { isHostileDefenseTarget, defenseUseAllowed } from './hostile-defense.js';
 import { world, system, Player, Direction, EntityDamageCause } from "@minecraft/server";
 import { CONFIG, canAccess, zoneAt } from "./core.js";
@@ -42,7 +44,7 @@ export function registerSecurity(options) {
                     positionKind: "block", item: "minecraft:tnt", target: context.target, evidenceReason: s.reason });
             }
         // Auditoría silenciosa: conservar toda la evidencia para JSONL/Excel sin avisos al chat.
-        console.warn(`[WARLAND_AUDIT] ${JSON.stringify(event)}`);
+        recordSecurity(event);
     }
     function denied(p, context) {
         record(p, { ...context, outcome: "blocked", alert: true });
@@ -73,6 +75,7 @@ export function registerSecurity(options) {
             e.cancel = true;
             return;
         }
+        if (mealOverGround(e)) return;
         const o = offsets[e.blockFace];
         const pos = e.block.location;
         const next = { x: pos.x + o.x, y: pos.y + o.y, z: pos.z + o.z };
@@ -92,7 +95,7 @@ export function registerSecurity(options) {
             return;
         }
         const context = { action: "use_item", dimension: e.source.dimension.id, position: e.source.location, positionKind: "player", item: e.itemStack.typeId };
-        if (!allowed(e.source, context.dimension, e.source.location) && !(options.ready() && defenseUseAllowed(e.itemStack.typeId))) {
+        if (!allowed(e.source, context.dimension, e.source.location) && !(options.ready() && (protectedMeal(e.itemStack) || defenseUseAllowed(e.itemStack.typeId)))) {
             e.cancel = true;
             denied(e.source, { ...context, detail: "Uso cancelado en zona protegida. Coordenadas del jugador, no del impacto." });
         }
@@ -123,7 +126,8 @@ export function registerSecurity(options) {
         }
         if (e.damageSource.cause === EntityDamageCause.blockExplosion || e.damageSource.cause === EntityDamageCause.entityExplosion) {
             const territory = zoneAt(options.teams, target.dimension.id, target.location.x, target.location.z, CONFIG.bufferBlocks);
-            if (!options.ready() || territory) {
+            const hostileHit = target instanceof Player && isHostileDefenseTarget(attacker);
+            if (!options.ready() || (territory && !hostileHit)) {
                 e.cancel = true;
                 record(attacker instanceof Player ? attacker : undefined, { action: "explosion_entity_damage", outcome: "blocked", dimension: target.dimension.id, position: target.location, positionKind: "entity", target: target.typeId, protectedTerritory: territory?.name, detail: "Daño de explosión contra una entidad en zona protegida cancelado. Las coordenadas corresponden a la entidad afectada.", alert: true });
                 return;
@@ -169,11 +173,16 @@ export function registerSecurity(options) {
             positionKind = "affected_block";
         }
         const preCancelled = e.cancel;
-        const blocked = preCancelled || !options.ready() || inspectionFailed || !!territory;
+        // No terrain damage inside a plot. Only hostile explosions can still hurt players.
+        let terrainOnly = false;
+        if (territory && !preCancelled && options.ready() && !inspectionFailed && isHostileDefenseTarget(e.source)) {
+            try { e.setImpactedBlocks([]); terrainOnly = true; } catch { /* cancel below */ }
+        }
+        const blocked = preCancelled || !options.ready() || inspectionFailed || (!!territory && !terrainOnly);
         if (blocked)
             e.cancel = true;
         const suspects = blocked && territory && !actor && positionKind === "explosion_source" ? suspectTracker.find(Date.now(), e.dimension.id, position, sourceType) : [];
-        const detail = territory
+        const detail = terrainOnly ? "Explosión hostil sin daño a la construcción. Se mantiene el combate contra jugadores." : territory
             ? `Explosión completa cancelada para proteger ${territory.name} o su franja de ${CONFIG.bufferBlocks} bloques, en ${protectedPosition.x}, ${protectedPosition.y}, ${protectedPosition.z}. Los posibles sospechosos tienen acciones relacionadas registradas; no son responsables confirmados.`
             : !options.ready() || inspectionFailed
                 ? "Explosión cancelada por precaución: protección aún no preparada o no fue posible revisar los bloques afectados."

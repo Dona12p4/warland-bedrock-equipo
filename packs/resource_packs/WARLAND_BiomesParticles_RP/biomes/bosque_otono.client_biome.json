@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:bosque_otono"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#CC622B"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#B6984A"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#468781"
+      }
+    }
+  }
+}

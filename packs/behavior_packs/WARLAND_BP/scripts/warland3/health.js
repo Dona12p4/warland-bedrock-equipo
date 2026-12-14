@@ -51,7 +51,7 @@ export function registerPlayerHealth(ctx) {
                             const lost = losses.get(id);
                             losses.delete(id);
                             if (lost !== undefined)
-                                ctx.message(p, `§cVida máxima: ${a.maximumHealth / 2} corazones.${lost > 0 ? ' Has perdido ' + lost / 2 + ' corazón.' : ' Has alcanzado el mínimo de medio corazón.'}`);
+                                ctx.message(p, `§cVida máxima: ${a.maximumHealth / 2} corazones.${lost > 0 ? ' Has perdido ' + lost / 2 + ' corazón.' : ' Has alcanzado el mínimo de medio corazón.'}`, 'important');
                             ctx.audit('health_applied', p.name, JSON.stringify({ maximumHealth: a.maximumHealth, actualMaximum: h.effectiveMax, initialSpawn }));
                         }
                         catch (error) {

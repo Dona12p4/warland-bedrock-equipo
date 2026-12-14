@@ -6,7 +6,7 @@ import { world as world2, system as system2 } from "@minecraft/server";
 
 // config/garganta-abierta.json
 var garganta_abierta_default = {
-  name: "Garganta Abierta",
+  name: "Aullador",
   version: "0.7.0",
   identifier: "warland:garganta_abierta_prototype",
   reference: ".codex-attachments/6b88456d-5ec6-4990-a015-b6354cc8ad65/7cea1d1d-4b14-4916-8156-4c9a1d7b2237/42675.png",
@@ -63,7 +63,7 @@ var garganta_abierta_default = {
 
 // prototypes/WARLAND_GargantaAbierta/sounds/echo-clips.json
 var echo_clips_default = {
-  source: "C:\\Users\\USER\\Desktop\\Todo Escritorio\\C\xF3dex\\Formulacion de proyectos\\material\\segundo-corte\\\u{1F534} TERRORIFICOS o BELLOS \u2753 cantos de SIRENA HIPNOTICOS \u{1F480} sonidos de MIEDO suspenso TENSION misterio.mp3",
+  source: "echo-clips",
   sourceSha256: "3037a2b680439fe8e4f491d397b28b9b10110d6f299d87adcdfb65fa32aa119b",
   sourceSeconds: 17.438186,
   selection: "Independent call windows with gaps before subsequent onsets and long release fades; no pitch/time alteration",
@@ -628,7 +628,7 @@ function validPrey(p) {
   }
 }
 function echoVisible(e, p) {
-  if (!validPrey(p) || e.dimension.id !== p.dimension.id || distance(e.location, p.location) > C2.echoRange) return false;
+  if (!validPrey(p) || e.dimension.id !== p.dimension.id || distance(e.location, p.location) > (p.getProperty?.('warland:echo_worn') === true ? 6 : C2.echoRange)) return false;
   try {
     const from = { ...e.location, y: e.location.y + 1.4 }, to = p.getHeadLocation(), delta = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, len = Math.hypot(delta.x, delta.y, delta.z);
     return len < 0.01 || !e.dimension.getBlockFromRay(from, { x: delta.x / len, y: delta.y / len, z: delta.z / len }, { maxDistance: len, includePassableBlocks: false, includeLiquidBlocks: false });

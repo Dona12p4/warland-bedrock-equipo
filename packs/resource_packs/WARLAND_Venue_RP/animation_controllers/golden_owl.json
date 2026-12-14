@@ -1,0 +1,672 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.golden_owl": {
+      "initial_state": "reposo",
+      "states": {
+        "reposo": {
+          "blend_transition": 0.16,
+          "animations": [
+            "reposo"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "despegue": {
+          "blend_transition": 0.16,
+          "animations": [
+            "despegue"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "planeo": {
+          "blend_transition": 0.16,
+          "animations": [
+            "planeo"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "aterrizaje": {
+          "blend_transition": 0.16,
+          "animations": [
+            "aterrizaje"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "vortice": {
+          "blend_transition": 0.16,
+          "animations": [
+            "vortice"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "picado": {
+          "blend_transition": 0.16,
+          "animations": [
+            "picado"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "andanada": {
+          "blend_transition": 0.16,
+          "animations": [
+            "andanada"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "estatua": {
+          "blend_transition": 0,
+          "animations": [
+            "reposo"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "presa": "q.property('warland_venue:owl_pose') == 8"
+            }
+          ]
+        },
+        "presa": {
+          "blend_transition": 0.16,
+          "animations": [
+            "presa"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "reposo": "q.property('warland_venue:owl_pose') == 0"
+            },
+            {
+              "despegue": "q.property('warland_venue:owl_pose') == 1"
+            },
+            {
+              "planeo": "q.property('warland_venue:owl_pose') == 2"
+            },
+            {
+              "aterrizaje": "q.property('warland_venue:owl_pose') == 3"
+            },
+            {
+              "vortice": "q.property('warland_venue:owl_pose') == 4"
+            },
+            {
+              "picado": "q.property('warland_venue:owl_pose') == 5"
+            },
+            {
+              "andanada": "q.property('warland_venue:owl_pose') == 6"
+            },
+            {
+              "estatua": "q.property('warland_venue:owl_pose') == 7"
+            }
+          ]
+        },
+        "duel_rage": {
+          "animations": [
+            "duel_rage"
+          ],
+          "transitions": [
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "despegue": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 1)"
+            },
+            {
+              "planeo": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 2)"
+            },
+            {
+              "aterrizaje": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 3)"
+            },
+            {
+              "vortice": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 4)"
+            },
+            {
+              "picado": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 5)"
+            },
+            {
+              "andanada": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 6)"
+            },
+            {
+              "estatua": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 7)"
+            },
+            {
+              "presa": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 8)"
+            },
+            {
+              "reposo": "v.wl_act != 1 && (q.property('warland_venue:owl_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.16,
+          "on_entry": [
+            "v.duel_start = q.life_time;"
+          ]
+        },
+        "duel_special": {
+          "animations": [
+            "duel_special"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "despegue": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 1)"
+            },
+            {
+              "planeo": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 2)"
+            },
+            {
+              "aterrizaje": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 3)"
+            },
+            {
+              "vortice": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 4)"
+            },
+            {
+              "picado": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 5)"
+            },
+            {
+              "andanada": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 6)"
+            },
+            {
+              "estatua": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 7)"
+            },
+            {
+              "presa": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 8)"
+            },
+            {
+              "reposo": "v.wl_act != 3 && (q.property('warland_venue:owl_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "duel_warn": {
+          "animations": [
+            "duel_warn"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "despegue": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 1)"
+            },
+            {
+              "planeo": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 2)"
+            },
+            {
+              "aterrizaje": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 3)"
+            },
+            {
+              "vortice": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 4)"
+            },
+            {
+              "picado": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 5)"
+            },
+            {
+              "andanada": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 6)"
+            },
+            {
+              "estatua": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 7)"
+            },
+            {
+              "presa": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 8)"
+            },
+            {
+              "reposo": "v.wl_act != 8 && (q.property('warland_venue:owl_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "duel_break": {
+          "animations": [
+            "duel_break"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "despegue": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 1)"
+            },
+            {
+              "planeo": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 2)"
+            },
+            {
+              "aterrizaje": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 3)"
+            },
+            {
+              "vortice": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 4)"
+            },
+            {
+              "picado": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 5)"
+            },
+            {
+              "andanada": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 6)"
+            },
+            {
+              "estatua": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 7)"
+            },
+            {
+              "presa": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 8)"
+            },
+            {
+              "reposo": "v.wl_act != 16 && (q.property('warland_venue:owl_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "duel_tension": {
+          "animations": [
+            "reposo",
+            "duel_tension"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "despegue": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 1)"
+            },
+            {
+              "planeo": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 2)"
+            },
+            {
+              "aterrizaje": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 3)"
+            },
+            {
+              "vortice": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 4)"
+            },
+            {
+              "picado": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 5)"
+            },
+            {
+              "andanada": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 6)"
+            },
+            {
+              "estatua": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 7)"
+            },
+            {
+              "presa": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 8)"
+            },
+            {
+              "reposo": "v.wl_act != 6 && (q.property('warland_venue:owl_pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.05
+        }
+      }
+    }
+  }
+}

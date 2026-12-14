@@ -10,6 +10,14 @@
       ],
       "textures": [
         "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "membrane_*": "query.property('warland:thermal_signal') <= 0"
+        },
+        {
+          "mouth_throat": "query.property('warland:thermal_signal') <= 0"
+        }
       ]
     },
     "controller.render.warland.thermal_veins": {

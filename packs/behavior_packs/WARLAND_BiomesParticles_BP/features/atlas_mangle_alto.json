@@ -1,0 +1,56 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:tree_feature": {
+    "description": {
+      "identifier": "warland:atlas_mangle_alto"
+    },
+    "trunk": {
+      "trunk_height": {
+        "range_min": 8,
+        "range_max": 12
+      },
+      "trunk_block": "minecraft:jungle_log"
+    },
+    "canopy": {
+      "canopy_offset": {
+        "min": -3,
+        "max": 0
+      },
+      "variation_chance": [
+        {
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "numerator": 1,
+          "denominator": 2
+        },
+        {
+          "numerator": 1,
+          "denominator": 1
+        }
+      ],
+      "leaf_block": "minecraft:jungle_leaves"
+    },
+    "may_grow_on": [
+      "minecraft:mud",
+      "minecraft:clay",
+      "minecraft:grass_block",
+      "minecraft:dirt"
+    ],
+    "may_replace": [
+      "minecraft:air",
+      "minecraft:short_grass",
+      "minecraft:jungle_leaves",
+      "minecraft:fern"
+    ],
+    "may_grow_through": [
+      "minecraft:grass_block",
+      "minecraft:dirt"
+    ]
+  }
+}

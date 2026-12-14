@@ -1,0 +1,51 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "warland_venue:beacon_emblem_gorilla",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/beacon_emblem_gorilla"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.5
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "v.icon_radius",
+          "v.icon_radius"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 48,
+          "texture_height": 48,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            48,
+            48
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

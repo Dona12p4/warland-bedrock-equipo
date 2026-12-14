@@ -63,6 +63,17 @@ function post(a, kind, delta, at, operation, extra = {}) {
         a.recentOperations.shift();
     return tx;
 }
+export function marketPurchase(a, product, amount, at, operation, free) {
+    const row = {bread:[4,8],torch:[3,16],trail:[24,1],badge:[16,1]}[product];
+    if (!Array.isArray(row) || amount !== (free ? 0 : row[0])) throw Error('La oferta cambió. Abre el puesto de nuevo.');
+    if (a.balance < amount) throw Error('Warcoins insuficientes.');
+    const unique = product==='trail'||product==='badge';
+    if (unique && a.market?.[product]) throw Error('Ya tienes este cosmético.');
+    const tx = post(a, 'market_purchase', -amount, at, operation, {product, quantity:row[1], lotPrice:amount});
+    a.spentShop += amount;
+    if (unique) a.market={...a.market,[product]:true};
+    return tx;
+}
 export function recordOpening(a, at) {
     if (a.sequence !== 0)
         throw new Error("La cuenta ya está inicializada.");
@@ -105,16 +116,19 @@ export function assignDailyMissions(a, at, definitions) {
             delete a.explored[old];
     }
 }
+export function activeMission(day) {
+    return ['easy', 'medium', 'hard'].find(t => day?.[t] && !day[t].paid);
+}
 export function advanceMission(a, at, tier, missionId, amount) {
     integer(amount, "Progreso");
     const mission = a.days[localDay(at)]?.[tier];
-    if (!mission || mission.id !== missionId || mission.paid)
+    if (!mission || mission.id !== missionId || activeMission(a.days[localDay(at)]) !== tier)
         return;
     mission.progress = Math.min(mission.target, mission.progress + amount);
 }
 export function claimMission(a, at, tier) {
     const day = localDay(at), mission = a.days[day]?.[tier];
-    if (!mission || mission.progress < mission.target)
+    if (!mission || mission.progress < mission.target || (!mission.paid && activeMission(a.days[day]) !== tier))
         throw new Error("Misión incompleta.");
     if (mission.paid)
         throw new Error("La misión de hoy ya fue cobrada.");
@@ -128,6 +142,7 @@ export function rewardCompletedMissions(a, at) {
     const rewards = [];
     for (const tier of ['easy', 'medium', 'hard']) {
         const mission = a.days[localDay(at)]?.[tier];
+        if (mission && !mission.paid && mission.progress < mission.target) break;
         if (mission && !mission.paid && mission.progress >= mission.target)
             rewards.push({ tier, transaction: claimMission(a, at, tier) });
     }
@@ -174,6 +189,49 @@ export function economyIndicators(accounts) {
         teams[a.teamId ?? "unassigned"] = (teams[a.teamId ?? "unassigned"] ?? 0) + a.balance;
     return { playerCount: players.length, circulating: players.reduce((n, a) => n + a.balance, 0), opening: players.reduce((n, a) => n + a.openingBalance, 0),
         generatedTime: players.reduce((n, a) => n + a.generatedTime, 0), generatedMissions: players.reduce((n, a) => n + a.generatedMissions, 0), spentShop: players.reduce((n, a) => n + a.spentShop, 0), teams };
+}
+
+// Paid rounds and lifetime goals share the same journal as shop and daily rewards.
+// A pending item belongs to this account until inventory delivery succeeds.
+export const FEE=2;
+export function roundQuote(kind,score,diamond,bonus=true){
+ if(kind==='rodillos')return {wc:score===12?10:score===3?3:0,item:score===12&&diamond?'totem_of_undying':null};
+ if(kind==='ruleta')return {wc:score===12?16:score===2?4:0};
+ if(!['memoria','reflejos'].includes(kind))throw Error('Máquina no disponible.');
+ const perfect=score===(kind==='memoria'?8:6);
+ return {wc:perfect?(bonus?4:2):0,item:perfect&&bonus?'golden_apple':null};
+}
+export function buyRound(a,kind,at,op,roll){
+ if(a.eclipseItem)throw Error('Recoge tu premio antes de jugar.');
+ if(a.balance<FEE)throw Error('Necesitas 2 WC.');
+ const instant=kind==='rodillos'||kind==='ruleta';
+ const win=roundQuote(kind,instant?roll.score:0,roll?.diamond);
+ if(a.balance-FEE+win.wc>2147483647)throw Error('Saldo fuera de rango.');
+ const tx=post(a,'arcade_round',win.wc-FEE,at,op,{product:kind,fee:FEE,reward:win.wc,prize:win.item});
+ if(win.item)a.eclipseItem={item:win.item,op};
+ a.eclipseActive=instant?undefined:{kind,op};
+ return tx;
+}
+export function skillResult(a,kind,score,at,op){
+ if(a.eclipseActive?.op!==op||a.eclipseActive.kind!==kind)throw Error('Turno ya cerrado.');
+ const today=localDay(at),win=roundQuote(kind,score,false,!a.bonusDays?.[kind]||a.bonusDays[kind]<today);
+ if(a.balance+win.wc>2147483647)throw Error('Saldo fuera de rango.');
+ const tx=post(a,'arcade_result',win.wc,at,'win:'+op,{product:kind,reward:win.wc,prize:win.item});
+ if(win.item){
+  a.bonusDays={...a.bonusDays,[kind]:today};
+  a.eclipseItem={item:win.item,op};
+ }
+ delete a.eclipseActive;
+ return tx;
+}
+export function completeGoal(a,key,amount,at){
+ if(a.goals?.[key])throw Error('Recompensa ya cobrada.');
+ integer(amount,'Premio',1);
+ if(a.balance+amount>2147483647)throw Error('Saldo fuera de rango.');
+ const tx=post(a,'mission',amount,at,'global:'+key,{reference:'global:'+key});
+ a.goals={...a.goals,[key]:true};
+ a.generatedMissions+=amount;
+ return tx;
 }
 //# sourceMappingURL=domain.js.map
 export function postCash(a,delta,at,operation,reference){

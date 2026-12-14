@@ -3,7 +3,10 @@ import {WEAPONS,UNARMED,chargeAt,chargedDamage,nativeBase} from './java-combat-r
 import {createCombatVisuals} from './java-combat-visuals.js';
 // Keep the engine's mitigation, durability, drops, sounds, hurt immunity and
 // protection events. Never heal damage back or apply a duplicate primary hit.
-export function registerJavaCombat({ready=()=>true,sameTeam=()=>false,canAttack=()=>true}={}){
+let secondary=()=>false;
+export function setVenueSecondary(check){secondary=check;}
+export function registerJavaCombat({onHit=()=>{},ready=()=>true,sameTeam=()=>false,canAttack=()=>true}={}){
+ let lastHit;
  const state=new Map(),hits=new Map(),sweeping=new Set();
  const visuals=createCombatVisuals();
  const visualErrors=new Set();
@@ -26,7 +29,7 @@ export function registerJavaCombat({ready=()=>true,sameTeam=()=>false,canAttack=
  function supported(item){return !item||!!WEAPONS[item.typeId]||(item.typeId.startsWith('minecraft:')&&!item.typeId.endsWith('_spear'));}
  function visible(p,e){const a=p.getHeadLocation(),b=e.getHeadLocation(),dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,len=Math.hypot(dx,dy,dz);return len<.01||!p.dimension.getBlockFromRay(a,{x:dx/len,y:dy/len,z:dz/len},{maxDistance:len,includePassableBlocks:false,includeLiquidBlocks:false});}
  world.beforeEvents.entityHurt.subscribe(e=>{
-  const p=e.damageSource.damagingEntity;if(!ready()||e.cancel||e.damage<=0||e.damageSource.cause!=='entityAttack'||p?.typeId!=='minecraft:player'||sweeping.has(p.id))return;
+  const p=e.damageSource.damagingEntity;if(!ready()||e.cancel||e.damage<=0||e.damageSource.cause!=='entityAttack'||p?.typeId!=='minecraft:player'||sweeping.has(p.id)||secondary(p,e.hurtEntity))return;
   if([GameMode.Creative,GameMode.Spectator].includes(p.getGameMode()))return;
   const {s,item,weapon}=snapshot(p);if(!supported(item))return;
   const charge=chargeAt(system.currentTick-lastAttack(s),weapon.speed),velocity=p.getVelocity();
@@ -38,12 +41,15 @@ export function registerJavaCombat({ready=()=>true,sameTeam=()=>false,canAttack=
   const baseline=Math.max(.001,Math.max(0,native)*(falling?1.5:1)+enchantment(p,item,e.hurtEntity,false));
   // This event is AFTER native armor/resistance. Scale its result, never
   // replace it with unmitigated Java damage (which would bypass armor).
-  e.damage=Math.max(0,e.damage*(raw/baseline));
+  // Retain native spear velocity, enchantments and skills on Venue weapons.
+  e.damage=Math.max(0,e.damage*(weapon.venue?chargedDamage(1,0,charge,false):raw/baseline));
   hits.set(p.id+':'+e.hurtEntity.id,{tick:system.currentTick,charge,critical,tool:weapon.tool,sprint:p.isSprinting,onGround:p.isOnGround,walking:Math.hypot(velocity.x,velocity.z)<.16});
  });
  world.afterEvents.entityHurt.subscribe(e=>{
   const p=e.damageSource.damagingEntity;if(!p||sweeping.has(p.id)||e.damageSource.cause!=='entityAttack'||e.damage<=0)return;
   const key=p.id+':'+e.hurtEntity.id,hit=hits.get(key);hits.delete(key);if(!hit||hit.tick!==system.currentTick)return;
+  lastHit={key,hit};
+  onHit(p,e.hurtEntity,hit);
   if(hit.charge<=.9||hit.critical||hit.sprint||!hit.onGround||!hit.walking||hit.tool!=='sword')return;
   const primary=e.hurtEntity,dim=p.dimension,origin=primary.location,view=p.getViewDirection();
   try{dim.spawnParticle('warland:java_sweep',{x:p.location.x+view.x*1.5,y:p.location.y+.8,z:p.location.z+view.z*1.5});}catch{}
@@ -76,5 +82,11 @@ export function registerJavaCombat({ready=()=>true,sameTeam=()=>false,canAttack=
  // and the global death animation, which always has priority.
  system.runInterval(()=>{for(const p of world.getAllPlayers())try{visuals.update(p,snapshot(p),ready());}catch(error){if(!visualErrors.has(p.id)){visualErrors.add(p.id);console.warn('[WARLAND_COMBAT_VISUAL_ERROR] '+String(error));}}for(const [k,h]of hits)if(system.currentTick-h.tick>2)hits.delete(k);},2);
  world.afterEvents.playerLeave.subscribe(({playerId})=>{state.delete(playerId);visuals.forget(playerId);visualErrors.delete(playerId);for(const key of hits.keys())if(key.startsWith(playerId+':'))hits.delete(key);});
- return {state};
+ return {state,describe(p,t){
+  if(sweeping.has(p.id))return {sweep:true};
+  if(lastHit?.key===p.id+':'+t.id&&lastHit.hit.tick===system.currentTick){
+   const info=lastHit.hit;lastHit=undefined;return info;
+  }
+  return null;
+ }};
 }

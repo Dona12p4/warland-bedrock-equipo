@@ -1,0 +1,1 @@
+scriptevent warland:stadium south

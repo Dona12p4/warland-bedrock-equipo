@@ -3,7 +3,7 @@ for (const name of ['shadow_boss', 'thermal_creeper', 'palpador', 'rastreador', 
     monsters.add('warland:' + name + '_prototype');
 for(const n of ['ender','ghost','magma','mummy','sculk','skeleton'])monsters.add('warland:'+n+'_creeper');
 export function isHostileDefenseTarget(e) {
-    if (!monsters.has(e.typeId))
+    if (!e || !monsters.has(e.typeId))
         return false;
     try {
         if (e.getComponent('minecraft:tameable')?.isTamed)

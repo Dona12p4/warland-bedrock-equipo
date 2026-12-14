@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "WARLAND Â· Garganta Abierta",
-    "description": "Ecolocalizacion, alarma, mordida y embestida Â· x16",
+    "name": "WARLAND · Garganta Abierta",
+    "description": "Ecolocalizacion, alarma, mordida y embestida · x16",
     "uuid": "f6fec55d-89eb-404f-8973-f30919e7eace",
     "version": [
       0,
       7,
-      3
+      5
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         7,
-        3
+        5
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         7,
-        3
+        5
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         0,
         7,
-        2
+        4
       ]
     },
     {

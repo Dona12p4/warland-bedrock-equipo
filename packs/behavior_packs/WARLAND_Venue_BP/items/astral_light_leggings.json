@@ -1,0 +1,53 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:astral_light_leggings",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.leggings"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "warland_meteor_astral_light_leggings"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:astral_light_leggings.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 555
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_legs",
+        "value": 15
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "warland_meteor:astral_light_leggings"
+            ],
+            "repair_amount": "context.other->query.remaining_durability"
+          },
+          {
+            "items": [
+              "warland_meteor:astral_repair_core"
+            ],
+            "repair_amount": "query.max_durability"
+          }
+        ]
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 8
+      },
+      "minecraft:fire_resistant": {
+        "value": true
+      }
+    }
+  }
+}

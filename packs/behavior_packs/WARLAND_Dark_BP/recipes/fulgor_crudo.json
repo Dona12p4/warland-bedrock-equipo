@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:compactar_fulgor_crudo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "##",
+      "##"
+    ],
+    "key": {
+      "#": {
+        "item": "warland:fulgor_crudo"
+      }
+    },
+    "unlock": [
+      {
+        "item": "warland:fulgor_crudo"
+      }
+    ],
+    "result": {
+      "item": "warland:umbral_fulgurita",
+      "count": 1
+    }
+  }
+}

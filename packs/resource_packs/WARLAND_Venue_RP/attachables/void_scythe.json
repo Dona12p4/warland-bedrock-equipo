@@ -1,0 +1,52 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland_meteor:void_scythe",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/items/warland_meteor_void_scythe",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.void_scythe_tool"
+      },
+      "animations": {
+        "held_first": "animation.warland_venue.scythe.held_first_person",
+        "held_third": "animation.warland_venue.scythe.held_third_person",
+        "attack_first": "animation.warland_venue.scythe.attack_first_person",
+        "attack_third": "animation.warland_venue.scythe.attack_third_person"
+      },
+      "scripts": {
+        "initialize": [
+          "v.venue_scythe_phase = 0.0;",
+          "v.venue_scythe_previous = 0.0;"
+        ],
+        "pre_animation": [
+          "t.venue_scythe_equipped = c.owning_entity->q.is_item_name_any('slot.weapon.mainhand', 'warland_meteor:void_scythe'); t.venue_scythe_raw = t.venue_scythe_equipped ? math.clamp(c.owning_entity->v.attack_time, 0.0, 1.0) : 0.0; t.venue_scythe_start = v.venue_scythe_previous <= 0.0 || v.venue_scythe_previous - t.venue_scythe_raw > 0.5; v.venue_scythe_phase = t.venue_scythe_raw <= 0.0 ? 0.0 : (t.venue_scythe_start ? t.venue_scythe_raw : math.min(1.0, v.venue_scythe_phase + math.max(0.0, q.delta_time) / 0.7)); v.venue_scythe_previous = t.venue_scythe_raw;",
+          "t.venue_tp_p = context.is_first_person ? 0.0 : math.clamp(c.owning_entity->v.attack_time, 0.0, 1.0); t.venue_tp_active = t.venue_tp_p > 0.0 && t.venue_tp_p < 1.0; t.venue_tp_s = math.sin((1.0 - math.pow(1.0 - t.venue_tp_p, 4.0)) * 180.0); t.venue_tp_a = -18.0 - 30.0 * (1.2 * t.venue_tp_s + math.sin(t.venue_tp_p * 180.0)); t.venue_tp_b = 90.0 * t.venue_tp_s - 30.0; t.venue_tp_ca = math.cos(t.venue_tp_a); t.venue_tp_sa = math.sin(t.venue_tp_a); t.venue_tp_cb = math.cos(t.venue_tp_b); t.venue_tp_sb = math.sin(t.venue_tp_b); t.venue_tp_cc = math.cos(-107.0); t.venue_tp_sc = math.sin(-107.0); t.venue_tp_m21 = t.venue_tp_sa * t.venue_tp_cc + t.venue_tp_ca * t.venue_tp_cb * t.venue_tp_sc; t.venue_tp_m22 = -t.venue_tp_sa * t.venue_tp_sc + t.venue_tp_ca * t.venue_tp_cb * t.venue_tp_cc; v.venue_tp_rx = t.venue_tp_active ? math.atan2(t.venue_tp_m21, t.venue_tp_m22) + 125.0 : 0.0; v.venue_tp_ry = t.venue_tp_active ? math.asin(math.clamp(t.venue_tp_ca * t.venue_tp_sb, -1.0, 1.0)) : 0.0; v.venue_tp_rz = t.venue_tp_active ? math.atan2(t.venue_tp_sa * t.venue_tp_sb, t.venue_tp_cb) : 0.0; v.venue_tp_px = t.venue_tp_active ? -t.venue_tp_sb * (t.venue_tp_sc * 2.46 - t.venue_tp_cc * 1.33) : 0.0; v.venue_tp_py = t.venue_tp_active ? math.cos(-125.0) * 2.46 + math.sin(-125.0) * 1.33 - ((t.venue_tp_ca * t.venue_tp_cc - t.venue_tp_sa * t.venue_tp_cb * t.venue_tp_sc) * 2.46 + (t.venue_tp_ca * t.venue_tp_sc + t.venue_tp_sa * t.venue_tp_cb * t.venue_tp_cc) * 1.33) : 0.0; v.venue_tp_pz = t.venue_tp_active ? math.sin(-125.0) * 2.46 - math.cos(-125.0) * 1.33 - (t.venue_tp_m21 * 2.46 - t.venue_tp_m22 * 1.33) : 0.0;"
+        ],
+        "animate": [
+          {
+            "held_first": "context.is_first_person"
+          },
+          {
+            "held_third": "!context.is_first_person"
+          },
+          {
+            "attack_first": "context.is_first_person"
+          },
+          {
+            "attack_third": "!context.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ]
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland_venue.geode_colossus": {
+      "geometry": "Geometry.default",
+      "textures": [
+        "Array.wl_skins[v.wl_skin]"
+      ],
+      "materials": [
+        {
+          "*": "Material.default"
+        },
+        {
+          "crystal_*": "v.wl_raw > 0 ? Material.charged : (q.property('warland_venue:pose') == 7 && q.life_time - v.mortar_start < 1.52 ? Material.charged : Material.default)"
+        }
+      ],
+      "overlay_color": {
+        "r": "v.wl_act == 16 ? 0.27 : (v.wl_hot ? 1 : 0.54)",
+        "g": "v.wl_act == 16 ? 1 : (v.wl_hot ? 0.38 : 1)",
+        "b": "v.wl_act == 16 ? 0.45 : (v.wl_hot ? 0.11 : 0.92)",
+        "a": "v.wl_blink > 0 ? v.wl_blink : this"
+      },
+      "is_hurt_color": {
+        "r": "v.wl_raw > 0 ? 1.0 : this",
+        "g": "v.wl_raw > 0 ? 0.310 : this",
+        "b": "v.wl_raw > 0 ? 0.166 : this",
+        "a": "v.wl_raw > 0 ? 0.46 : this"
+      },
+      "arrays": {
+        "textures": {
+          "Array.wl_skins": [
+            "Texture.default",
+            "Texture.frenzy",
+            "Texture.wear1",
+            "Texture.wear1_frenzy",
+            "Texture.wear2",
+            "Texture.wear2_frenzy",
+            "Texture.rare",
+            "Texture.rare_frenzy",
+            "Texture.rare_wear1",
+            "Texture.rare_wear1_frenzy",
+            "Texture.rare_wear2",
+            "Texture.rare_wear2_frenzy"
+          ]
+        }
+      },
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "crystal_03": "v.wl_wear < 2"
+        },
+        {
+          "crystal_07": "v.wl_wear < 2"
+        }
+      ]
+    }
+  }
+}

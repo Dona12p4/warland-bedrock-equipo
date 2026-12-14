@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Warland Sports RP",
+    "description": "Modelos y texturas de Ultimate Frisbee y Futbol",
+    "uuid": "c833d53e-240b-4f7d-bfcd-c4c8524705eb",
+    "version": [
+      1,
+      10,
+      50
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4d371456-f6d2-483a-a2a6-8f7274be41d0",
+      "version": [
+        1,
+        10,
+        50
+      ]
+    }
+  ]
+}

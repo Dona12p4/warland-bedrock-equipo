@@ -12,13 +12,13 @@ function registerApagavelasSafety(teams, ready) {
     const attacker = event.damageSource.damagingEntity;
     if (attacker?.typeId !== type) return;
     try {
-      if (!ready() || protectedEntity(attacker) || protectedEntity(event.hurtEntity)) event.cancel = true;
+      if (!ready() || (event.hurtEntity.typeId !== "minecraft:player" && (protectedEntity(attacker) || protectedEntity(event.hurtEntity)))) event.cancel = true;
     } catch {
       event.cancel = true;
     }
   });
   world.afterEvents.worldLoad.subscribe(() => {
-    const objective = world.scoreboard.getObjective("wl_apaga_safe") ?? world.scoreboard.addObjective("wl_apaga_safe", "Apagavelas protection");
+    const objective = world.scoreboard.getObjective("wl_apaga_safe") ?? world.scoreboard.addObjective("wl_apaga_safe", "Protección del Espectro");
     objective.setScore("ready", -1);
     system.runInterval(() => objective.setScore("ready", ready() ? system.currentTick : -1), 1);
   });

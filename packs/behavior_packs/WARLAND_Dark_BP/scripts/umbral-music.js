@@ -1,9 +1,11 @@
 import {world,system} from '@minecraft/server';
 import {musicConfig as cfg} from './umbral-music-config.js';
 import {createUmbralMusicController} from './umbral-music-controller.js';
-export const umbralMusic=createUmbralMusicController(cfg);
+let arriving=()=>false;
+export function setUmbralMusicLoading(check){arriving=check;}
+export const umbralMusic=createUmbralMusicController(cfg,()=>system.currentTick,p=>arriving(p));
 function update(p,restart=false){try{umbralMusic.update(p,restart);}catch(e){console.warn('[UMBRAL] Música: '+String(e));}}
-world.afterEvents.playerDimensionChange.subscribe(({player})=>system.run(()=>update(player)));
+world.afterEvents.playerDimensionChange.subscribe(({player})=>system.run(()=>update(player,true)));
 world.afterEvents.playerSpawn.subscribe(({player})=>system.run(()=>update(player,true)));
 world.afterEvents.playerLeave.subscribe(({playerId})=>umbralMusic.forget(playerId));
 world.afterEvents.entityDie.subscribe(({deadEntity:p})=>{try{if(p.typeId==='minecraft:player')umbralMusic.stop(p);}catch{}});

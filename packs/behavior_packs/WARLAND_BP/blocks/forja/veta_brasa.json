@@ -1,0 +1,37 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:veta_brasa"
+    },
+    "components": {
+      "minecraft:display_name": "Veta de Brasa",
+      "minecraft:geometry": "geometry.warland.cueva_brasa",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_veta_brasa",
+          "render_method": "opaque",
+          "face_dimming": true,
+          "ambient_occlusion": true
+        },
+        "gema": {
+          "texture": "wl_gruta_brasa_luz",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:light_dampening": 15,
+      "minecraft:light_emission": 6,
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 4
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 6
+      },
+      "minecraft:loot": "loot_tables/blocks/veta_brasa.json",
+      "tag:minecraft:is_pickaxe_item_destructible": {},
+      "tag:minecraft:stone_tier_destructible": {}
+    }
+  }
+}

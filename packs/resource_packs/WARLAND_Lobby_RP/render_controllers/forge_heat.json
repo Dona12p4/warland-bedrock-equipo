@@ -1,0 +1,29 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.warland.brasa": {
+      "arrays": {
+        "textures": {
+          "Array.wl_heat": [
+            "Texture.default",
+            "Texture.heat1",
+            "Texture.heat2",
+            "Texture.heat3",
+            "Texture.heat4",
+            "Texture.heat5"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "query.is_enchanted ? Material.enchanted : Material.default"
+        }
+      ],
+      "textures": [
+        "Array.wl_heat[v.wl_heat]",
+        "Texture.enchanted"
+      ]
+    }
+  }
+}

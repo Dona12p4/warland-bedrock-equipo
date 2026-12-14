@@ -75,5 +75,53 @@
   },
   "warland:umbral_glow_vine": {
     "sound": "grass"
+  },
+  "warland:nacar_esquisto": {
+    "sound": "stone"
+  },
+  "warland:nacar_pizarra": {
+    "sound": "stone"
+  },
+  "warland:nacar_laja": {
+    "sound": "stone"
+  },
+  "warland:nacar_manto": {
+    "sound": "stone"
+  },
+  "warland:nacar_cuarzo": {
+    "sound": "stone"
+  },
+  "warland:nacar_aguja": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:nacar_pendulo": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:nacar_drusa": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:nacar_nido": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:umbral_fulgurita": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:umbral_resina": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:umbral_basalto_azul": {
+    "sound": "stone"
+  },
+  "warland:umbral_lutita": {
+    "sound": "stone"
+  },
+  "warland:umbral_abanico": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:umbral_lagrima": {
+    "sound": "amethyst_cluster"
+  },
+  "warland:umbral_sombrilla": {
+    "sound": "amethyst_cluster"
   }
 }

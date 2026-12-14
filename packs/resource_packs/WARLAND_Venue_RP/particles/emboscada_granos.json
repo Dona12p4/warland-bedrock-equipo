@@ -1,0 +1,76 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "warland_venue:emboscada_granos",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/coast_grit"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 146
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.65,
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": "1.03 + 0.48*v.particle_random_3"
+      },
+      "minecraft:particle_initial_speed": [
+        "math.random(-3.4,3.4)",
+        "math.random(7.2,13)",
+        "math.random(-3.4,3.4)"
+      ],
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -17,
+          0
+        ],
+        "linear_drag_coefficient": 0
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.065 + 0.065*v.particle_random_2",
+          "0.065 + 0.065*v.particle_random_2"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.particle_random_1 < 0.2 ? 0.678431 : (v.particle_random_1 < 0.4 ? 0.780392 : (v.particle_random_1 < 0.6 ? 0.882353 : (v.particle_random_1 < 0.8 ? 0.960784 : (0.976471))))",
+          "v.particle_random_1 < 0.2 ? 0.333333 : (v.particle_random_1 < 0.4 ? 0.470588 : (v.particle_random_1 < 0.6 ? 0.603922 : (v.particle_random_1 < 0.8 ? 0.74902 : (0.854902))))",
+          "v.particle_random_1 < 0.2 ? 0.188235 : (v.particle_random_1 < 0.4 ? 0.235294 : (v.particle_random_1 < 0.6 ? 0.321569 : (v.particle_random_1 < 0.8 ? 0.443137 : (0.603922))))",
+          "1 * math.clamp((1-(v.particle_age/v.particle_lifetime))*3,0,1)"
+        ]
+      },
+      "minecraft:particle_initial_spin": {
+        "rotation": "math.random(-25,25)",
+        "rotation_rate": "math.random(-190,190)"
+      },
+      "minecraft:particle_appearance_lighting": {}
+    }
+  }
+}

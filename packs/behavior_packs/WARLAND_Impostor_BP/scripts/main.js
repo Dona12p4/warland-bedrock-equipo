@@ -59,7 +59,7 @@ system.runInterval(() => {
 system.afterEvents.scriptEventReceive.subscribe(event => {
   if (event.id !== 'warland:impostor') return;
   const caller = event.sourceEntity;
-  if (!caller || caller.typeId !== 'minecraft:player' || !ADMINS.has(caller.name.toLowerCase())) return;
+  if (!caller || caller.typeId !== 'minecraft:player' || (!ADMINS.has(caller.name.toLowerCase()) && typeof world.getDynamicProperty('warland:operator_'+caller.id)!=='string')) return;
   const name = event.message.trim();
   const source = findPlayer(connectedPlayers(), name);
   if (!source) { caller.sendMessage('Ese jugador no está conectado o está en espectador.'); return; }

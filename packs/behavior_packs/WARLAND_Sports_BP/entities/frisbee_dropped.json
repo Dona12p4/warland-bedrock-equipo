@@ -1,0 +1,114 @@
+{
+  "format_version": "1.20.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:frisbee_dropped",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:inventory": {
+        "inventory_size": 1,
+        "container_type": "inventory",
+        "private": true,
+        "restrict_to_owner": true,
+        "can_be_siphoned_from": false
+      },
+      "minecraft:collision_box": {
+        "width": 0.45,
+        "height": 0.12
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": false
+        }
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "interact_text": "Recoger frisbee",
+            "on_interact": {
+              "filters": {
+                "all": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  }
+                ]
+              },
+              "event": "warland:pickup",
+              "target": "self"
+            }
+          }
+        ]
+      },
+      "minecraft:variant": {
+        "value": 0
+      }
+    },
+    "events": {
+      "warland:set_blue": {
+        "add": {
+          "component_groups": [
+            "warland:variant_blue"
+          ]
+        }
+      },
+      "warland:set_red": {
+        "add": {
+          "component_groups": [
+            "warland:variant_red"
+          ]
+        }
+      },
+      "warland:set_white": {
+        "add": {
+          "component_groups": [
+            "warland:variant_white"
+          ]
+        }
+      },
+      "warland:set_gold": {
+        "add": {
+          "component_groups": [
+            "warland:variant_gold"
+          ]
+        }
+      },
+      "warland:pickup": {}
+    },
+    "component_groups": {
+      "warland:variant_blue": {
+        "minecraft:variant": {
+          "value": 0
+        }
+      },
+      "warland:variant_red": {
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "warland:variant_white": {
+        "minecraft:variant": {
+          "value": 2
+        }
+      },
+      "warland:variant_gold": {
+        "minecraft:variant": {
+          "value": 3
+        }
+      }
+    }
+  }
+}

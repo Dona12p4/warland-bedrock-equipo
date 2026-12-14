@@ -1,0 +1,128 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:goal_area_block",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "warland:mark": [
+          "plain",
+          "se",
+          "sw",
+          "ne",
+          "nw",
+          "ns",
+          "ew"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_pitch",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "warland_goal_area",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:mark') == 'se'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_goal_area_se",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'sw'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_goal_area_sw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'ne'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_goal_area_ne",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'nw'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_goal_area_nw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'ns'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_goal_area_ns",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'ew'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_goal_area_ew",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

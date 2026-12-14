@@ -1,0 +1,27 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland_venue.ancient_crystal": {
+      "loop": true,
+      "bones": {
+        "gem": {
+          "rotation": [
+            0,
+            "q.life_time * 13.0",
+            0
+          ],
+          "position": [
+            0,
+            "0.8 * math.sin(q.life_time * 65.0)",
+            0
+          ],
+          "scale": [
+            1,
+            1.603751,
+            1
+          ]
+        }
+      }
+    }
+  }
+}

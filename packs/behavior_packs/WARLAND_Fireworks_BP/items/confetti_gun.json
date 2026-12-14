@@ -1,0 +1,26 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:item": {
+    "description": {
+      "identifier": "hog:confetti_gun",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "confetti_gun"
+        }
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:max_stack_size": 64,
+      "minecraft:display_name": {
+        "value": "item.hog:confetti_gun"
+      },
+      "minecraft:interact_button": "Lanzar confeti",
+      "minecraft:allow_off_hand": false,
+      "hog:confetti_gun": {}
+    }
+  }
+}

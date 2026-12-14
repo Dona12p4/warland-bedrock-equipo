@@ -1,7 +1,6 @@
 import {registerSelectedCreeperEffects} from './selected-creeper-effects.js';
 import {inSanctuary} from './sanctuary.js';
 import { world, system } from "@minecraft/server";
-import { CONFIG } from "./core.js";
 function registerThermalSafety(teams, ready, radius = 6) {
   registerSelectedCreeperEffects(teams,ready);
   world.afterEvents.worldLoad.subscribe(() => {
@@ -11,8 +10,8 @@ function registerThermalSafety(teams, ready, radius = 6) {
       const current = /* @__PURE__ */ new Set();
       for (const id of ["overworld", "nether", "the_end"]) for (const entity of world.getDimension(id).getEntities({ type: "warland:thermal_creeper_prototype" })) {
         current.add(entity.id);
-        const p = entity.location, b = CONFIG.bufferBlocks, r = radius;
-        const blocked = !ready() || inSanctuary(entity.dimension.id,p,radius) || teams.some((t) => t.claims.some((c) => c.dimension === entity.dimension.id && Math.hypot(p.x - Math.max(c.x * 16 - b, Math.min(c.x * 16 + 16 + b, p.x)), p.z - Math.max(c.z * 16 - b, Math.min(c.z * 16 + 16 + b, p.z))) <= r));
+        // The thermal blast is scripted. The damage guard still shields pets and displays.
+        const blocked = !ready() || inSanctuary(entity.dimension.id,entity.location,radius);
         objective.setScore(entity.id, blocked ? -1 : system.currentTick);
       }
       for (const id of previous) if (!current.has(id)) objective.removeParticipant(id);

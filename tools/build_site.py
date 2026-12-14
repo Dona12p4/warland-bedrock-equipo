@@ -19,7 +19,8 @@ def build_site(root):
         raise RuntimeError('La salida del sitio debe permanecer dentro de .local/site.')
     with tempfile.TemporaryDirectory(prefix='site-build-', dir=local) as temporary:
         stage = Path(temporary)
-        shutil.copytree(root/'packs', stage/'packs')
+        licensed={f['path'] for f in data['files'] if f.get('externalSource')}
+        shutil.copytree(root/'packs', stage/'packs',ignore=lambda folder,names:[name for name in names if (Path(folder)/name).relative_to(root).as_posix() in licensed])
         (stage/'catalogo/models').mkdir(parents=True)
         for name in ('index.html','style.css','app.js','viewer.js','THREE-LICENSE.txt','data.js','coverage.json'):
             shutil.copy2(root/'catalogo'/name, stage/'catalogo'/name)
@@ -31,6 +32,12 @@ def build_site(root):
             html=html.replace('"'+asset+'"','"'+asset+'?v='+stamp+'"')
         page.write_text(html,encoding='utf-8')
         # Ignore obsolete model blobs left by previous local generations.
+        for asset in set(data['images'].values()):
+            if asset and asset.startswith('models/'):
+                shutil.copy2(root/'catalogo'/asset,stage/'catalogo'/asset)
+        for key in {e['detailKey'] for e in data['entries'] if 'detailKey' in e}:
+            asset='models/detail-'+key+'.js'
+            shutil.copy2(root/'catalogo'/asset,stage/'catalogo'/asset)
         for model in data['models'].values():
             shutil.copy2(root/'catalogo'/model['asset'], stage/'catalogo'/model['asset'])
         (stage/'docs').mkdir()

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "hog:new_years_firework",
+      "materials": {
+        "default": "fireworks_rocket"
+      },
+      "textures": {
+        "default": "textures/entity/fireworks"
+      },
+      "geometry": {
+        "default": "geometry.new_years_firework"
+      },
+      "animations": {
+        "move": "animation.new_years_firework.move"
+      },
+      "scripts": {
+        "animate": [
+          "move"
+        ]
+      },
+      "particle_effects": {
+        "trail": "hog:new_years_firework_trail"
+      },
+      "render_controllers": [
+        "controller.render.fireworks_rocket"
+      ]
+    }
+  }
+}

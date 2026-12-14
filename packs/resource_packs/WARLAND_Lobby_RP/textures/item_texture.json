@@ -1,0 +1,75 @@
+{
+  "resource_pack_name": "warland_lobby",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ambar_ancestral": {
+      "textures": "textures/items/ambar_ancestral"
+    },
+    "capucha_raiz": {
+      "textures": "textures/items/capucha_raiz"
+    },
+    "coraza_raiz": {
+      "textures": "textures/items/coraza_raiz"
+    },
+    "grebas_raiz": {
+      "textures": "textures/items/grebas_raiz"
+    },
+    "botas_raiz": {
+      "textures": "textures/items/botas_raiz"
+    },
+    "brasa_en_bruto": {
+      "textures": "textures/items/brasa_en_bruto"
+    },
+    "lingote_brasa": {
+      "textures": "textures/items/lingote_brasa"
+    },
+    "casco_brasa": {
+      "textures": "textures/items/casco_brasa"
+    },
+    "coraza_brasa": {
+      "textures": "textures/items/coraza_brasa"
+    },
+    "grebas_brasa": {
+      "textures": "textures/items/grebas_brasa"
+    },
+    "botas_brasa": {
+      "textures": "textures/items/botas_brasa"
+    },
+    "geoda_eco": {
+      "textures": "textures/items/geoda_eco"
+    },
+    "prisma_eco": {
+      "textures": "textures/items/prisma_eco"
+    },
+    "yelmo_eco": {
+      "textures": "textures/items/yelmo_eco"
+    },
+    "coraza_eco": {
+      "textures": "textures/items/coraza_eco"
+    },
+    "grebas_eco": {
+      "textures": "textures/items/grebas_eco"
+    },
+    "botas_eco": {
+      "textures": "textures/items/botas_eco"
+    },
+    "opalo_corona": {
+      "textures": "textures/items/opalo_corona"
+    },
+    "sello_corona": {
+      "textures": "textures/items/sello_corona"
+    },
+    "diadema_corona": {
+      "textures": "textures/items/diadema_corona"
+    },
+    "coraza_corona": {
+      "textures": "textures/items/coraza_corona"
+    },
+    "grebas_corona": {
+      "textures": "textures/items/grebas_corona"
+    },
+    "botas_corona": {
+      "textures": "textures/items/botas_corona"
+    }
+  }
+}

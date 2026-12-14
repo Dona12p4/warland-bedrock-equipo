@@ -1,0 +1,581 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.geode_colossus": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "shake": {
+          "animations": [
+            "shake"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "stomp": {
+          "animations": [
+            "stomp"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "petrify": {
+          "animations": [
+            "petrify"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "desplome": {
+          "animations": [
+            "desplome"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "desplome_espejo": {
+          "animations": [
+            "desplome_espejo"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "mortero": "q.property('warland_venue:pose') == 7"
+            }
+          ]
+        },
+        "mortero": {
+          "animations": [
+            "mortero"
+          ],
+          "on_entry": [
+            "v.mortar_start = q.life_time;"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "idle": "q.property('warland_venue:pose') == 0"
+            },
+            {
+              "walk": "q.property('warland_venue:pose') == 1"
+            },
+            {
+              "shake": "q.property('warland_venue:pose') == 2"
+            },
+            {
+              "stomp": "q.property('warland_venue:pose') == 3"
+            },
+            {
+              "petrify": "q.property('warland_venue:pose') == 4"
+            },
+            {
+              "desplome": "q.property('warland_venue:pose') == 5"
+            },
+            {
+              "desplome_espejo": "q.property('warland_venue:pose') == 6"
+            }
+          ]
+        },
+        "duel_rage": {
+          "animations": [
+            "duel_rage"
+          ],
+          "transitions": [
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "walk": "v.wl_act != 1 && (q.property('warland_venue:pose') == 1)"
+            },
+            {
+              "shake": "v.wl_act != 1 && (q.property('warland_venue:pose') == 2)"
+            },
+            {
+              "stomp": "v.wl_act != 1 && (q.property('warland_venue:pose') == 3)"
+            },
+            {
+              "petrify": "v.wl_act != 1 && (q.property('warland_venue:pose') == 4)"
+            },
+            {
+              "desplome": "v.wl_act != 1 && (q.property('warland_venue:pose') == 5)"
+            },
+            {
+              "desplome_espejo": "v.wl_act != 1 && (q.property('warland_venue:pose') == 6)"
+            },
+            {
+              "mortero": "v.wl_act != 1 && (q.property('warland_venue:pose') == 7)"
+            },
+            {
+              "idle": "v.wl_act != 1 && (q.property('warland_venue:pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.16,
+          "on_entry": [
+            "v.duel_start = q.life_time;"
+          ]
+        },
+        "duel_special": {
+          "animations": [
+            "duel_special"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "walk": "v.wl_act != 3 && (q.property('warland_venue:pose') == 1)"
+            },
+            {
+              "shake": "v.wl_act != 3 && (q.property('warland_venue:pose') == 2)"
+            },
+            {
+              "stomp": "v.wl_act != 3 && (q.property('warland_venue:pose') == 3)"
+            },
+            {
+              "petrify": "v.wl_act != 3 && (q.property('warland_venue:pose') == 4)"
+            },
+            {
+              "desplome": "v.wl_act != 3 && (q.property('warland_venue:pose') == 5)"
+            },
+            {
+              "desplome_espejo": "v.wl_act != 3 && (q.property('warland_venue:pose') == 6)"
+            },
+            {
+              "mortero": "v.wl_act != 3 && (q.property('warland_venue:pose') == 7)"
+            },
+            {
+              "idle": "v.wl_act != 3 && (q.property('warland_venue:pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "duel_warn": {
+          "animations": [
+            "duel_warn"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "walk": "v.wl_act != 8 && (q.property('warland_venue:pose') == 1)"
+            },
+            {
+              "shake": "v.wl_act != 8 && (q.property('warland_venue:pose') == 2)"
+            },
+            {
+              "stomp": "v.wl_act != 8 && (q.property('warland_venue:pose') == 3)"
+            },
+            {
+              "petrify": "v.wl_act != 8 && (q.property('warland_venue:pose') == 4)"
+            },
+            {
+              "desplome": "v.wl_act != 8 && (q.property('warland_venue:pose') == 5)"
+            },
+            {
+              "desplome_espejo": "v.wl_act != 8 && (q.property('warland_venue:pose') == 6)"
+            },
+            {
+              "mortero": "v.wl_act != 8 && (q.property('warland_venue:pose') == 7)"
+            },
+            {
+              "idle": "v.wl_act != 8 && (q.property('warland_venue:pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "duel_break": {
+          "animations": [
+            "duel_break"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_tension": "v.wl_act == 6"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "walk": "v.wl_act != 16 && (q.property('warland_venue:pose') == 1)"
+            },
+            {
+              "shake": "v.wl_act != 16 && (q.property('warland_venue:pose') == 2)"
+            },
+            {
+              "stomp": "v.wl_act != 16 && (q.property('warland_venue:pose') == 3)"
+            },
+            {
+              "petrify": "v.wl_act != 16 && (q.property('warland_venue:pose') == 4)"
+            },
+            {
+              "desplome": "v.wl_act != 16 && (q.property('warland_venue:pose') == 5)"
+            },
+            {
+              "desplome_espejo": "v.wl_act != 16 && (q.property('warland_venue:pose') == 6)"
+            },
+            {
+              "mortero": "v.wl_act != 16 && (q.property('warland_venue:pose') == 7)"
+            },
+            {
+              "idle": "v.wl_act != 16 && (q.property('warland_venue:pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.12
+        },
+        "duel_tension": {
+          "animations": [
+            "idle",
+            "duel_tension"
+          ],
+          "transitions": [
+            {
+              "duel_rage": "v.wl_act == 1"
+            },
+            {
+              "duel_special": "v.wl_act == 3"
+            },
+            {
+              "duel_warn": "v.wl_act == 8"
+            },
+            {
+              "duel_break": "v.wl_act == 16"
+            },
+            {
+              "walk": "v.wl_act != 6 && (q.property('warland_venue:pose') == 1)"
+            },
+            {
+              "shake": "v.wl_act != 6 && (q.property('warland_venue:pose') == 2)"
+            },
+            {
+              "stomp": "v.wl_act != 6 && (q.property('warland_venue:pose') == 3)"
+            },
+            {
+              "petrify": "v.wl_act != 6 && (q.property('warland_venue:pose') == 4)"
+            },
+            {
+              "desplome": "v.wl_act != 6 && (q.property('warland_venue:pose') == 5)"
+            },
+            {
+              "desplome_espejo": "v.wl_act != 6 && (q.property('warland_venue:pose') == 6)"
+            },
+            {
+              "mortero": "v.wl_act != 6 && (q.property('warland_venue:pose') == 7)"
+            },
+            {
+              "idle": "v.wl_act != 6 && (q.property('warland_venue:pose') == 0)"
+            }
+          ],
+          "blend_transition": 0.05
+        }
+      }
+    }
+  }
+}

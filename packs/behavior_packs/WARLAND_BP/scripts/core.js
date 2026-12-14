@@ -1,6 +1,6 @@
 import { claimTouchesSanctuary } from './sanctuary.js';
 export const CONFIG = { coinsEveryMs: 30 * 60 * 1000, chunksPerMember: 4, bufferBlocks: 16, maxMembers: 10 };
-export const ADMIN_NAMES = ["danielgamersc", "hatsudemiku"];
+export const ADMIN_NAMES = Object.freeze(["danielgamersc", "hatsudemiku"]);
 export const emptyCounters = () => ({ playMs: 0, survivalMs: 0, earned: 0, deaths: 0, kills: 0, mobs: 0, broken: 0, placed: 0, joins: 0 });
 export function newPlayer(id, name, now) {
     return { ...emptyCounters(), id, name, coins: 0, firstSeen: now, lastSeen: now, adminInitialized: false, days: {} };
@@ -52,25 +52,34 @@ export function validateClaim(teams, team, claim) {
     if (team.claims.some(c => sameChunk(c, claim)))
         throw new Error("Esta parcela ya pertenece a tu equipo.");
     if (team.claims.length >= team.members.length * CONFIG.chunksPerMember)
-        throw new Error("Tu equipo agotó su superficie. Cada miembro aporta 4 parcelas.");
+        throw new Error("Tu equipo agotó su superficie. Cada miembro aporta una zona.");
+    validateSeparation(teams, team, claim);
+}
+export function validateSeparation(teams, team, claim) {
+    // The gap protects one full chunk between teams, including corners.
     for (const other of teams) {
-        if (other.id === team.id)
-            continue;
+        if (other === team) continue;
         if (other.claims.some(c => c.dimension === claim.dimension && Math.abs(c.x - claim.x) <= 1 && Math.abs(c.z - claim.z) <= 1))
-            throw new Error("Terreno ocupado o demasiado cerca de otro equipo. Deja 16 bloques de separación.");
+            throw Error('Terreno ocupado o demasiado cerca de otro equipo. Deja 16 bloques de separación.');
     }
 }
 export function claimLand(teams, team, claim) {
     validateClaim(teams, team, claim);
     team.claims.push({ ...claim });
 }
-export function leaveTeam(team, id) {
-    const excess = team.claims.length - (team.members.length - 1) * CONFIG.chunksPerMember;
-    if (excess > 0)
-        throw new Error(`Antes de salir deben liberar ${excess} parcela${excess === 1 ? '' : 's'} (${excess * 256} bloques²). Abre Equipos y terrenos → Liberar parcelas. Puedes liberar las que aportaste; el líder puede liberar las demás. No se borrarán construcciones.`);
-    team.members = team.members.filter(m => m !== id);
-    if (team.owner === id)
-        team.owner = team.members[0] ?? "";
+export function leaveTeam(team, id, persist = () => {}) {
+    if (!team.members.includes(id)) throw Error('Ya no perteneces al equipo.');
+    const members = team.members.filter(m => m !== id);
+    // A connected boundary may contain several authors. Old uncredited land
+    // stays protected while the team exists and still counts against its quota.
+    const released = team.claims.filter(c => !members.length || c.contributor === id);
+    const next = { ...team, members, owner: team.owner === id ? members[0] ?? '' : team.owner,
+        claims: members.length ? team.claims.filter(c => c.contributor !== id) : [],
+        invites: members.length ? {...team.invites} : {} };
+    delete next.invites[id];
+    persist(next);
+    Object.assign(team, next);
+    return released;
 }
 export const canReleaseClaim = (team, id, claim) => team.owner === id || claim.contributor === id;
 export function releaseClaim(team, id, claim) {
@@ -95,4 +104,25 @@ export function acceptInvite(teams, team, id, now) {
     team.members.push(id);
     delete team.invites[id];
 }
-//# sourceMappingURL=core.js.map
+
+// A contribution is managed as one property. Older saves keep their exact cells.
+export function plotZones(team) {
+    const groups = new Map();
+    for (const c of team?.claims ?? []) {
+        const key = JSON.stringify([c.dimension, c.contributor ?? null]);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(c);
+    }
+    return [...groups.values()];
+}
+export const zoneKey = zone => JSON.stringify(zone.map(c=>[c.dimension,c.contributor??null,c.x,c.z,c.grant??null]).sort());
+export function releaseZone(team, owner, anchor, expected, persist) {
+    if (!team.members.includes(owner)) throw Error('Ya no perteneces al equipo.');
+    const zone = plotZones(team).find(cells=>cells.some(c=>sameChunk(c,anchor)));
+    if (!zone || (expected !== undefined && expected !== zoneKey(zone))) throw Error('La zona cambió. Vuelve a Mis zonas.');
+    if (!zone.every(c=>canReleaseClaim(team,owner,c))) throw Error('Solo el titular o el líder pueden liberar la zona.');
+    const old=team.claims;
+    team.claims=old.filter(c=>!zone.includes(c));
+    try { persist(team); } catch(e) { team.claims=old; throw e; }
+    return zone;
+}

@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:oasis_desierto"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#72BE46"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#A7C751"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#37BBBA"
+      }
+    }
+  }
+}

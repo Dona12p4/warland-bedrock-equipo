@@ -1,0 +1,14 @@
+<!doctype html><html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>WARLAND III · Raíces de La Cuna</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0e1018;color:#fffbec;height:100%;font-family:system-ui,sans-serif}canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#ui{pointer-events:none;position:fixed;inset:0;display:flex;justify-content:space-between;flex-direction:column;padding:clamp(16px,3vw,52px);background:linear-gradient(#050810ac,transparent 21%,transparent 75%,#04050cd4)}
+header,footer,.bar,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}small{font:bold 12px monospace;letter-spacing:3px;color:#e3b66f}h1{font:600 clamp(24px,3.1vw,54px)/1.1 Georgia,serif;margin:6px 0;letter-spacing:-.8px}button{cursor:pointer;pointer-events:auto;color:#eedfc4;border:1px solid #ffd78a55;background:#11121cdc;font:bold 14px system-ui;border-radius:4px;padding:.75em 1em;transition:background .2s}button.active,button:hover{background:#ffcb6d;color:#352216}#note{max-width:480px;font-size:15px;text-shadow:0 2px 3px #000;line-height:1.5}#note b{color:#ffc354}#gem{height:58px;image-rendering:pixelated}nav{gap:5px}#sw{border-color:#a7bf6c;color:#d6eaa4}nav+button{border-color:#dbad54}#info{opacity:.7;font-size:12px}body.clean #ui{display:none}
+@media(max-width:740px){header,footer{align-items:flex-start;gap:8px}button{font-size:12px;padding:.6em .8em}#note{font-size:13px}#gem,#info{display:none}small{font-size:10px}nav{width:100%}}
+button{transition:none}
+</style>
+<div id="ui"><header><div><small>WARLAND III　 /　 SEMANA 02</small><h1>Raíces de La Cuna</h1></div>
+<nav><button data-mode="0" class="active">Cueva</button><button data-mode="1">Racimo</button><button data-mode="2">Armadura</button><button data-mode="3">Botín</button></nav></header>
+<footer><div class="bar"><img alt="" id="gem"><div><div id="note"></div><div id="info">Arrastra para girar · Acerca con la rueda o con dos dedos</div></div></div>
+<div class="bar"><button id="sw">Ver día 7</button><button id="reset">Centrar</button></div></footer></div>
+<script>/*INJECT*/</script></html>

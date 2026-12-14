@@ -1,0 +1,8 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/warland_venue_rift_current",
+    "atlas_tile": "warland_venue_rift_current",
+    "ticks_per_frame": 3,
+    "blend_frames": true
+  }
+]

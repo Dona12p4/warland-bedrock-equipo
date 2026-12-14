@@ -1,3 +1,4 @@
+import {routeNotice} from './route-notice.js';
 import {world,system} from '@minecraft/server';
 const wait=t=>new Promise(r=>system.runTimeout(r,t));
 const danger=id=>/lava|magma|fire|cactus|campfire|powder_snow|sweet_berry|wither_rose|portal/.test(id??'');
@@ -62,5 +63,5 @@ async function performReturn(player){
   }catch(e){console.warn('[UMBRAL] Regreso seguro: '+String(e));}
   finally{if(added)closeRiftArea(d,area);}
  }
- if(valid())player.sendMessage('§7Tu spawn está bloqueado. Despeja un lugar seguro.');return false;
+ if(valid())routeNotice(player,'Tu spawn está bloqueado. Despeja un lugar seguro.');return false;
 }

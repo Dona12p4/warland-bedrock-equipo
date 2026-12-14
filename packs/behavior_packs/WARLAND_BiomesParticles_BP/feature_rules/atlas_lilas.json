@@ -1,0 +1,42 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:feature_rules": {
+    "description": {
+      "identifier": "warland:atlas_lilas",
+      "places_feature": "warland:atlas_lilas"
+    },
+    "conditions": {
+      "placement_pass": "after_surface_pass",
+      "minecraft:biome_filter": [
+        {
+          "any_of": [
+            {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "wl_bosque_amatista"
+            }
+          ]
+        }
+      ]
+    },
+    "distribution": {
+      "iterations": 30,
+      "coordinate_eval_order": "xzy",
+      "x": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "z": {
+        "distribution": "uniform",
+        "extent": [
+          0,
+          16
+        ]
+      },
+      "y": "query.heightmap(variable.worldx, variable.worldz)"
+    }
+  }
+}

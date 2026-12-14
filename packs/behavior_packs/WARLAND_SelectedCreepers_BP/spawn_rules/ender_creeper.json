@@ -11,8 +11,7 @@
         "minecraft:spawns_underground": {},
         "minecraft:brightness_filter": {
           "min": 0,
-          "max": 7,
-          "adjust_for_weather": true
+          "max": 15
         },
         "minecraft:difficulty_filter": {
           "min": "easy",
@@ -29,17 +28,7 @@
           "all_of": [
             {
               "test": "has_biome_tag",
-              "value": "monster"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "sulfur_caves"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "the_end"
+              "value": "warped_forest"
             }
           ]
         }

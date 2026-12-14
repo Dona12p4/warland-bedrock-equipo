@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:mercado_provisiones",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mercado_provisiones"
+      },
+      "geometry": {
+        "default": "geometry.warland.mercado_provisiones"
+      },
+      "render_controllers": [
+        "controller.render.wl_mercado"
+      ]
+    }
+  }
+}

@@ -1,8 +1,10 @@
+import {protectedMeal,mealOverGround} from './protected-food.js';
+import {recordSecurity} from './report-journal.js';
+import { operator } from './operators.js';
 import { world, system, Direction } from '@minecraft/server';
 import { inSanctuary, sanctuaryConfig } from './sanctuary.js';
-import { ADMIN_NAMES } from './core.js';
 // Permission is based on the authenticated gamertag, never a colored nameTag.
-export const canEditLobby = (p) => ADMIN_NAMES.includes(p.name.toLowerCase());
+export const canEditLobby = (p) => operator(p);
 const offsets = {
     [Direction.Up]: { x: 0, y: 1, z: 0 }, [Direction.Down]: { x: 0, y: -1, z: 0 }, [Direction.East]: { x: 1, y: 0, z: 0 }, [Direction.West]: { x: -1, y: 0, z: 0 }, [Direction.North]: { x: 0, y: 0, z: -1 }, [Direction.South]: { x: 0, y: 0, z: 1 }
 };
@@ -14,7 +16,7 @@ catch {
 } }
 export function unwantedLobbyMob(e) {
     try {
-        return protectedEntity(e) && !['minecraft:player','minecraft:armor_stand','warland:cajero','warland:cajero_resguardo'].includes(e.typeId) && !!e.getComponent('minecraft:health');
+        return protectedEntity(e) && !['warland_venue:event_star','hog:new_years_firework','minecraft:player','minecraft:armor_stand','warland:cajero','warland:cajero_resguardo','warland:claw_machine'].includes(e.typeId) && !!e.getComponent('minecraft:health');
     }
     catch {
         return false;
@@ -26,7 +28,7 @@ export function registerLobbyProtection() {
         if (system.currentTick < (notices.get(p.id) ?? 0))
             return;
         notices.set(p.id, system.currentTick + 50);
-        console.warn('[WARLAND_AUDIT] ' + JSON.stringify({ schema: 2, category: 'security', action, outcome: 'blocked', at: Date.now(), player: p.name, nameTag: p.nameTag, dimension: p.dimension.id, position, protectedTerritory: 'Lobby', detail: 'Intento cancelado en el santuario.' }));
+        recordSecurity({ schema: 2, category: 'security', action, outcome: 'blocked', at: Date.now(), player: p.name, nameTag: p.nameTag, dimension: p.dimension.id, position, protectedTerritory: 'Lobby', detail: 'Intento cancelado en el santuario.' });
         system.run(() => { try {
             p.sendMessage('§6El santuario y sus alrededores están protegidos.');
         }
@@ -37,7 +39,7 @@ export function registerLobbyProtection() {
         denied(e.player, 'lobby_break', e.block.location);
     } });
     world.beforeEvents.playerInteractWithBlock.subscribe(e => {
-        if (!sanctuaryConfig() || canEditLobby(e.player))
+        if (!sanctuaryConfig() || canEditLobby(e.player) || mealOverGround(e))
             return;
         const a = e.block.location, o = offsets[e.blockFace], b = { x: a.x + o.x, y: a.y + o.y, z: a.z + o.z };
         if (inSanctuary(e.block.dimension.id, a) || inSanctuary(e.block.dimension.id, b)) {
@@ -46,13 +48,13 @@ export function registerLobbyProtection() {
                 denied(e.player, 'lobby_interact', a);
         }
     });
-    world.beforeEvents.playerInteractWithEntity.subscribe(e => { if(e.target.typeId==='warland:cajero')return; if (!canEditLobby(e.player) && protectedEntity(e.target)) {
+    world.beforeEvents.playerInteractWithEntity.subscribe(e => { if(['warland:cajero','warland:claw_machine'].includes(e.target.typeId))return; if (!canEditLobby(e.player) && protectedEntity(e.target)) {
         e.cancel = true;
         denied(e.player, 'lobby_entity_interact', e.target.location);
     } });
     world.beforeEvents.itemUse.subscribe(e => {
         const id = e.itemStack.typeId;
-        if (!canEditLobby(e.source) && inSanctuary(e.source.dimension.id, e.source.location, 8) && (/_bucket$|_spawn_egg$/.test(id) || ['minecraft:flint_and_steel', 'minecraft:fire_charge', 'minecraft:end_crystal', 'minecraft:wind_charge', 'minecraft:tnt_minecart'].includes(id))) {
+        if (!canEditLobby(e.source) && inSanctuary(e.source.dimension.id, e.source.location, 8) && !protectedMeal(e.itemStack) && (/_bucket$|_spawn_egg$/.test(id) || ['minecraft:flint_and_steel', 'minecraft:fire_charge', 'minecraft:end_crystal', 'minecraft:wind_charge', 'minecraft:tnt_minecart'].includes(id))) {
             e.cancel = true;
             denied(e.source, 'lobby_dangerous_use', e.source.location);
         }
@@ -74,7 +76,7 @@ export function registerLobbyProtection() {
         const touches = protectedEntity(e.source) || impacted.some(b => inSanctuary(e.dimension.id, b.location));
         if (touches) {
             e.cancel = true;
-            console.warn('[WARLAND_AUDIT] ' + JSON.stringify({ schema: 2, category: 'security', action: 'lobby_explosion', outcome: 'blocked', at: Date.now(), dimension: e.dimension.id, position: e.source?.location ?? impacted.find(b => inSanctuary(e.dimension.id, b.location))?.location, player: null, nameTag: null, protectedTerritory: 'Lobby', detail: 'Explosión completa cancelada; sin atribuir autoría por proximidad.' }));
+            recordSecurity({ schema: 2, category: 'security', action: 'lobby_explosion', outcome: 'blocked', at: Date.now(), dimension: e.dimension.id, position: e.source?.location ?? impacted.find(b => inSanctuary(e.dimension.id, b.location))?.location, player: null, nameTag: null, protectedTerritory: 'Lobby', detail: 'Explosión completa cancelada; sin atribuir autoría por proximidad.' });
         }
     });
     const remove = (e) => { try {

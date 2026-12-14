@@ -4,7 +4,8 @@
     "description": {
       "identifier": "warland:espada_espectral_prueba",
       "menu_category": {
-        "category": "equipment"
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
       }
     },
     "components": {

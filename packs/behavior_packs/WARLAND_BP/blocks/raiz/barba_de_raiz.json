@@ -1,0 +1,69 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:barba_de_raiz"
+    },
+    "components": {
+      "minecraft:display_name": "Raicillas de La Cuna",
+      "minecraft:geometry": "geometry.warland.barba_de_raiz",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_raiz_bark",
+          "render_method": "opaque"
+        },
+        "bark": {
+          "texture": "wl_raiz_bark",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "wl_raiz_wood",
+          "render_method": "opaque"
+        },
+        "bud": {
+          "texture": "wl_raiz_bud",
+          "render_method": "opaque"
+        },
+        "moss": {
+          "texture": "wl_raiz_moss",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -4,
+          0,
+          -4
+        ],
+        "size": [
+          8,
+          16,
+          8
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              "minecraft:dark_oak_log",
+              "warland:trenza_viva"
+            ]
+          }
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.45
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1
+      },
+      "minecraft:loot": "loot_tables/blocks/raicilla.json"
+    }
+  }
+}

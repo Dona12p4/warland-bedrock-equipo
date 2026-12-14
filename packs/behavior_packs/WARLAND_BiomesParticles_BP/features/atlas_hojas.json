@@ -1,0 +1,26 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "warland:atlas_hojas"
+    },
+    "features": [
+      [
+        "warland:atlas_orange_tulip",
+        1
+      ],
+      [
+        "warland:atlas_red_tulip",
+        1
+      ],
+      [
+        "warland:atlas_fern",
+        1
+      ],
+      [
+        "warland:atlas_brown_mushroom",
+        1
+      ]
+    ]
+  }
+}

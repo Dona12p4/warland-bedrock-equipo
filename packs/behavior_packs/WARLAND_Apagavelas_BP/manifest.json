@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "WARLAND Â· El Apagavelas [Movil - copia]",
+    "name": "WARLAND · El Apagavelas [Movil - copia]",
     "description": "Prototipo: intangibilidad, orbes de oscuridad y espada especial de prueba.",
     "uuid": "60d54869-9ebf-5932-97e4-11d0dbde9b57",
     "version": [
       0,
       4,
-      5
+      7
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         4,
-        5
+        7
       ]
     },
     {
@@ -33,7 +33,7 @@
       "version": [
         0,
         4,
-        5
+        7
       ]
     }
   ],
@@ -43,7 +43,7 @@
       "version": [
         0,
         4,
-        1
+        5
       ]
     },
     {

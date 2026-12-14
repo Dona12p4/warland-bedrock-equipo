@@ -1,0 +1,89 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARLAND III · Cuevas del Vacío</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101417;color:#eee9df;font-family:"Segoe UI",sans-serif;font-size:15px}
+main{max-width:1130px;margin:0 auto;padding:32px 34px}
+header,footer,.tabs,.legend,.coords{display:flex;align-items:center;justify-content:space-between}
+header{padding-bottom:19px;border-bottom:1px solid #343a3c;gap:14px;flex-wrap:wrap}
+h1{font-family:Georgia,serif;margin:6px 0 0;font-size:38px;font-weight:normal}
+b,small,button,.coords{font-family:Consolas,monospace;font-size:13px;letter-spacing:1.3px}
+b,small{color:#d4af73;font-weight:600}small{font-size:11px}
+.tabs{background:#171d21;padding:5px;border:1px solid #394144}
+button{cursor:pointer;padding:11px 18px;border:0;color:#b4bdc1;background:none;font-weight:bold}
+button[aria-pressed=true]{color:#191519;background:#e4be87}
+section{display:grid;grid-template-columns:minmax(0,1fr) 306px;gap:35px;margin:24px 0}
+figure{margin:0;position:relative;align-self:center}
+canvas{display:block;width:100%;background:#14191d;border:1px solid #41484b;cursor:crosshair}
+.coords{height:35px;color:#afbabd;background:#1a2024;padding:0 14px;font-size:12px;letter-spacing:.7px}
+aside{padding-top:14px}h2{font:25px Georgia,serif;margin:12px 0 8px}
+p{color:#b6bfc4;line-height:1.5;margin:0}
+article{border-bottom:1px solid #353b3d;padding:0 0 20px;margin-bottom:20px}
+article:nth-of-type(2) small{color:#8bd3ab}article:nth-of-type(3) small{color:#c4ade7}
+.legend{justify-content:flex-start;gap:12px;padding:6px 0;color:#c8ced1;font-size:14px}
+i{display:inline-block;width:12px;height:12px;background:#ffda83;box-shadow:0 0 10px #ffb63866}i.v{background:#cf86ff;box-shadow:0 0 10px #c784ff66}i.g{background:#abbac4;box-shadow:none}
+footer{border-top:1px solid #343a3c;padding-top:16px;gap:16px;flex-wrap:wrap;font-size:12px;color:#91a0a8}
+@media(max-width:870px){section{grid-template-columns:1fr;gap:10px}main{padding:18px}h1{font-size:31px}button{padding:10px 12px}.coords{font-size:10px}}
+</style>
+<main>
+<header><div><b>WARLAND III &nbsp; / &nbsp; ATLAS DEL UMBRAL</b><h1>Cuevas del Vacío</h1></div>
+<div class="tabs"><button onclick="change(1)">Semana 1</button><button onclick="change(2)">Semana 2</button></div></header>
+<section>
+<figure><canvas width="1440" height="1400" aria-label="Plano del descenso y del circuito de las cuevas"></canvas><div class="coords"><span id="pos"></span><span>1 celda = 1 bloque</span></div></figure>
+<aside>
+<article><small>01 &nbsp; DESCENSO</small><h2>Boca de la cueva</h2><p>Entra por los hongos de marfil. La bajada salva 29 bloques de altura y desemboca en un circuito que vuelve a la misma escalera.</p></article>
+<article><small>02 &nbsp; JARDÍN DE ESPORAS</small><h2>Raíces y hongos</h2><p>Los hongos luminosos crecen en los bordes. Las dos galerías del jardín se comunican con la cámara de calcita.</p></article>
+<article><small>03 &nbsp; BÓVEDA DE NÁCAR</small><h2 id="title"></h2><p id="caption"></p></article>
+<div class="legend"><i></i> Hongos y enredaderas luminosas</div>
+<div class="legend"><i class="g"></i> Calcita</div>
+<div class="legend" id="vein"><i class="v"></i> Vetas de Corona</div>
+</aside></section>
+<footer><span>Plano de una región de prueba generada en Bedrock. El terreno de tu partida puede variar.</span><span>WARLAND &nbsp; / &nbsp; FORJA &nbsp; · &nbsp; 0.8.51</span></footer>
+</main><script>
+const {site,entry,tiles,ores}=DATA_HERE;
+const $=s=>document.querySelector(s),cv=$('canvas'),ctx=cv.getContext('2d');
+const step=14,at=t=>[24+(t.x-site.x)*step,14+(t.z-site.z)*step],map=new Map(tiles.map(t=>[t.u+t.v*48,t]));
+
+const here=t=>$('#pos').textContent=t?'X '+t.x+'    Y '+t.floor+'    Z '+t.z:'Mueve el cursor por el plano';
+cv.addEventListener('pointermove',e=>{
+ const r=cv.getBoundingClientRect(),k=720/r.width;
+ const x=site.x+Math.floor(((e.clientX-r.left)*k-24)/step),z=site.z+Math.floor(((e.clientY-r.top)*k-14)/step);
+ here(tiles.find(t=>t.x===x&&t.z===z));
+});
+const start=map.get(5+7*48);here(start);
+cv.addEventListener('pointerleave',()=>here(start));
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+function label(s,x,y,c){ctx.font='bold 13px Consolas, monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=c;ctx.fillText(s,x,y)}
+ctx.scale(2,2);
+function change(n){
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n-1));
+ $('#title').textContent=n===2?'Ópalo de Corona':'Piedra y calcita';
+ $('#caption').textContent=n===2?'Dos vetas de tres bloques. Usa un pico de netherita. Con seis ópalos y doce lingotes de oro puedes preparar los seis sellos del conjunto.':'La roca se ve normal. Los minerales aparecen al empezar el día 8, incluso si visitaste la cueva durante la primera semana.';
+ $('#vein').style.display=n===2?'flex':'none';
+ rect(0,0,720,700,'#141a1e');
+ for(let j=0;j<48;j++)for(let i=0;i<48;i++)rect(i*14+30,j*14+13,1.5,1.5,'#374044');
+ for(const t of tiles){const [x,y]=at(t);rect(x-4,y-4,22,24,'#323c41')}
+ for(const t of tiles){
+  const [x,y]=at(t),color=t.kind==='garden'?'#376458':t.kind==='stair'?'#8d6947':'#57476b';
+  const h=(t.x*67+t.z*31+t.x*t.z*9)&31;
+  rect(x,y,14,14,color);
+  rect(x,y,13,13,'rgba(255,255,255,'+(h/210)+')');
+  rect(x+((h+2)%7),y+(h%6)+1,5,4,'#00000013');
+  if(t.kind==='stair'&&t.u%2===0)rect(x+12,y,2,14,'#45332088');
+  if(t.layers.some(a=>a[2]==='minecraft:calcite'))rect(x+1,y+1,11,11,'#abafbf');
+  if(t.layers.some(a=>/ivory_fungus|glowcap|glow_vine/.test(a[2]))){
+   ctx.shadowColor='#ffd384';ctx.shadowBlur=12;rect(x+4,y+4,6,6,'#ffe39f');ctx.shadowBlur=0
+  }
+ }
+ for(const [pt,tag,c] of [[[5,7],'01','#ffce85'],[site.first,'02','#a6f7c8'],[site.vault,'03','#e6cafa']]){
+  const [x,y]=at(map.get(pt[0]+pt[1]*48));rect(x-9,y-8,34,30,c);rect(x-7,y-6,30,26,'#14161b');label(tag,x+8,y+8,c)
+ }
+ if(n===2)for(const t of ores){
+  const [x,y]=at(t);ctx.shadowColor='#cb74ff';ctx.shadowBlur=24;rect(x,y,14,14,'#d184ff');ctx.shadowBlur=0;rect(x+3,y+3,8,8,'#f5dfff')
+ }
+ label('N',674,28,'#dae0df');rect(673,44,2,20,'#bbc4c6');
+ for(let i=0;i<=3;i++)rect(673-i*2,40+i*3,2+i*4,3,'#bbc4c6');
+ rect(42,660,112,2,'#a0b0bd');for(let k=0;k<=8;k++)rect(42+14*k,656,2,8,'#a0b0bd');
+ label('8 bloques',98,677,'#b8c2c6');
+}
+change(2);
+</script></html>
