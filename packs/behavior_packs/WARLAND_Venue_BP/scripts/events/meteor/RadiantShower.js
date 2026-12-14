@@ -19,13 +19,13 @@ export function previewStreaks(eye,yaw,ceiling){
     if(height<32)return [];
     const angle=yaw*Math.PI/180;
     // Alternate elevations and stagger each ring. No two lanes repeat the same azimuth.
-    return Array.from({length:54},(_,i)=>{
+    return Array.from({length:270},(_,i)=>{
         const az=angle+((i*5)%12)*Math.PI/6+Math.floor(i/12)*.24;
         const depth=height*[.62,1.04,.87,1.22,.44][(i+Math.floor(i/12))%5];
         const cx=eye.x-Math.sin(az)*depth,cz=eye.z+Math.cos(az)*depth;
         const drift=height*(.15+.02*(i%4));
         const peak=.91+.02*(i%5),end=.62+.03*(i%4);
-        return {tick:1+i*4+(i%3),start:{x:cx+drift,y:eye.y+height*peak,z:cz+drift*.47},
+        return {tick:1+Math.floor(i/5)*4+(Math.floor(i/5)%3),start:{x:cx+drift,y:eye.y+height*peak,z:cz+drift*.47},
           end:{x:cx-drift,y:eye.y+height*end,z:cz-drift*.47}};
     });
 }

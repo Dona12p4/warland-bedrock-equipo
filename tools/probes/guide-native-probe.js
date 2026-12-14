@@ -28,7 +28,7 @@ system.runTimeout(async()=>{
     names.push(...now.map(r=>r.page));
     if(!page.rows.some(r=>r.offset===1))break;
    }
-   check('bounded lists '+path,max<=8&&names.join('|')===all.rows.slice(0,-1).map(r=>r.page).join('|'),{pages,max,count:names.length});
+   check('continuous scroll '+path,pages===1&&max===all.rows.length-1&&names.join('|')===all.rows.slice(0,-1).map(r=>r.page).join('|'),{pages,max,count:names.length});
   }
   const categories=read('library/preview/2',true).rows.slice(0,-1);
   const lists=categories.map(c=>read(c.page,true).rows.slice(0,-1));

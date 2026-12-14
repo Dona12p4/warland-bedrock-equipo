@@ -10,7 +10,7 @@ test('lluvia panorámica por encima de la mirada, incluso al alejarse del punto 
     const eye={x:-91,y:100,z:0};
     for(const yaw of [0,-90,90,180,35]){
         const shots=previewStreaks(eye,yaw,320),sectors=new Set();
-        assert.equal(shots.length,54);
+        assert.equal(shots.length,270);
         for(const {start,end} of shots){
             assert.ok(start.y<=319 && start.y-end.y>8 && end.y>eye.y+42);
             sectors.add(Math.floor(Math.atan2(start.x-eye.x,start.z-eye.z)*4/Math.PI));

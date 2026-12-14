@@ -31,7 +31,7 @@ test('La ruleta y la reserva de saldo se resuelven antes de revelar el resultado
  assert.equal(buyRound(wallet(2),'ruleta',stamp,'four',{score:2}).reward,4);
  assert.equal(buyRound(wallet(2),'ruleta',stamp,'five',{score:0}).reward,0);
 });
-for(const [kind,goal] of [['memoria',8],['reflejos',6]])test(kind+' · un bono por día real y una sola liquidación',()=>{
+for(const [kind,goal] of [['reflejos',6]])test(kind+' · un bono por día real y una sola liquidación',()=>{
  const a=wallet(20);
  const play=(op,at,n)=>{buyRound(a,kind,at,op);return skillResult(a,kind,n,at,op)};
  assert.equal(play('a',stamp,goal-2).reward,0);
@@ -81,4 +81,14 @@ test('El inventario lleno guarda el premio y el fallo de escritura revierte la e
  assert.equal(bag.item,undefined);assert(a.eclipseItem);
  fail=false;assert(env.collectPrize(p));assert.equal(bag.item.type,'minecraft:totem_of_undying');
  assert(!a.eclipseItem);assert.equal(env.collectPrize(p),false);
+});
+
+test('Suerte de nácar se liquida una vez al empezar',()=>{
+ for(let n=0;n<4;n++){
+  const a=wallet(10);
+  const tx=buyRound(a,'memoria',stamp,'suerte',{score:n===0?8:0});
+  assert.equal(tx.reward,n===0?6:0);
+  assert.equal(a.balance,n===0?14:8);
+  assert.throws(()=>skillResult(a,'memoria',8,stamp,'suerte'),/cerrado/);
+ }
 });

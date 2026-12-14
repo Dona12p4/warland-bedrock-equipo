@@ -1,4 +1,6 @@
 import {world,system,BlockVolume,BlockPermutation,ItemStack,EquipmentSlot} from '@minecraft/server';
+import {operator} from './operators.js';
+import {GameMode} from '@minecraft/server';
 import {FEE} from './warland3/domain.js';
 import {balance,collectPrize,startRound,finishSkill,offer} from './rewards.js';
 import {ActionFormData} from '@minecraft/server-ui';
@@ -17,14 +19,16 @@ export function placeOf(p){
 let create,menu,gate,scoreEvent,enableLocal;
 export function onGameComplete(fn){scoreEvent=fn}
 const at=(c,x,y,z)=>({x:c.x+x,y:c.y+y,z:c.z+z});
-const pad=k=>at(islands[k],.5,0,(k==='casino'?11:k==='paseo'?7:31)+.5);
+const pad=k=>at(islands[k],.5,0,(k==='casino'?11:k==='paseo'?7:-20)+.5);
 const error=e=>console.warn('[EXCURSION] '+e);
 // Versioned floor plan. Never install the old shell and decorate it later.
 // On existing islands, only touch cells that still match an automatic plan.
-const revision=k=>'warland:taller03_'+k;
+const revision=k=>'warland:taller04_'+k;
 const machineId=t=>'warland:eclipse_'+t.kind;
+const removedKey=t=>'warland:retired_eclipse_'+t.x+'_'+t.z;
 function machines(d,c){
  for(const t of tables){
+  if(world.getDynamicProperty(removedKey(t)))continue;
   const pos=at(c,t.x+.5,0,t.z+.5),type=machineId(t);
   if(d.getBlock(at(c,t.x,0,t.z))?.typeId!=='warland:gruta_mando')continue;
   if(!d.getEntities({location:pos,maxDistance:1,type}).length)d.spawnEntity(type,pos);
@@ -47,7 +51,8 @@ function oldGame(x,y,z,id){
   (z===0&&[8,10,12,14].includes(x))||(z===-9&&x>=7&&x<=13));
 }
 async function upgrade(d,c,k){
- const prev=surface(legacyLayout(k)),overlay=architecture(k),next=surface(layout(k));
+ const current=world.getDynamicProperty('warland:taller03_'+k)===true;
+ const prev=surface(current?layout(k,true):legacyLayout(k)),overlay=current?new Map():architecture(k),next=surface(layout(k));
  const types=new Map();
  const hadOverlay=world.getDynamicProperty('warland:architecture_95_'+k)===true;
  // Older releases only used the overlay where the plain building matched.
@@ -62,6 +67,7 @@ async function upgrade(d,c,k){
   const live=b.typeId;
   if(live===now)continue;
   // Even an air edit in a previously installed column is a player's edit.
+  if(current&&live!==was)continue;
   if(live!==(hadOverlay?then:was)&&!(live===was&&was!==air)&&!(k==='casino'&&oldGame(x,y,z,live)))continue;
   if(!types.has(now))types.set(now,BlockPermutation.resolve(now));
   b.setPermutation(types.get(now));
@@ -123,6 +129,18 @@ export function prepareIsland(k){
    if(!dry(d,pad(k)))throw Error(k+' sin entrada');
    world.setDynamicProperty(revision(k),true);
   }
+  // Lobby membranes face X. On these islands the same gateways face Z.
+  // Correct the plane even for visited islands whose block ID has not changed.
+  if(!world.getDynamicProperty('warland:portal04_'+k)){
+   const arches=k==='paseo'?[[0,c.h-4],[-10,-5],[10,-5]]:[[0,field?34:c.h-4]];
+   const gateId='warland:umbral_lobby_'+(k==='casino'?'reserva':'juegos');
+   for(const [cx,z] of arches)for(let x=cx-2;x<=cx+2;x++)for(let y=0;y<5;y++){
+    const block=d.getBlock(at(c,x,y,z));
+    if(!block)throw Error('Arco sin cargar');
+    if(block.typeId===gateId)block.setPermutation(block.permutation.withState('warland:frontal',true));
+   }
+   world.setDynamicProperty('warland:portal04_'+k,true);
+  }
   if(k==='casino'){
    // Saves that visited the four-machine floor already have taller03 set.
    const extra='warland:eclipse_gallery_v1';
@@ -177,7 +195,8 @@ const accents=['Diamante','Corazón','Estrella','Trébol','Amatista'];
 const ink=['§b','§d','§e','§a','§5'];
 const keys=['Estrella','Joya','Rombo','Equis'];
 const colors=['§b','§c','§e','§d'];
-const occupied=new Map();
+const occupied=new Map(),results=new Map();
+world.afterEvents.playerLeave.subscribe(({playerId})=>results.delete(playerId));
 const station=t=>t.x+','+t.z;
 function unlock(id,token){
  if(occupied.get(id)!==token)return;
@@ -206,7 +225,8 @@ export async function play(p,table,ask=prompt){
  const model=d.getEntities({type:machineId(table),location:at(c,table.x+.5,0,table.z+.5),maxDistance:1})[0];
  if(!model?.isValid)return;
  const show=(k,v)=>{if(model.isValid)model.setProperty('warland:'+k,v)};
- const tone=(i=1)=>{if(active())p.playSound('note.pling',{volume:.6,pitch:.66+i*.16})};
+ const tone=(i=1,sound='tick')=>{if(active())p.playSound('warland.sala.'+sound,{volume:.58,pitch:.93+i*.035})};
+ const hud=line=>{if(active())p.onScreenDisplay.setActionBar('§b◆ §f'+table.name+' §8│ §r'+line+' §8│ §e'+FEE+' WC')};
  const choice=async(body,opts)=>{
   const n=await ask(p,table,body,opts);
   return active()&&Number.isInteger(n)&&n>=0&&n<opts.length?n:undefined;
@@ -225,20 +245,24 @@ export async function play(p,table,ask=prompt){
   if(await choice(body,['Jugar · '+FEE+' WC','Cancelar'])!==0||!model.isValid)return;
   // Commit chance outcomes with the entry before revealing a single frame.
   // Leaving mid-spin cannot avoid a loss, reroll a result or lose a prize.
+  tone(1,'lever');
   if(t==='rodillos'){
    const nums=[dice(5),dice(5),dice(5)];
    score=slot(nums);detail=nums.map(v=>ink[v]+accents[v]).join(' §7· ');
    pay=startRound(p,t,{score,diamond:nums.every(x=>x===0)});
    token.reset=()=>show('pull',0);
    show('pull',1);
-   for(let i=0;i<15;i++){
+   // Always advance one face. Reel two has a one-face offset in the atlas.
+   const stops=nums.map((n,j)=>(n+(j===1?4:0))%5);
+   const origin=nums.map((_,j)=>model.getProperty('warland:roll'+j)??0);
+   const turns=stops.map((n,j)=>10+10*j+(n-origin[j]+5)%5);
+   for(let i=1;i<=turns[2];i++){
     if(!active())return;
     if(i===3)show('pull',0);
-    for(let j=0;j<3;j++)if(i<7+4*j){
-     const index=i===6+4*j?(nums[j]+(j===1?4:0))%5:dice(5);
-     show('roll'+j,index);
-    }
-    tone(i%4);await sleep(3);
+    for(let j=0;j<3;j++)if(i<=turns[j])show('roll'+j,(origin[j]+i)%5);
+    if(turns.includes(i))tone(1,'lever');else if(i%2)tone(i%4);
+    hud(nums.map((n,j)=>turns[j]<i?ink[n]+accents[n]:'§7◆').join(' §8| '));
+    await sleep(i>turns[2]-4?4:2);
    }
   }else if(t==='ruleta'){
    const n=12+dice(12);
@@ -246,25 +270,21 @@ export async function play(p,table,ask=prompt){
    pay=startRound(p,t,{score});
    for(let i=0;i<=n;i++){
     if(!active())return;
-    const index=i%12;show('stop',index);tone(index%4);
+    const index=i%12;show('stop',index);tone(index%4);hud(roulette(index)+' · '+index);
     await sleep(i===n?16:i>n-5?6:2);
    }
   }else if(t==='memoria'){
-   const seq=Array.from({length:4},()=>dice(4));
-   pay=startRound(p,t);
+   const hit=dice(4);
+   score=hit===0?8:0;
+   pay=startRound(p,t,{score});
    token.reset=()=>show('key',4);
-   p.onScreenDisplay.setActionBar('Recuerda las cuatro luces');await sleep(18);
-   for(const j of seq){
+   for(let i=0;i<=16+hit;i++){
     if(!active())return;
-    show('key',j);tone(j);p.onScreenDisplay.setActionBar(colors[j]+keys[j]);
-    await sleep(10);if(!active())return;
-    show('key',4);p.onScreenDisplay.setActionBar(' ');await sleep(5);
+    const n=i%4;show('key',n);tone(n);
+    hud(keys.map((name,j)=>j===n?colors[j]+name:'§8◇').join('  '));
+    await sleep(i===16+hit?15:i>=13?5:2);
    }
-   for(let i=0;i<seq.length&&active();i++){
-    const n=await choice('Repite la secuencia · '+(i+1)+' / 4',keys);
-    if(n!==seq[i])break;score+=2;tone(n);await sleep(3);
-   }
-   detail=score/2+' de 4';
+   detail=colors[hit]+keys[hit];
   }else{
    for(let j=0;j<60&&active()&&p.isSneaking;j++)await sleep(3);
    if(!active()||p.isSneaking)return;
@@ -273,19 +293,22 @@ export async function play(p,table,ask=prompt){
    await sleep(18);
    for(let i=0;i<25&&active();i++){
     const j=6-Math.abs(6-i%12);
-    show('needle',j);tone(j);await sleep(4);
+    show('needle',j);tone(j);hud(Array.from({length:7},(_,n)=>n===j?'§a◆':n===3?'§e▣':'§8·').join(' ')+' §fAgáchate');await sleep(4);
     if(active()&&p.isSneaking){score=[6,2,0,0][Math.abs(3-j)];break}
    }
    detail=score===6?'¡En el centro!':'Pulso';
   }
   if(!active())return;
-  if(t==='memoria'||t==='reflejos')pay=finishSkill(p,t,score,pay.operation);
+  if(t==='reflejos')pay=finishSkill(p,t,score,pay.operation);
   const total=(p.getDynamicProperty(points)||0)+score;
   p.setDynamicProperty(points,total);p.setDynamicProperty(turns,(p.getDynamicProperty(turns)||0)+1);
   const net=pay.reward-FEE;
   p.sendMessage(detail+' §r· '+(net>0?'§a+':net<0?'§c':'§e')+net+' WC §r· Saldo '+balance(p)+' WC §7· +'+score+' pts');
   if(pay.prize)collectPrize(p);
-  p.playSound(pay.reward?'random.levelup':'note.bass',{volume:.5});
+  const final=detail+' §r· '+(net>0?'§a+':net<0?'§c':'§e')+net+' WC §7· §e'+balance(p)+' WC';
+  results.set(id,{until:system.currentTick+55,text:final});
+  p.onScreenDisplay.setActionBar(final);
+  tone(1,pay.reward?'coins':'lever');
   scoreEvent?.(p,score);
  }catch(e){if(p.isValid)p.sendMessage('§e'+(e.message||'No se pudo completar la partida.'))}
  finally{unlock(id,token)}
@@ -324,7 +347,15 @@ export function registerRecreation(connect,atGate,build,sports,mode){
   const t=stationAt(e.target.typeId,e.target.location);
   if(!t)return;
   e.cancel=true;
-  if(e.isFirstEvent!==false)system.run(()=>play(p,t).catch(error));
+  if(e.isFirstEvent===false)return;
+  if(p.isSneaking&&p.getGameMode()===GameMode.Creative&&operator(p)){
+   const actor=e.target;
+   system.run(()=>{
+    if(!actor.isValid||!p.isValid||placeOf(p)!=='casino'||!operator(p)||p.getGameMode()!==GameMode.Creative||locked.has(station(t)))return;
+    actor.remove();world.setDynamicProperty(removedKey(t),true);
+    p.onScreenDisplay.setActionBar('Máquina retirada · agáchate y usa la base para reponerla');
+   });
+  }else system.run(()=>play(p,t).catch(error));
  });
  world.beforeEvents.playerInteractWithBlock.subscribe(e=>{
   const p=e.player;if(!here(p)||e.block.typeId!=='warland:gruta_mando')return;
@@ -335,7 +366,9 @@ export function registerRecreation(connect,atGate,build,sports,mode){
    try{
     if(k==='casino'){
      const table=tables.find(t=>t.x+islands.casino.x===b.x&&t.z+islands.casino.z===b.z);
-     if(table)await play(p,table);
+     if(table&&p.isSneaking&&operator(p)&&p.getGameMode()===GameMode.Creative&&world.getDynamicProperty(removedKey(table))){
+      world.setDynamicProperty(removedKey(table),undefined);machines(p.dimension,islands.casino);
+     }else if(table)await play(p,table);
     }else if(k==='paseo')await choose(p);
     else if(b.x>islands[k].x)kit(p,k);
     else await menu(p,k==='futbol'?'soccer':'ultimate');
@@ -350,7 +383,11 @@ export function registerRecreation(connect,atGate,build,sports,mode){
     const c=islands[k],x=p.location.x-c.x-.5,z=p.location.z-c.z-.5;
     if(k==='casino'){
      const t=tables.find(t=>Math.hypot(t.x-x,t.z-z)<3.65);
-     if(t&&!occupied.has(p.id))p.onScreenDisplay.setActionBar('§6'+t.name+(locked.has(station(t))?' §c· Ocupada':' §f· 2 WC'));
+     const result=results.get(p.id);
+     if(!occupied.has(p.id)){
+      if(result?.until>system.currentTick)p.onScreenDisplay.setActionBar(result.text);
+      else if(t&&!world.getDynamicProperty(removedKey(t)))p.onScreenDisplay.setActionBar('§b◆ §f'+t.name+(locked.has(station(t))?' §c· Ocupada':' §8│ §fJugar §e'+FEE+' WC §8│ §7Saldo §e'+balance(p)+' WC'));
+     }
     }else if(k!=='paseo'&&Math.abs(Math.abs(x)-5)<2.4&&Math.abs(z-31)<2.5)p.onScreenDisplay.setActionBar(x>0?'§eRecoger equipo':'§bVer partidos');
    }
    if(next)void visit(p,next,undefined,()=>placeOf(p)===k&&doorway(k,p.location)===next);

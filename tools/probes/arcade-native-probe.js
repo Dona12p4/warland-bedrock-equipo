@@ -30,6 +30,7 @@ system.runTimeout(async()=>{
   check('30 goals',days.length===30,rootDay());
   for(const side of [3,1]){
    const center=atGate(side,0,37,80);center.x+=.5;center.z+=.5;
+   for(let j=0;j<230&&!home.getBlock(center);j++)await wait(3);
    check('physical '+side,home.getBlock(center).typeId==='warland:umbral_lobby_'+(side===3?'reserva':'juegos'),home.getBlock(center).typeId);
    // The test world has no Cuna under these floating arches. Supply the same landing as pattern().
    for(const dx of [-1,0,1]){const b=home.getBlock({x:Math.floor(center.x)+dx,y:79,z:Math.floor(center.z)});if(!b.isSolid)b.setType('minecraft:stone_bricks')}
@@ -70,13 +71,15 @@ system.runTimeout(async()=>{
   for(const k of Object.keys(islands)){
    const c=islands[k],d=await prepareIsland(k);
    const get=(x,y,z)=>d.getBlock({x:x+c.x,y:y+c.y,z:z+c.z}).typeId;
+   const membrane=d.getBlock({x:c.x,y:c.y+1,z:c.z+(k==='casino'||k==='paseo'?c.h-4:34)});
+   check(k+' membrane faces the island',membrane.permutation.getState('warland:frontal')===true);
    check(k+' made',world.getDynamicProperty('warland:isla_'+k)==='ready',get(0,-1,0));
-   const version='warland:taller03_'+k;
+   const version='warland:taller04_'+k;
    check(k+' built directly from Taller',world.getDynamicProperty(version)===true&&world.getDynamicProperty('warland:architecture_95_'+k)===undefined);
    if(k==='casino'){
-    check('golden crescent, compass and open dome',get(-3,10,-12)==='minecraft:ochre_froglight'&&get(0,-1,0)==='minecraft:ochre_froglight'&&get(0,17,0)==='minecraft:air');
+    check('pearl crescent, compass and open dome',get(-3,10,-12)==='minecraft:pearlescent_froglight'&&get(0,-1,0)==='minecraft:pearlescent_froglight'&&get(0,17,0)==='minecraft:air');
     check('old slot facade gone',get(0,3,-12)!=='minecraft:emerald_block');
-   }else if(k==='paseo')check('pediment crest',get(10,18,-3)==='minecraft:gold_block');
+   }else if(k==='paseo')check('pediment crest',get(10,18,-3)==='minecraft:smooth_quartz');
    else check('new canopy and floodlights',get(3,14,23)===(k==='disco'?'minecraft:sea_lantern':'minecraft:shroomlight')&&get(36,22,25)==='minecraft:sea_lantern');
    const old=new Map(),next=new Map();
    function flatten(rows,dest){
@@ -103,6 +106,7 @@ system.runTimeout(async()=>{
    await wait(22);
    check(k+' trip',await visit(p,k));await wait(8);
    check(k+' landed',placeOf(p)===k&&!inPast(p)&&!inMarket(p),p.location);
+   if(k==='futbol'||k==='disco')check('by locker '+k,Math.abs(p.location.z-(c.z-22))<=3,p.location);
    if(k==='casino'){
     for(const t of tables){
      check(t.kind,get(t.x,0,t.z)==='warland:gruta_mando');
@@ -138,6 +142,10 @@ system.runTimeout(async()=>{
      const a=rec(user);
      check('spin '+user.name,user.getDynamicProperty('warland:sala_partidas')===1&&[28,31,38].includes(a.balance)&&a.balance===score.getScore(user),a.balance);
     }
+    move(p,tables[2]);await wait(3);
+    const money=balance(p);let decisions=0;
+    await play(p,tables[2],async()=>{decisions++;return 0});
+    check('nacre one decision, settled once',decisions===1&&[money-2,money+4].includes(balance(p)),[money,balance(p),decisions]);
     const r={id:rec(p).id,mobs:0,playMs:0,broken:0,placed:0},context={recordFor:()=>r};
     for(const mob of ['candil','regente','cascajo','sierpe','voltaica','candil'])observe(p,'warland:'+mob);
     check('five species only for observer',goals(p,r)[0][2]===5&&goals(q,r)[0][2]===0,goals(p,r)[0]);

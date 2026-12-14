@@ -3229,7 +3229,9 @@
             ]
           }
         }
-      }
+      },
+      "anim_time_update": "return q.anim_time + q.delta_time * math.clamp(1.05 + q.ground_speed * 0.13, 1.05, 1.8);",
+      "blend_transition": 0.08
     },
     "animation.warland.mordebrote.brote": {
       "loop": true,

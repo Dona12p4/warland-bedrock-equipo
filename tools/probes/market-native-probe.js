@@ -18,7 +18,7 @@ system.runTimeout(async()=>{
   try{
  d.runCommand('tickingarea add circle 10000 190 10000 2 sirena_test true');await wait(32);
    // Let the engine finish loading the disposable fixture before placing any blocks.
-   for(let time=0;time<160;time+=2){
+   for(let time=0;time<720;time+=2){
     try{if(d.getBlock({x:9995,y:189,z:9995})&&d.getBlock({x:10011,y:190,z:10011}))break;}catch{}
     await wait(2);
    }
@@ -107,6 +107,7 @@ system.runTimeout(async()=>{
   const vendors=stock().filter(e=>e.typeId!=='warland:mercado_moneda');
   check('three sellers at buyer floor',vendors.length===3&&vendors.every(e=>Math.abs(e.location.y-c.y-1)<.1),vendors.map(e=>e.location));
   check('six lights lowered',[-13,-9,-5,5,9,13].every(x=>block(x,2,-4)==='minecraft:lantern'&&block(x,3,-4)==='minecraft:air'));
+  check('all stalls furnished',[-11,0,11].every((x,i)=>[1,-1].some(s=>['minecraft:pearlescent_froglight','minecraft:bookshelf','minecraft:white_wool'].includes(block(x+s*(i===1?5:2),4,-7))||block(x+s,5,-3)==='minecraft:white_wool')));
   check('three awnings',block(-11,6,-3)==='minecraft:red_wool'&&block(0,7,-3)==='minecraft:warped_planks'&&block(11,6,-3)==='minecraft:purple_wool');
   check('four corners of arch',[-1,1].every(side=>[1,6].every(y=>market.getBlock(at(18+side*2,y,-2)).isSolid)));
   check('flat path on both sides',[-1,-3].every(z=>[17,18,19].every(x=>market.getBlock(at(x,0,z)).isSolid)));

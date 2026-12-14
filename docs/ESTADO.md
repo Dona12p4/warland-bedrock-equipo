@@ -1,3 +1,7 @@
+## Revisión 0.8.105 en la rama del autor
+
+Consultar los [cambios de juego](AJUSTES-08105.md), los [criterios que se deben mantener](CRITERIOS-JUGABLES.md) y el [flujo de equipo](FLUJO-EQUIPO.md). La última combinación de partida de referencia es 0.8.104.
+
 ## Mapa de equipo actualizado · 14 de diciembre de 2026
 
 La [descarga del laboratorio](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-204314) incluye la base de la partida nueva de ese día y los 37 módulos públicos de la 0.8.104. Conserva 137 chunks de la zona del lobby y 11.282 de El Pasado. El día inicial es el 1. Se excluyen perfiles, inventarios personales, textos privados, órdenes almacenadas y progreso de jugadores. El mapa anterior del 8 de noviembre sigue en el historial de versiones.

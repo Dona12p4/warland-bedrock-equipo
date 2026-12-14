@@ -547,7 +547,11 @@ function tickScene(e, elapsed) {
 function radiantShower(e, falling) {
     const track = nextStreak(e, falling, cameraTracks.get(e)?.offset);
     if (!track) return;
-    emitStreak(world.getDimension(e.dimension), visualPositionForEvent(e, sceneWarmupTicks(e) + falling), track);
+    const d=world.getDimension(e.dimension),at=visualPositionForEvent(e,sceneWarmupTicks(e)+falling);
+    for(const [x,z] of [[0,0],[-11,4],[10,-8],[6,13],[-5,-14]]){
+        const shifted=(p,f)=>({x:p.x+x*f,y:p.y,z:p.z+z*f});
+        emitStreak(d,at,{start:shifted(track.start,1),end:shifted(track.end,.77)});
+    }
 }
 
 const previewUntil = new Map();
@@ -561,12 +565,12 @@ export function previewShower(player, isAdmin) {
     previewUntil.set(dim.id, now + delay + shots.at(-1).tick + SHOWER_TICKS);
     if(dim.id==='minecraft:overworld'&&String(dim.getWeather()).toLowerCase()!=='clear') dim.runCommand('weather clear 120');
     player.onScreenDisplay.setActionBar('§bMira hacia arriba');
-    for (const shot of shots) {
+    for(let i=0;i<shots.length;i+=5){
         system.runTimeout(() => {
             if (!player.isValid || player.dimension.id !== dim.id || !isAdmin(player) || !dim.isChunkLoaded(eye)) return;
             // Bound the emitter to a loaded, nearby column, even at low render distance.
-            emitStreak(dim, {x:eye.x,y:Math.min(eye.y+12,shot.start.y),z:eye.z},shot);
-        }, delay + shot.tick);
+            for(const shot of shots.slice(i,i+5))emitStreak(dim, {x:eye.x,y:Math.min(eye.y+12,shot.start.y),z:eye.z},shot);
+        }, delay + shots[i].tick);
     }
 }
 

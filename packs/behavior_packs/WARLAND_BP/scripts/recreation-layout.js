@@ -10,7 +10,7 @@ export const symbols=['diamond_block','emerald_block','gold_block','redstone_blo
 const originals=[
  {x:-4,z:5,kind:'rodillos',name:'Tres joyas',icon:'textures/blocks/gold_block'},
  {x:5,z:5,kind:'ruleta',name:'Ruleta de doce luces',icon:'textures/blocks/redstone_block'},
- {x:-5,z:-3,kind:'memoria',name:'Memoria de nácar',icon:'textures/blocks/amethyst_block'},
+ {x:-5,z:-3,kind:'memoria',name:'Suerte de nácar',icon:'textures/blocks/amethyst_block'},
  {x:5,z:-3,kind:'reflejos',name:'Pulso de oro',icon:'textures/blocks/emerald_block'}
 ];
 // Taller 03. The plan itself is the final building, both in a new world
@@ -18,11 +18,11 @@ const originals=[
 // Group 1 surrounds the compass. Two complete sets flank the main aisle.
 const banks=[ [[-13,3],[-7,11],[-13,-3],[-8,-8]], [[7,11],[13,3],[8,-8],[13,-3]] ];
 export const tables=[...originals,...banks.flatMap(bank=>bank.map(([x,z],i)=>({...originals[i],x,z})))];
-export function layout(key){
+export function layout(key,previous=false){
  const {w,h}=islands[key],plan=[],sides=[-1,1];
  const cube=(x,y,z,X,Y,Z,id)=>plan.push([Math.min(x,X),Math.min(y,Y),Math.min(z,Z),Math.max(x,X),Math.max(y,Y),Math.max(z,Z),id.includes(':')?id:'minecraft:'+id]);
  const put=(x,y,z,id)=>cube(x,y,z,x,y,z,id);
- const rim='polished_blackstone_bricks',dark='black_concrete',lo='polished_deepslate',gold='gold_block',brass='waxed_cut_copper',moon='ochre_froglight',sky='sea_lantern',sun='shroomlight',wall='blue_terracotta',cool='dark_prismarine',red='red_concrete',ivory='smooth_quartz';
+ const rim='polished_blackstone_bricks',dark='black_concrete',lo='polished_deepslate',gold=previous||key==='futbol'||key==='disco'?'gold_block':key==='paseo'?'smooth_quartz':'dark_prismarine',brass=previous||key==='futbol'||key==='disco'?'waxed_cut_copper':'polished_basalt',moon=previous||key!=='casino'?'ochre_froglight':'pearlescent_froglight',sky='sea_lantern',sun='shroomlight',wall='blue_terracotta',cool='dark_prismarine',red='red_concrete',ivory='smooth_quartz';
  const field=key==='futbol'||key==='disco',hall=key==='casino';
  const crest=(x,y,z,rows,color)=>rows.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='#')put(x+i-(row.length>>1),y-j,z,color)}));
  const lamp=(x,y,z,light=moon)=>{
@@ -106,6 +106,7 @@ export function layout(key){
    else if(r<5&&(!a||!b||a===b))id=a===b?moon:gold;
    if(a>=8&&a<=10&&Math.abs(b-8)<=11-a)id='cyan_glazed_terracotta';
   }else if(a===3||b===4)id=gold;
+  if(hall&&!previous&&a===b&&r>5&&r<9)id='gold_block';
   put(x,-1,z,id);
  }
  if(!hall){
@@ -139,6 +140,28 @@ export function layout(key){
   for(const s of sides){
    cube(s*5,0,-7,s*5,7,-7,rim);cube(s*5,1,-6,s*5,6,-6,brass);
    cube(s*4,7,-7,s,7,-7,brass);lamp(s*5,8,-7);
+  }
+  if(!previous){
+   // Two running lanes, split colours, team pennants and covered benches.
+   for(const s of sides){
+    const lane=s<0?'red_concrete':'cyan_concrete';
+    for(let i=0;i<=9;i++){
+     const x=s*(2+i),z=8-Math.floor(i/2);
+     cube(x,-1,z-1,x,-1,z+1,lane);
+     if(!(i%2))put(x,-1,z,'white_concrete');
+    }
+    for(const t of sides)cube(10*s+t*2,-1,-4,10*s+t*2,-1,5,'smooth_quartz');
+    for(const z of [1,9]){
+     cube(s*16,0,z,s*16,4,z,'polished_andesite');
+     cube(s*16,1,z,s*16,3,z,'sea_lantern');
+    }
+    cube(s*15,0,2,s*16,0,8,'spruce_planks');
+    cube(s*16,1,2,s*16,1,8,'stripped_spruce_log');
+    for(let z=1;z<=9;z++)cube(s*14,5,z,s*17,5,z,z%3?lane:'white_concrete');
+    for(let i=0;i<3;i++)cube(s*(2+i),0,-11+i,s*(2+i),2-i,-10+i,'moss_block');
+    cube(s*2,0,-10,s*2,9,-10,'polished_andesite');
+    for(let i=0;i<4;i++)cube(s*(3+i),7+i%2,-10,s*(3+i),9,-10,i===1?'white_wool':lane);
+   }
   }
   arch(0,h-4,'juegos',ivory);return plan;
  }

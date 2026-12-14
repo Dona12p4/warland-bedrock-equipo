@@ -96,7 +96,8 @@ for(let i=0;i<=6;i++){
  const selected=[];
  for(let index=0;index<20;index++){
   const slice=context.paginate(data,index);
-  assert(slice.rows.length<=11);
+  assert.equal(slice.rows.length,data.rows.length);
+  assert(!slice.rows.some(r=>r.offset||['Anterior','Siguiente'].includes(r.text)));
   selected.push(...Array.from(slice.rows.slice(1).filter(r=>!r.offset),r=>r.text));
   if(!slice.rows.some(r=>r.offset===1))break;
  }

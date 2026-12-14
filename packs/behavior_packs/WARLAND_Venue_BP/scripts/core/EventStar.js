@@ -44,3 +44,11 @@ export function starCoordinates(at) {
     return {x:x % 4096, hx:Math.trunc(x/4096), y:Math.round(at.y),
         z:z % 4096, hz:Math.trunc(z/4096)};
 }
+
+// A marker belongs to the world. Looking away or leaving the area must hide it.
+export function starInView(eye,view,at) {
+    const x=at.x-eye.x,y=at.y-eye.y,z=at.z-eye.z,d=Math.hypot(x,y,z);
+    if(!(d>.6 && d<=96))return;
+    if((x*view.x+y*view.y+z*view.z)/d<.829)return;
+    return {direction:{x:x/d,y:y/d,z:z/d},distance:d};
+}
