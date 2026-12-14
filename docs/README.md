@@ -7,6 +7,9 @@ Para conocer lo instalado, empieza por la primera entrada de **Estado**. Las fic
 ## Versión y colaboración
 
 - [Estado de las entregas](ESTADO.md)
+- [Revisión de juego 0.8.105](AJUSTES-08105.md)
+- [Criterios de juego](CRITERIOS-JUGABLES.md)
+- [Ramas de autor, compañero y versión combinada](FLUJO-EQUIPO.md)
 - [Decisiones técnicas](DECISIONES.md)
 - [Archivo de versiones anteriores](HISTORIAL.md)
 - [Inicio de WARLAND con otra cuenta](INICIO-OTRA-CUENTA.md)
