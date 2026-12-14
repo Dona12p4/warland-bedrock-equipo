@@ -45,12 +45,16 @@
     "warland:claw_machine": {
       "name": "Máquina de garra",
       "summary": "Creación de TheDarkness6859, integrada en el pack completo. Clic derecho para jugar, WASD o joystick para mover la garra, otro clic para bajar y agacharse para salir. Seis peluches; cada intento gratuito conserva la probabilidad original de premio del 45 %. Solo los administradores pueden recoger la máquina."
+    },
+    "warland:rotulo_portal": {
+      "name": "Rótulo de portal",
+      "summary": "Indica el destino de cada puerta de La Cuna. Forma parte de la señalización del lobby."
     }
   },
   "systems": [
     {
       "name": "Forja de Brasa, Eco y Corona",
-      "summary": "Desde el día 8, busca Brasa en el Nether, Eco en la Hondonada Silente y Corona en las cuevas del Vacío. El ámbar de Raíz sigue en el mundo normal.",
+      "summary": "Desde el día 8, extrae ámbar con netherita y fabrica el pico de Raíz. Avanza por Brasa en el Nether, Eco en la Hondonada Silente y Corona en la Bóveda de Nácar. Cada mejora duplica el botín de las vetas anteriores.",
       "patterns": [
         "*/scripts/forge-*.js",
         "*/blocks/forja/*.json",
@@ -75,7 +79,10 @@
         "*/textures/items/*_corona.png",
         "*/recipes/sello_corona.json",
         "*/items/brasa_en_bruto.json",
-        "*/textures/items/brasa_en_bruto.png"
+        "*/textures/items/brasa_en_bruto.png",
+        "*/items/pico_*.json",
+        "*/recipes/pico_*.json",
+        "*/textures/items/pico_*.png"
       ]
     },
     {
@@ -304,12 +311,16 @@
     },
     {
       "name": "Lobby, regalos y cronología",
-      "summary": "Lobby protegido y cronología manual. La llegada de 11,1 segundos comienza en el centro de la espiral sobre las nubes con un trueno de Minecraft. A mitad de la bajada, la cámara se aleja para mostrar la luz. Al tocar suelo aparece WARLAND 3 BETA. Se activa en la primera entrada, al reaparecer sin otro punto válido y al cruzar la luz de El Pasado. Conserva camas, inventario y corazón. Regalos pendientes.",
+      "summary": "Sigue los rótulos del faro para ir a Tienda, Deportes, Mundo normal y Observatorio. La puerta verde busca tierra firme entre 160 y 1.000 bloques del faro. El calendario cambia el cristal del faro y el desgaste de los cuatro arcos sin cerrar las puertas. La llegada conserva tu cama, inventario y corazón.",
       "patterns": [
         "*lobby*",
         "*sanctuary*",
         "*spawn-polish*",
-        "*arrival*"
+        "*arrival*",
+        "*/scripts/wild-*.js",
+        "*/scripts/gate-stages.js",
+        "*/entities/rotulo_portal.json",
+        "*/entity/rotulo_portal.*"
       ]
     },
     {

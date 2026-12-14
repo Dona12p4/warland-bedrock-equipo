@@ -36,6 +36,16 @@
             "La pieza conserva nombre, desgaste y encantamientos compatibles. Pierde el adorno y las propiedades especiales de la netherita."
           ]
         }
+      ],
+      "keywords": [
+        "pico",
+        "picos",
+        "Raíz",
+        "Brasa",
+        "Eco",
+        "Corona",
+        "ámbar",
+        "netherita"
       ]
     },
     {
@@ -708,15 +718,20 @@
         "santuario",
         "cinemática",
         "luz",
-        "reaparición"
+        "reaparición",
+        "portal verde",
+        "destino aleatorio",
+        "arcos",
+        "faro",
+        "cristal"
       ],
-      "status": "Primera aventura y llegada conservadas en mundo normal 0.8.6; servidor conserva 0.7.8",
+      "status": "WARLAND 3 BETA · 0.8.106",
       "sections": [
         {
           "title": "Puertas de La Cuna · 0.8.106",
           "items": [
-            "Dorado lleva a la Tienda, violeta a Deportes y azul al Observatorio y su casino.",
-            "Permanece dos segundos en el verde para viajar a tierra firme a entre 160 y 1.000 bloques del centro del lobby. Salir antes cancela el viaje. Se evitan las parcelas y los destinos sin espacio para aterrizar.",
+            "Desde el faro, al norte está la Tienda (dorado), al este Deportes (violeta), al sur el Mundo normal (verde) y al oeste el Observatorio y su casino (azul).",
+            "Permanece dos segundos dentro del portal verde para viajar a tierra firme. El destino queda entre 160 y 1.000 bloques del centro del lobby, fuera de las parcelas. Si sales antes, el viaje se cancela.",
             "La piedra, los bordes de cuarzo y las lámparas de los cuatro arcos se deterioran con el calendario. La abertura conserva su tamaño."
           ]
         },

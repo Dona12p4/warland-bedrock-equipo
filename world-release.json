@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "tag": "world-20261214-204314",
+  "tag": "world-20261214-223016",
   "asset": "WARLAND-world.zip",
-  "sha256": "a10c9998ee9720572ba187e084c358ea5b7ddf3dd121d238d450901cbb472433",
-  "label": "WARLAND 3 BETA 0.8.104 - Lobby y El Pasado - 14-12-2026",
+  "sha256": "b384e67aaf68bbe86063af73175191e0ee50777d19de79f57f2e38e2b8bfa020",
+  "label": "WARLAND 3 BETA 0.8.106 - Picos, portales y mapa de equipo - 14-12-2026",
   "offlineBaseline": true,
-  "codeCommit": "34fb86d57fde556f4da56f726a95733d004caeb1",
-  "files": 3420,
-  "note": "Mapa de pruebas para el equipo. Día 1 con el lobby y El Pasado. Los 37 módulos corresponden al código de la 0.8.104. Sin perfiles, inventarios personales ni progreso de jugadores. Usa PREPARAR-EQUIPO desde main en un clon independiente para preparar los recursos locales. El ZIP es para el laboratorio."
+  "codeCommit": "968e548fe91f72d2ae55f510a3d03b896353aa4c",
+  "files": 3446,
+  "note": "Mapa de laboratorio del día 1 con el lobby y El Pasado. Incluye los 37 módulos públicos de la versión 0.8.106. Sin perfiles, inventarios ni progreso personal. Usa PREPARAR-EQUIPO desde main en un clon separado para preparar también el audio local."
 }

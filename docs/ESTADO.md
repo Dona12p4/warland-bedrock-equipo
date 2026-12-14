@@ -4,6 +4,10 @@ La [progresión minera y los portales](PICOS-Y-PORTALES.md) se integraron con la
 
 El equipo trabaja con 37 módulos públicos y el mapa de laboratorio sin perfiles personales. La preparación del laboratorio aplica los paquetes del código seleccionado. El mundo jugable y sus respaldos se conservan fuera de GitHub.
 
+## Mapa de laboratorio · 0.8.106
+
+La [descarga de equipo](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-223016) contiene los 37 módulos públicos de la 0.8.106. Se conservaron byte por byte los seis archivos de terreno y configuración de la base pública anterior. El mapa empieza en el día 1 con el lobby y El Pasado. No contiene perfiles ni progreso de la partida privada. Ejecuta PREPARAR-EQUIPO en un clon aparte para preparar el audio local. El preparador comprueba la huella de los 3.446 archivos empaquetados mediante el SHA256 del ZIP en `world-release.json`.
+
 ## Revisión 0.8.105 en la rama del autor
 
 Consultar los [cambios de juego](AJUSTES-08105.md), los [criterios que se deben mantener](CRITERIOS-JUGABLES.md) y el [flujo de equipo](FLUJO-EQUIPO.md). La última combinación de partida de referencia es 0.8.104.
