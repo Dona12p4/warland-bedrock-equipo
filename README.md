@@ -2,6 +2,8 @@
 
 **Beta 0.8.104** · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
 
+**Mapa del 14 de diciembre** · [Descarga de equipo](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-204314) con el lobby y El Pasado en el día 1. Usa un clon nuevo para probar el mapa sin alterar otra partida. El preparador descarga el ZIP y valida su huella.
+
 La fuente de los 37 módulos está en [packs](packs/). El complemento completo reúne un paquete de comportamiento y uno de recursos. La partida con sus construcciones, inventarios y progreso se guarda por separado. El mundo de pruebas de `world-release.json` tiene su propia fecha de publicación.
 
 | Para trabajar en | Abre |
@@ -28,13 +30,13 @@ Los sonidos de Mixkit con restricciones de redistribución se preparan en local.
 El companero trabaja en Linux instalado directamente y tiene arranque dual Windows. Desde la terminal donde ya usa Codex:
 
 ```bash
-git clone --branch codex/publicacion-0882 https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
+git clone --branch main https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
 cd WARLAND-Equipo-104
 bash PREPARAR-EQUIPO.sh
 bash ABRIR-CODEX.sh
 ```
 
-Si ya existe el clon, entrar en el y ejecutar los dos ultimos comandos; no clonarlo encima. El preparador instala herramientas faltantes con apt cuando esta disponible, solicita su propia autenticacion GitHub, descarga la base, registra las comprobaciones y prepara BDS Linux en Ubuntu 22.04+ x86_64. Python minimo 3.10. En otra distribucion prepara codigo/contexto y deja indicada la prueba nativa pendiente. Tambien se puede elegir `bash PREPARAR-EQUIPO.sh --solo-codigo`.
+Para conservar un laboratorio anterior, utiliza un nombre de carpeta que todavía esté libre. Si ya tienes un clon de esta versión, entra en él y ejecuta los dos últimos comandos. El preparador instala herramientas faltantes con apt cuando esta disponible, solicita su propia autenticacion GitHub, descarga la base, registra las comprobaciones y prepara BDS Linux en Ubuntu 22.04+ x86_64. Python minimo 3.10. En otra distribucion prepara codigo/contexto y deja indicada la prueba nativa pendiente. Tambien se puede elegir `bash PREPARAR-EQUIPO.sh --solo-codigo`.
 
 `ABRIR-CODEX.sh` inicia su Codex instalado con la carpeta correcta, sin cambiar modelo, autenticacion ni permisos. AGENTS.md aporta las reglas de trabajo y dirige a las decisiones/estado compartidos. Puede pedir directamente una tarea; no necesita copiar las conversaciones del propietario.
 

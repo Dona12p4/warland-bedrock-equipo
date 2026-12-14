@@ -1,3 +1,9 @@
+## Mapa de equipo actualizado · 14 de diciembre de 2026
+
+La [descarga del laboratorio](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-204314) incluye la base de la partida nueva de ese día y los 37 módulos públicos de la 0.8.104. Conserva 137 chunks de la zona del lobby y 11.282 de El Pasado. El día inicial es el 1. Se excluyen perfiles, inventarios personales, textos privados, órdenes almacenadas y progreso de jugadores. El mapa anterior del 8 de noviembre sigue en el historial de versiones.
+
+Usa la referencia de `world-release.json` con la preparación del equipo. El paquete público omite las grabaciones privadas y las colecciones externas. Para comprobar la generación de las colecciones completas se necesitan las fuentes locales verificadas.
+
 ## Desarrollo desde un clon limpio · 0.8.104
 
 El laboratorio nuevo usa la misma versión del motor que la prueba de integración. Una instalación previa conserva su registro y su mundo. Las cinco fuentes de exploración se preparan por separado, con descarga voluntaria y verificación SHA-256. Se conservan los identificadores y el orden de los 37 módulos. Las sondas de Bedrock están en `tools/probes/`.

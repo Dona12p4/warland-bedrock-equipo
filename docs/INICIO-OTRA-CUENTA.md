@@ -5,7 +5,7 @@ El catalogo es https://dona12p4.github.io/warland-bedrock-equipo/.
 
 ## Actualización 0.8.104
 
-Si ya tienes cambios en `addons-Dark` o en otro clon, deja esa carpeta tal como está. Ejecuta la preparación de abajo en una carpeta nueva. El nombre histórico de la rama de la [propuesta 11](https://github.com/Dona12p4/warland-bedrock-equipo/pull/11) termina en 0882. La versión de juego se indica en [Estado](ESTADO.md).
+Si ya tienes cambios en `addons-Dark` o en otro clon, deja esa carpeta tal como está. Ejecuta la preparación de abajo en una carpeta nueva. El código y la referencia del mapa del 14 de diciembre ya están en `main`. La versión de juego se indica en [Estado](ESTADO.md).
 
 - Para jugar en el laboratorio usa el clon completo de Git. Un ZIP del código carece del historial y de la referencia `origin/main`.
 - Un laboratorio nuevo descarga Bedrock 1.26.70.3. Una copia que ya tenga Bedrock 1.26.60.6 conserva su versión. No copies la carpeta `.local` entre equipos o entre versiones.
@@ -33,7 +33,7 @@ Para Codex CLI, la configuracion duradera de WARLAND esta en el repositorio, no 
 Desde la terminal donde ya tiene Codex instalado:
 
 ```bash
-git clone --branch codex/publicacion-0882 https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
+git clone --branch main https://github.com/Dona12p4/warland-bedrock-equipo.git WARLAND-Equipo-104
 cd WARLAND-Equipo-104
 bash PREPARAR-EQUIPO.sh
 bash ABRIR-CODEX.sh
