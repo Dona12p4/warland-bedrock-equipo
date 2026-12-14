@@ -1,3 +1,5 @@
+import { riftOwnsSneak } from '../core/RiftActivity.js';
+import { actionBar } from './ActionBar.js';
 import { EquipmentSlot, GameMode, Player, system, world } from '@minecraft/server';
 import { TOTEM as C, TOTEM_TEXT as T } from '../config/PrimordialTotem.js';
 import { canopyBlocks, canopyImpulse } from '../equipment/PrimordialTotem.js';
@@ -7,6 +9,7 @@ import { equipmentCanAffect } from './Equipment.js';
 import { isCameraActive } from './Presentation.js';
 const clock = new AbilityClock(), sneaking = new Map();
 const casts = new Map();
+const readyShown = new WeakSet();
 const now = () => clock.now(Date.now());
 function offhand(p) { return p.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Offhand)?.typeId === C.item; }
 function mainhand(p) { return p.getComponent('minecraft:inventory')?.container?.getItem(p.selectedSlotIndex)?.typeId === C.item; }
@@ -14,69 +17,89 @@ function alive(p) { return p.isValid && (p.getComponent('minecraft:health')?.cur
 function held(c) {
     return c.offhand ? offhand(c.player) : c.player.selectedSlotIndex === c.slot && mainhand(c.player);
 }
-function clearSight(p, e) {
-    const a = p.getHeadLocation(), b = e.getHeadLocation(), d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, n = Math.hypot(d.x, d.y, d.z);
-    return n < .1 || !p.dimension.getBlockFromRay(a, { x: d.x / n, y: d.y / n, z: d.z / n }, { maxDistance: n, includeLiquidBlocks: false, includePassableBlocks: false });
+function clearSight(dimension, a, e) {
+    const b = e.getHeadLocation(), d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, n = Math.hypot(d.x, d.y, d.z);
+    return n < .1 || !dimension.getBlockFromRay(a, { x: d.x / n, y: d.y / n, z: d.z / n }, { maxDistance: n, includeLiquidBlocks: false, includePassableBlocks: false });
 }
+function optionalVisual(effect) { try {
+    effect();
+}
+catch { /* La presentación no bloquea el rugido. */ } }
 function start(p, secondary = false) {
     if (!alive(p) || isCameraActive(p) || casts.has(p.id) || (secondary ? !offhand(p) : !mainhand(p)))
         return;
     const time = now(), remaining = remainingCooldown(p.getDynamicProperty(C.key), time);
     if (remaining) {
-        p.onScreenDisplay.setActionBar(T.cooldown(Math.ceil(remaining / 1000)));
+        actionBar(p, 'result', T.cooldown(Math.ceil(remaining / 1000)));
         return;
     }
     reserveCooldown(p, C.key, time, C.cooldownMs);
+    readyShown.delete(p);
     casts.set(p.id, { player: p, dimension: p.dimension.id, offhand: secondary, slot: p.selectedSlotIndex, impact: system.currentTick + C.impactTicks });
-    p.startItemCooldown(C.cooldown, C.cooldownMs / 50);
-    p.playAnimation(C.signal, { controller: 'warland_venue:totem_signal', blendOutTime: .1, stopExpression: 'q.any_animation_finished' });
-    p.playAnimation('animation.warland_venue.totem_arm_' + (secondary ? 'leftArm' : 'rightArm'), { controller: 'warland_venue:totem_arm', stopExpression: 'q.any_animation_finished', blendOutTime: .1 });
-    p.onScreenDisplay.setActionBar(T.casting);
+    optionalVisual(() => p.startItemCooldown(C.cooldown, C.cooldownMs / 50));
+    optionalVisual(() => p.playAnimation('animation.warland_venue.totem_arm_' + (secondary ? 'leftArm' : 'rightArm'), { controller: 'warland_venue:totem_arm', stopExpression: 'q.any_animation_finished', blendOutTime: .1 }));
+    optionalVisual(() => actionBar(p, 'result', T.casting));
 }
 function roar(p) {
-    const origin = p.location, direction = p.getViewDirection(), dimension = p.dimension;
-    dimension.playSound('warland_venue.totem_roar', origin, { volume: 1, pitch: 1 });
-    dimension.playSound('mob.ravager.roar', origin, { volume: 1, pitch: .72 });
-    dimension.playSound('block.amethyst_block.chime', origin, { volume: .65, pitch: .55 });
-    for (const friend of dimension.getPlayers({ location: origin, maxDistance: C.allyRange })) {
-        if (!alive(friend) || !clearSight(p, friend))
-            continue;
-        friend.addEffect('strength', C.buffTicks, { amplifier: 0, showParticles: true });
-        friend.addEffect('speed', C.buffTicks, { amplifier: 0, showParticles: true });
-    }
-    const targets = dimension.getEntities({ location: origin, maxDistance: C.range, closest: C.maxTargets, excludeTypes: ['minecraft:item', 'minecraft:xp_orb'] });
-    for (const e of targets) {
-        if (e instanceof Player || !['monster', 'warland_rift_attacker', 'warland_colossus'].some(family => e.matches({ families: [family] })) || e.getComponent('minecraft:tameable')?.isTamed || !equipmentCanAffect(p, e) ||
-            !inCombatCone(origin, direction, e.location, C.range, C.angle) || !clearSight(p, e))
-            continue;
-        e.addEffect('slowness', C.slowTicks, { amplifier: C.slowAmplifier, showParticles: true });
-        const x = e.location.x - origin.x, z = e.location.z - origin.z, n = Math.max(.01, Math.hypot(x, z));
-        e.applyKnockback({ x: x / n * 1.15, z: z / n * 1.15 }, .28);
-    }
-    // Tres frentes espaciados. La captura usa datos del lanzamiento, nunca sigue al jugador.
-    const yaw = Math.atan2(direction.x, direction.z);
-    for (let band = 0; band < 3; band++)
-        for (let step = 0; step < 5; step++) {
-            system.runTimeout(() => {
-                const radius = .6 + (step + 1) * 1.48;
-                for (let dot = 0; dot < 9; dot++) {
-                    const a = yaw + (dot / 8 - .5) * Math.PI / 3;
-                    try {
-                        dimension.spawnParticle(C.particle, { x: origin.x + Math.sin(a) * radius, y: origin.y + 1, z: origin.z + Math.cos(a) * radius });
-                    }
-                    catch { /* Chunk descargado. */ }
-                }
-            }, 1 + band * 3 + step * 2);
+    const origin = p.location, head = p.getHeadLocation(), direction = p.getViewDirection(), dimension = p.dimension;
+    optionalVisual(() => dimension.playSound('warland_venue.totem_roar', origin, { volume: 1, pitch: 1 }));
+    optionalVisual(() => dimension.playSound('mob.ravager.roar', origin, { volume: 1, pitch: .72 }));
+    optionalVisual(() => dimension.playSound('block.amethyst_block.chime', origin, { volume: .65, pitch: .55 }));
+    for (const friend of dimension.getPlayers({ location: origin, maxDistance: C.allyRange }))
+        try {
+            if (!alive(friend) || !clearSight(dimension, head, friend))
+                continue;
+            friend.addEffect('strength', C.buffTicks, { amplifier: 0, showParticles: true });
+            friend.addEffect('speed', C.buffTicks, { amplifier: 0, showParticles: true });
         }
+        catch { /* Un aliado no disponible no impide potenciar a los demás. */ }
+    const targets = dimension.getEntities({ location: origin, maxDistance: C.range, closest: C.maxTargets, excludeTypes: ['minecraft:item', 'minecraft:xp_orb'] });
+    for (const e of targets)
+        try {
+            if (!e.isValid || e instanceof Player)
+                continue;
+            const at = e.location;
+            if (!inCombatCone(origin, direction, at, C.range, C.angle) || !['monster', 'warland_rift_attacker', 'warland_colossus'].some(family => e.matches({ families: [family] })) ||
+                e.getComponent('minecraft:tameable')?.isTamed || e.getComponent('minecraft:tamemount')?.isTamed || !equipmentCanAffect(p, e) || !clearSight(dimension, head, e))
+                continue;
+            e.addEffect('slowness', C.slowTicks, { amplifier: C.slowAmplifier, showParticles: true });
+            const x = at.x - origin.x, z = at.z - origin.z, n = Math.max(.01, Math.hypot(x, z));
+            e.applyKnockback({ x: x / n * 1.15, z: z / n * 1.15 }, .28);
+        }
+        catch { /* Un receptor inválido no cancela el rugido. */ }
+    // Dos frentes espaciados. La captura usa datos del lanzamiento, nunca sigue al jugador.
+    const yaw = Math.atan2(direction.x, direction.z), waves = new Map();
+    for (let band = 0; band < 2; band++)
+        for (let step = 0; step < 4; step++) {
+            const delay = 1 + band * 3 + step * 2;
+            const steps = waves.get(delay) ?? [];
+            steps.push(step);
+            waves.set(delay, steps);
+        }
+    const rays = Array.from({ length: 7 }, (_, dot) => {
+        const a = yaw + (dot / 6 - .5) * Math.PI / 3;
+        return { x: Math.sin(a), z: Math.cos(a) };
+    });
+    for (const [delay, steps] of waves)
+        system.runTimeout(() => {
+            for (const step of steps) {
+                const radius = (step + 1) * C.range / 4;
+                for (const ray of rays)
+                    optionalVisual(() => dimension.spawnParticle(C.particle, { x: origin.x + ray.x * radius, y: origin.y + 1, z: origin.z + ray.z * radius }));
+            }
+        }, delay);
 }
 function canopy(p) {
     if (p.isFlying || p.isGliding || p.isSwimming || p.isSneaking || p.getComponent('minecraft:riding'))
         return;
-    const at = p.location, d = p.dimension;
-    const cells = [d.getBlock(at), d.getBlock({ ...at, y: at.y + 1 }), d.getBlock({ ...at, y: at.y - .15 })];
-    if (!cells.some(b => b && canopyBlocks.has(b.typeId)))
+    const input = p.inputInfo.getMovementVector();
+    if (Math.hypot(input.x, input.y) < .05)
         return;
-    const push = canopyImpulse(p.inputInfo.getMovementVector(), p.getRotation().y, p.getVelocity());
+    const at = p.location, d = p.dimension;
+    const slowed = (y) => canopyBlocks.has(d.getBlock({ x: at.x, y, z: at.z })?.typeId ?? '');
+    if (!slowed(at.y) && !slowed(at.y + 1) && (Math.floor(at.y) === Math.floor(at.y - .15) || !slowed(at.y - .15)))
+        return;
+    const push = canopyImpulse(input, p.getRotation().y, p.getVelocity());
     if (push)
         p.applyImpulse(push);
 }
@@ -88,44 +111,64 @@ export function registerPrimordialTotem() {
     world.afterEvents.playerLeave.subscribe(({ playerId }) => { casts.delete(playerId); sneaking.delete(playerId); });
     system.runInterval(() => {
         const tick = system.currentTick;
-        for (const [id, c] of casts) {
-            const p = c.player;
-            if (!alive(p) || p.dimension.id !== c.dimension || !held(c) || isCameraActive(p)) {
-                casts.delete(id);
-                if (p.isValid)
-                    p.onScreenDisplay.setActionBar(T.interrupted);
-                continue;
-            }
-            if (tick >= c.impact) {
-                casts.delete(id);
-                try {
-                    roar(p);
-                }
-                catch (error) {
-                    console.warn('Totem roar', error);
-                    p.sendMessage(T.error);
-                }
-            }
-        }
-        for (const p of world.getAllPlayers()) {
-            const equipped = offhand(p), last = sneaking.get(p.id);
-            sneaking.set(p.id, p.isSneaking);
-            if (!alive(p) || isCameraActive(p))
-                continue;
+        for (const [id, c] of casts)
             try {
+                const p = c.player;
+                if (!alive(p) || p.dimension.id !== c.dimension || !held(c) || isCameraActive(p)) {
+                    casts.delete(id);
+                    if (p.isValid)
+                        actionBar(p, 'result', T.interrupted);
+                    continue;
+                }
+                if (tick >= c.impact) {
+                    casts.delete(id);
+                    try {
+                        roar(p);
+                    }
+                    catch (error) {
+                        console.warn('Totem roar', error);
+                        p.sendMessage(T.error);
+                    }
+                }
+            }
+            catch (error) {
+                casts.delete(id);
+                console.warn('Totem cast', error);
+            }
+        const hudTick = tick % 20 === 0;
+        for (const p of world.getAllPlayers())
+            try {
+                if (!p.isValid)
+                    continue;
+                const equipped = offhand(p), last = sneaking.get(p.id), sneak = p.isSneaking;
+                if (last !== sneak)
+                    sneaking.set(p.id, sneak);
+                const showHud = hudTick && !casts.has(p.id) && (equipped || mainhand(p));
+                if (!equipped && !showHud) {
+                    if (hudTick)
+                        readyShown.delete(p);
+                    continue;
+                }
+                if (!alive(p) || isCameraActive(p))
+                    continue;
                 if (equipped) {
-                    if (last === false && p.isSneaking)
-                        start(p, true);
+                    if (last === false && sneak && !riftOwnsSneak(p)) {
+                        const selected = p.getComponent('minecraft:inventory')?.container?.getItem(p.selectedSlotIndex);
+                        if (selected?.typeId !== 'warland_venue:agenda')
+                            start(p, true);
+                    }
                     canopy(p);
                 }
-                if ((equipped || mainhand(p)) && tick % 20 === 0 && !casts.has(p.id)) {
+                if (showHud && !casts.has(p.id)) {
                     const left = remainingCooldown(p.getDynamicProperty(C.key), now());
-                    p.onScreenDisplay.setActionBar(left ? T.cooldown(Math.ceil(left / 1000)) : T.ready);
+                    if (left)
+                        actionBar(p, equipped ? 'secondary' : 'weapon', T.cooldown(Math.ceil(left / 1000)));
+                    else if (!readyShown.has(p) && actionBar(p, 'result', T.ready))
+                        readyShown.add(p);
                 }
             }
             catch (error) {
                 console.warn('Totem update', error);
             }
-        }
     }, 1);
 }

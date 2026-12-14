@@ -13,7 +13,6 @@ const engine=moduleURL(`
  export const InputButton={Jump:'jump'},ButtonState={Pressed:'pressed'};export class MolangVariableMap{setColorRGB(){}}
 `);
 registerHooks({resolve(s,c,n){
- if(c.parentURL?.includes('/bedrock/ColossusGear.js')&&s==='./Presentation.js')return {url:moduleURL('export const hasOwnedCamera=p=>!!p.meteorCamera;'),shortCircuit:true};
  if(s==='@minecraft/server')return {url:engine,shortCircuit:true};
  if(c.parentURL?.includes('/bedrock/ColossusGear.js')&&s==='./Equipment.js')return {url:moduleURL('export const equipmentCanAffect=(p,e)=>p!==e&&!e.protected;'),shortCircuit:true};
  if(c.parentURL?.includes('/bedrock/ColossusGear.js')&&s==='./SmithPreview.js')return {url:moduleURL('export const smithSanctuaryAnchor=()=>undefined;'),shortCircuit:true};
@@ -26,6 +25,7 @@ const system={currentTick:1,run:fn=>waits.push([system.currentTick+1,fn]),runTim
 globalThis.colossusGearHarness={world,system};
 const {Player}=await import('@minecraft/server');
 const {registerColossusGear,registerColossusGearComponents}=await import('../src/bedrock/ColossusGear.js');
+const {tickVenueCamera,recoverVenueCamera}=await import('../src/bedrock/VenueCamera.js');
 let use;
 registerColossusGearComponents({registerCustomComponent:(id,e)=>{assert.equal(id,C.component);use=e.onUse;}});
 registerColossusGear({isCombatProtected:p=>!!p.protected,state:{settings:{exclusions:[]}}});
@@ -34,6 +34,7 @@ function tick(count=1){
   system.currentTick++;
   for(let n=0;n<waits.length;){const [t,fn]=waits[n];if(t>system.currentTick){n++;continue;}waits.splice(n,1);fn();}
   for(const fn of intervals)fn();
+  for(const p of players)tickVenueCamera(p);
  }
 }
 function slotIds(prefix){return ['helmet','chestplate','leggings','boots'].map(n=>'warland_meteor:'+prefix+'_'+n);}
@@ -54,7 +55,8 @@ function arena(){
    onScreenDisplay:{setActionBar(){}},getComponent(k){if(k==='minecraft:equippable')return {getEquipment:s=>this.armor[s]};
     if(k==='minecraft:inventory')return {container:{getItem:()=>this.item,setItem:(s,i)=>{this.item=i;}}};
     if(k==='minecraft:health')return {currentValue:this.health,effectiveMax:20};}
- });p.views=[];p.camera={setCamera:id=>p.views.push(id),clear:()=>p.views.push('clear')};players.push(p);mobs.push(p);
+ });p.views=[];p.camera={setCamera:id=>p.views.push(id),clear:()=>p.views.push('clear')};
+ p.runCommand=()=>{p.views.push('clear');return {successCount:1};};players.push(p);mobs.push(p);
  const weapon=cfg=>{const wear={damage:0,maxDurability:cfg.maxDurability,unbreakable:false};
   p.item={typeId:cfg.id,getComponent:()=>wear};return wear;};
  const equip=s=>{for(const [i,slot] of ['helmet','chestplate','leggings','boots'].entries())p.armor[slot]={typeId:slotIds(s)[i]};};
@@ -145,17 +147,17 @@ test('Quitina alcanza el cuerpo en los bordes y distingue un camello silvestre d
  for(const e of [saddled,leashed,named,ridden,owned,occluded,outside])assert.deepEqual(e.hits,[],e.id);
 });
 
-test('Vista trasera de Quitina durante la inmersión y su salida; se recupera al reaparecer y cede al meteorito',()=>{
+test('Vista trasera de Quitina durante la inmersión y su salida; respeta una toma reconciliada de otro propietario',()=>{
  const key='warland_venue:chitin_dive_camera',start=p=>listeners.get('aplayerButtonInput')({player:p,button:'jump',newButtonState:'pressed'});
  const {p,equip}=arena();
  start(p);assert.deepEqual(p.views,[]);
  equip('chitin');start(p);assert.deepEqual(p.views,['minecraft:third_person']);
  tick(C.chitin.duration+3);assert.equal(p.getDynamicProperty(key),true);
- tick();assert.deepEqual(p.views,['minecraft:third_person','clear']);assert.equal(p.getDynamicProperty(key),undefined);
- const next=arena();next.equip('chitin');start(next.p);next.p.meteorCamera=true;
- next.p.armor.helmet=undefined;tick();assert.deepEqual(next.p.views,['minecraft:third_person']);assert.equal(next.p.getDynamicProperty(key),undefined);
- const reload=arena();reload.p.setDynamicProperty(key,true);listeners.get('aplayerSpawn')({player:reload.p});tick();
- assert.deepEqual(reload.p.views,['clear']);
+ tick(4);assert.deepEqual(p.views,['minecraft:third_person','clear','clear']);assert.equal(p.getDynamicProperty(key),undefined);
+ const next=arena();next.equip('chitin');start(next.p);next.p.setDynamicProperty('warland_venue:camera_until',Date.now()+4500);
+ next.p.armor.helmet=undefined;tick(2);assert.deepEqual(next.p.views,['minecraft:third_person']);assert.equal(next.p.getDynamicProperty(key),undefined);
+ const reload=arena();reload.p.setDynamicProperty(key,true);recoverVenueCamera(reload.p);tick(4);
+ assert.deepEqual(reload.p.views,['clear','clear']);
 });
 
 test('Quitina completa amortigua las quemaduras y las hogueras; lava y piezas mezcladas siguen la regla nativa',()=>{

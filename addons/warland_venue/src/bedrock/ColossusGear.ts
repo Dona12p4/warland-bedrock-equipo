@@ -1,3 +1,5 @@
+import {venuePreferences} from './VenuePreferences.js';
+import {actionBar} from './ActionBar.js';
 import {world,system,Player,GameMode,EntityDamageCause,EntitySwingSource,EquipmentSlot,InputButton,ButtonState,MolangVariableMap,type Entity,type ItemComponentRegistry,type Dimension} from '@minecraft/server';
 import {COLOSSUS_GEAR_CONFIG as C} from '../config/ColossusGear.js';
 import {passableForShadow} from '../equipment/ShadowStep.js';
@@ -8,7 +10,7 @@ import {writeConfirmed} from '../core/Persistence.js';
 import {inSmithSanctuary} from '../core/SmithVisit.js';
 import {inspectTerrainBlock} from '../events/meteor/TerrainPlan.js';
 import {equipmentCanAffect} from './Equipment.js';
-import {hasOwnedCamera} from './Presentation.js';
+import {cameraLease,claimVenueCamera,followsCamera,releaseVenueCamera,showCameraExitHint,type CameraLease} from './VenueCamera.js';
 import {smithSanctuaryAnchor} from './SmithPreview.js';
 import type {Venue} from './Venue.js';
 
@@ -122,7 +124,7 @@ function activate(p:Player,id:string){
   const slot=p.selectedSlotIndex,inventory=bag(p),item=inventory?.getItem(slot),wear=item?.getComponent('minecraft:durability');
   if(!item||item.typeId!==id||!wear||!inventory)return;
   if(!canPayLight(wear.damage,wear.maxDurability,wear.unbreakable,cfg.cost)){
-    p.onScreenDisplay.setActionBar('Durabilidad insuficiente para la habilidad.');return;
+    actionBar(p,'result','Durabilidad insuficiente para la habilidad.');return;
   }
   reserveCooldown(p,cfg.key,now(),cfg.cooldownMs);
   const newDamage=wear.damage+cfg.cost;
@@ -161,30 +163,26 @@ export function registerColossusGearComponents(r:ItemComponentRegistry){
   r.registerCustomComponent(C.component,{onUse:e=>{if(e.itemStack)activate(e.source,e.itemStack.typeId);}});
 }
 
-interface Dive {p:Player;dimension:string;end:number;last:Point;clock:string;}
+interface Dive {p:Player;dimension:string;end:number;last:Point;clock:string;camera?:CameraLease;}
 const using=new Set<string>(),jumpHeld=new Set<string>(),jumpWatch=new Map<string,Player>();
 const dives=new Map<string,Dive>(),punches=new Map<string,number>(),emerged=new Map<string,number>();
-const DIVE_CAMERA='warland_venue:chitin_dive_camera';
-// The meteor owns its cinematic independently. Never clear its camera when a dive ends.
-function releaseDiveCamera(p:Player){
-  if(!p.isValid||dives.has(p.id)||p.getDynamicProperty(DIVE_CAMERA)!==true)return;
+function showDiveCamera(p:Player):CameraLease|undefined {
+  let lease:CameraLease|undefined;
   try{
-    if(!hasOwnedCamera(p))p.camera.clear();
-    p.setDynamicProperty(DIVE_CAMERA,undefined);
-  }catch{system.runTimeout(()=>releaseDiveCamera(p),10);}
-}
-function showDiveCamera(p:Player){
-  if(hasOwnedCamera(p))return;
-  try{
-    p.setDynamicProperty(DIVE_CAMERA,true);
+    lease=claimVenueCamera(p,'dive',true,Date.now()+(C.chitin.duration+4)*50);
+    if(!lease)return;
     p.camera.setCamera('minecraft:third_person');
+    showCameraExitHint(p);
+    return lease;
   }catch(error){
-    p.setDynamicProperty(DIVE_CAMERA,undefined);
+    if(lease)releaseVenueCamera(p,lease);
     console.warn('[Venue/quitina] Cámara de inmersión: '+String(error));
   }
 }
 function beginDive(p:Player){
   if(!sameLife(p)||using.has(p.id)||!p.isSneaking||!permitted(p)||dives.has(p.id)||suit(p)!=='chitin'||!ready(p,C.chitin.key))return;
+  const existing=cameraLease(p);
+  if(existing&&followsCamera(p,existing))return;
   if(p.isFlying||p.isGliding||p.isInWater||p.getComponent('minecraft:riding'))return;
   // Jump input can arrive just after the grounded frame. Sample the top of the column directly below.
   const at=p.location,ground=soil(p.dimension,at,.55);
@@ -192,9 +190,9 @@ function beginDive(p:Player){
   const start=now();
   // A disconnection or process restart cannot suppress the cooldown that would follow emergence.
   reserveCooldown(p,C.chitin.key,start,C.chitin.duration*50+C.chitin.cooldownMs);
-  dives.set(p.id,{p,dimension:p.dimension.id,end:system.currentTick+C.chitin.duration,last:{...at},clock:String(p.getDynamicProperty(C.chitin.key))});
+  const dive={p,dimension:p.dimension.id,end:system.currentTick+C.chitin.duration,last:{...at},clock:String(p.getDynamicProperty(C.chitin.key)),camera:showDiveCamera(p)};
+  dives.set(p.id,dive);
   casts.delete(p.id);
-  showDiveCamera(p);
   animation(p,'chitin_armor.dive','chitin_dive');
 }
 function finishDive(p:Player,attack:boolean){
@@ -202,7 +200,11 @@ function finishDive(p:Player,attack:boolean){
   dives.delete(p.id);emerged.set(p.id,system.currentTick+1);
   if(!p.isValid)return;
   // The approved rise clip ends at 0.18 s; keep the rear view through its last frame.
-  if(attack)system.runTimeout(()=>releaseDiveCamera(p),4);else releaseDiveCamera(p);
+  if(d.camera){
+    const camera=d.camera;
+    if(attack)system.runTimeout(()=>{if(p.isValid)releaseVenueCamera(p,camera);},4);
+    else releaseVenueCamera(p,camera);
+  }
   const time=now();
   if(p.getDynamicProperty(C.chitin.key)===d.clock)writeConfirmed(p,C.chitin.key,JSON.stringify({schema:1,started:time,expires:time+C.chitin.cooldownMs}));
   animation(p,'chitin_armor.rise','chitin_dive');
@@ -252,8 +254,6 @@ function bless(p:Player){
 function reset(id:string){nextBlessing.delete(id);using.delete(id);jumpHeld.delete(id);jumpWatch.delete(id);casts.delete(id);dives.delete(id);punches.delete(id);pending.delete(id);emerged.delete(id);}
 export function registerColossusGear(v:Venue){
   venue=v;
-  for(const p of world.getAllPlayers())releaseDiveCamera(p);
-  world.afterEvents.playerSpawn.subscribe(({player})=>system.run(()=>releaseDiveCamera(player)));
   world.afterEvents.playerButtonInput.subscribe(e=>{
     if(e.button!==InputButton.Jump)return;
     if(e.newButtonState===ButtonState.Pressed){jumpHeld.add(e.player.id);beginDive(e.player);}else jumpHeld.delete(e.player.id);
@@ -336,7 +336,12 @@ export function registerColossusGear(v:Venue){
   });
   world.afterEvents.playerHotbarSelectedSlotChange.subscribe(e=>{using.delete(e.player.id);casts.delete(e.player.id);punches.delete(e.player.id);});
   world.afterEvents.playerLeave.subscribe(e=>reset(e.playerId));
-  world.afterEvents.entityDie.subscribe(e=>{if(e.deadEntity instanceof Player){reset(e.deadEntity.id);releaseDiveCamera(e.deadEntity);}});
+  world.afterEvents.entityDie.subscribe(e=>{
+    if(!(e.deadEntity instanceof Player))return;
+    const camera=dives.get(e.deadEntity.id)?.camera;
+    if(camera)releaseVenueCamera(e.deadEntity,camera);
+    reset(e.deadEntity.id);
+  });
   world.afterEvents.playerDimensionChange.subscribe(e=>{finishDive(e.player,false);reset(e.player.id);});
   system.runInterval(()=>{
     for(const [id,p] of jumpWatch){
@@ -352,6 +357,15 @@ export function registerColossusGear(v:Venue){
     if(system.currentTick%5!==0)return;
     for(const p of world.getAllPlayers()){
       const set=suit(p);
+      if(set&&system.currentTick%10===0&&p.isSprinting&&p.isOnGround){
+        try{
+          const prefs=venuePreferences(p);
+          if(prefs.trail&&prefs.particles&&!p.getEffect('invisibility')){
+            const at=p.location;
+            p.spawnParticle('warland_venue:estela_'+set,{...at,y:at.y+.12});
+          }
+        }catch{/* Personal, cosmetic only. */}
+      }
       if(set==='astral_light'&&sameLife(p)&&p.getGameMode()!==GameMode.Spectator)bless(p);
       else nextBlessing.delete(p.id);
       if(set==='chitin')jumpWatch.set(p.id,p);else{jumpWatch.delete(p.id);jumpHeld.delete(p.id);}
@@ -364,7 +378,7 @@ export function registerColossusGear(v:Venue){
       const id=held(p)?.typeId,cfg=id===C.hammer.id?C.hammer:id===C.staff.id?C.staff:undefined;
       if(cfg&&permitted(p)){
         const left=Math.ceil(remainingCooldown(p.getDynamicProperty(cfg.key),now())/1000);
-        p.onScreenDisplay.setActionBar((cfg===C.hammer?'Onda Sísmica':'Erupción de Mandíbulas')+' · '+(left?left+' s':'Lista'));
+        actionBar(p,'weapon',(cfg===C.hammer?'Onda Sísmica':'Erupción de Mandíbulas')+' · '+(left?left+' s':'§aLista§r · Agacharse + Usar'));
       }
     }
   },1);

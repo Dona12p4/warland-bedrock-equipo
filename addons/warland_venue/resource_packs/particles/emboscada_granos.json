@@ -5,7 +5,7 @@
       "identifier": "warland_venue:emboscada_granos",
       "basic_render_parameters": {
         "material": "particles_blend",
-        "texture": "textures/particle/grano_coloso"
+        "texture": "textures/particle/coast_grit"
       }
     },
     "components": {
@@ -46,15 +46,15 @@
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
-          "texture_width": 8,
-          "texture_height": 8,
+          "texture_width": 16,
+          "texture_height": 16,
           "uv": [
             0,
             0
           ],
           "uv_size": [
-            8,
-            8
+            16,
+            16
           ]
         }
       },

@@ -1,4 +1,5 @@
 import type {Point} from './Colossi.js';
+import {contactAlong,flatDistanceSquared} from './ColossusReach.js';
 import {surfaceAt} from './ColossusContacts.js';
 import type {Bearing} from './ColossusSummon.js';
 
@@ -37,14 +38,40 @@ export function chargeDistance(ticks:number){
   const a=Math.min(t,.3),c=Math.min(Math.max(0,t-.3),1),b=Math.min(Math.max(0,t-1.3),.48);
   return v*(a*a/.6+c+b-b*b/.96);
 }
+export const coastalReach={
+  sweep:4.1,chargeWidth:2.35,chargeDepth:1.9,vertical:2.3,
+  mouth:1.05,brineLedge:4.5,brineLength:7.45,brineWidth:.83,brineHeight:.86,brineSlope:.10,
+} as const;
+export const coastalCycle=['sweep','charge','brine'] as const;
+export function coastalActivationRange(kind:CoastalAttack){
+  if(kind==='charge')return chargeDistance(66)+coastalReach.chargeWidth;
+  if(kind==='brine')return coastalReach.mouth+coastalReach.brineLength;
+  return coastalReach.sweep;
+}
+export function coastalCanStart(kind:CoastalAttack,origin:Point,target:Point){
+  return Math.abs(target.y-origin.y)<=coastalReach.vertical&&flatDistanceSquared(origin,target)<=coastalActivationRange(kind)**2;
+}
+
+export function brineSpan(age:number,wallDistance:number,brineLength:number=coastalReach.brineLength){
+  const {mouth}=coastalReach;
+  return {
+    head:mouth+Math.min(brineLength*Math.min(1,Math.max(0,(age-33)/5)),wallDistance),
+    tail:mouth+brineLength*Math.min(1,Math.max(0,(age-51)/5)),
+  };
+}
+
 export const hookDistance=(tick:number)=>27/16*smooth((tick/20-.92)/.58);
-export function coastHit(kind:CoastalAttack,origin:Point,h:Bearing,target:Point,reach=6.35){
+export function coastHit(kind:CoastalAttack,origin:Point,h:Bearing,target:Point,reach=coastalActivationRange('brine'),start=.55,vertical:number=coastalReach.vertical){
   const dx=target.x-origin.x,dz=target.z-origin.z;
   const ahead=dx*h.dx+dz*h.dz,side=dx*h.dz-dz*h.dx;
-  if(Math.abs(target.y-origin.y)>2.3)return false;
-  if(kind==='brine')return ahead>=.55&&ahead<=reach&&Math.abs(side)<.83;
-  if(kind==='charge')return Math.abs(ahead)<1.9&&Math.abs(side)<2.35;
-  return ahead>=-.6&&Math.hypot(ahead,side)<4.1;
+  if(Math.abs(target.y-origin.y)>vertical)return false;
+  if(kind==='brine')return ahead>=start&&ahead<=reach&&Math.abs(side)<coastalReach.brineWidth;
+  if(kind==='charge')return Math.abs(ahead)<=coastalReach.chargeDepth&&Math.abs(side)<=coastalReach.chargeWidth;
+  return ahead>=-.6&&ahead*ahead+side*side<=coastalReach.sweep**2;
+}
+export function coastalChargeContact(origin:Point,destination:Point,h:Bearing,p:Point){
+  const center=contactAlong(p,origin,destination);
+  return coastHit('charge',center,h,p)?center:undefined;
 }
 const contacts=[-1,1].flatMap(sign=>[-13.4,-4.4,5.0,14.5].map((z,i)=>({
   ahead:-z/16,side:-sign*[33.9,38.4,38.9,34.5][i]!/16,
@@ -90,4 +117,11 @@ export function coastalSupport(p:Point,h:Bearing,read:(x:number,z:number)=>Surfa
     return swimming?0:Math.round(clamp(16*((heights[i]!+sole-bodyY-base)/vertical),-20,20));
   });
   return {y,pitch,roll,offset,footPixels,swimming};
+}
+
+// A committed arc. During wind-up the mouth moves to one edge, then crosses
+// the original aim once while the water is extended. No live target tracking.
+export function tidalYaw(age:number){
+  const clamp=(u:number)=>Math.min(1,Math.max(0,u));
+  return -24*clamp(age/28)+48*clamp((age-37)/15)-24*clamp((age-55)/18);
 }

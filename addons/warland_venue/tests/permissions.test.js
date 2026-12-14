@@ -12,21 +12,31 @@ export const CustomCommandStatus={Success:0,Failure:1};
 export const CustomCommandParamType={Enum:0,Boolean:1,Integer:2};
 export const calls=[];
 export class Player {
-  isValid=true;messages=[];
+  isValid=true;messages=[];properties=new Map();
   constructor(level){this.commandPermissionLevel=level;}
   sendMessage(message){this.messages.push(message);}
-  getDynamicProperty(){return undefined;}
+  getDynamicProperty(k){return this.properties.get(k);}
+  setDynamicProperty(k,v){this.properties.set(k,v);}
 }
 export const system={queue:[],beforeEvents:{startup:{subscribe(f){system.startup=f;}}},run(f){system.queue.push(f);},runTimeout(f){queueMicrotask(f);},runInterval(){}};
-export const world={afterEvents:{worldLoad:{subscribe(f){world.load=f;}}}};
+export const world={properties:new Map(),afterEvents:{worldLoad:{subscribe(f){world.load=f;}}},
+  getDynamicProperty(k){return this.properties.get(k);},
+  setDynamicProperty(k,v){this.properties.set(k,v);}};
 `);
-const venue=url('export class Venue {state={settings:{enabled:true}};isSearching(){return false;}registerSafety(){} status(){return "test";}}');
+const venue=url('export class Venue {static current;state={settings:{enabled:true}};constructor(){Venue.current=this;}isSearching(){return false;}registerSafety(){} status(){return "test";}}');
 const menu=url(`import {calls} from '@minecraft/server';export function menu(p){calls.push(p);}export const development=menu,inventoryMenu=menu;`);
-const presentation=url('export function registerPresentation(){} export function clearOwnedCamera(){}');
+const presentation=url('export function registerPresentation(){} export function clearOwnedCamera(p){p.returnRequested=true;return p.ownsCamera===true;} export function hasOwnedCamera(p){return p.ownsCamera===true;}');
 registerHooks({resolve(specifier,context,next){
   if(specifier==='@minecraft/server')return {url:engine,shortCircuit:true};
+  if(specifier==='@minecraft/server-ui')return {url:url(`export class ActionFormData {
+    buttons=[];title(t){this.t=t;return this;}body(text){this.text=text;return this;}
+    button(...args){this.buttons.push(args);return this;}
+    async show(p){p.pages.push(this.t);p.forms?.push(this);p.onForm?.();return p.turns.length?{selection:p.turns.shift()}:{canceled:true};}
+  } export const FormCancelationReason={UserBusy:"UserBusy"};`),shortCircuit:true};
+  if(context.parentURL?.endsWith('/src/bedrock/CameraOptions.js')&&specifier==='./Presentation.js')return {url:presentation,shortCircuit:true};
+  if(context.parentURL?.endsWith('/src/bedrock/BestiaryMenu.js')&&specifier==='./ColossusTrophies.js')
+    return {url:url('export const hasPendingTrophy=(p,kind)=>p.pending===kind;export const claimTrophy=(p,kind)=>{p.claimed=kind;p.pending=undefined;};'),shortCircuit:true};
   if(context.parentURL?.endsWith('/src/bedrock/PlayerJournal.js')){
-    if(specifier==='@minecraft/server-ui')return {url:url('export class ActionFormData { title(t){this.t=t;return this;}body(){return this;}button(){return this;}async show(p){p.pages.push(this.t);return p.turns.length?{selection:p.turns.shift()}:{canceled:true};} } export const FormCancelationReason={UserBusy:"UserBusy"};'),shortCircuit:true};
     const names={'./SmithPreview.js':'smithJournalStatus','./VoidRift.js':'riftJournalStatus','./Colossi.js':'colossusJournalStatus','./EventSchedule.js':'eventSearchBusy','./EventSettings.js':'eventSettings'};
     if(names[specifier])return {url:url('export function '+names[specifier]+(names[specifier]==='eventSettings'?'(){return {};}':'(){}')),shortCircuit:true};
   }
@@ -37,13 +47,16 @@ registerHooks({resolve(specifier,context,next){
     if(specifier==='./bedrock/SmithPreview.js')return {url:url('export function smithBusy(){return false;} export function registerSmithPreview(){} export function isSmithPreview(){return false;}export function smithBlocksCombat(){return false;}'),shortCircuit:true};
     if(specifier==='./bedrock/FlightTrace.js')return {url:url('export function traceCreativeAscent(){}'),shortCircuit:true};
     if(specifier==='./bedrock/ZephyrCloak.js')return {url:url('export function registerZephyrCloak(){}'),shortCircuit:true};
-    const replacement={'./bedrock/MoltHook.js':url('export function registerMoltHookComponent(){} export function registerMoltHook(){}'),'./bedrock/VoidRift.js':url('export function registerVoidRift(){} export function openRift(){} export function openScheduledRift(){} export function riftBusy(){return false;}'),'./bedrock/KineticLeap.js':url('export function registerKineticLeap(){}'),'./bedrock/ColossusArmorLore.js':url('export function registerArmorLore(){}'),'./bedrock/PrimordialTotem.js':url('export function registerPrimordialTotem(){} export function registerPrimordialTotemComponent(){}'),'./bedrock/ColossusGear.js':url('export function registerColossusGear(){} export function registerColossusGearComponents(){}'),'./bedrock/Colossi.js':url('export function registerColossi(){} export function startColossus(){}'),'./bedrock/EventSchedule.js':url('export function eventSearchBusy(){return false;} export function registerEventSchedule(){}'),'./bedrock/ShadowDaggers.js':url('export function registerShadowDaggers(){} export function registerShadowDaggersComponents(){}'),'./bedrock/HorizonBow.js':url('export function registerHorizonBow(){}'),'./bedrock/Equipment.js':url('export function registerEquipment(){} export function registerEquipmentComponents(){}'),'./bedrock/Forge.js':url('export function registerForge(){} export function canDescribeArmor(){return true;} export function isForgeProtected(){return false;}'),'./bedrock/Venue.js':venue,'./bedrock/Menu.js':menu,'./bedrock/Presentation.js':presentation}[specifier];
+    const replacement={'./bedrock/MoltHook.js':url('export function registerMoltHookComponent(){} export function registerMoltHook(){}'),'./bedrock/VoidRift.js':url('export function registerVoidRift(){} export function openRift(){} export function openScheduledRift(){} export function riftBusy(){return false;}'),'./bedrock/KineticLeap.js':url('export function registerKineticLeap(){}'),'./bedrock/ColossusArmorLore.js':url('export function registerArmorLore(){}'),'./bedrock/PrimordialTotem.js':url('export function registerPrimordialTotem(){} export function registerPrimordialTotemComponent(){}'),'./bedrock/ColossusGear.js':url('export function registerColossusGear(){} export function registerColossusGearComponents(){}'),'./bedrock/Colossi.js':url('export function registerColossi(){} export function registerColossusHealth(){} export function startColossus(){}'),'./bedrock/EventSchedule.js':url('export function eventSearchBusy(){return false;} export function registerEventSchedule(){}'),'./bedrock/ShadowDaggers.js':url('export function registerShadowDaggers(){} export function registerShadowDaggersComponents(){}'),'./bedrock/HorizonBow.js':url('export function registerHorizonBow(){}'),'./bedrock/Equipment.js':url('export function registerEquipment(){} export function registerEquipmentComponents(){}'),'./bedrock/Forge.js':url('export function registerForge(){} export function canDescribeArmor(){return true;} export function isForgeProtected(){return false;}'),'./bedrock/Venue.js':venue,'./bedrock/Menu.js':menu,'./bedrock/Presentation.js':presentation}[specifier];
     if(replacement)return {url:replacement,shortCircuit:true};
   }
   return next(specifier,context);
 }});
 const {Player,system,world,calls}=await import('@minecraft/server');
+const {Venue}=await import(venue);
 const {isVenueOperator,requireVenueOperator,requireVenueCommand}=await import('../src/bedrock/Permissions.js');
+const {recordColossusCompletion}=await import('../src/bedrock/BestiaryProgress.js');
+const {recordVenueEventStart}=await import('../src/bedrock/RecentVenueEvents.js');
 await import('../src/main.js');
 const registered=new Map(),enums=new Map(),itemComponents=new Map();
 system.startup({itemComponentRegistry:{registerCustomComponent(id,hooks){itemComponents.set(id,hooks);}},customCommandRegistry:{registerEnum(name,values){enums.set(name,values);},registerCommand(definition,callback){registered.set(definition.name,{definition,callback});}}});
@@ -57,13 +70,37 @@ test('Permisos: operador dedicado nivel 1 admitido; miembro nivel 0 e inválido 
   assert.throws(()=>requireVenueOperator(new Player(0)));
   const gone=new Player(1);gone.isValid=false;assert.equal(isVenueOperator(gone),false);
 });
-test('Registro real: todos los comandos usan el nivel de operador, con la agenda pública como única excepción',()=>{
-  assert.equal(registered.size,20);
+test('Registro real: la agenda y las opciones de cámara son accesibles al miembro',()=>{
+  assert.equal(registered.size,21);
   assert.ok(registered.has('warland_venue:medir_vuelo'));
   assert.equal(registered.has('warland_venue:libros_prueba'),false);
   for(const command of ['spawn_colossus','spawn_centipede','spawn_coastal_crab','spawn_golden_owl','spawn_gorilla','spawn_void_rift'])assert.ok(registered.has('warland_venue:'+command));
   assert.ok(registered.has('warland_venue:aleatorio'));
-  for(const {definition} of registered.values())assert.equal(definition.permissionLevel,definition.name==='warland_venue:agenda'?0:1,definition.name);
+  const personal=new Set(['warland_venue:agenda','warland_venue:camara','warland_venue:vista']);
+  for(const {definition} of registered.values())assert.equal(definition.permissionLevel,personal.has(definition.name)?0:1,definition.name);
+});
+test('Cámara personal: el miembro puede solicitar su retorno y un NPC no puede hacerlo',()=>{
+  const p=new Player(0),command=registered.get('warland_venue:camara');
+  p.ownsCamera=true;
+  assert.equal(command.definition.cheatsRequired,false);
+  assert.equal(command.callback({sourceType:'NPCDialogue',sourceEntity:p}).status,1);
+  assert.equal(command.callback(origin(p)).status,0);
+  system.queue.shift()();
+  assert.equal(p.returnRequested,true);
+  assert.match(p.messages.at(-1),/devolv/i);
+});
+test('Agenda agachado abre las opciones de cámara y guarda el ajuste solo en el jugador',async()=>{
+  const p=new Player(0),other=new Player(0);
+  p.isSneaking=true;p.pages=[];p.turns=[0];
+  itemComponents.get('warland_venue:read_agenda').onUse({source:p});
+  system.queue.shift()();await new Promise(done=>setImmediate(done));
+  assert.deepEqual(p.pages,['Cámara de Venue']);
+  assert.equal(p.getDynamicProperty('warland_venue:reduced_camera_motion'),true);
+  assert.equal(other.getDynamicProperty('warland_venue:reduced_camera_motion'),undefined);
+  p.turns=[0];
+  assert.equal(registered.get('warland_venue:vista').callback(origin(p)).status,0);
+  system.queue.shift()();await new Promise(done=>setImmediate(done));
+  assert.equal(p.getDynamicProperty('warland_venue:reduced_camera_motion'),undefined);
 });
 test('Comando real de menú: operador nivel 1 llega al formulario',()=>{
   const p=new Player(1),before=calls.length;
@@ -121,4 +158,66 @@ test('Usar cada libro abre su propia primera hoja; el bestiario lee las notas ex
    system.queue.shift()();await new Promise(done=>setImmediate(done));
    assert.deepEqual(p.pages,expected);
  }
+});
+
+test('Agenda muestrea su plazo solo al abrir y al volver a la página',async()=>{
+  const p=new Player(0),oldNow=Date.now;
+  p.pages=[];p.forms=[];p.turns=[2,0,1];
+  let now=10_000;Date.now=()=>now;
+  p.onForm=()=>{if(p.forms.length===2)now+=3_000;};
+  Venue.current.state.event={phase:'sealed',sealUntil:19_350};
+  try{
+    registered.get('warland_venue:agenda').callback(origin(p));
+    system.queue.shift()();await new Promise(done=>setImmediate(done));
+    assert.equal(p.forms.length,3);
+    assert.match(p.forms[0].text,/Abre en 10 s/);
+    assert.match(p.forms[2].text,/Abre en 7 s/);
+  }finally{delete Venue.current.state.event;Date.now=oldNow;}
+});
+
+test('Bestiario agachado abre estadísticas y solo ofrece reclamar el trofeo pendiente',async()=>{
+  for(const pending of [true,false]){
+    const p=new Player(0);
+    p.pages=[];p.forms=[];p.turns=[0,pending?0:1];p.isSneaking=true;
+    if(pending)p.pending='geode_colossus';
+    recordColossusCompletion(p,'geode_colossus','visit-1');
+    itemComponents.get('warland_venue:read_bestiary').onUse({source:p});
+    system.queue.shift()();await new Promise(done=>setImmediate(done));
+    system.queue.shift()();await new Promise(done=>setImmediate(done));
+    assert.deepEqual(p.pages,['Mi progreso · Colosos','Coloso de Geoda · Progreso']);
+    assert.match(p.forms[0].text,/Individual 0\/3/);
+    assert.match(p.forms[0].text,/En equipo 0\/3/);
+    assert.match(p.forms[1].text,/Encuentros acumulados · 1/);
+    assert.match(p.forms[1].text,/Recorridos completos · 0/);
+    assert.match(p.forms[1].text,/Ensayos · 0/);
+    assert.ok(p.forms[1].text.includes('El total incluye registros anteriores sin clasificar.'));
+    assert.equal(p.forms[1].buttons.some(([label])=>label==='Reclamar trofeo'),pending);
+    assert.equal(p.claimed,pending?'geode_colossus':undefined);
+  }
+});
+
+test('Opciones muestra el historial y abre una ficha de la guía a petición del jugador',async()=>{
+  recordVenueEventStart('colossi','visit-1','geode_colossus');
+  for(const [turns,pages] of [
+    [[7,0],['Cámara de Venue','Historial de eventos']],
+    [[8,2,0,1],['Cámara de Venue','Guía de equipo','Encantamientos','Sifón Astral I–II']]
+  ]){
+    const p=new Player(0);
+    p.pages=[];p.forms=[];p.turns=[...turns];
+    assert.equal(registered.get('warland_venue:vista').callback(origin(p)).status,0);
+    for(let step=0;step<8&&system.queue.length;step++){
+      system.queue.shift()();await new Promise(done=>setImmediate(done));
+    }
+    assert.deepEqual(p.pages,pages);
+    if(turns[0]===7)assert.match(p.forms[1].text,/Coloso de Geoda/);
+  }
+});
+
+test('Vista · Guía de colosos se desactiva sin tocar los demás ajustes de cámara',async()=>{
+  const p=new Player(0);p.pages=[];p.forms=[];p.turns=[2,9];
+  assert.equal(registered.get('warland_venue:vista').callback(origin(p)).status,0);
+  system.queue.shift()();await new Promise(done=>setImmediate(done));
+  assert.equal(p.forms[0].buttons[2][0],'Guía de colosos · Sí');
+  assert.equal(p.forms[1].buttons[2][0],'Guía de colosos · No');
+  assert.equal(p.getDynamicProperty('warland_venue:display_options_v1'),32);
 });

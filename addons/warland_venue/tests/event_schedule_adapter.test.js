@@ -68,7 +68,7 @@ test('Colosos: bioma y permisos, reserva sin duplicar, reintento y edición conc
  const p=new Player();p.biome='minecraft:desert';p.location=p.biome;
  let calls=0,rejectAttempt,guard;
  dispatch=(origin,kind,quick,mode,current)=>{
-   assert.equal(origin,p);assert.equal(kind,'astral_centipede');assert.equal(quick,false);assert.equal(mode,'automatic');
+   assert.equal(origin.biome,'minecraft:savanna');assert.equal(kind,'astral_centipede');assert.equal(quick,false);assert.equal(mode,'automatic');
    assert.equal(eventSettings().nextColossi,now+3600000);guard=current;calls++;
    return new Promise((_,reject)=>{rejectAttempt=reject;});
  };
@@ -76,8 +76,8 @@ test('Colosos: bioma y permisos, reserva sin duplicar, reintento y edición conc
  for(const patch of [{colossiHours:0},{colossiHours:721},{colossiSpecies:'todos'},{colossiAuto:7}])assert.throws(()=>updateSchedule(p,patch));
  updateSchedule(p,{colossiAuto:true,colossiHours:1,colossiSpecies:'astral_centipede'});
  world.players=[p];tick();assert.equal(calls,0);
- now+=3600000;world.players=[Object.assign(new Player(),{biome:'minecraft:savanna',location:'minecraft:savanna'})];tick();assert.equal(calls,0);
- world.players.push(p);setBusy(true);tick();assert.equal(calls,0);setBusy(false);tick();tick();assert.equal(calls,1);assert.ok(guard());
+ now+=3600000;world.players=[new Player()];tick();assert.equal(calls,0);
+ world.players=[Object.assign(new Player(),{biome:'minecraft:savanna',location:'minecraft:savanna'})];setBusy(true);tick();assert.equal(calls,0);setBusy(false);tick();tick();assert.equal(calls,1);assert.ok(guard());
  rejectAttempt(Error('Sin corredor'));await Promise.resolve();assert.equal(eventSettings().nextColossi,now+600000);
  now+=600000;tick();assert.equal(calls,2);updateSchedule(p,{colossiAuto:false});assert.equal(guard(),false);
  const saved=eventSettings().nextColossi;rejectAttempt(Error('Cancelado'));await Promise.resolve();assert.equal(eventSettings().nextColossi,saved);
@@ -89,7 +89,7 @@ test('Formulario real de colosos guarda, muestra el resumen actualizado y vuelve
  const {programmingMenu}=await import('../src/bedrock/EventMenus.js');
  const {queue}=await import(forms);
  queue.push(form=>({selection:form.labels.indexOf('Colosos errantes')}),form=>{
-   assert.deepEqual(form.fields,[false,'24','Según el bioma']);
+   assert.deepEqual(form.fields,[false,'24','Hábitat aleatorio']);
    return {formValues:[true,'48',1]};
  },form=>{assert.match(form.summary,/Colosos · 48 h · Coloso de Geoda/);return {selection:form.labels.indexOf('Volver')};});
  let returned=false;await programmingMenu(p,async()=>{returned=true;});

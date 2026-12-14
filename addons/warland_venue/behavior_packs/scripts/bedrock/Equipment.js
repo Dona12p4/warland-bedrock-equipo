@@ -1,3 +1,4 @@
+import { actionBar } from './ActionBar.js';
 import { world, system, Player, GameMode, EntityDamageCause, EntitySwingSource } from '@minecraft/server';
 import { EQUIPMENT as C, EQUIPMENT_TEXT as T, EQUIPMENT_UI as UI, equipmentHudText, imbuedText, drainingText, pulseResultText } from '../config/Equipment.js';
 import { canAffectTarget, inCombatCone } from '../equipment/CombatPolicy.js';
@@ -23,7 +24,8 @@ function warn(p, text) { const t = now(); if (t - (notices.get(p.id) ?? 0) < 150
 export function equipmentCanAffect(p, e) {
     try {
         const player = e instanceof Player;
-        const invulnerable = player && (e.getGameMode() === GameMode.Creative || e.getGameMode() === GameMode.Spectator);
+        const mode = player ? e.getGameMode() : undefined;
+        const invulnerable = mode === GameMode.Creative || mode === GameMode.Spectator;
         return canAffectTarget({ valid: p.isValid && e.isValid, self: p.id === e.id, sameDimension: p.dimension.id === e.dimension.id,
             protected: isCameraActive(p) || (player && (isCameraActive(e) || world.gameRules.pvp === false || invulnerable)) || serverProtects(p, e) }).allowed;
     }
@@ -31,12 +33,12 @@ export function equipmentCanAffect(p, e) {
         return false;
     }
 }
-function visible(p, e) {
+function visible(dimension, from, e) {
     try {
-        const from = p.getHeadLocation(), to = e.getHeadLocation(), d = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, length = Math.hypot(d.x, d.y, d.z);
+        const to = e.getHeadLocation(), d = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, length = Math.hypot(d.x, d.y, d.z);
         if (length < .01)
             return true;
-        const hit = p.dimension.getBlockFromRay(from, { x: d.x / length, y: d.y / length, z: d.z / length }, { maxDistance: length, includeLiquidBlocks: false, includePassableBlocks: false });
+        const hit = dimension.getBlockFromRay(from, { x: d.x / length, y: d.y / length, z: d.z / length }, { maxDistance: length, includeLiquidBlocks: false, includePassableBlocks: false });
         return !hit;
     }
     catch {
@@ -44,10 +46,18 @@ function visible(p, e) {
     }
 }
 function targets(p, radius, angle, exclude) {
-    const origin = p.location, direction = p.getViewDirection();
-    return p.dimension.getEntities({ location: origin, maxDistance: radius, closest: C.maxCandidates, excludeTypes: ['minecraft:item', 'minecraft:xp_orb'] })
-        .filter(e => e.id !== exclude && equipmentCanAffect(p, e) && inCombatCone(origin, direction, e.location, radius, angle) && visible(p, e))
-        .sort((a, b) => { const dist = (e) => Math.hypot(e.location.x - origin.x, e.location.y - origin.y, e.location.z - origin.z); return dist(a) - dist(b) || a.id.localeCompare(b.id); });
+    const origin = p.location, head = p.getHeadLocation(), direction = p.getViewDirection(), dimension = p.dimension;
+    const candidates = [];
+    for (const e of dimension.getEntities({ location: origin, maxDistance: radius, closest: C.maxCandidates, excludeTypes: ['minecraft:item', 'minecraft:xp_orb'] }))
+        try {
+            if (!e.isValid || e.id === exclude)
+                continue;
+            const at = e.location;
+            if (inCombatCone(origin, direction, at, radius, angle) && equipmentCanAffect(p, e) && visible(dimension, head, e))
+                candidates.push({ entity: e, distance: Math.hypot(at.x - origin.x, at.y - origin.y, at.z - origin.z) });
+        }
+        catch { /* Una entidad descargada no cancela la selección. */ }
+    return candidates.sort((a, b) => a.distance - b.distance || a.entity.id.localeCompare(b.entity.id)).map(c => c.entity);
 }
 function sound(p, id, pitch) { try {
     p.playSound(id, { volume: .4, pitch });
@@ -76,7 +86,8 @@ function writeHud(p, item, time, left, piece) {
     const text = equipmentHudText(item.typeId === C.spear, left, status);
     const changed = displays.get(p.id) !== text;
     if (changed || system.currentTick - (hudWrites.get(p.id) ?? -Infinity) >= UI.refreshTicks) {
-        p.onScreenDisplay.setActionBar(text);
+        if (!actionBar(p, status ? 'result' : 'weapon', text))
+            return false;
         displays.set(p.id, text);
         hudWrites.set(p.id, system.currentTick);
     }
@@ -160,9 +171,9 @@ function drainStep(p, drain) {
 function activate(p, type, slot) {
     if (!p.isValid || p.selectedSlotIndex !== slot)
         return;
-    const item = held(p);
-    if (item?.typeId !== type || isCameraActive(p)) {
-        if (isCameraActive(p))
+    const item = held(p), camera = isCameraActive(p);
+    if (item?.typeId !== type || camera) {
+        if (camera)
             warn(p, T.blocked);
         return;
     }
@@ -199,17 +210,21 @@ function activate(p, type, slot) {
         if (read?.typeId !== type || read.getComponent('minecraft:durability')?.damage !== durability.damage)
             throw Error('Coste no confirmado');
         let reached = 0;
+        const origin = p.location, head = p.getHeadLocation(), direction = p.getViewDirection(), dimension = p.dimension;
         for (const e of chosen)
-            if (equipmentCanAffect(p, e) && inCombatCone(p.location, p.getViewDirection(), e.location, C.pulse.radius, C.pulse.angle) && visible(p, e)) {
-                const dx = e.location.x - p.location.x, dz = e.location.z - p.location.z, length = Math.hypot(dx, dz) || 1;
-                try {
-                    e.applyKnockback({ x: dx / length * C.pulse.push, z: dz / length * C.pulse.push }, C.pulse.lift);
-                    reached++;
-                    if (e.addEffect('slow_falling', C.pulse.slowFallTicks, { amplifier: 0, showParticles: true }))
-                        targetEffect(e, 'lift');
-                }
-                catch { /* Objetivo descargado; no repetir el cargo. */ }
+            try {
+                if (!equipmentCanAffect(p, e))
+                    continue;
+                const at = e.location;
+                if (!inCombatCone(origin, direction, at, C.pulse.radius, C.pulse.angle) || !visible(dimension, head, e))
+                    continue;
+                const dx = at.x - origin.x, dz = at.z - origin.z, length = Math.hypot(dx, dz) || 1;
+                e.applyKnockback({ x: dx / length * C.pulse.push, z: dz / length * C.pulse.push }, C.pulse.lift);
+                reached++;
+                if (e.addEffect('slow_falling', C.pulse.slowFallTicks, { amplifier: 0, showParticles: true }))
+                    targetEffect(e, 'lift');
             }
+            catch { /* Objetivo descargado; no repetir el cargo. */ }
         pulseCast(p);
         sound(p, 'beacon.activate', 1.5);
         feedback(p, type, pulseResultText(reached));
@@ -264,6 +279,7 @@ function onScytheHit(p, principal, item) {
             if (e.applyDamage(C.sweep.damage, { cause: EntityDamageCause.entityAttack, damagingEntity: p }))
                 targetEffect(e, 'sweep');
         }
+        catch { /* Un blanco descargado no cancela el resto del barrido. */ }
         finally {
             secondaryAdmissions.delete(key);
             system.run(() => secondary.delete(key));

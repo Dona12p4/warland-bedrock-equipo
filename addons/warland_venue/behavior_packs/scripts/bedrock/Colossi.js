@@ -1,23 +1,55 @@
+import { COLOSSUS_TOKEN as OWNER } from '../core/ColossusBeacon.js';
+import { registerColossusBeacon } from './ColossusBeacon.js';
+import { eligibleSpecies } from '../core/EventSchedule.js';
+import { findRemoteColossus, remoteDistance } from '../core/RemoteColossus.js';
+import { recordPerfectDodge } from './BestiaryProgress.js';
+import { exceptionalGeode, rememberWear, recordFinishTime } from '../core/ColossusWear.js';
+import { frenzyVisual } from '../core/FrenzyReserve.js';
+import { FrenzySession } from './FrenzySession.js';
+import { LandCombination } from './LandCombination.js';
+import { ambushStride } from '../core/LandCombination.js';
+import { ColossusHealth, colossusDamageLimit, acceptsColossusHit } from '../core/ColossusHealth.js';
+import { syncLandHitbox, landBody } from './LandHitbox.js';
+import { ColossusAudit } from '../core/ColossusAudit.js';
+import { monitorEncounter } from './ColossusAudit.js';
+import { ColossusPursuit, footworkTicks } from '../core/ColossusPursuit.js';
+import { duelProperty } from '../core/DuelPhase.js';
+import { holdDiscovery, watchingColossus, isColossusExitPlaying, maxColossusFarewellMs, discoverColossus, discoveringColossus, trackColossusExitCombat, registerColossusExits, beginColossusExit, holdColossusExit, stopColossusExit, tickColossusExit } from './ColossusExit.js';
+import { trialSignals } from './TrialSignals.js';
+import { ColossusScore } from './ColossusScore.js';
+import { journalTime } from '../core/JournalPages.js';
+import { markFinalist, recoverFinalist, settleEncounter } from './ColossusResults.js';
+import { recordVenueEventStart } from './RecentVenueEvents.js';
+import { hasPendingImpact } from './InventoryImpact.js';
+import { hasRiftLootTransaction } from './RiftLoot.js';
+import { bindTrophyDelivery } from './ColossusTrophies.js';
+import { hasPendingRiftAnvil } from './RiftAnvilTransaction.js';
+import { venuePreferences } from './VenuePreferences.js';
+import { showCombatCue } from './ColossusCues.js';
+import { actionBar } from './ActionBar.js';
 import { GorillaEncounter } from './Gorilla.js';
 import { GORILLA } from '../core/Gorilla.js';
 import { observeColossus } from './ColossusObservation.js';
 import { ColossusAttackers } from './ColossusAttackers.js';
-import { OwlEncounter, owlSite } from './GoldenOwl.js';
+import { OwlEncounter, owlSite, recoverOwlGrip } from './GoldenOwl.js';
 import { ZEPHYR } from '../config/Zephyr.js';
 import { registerCoastalCamera, startCoastalCamera, stopCoastalCamera } from './CoastalCamera.js';
 import { CoastalEncounter, findCoastalSite, coastStoneType, coastStoneSupport, exposedCoastRock } from './CoastalCrab.js';
 import { COAST } from '../core/CoastalCrab.js';
 import { riftBusy } from '../core/RiftActivity.js';
-import { ColossusAbilities, capColossusContact } from './ColossusAbilities.js';
-import { globalAttackTicks } from '../core/ColossusAbilities.js';
-import { burrowPath, burrowAt, eruptionTick } from '../core/ColossusBurrow.js';
+import { ColossusAbilities, capColossusContact, dealLandContact } from './ColossusAbilities.js';
+import { canStartLandContact, colossusContactClear, colossusWarningRing, isColossusTarget, traceColossusPath } from './ColossusReach.js';
+import { centipedeBite, flatDistanceSquared, geodeStomp, legacyColossusContact } from '../core/ColossusReach.js';
+import { abilityTiming, globalAttackTicks, offset } from '../core/ColossusAbilities.js';
+import { burrowPath, burrowAt, followBurrowTerrain, eruptionTick } from '../core/ColossusBurrow.js';
+import { ColossusCombat, centipedeTailSource, colossusRetaliationRange, beyondRetaliation, geodeStompFacing, landCounterAttack } from '../core/ColossusCombat.js';
 import { groundContacts } from '../core/ColossusContacts.js';
-import { fitSupport, supportOffset } from '../core/ColossusHeights.js';
-import { bodyColumns, leaveExit, summonSites, turn } from '../core/ColossusSummon.js';
+import { supportOffset } from '../core/ColossusHeights.js';
+import { leaveExit, turn } from '../core/ColossusSummon.js';
 import { inspectTerrainBlock, isProtectedTerrainBlock } from '../events/meteor/TerrainPlan.js';
-import { isVanillaLeaf } from '../core/Vegetation.js';
+import { terrainReader, probeBody, bodySize, manualGround, soil, findLandSite } from './ColossusPlacement.js';
 import { bindColossusActivity } from '../core/ColossusActivity.js';
-import { world, system, Player, EntityDamageCause, GameMode, ItemStack, BlockPermutation } from '@minecraft/server';
+import { world, system, Player, EntityDamageCause, ItemStack, BlockPermutation } from '@minecraft/server';
 import { ActionFormData } from '@minecraft/server-ui';
 import { showForm } from './Forms.js';
 import { Journal } from '../core/Persistence.js';
@@ -25,11 +57,12 @@ import { smallFlora, creatures, damageStage, inColossusAura, rewardPlan, validat
 import { COLOSSI as C } from '../config/Colossi.js';
 import { canAffectTarget } from '../equipment/CombatPolicy.js';
 import { smithBlocksCombat, smithBusy, isSmithPreview } from './SmithPreview.js';
-import { isForgeProtected } from './Forge.js';
+import { canDescribeArmor, isForgeProtected } from './Forge.js';
 import { eventSearchBusy } from './EventSchedule.js';
 import { requireVenueOperator } from './Permissions.js';
+const score = new ColossusScore(venuePreferences, watchingColossus);
 const dim = () => world.getDimension('overworld');
-const OWNER = 'warland_venue:colossus_token', GUARD = 'warland_venue:fragment_guard';
+const GUARD = 'warland_venue:fragment_guard';
 const journal = new Journal(world, validateColossi, 'warland_venue:colossi');
 let record = { schema: 1 }, venue, fault = false, working = false, cancelled = false;
 let tile = '', areaSlot = 0, poseEnd = 0, impactAt = 0, nextAction = 0, lastSave = 0, missingSince = 0, lastWarning = '';
@@ -40,15 +73,34 @@ let owl;
 let coastal;
 let abilities, cast, tunnel;
 let sharedReady = 0, nextSearch = 0, previousNew = false;
+let encounterCombat;
+let legacyConnected = false;
+let counterStomp = false, stompReturn;
+function combatFor(t) {
+    if (encounterCombat?.token !== t.token) {
+        const state = new ColossusCombat(t.duel === true);
+        encounterCombat = { token: t.token, state, pursuit: new ColossusPursuit(), chain: new LandCombination(),
+            session: new FrenzySession(t, state, system.currentTick) };
+    }
+    if (t.duel && venue?.state.settings.diagnostics)
+        encounterCombat.audit ??= new ColossusAudit(system.currentTick);
+    else
+        encounterCombat.audit = undefined;
+    return encounterCombat.state;
+}
 let rehearsal;
 const shakeTicks = 28, releaseTick = 18;
 const areas = ['warland_venue_colossi_a', 'warland_venue_colossi_b'];
-export function colossusJournalStatus() {
+export function colossusJournalStatus(now = Date.now()) {
     if (fault)
         return 'Estado no disponible.';
     const trip = record.trip;
-    if (trip)
-        return trip.phase === 'walk' && !trip.closing ? 'En ruta: ' + creatures[trip.kind].name + '.' : 'Recorrido finalizando.';
+    if (trip) {
+        const running = trip.phase === 'walk' && !trip.closing;
+        const end = running ? trip.due : trip.endAt;
+        const clock = end > now ? ' · ' + journalTime(end, now) : '';
+        return (running ? 'En ruta · ' + creatures[trip.kind].name : 'Recorrido finalizando') + clock;
+    }
     if (working)
         return 'Buscando un recorrido.';
 }
@@ -56,9 +108,8 @@ const busy = () => fault || working || !!record.trip;
 const save = () => journal.write(record);
 const announce = (text) => world.sendMessage('[Venue] ' + text);
 const wait = () => new Promise(resolve => system.runTimeout(resolve, 1));
-const soil = new Set(['grass_block', 'dirt', 'coarse_dirt', 'sand', 'red_sand', 'sandstone', 'stone', 'gravel', 'andesite', 'granite', 'diorite', 'terracotta', 'podzol', 'rooted_dirt', 'mud'].map(s => 'minecraft:' + s));
-const flora = new Set(['short_grass', 'tall_grass', 'deadbush', 'dead_bush', 'fern', 'acacia_leaves', 'acacia_log', 'leaves2', 'log2', 'yellow_flower', 'red_flower', 'cactus'].map(s => 'minecraft:' + s));
 function unload() {
+    owl?.cancelGrip();
     for (const key of areas)
         if (world.tickingAreaManager.hasTickingArea(key))
             world.tickingAreaManager.removeTickingArea(key);
@@ -85,33 +136,8 @@ async function load(p) {
 function excluded(x, z, margin) {
     return venue.state.settings.exclusions.some(a => ['minecraft:overworld', 'overworld'].includes(a.dimension) && x + margin >= a.min.x && x - margin <= a.max.x && z + margin >= a.min.z && z - margin <= a.max.z);
 }
-function floorAt(d, x, z) {
-    let b = d.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) });
-    for (let n = 0; b && n < 18; n++) {
-        if (soil.has(b.typeId)) {
-            const above = b.above();
-            if (!above || above.isLiquid || above.isWaterlogged)
-                return;
-            return b.y + 1;
-        }
-        if (!b.isAir && !flora.has(b.typeId))
-            break;
-        b = b.below();
-    }
-    return undefined;
-}
-function groundReader(kind) {
-    const d = dim(), height = bodySize(kind).height + 2, cache = new Map();
-    return (x, z) => {
-        const key = x + ',' + z;
-        let ground = cache.get(key);
-        if (!ground) {
-            ground = d.isChunkLoaded({ x, y: 64, z }) ? manualGround(d, x, z, height) : { reason: 'obstáculo' };
-            cache.set(key, ground);
-        }
-        return ground;
-    };
-}
+function groundReader(kind) { return terrainReader(kind, dim()); }
+function bodyProbe(kind, read = groundReader(kind)) { return probeBody(kind, read, excluded); }
 function contactsAt(kind, at, read) {
     if (kind === 'coastal_crab' || kind === 'golden_owl' || kind === 'gorilla')
         return undefined;
@@ -132,111 +158,19 @@ function setSupport(mob, p) {
             mob.setProperty(id, p[part]);
     }
 }
-const moreSoftPlants = new Set(['tall_grass', 'double_plant', 'large_fern', 'short_dry_grass', 'tall_dry_grass', 'bush', 'firefly_bush'].map(n => 'minecraft:' + n));
-const softPlant = (type) => inspectTerrainBlock(type) === 'plant' || moreSoftPlants.has(type);
-/** During manual walks inspect the ground under foliage and the actual space occupied by the animal. */
-function manualGround(d, x, z, height) {
-    let b = d.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) });
-    for (let n = 0; b && n < 24; n++, b = b.below()) {
-        if (b.isLiquid || b.isWaterlogged)
-            return { reason: 'agua o lava' };
-        if (b.isAir || softPlant(b.typeId) || isVanillaLeaf(b.typeId))
-            continue;
-        if (isProtectedTerrainBlock(b.typeId) || b.getComponent('minecraft:inventory'))
-            return { reason: 'protección' };
-        if ((!soil.has(b.typeId) && inspectTerrainBlock(b.typeId, 'body_on_surface') !== 'ground') || b.typeId === 'minecraft:powder_snow')
-            return { reason: 'suelo no apto' };
-        if (b.y + height >= d.heightRange.max)
-            return { reason: 'obstáculo' };
-        for (let dy = 1; dy <= height; dy++) {
-            const above = b.above(dy);
-            if (!above)
-                return { reason: 'obstáculo' };
-            if (above.isLiquid || above.isWaterlogged)
-                return { reason: 'agua o lava' };
-            if (!above.isAir && !softPlant(above.typeId))
-                return { reason: isProtectedTerrainBlock(above.typeId) ? 'protección' : 'obstáculo' };
-        }
-        return { y: b.y + 1 };
-    }
-    return { reason: 'suelo no apto' };
+async function searchLand(at, forward, kind, remote, stillScheduled) {
+    const site = await findLandSite(dim(), kind, at, forward, remote, { load, wait, excluded,
+        current: () => !cancelled && stillScheduled(), tick: () => system.currentTick,
+        diagnostics: stats => { if (venue?.state.settings.diagnostics)
+            console.warn('[Venue emplazamiento] ' + kind + ' ' + JSON.stringify(stats)); } });
+    return site;
 }
-function loadedAround(p) {
-    const d = dim();
-    return [-8, 8].every(dx => [-8, 8].every(dz => d.isChunkLoaded({ x: Math.floor(p.x) + dx, y: 64, z: Math.floor(p.z) + dz })));
-}
-const bodySize = (kind) => kind === 'gorilla' ? { length: 1.8, width: 1.7, height: 3.8 } : kind === 'astral_centipede' ? { length: 7, width: 2, height: 2 } : { length: 4, width: 1.8, height: 5 };
-function bodyProbe(kind, read = groundReader(kind)) {
-    const { length, width, height } = bodySize(kind), d = dim();
-    return (x, z, h, padding = 0) => {
-        if (excluded(x, z, length + 1 + padding))
-            return { reason: 'protección' };
-        const cells = [];
-        const halfCell = (Math.abs(h.dx) + Math.abs(h.dz)) / 2;
-        for (const cell of bodyColumns(x, z, h, length, width, padding)) {
-            const g = read(cell.x, cell.z);
-            if ('reason' in g)
-                return g;
-            cells.push({ ...cell, y: g.y, radius2: (cell.x + .5 - x) ** 2 + (cell.z + .5 - z) ** 2, along: (cell.x + .5 - x) * h.dx + (cell.z + .5 - z) * h.dz });
-        }
-        const profile = fitSupport(cells, kind === 'astral_centipede', halfCell);
-        if (!profile)
-            return { reason: 'desnivel' };
-        for (const c of cells) {
-            const top = profile.y + Math.max(supportOffset(profile, c.along - halfCell), supportOffset(profile, c.along + halfCell), supportOffset(profile, c.along)) + height;
-            for (let y = c.y + height + 2; y < Math.ceil(top); y++) {
-                if (y >= d.heightRange.max)
-                    return { reason: 'obstáculo' };
-                const b = d.getBlock({ x: c.x, y, z: c.z });
-                if (!b || (!b.isAir && !softPlant(b.typeId)))
-                    return { reason: 'obstáculo' };
-            }
-        }
-        return profile;
-    };
-}
-function inspectManualSite(x, z, h, kind) {
-    const ground = bodyProbe(kind)(x, z, h);
-    if ('reason' in ground)
-        return ground.reason;
-    if (dim().getPlayers({ location: { x, y: ground.y, z }, maxDistance: bodySize(kind).length + 1 }).length)
-        return 'jugador cerca';
-    return { x, z, ...ground, ...h };
-}
-async function manualSite(at, forward, kind) {
-    const counts = new Map();
-    const note = (reason) => counts.set(reason, (counts.get(reason) ?? 0) + 1);
-    for (const candidate of summonSites(at, forward)) {
-        if (cancelled)
-            throw Error('[Venue] Búsqueda cancelada.');
-        if (!loadedAround(candidate))
-            await load({ ...candidate, y: at.y });
-        for (const offset of [0, 90]) {
-            const h = turn(forward, offset), site = inspectManualSite(candidate.x, candidate.z, h, kind);
-            if (typeof site !== 'string') {
-                await load(site);
-                if (cancelled)
-                    throw Error('[Venue] Búsqueda cancelada.');
-                const current = inspectManualSite(site.x, site.z, h, kind);
-                if (typeof current !== 'string')
-                    return current;
-                note(current);
-            }
-            else {
-                note(site);
-                if (site === 'jugador cerca' || (site === 'protección' && excluded(candidate.x, candidate.z, 8)))
-                    break;
-            }
-            await wait();
-        }
-        await wait();
-    }
-    const reasons = [...counts.keys()].sort((a, b) => counts.get(b) - counts.get(a)).slice(0, 2);
-    throw Error('[Venue] Sin sitio seguro a 40 bloques. Motivos más frecuentes: ' + reasons.join(' y ') + '.');
+function manualSite(at, forward, kind, stillScheduled = () => true) {
+    return searchLand(at, forward, kind, false, stillScheduled);
 }
 let nextTurn = 0, turnRemaining = 0, committedDistance = 0, backOut = 0, escaping = false;
 let blockedAt;
-function routeStep(t, advance, read) {
+function routeStep(t, advance, read, pursuitAngle, reverse = false) {
     const tick = system.currentTick, sample = bodyProbe(t.kind, read), p = { ...t.position, y: t.clearanceY ?? t.position.y }, size = bodySize(t.kind);
     // Steering and clearance use the same swept body during planning and motion.
     const step = (at, heading, angle, distance) => {
@@ -253,8 +187,21 @@ function routeStep(t, advance, read) {
             return;
         return { x, z, ...ground, y: ground.y + supportOffset(ground, distance / 2), ...h };
     };
-    if (t.manualTravel === undefined)
+    if (t.manualTravel === undefined && !t.duel)
         return step(p, t, 0, advance);
+    if (reverse && !escaping)
+        return step(p, t, 0, -advance);
+    if (pursuitAngle !== undefined && !escaping && Math.abs(turnRemaining) < .01 && committedDistance <= 0) {
+        // Steering is a preference. A single failed swept-body probe gives the
+        // native route search and any active escape manoeuvre priority.
+        const chased = step(p, t, pursuitAngle, advance);
+        if (chased) {
+            turnRemaining = 0;
+            committedDistance = 0;
+            nextTurn = tick;
+            return chased;
+        }
+    }
     if (escaping && backOut > 0) {
         const back = step(p, t, 0, -advance);
         if (back) {
@@ -348,6 +295,9 @@ function actor(t) {
     return dim().getEntities({ type, location: t.position, maxDistance: 28 }).find(a => a.getDynamicProperty(OWNER) === t.token);
 }
 function allowed(source, target) {
+    const t = record.trip;
+    if (t?.duel && source.id === t.entityId && (cancelled || !acceptsColossusHit(t, Date.now())))
+        return false;
     const tame = target.getComponent('minecraft:tameable')?.isTamed || target.getComponent('minecraft:is_tamed') !== undefined;
     return canAffectTarget({ valid: source.isValid && target.isValid, self: source.id === target.id, sameDimension: source.dimension.id === target.dimension.id,
         protected: !!tame || smithBlocksCombat(source, target) || isForgeProtected(target) || isSmithPreview(target) || venue.isCombatProtected(target, source) }).allowed;
@@ -362,15 +312,44 @@ function push(e, center, radius, strength, slow = false) {
             target.addEffect('slowness', 40, { amplifier: 0 });
     }
 }
-// Contact for the original stomp and bite. Reward and stride pushes stay harmless.
-function hitPlayers(mob, center, radius) {
-    for (const player of mob.dimension.getPlayers({ location: center, maxDistance: radius })) {
-        const mode = player.getGameMode();
-        if ((mode === GameMode.Survival || mode === GameMode.Adventure) && allowed(mob, player)) {
-            // Entity-attributed damage is suppressed in Peaceful. Contact still uses native armour.
-            player.applyDamage(C.strikeDamage, { cause: EntityDamageCause.contact });
-        }
+// Contact follows the jaws or the planted front feet, including the current support pose.
+function legacyShape(t, mob, cent) {
+    if (cent) {
+        const y = (Number(mob.getProperty('warland_venue:contact_26')) + Number(mob.getProperty('warland_venue:contact_27'))) / 32;
+        return { base: offset(t.position, t, centipedeBite.head, 0, y), tip: offset(t.position, t, centipedeBite.tips, 0, y), reach: centipedeBite };
     }
+    const y = (Number(mob.getProperty('warland_venue:contact_0')) + Number(mob.getProperty('warland_venue:contact_1'))) / 32;
+    return { base: t.position, tip: offset(t.position, t, geodeStomp.front, 0, y), reach: geodeStomp };
+}
+function legacyAttack(t, mob, cent, strongPush = false) {
+    const { base, tip, reach } = legacyShape(t, mob, cent), d = mob.dimension;
+    const radius = reach.radius;
+    const maxDistance = Math.hypot(radius + Math.hypot(base.x - tip.x, base.z - tip.z), reach.vertical + Math.abs(base.y - tip.y));
+    const source = { ...base, y: base.y + (cent ? .8 : 1.1) };
+    const pushStrength = cent ? .35 : strongPush ? 1.15 : .82;
+    const options = { location: tip, maxDistance };
+    for (const player of d.getPlayers(options)) {
+        if (!isColossusTarget(player) || !legacyColossusContact(player.location, base, tip, cent) ||
+            !allowed(mob, player) || !colossusContactClear(d, source, player))
+            continue;
+        // Entity-attributed damage is suppressed in Peaceful. Contact still uses native armour.
+        if (dealLandContact(player, source, encounterCombat?.state))
+            legacyConnected = true;
+        if (!player.isValid || !player.getComponent('minecraft:health')?.currentValue)
+            continue;
+        const x = player.location.x - tip.x, z = player.location.z - tip.z, n = Math.hypot(x, z);
+        player.applyKnockback({ x: pushStrength * (n > .01 ? x / n : t.dx), z: pushStrength * (n > .01 ? z / n : t.dz) }, .23);
+    }
+    dust(tip, cent ? 4 : 10);
+    for (const target of d.getEntities({ ...options, excludeTypes: ['minecraft:player'], closest: 24 })) {
+        const p = target.location;
+        if (!legacyColossusContact(p, base, tip, cent) || !target.getComponent('minecraft:health') || !allowed(mob, target) ||
+            traceColossusPath(d, source, { ...p, y: p.y + .55 }))
+            continue;
+        const x = p.x - tip.x, z = p.z - tip.z, n = Math.max(.01, Math.hypot(x, z));
+        target.applyKnockback({ x: pushStrength * x / n, z: pushStrength * z / n }, .23);
+    }
+    return true;
 }
 function pose(e, n, ticks) {
     activePose = n;
@@ -384,16 +363,19 @@ function dust(p, count) {
         dim().spawnParticle(id, { x: p.x + Math.sin(angle) * 1.4, y: p.y + .15, z: p.z + Math.cos(angle) * 1.4 });
     }
 }
-function releaseLot(t, e) {
-    const count = t.rewards[t.paid];
-    t.paid++;
+function releaseLot(t, e, limit = 1) {
+    const end = Math.min(t.paid + limit, t.owed ?? t.paid + 1, t.rewards.length);
+    if (end <= t.paid)
+        return;
+    const count = t.rewards.slice(t.paid, end).reduce((total, amount) => total + amount, 0);
+    t.paid = end;
     save(); // Reserve before spawning. Replaying a tick must never duplicate a lot.
     const at = { x: e.location.x - t.dx * 1.7, y: e.location.y + 1.6, z: e.location.z - t.dz * 1.7 };
     const item = dim().spawnItem(new ItemStack(creatures[t.kind].fragment, count), at);
     item.setDynamicProperty(GUARD, Date.now() + 2500);
     item.applyImpulse({ x: -t.dx * .12 + t.dz * .12, y: .18, z: -t.dz * .12 - t.dx * .12 });
     if (t.kind === 'golden_owl')
-        dim().spawnParticle('warland_venue:zephyr_wind', at);
+        dim().spawnParticle('warland_venue:owl_wind', at);
     else
         dust(at, 3);
     if (t.kind === 'astral_centipede')
@@ -416,28 +398,41 @@ function updateRewards(t, e, stage, expired) {
     }
     if (releaseAt && ticks >= releaseAt) {
         releaseAt = 0;
-        releaseLot(t, e);
+        releaseLot(t, e, t.duel ? 3 : 1);
     }
     // Leave the shake state between lots so consecutive thresholds restart the clip.
     if (nextShake && ticks >= poseEnd && e.getProperty('warland_venue:pose') === 2) {
         e.setProperty('warland_venue:pose', 0);
-        nextShake = ticks + 4;
+        nextShake = ticks + (t.duel && !t.closing ? 56 : 4);
     }
-    if (!releaseAt && ticks >= nextShake && !cast && !(activePose === 3 && ticks < poseEnd) && t.paid < (t.owed ?? t.paid)) {
+    if (t.duel && t.closing && ticks >= poseEnd)
+        nextShake = Math.min(nextShake, ticks);
+    const frenzy = encounterCombat?.state.frenzy;
+    // Do not interrupt a shake already playing. Bank any new thresholds until
+    // the pending sequence has resolved instead of playing multiple shakes first.
+    if ((t.closing || !frenzy?.active && frenzy?.state !== 'pending') && !releaseAt && ticks >= nextShake && !cast && !encounterCombat?.chain.occupied && !(activePose === 3 && ticks < poseEnd) && t.paid < (t.owed ?? t.paid)) {
         pose(e, 2, shakeTicks);
+        // A payout can occupy the entire recovery. Preserve a short turn before the next wind-up.
+        if (!t.closing && t.duel && encounterCombat?.state.presentation.ready)
+            sharedReady = Math.max(sharedReady, poseEnd + footworkTicks);
         releaseAt = ticks + releaseTick;
         nextShake = ticks + shakeTicks + 4;
         impactAt = 0;
+        counterStomp = false;
         dim().playSound('dig.stone', e.location, { volume: .9, pitch: .75 });
     }
     return t.closing && t.paid === t.owed && !releaseAt && ticks >= poseEnd;
 }
 function beginEnd(t, e) {
+    awardCompletions(t);
     t.phase = 'ending';
     t.endAt = Date.now() + (t.kind === 'astral_centipede' ? 5150 : 4100);
     save();
     pose(e, 4, 120);
     dust(t.position, 6);
+    if (t.duel)
+        beginColossusExit(t, e);
+    score.finish(t, e, system.currentTick, 'ended');
 }
 function checkNeighbors() {
     const cache = new Map();
@@ -543,11 +538,34 @@ function placeCoastalOutcrop(t, stone) {
     for (const p of owned)
         d.getBlock(p).setType(coastStoneType);
 }
-function finish(t) {
+function awardCompletions(t) {
+    settleEncounter(world, t, () => world.getAllPlayers());
+}
+function finish(t, natural = false) {
+    owl?.cancelGrip();
+    const mob = actor(t);
+    if (natural && t.duel && !t.coastLanding && mob?.isValid && (t.kind === 'gorilla' || t.kind === 'coastal_crab') &&
+        (t.phase !== 'ending' || Date.now() < t.endAt) && holdColossusExit(t, mob)) {
+        if (t.phase !== 'ending') {
+            t.closing = true;
+            t.owed ??= t.paid;
+            t.phase = 'ending';
+            t.endAt = Date.now() + maxColossusFarewellMs;
+            save();
+            score.finish(t, mob, system.currentTick, 'ended');
+        }
+        return;
+    }
+    stopColossusExit(t.token);
+    if (natural && !t.coastLanding)
+        awardCompletions(t);
     if (t.kind === 'coastal_crab') {
         stopCoastalCamera(t.token);
         releaseCoastStone(t);
     }
+    if (encounterCombat?.token === t.token && encounterCombat.audit && venue?.state.settings.diagnostics)
+        console.warn('[Venue diagnóstico] ' + t.kind + ' ' + JSON.stringify(encounterCombat.audit.report(natural || t.phase === 'ending' || t.phase === 'forming')));
+    encounterCombat?.session.clear();
     owl = undefined;
     coastal = undefined;
     gorilla = undefined;
@@ -555,7 +573,10 @@ function finish(t) {
     cast = undefined;
     tunnel = undefined;
     rehearsal = undefined;
-    const mob = actor(t);
+    encounterCombat = undefined;
+    counterStomp = false;
+    stompReturn = undefined;
+    score.finish(t, mob, system.currentTick, natural ? 'ended' : 'cancelled');
     if (mob)
         mob.remove();
     if (t.quick && t.cursor)
@@ -587,10 +608,10 @@ function forming(t) {
     if (t.cursor === t.rocks.length)
         finish(t);
 }
-function planBurrow(t, target, read) {
+function planBurrow(t, target, read, linked = false) {
     const check = bodyProbe(t.kind, read);
     const remaining = t.distance - (t.manualTravel ?? Math.hypot(t.position.x - t.origin.x, t.position.z - t.origin.z));
-    for (const advance of new Set([Math.max(0, Math.min(12, remaining)), 0])) {
+    for (const advance of new Set([linked ? ambushStride(t.position, t, target, remaining) : Math.max(0, Math.min(12, remaining)), 0])) {
         const path = burrowPath({ ...t.position, dx: t.dx, dz: t.dz }, target, advance);
         // Check the emerging head, both full body footprints and the corridor through which it will surface.
         const exit = check(path.exit.x, path.exit.z, path.exit), end = check(path.end.x, path.end.z, path.end);
@@ -599,9 +620,21 @@ function planBurrow(t, target, read) {
         path.exit.y = target.y;
         path.end.y = end.y;
         let clear = true;
-        for (let frame = 0; frame <= 108; frame += 4) {
+        const stride = flatDistanceSquared(target, t.position) > 18 ** 2 ? 2 : 4;
+        if (t.frenzy) {
+            if (followBurrowTerrain(path, stride, (p, tick) => {
+                if (excluded(p.x, p.z, 8) || !dim().isChunkLoaded(p))
+                    return;
+                if (tick >= eruptionTick - 8 && 'reason' in check(p.x, p.z, p))
+                    return;
+                return contactsAt(t.kind, p, read);
+            }))
+                return path;
+            continue;
+        }
+        for (let frame = 0; frame <= 108; frame += stride) {
             const p = burrowAt(path, frame);
-            if (excluded(p.x, p.z, 8)) {
+            if (excluded(p.x, p.z, 8) || !dim().isChunkLoaded(p)) {
                 clear = false;
                 break;
             }
@@ -620,7 +653,10 @@ function planBurrow(t, target, read) {
 function moveBurrow(t, mob, ticks) {
     if (!cast || !tunnel)
         return;
-    const p = burrowAt(tunnel, ticks - cast.started);
+    const age = Math.min(cast.duration, ticks - cast.started), p = burrowAt(tunnel, age);
+    const support = tunnel.supports?.[age];
+    if (support)
+        setSupport(mob, support);
     mob.teleport({ x: p.x, y: p.y, z: p.z }, { rotation: { x: 0, y: Math.atan2(-p.dx, p.dz) * 180 / Math.PI } });
     if (ticks >= cast.started + cast.duration) {
         // Only commit the route at completion. A reload in the tunnel returns to its journalled entrance.
@@ -631,8 +667,194 @@ function moveBurrow(t, mob, ticks) {
         save();
     }
 }
-function tryAttack(t, mob, ticks, legacy) {
-    if (!abilities || ticks < sharedReady || ticks < nextSearch)
+function retaliationTargets(t, mob, combat, ticks) {
+    const players = [], at = mob.location;
+    for (const id of combat.participantIds(ticks)) {
+        let p;
+        try {
+            p = world.getEntity(id);
+        }
+        catch { /* Despawned during the entity query. */ }
+        if (!(p instanceof Player) || !isColossusTarget(p) || p.dimension.id !== mob.dimension.id ||
+            !allowed(mob, p)) {
+            combat.forgetParticipant(id);
+            continue;
+        }
+        if (!beyondRetaliation(p.location, at))
+            players.push(p);
+    }
+    // Retain the last physical land pose, which may differ from the route
+    // while burrowing. Pattern reads have a shorter expiry than participation.
+    combat.trackGroup({ kind: t.kind, position: at, dx: t.dx, dz: t.dz, ...landBody(mob), owl: owl?.bodyProfile }, players, ticks, encounterCombat?.audit);
+    return players;
+}
+function landReaction(t, mob, ticks, phase, combat, attackers) {
+    const cent = t.kind === 'astral_centipede', at = t.position, d = mob.dimension;
+    const source = { ...at, y: at.y + 1.05 }, stomp = cent ? undefined : legacyShape(t, mob, false);
+    let selected, nearest = Infinity;
+    for (const p of attackers) {
+        const point = p.location, range = flatDistanceSquared(point, at), pattern = combat.pattern(p.id, point, ticks, phase, at);
+        const cost = combat.targetCost(p.id, range);
+        if (!pattern || cost >= nearest)
+            continue;
+        const shot = pattern === 'ranged' && range >= 7 ** 2;
+        const horizon = shot ? (cent ? 30 : 58) : (cent ? 28 : 32);
+        const lead = combat.lead(p.id, point, ticks, horizon, shot ? (cent ? 7.5 : 12) : 7.5, shot ? undefined : at);
+        const ahead = flatDistanceSquared(lead, at) <= colossusRetaliationRange ** 2 ? lead : point;
+        const kind = landCounterAttack(pattern, ahead, at, t, stomp, true);
+        if (!kind)
+            continue;
+        if (kind === 'latigazo' && flatDistanceSquared(ahead, at) > 5.5 ** 2) {
+            const segment = centipedeTailSource(ahead, at, t);
+            if (!segment || !colossusContactClear(d, { ...segment, y: segment.y + .85 }, p, ahead) ||
+                ahead !== point && !colossusContactClear(d, { ...segment, y: segment.y + .85 }, p))
+                continue;
+        }
+        else if (!colossusContactClear(d, source, p, ahead) ||
+            ahead !== point && !colossusContactClear(d, source, p, point))
+            continue;
+        selected = { kind, player: p, point: ahead };
+        nearest = cost;
+    }
+    return selected;
+}
+function faceRearStomp(t, mob, point, read) {
+    const bearing = geodeStompFacing(point, t.position, t);
+    if (!bearing)
+        return true;
+    const check = bodyProbe(t.kind, read), angle = Math.atan2(t.dx * bearing.dz - t.dz * bearing.dx, t.dx * bearing.dx + t.dz * bearing.dz) * 180 / Math.PI;
+    const sample = (h) => check(t.position.x, t.position.z, h);
+    for (const fraction of [.33, .66, 1])
+        if ('reason' in sample(turn(t, angle * fraction)))
+            return false;
+    const support = contactsAt(t.kind, { ...t.position, ...bearing }, read);
+    if (!support || Math.abs(support.y - t.position.y) > 1.25)
+        return false;
+    stompReturn = { dx: t.dx, dz: t.dz };
+    t.dx = bearing.dx;
+    t.dz = bearing.dz;
+    t.position = { ...t.position, y: support.y };
+    mob.teleport(t.position, { rotation: { x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI } });
+    setSupport(mob, support);
+    return true;
+}
+function restoreStompFacing(t, mob) {
+    if (!stompReturn)
+        return;
+    const h = stompReturn;
+    stompReturn = undefined;
+    const support = contactsAt(t.kind, { ...t.position, ...h }, groundReader(t.kind));
+    if (!support || Math.abs(support.y - t.position.y) > 1.25)
+        return;
+    t.dx = h.dx;
+    t.dz = h.dz;
+    t.position = { ...t.position, y: support.y };
+    mob.teleport(t.position, { rotation: { x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI } });
+    setSupport(mob, support);
+}
+function landRecovery(combat, now, connected) {
+    if (!combat.presentation.ready || !encounterCombat) {
+        combat.openRecovery(now, 32);
+        return;
+    }
+    // Keep attack and movement clocks separate. Walk along the terrain-safe route after the opening.
+    sharedReady = Math.max(sharedReady, encounterCombat.pursuit.recover(combat, now, connected));
+}
+// A launch from player equipment cannot displace the actor from a locked wind-up.
+function holdLandPosition(t, mob) {
+    const p = mob.location, anchor = t.position;
+    if (Math.hypot(p.x - anchor.x, p.y - anchor.y, p.z - anchor.z) > .01) {
+        mob.clearVelocity();
+        mob.teleport(anchor);
+    }
+}
+function landSequence(t, mob, now, combat, attackers, start) {
+    const chain = encounterCombat?.chain;
+    if (!chain)
+        return false;
+    const context = {
+        t, mob, now, combat, attackers, allowed,
+        pose: walking => {
+            const n = walking ? 1 : 0;
+            if (mob.getProperty('warland_venue:pose') !== n || activePose !== n)
+                pose(mob, n, 0);
+        },
+        recovery: connected => landRecovery(combat, now, connected),
+        // A stationary whip needs support at the existing feet. The burrow
+        // still validates its full exit, travel corridor and arrival footprint.
+        supported: () => {
+            if (excluded(t.position.x, t.position.z, 8))
+                return false;
+            const contacts = contactsAt(t.kind, { ...t.position, dx: t.dx, dz: t.dz }, groundReader(t.kind));
+            return !!contacts && Math.abs(contacts.y - t.position.y) <= 1.25;
+        },
+        step: (angle, distance) => {
+            if (distance > 0 && (t.manualTravel ?? 0) + distance > t.distance)
+                return false;
+            const read = groundReader(t.kind), h = turn(t, angle), mid = turn(t, angle / 2);
+            const { length, width } = bodySize(t.kind);
+            const padding = distance / 2 + 2 * Math.hypot(length, width) * Math.sin(Math.abs(angle) * Math.PI / 720);
+            const center = offset(t.position, h, distance / 2, 0), dest = offset(t.position, h, distance, 0);
+            const footprint = bodyProbe(t.kind, read)(center.x, center.z, mid, padding);
+            if ('reason' in footprint)
+                return false;
+            const support = contactsAt(t.kind, { ...dest, ...h }, read);
+            if (!support || Math.abs(support.y - t.position.y) > .65)
+                return false;
+            dest.y = support.y;
+            mob.teleport(dest, { rotation: { x: 0, y: Math.atan2(-h.dx, h.dz) * 180 / Math.PI } });
+            setSupport(mob, support);
+            t.position = dest;
+            t.dx = h.dx;
+            t.dz = h.dz;
+            t.clearanceY = footprint.y + supportOffset(footprint, distance / 2);
+            if (t.manualTravel !== undefined)
+                t.manualTravel += distance;
+            return true;
+        },
+        cast: (kind, aim, commit) => {
+            if (!abilities)
+                return false;
+            const read = groundReader(t.kind);
+            const next = abilities.sequence(t, mob, now, (x, z) => {
+                if (excluded(x, z, 0))
+                    return;
+                const ground = read(Math.floor(x), Math.floor(z));
+                if ('y' in ground)
+                    return ground.y;
+            }, kind, aim, combat);
+            if (!next)
+                return false;
+            if (kind === 'emboscada') {
+                if (!next.target)
+                    return false;
+                tunnel = planBurrow(t, next.target, read, true);
+                if (!tunnel)
+                    return false;
+            }
+            if (commit && !commit()) {
+                tunnel = undefined;
+                return false;
+            }
+            next.frenzy = !!commit;
+            cast = next;
+            abilities.start(next, now);
+            previousNew = true;
+            sharedReady = now + 80;
+            pose(mob, kind === 'fracture' ? 3 : kind === 'emboscada' ? 7 : kind === 'latigazo' ? 6 : next.side === 1 ? 5 : 6, next.duration);
+            abilities.render(next, mob, now, allowed, combat);
+            return true;
+        }
+    };
+    if (start && combat.frenzy.state === 'pending')
+        return chain.announce(context);
+    if (start)
+        return chain.start(context);
+    chain.tick(context);
+    return true;
+}
+function tryAttack(t, mob, ticks, legacy, phase, combat, attackers) {
+    if (!abilities || ticks < sharedReady || ticks < nextSearch || ticks < combat.recoveryUntil)
         return;
     const read = groundReader(t.kind);
     const floor = (x, z) => {
@@ -649,33 +871,70 @@ function tryAttack(t, mob, ticks, legacy) {
             request.player.sendMessage('[Venue] Ensayo cancelado al salir del alcance.');
         request = undefined;
     }
-    const candidate = (!legacy || !previousNew || request) ? abilities.choose(t, mob, ticks, allowed, floor, request?.name, request?.player.isValid ? request.player.location : undefined) : undefined;
+    if (!request && combat.presentation.ready && landSequence(t, mob, ticks, combat, attackers, true))
+        return;
+    let response = request ? undefined : landReaction(t, mob, ticks, phase, combat, attackers);
+    if (response?.kind === 'stomp' && !faceRearStomp(t, mob, response.point, read))
+        response = { ...response, kind: 'mortero' };
+    // An expired cooldown must not take priority over ranged abilities if
+    // nobody can actually be hit by the jaw/hoof in the new orientation.
+    const cent = t.kind === 'astral_centipede';
+    if (legacy || response?.kind === 'stomp') {
+        const shape = legacyShape(t, mob, cent);
+        legacy = canStartLandContact(mob.dimension, shape.base, shape.tip, cent, p => allowed(mob, p), response?.kind === 'stomp' ? response.player : undefined);
+    }
+    const forced = request?.name ?? (response?.kind === 'stomp' ? undefined : response?.kind);
+    let candidate;
+    if (response?.kind === 'stomp' ? combat.enraged : (forced || !legacy || !previousNew)) {
+        candidate = abilities.choose(t, mob, ticks, allowed, floor, forced, request?.player.location ?? response?.point, request ? undefined : combat);
+    }
     if (candidate) {
         tunnel = candidate.kind === 'emboscada' && candidate.target ? planBurrow(t, candidate.target, read) : undefined;
+        if (candidate.kind === "emboscada" && !tunnel && candidate.backup)
+            candidate = candidate.backup;
         if (candidate.kind !== 'emboscada' || tunnel) {
             cast = candidate;
             abilities.start(cast, ticks);
-            sharedReady = ticks + globalAttackTicks;
             previousNew = true;
-            const n = cast.kind === 'emboscada' || cast.kind === 'mortero' ? 7 : cast.kind === 'latigazo' ? 6 : cast.side === 1 ? 5 : 6;
+            sharedReady = ticks + (request ? globalAttackTicks : combat.enraged ? 80 : [globalAttackTicks, 118, 96][phase]);
+            cast.manual = !!request;
+            if (response) {
+                combat.focus(response.player.id);
+                combat.counter(response.player.id, ticks + (cast.fracture ? 26 : abilityTiming[cast.kind].impact));
+                cast.counter = true;
+            }
+            const n = cast.fracture ? 3 : cast.tail ? 5 : cast.kind === 'emboscada' || cast.kind === 'mortero' ? 7 : cast.kind === 'latigazo' ? 6 : cast.side === 1 ? 5 : 6;
             pose(mob, n, cast.duration);
-            abilities.render(cast, mob, ticks, allowed);
+            abilities.render(cast, mob, ticks, allowed, combat);
             return;
         }
     }
+    if (response?.kind !== 'stomp')
+        response = undefined;
     if (request?.player.isValid)
         request.player.sendMessage('[Venue] Sin objetivo o sin suelo seguro para ese ataque. Acércate en terreno abierto.');
-    nextSearch = ticks + 10;
-    if (!legacy)
+    nextSearch = ticks + (response ? 10 : [10, 8, 6][phase]);
+    if (!legacy) {
+        restoreStompFacing(t, mob);
         return;
-    const cent = t.kind === 'astral_centipede';
-    pose(mob, 3, cent ? 36 : 52);
+    }
+    const duration = cent ? 36 : 52;
+    legacyConnected = false;
+    pose(mob, 3, duration);
     impactAt = ticks + (cent ? 18 : 26);
-    nextAction = ticks + (cent ? 100 : 300);
-    sharedReady = ticks + globalAttackTicks;
+    nextAction = ticks + (cent ? [100, 88, 72][phase] : [300, 220, 165][phase]);
+    sharedReady = ticks + (combat.enraged ? 80 : [globalAttackTicks, 118, 96][phase]);
     previousNew = false;
-    if (!cent)
-        dust(t.position, 4);
+    counterStomp = !!response;
+    if (response) {
+        combat.focus(response.player.id);
+        combat.counter(response.player.id, impactAt);
+        const { base, tip } = legacyShape(t, mob, false);
+        colossusWarningRing(mob.dimension, base, geodeStomp.radius, 'desplome_aviso');
+        colossusWarningRing(mob.dimension, tip, geodeStomp.radius, 'desplome_aviso');
+    }
+    else if (!cent)
+        dust(legacyShape(t, mob, false).tip, 4);
 }
 async function step() {
     const t = record.trip;
@@ -690,13 +949,20 @@ async function step() {
             return;
         }
         if (t.phase === 'forming') {
+            stopColossusExit(t.token);
             forming(t);
             return;
         }
         const mob = actor(t);
         if (!mob) {
-            if (!missingSince)
+            if (!missingSince) {
+                stopColossusExit(t.token);
+                stopCoastalCamera(t.token);
+                owl?.cancelGrip();
                 missingSince = Date.now();
+                score.reset();
+                encounterCombat?.chain.cancel();
+            }
             if (Date.now() - missingSince > 5000) {
                 announce('Se perdió la entidad del recorrido. Se cierra sin repetir recompensas.');
                 finish(t);
@@ -708,167 +974,105 @@ async function step() {
             t.entityId = mob.id;
             save();
         }
-        if (t.kind === 'gorilla') {
-            gorilla ??= new GorillaEncounter(allowed, save, system.currentTick);
-            const hp = mob.getComponent('minecraft:health');
-            const probe = bodyProbe(t.kind);
-            if (gorilla.tick(t, mob, system.currentTick, damageStage(hp.currentValue, hp.effectiveMax), () => releaseLot(t, mob), (x, z, h) => {
-                const ground = probe(x, z, h);
-                return 'reason' in ground ? undefined : { x, y: ground.y, z };
-            }))
-                finish(t);
+        // The last molt/drop is complete. Keep the actor and loaded area for
+        // this shot only, without advancing attacks or booking another payout.
+        if (t.phase === 'ending' && (t.kind === 'gorilla' || t.kind === 'coastal_crab')) {
+            finish(t, true);
             return;
         }
-        if (t.kind === 'golden_owl') {
-            owl ??= new OwlEncounter(excluded, allowed, save);
-            const hp = mob.getComponent('minecraft:health');
-            if (owl.tick(t, mob, system.currentTick, damageStage(hp.currentValue, hp.effectiveMax), () => releaseLot(t, mob)))
-                finish(t);
-            return;
+        const combat = combatFor(t);
+        const attackers = t.kind === 'golden_owl' && !combat.trial ? [] : retaliationTargets(t, mob, combat, system.currentTick);
+        const health = mob.getComponent('minecraft:health'), stage = Math.max(t.frenzyStage ?? 0, damageStage(health.currentValue, health.effectiveMax));
+        if (t.frenzy)
+            rememberWear(t, health.currentValue, health.effectiveMax, save);
+        if (!t.quick)
+            recordFinishTime(t, stage, Date.now(), save);
+        if (t.duel)
+            trackColossusExitCombat(t, mob);
+        const phase = combat.presentation, tick = system.currentTick;
+        if (combat.trial) {
+            const occupied = t.kind === 'golden_owl' ? owl?.occupied : t.kind === 'coastal_crab' ? coastal?.occupied :
+                t.kind === 'gorilla' ? gorilla?.occupied : encounterCombat?.chain.occupied || !!cast || !!impactAt || !!releaseAt || (activePose === 2 || activePose === 3) && tick < poseEnd;
+            phase.step(stage, tick, combat.frenzy.active || !!occupied || !!t.coastLanding || tick < combat.recoveryUntil, t.phase !== 'walk' || !!t.closing || Date.now() >= t.due);
         }
-        if (t.kind === 'coastal_crab') {
-            const stone = ownedCoastStones(t)[0];
-            if (stone && !t.coastLanding && Math.hypot(t.position.x - stone.x, t.position.z - stone.z) > 9)
-                releaseCoastStone(t);
-            coastal ??= new CoastalEncounter(excluded, allowed, save);
-            if (coastal.tick(t, mob, system.currentTick))
-                finish(t);
-            return;
+        const audit = encounterCombat?.audit;
+        if (t.frenzy)
+            encounterCombat?.session.prepare(t, mob, health, attackers, tick, allowed, save, audit);
+        audit?.sample(tick, health.currentValue, health.effectiveMax, Date.now() >= t.due);
+        const previouslyBroken = combat.frenzy.state === 'broken';
+        if (t.duel) {
+            const danger = stage === 10 || attackers.length > 0 || phase.roaring || combat.frenzy.active || !!cast || !!impactAt || !!releaseAt ||
+                !!encounterCombat?.chain.occupied || !!gorilla?.occupied || !!coastal?.occupied || !!owl?.occupied;
+            discoverColossus(t, mob, danger);
         }
-        if (t.clearanceY === undefined && t.phase === 'walk') {
-            const contacts = contactsAt(t.kind, { ...t.position, dx: t.dx, dz: t.dz }, groundReader(t.kind));
-            if (contacts) {
-                t.clearanceY = t.position.y;
-                t.position = { ...t.position, y: contacts.y };
-                mob.teleport(t.position);
-                setSupport(mob, contacts);
-                save();
-            }
-        }
-        if (t.phase === 'ending') {
-            if (mob.getProperty('warland_venue:pose') !== 4)
-                pose(mob, 4, 120);
-            const remaining = t.endAt - Date.now();
-            if (remaining > 0) {
-                const visible = t.kind === 'geode_colossus' ? remaining < 3400 : remaining > 2800 && remaining < 4600;
-                if (visible)
-                    observeColossus(t.kind, mob, { ...mob.location, y: mob.location.y + (t.kind === 'geode_colossus' ? 2 : 1) }, system.currentTick);
-                return;
-            }
-            if (t.kind === 'geode_colossus' && C.petrifyBlocksOnEnd) {
-                t.rocks = formation(t);
-                if (!t.rocks.length)
-                    announce('La petrificación termina sin colocar piedra: el terreno o los ocupantes requieren espacio.');
-                t.phase = 'forming';
-                save();
-                forming(t);
-            }
+        if (phase.roaring)
+            mob.clearVelocity();
+        else if (!t.duel || !holdDiscovery(t, mob)) {
+            if (combat.trial)
+                monitorEncounter(audit, () => advanceEncounter(t, mob, combat, attackers, health, stage), combat, () => record.trip === t && !cancelled && stage < 10 && acceptsColossusHit(t, Date.now()));
             else
-                finish(t);
-            return;
+                advanceEncounter(t, mob, combat, attackers, health, stage);
         }
-        const now = Date.now(), ticks = system.currentTick, health = mob.getComponent('minecraft:health');
-        const stage = damageStage(health.currentValue, health.effectiveMax);
-        if (!abilities) {
-            abilities = new ColossusAbilities(ticks, stage);
-            // Pending hits belong to the old script session. Re-anchor before accepting new attacks.
-            mob.teleport(t.position, { rotation: { x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI } });
-            pose(mob, 0, 2);
-            sharedReady = ticks + globalAttackTicks;
-            nextAction = ticks + 300;
+        if (audit)
+            audit.action(gorilla?.activeAttack ?? coastal?.activeAttack ?? owl?.activeAttack ?? encounterCombat?.chain.action ??
+                (cast?.fracture ? 'fractura' : cast?.kind ?? (impactAt ? (t.kind === 'geode_colossus' ? 'pisada' : 'mordida') : undefined)));
+        if (t.duel && mob.isValid) {
+            if (!cast && !encounterCombat?.chain.occupied && !impactAt && activePose !== 3 && !gorilla?.occupied && !coastal?.occupied && !owl?.occupied)
+                combat.discardCancelledAction();
+            syncLandHitbox(t, mob);
         }
-        abilities.observe(t, mob, stage, ticks, allowed);
-        if (cast) {
-            moveBurrow(t, mob, ticks);
-            abilities.render(cast, mob, ticks, allowed);
-            if (ticks >= cast.started + cast.duration) {
-                cast = undefined;
-                tunnel = undefined;
-                pose(mob, 0, 2);
+        if (combat.trial && record.trip === t && mob.isValid) {
+            if (t.frenzy && !previouslyBroken && combat.frenzy.state === 'broken' && !t.closing && Date.now() < t.due) {
+                const target = attackers.find(p => p.id === combat.frenzy.target);
+                try {
+                    if (target && isColossusTarget(target) && allowed(mob, target) && (target.getComponent('minecraft:health')?.currentValue ?? 0) > 0 &&
+                        recordPerfectDodge(target, t.kind))
+                        target.sendMessage('[Bestiario] Esquiva perfecta · Nueva lámina de maestría al final del libro.');
+                }
+                catch (error) {
+                    console.warn('[Venue/bestiario] ' + String(error));
+                }
             }
-        }
-        if (updateRewards(t, mob, stage, now >= t.due)) {
-            beginEnd(t, mob);
-            return;
-        }
-        const cent = t.kind === 'astral_centipede';
-        const head = { x: t.position.x + t.dx * 5, y: t.position.y + .7 + (cent ? (Number(mob.getProperty('warland_venue:contact_26')) + Number(mob.getProperty('warland_venue:contact_27'))) / 32 : 0), z: t.position.z + t.dz * 5 };
-        if (impactAt && ticks >= impactAt) {
-            impactAt = 0;
-            const center = cent ? head : t.position, radius = cent ? 2 : 5;
-            dust(center, cent ? 4 : 10);
-            hitPlayers(mob, center, radius);
-            push(mob, center, radius, cent ? .35 : .82);
-        }
-        if (!t.closing && !cast && ticks >= poseEnd && t.paid === (t.owed ?? t.paid)) {
-            const legacy = ticks >= nextAction && (!cent || dim().getPlayers({ location: head, maxDistance: 3 }).length > 0);
-            tryAttack(t, mob, ticks, legacy);
-        }
-        if (tunnel)
-            return;
-        if (t.closing || ticks < poseEnd || t.paid < (t.owed ?? 0)) {
-            // A scripted launch (for example the spear) must not carry the actor
-            // through the stage while its route and attack centre stay anchored.
-            const p = mob.location, anchor = t.position;
-            if (Math.hypot(p.x - anchor.x, p.y - anchor.y, p.z - anchor.z) > .01) {
-                mob.clearVelocity();
-                mob.teleport(anchor);
+            const special = t.kind === 'golden_owl' ? owl?.special : t.kind === 'coastal_crab' ? coastal?.special :
+                t.kind === 'gorilla' ? gorilla?.special : !!cast?.fracture || !!cast?.trail;
+            const accent = t.frenzy ? encounterCombat?.session.signal(mob, tick, audit) ?? 0 : 0;
+            const visual = frenzyVisual(t, accent === 3 && special ? 3 : phase.visual(!!special), accent);
+            if (mob.getProperty(duelProperty) !== visual)
+                mob.setProperty(duelProperty, visual);
+            if (discoveringColossus(t.token) && (cast || impactAt || releaseAt || gorilla?.occupied || coastal?.occupied || owl?.occupied ||
+                combat.frenzy.active || t.closing || t.phase !== 'walk'))
+                discoverColossus(t, mob, true);
+            tickColossusExit(t, mob);
+            if (t.phase !== 'walk' || t.closing || Date.now() >= t.due)
+                score.finish(t, mob, system.currentTick, 'ended');
+            else {
+                const cue = combat.cue(stage, tick);
+                if (cue && !t.coastLanding && combat.frenzy.state !== 'broken')
+                    try {
+                        trialSignals(mob, t.kind, attackers, cue, combat, tick);
+                    }
+                    catch (error) {
+                        console.warn('[Venue/duelo] ' + String(error));
+                    }
+                if (cue)
+                    try {
+                        showCombatCue(mob, t.kind, cue, system.currentTick);
+                    }
+                    catch (error) {
+                        console.warn('[Venue/colosos] Aviso de combate omitido ' + String(error));
+                    }
+                const key = t.kind === 'gorilla' ? GORILLA.pose : t.kind === 'golden_owl' ? ZEPHYR.pose :
+                    t.kind === 'coastal_crab' ? 'warland_venue:coast_pose' : 'warland_venue:pose';
+                const poseId = Number(mob.getProperty(key));
+                score.tick(t, mob, system.currentTick, { enraged: phase.ready || phase.roaring,
+                    fighting: attackers.length > 0, telegraph: combat.changedPose(poseId) || cue === 'phase' });
             }
-            return;
-        }
-        if (activePose === 3 || activePose === 2) {
-            // Retire the special pose before the next translation is sent.
-            activePose = 0;
-            mob.setProperty('warland_venue:pose', 0);
-            return;
-        }
-        const progress = t.manualTravel ?? Math.hypot(t.position.x - t.origin.x, t.position.z - t.origin.z);
-        // Two simulation ticks per step. Time spent stopped never produces a catch-up jump.
-        const advance = Math.max(0, Math.min(t.distance - progress, 100 * t.distance / (t.due - t.start), .32));
-        // All route candidates and the committed feet share a column read for this step.
-        const read = groundReader(t.kind);
-        const moved = advance > 0 ? routeStep(t, advance, read) : undefined;
-        if (moved) {
-            // Climb during forward travel. Only a newly encountered step higher
-            // than the vertical budget requires a short lift before advancing.
-            const clearance = t.clearanceY ?? t.position.y;
-            if (moved.y - clearance > .45) {
-                moved.x = t.position.x;
-                moved.z = t.position.z;
-                moved.dx = t.dx;
-                moved.dz = t.dz;
-                moved.y = clearance + .45;
-            }
-            else
-                moved.y = Math.max(moved.y, clearance - .45);
-            const contacts = contactsAt(t.kind, moved, read);
-            if (!contacts)
-                return;
-            t.clearanceY = moved.y;
-            moved.y = contacts.y;
-            setSupport(mob, contacts);
-            const travel = Math.hypot(moved.x - t.position.x, moved.z - t.position.z);
-            if (t.manualTravel !== undefined)
-                t.manualTravel += travel;
-            t.dx = moved.dx;
-            t.dz = moved.dz;
-            t.position = { x: moved.x, y: moved.y, z: moved.z };
-            mob.teleport(t.position, { rotation: { x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI } });
-            if (mob.getProperty('warland_venue:pose') !== (travel ? 1 : 0))
-                mob.setProperty('warland_venue:pose', travel ? 1 : 0);
-            if (cent && travel && ticks % 10 === 0) {
-                dust(head, 1);
-                push(mob, head, 1.3, .15);
-            }
-        }
-        else if (mob.getProperty('warland_venue:pose') !== 0)
-            mob.setProperty('warland_venue:pose', 0);
-        if (now - lastSave > 2000) {
-            save();
-            lastSave = now;
         }
     }
     catch (error) {
+        stopColossusExit(t.token);
+        stopCoastalCamera(t.token);
+        owl?.cancelGrip();
         const message = String(error);
         if (message !== lastWarning) {
             console.warn('[Venue/colosos] ' + message);
@@ -879,92 +1083,338 @@ async function step() {
         working = false;
     }
 }
-function permittedOrigin(d, x, z, kind) {
-    const y = floorAt(d, x, z);
-    if (y === undefined || excluded(x, z, 10))
+function advanceEncounter(t, mob, combat, attackers, health, stage) {
+    const range = t.kind === 'golden_owl' ? 36 : t.kind === 'gorilla' || t.kind === 'coastal_crab' ? 14 : 19;
+    const samples = new Map(attackers.map(p => [p.id, { id: p.id, location: p.location }]));
+    for (const p of mob.dimension.getPlayers({ location: mob.location, maxDistance: range })) {
+        if (isColossusTarget(p))
+            samples.set(p.id, { id: p.id, location: p.location });
+    }
+    combat.observe(system.currentTick, samples.values(), t.position);
+    if (t.kind === 'gorilla') {
+        gorilla ??= new GorillaEncounter(allowed, save, system.currentTick);
+        const probe = bodyProbe(t.kind);
+        if (gorilla.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), (x, z, h, lift) => {
+            const ground = probe(x, z, h, 0, lift);
+            return 'reason' in ground ? undefined : { x, y: ground.y, z };
+        }, combat, attackers, combat.enraged))
+            finish(t, true);
         return;
-    const p = { x, y, z };
-    if (d.getBiome(p).id !== creatures[kind].biome)
+    }
+    if (t.kind === 'golden_owl') {
+        owl ??= new OwlEncounter(excluded, allowed, save);
+        const wasWalking = t.phase === 'walk';
+        if (owl.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), combat, attackers, discoveringColossus(t.token)))
+            finish(t, true);
+        else if (t.phase === 'ending') {
+            if (wasWalking)
+                awardCompletions(t);
+            if (t.duel && wasWalking)
+                beginColossusExit(t, mob);
+        }
         return;
-    // Sample all columns in the clearing, including blocks immediately below the surface.
-    for (let a = -4; a <= 4; a++)
-        for (let b = -4; b <= 4; b++) {
-            const col = d.getTopmostBlock({ x: Math.floor(x) + a, z: Math.floor(z) + b });
-            if (!col || Math.abs(col.y + 1 - y) > 2 || (!soil.has(col.typeId) && !flora.has(col.typeId)) || col.getComponent('minecraft:inventory'))
-                return;
-            const below = col.below();
-            if (!below || (!soil.has(below.typeId) && !flora.has(below.typeId)))
+    }
+    if (t.kind === 'coastal_crab') {
+        const stone = ownedCoastStones(t)[0];
+        if (stone && !t.coastLanding && Math.hypot(t.position.x - stone.x, t.position.z - stone.z) > 9)
+            releaseCoastStone(t);
+        coastal ??= new CoastalEncounter(excluded, allowed, save);
+        if (coastal.tick(t, mob, system.currentTick, combat, attackers, health))
+            finish(t, true);
+        return;
+    }
+    if (t.clearanceY === undefined && t.phase === 'walk') {
+        const contacts = contactsAt(t.kind, { ...t.position, dx: t.dx, dz: t.dz }, groundReader(t.kind));
+        if (contacts) {
+            t.clearanceY = t.position.y;
+            t.position = { ...t.position, y: contacts.y };
+            mob.teleport(t.position);
+            setSupport(mob, contacts);
+            save();
+        }
+    }
+    if (t.phase === 'ending') {
+        if (mob.getProperty('warland_venue:pose') !== 4)
+            pose(mob, 4, 120);
+        const remaining = t.endAt - Date.now();
+        if (remaining > 0) {
+            const visible = t.kind === 'geode_colossus' ? remaining < 3400 : remaining > 2800 && remaining < 4600;
+            if (visible)
+                observeColossus(t.kind, mob, { ...mob.location, y: mob.location.y + (t.kind === 'geode_colossus' ? 2 : 1) }, system.currentTick);
+            return;
+        }
+        // A late viewer can start up to 16 ticks after the first unobstructed shot.
+        if (remaining > -(maxColossusFarewellMs - 4000) && isColossusExitPlaying(t.token))
+            return;
+        if (t.kind === 'geode_colossus' && C.petrifyBlocksOnEnd) {
+            t.rocks = formation(t);
+            if (!t.rocks.length)
+                announce('La petrificación termina sin colocar piedra: el terreno o los ocupantes requieren espacio.');
+            t.phase = 'forming';
+            save();
+            forming(t);
+        }
+        else
+            finish(t);
+        return;
+    }
+    const now = Date.now(), ticks = system.currentTick, phase = combat.phase(stage);
+    if (!abilities) {
+        abilities = new ColossusAbilities(ticks, stage);
+        // Pending hits belong to the old script session. Re-anchor before accepting new attacks.
+        mob.teleport(t.position, { rotation: { x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI } });
+        pose(mob, 0, 2);
+        sharedReady = ticks + 54;
+        nextAction = ticks + 300;
+    }
+    const chain = encounterCombat?.chain;
+    if (t.duel && (stage >= 10 || !acceptsColossusHit(t, now))) {
+        // Resolve the earned batches even when the timer interrupts an attack.
+        // A shake in flight owns releaseAt and must finish exactly once.
+        chain?.cancel();
+        combat.endGuard();
+        combat.discardCancelledAction();
+        rehearsal = undefined;
+        cast = undefined;
+        tunnel = undefined;
+        impactAt = 0;
+        counterStomp = false;
+        legacyConnected = false;
+        if (activePose !== 2 && activePose !== 0)
+            pose(mob, 0, 0);
+        restoreStompFacing(t, mob);
+        holdLandPosition(t, mob);
+        if (updateRewards(t, mob, stage, now >= t.due))
+            beginEnd(t, mob);
+        return;
+    }
+    const f = combat.frenzy;
+    if ((cast?.frenzy || chain?.furious) && !f.active) {
+        cast = undefined;
+        tunnel = undefined;
+        chain?.cancel();
+        holdLandPosition(t, mob);
+        pose(mob, 0, 0);
+        mob.setRotation({ x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI });
+    }
+    abilities.observe(t, mob, stage, ticks, allowed);
+    if (cast) {
+        moveBurrow(t, mob, ticks);
+        abilities.render(cast, mob, ticks, allowed, combat);
+        if (ticks >= cast.started + cast.duration) {
+            if (!cast.manual) {
+                abilities.complete(cast);
+                if (!chain?.afterAmbush(ticks, !!cast.connected, combat)) {
+                    if (cast.frenzy)
+                        f.finish(ticks);
+                    else
+                        landRecovery(combat, ticks, !!cast.connected);
+                }
+            }
+            cast = undefined;
+            tunnel = undefined;
+            pose(mob, 0, 2);
+        }
+    }
+    if (chain?.occupied && !cast) {
+        holdLandPosition(t, mob);
+        landSequence(t, mob, ticks, combat, attackers, false);
+        return;
+    }
+    if (f.active) {
+        if (!tunnel)
+            holdLandPosition(t, mob);
+        if (f.state === 'ready' && !landSequence(t, mob, ticks, combat, attackers, true))
+            f.cancel(ticks);
+        return;
+    }
+    if (stompReturn && ticks >= poseEnd)
+        restoreStompFacing(t, mob);
+    if (updateRewards(t, mob, stage, now >= t.due)) {
+        restoreStompFacing(t, mob);
+        beginEnd(t, mob);
+        return;
+    }
+    const cent = t.kind === 'astral_centipede';
+    const head = { x: t.position.x + t.dx * 5, y: t.position.y + .7 + (cent ? (Number(mob.getProperty('warland_venue:contact_26')) + Number(mob.getProperty('warland_venue:contact_27'))) / 32 : 0), z: t.position.z + t.dz * 5 };
+    if (impactAt && ticks >= impactAt) {
+        impactAt = 0;
+        legacyAttack(t, mob, cent, counterStomp);
+        counterStomp = false;
+    }
+    else if (counterStomp && ticks % 8 < 2) {
+        const { base, tip } = legacyShape(t, mob, false);
+        colossusWarningRing(mob.dimension, base, geodeStomp.radius, 'desplome_aviso');
+        colossusWarningRing(mob.dimension, tip, geodeStomp.radius, 'desplome_aviso');
+    }
+    if (activePose === 3 && ticks >= poseEnd) {
+        landRecovery(combat, ticks, legacyConnected);
+        pose(mob, 0, 0);
+    }
+    if (!t.closing && !cast && ticks >= poseEnd && ticks >= combat.recoveryUntil && !releaseAt) {
+        if (f.state === 'pending') {
+            // While waiting for sight or footing, keep pursuing the same
+            // attacker below. Never start another cast over a queued frenzy.
+            if (!impactAt && landSequence(t, mob, ticks, combat, attackers, true))
                 return;
         }
-    return p;
-}
-async function clearRoute(start, dx, dz, distance, stillScheduled) {
-    // Reserve a straight corridor in batches. Streaming areas are exchanged, never accumulated.
-    let previous = start.y;
-    for (let i = 0; i <= distance; i += 2) {
-        if (cancelled || !stillScheduled())
-            return false;
-        const x = start.x + i * dx, z = start.z + i * dz;
-        if (excluded(x, z, 7))
-            return false;
-        await load({ x, y: previous, z });
-        for (const offset of [0, -2, 2]) {
-            const y = floorAt(dim(), x - dz * offset, z + dx * offset);
-            if (y === undefined || Math.abs(y - previous) > 3)
-                return false;
-            if (!offset)
-                previous = y;
+        else {
+            const legacy = ticks >= nextAction && ticks >= sharedReady && ticks >= nextSearch;
+            tryAttack(t, mob, ticks, legacy, phase, combat, attackers);
         }
-        if (i % 24 === 0)
-            await wait();
     }
-    return true;
-}
-async function naturalSite(at, h, kind, stillScheduled) {
-    const { dx, dz } = h;
-    for (const [ahead, side] of [[12, 0], [22, -8], [22, 8], [33, 0], [15, -18], [15, 18]]) {
-        const x = Math.floor(at.x + dx * ahead - dz * side) + .5, z = Math.floor(at.z + dz * ahead + dx * side) + .5;
-        await load({ x, y: at.y, z });
-        if (cancelled || !stillScheduled())
-            throw Error('[Venue] Búsqueda cancelada.');
-        const p = permittedOrigin(dim(), x, z, kind);
-        if (!p)
-            continue;
-        const distance = C.routeDistanceBlocks;
-        if (!await clearRoute(p, dx, dz, distance, stillScheduled))
-            continue;
-        await load(p);
-        if (cancelled)
-            throw Error('[Venue] Búsqueda cancelada.');
-        const body = bodyProbe(kind)(x, z, h);
-        if (!('reason' in body))
-            return { ...p, ...body, dx, dz };
+    if (tunnel || chain?.occupied)
+        return;
+    if (t.closing || ticks < poseEnd || ticks < combat.recoveryUntil || (!t.duel && t.paid < (t.owed ?? 0))) {
+        holdLandPosition(t, mob);
+        return;
     }
-    throw Error('[Venue] No encontré un recorrido natural en el bioma de ' + creatures[kind].name + '.');
+    if (activePose === 3 || activePose === 2) {
+        // Retire the special pose before the next translation is sent.
+        activePose = 0;
+        mob.setProperty('warland_venue:pose', 0);
+        return;
+    }
+    const progress = t.manualTravel ?? Math.hypot(t.position.x - t.origin.x, t.position.z - t.origin.z);
+    // Two simulation ticks per step. Time spent stopped never produces a catch-up jump.
+    const advance = Math.max(0, Math.min(t.distance - progress, 100 * t.distance / (t.due - t.start), .32));
+    // All route candidates and the committed feet share a column read for this step.
+    const read = groundReader(t.kind);
+    const pursued = f.state === 'pending' ? attackers.filter(p => p.id === f.target) : attackers;
+    const pursuit = t.duel && !rehearsal ? encounterCombat?.pursuit.steer(t, ticks, combat, pursued, p => colossusContactClear(mob.dimension, { ...t.position, y: t.position.y + 1.05 }, p)) : undefined;
+    const moved = advance > 0 ? routeStep(t, advance, read, pursuit?.angle, pursuit?.reverse) : undefined;
+    if (moved) {
+        // Climb during forward travel. Only a newly encountered step higher
+        // than the vertical budget requires a short lift before advancing.
+        const clearance = t.clearanceY ?? t.position.y;
+        if (moved.y - clearance > .45) {
+            moved.x = t.position.x;
+            moved.z = t.position.z;
+            moved.dx = t.dx;
+            moved.dz = t.dz;
+            moved.y = clearance + .45;
+        }
+        else
+            moved.y = Math.max(moved.y, clearance - .45);
+        const contacts = contactsAt(t.kind, moved, read);
+        if (!contacts)
+            return;
+        t.clearanceY = moved.y;
+        moved.y = contacts.y;
+        setSupport(mob, contacts);
+        const travel = Math.hypot(moved.x - t.position.x, moved.z - t.position.z);
+        if (t.manualTravel !== undefined)
+            t.manualTravel += travel;
+        t.dx = moved.dx;
+        t.dz = moved.dz;
+        t.position = { x: moved.x, y: moved.y, z: moved.z };
+        mob.teleport(t.position, { rotation: { x: 0, y: Math.atan2(-t.dx, t.dz) * 180 / Math.PI } });
+        if (mob.getProperty('warland_venue:pose') !== (travel ? 1 : 0))
+            mob.setProperty('warland_venue:pose', travel ? 1 : 0);
+        if (cent && travel && ticks % 10 === 0) {
+            dust(head, 1);
+            push(mob, head, 1.3, .15);
+        }
+    }
+    else if (mob.getProperty('warland_venue:pose') !== 0)
+        mob.setProperty('warland_venue:pose', 0);
+    if (now - lastSave > 2000) {
+        save();
+        lastSave = now;
+    }
 }
-export async function startColossus(from, kind, quick, mode = 'manual', stillScheduled = () => true) {
+function naturalSite(at, h, kind, stillScheduled) {
+    return searchLand(at, h, kind, true, stillScheduled);
+}
+async function prepareOrigin(kind, at, forward, quick, current) {
+    if (!quick)
+        await load(at);
+    if (!current())
+        throw Error('[Venue] Búsqueda cancelada.');
+    if (kind === 'coastal_crab') {
+        const coast = await findCoastalSite(dim(), at, forward, excluded, current, checkNeighbors());
+        await load(coast.origin);
+        return { kind, origin: coast.origin, coast };
+    }
+    if (kind === 'golden_owl') {
+        const origin = owlSite(dim(), at, forward, !quick, excluded);
+        await load(origin);
+        return { kind, origin, forward };
+    }
+    const origin = await (quick ? manualSite(at, forward, kind, current) : naturalSite(at, forward, kind, current));
+    return { kind, origin };
+}
+function naturalOrigin(spot) {
+    const d = dim(), { origin, kind } = spot;
+    if (!d.isChunkLoaded(origin) || excluded(origin.x, origin.z, 6))
+        return false;
+    const valid = (p) => eligibleSpecies(d.getBiome(p).id, kind) === kind;
+    if (kind === 'coastal_crab') {
+        const { landing, anchor } = spot.coast;
+        return !excluded(landing.x, landing.z, 4) && !excluded(anchor.x, anchor.z, 2) &&
+            (valid(origin) || valid(landing)) && !checkNeighbors()(landing);
+    }
+    if (kind === 'golden_owl' && checkNeighbors()(origin))
+        return false;
+    return valid(origin);
+}
+async function remoteOrigin(choice, players, current) {
+    const d = dim();
+    return findRemoteColossus(choice, {
+        players, current, wait, tick: () => system.currentTick,
+        locate: ({ at, biome }) => d.calculateClosestBiomeFromSeed(at, biome, { boundingSize: { x: 2048, y: 128, z: 2048 } }),
+        prepare: async (kind, center, valid) => {
+            if (excluded(center.x, center.z, 5))
+                return;
+            const angle = Math.random() * Math.PI * 2;
+            const spot = await prepareOrigin(kind, center, { dx: Math.cos(angle), dz: Math.sin(angle) }, false, valid);
+            if (valid() && naturalOrigin(spot))
+                return spot;
+        }
+    });
+}
+export async function startColossus(from, choice, trial, mode = 'manual', stillScheduled = () => true, forceExceptional = false) {
+    const quick = trial === true && mode === 'manual', duel = true, frenzy = true;
+    const guide = quick ? '' : ' Sigue la flecha hasta ver el haz de luz.';
+    if (quick && choice === 'biome')
+        throw Error('[Venue] Elige una criatura para la prueba.');
+    if (forceExceptional && (!quick || choice !== 'geode_colossus'))
+        throw Error('[Venue] Solo puedes forzar la variante en la prueba de 1 minuto de Geoda.');
     if (riftBusy() || busy() || venue.fault || venue.state.event || venue.isSearching() || smithBusy() || eventSearchBusy())
         throw Error('[Venue] Ya hay un evento o una búsqueda en curso.');
-    if (quick && kind === 'geode_colossus' && record.formation?.length)
+    if (quick && choice === 'geode_colossus' && record.formation?.length)
         throw Error('[Venue] Limpia la formación de prueba anterior desde Colosos errantes.');
-    if (from.dimension.id !== dim().id)
+    const overworld = from.dimension;
+    if (overworld.id !== dim().id)
         throw Error('[Venue] El recorrido comienza en el Overworld.');
     const at = from.location, look = from.getViewDirection(), angle = Math.atan2(look.z, look.x), forward = { dx: Math.cos(angle), dz: Math.sin(angle) };
     working = true;
     cancelled = false;
     try {
         if (mode === 'manual' && from instanceof Player)
-            from.sendMessage('[Venue] Buscando un sitio cercano para ' + creatures[kind].name + '…');
+            from.sendMessage(quick && choice !== 'biome' ?
+                '[Venue] Buscando un sitio cercano para ' + creatures[choice].name + '…' :
+                '[Venue] Buscando un hábitat a 256 bloques o más de todos…');
+        const current = () => !cancelled && stillScheduled();
+        // Reread the initial dimension even if the initiating player travels elsewhere.
+        const players = () => overworld.getPlayers().map(p => p.location);
+        const spot = quick && choice !== 'biome' ? await prepareOrigin(choice, at, forward, true, current) :
+            await remoteOrigin(choice, players, current);
+        if (!current())
+            throw Error('[Venue] Búsqueda cancelada.');
+        if (mode === 'manual' && from instanceof Player)
+            requireVenueOperator(from);
+        const { kind } = spot;
+        if (!quick) {
+            const live = players();
+            if (!remoteDistance(spot.origin, live) || !naturalOrigin(spot) ||
+                kind === 'coastal_crab' && (!remoteDistance(spot.coast.landing, live) || !remoteDistance(spot.coast.anchor, live)))
+                throw Error('[Venue] El hábitat o la distancia de los jugadores cambió durante la búsqueda.');
+        }
         if (kind === 'gorilla') {
-            if (mode === 'automatic' && dim().getBiome(at).id !== creatures.gorilla.biome)
-                throw Error('[Venue] El gorila busca una selva.');
-            const site = await manualSite(at, forward, kind);
-            if (cancelled || !stillScheduled())
-                throw Error('[Venue] Búsqueda cancelada.');
-            if (mode === 'manual' && from instanceof Player)
-                requireVenueOperator(from);
+            const site = spot.origin;
             const now = Date.now(), duration = quick ? C.shortSeconds * 1000 : C.minDurationMinutes * 60000;
-            const trip = { kind, token: now + '-' + system.currentTick, entityId: '', origin: site, position: site,
+            const trip = { kind, duel, frenzy, frenzyCycles: 0, token: now + '-' + system.currentTick, entityId: '', origin: site, position: site,
                 dx: site.dx, dz: site.dz, distance: quick ? C.shortDistance : C.routeDistanceBlocks, start: now, due: now + duration,
                 quick, manualTravel: 0, phase: 'walk', endAt: 0, paid: 0, rewards: [1], rocks: [], cursor: 0 };
             record.trip = trip;
@@ -972,6 +1422,7 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
             let mob;
             try {
                 mob = dim().spawnEntity(GORILLA.id, site, quick ? { spawnEvent: 'warland_venue:short' } : undefined);
+                mob.triggerEvent('warland_venue:duel_body');
                 mob.setDynamicProperty(OWNER, trip.token);
                 mob.setRotation({ x: 0, y: Math.atan2(-trip.dx, trip.dz) * 180 / Math.PI });
                 trip.entityId = mob.id;
@@ -986,17 +1437,13 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
             }
             gorilla = new GorillaEncounter(allowed, save, system.currentTick);
             missingSince = 0;
-            announce(creatures[kind].name + ' en X ' + Math.floor(site.x) + ', Z ' + Math.floor(site.z) + '. PvP regional a 100 bloques.');
+            recordVenueEventStart('colossi', trip.token, kind);
+            announce(creatures[kind].name + ' ha aparecido.' + guide + ' PvP regional a ' + C.pvpRadiusBlocks + ' bloques.');
             return;
         }
         if (kind === 'golden_owl') {
-            const site = owlSite(dim(), at, forward, mode === 'automatic', excluded);
-            await load(site);
-            if (cancelled || !stillScheduled())
-                throw Error('[Venue] Búsqueda cancelada.');
-            if (mode === 'manual' && from instanceof Player)
-                requireVenueOperator(from);
-            const now = Date.now(), trip = { kind, token: now + '-' + system.currentTick, entityId: '', origin: site, position: site,
+            const { origin: site, forward } = spot;
+            const now = Date.now(), trip = { kind, duel, frenzy, frenzyCycles: 0, token: now + '-' + system.currentTick, entityId: '', origin: site, position: site,
                 ...forward, distance: quick ? C.shortDistance : 600 + Math.random() * 300, start: now, due: now + (quick ? C.shortSeconds * 1000 : ZEPHYR.minutes * 60000),
                 quick, manualTravel: 0, phase: 'walk', endAt: 0, paid: 0, rewards: rewardPlan(Math.random), rocks: [], cursor: 0 };
             record.trip = trip;
@@ -1018,19 +1465,14 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
             }
             owl = new OwlEncounter(excluded, allowed, save);
             missingSince = 0;
-            announce(creatures[kind].name + ' en X ' + Math.floor(site.x) + ', Z ' + Math.floor(site.z) + '. PvP regional a 100 bloques.');
+            recordVenueEventStart('colossi', trip.token, kind);
+            announce(creatures[kind].name + ' ha aparecido.' + guide + ' PvP regional a ' + C.pvpRadiusBlocks + ' bloques.');
             return;
         }
         if (kind === 'coastal_crab') {
-            const valid = () => !cancelled && stillScheduled();
-            const { origin, landing, heading, anchor, stone } = await findCoastalSite(dim(), at, forward, excluded, valid, checkNeighbors());
-            await load(origin);
-            if (!valid())
-                throw Error('[Venue] Búsqueda cancelada.');
-            if (mode === 'manual' && from instanceof Player)
-                requireVenueOperator(from);
+            const { origin, landing, heading, anchor, stone } = spot.coast;
             const start = Date.now(), duration = quick ? C.shortSeconds * 1000 : 60000 * (C.minDurationMinutes + Math.random() * (C.maxDurationMinutes - C.minDurationMinutes));
-            const trip = { kind, token: start + '-' + system.currentTick, entityId: '', origin, position: origin, coastLanding: landing, coastAnchor: anchor,
+            const trip = { kind, duel, frenzy, frenzyCycles: 0, token: start + '-' + system.currentTick, entityId: '', origin, position: origin, coastLanding: landing, coastAnchor: anchor,
                 ...heading, distance: quick ? C.shortDistance : C.routeDistanceBlocks, start, due: start + duration, quick, phase: 'walk',
                 endAt: 0, paid: 0, rewards: [1], rocks: [], cursor: 0 };
             record.trip = trip;
@@ -1046,6 +1488,7 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
                         throw Error('[Venue] Cambió la roca antes del desembarco. Vuelve a invocarlo.');
                 }
                 mob = dim().spawnEntity(COAST.id, origin, quick ? { spawnEvent: 'warland_venue:short' } : undefined);
+                mob.triggerEvent('warland_venue:duel_body');
                 mob.setDynamicProperty(OWNER, trip.token);
                 mob.setRotation({ x: 0, y: Math.atan2(-trip.dx, trip.dz) * 180 / Math.PI });
                 trip.entityId = mob.id;
@@ -1060,25 +1503,24 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
                 throw error;
             }
             coastal = new CoastalEncounter(excluded, allowed, save);
-            startCoastalCamera(trip.token, mob, anchor);
-            announce(COAST.name + ' en X ' + Math.floor(origin.x) + ', Z ' + Math.floor(origin.z) + '. Está saliendo del agua.');
+            startCoastalCamera(trip.token, mob, anchor, trip.duel === true);
+            recordVenueEventStart('colossi', trip.token, kind);
+            announce(COAST.name + ' está saliendo del agua.' + guide);
             return;
         }
-        const site = await (mode === 'manual' ? manualSite(at, forward, kind) : naturalSite(at, forward, kind, stillScheduled));
-        if (cancelled || !stillScheduled())
-            throw Error('[Venue] Búsqueda cancelada.');
-        if (mode === 'manual' && from instanceof Player)
-            requireVenueOperator(from);
+        const site = spot.origin;
         const contacts = contactsAt(kind, site, groundReader(kind));
         if (!contacts)
             throw Error('[Venue] Cambió el suelo bajo la criatura. Reintenta la invocación.');
         const { dx, dz, x, z } = site, p = { x, y: contacts.y, z };
         const start = Date.now(), duration = quick ? C.shortSeconds * 1000 : 60000 * (C.minDurationMinutes + Math.random() * (C.maxDurationMinutes - C.minDurationMinutes));
-        const t = { kind, token: start + '-' + system.currentTick, entityId: '', origin: p, position: p, clearanceY: site.y, dx, dz, distance: quick ? C.shortDistance : C.routeDistanceBlocks, start, due: start + duration, quick, ...(mode === 'manual' ? { manualTravel: 0 } : {}), phase: 'walk', endAt: 0, paid: 0, rewards: rewardPlan(Math.random), rocks: [], cursor: 0 };
+        const exceptional = exceptionalGeode(kind, !!frenzy, forceExceptional);
+        const t = { kind, duel, frenzy, frenzyCycles: 0, exceptional, token: start + '-' + system.currentTick, entityId: '', origin: p, position: p, clearanceY: site.y, dx, dz, distance: quick ? C.shortDistance : C.routeDistanceBlocks, start, due: start + duration, quick, manualTravel: 0, phase: 'walk', endAt: 0, paid: 0, rewards: rewardPlan(Math.random), rocks: [], cursor: 0 };
         record.trip = t;
         save();
-        const mob = dim().spawnEntity('warland_meteor:' + kind, p);
+        let mob;
         try {
+            mob = dim().spawnEntity('warland_meteor:' + kind, p);
             if (quick)
                 mob.triggerEvent('warland_venue:short');
             mob.setDynamicProperty(OWNER, t.token);
@@ -1086,7 +1528,10 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
             save();
         }
         catch (error) {
-            mob.remove();
+            if (mob?.isValid)
+                mob.remove();
+            delete record.trip;
+            save();
             throw error;
         }
         if (kind === 'geode_colossus') {
@@ -1096,12 +1541,16 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
         }
         setSupport(mob, contacts);
         mob.setRotation({ x: 0, y: Math.atan2(-dx, dz) * 180 / Math.PI });
+        if (exceptional)
+            mob.setProperty(duelProperty, 120);
+        if (duel)
+            syncLandHitbox(t, mob);
         pose(mob, kind === 'astral_centipede' ? 5 : 0, kind === 'astral_centipede' ? 65 : 20);
         abilities = new ColossusAbilities(system.currentTick, 0);
         cast = undefined;
         tunnel = undefined;
         rehearsal = undefined;
-        sharedReady = system.currentTick + globalAttackTicks;
+        sharedReady = system.currentTick + (duel ? 66 : globalAttackTicks);
         nextSearch = 0;
         previousNew = false;
         nextAction = system.currentTick + 300;
@@ -1115,9 +1564,16 @@ export async function startColossus(from, kind, quick, mode = 'manual', stillSch
         escaping = false;
         releaseAt = 0;
         nextShake = 0;
-        const direction = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 'este' : 'oeste') : (dz > 0 ? 'sur' : 'norte');
-        announce(creatures[kind].name + ' en X ' + Math.floor(x) + ', Z ' + Math.floor(z) + '. Rumbo ' + direction + '. PvP regional a ' + C.pvpRadiusBlocks + ' bloques.');
+        recordVenueEventStart('colossi', t.token, kind);
+        announce((t.exceptional ? 'Geoda excepcional' : creatures[kind].name) + ' ha aparecido.' + guide + ' PvP regional a ' + C.pvpRadiusBlocks + ' bloques.');
         return;
+    }
+    catch (error) {
+        // Native chunk errors can embed exact world positions. Only relay known Venue messages.
+        if (error instanceof Error && error.message.startsWith('[Venue]'))
+            throw error;
+        console.warn('[Venue/búsqueda de colosos] ' + String(error));
+        throw Error('[Venue] No se pudo iniciar el recorrido. Vuelve a intentarlo.');
     }
     finally {
         working = false;
@@ -1130,6 +1586,10 @@ export async function clearColossus() {
         throw Error('[Venue] Registro incompatible. Revisa el diagnóstico antes de limpiar.');
     if (record.trip || working) {
         cancelled = true;
+        if (record.trip) {
+            stopColossusExit(record.trip.token);
+            stopCoastalCamera(record.trip.token);
+        }
         return;
     }
     const cells = record.formation;
@@ -1157,7 +1617,8 @@ export async function colossiMenu(p, back) {
     requireVenueOperator(p);
     const shown = record.trip?.token, shownFormation = record.formation, wasSearching = working;
     const idle = !busy(), demo = record.trip?.phase === 'walk' && record.trip.quick && !record.trip.closing;
-    const body = fault ? 'Registro pendiente de revisión.' : record.trip ? 'Activo · ' + creatures[record.trip.kind].name :
+    const body = fault ? 'Registro pendiente de revisión.' : record.trip ? 'Activo · ' + creatures[record.trip.kind].name +
+        (record.trip.quick ? ' · Prueba de 1 minuto' : ' · Recorrido completo') + (record.trip.exceptional ? ' · Excepcional' : '') :
         wasSearching ? 'Buscando un recorrido…' : 'Invocación manual en el Overworld. Prueba de 1 min o recorrido completo de ' + C.minDurationMinutes + '–' + C.maxDurationMinutes + ' min.';
     const form = new ActionFormData().title('Colosos errantes').body(body);
     const choices = [];
@@ -1181,6 +1642,8 @@ export async function colossiMenu(p, back) {
     if (action === 'back')
         return back?.();
     if (action === 'attack') {
+        if (encounterCombat?.state.frenzy.active)
+            throw Error('[Venue] Espera a que termine el frenesí.');
         const trip = record.trip;
         if (!trip || trip.token !== shown)
             return;
@@ -1238,42 +1701,66 @@ export async function colossiMenu(p, back) {
         p.sendMessage('[Venue] Retirada solicitada.');
         return;
     }
-    const allowShort = action !== 'geode_colossus' || !shownFormation?.length;
+    const cleanup = action === 'geode_colossus' && !!shownFormation?.length;
     const lengths = new ActionFormData().title(creatures[action].name);
-    if (allowShort)
-        lengths.button('Prueba de 1 minuto');
-    lengths.button('Recorrido completo').button('Volver');
+    lengths.body((cleanup ? 'La prueba corta limpiará la formación anterior.\n' : '') + 'Prueba cercana. Recorrido completo en su hábitat, a 256–2048 bloques del jugador más cercano.\nDorado · fase II. Rojo · frenesí. Verde · contraataca.')
+        .button('Prueba de 1 minuto').button('Recorrido completo').button('Volver');
     const length = await showForm(p, lengths);
     if (!length || length.canceled || length.selection === undefined)
         return;
     requireVenueOperator(p);
-    if (length.selection === (allowShort ? 2 : 1))
+    if (length.selection === 2)
         return colossiMenu(p, back);
     if (busy() || record.formation !== shownFormation)
         throw Error('[Venue] El recorrido cambió. Abre el menú de nuevo.');
-    await startColossus(p, action, allowShort && length.selection === 0);
+    if (cleanup && length.selection === 0) {
+        await clearColossus();
+        requireVenueOperator(p);
+        if (!p.isValid || busy() || record.formation?.length)
+            return;
+    }
+    await startColossus(p, action, length.selection === 0);
 }
 const inside = new Set();
 function updateAura() {
-    if (!record.trip && !inside.size)
+    if (!record.trip && !inside.size) {
+        score.syncZone(undefined, []);
         return;
+    }
+    const audience = [];
     const here = new Set();
     const trip = record.trip, mob = trip && tunnel ? actor(trip) : undefined;
     const aura = trip && mob ? { ...trip, position: mob.location } : trip;
     for (const p of world.getAllPlayers()) {
         if (inColossusAura(aura, p.location, p.dimension.id)) {
             here.add(p.id);
+            audience.push(p);
             if (!inside.has(p.id))
                 p.sendMessage('[Venue] Zona del coloso · PvP ' + (world.gameRules.pvp ? 'activo.' : 'desactivado en este mundo.'));
         }
         else if (inside.has(p.id))
             p.sendMessage('[Venue] Has salido de la zona del coloso.');
     }
+    score.syncZone(trip, audience);
     inside.clear();
     for (const id of here)
         inside.add(id);
 }
+const previousHealth = new ColossusHealth();
+// Install before Venue's equipment modifiers. Only the current actor is sampled.
+export function registerColossusHealth() {
+    world.beforeEvents.entityHurt.subscribe(e => {
+        const t = record.trip;
+        if (!t || e.cancel || e.hurtEntity.id !== t.entityId || !acceptsColossusHit(t, Date.now()))
+            return;
+        const hp = e.hurtEntity.getComponent('minecraft:health');
+        if (hp)
+            previousHealth.capture(e, hp.currentValue, e.damage);
+    });
+}
 export function registerColossi(v) {
+    registerColossusBeacon(() => fault ? undefined : record.trip);
+    bindTrophyDelivery(p => !v.fault && !v.state.event && !hasPendingRiftAnvil(p) && !hasPendingImpact(p) && !hasRiftLootTransaction(p) && canDescribeArmor(p));
     venue = v;
     bindColossusActivity(busy);
     registerCoastalCamera();
@@ -1286,7 +1773,26 @@ export function registerColossi(v) {
         console.error('[Venue/colosos] ' + String(error));
         return;
     }
-    const shooters = new ColossusAttackers();
+    registerColossusExits(record.trip?.phase === 'ending' ? record.trip.token : undefined, p => score.suspend(p));
+    const recover = (p) => {
+        try {
+            recoverOwlGrip(p);
+        }
+        catch (error) {
+            console.warn('[Venue/búho] ' + String(error));
+        }
+        score.recover(p);
+        try {
+            recoverFinalist(world, p);
+        }
+        catch (error) {
+            console.warn('[Venue/bestiario] ' + String(error));
+        }
+    };
+    world.afterEvents.playerSpawn.subscribe(e => recover(e.player));
+    for (const p of world.getAllPlayers())
+        recover(p);
+    const shooters = new ColossusAttackers(), distantNotice = new WeakMap();
     world.beforeEvents.entityHurt.subscribe(e => {
         if (e.cancel)
             return;
@@ -1300,27 +1806,55 @@ export function registerColossi(v) {
         if (!t || mob.id !== t.entityId)
             return;
         const source = shooters.owner(e.damageSource);
-        if (t.phase !== 'walk' || t.closing || !(source instanceof Player) || !source.isValid || !allowed(source, mob)) {
+        if ((t.duel && cancelled) || !acceptsColossusHit(t, Date.now()) || !(source instanceof Player) || !source.isValid || (t.duel && !isColossusTarget(source)) || !allowed(source, mob)) {
             e.cancel = true;
             return;
         }
-        const hp = mob.getComponent('minecraft:health').currentValue;
-        if (hp <= 1) {
+        const hp = previousHealth.before(e);
+        if (hp === undefined || hp <= 1) {
             e.cancel = true;
             return;
         }
-        e.damage = Math.min(e.damage, hp - 1);
+        const combat = combatFor(t);
+        const far = combat.trial && (!!e.damageSource.damagingProjectile || e.damageSource.cause === EntityDamageCause.projectile) &&
+            beyondRetaliation(source.location, mob.location);
+        const amount = colossusDamageLimit(hp, combat.incomingDamage(source.id, e.damage, system.currentTick, far));
+        if (!amount) {
+            e.cancel = true;
+            return;
+        }
+        e.damage = amount;
+        encounterCombat?.audit?.incoming(hp, e.damage);
         shooters.remember(e.damageSource.damagingProjectile, source, system.currentTick);
     });
     world.afterEvents.entityHurt.subscribe(e => {
-        if (record.trip?.entityId !== e.hurtEntity.id || e.damage <= 0)
+        const t = record.trip;
+        if (t?.entityId !== e.hurtEntity.id || e.damage <= 0 || t.phase !== 'walk' || t.closing)
             return;
+        if (encounterCombat?.audit && e.hurtEntity.isValid)
+            encounterCombat.audit.acceptedHit(e.hurtEntity.getComponent("minecraft:health").currentValue);
         const who = shooters.resolve(e.damageSource, system.currentTick);
         if (!(who instanceof Player) || !who.isValid || !e.hurtEntity.isValid)
             return;
-        if (owl && Math.hypot(who.location.x - e.hurtEntity.location.x, who.location.z - e.hurtEntity.location.z) > 14)
+        const ranged = !!e.damageSource.damagingProjectile || e.damageSource.cause === EntityDamageCause.projectile;
+        if (owl && flatDistanceSquared(who.location, e.hurtEntity.location) > 14 ** 2)
             owl.ranged(system.currentTick);
-        abilities?.noteHit(who.id, !!e.damageSource.damagingProjectile || e.damageSource.cause === EntityDamageCause.projectile, system.currentTick);
+        const hitAt = e.hurtEntity.location, position = who.location;
+        const far = beyondRetaliation(position, hitAt);
+        if (t.duel && ranged && far && system.currentTick >= (distantNotice.get(who) ?? 0)) {
+            distantNotice.set(who, system.currentTick + 60);
+            actionBar(who, 'result', 'Daño reducido · acércate a 32 bloques');
+        }
+        if (isColossusTarget(who) && !far) {
+            combatFor(t).hit(who.id, position, ranged, system.currentTick, t.position);
+            if (t.frenzy && !cancelled && Date.now() < t.due && (e.damageSource.cause === EntityDamageCause.entityAttack ||
+                e.damageSource.cause === EntityDamageCause.projectile) && allowed(e.hurtEntity, who))
+                encounterCombat?.session.hit(who.id, system.currentTick, encounterCombat.audit);
+            const hp = e.hurtEntity.getComponent('minecraft:health');
+            if (hp && hp.currentValue <= hp.effectiveMax * .5)
+                markFinalist(world, who, t.token);
+        }
+        abilities?.noteHit(who.id, ranged, system.currentTick);
     });
     // A replaced player block ceases to belong to a test formation, even if its type matches.
     const release = (p, d) => {
@@ -1346,12 +1880,14 @@ export function registerColossi(v) {
     world.afterEvents.playerBreakBlock.subscribe(e => release(e.block.location, e.dimension));
     world.afterEvents.playerPlaceBlock.subscribe(e => release(e.block.location, e.dimension));
     system.afterEvents.scriptEventReceive.subscribe(e => {
-        if (!['warland:spawn_golden_owl', 'warland:spawn_gorilla'].includes(e.id) || e.sourceBlock || !(e.sourceEntity instanceof Player))
+        if (!['warland:spawn_golden_owl', 'warland:spawn_gorilla', 'warland:spawn_geode_exceptional'].includes(e.id) || e.sourceBlock || !(e.sourceEntity instanceof Player))
             return;
         const p = e.sourceEntity;
         try {
             requireVenueOperator(p);
-            void startColossus(p, e.id === 'warland:spawn_gorilla' ? 'gorilla' : 'golden_owl', e.message.trim() === 'short').catch(err => p.sendMessage(String(err)));
+            const spawn = e.id === 'warland:spawn_geode_exceptional' ? startColossus(p, 'geode_colossus', true, 'manual', undefined, true) :
+                startColossus(p, e.id === 'warland:spawn_gorilla' ? 'gorilla' : 'golden_owl', e.message.trim() === 'short');
+            void spawn.catch(err => p.sendMessage(String(err)));
         }
         catch (err) {
             p.sendMessage(String(err));

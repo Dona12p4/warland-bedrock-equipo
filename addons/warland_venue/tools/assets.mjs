@@ -1,3 +1,8 @@
+import {buildDuels} from "./duel_assets.mjs";
+import {trialTarget} from "./trial_hitboxes.mjs";
+import {buildTrophies} from './colossus_trophies.mjs';
+import {buildColossusScore} from './colossus_score.mjs';
+import {buildGorillaTelegraphs} from './gorilla_telegraph_assets.mjs';
 import {buildGorilla} from './gorilla_assets.mjs';
 import {buildZephyr} from "./zephyr_assets.mjs";
 import {hookReach,hookTiming} from '../src/equipment/MoltHook.ts';
@@ -29,6 +34,7 @@ if(!anchorLiteral)throw Error('Falta LIGHT_ANCHOR_Y literal en PresentationV3.ts
 const lightAnchorY=Number(anchorLiteral[1]);
 if(lightAnchorY<=9||lightAnchorY>=12)throw Error('El anclaje debe quedar fuera del cuerpo y bajo el margen mundial');
 const write=(p,data)=>{p=path.join(root,p);fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,typeof data==='string'?data:JSON.stringify(data,null,2)+'\n');};
+const writeTrial=(p,data)=>write(p,trialTarget(p,data));
 const copy=(src,dst)=>{dst=path.join(root,dst);fs.mkdirSync(path.dirname(dst),{recursive:true});fs.copyFileSync(path.join(source,src),dst);};
 write('src/config/Version.ts',`// Generado desde package.json por tools/assets.mjs.\nexport const VERSION = ${JSON.stringify(pkg.version)};\n`);
 // UUID constantes de este addon; las versiones no cambian la identidad de sus packs.
@@ -156,14 +162,15 @@ const hash=createHash('sha256').update(fs.readFileSync(path.join(source,art,'met
 write('asset_sources.json',{revision:'11',source_sha256:hash,voxel_cells:voxels.length,source:'../models_src/meteorito/'+art+'/meteorito_astral.bbmodel',geometry_source:'../models_src/meteorito/exports/meteorito_astral.geo.json',animation_source:'../models_src/meteorito/exports/meteorito_astral.animation.json',materials_source:'../models_src/meteorito/'+art+'/materiales/generar_materiales.mjs',readable_material_source:'../models_src/meteorito/'+readableArt+'/materiales/generar_materiales.mjs',readable_rock_sha256:surfaces.metadata.readable_rock_sha256,surface_source:'tools/meteor_surface.mjs',surface_atlas_sha256:surfaces.metadata.atlas_sha256,particles_source:'../models_src/meteorito/'+legacyArt+'/particulas',trail_particles_source:'assets/particles/estela_{humo,chispas}_v2.json',fracture_particles_source:'assets/particles/polvo_fractura.json',impact_flash_source:'assets/particles/flash_impacto.json',body_shape_source:'../models_src/meteorito/revisiones/revision_08/estudio.json',body_shape_revision:'08',body_shape_source_cells:281,notes:'Las335celdas de superficie son índices históricos de material, no la cantidad de cuerpo nuevo. R8 conserva24núcleos pero cambia sus posiciones en impactos nuevos. Entidad y bloques usan materiales R11 aprobados; geometría intacta. Readable=true usa corteza sin vetas lilas y recortes claros sólo en24núcleos reales; cantidad, herramienta, sello y loot se conservan. Readable=false conserva UV y estados históricos con apariencia R11. El relevo revela las vetas reales, sin coincidencia exacta con ventanas decorativas de caída. Triple0 usa tiles R11. Sin PBR.'});
 console.log(`Assets ${pkg.version}: atlas R11, geometría R3, ${voxels.length} superficies persistentes; UUID propios estables.`);
 execFileSync(process.execPath,[path.join(root,'tools/generate_fractured_body.mjs')],{stdio:'inherit'});
-buildColossi(write);
+buildColossi(writeTrial);
 writeColossusAlloys(root,write);
 buildColossusGear(write);
 buildRiftHerald(root,write);
 buildRiftWaveModels(root,write);
-buildCoastalAssets(root,write);
+buildCoastalAssets(root,writeTrial);
 buildZephyr(root,write);
-buildGorilla(root,write);
+buildGorilla(root,writeTrial);
+buildGorillaTelegraphs(root,write);
 execFileSync('python3',[path.join(root,'tools/journal_art.py')]);
 
 // The editable Blockbench export is local to the journal; bind only its root to the held slot.
@@ -173,3 +180,12 @@ const bookGrip=journalGeometry['minecraft:geometry'][0].bones.find(bone=>bone.na
 bookGrip.binding='q.item_slot_to_bone_name(c.item_slot)';
 bookGrip.rotation=[125,0,0];
 write('resource_packs/models/entity/event_journal.geo.json',journalGeometry);
+
+buildTrophies(root,write);
+buildColossusScore(root,write);
+buildDuels(root,write);
+execFileSync('python3',[path.join(root,'tools/frenzy_eyes.py'),root]);
+execFileSync('python3',[path.join(root,'tools/colossus_wear.py'),root]);
+execFileSync('python3',[path.join(root,'tools/colossus_beacon_assets.py'),root]);
+execFileSync('python3',[path.join(root,'tools/colossus_reveal.py'),root]);
+execFileSync('python3',[path.join(root,'tools/colossus_reveal_audio.py'),root]);

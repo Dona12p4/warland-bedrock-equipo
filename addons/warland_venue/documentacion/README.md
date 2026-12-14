@@ -1,5 +1,59 @@
 # Warland Venue
 
+**0.1.171 · Por validar.** [Despedida del Búho sin estatua](evidencias/0.1.171/README.md) · [Paquete 0.1.171](paquetes/warland_venue_0.1.171.mcaddon).
+
+**0.1.170 · Por validar.** [Prueba de los gestos y la pausa de los colosos](evidencias/0.1.170/README.md) · [Paquete 0.1.170](paquetes/warland_venue_0.1.170.mcaddon).
+
+**0.1.169 · Por validar.** [Descubrimiento y despedida de los cinco colosos](evidencias/0.1.169/README.md) · [Estudio de referencia](previews/entradas_colosos/revision_02/entradas_y_despedidas.mp4) · [Paquete](paquetes/warland_venue_0.1.169.mcaddon).
+
+**0.1.168 · Por validar.** [Haz sobre el coloso y aproximación sin obstrucciones](evidencias/0.1.168/README.md) · [Paquete](paquetes/warland_venue_0.1.168.mcaddon).
+
+**0.1.167 · Por validar.** [Haces con emblemas, cámara, objetivos y subida del Crustáceo](evidencias/0.1.167/README.md) · [Estudio visual](evidencias/0.1.167/haces.png) · [Paquete](paquetes/warland_venue_0.1.167.mcaddon).
+
+**0.1.166 · Por validar.** [Encuentros lejanos, aros y cámaras](evidencias/0.1.166/README.md) · [Aros por especie](evidencias/0.1.166/aros.png) · [Paquete](paquetes/warland_venue_0.1.166.mcaddon). El ensayo de un minuto continúa cerca del operador.
+
+**0.1.165 · Por validar.** [Agarre del Búho y guía de señales del terreno](evidencias/0.1.165/README.md) · [Paquete](paquetes/warland_venue_0.1.165.mcaddon).
+
+**0.1.164 · Por validar.** [Frenesí repetible y combate en grupo](evidencias/0.1.164/README.md) · [Paquete](paquetes/warland_venue_0.1.164.mcaddon). Los encuentros nuevos permiten frenesí desde fase I. El Búho tiene más alcance de agarre.
+
+**0.1.163 · Colosos 2.0 oficial · Por validar.** [Paquete](paquetes/warland_venue_0.1.163.mcaddon) · [Cambios y guion único](evidencias/0.1.163/README.md) · [Desgaste](previews/colosos_errantes/combate_07/desgaste.mp4) · [Maestría](previews/colosos_errantes/combate_07/maestria.png). El mismo combate se aplica en apariciones programadas, recorridos completos y «Prueba de 1 minuto».
+
+**0.1.162 · Por validar.** [Corrección de movimiento, activación y ojos](evidencias/0.1.162/README.md) · [Paquete](paquetes/warland_venue_0.1.162.mcaddon). Solo en el ensayo de un minuto 2.0 se activa el frenesí.
+
+**0.1.161 · Colosos 2.4 · Por validar.** [Frenesí y ruptura](docs/disenos/colosos_frenesi_y_ruptura.md) · [Ojos](previews/colosos_errantes/combate_06/ojos.jpg) · [Vídeo de estudio](previews/colosos_errantes/combate_06/frenesi.mp4) · [Una pasada](docs/pruebas/colosos_0_1_161.md) · [Paquete independiente](paquetes/warland_venue_0.1.161.mcaddon).
+
+**0.1.160 · Colosos 2.3 · Por validar.** [Combate](docs/disenos/colosos_2_3.md) · [Vídeo de estudio](previews/colosos_errantes/combate_05/acentos.mp4) · [Prueba única](docs/pruebas/colosos_0_1_160.md). Solo el ensayo breve 2.0 activa las combinaciones.
+
+**0.1.159 · Por validar.** [Colosos y prueba](docs/feedback/colosos_0_1_159.md). Ensayos de un minuto con contraataque individual en fase II.
+
+**0.1.158 · Por validar.** [Colosos 2.2](docs/disenos/colosos_2_2.md) · [Prueba única](docs/pruebas/colosos_0_1_158.md). En el servidor de pruebas. IA y zonas de impacto orientadas en los ensayos 2.0. Corrección del golpe final en todas las modalidades.
+
+**0.1.157 · Por validar.** [Ensayo 2.0 de un minuto](docs/pruebas/colosos_0_1_157.md). Música individual en la zona de 100 bloques, cambio de tema en fase II, flanqueo y memoria de ataques de las cinco especies. Daño sin cambios. 0.1.156 quedó en laboratorio.
+
+**0.1.155.** Ensayos de Colosos con cinco temas y diez animaciones. [Vídeo](previews/colosos_errantes/combate_04/fase_ii_musica.mp4) · [Prueba](docs/pruebas/colosos_0_1_155.md).
+
+**0.1.154.** Colosos 2.1 en ensayo corto. [Diseño](docs/disenos/colosos_2_1.md) · [Prueba](docs/pruebas/colosos_0_1_154.md).
+
+**0.1.153.** Fase II con círculo esquivable, retirada con cámara, ensayos de Geoda visibles y control de vuelo creativo. [Prueba](docs/pruebas/fase_ii_0_1_153.md).
+
+**0.1.152 · Colosos 2.0 en ensayos de un minuto.** Bestiario con trofeos R3, retos y estela. La Agenda muestra tiempos y permite entrar en las opciones, el historial y la guía de equipo. [Guion de prueba](docs/pruebas/colosos_2_0_0_1_152.md) · [Trofeos](previews/colosos_errantes/trofeos_03/trofeos.png) · [Previews de combate](previews/colosos_errantes/combate_02/README.md).
+
+**0.1.151.** El Gorila puede acertar con la roca durante el vuelo. El Crustáceo responde mejor al retroceso del arquero y se ajusta su daño contra Protección IV. [Cambios y prueba](docs/pruebas/combate_0_1_151.md).
+
+**0.1.150.** Respuesta en la costa, avisos del Gorila, cámaras personales y prioridad de avisos. Sal de una toma manteniendo Saltar. Abre las opciones con la Agenda al agacharte o con `/warland_venue:vista`. [Cambios y prueba](docs/pruebas/experiencia_0_1_150.md).
+
+**0.1.149.** Revisión de alcance, persecución y respuesta de los colosos a distancia y desde terrazas. [Cambios y prueba](docs/pruebas/respuesta_por_alcance_0_1_149.md).
+
+**0.1.148.** Tótem con icono extruido en ambas manos y revisión de los colosos en desniveles. [Cambios y prueba](docs/pruebas/totem_y_terreno_0_1_148.md).
+
+**0.1.147.** Revisión de los ataques de colosos contra jugadores en movimiento y comparación reproducible del Chorro de Salmuera. [Cambios y prueba](docs/pruebas/blancos_en_movimiento_0_1_147.md).
+
+**0.1.146.** Agarre del tótem en ambas manos, revisión de encuentros y recuperación del meteorito en parcelas con bambú. [Cambios y prueba](docs/pruebas/agarre_y_combate_0_1_146.md).
+
+**0.1.145.** Revisión de alcance y contacto de colosos, correcciones al rugido y menos consultas de las tareas frecuentes de Venue. [Cambios y prueba](docs/pruebas/revision_general_0_1_145.md).
+
+**0.1.144.** Gorila de la selva y Tótem del Rugido Primordial, con uso en la mano principal o secundaria. [Funciones y prueba](docs/pruebas/gorila_totem_0_1_144.md).
+
 **0.1.143.** Fabrica el Bestiario de Warland con un libro y una pluma. La agenda de eventos se fabrica con un libro y papel. [Libros de Venue](docs/pruebas/libro_bestiario_0_1_143.md).
 
 **0.1.142.** El bestiario de la agenda incluye ilustraciones, pistas de hábitat y notas personales por observar a los colosos. [Notas del bestiario](docs/pruebas/notas_del_bestiario_0_1_142.md).

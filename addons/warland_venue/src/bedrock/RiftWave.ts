@@ -1,10 +1,11 @@
+import {actionBar} from './ActionBar.js';
 import {balanceHeraldHit,followHerald,stopHeraldDuel} from './HeraldDuel.js';
 import {startHeraldEntrance,stopHeraldEntrance} from './HeraldEntrance.js';
 import {HERALD_ENTRANCE} from '../config/HeraldEntrance.js';
 import {world, type Dimension, type Entity, type Player, type Vector3, type EntityHealthComponent} from '@minecraft/server';
 
 import {RIFT_HERALD_GATE_Z} from '../config/RiftFootprint.js';
-import {offset, VOID_RIFT_CONFIG} from '../core/RiftLayout.js';
+import {offset, withinRepairRadius, VOID_RIFT_CONFIG} from '../core/RiftLayout.js';
 
 const tuning=VOID_RIFT_CONFIG.waves;
 export const RIFT_WAVE = {
@@ -120,7 +121,7 @@ export function clearRiftWave(d:Dimension,center:Vector3,id:string,keepCore=fals
 }
 
 function tell(audience:Player[],text:string):void {
-  for(const player of audience)if(player.isValid)player.onScreenDisplay.setActionBar(text);
+  for(const player of audience)if(player.isValid)actionBar(player,'defense',text);
 }
 
 const enemyNames:Record<string,string>={
@@ -195,7 +196,7 @@ function repairCore(s:RiftWaveState,health:EntityHealthComponent,at:Vector3,play
     return '';
   }
   const near=players.filter(p=>p.isValid&&p.isSneaking&&
-    Math.hypot(p.location.x-at.x,p.location.y-at.y,p.location.z-at.z)<=config.radius);
+    withinRepairRadius(p.location,at));
   if(!near.length){delete s.channel;return '';}
   const previous=s.channel;
   const interrupted=previous!==undefined&&hp<previous.hp;

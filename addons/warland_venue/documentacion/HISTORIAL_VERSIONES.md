@@ -1,5 +1,57 @@
 # Venue · historial de versiones
 
+**0.1.171 · Por validar.** [Despedida del Búho](evidencias/0.1.171/README.md). El vuelo R2 se activa en la entidad al concluir el aterrizaje y los pagos. La cámara es individual y el gesto es compartido. Se retiran la estatua y su espera.
+
+**0.1.170 · Por validar.** [Presentaciones de los colosos](evidencias/0.1.170/README.md). Activación privada por propiedad sincronizada, pausa de ruta y giro al descubrirlos y recuperación de la pose de marcha. Se conservan audio, ataques y cajas de la 0.1.169.
+
+**0.1.169 · Por validar.** [Entradas y despedidas](evidencias/0.1.169/README.md) de cuatro segundos por espectador para las cinco especies. Se añade una presentación aérea para el Búho. El emblema se separa del haz hacia la derecha del observador.
+
+**0.1.168 · Por validar.** [El haz sigue al coloso](evidencias/0.1.168/README.md). Se retiran los puntos intermedios del terreno. La columna y el icono se apagan a 48 bloques y vuelven al superar 56. La flecha conserva el rumbo a distancia.
+
+**0.1.167 · Por validar.** [Búsqueda, combate y ribera](evidencias/0.1.167/README.md). Haces anclados con emblema al mirar, pausa del desplazamiento durante las tomas, comprobación de objetivo al iniciar ataques y salida del agua con sonido ligado al avance del Crustáceo.
+
+**0.1.166 · Por validar.** [La búsqueda de los cinco colosos](evidencias/0.1.166/README.md) cambia los recorridos completos y programados. Un encuentro común a distancia, indicaciones privadas sin coordenadas y cámaras al llegar y al retirarse. Se amplía la búsqueda de claros bajo vegetación y se sustituye la exigencia de un corredor recto por una salida inicial y marcha adaptativa.
+
+**0.1.165 · Por validar.** [Picado con garras](evidencias/0.1.165/README.md). Radio horizontal de 4,2 bloques, antes 2,1. Conserva tolerancia vertical, daño, altura de suelta y escape lateral.
+
+**0.1.164 · Por validar.** [Frenesí repetible](evidencias/0.1.164/README.md) desde fase I para encuentros nuevos. Agarre del Búho de 2,1 bloques, prioridad de contacto con el cuerpo visible y ajuste de resistencia por participación reciente. Los recorridos anteriores sin contador mantienen el frenesí de un solo uso.
+
+**0.1.163 · Por validar.** [Colosos 2.0 oficial](evidencias/0.1.163/README.md) reúne las mejoras acumuladas hasta la 0.1.162 y retira los selectores de versión. Incluye el ajuste del Búho, frenesí ×2, desgaste, interacción con el terreno, Geoda excepcional, maestría y corrección de 49 coordenadas del Ciempiés. Los encuentros que ya estaban guardados conservan sus indicadores de combate.
+
+**0.1.162 · Por validar.** [Corrección de Colosos 2.4](evidencias/0.1.162/README.md). Recupera las bibliotecas originales de la 0.1.160, separa los gestos del frenesí, adelanta el disparador a tres golpes y apaga los ojos rojos al terminar la secuencia. El Ciempiés puede abrir con la cola cuando falla el túnel y la presa está cerca.
+
+**0.1.161 · Por validar.** [Colosos 2.4](docs/disenos/colosos_frenesi_y_ruptura.md) sucede a la 0.1.160. Introduce una respuesta a cinco golpes en fase II, una curación acotada y dos acciones. Los ojos se vuelven rojos hasta romper la guardia. La esquiva perfecta abre tres segundos de contraataque. Se conserva el combate 2.3 desde el menú de ensayos.
+
+**0.1.160 · Por validar.** [Colosos 2.3](docs/disenos/colosos_2_3.md) sucede a la 0.1.159. Combina acciones según el movimiento del rival y la cobertura. Incorpora respuestas al combate cercano, cambios de música y efectos ligados a las criaturas, protección del cierre del duelo y pruebas prolongadas. [Estudio visual](previews/colosos_errantes/combate_05/README.md).
+
+**0.1.159 · Por validar.** [Colosos y prueba](docs/feedback/colosos_0_1_159.md). Sucede a 0.1.158. Cambian aperturas, retirada, movimientos de combate y diagnóstico.
+
+**0.1.158 · Por validar.** [Colosos 2.2](docs/disenos/colosos_2_2.md) · [Prueba única](docs/pruebas/colosos_0_1_158.md). Sucede a la 0.1.157. Incorpora perfiles de Geoda y Ciempiés, recuperación y flanqueo, memoria de fallos, nueva transición, remontada del Búho y diagnóstico opcional. Sin aumentar daño.
+
+**0.1.157 · Por validar.** [Ensayo 2.0 de un minuto](docs/pruebas/colosos_0_1_157.md). Música individual en la zona de 100 bloques, cambio de tema en fase II, flanqueo y memoria de ataques de las cinco especies. Daño sin cambios. 0.1.156 quedó en laboratorio.
+
+**0.1.155.** Diez clips, transición de 32 ticks, material de furia, cinco temas con dos arreglos, impacto según terreno y memoria de Geoda y Ciempiés. Respaldo 0.1.154.
+
+**0.1.154.** Colosos 2.1. Se sustituye el círculo con daño automático por ataques de las criaturas. Perfiles de impacto en ensayos, presa del Búho y partículas nuevas. Respaldo 0.1.153.
+
+**0.1.153.** En ensayos 2.0 se añaden título de fase, resistencia, marca fija y toma de retirada. Se agrupan sacudidas y se permite repetir Geoda. Salto en creativo vuelve a Minecraft. [Prueba](docs/pruebas/fase_ii_0_1_153.md).
+
+**0.1.152.** Colosos 2.0 en ensayos, sonido por especie y fase, menos consultas en costa, trofeos decorativos R3, progreso individual y cooperativo, Agenda con tiempos, historial de seis inicios, guía de equipo y preferencias por jugador. [Guion de prueba](docs/pruebas/colosos_2_0_0_1_152.md).
+
+**0.1.151.** Contacto directo de la roca, corrección de las trayectorias cortas ante paredes, ajuste de Salmuera y de los tres ataques del Crustáceo contra armadura. Se mantienen los límites sin equipo. [Cambios y prueba](docs/pruebas/combate_0_1_151.md).
+
+**0.1.150.** El Gorila lanza una roca al arquero si la orilla impide el avance. Salmuera se adapta a las pendientes. Las tomas comparten control y ofrecen salida a los miembros. Se ajustan el tótem, los libros, los iconos, el Herrero y la barra de acción. [Cambios y prueba](docs/pruebas/experiencia_0_1_150.md).
+
+**0.1.149.** Los colosos responden a agresores que quedaron fuera de su búsqueda corta y revisan ataques ante un desnivel marcado. [Cambios y prueba](docs/pruebas/respuesta_por_alcance_0_1_149.md).
+
+**0.1.148.** El tótem usa su icono nativo de ítem en ambas manos. Los colosos revisan apoyo y recuperación en terreno irregular. [Cambios y prueba](docs/pruebas/totem_y_terreno_0_1_148.md).
+
+**0.1.147.** Los colosos anticipan trayectorias consistentes al preparar ataques y comprueban cruces entre muestras durante el contacto. [Cambios, comparación y prueba](docs/pruebas/blancos_en_movimiento_0_1_147.md).
+
+**0.1.146.** Poses del Tótem del Rugido Primordial por mano y cámara, revisión del ritmo de los colosos y conciliación del bambú durante el despeje del meteorito. [Cambios y prueba](docs/pruebas/agarre_y_combate_0_1_146.md).
+
+**0.1.145.** Revisión de alcance y contacto de colosos, correcciones del Tótem del Rugido Primordial y reducción de consultas en combate, movilidad, meteorito y forja. [Cambios y prueba](docs/pruebas/revision_general_0_1_145.md).
+
 **0.1.144.** Gorila R2, tres ataques y tótem R1 con recarga persistente, control de hostiles y apoyo a jugadores. [Funciones y prueba](docs/pruebas/gorila_totem_0_1_144.md).
 
 **0.1.143.** El bestiario recibe objeto, encuadernación y receta propios. La agenda conserva el calendario de eventos. [Libros de Venue](docs/pruebas/libro_bestiario_0_1_143.md).

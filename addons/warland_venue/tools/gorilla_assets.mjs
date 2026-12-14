@@ -17,27 +17,10 @@ function geometry(source,id,dimensions){
  }
  return result;
 }
-// The studio uses Catmull-Rom only on the small held idol. Keep its keyed curve
-// in Bedrock instead of silently reducing it to linear interpolation.
-function idolClip(source){
- const bones={};
- for(const track of Object.values(source.animators)){
-  const output={};
-  for(const key of track.keyframes){
-   const point=key.data_points[0],value=[+point.x,+point.y,+point.z];
-   if(key.channel==='position')value[0]*=-1;
-   if(key.channel==='rotation'){value[0]*=-1;value[1]*=-1;}
-   (output[key.channel]??={})[key.time]=key.interpolation==='catmullrom'?{post:value,lerp_mode:'catmullrom'}:value;
-  }
-  bones[safe(track.name)]=output;
- }
- return {animation_length:source.length,...(source.loop==='loop'?{loop:true}:{}),bones};
-}
 export function buildGorilla(root,write){
  const rp='resource_packs/',bp='behavior_packs/';
  const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
  const gorilla=read('../models_src/colosos/gorila/revision_02/gorila.bbmodel');
- const totem=read('../models_src/items/totem_rugido_primordial/revision_01/totem.bbmodel');
  const texture=(id,model)=>{
   const name='textures/entity/warland_venue/'+id;
   fs.mkdirSync(path.join(root,rp,path.dirname(name)),{recursive:true});
@@ -88,68 +71,33 @@ export function buildGorilla(root,write){
   events:{'warland_venue:short':{add:{component_groups:['warland_venue:short_health']}}}
  }});
 
- const idolTexture=texture('primordial_totem',totem);
- const idolGeometry=geometry(totem,'primordial_totem',{boundsWidth:4,boundsHeight:4,boundsOffset:[0,1.5,0]});
- const bones=idolGeometry['minecraft:geometry'][0].bones;
- for(const bone of bones){
-  bone.pivot[1]+=22;
-  for(const cube of bone.cubes??[]){cube.origin[1]+=22;if(cube.pivot)cube.pivot[1]+=22;}
- }
- bones.find(bone=>bone.name==='agarre').parent='totem_pose';
- bones.unshift({name:'totem_slot',binding:'q.item_slot_to_bone_name(c.item_slot)',pivot:[0,24,0],rotation:[125,0,0]},
-  {name:'totem_pose',parent:'totem_slot',pivot:[0,24,0]});
- write(rp+'models/entity/primordial_totem.geo.json',idolGeometry);
- const clips={},idolAliases={};
- for(const raw of totem.animations){
-  const key=raw.name.split('.').at(-1),clip=idolClip(raw);
-  if(key==='rugido'){
-   clip.anim_time_update='math.clamp(v.totem_phase,0.0,2.4)';
-   clip.loop='hold_on_last_frame';
-   // In TP the occupied arm already brings the grip toward the chest.
-   // Apply the studio translation in FP, where vanilla owns the arm.
-   for(const value of Object.values(clip.bones.agarre.position)){
-    value.post=value.post.map(n=>`c.is_first_person ? ${n} : 0.0`);
-   }
-  }
-  clips[raw.name]=clip;idolAliases[key]=raw.name;
- }
- clips[prefix+'totem_first']={loop:true,bones:{totem_pose:{rotation:[-20,0,0],position:[.4,1.9,.6],scale:.62}}};
- clips[prefix+'totem_third']={loop:true,bones:{totem_pose:{rotation:[-119,0,0],position:[0,1,-.6],scale:.7}}};
+ // Bedrock usa el icono de ítem equipado en ambas manos. El modelo del estudio
+ // permanece en Blockbench. Retirar también los recursos de builds anteriores.
+ for(const file of ['attachables/primordial_totem.json','models/entity/primordial_totem.geo.json','textures/entity/warland_venue/primordial_totem.png'])
+  fs.rmSync(path.join(root,rp,file),{force:true});
+ const clips={};
  const armCurve={'0.0':[0,0,0],'0.27':[-6,0,-4],'0.62':[-28,0,14],'0.76':[-37,0,22],
   '0.90':[-26,0,15],'1.18':[-23,0,12],'1.65':[-12,0,5],'2.4':[0,0,0]};
- // The signal is separate from the player-arm clips so script can choose the occupied hand.
- clips[prefix+'totem_signal']={animation_length:2.4,timeline:{'0.0':['v.totem_cast = q.life_time;']}};
  for(const [arm,side] of [['leftArm',-1],['rightArm',1]]){
   clips[prefix+'totem_arm_'+arm]={animation_length:2.4,bones:{
    [arm]:{rotation:Object.fromEntries(Object.entries(armCurve).map(([time,point])=>[time,
-    [`(v.is_first_person ?? 1.0) ? 0.0 : ${point[0]}`,point[1],side*point[2]]]))}
+    [point[0],point[1],side*point[2]].map(n=>n?`(v.is_first_person ?? 1.0) ? 0.0 : ${n}`:0)]))}
   }};
  }
  write(rp+'animations/primordial_totem.animation.json',{format_version:'1.8.0',animations:clips});
- write(rp+'attachables/primordial_totem.json',{format_version:'1.20.60','minecraft:attachable':{description:{
-  identifier:'warland_meteor:primordial_totem',materials:{default:'entity_alphatest'},textures:{default:idolTexture},
-  geometry:{default:'geometry.warland_venue.primordial_totem'},
-  animations:{...idolAliases,first:prefix+'totem_first',third:prefix+'totem_third'},
-  scripts:{initialize:['v.totem_equipped = (c.owning_entity->q.life_time);'],
-   pre_animation:["t.now = (c.owning_entity->q.life_time); t.start = ((c.owning_entity->v.totem_cast) ?? -9999.0); v.totem_phase = t.start >= v.totem_equipped - 0.06 ? t.now - t.start : -1.0;"],
-   animate:[{first:'c.is_first_person'},{third:'!c.is_first_person'},
-    {reposo:'(v.totem_phase < 0.0 || v.totem_phase >= 2.4) && (c.owning_entity->q.modified_move_speed) <= 0.01'},
-    {paso_del_dosel:'(v.totem_phase < 0.0 || v.totem_phase >= 2.4) && (c.owning_entity->q.modified_move_speed) > 0.01'},
-    {rugido:'v.totem_phase >= 0.0 && v.totem_phase < 2.4'}]},
-  render_controllers:['controller.render.default']
- }}});
  write(bp+'items/primordial_totem.json',{format_version:'1.26.20','minecraft:item':{
   description:{identifier:'warland_meteor:primordial_totem',menu_category:{category:'equipment'}},
   components:{'minecraft:display_name':{value:'item.warland_meteor:primordial_totem.name'},
-   'minecraft:icon':'warland_venue_primordial_totem','minecraft:max_stack_size':1,'minecraft:allow_off_hand':true,
-   'minecraft:hand_equipped':true,'minecraft:cooldown':{category:TOTEM.cooldown,duration:TOTEM.cooldownMs/1000},
-   'minecraft:interact_button':'action.interact.warland_venue.totem_roar','warland_venue:primordial_totem':{}}
+   'minecraft:icon':{textures:{default:'warland_venue_primordial_totem'}},'minecraft:max_stack_size':1,'minecraft:allow_off_hand':true,
+   'minecraft:hand_equipped':false,'minecraft:cooldown':{category:TOTEM.cooldown,duration:TOTEM.cooldownMs/1000},
+   'minecraft:interact_button':'action.interact.warland_venue.totem_roar',[TOTEM.component]:{}}
  }});
  const particle=read(rp+'particles/shadow_step.json').particle_effect;
  particle.description.identifier='warland_venue:totem_roar';
  particle.components['minecraft:emitter_rate_instant'].num_particles=3;
  particle.components['minecraft:particle_lifetime_expression'].max_lifetime=.5;
  particle.components['minecraft:particle_initial_speed']=.08;
+ particle.components['minecraft:particle_appearance_billboard'].size=Array(2).fill('0.16*(1-variable.particle_age/variable.particle_lifetime)');
  particle.components['minecraft:emitter_shape_sphere'].radius=.035;
  particle.components['minecraft:particle_appearance_tinting'].color.gradient={
   '0.0':[.60,.78,.37,1],'0.5':[.89,.72,.38,.85],'1.0':[.75,.85,.45,0]};

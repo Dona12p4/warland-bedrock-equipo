@@ -41,24 +41,42 @@ function readShot(e, p) {
 function reconcile() {
     pending = false;
     const tick = system.currentTick;
-    for (const a of arrows.values())
-        if (!a.owner && a.entity.isValid)
-            a.owner = a.entity.getComponent('minecraft:projectile')?.owner?.id ?? '';
+    for (const [id, a] of arrows)
+        try {
+            if (a.owner || !a.entity.isValid)
+                continue;
+            const owner = a.entity.getComponent('minecraft:projectile')?.owner;
+            if (owner instanceof Player)
+                a.owner = owner.id;
+            else if (owner) {
+                arrows.delete(id);
+                earlyKills.delete(id);
+            }
+        }
+        catch { /* La flecha puede descargarse mientras se resuelve su propietario. */ }
     for (const [id, r] of releases) {
         if (tick - r.tick < BOW.matchTicks)
             continue;
         releases.delete(id);
-        const key = matchingArrow(r, [...arrows.values()]);
+        const key = matchingArrow(r, arrows.values());
         if (!key)
             continue;
         const a = arrows.get(key);
-        if (a.entity.isValid)
-            a.entity.setDynamicProperty(arrowKey, id + '|' + r.level);
         const killer = earlyKills.get(key);
-        if (killer?.id === id)
-            siphon(killer, r.level);
         earlyKills.delete(key);
         arrows.delete(key);
+        try {
+            if (a.entity.isValid)
+                a.entity.setDynamicProperty(arrowKey, id + '|' + r.level);
+        }
+        catch { /* No marcar una flecha que salió del mundo. */ }
+        try {
+            if (killer?.id === id)
+                siphon(killer, r.level);
+        }
+        catch (error) {
+            console.warn('[Venue/Sifón astral] ' + String(error));
+        }
     }
     for (const [id, a] of arrows)
         if (tick - a.tick > BOW.matchTicks * 2 + 1) {
@@ -158,17 +176,22 @@ export function registerRiftEnchantCombat() {
         blows.delete(victim.id);
         if (e.cancel || e.damage <= 0)
             return;
-        const src = e.damageSource, p = owner(src);
-        if (!(p instanceof Player) || (!(victim instanceof Player) && !hostile(victim)) || protectedPet(victim) || !equipmentCanAffect(p, victim))
+        const src = e.damageSource;
+        if (src.cause !== Cause.entityAttack && src.cause !== Cause.projectile && (src.cause !== Cause.magic || src.damagingProjectile))
+            return;
+        const p = owner(src);
+        if (!(p instanceof Player))
             return;
         if (src.cause === Cause.projectile) {
             const a = src.damagingProjectile;
             if (a?.typeId !== BOW.arrow)
                 return;
-            const near = arrows.get(a.id);
+            const level = readShot(a, p), near = arrows.get(a.id);
+            if ((!near && !level) || (!(victim instanceof Player) && !hostile(victim)) || protectedPet(victim) || !equipmentCanAffect(p, victim))
+                return;
             if (near && !near.owner)
                 near.owner = p.id;
-            blows.set(victim.id, { player: p, cause: src.cause, level: readShot(a, p), arrowId: a.id });
+            blows.set(victim.id, { player: p, cause: src.cause, level, arrowId: a.id });
         }
         else {
             const item = mainhand(p);
@@ -178,7 +201,7 @@ export function registerRiftEnchantCombat() {
             if (src.cause !== Cause.entityAttack && !weaponMagic)
                 return;
             const level = readRiftRank(item, 'astral_siphon');
-            if (level && item && !isBow(item.typeId))
+            if (level && item && !isBow(item.typeId) && (victim instanceof Player || hostile(victim)) && !protectedPet(victim) && equipmentCanAffect(p, victim))
                 blows.set(victim.id, { player: p, cause: src.cause, level });
         }
     });

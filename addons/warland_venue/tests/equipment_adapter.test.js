@@ -75,6 +75,21 @@ test('Ataque general: conserva primer impacto en ambos órdenes y los secundario
   swing(p);assert.equal(main.applyDamage(8,{cause:'entityAttack',damagingEntity:p}),false);assert.equal(p.nativeCooldowns.length,1);
  }
 });
+test('Barrido: conserva el orden por distancia y no descarta otro blanco si falla el primero',()=>{
+ const p=setup(scythe),main=new Entity('primary');
+ const closest=new Entity('closest'),next=new Entity('next'),far=new Entity('far');
+ const reads=new Map();
+ for(const [e,z] of [[closest,1],[next,1.5],[far,2]]){
+  const at={x:0,y:0,z};
+  Object.defineProperty(e,'location',{get(){reads.set(e.id,(reads.get(e.id)??0)+1);return at;}});
+  e.getHeadLocation=()=>({...at,y:1.5});
+ }
+ closest.applyDamage=()=>{throw Error('Target unloaded');};
+ dimension.entities=[far,next,closest];
+ assert.equal(main.applyDamage(8,{cause:'entityAttack',damagingEntity:p}),true);
+ assert.deepEqual(next.hits,[5.5]);assert.deepEqual(far.hits,[]);
+ assert.deepEqual([...reads.entries()],[['far',1],['next',2],['closest',1]]); // El impacto acertado también posiciona su partícula.
+});
 test('Ataque general: uso/interacción/soltar/construir/efecto no son ataques; lanza y mano vacía intactas',()=>{
  for(const source of ['UseItem','Interact','DropItem','Build','ThrowItem','Event']){
   const p=setup(scythe);swing(p,source);assert.equal(p.nativeCooldowns,undefined);

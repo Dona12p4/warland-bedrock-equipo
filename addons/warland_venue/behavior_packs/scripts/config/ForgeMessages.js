@@ -7,6 +7,7 @@ export const FORGE_MSG = {
     changed: '[Venue] La pieza o los materiales cambiaron. Vuelve a revisar la forja. No se ha cobrado nada.',
     incompatible: '[Venue] No puedo conservar todos los encantamientos y el desgaste de esta pieza. No se ha cobrado nada.',
     metadata: '[Venue] Esta pieza contiene datos que la forja todavía no puede conservar. No se ha cobrado nada.',
+    busyEnd: '[Venue] La forja sigue ocupada. Cierra la otra ventana y vuelve a hablar con el Herrero.',
     busy: '[Venue] Cierra la otra ventana para abrir la forja.',
     pending: '[Venue] Tu forja anterior está pendiente de revisión. No se iniciará otra operación.',
     conflict: '[Venue] La forja necesita revisión del administrador. No muevas los objetos implicados.',

@@ -140,6 +140,24 @@
           ],
           "default": 0,
           "client_sync": true
+        },
+        "warland_venue:duel_phase": {
+          "type": "int",
+          "range": [
+            0,
+            239
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:reveal": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
         }
       }
     },
@@ -221,6 +239,57 @@
           "value": 500,
           "max": 500
         }
+      },
+      "warland_venue:duel_body": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                0.99,
+                0
+              ],
+              "width": 2.48,
+              "height": 1.32
+            },
+            {
+              "pivot": [
+                -1.15,
+                0.86,
+                0
+              ],
+              "width": 0.94,
+              "height": 0.74
+            },
+            {
+              "pivot": [
+                1.15,
+                0.86,
+                0
+              ],
+              "width": 0.94,
+              "height": 0.74
+            },
+            {
+              "pivot": [
+                1.42,
+                0.96,
+                1.48
+              ],
+              "width": 1.32,
+              "height": 0.94
+            },
+            {
+              "pivot": [
+                -1.45,
+                0.94,
+                1.62
+              ],
+              "width": 0.97,
+              "height": 0.77
+            }
+          ]
+        }
       }
     },
     "events": {
@@ -228,6 +297,13 @@
         "add": {
           "component_groups": [
             "warland_venue:short_health"
+          ]
+        }
+      },
+      "warland_venue:duel_body": {
+        "add": {
+          "component_groups": [
+            "warland_venue:duel_body"
           ]
         }
       }

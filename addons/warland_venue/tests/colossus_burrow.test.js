@@ -16,3 +16,17 @@ test('Emboscada: la cabeza alcanza la marca en el fotograma de erupción y el re
     assert.ok(Math.hypot(end.x-path.end.x,end.z-path.end.z)<1e-6);
   }
 });
+
+import {followBurrowTerrain} from '../src/core/ColossusBurrow.js';
+test('Ciempiés · túnel ajustado al relieve, sin nuevas lecturas por cuadro ni pasos imposibles',()=>{
+ const make=()=>burrowPath({x:0,y:64,z:0,dx:1,dz:0},{x:12,y:65,z:0},8);
+ for(const stride of [2,4]){
+   const path=make();let reads=0;
+   const support=y=>({y,front:0,rear:0,pixels:Array(28).fill(0)});
+   assert.ok(followBurrowTerrain(path,stride,(_,t)=>{reads++;return support(64+Math.min(t/4,1));}));
+   const count=reads;
+   assert.equal(burrowAt(path,1).y,64.25);assert.equal(burrowAt(path,108).y,65);assert.equal(reads,count);
+   assert.equal(followBurrowTerrain(make(),stride,()=>undefined),false);
+   assert.equal(followBurrowTerrain(make(),stride,(_,t)=>support(t?67:64)),false);
+ }
+});

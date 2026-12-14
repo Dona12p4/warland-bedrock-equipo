@@ -11,7 +11,7 @@
           },
           {
             "binding_type": "view",
-            "source_property_name": "((#title_text - 'Agenda de Warland · ' - 'Bestiario de Warland · ') = #title_text)",
+            "source_property_name": "((#title_text - 'Agenda de Warland · ' - 'Bestiario de Warland · ' - 'Maestría de Warland · ') = #title_text)",
             "target_property_name": "#visible"
           }
         ]
@@ -52,11 +52,131 @@
       },
       {
         "binding_type": "view",
-        "source_property_name": "(not ((#title_text - 'Agenda de Warland · ' - 'Bestiario de Warland · ') = #title_text))",
+        "source_property_name": "(not ((#title_text - 'Agenda de Warland · ' - 'Bestiario de Warland · ' - 'Maestría de Warland · ') = #title_text))",
         "target_property_name": "#visible"
       }
     ],
     "controls": [
+      {
+        "mastery_geode_colossus_rare": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_geode_colossus_rare",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Geoda excepcional')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_gorilla": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_gorilla",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Gorila de la selva')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_golden_owl": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_golden_owl",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Búho Áureo del Páramo')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_coastal_crab": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_coastal_crab",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Crustáceo costero')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_astral_centipede": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_astral_centipede",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Ciempiés Astral')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_geode_colossus": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_geode_colossus",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Coloso de Geoda')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
       {
         "gorilla_observed": {
           "type": "image",

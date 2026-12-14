@@ -95,8 +95,8 @@ function emitter(name,{count,colors,size,life,velocity=[0,0,0],gravity=0,drag=0,
   const rgb=colors.map(s=>[0,2,4].map(i=>round(parseInt(s.slice(i,i+2),16)/255)));
   const color=[0,1,2].map(i=>rgb.reduceRight((next,c,k)=>k===rgb.length-1?String(c[i]):
     'v.particle_random_1 < '+round((k+1)/rgb.length)+' ? '+c[i]+' : ('+next+')',''));
-  const texture=sprite??(cloud?'humo_explosion':'grano_coloso');
-  const pixels=texture==='grano_coloso'||texture==='estela_astral'?8:16;
+  const texture=sprite??(cloud?'humo_explosion':'geode_prism');
+  const pixels=16;
   const ageFade='math.clamp((1-'+unit+')*3,0,1)';
   const components={
     'minecraft:emitter_lifetime_once':{active_time:.05},
@@ -120,16 +120,16 @@ export function writeAttackParticles(root,write) {
   const puff=(s)=>[1.23,1].map(k=>k*s+'*(0.29+1.25*math.sqrt('+unit+'))*(0.7+v.particle_random_2*0.6)');
   const grain='0.065 + 0.065*v.particle_random_2';
   const presets={
-    latigazo_ambar:{count:4,colors:chitin.slice(2),life:.36,radius:.15,size:[.1,.1],velocity:verticalCone([.5,1.7],2),gravity:-5,bright:true},
-    emboscada_aviso:{count:3,colors:chitin.slice(0,4),life:.43,radius:.1,size:[.095,.095],velocity:verticalCone([.7,2],.6),gravity:-6},
-    emboscada_granos:{count:146,colors:chitin.slice(1),life:'1.03 + 0.48*v.particle_random_3',radius:.65,size:[grain,grain],velocity:verticalCone([7.2,13],3.4),gravity:-17,spin:190},
+    latigazo_ambar:{sprite:'chitin_plate',count:4,colors:chitin.slice(2),life:.36,radius:.15,size:[.1,.1],velocity:verticalCone([.5,1.7],2),gravity:-5,bright:true},
+    emboscada_aviso:{sprite:'coast_grit',count:3,colors:chitin.slice(0,4),life:.43,radius:.1,size:[.095,.095],velocity:verticalCone([.7,2],.6),gravity:-6},
+    emboscada_granos:{sprite:'coast_grit',count:146,colors:chitin.slice(1),life:'1.03 + 0.48*v.particle_random_3',radius:.65,size:[grain,grain],velocity:verticalCone([7.2,13],3.4),gravity:-17,spin:190},
     emboscada_polvo:{count:26,colors:chitin.slice(2,5),life:rand(.53,.90),radius:.55,size:puff(.57),velocity:verticalCone([1,2.6],3.5),drag:1.6,cloud:true,alpha:.56,spin:35},
-    desplome_aviso:{count:3,colors:stone,life:.38,radius:.14,size:[.1,.08],velocity:verticalCone([.5,1.4],1),gravity:-4},
+    desplome_aviso:{sprite:'strata_crack',count:3,colors:stone,life:.38,radius:.14,size:[.1,.08],velocity:verticalCone([.5,1.4],1),gravity:-4},
     desplome_humo:{count:24,colors:[...stone.slice(1),geode[4]],life:rand(.83,1.2),radius:.75,size:puff(.85),velocity:verticalCone([1.6,3.3],3.4),drag:1,cloud:true,alpha:.72,spin:35},
-    desplome_lascas:{count:7,colors:stone,life:rand(.55,.83),radius:.45,size:[grain,grain],velocity:verticalCone([2.4,5.2],3.5),gravity:-14,spin:160},
+    desplome_lascas:{sprite:'gorilla_basalt',count:7,colors:stone,life:rand(.55,.83),radius:.45,size:[grain,grain],velocity:verticalCone([2.4,5.2],3.5),gravity:-14,spin:160},
     mortero_carga:{count:4,colors:geode.slice(3),life:.35,radius:.4,size:[.11,.15],velocity:verticalCone([.5,1.8],.65),bright:true},
     mortero_esquirla:{count:1,sprite:'esquirla_geoda',colors:['ffffff'],life:.23,size:['0.24-0.18*'+unit,'0.44-0.35*'+unit],bright:true,spin:170},
-    mortero_marca:{count:1,sprite:'estela_astral',colors:geode.slice(-1),life:.52,size:[.23,.075],bright:true},
+    mortero_marca:{count:1,sprite:'strata_crack',colors:geode.slice(-1),life:.52,size:[.26,.14],bright:true},
     mortero_impacto:{count:12,colors:geode.slice(2),life:.47,radius:.25,size:[.14,.19],velocity:verticalCone([1.5,3.3],3.8),gravity:-8,bright:true,spin:100},
   };
   for(const [key,params] of Object.entries(presets))write('resource_packs/particles/'+key+'.json',emitter(key,params));

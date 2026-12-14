@@ -62,3 +62,10 @@ export function findRiftExit(s:Point,groundAt:(x:number,z:number)=>Point|undefin
     if(!accept||accept(exit))return exit;
   }
 }
+
+export function onRiftReturnPad(at:Point,pad:Point){
+  return Math.abs(at.x-pad.x)<1.5&&Math.abs(at.z-pad.z)<1.3&&Math.abs(at.y-pad.y)<1;
+}
+export function withinRepairRadius(at:Point,core:Point){
+  return Math.hypot(at.x-core.x,at.y-core.y,at.z-core.z)<=VOID_RIFT_CONFIG.waves.repair.radius;
+}

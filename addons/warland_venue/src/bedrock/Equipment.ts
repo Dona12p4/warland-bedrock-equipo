@@ -1,3 +1,4 @@
+import {actionBar} from './ActionBar.js';
 import {world,system,Player,GameMode,EntityDamageCause,EntitySwingSource,type Entity,type ItemStack,type ItemComponentRegistry} from '@minecraft/server';
 import {EQUIPMENT as C,EQUIPMENT_TEXT as T,EQUIPMENT_UI as UI,equipmentHudText,imbuedText,drainingText,pulseResultText} from '../config/Equipment.js';
 import {canAffectTarget,inCombatCone} from '../equipment/CombatPolicy.js';
@@ -24,24 +25,30 @@ function warn(p:Player,text:string){const t=now();if(t-(notices.get(p.id)??0)<15
 export function equipmentCanAffect(p:Player,e:Entity):boolean {
   try{
     const player=e instanceof Player;
-    const invulnerable=player&&(e.getGameMode()===GameMode.Creative||e.getGameMode()===GameMode.Spectator);
+    const mode=player?e.getGameMode():undefined;
+    const invulnerable=mode===GameMode.Creative||mode===GameMode.Spectator;
     return canAffectTarget({valid:p.isValid&&e.isValid,self:p.id===e.id,sameDimension:p.dimension.id===e.dimension.id,
       protected:isCameraActive(p)||(player&&(isCameraActive(e)||world.gameRules.pvp===false||invulnerable))||serverProtects(p,e)}).allowed;
   }catch{return false;}
 }
-function visible(p:Player,e:Entity):boolean {
+function visible(dimension:Player['dimension'],from:ReturnType<Player['getHeadLocation']>,e:Entity):boolean {
   try{
-    const from=p.getHeadLocation(),to=e.getHeadLocation(),d={x:to.x-from.x,y:to.y-from.y,z:to.z-from.z},length=Math.hypot(d.x,d.y,d.z);
+    const to=e.getHeadLocation(),d={x:to.x-from.x,y:to.y-from.y,z:to.z-from.z},length=Math.hypot(d.x,d.y,d.z);
     if(length<.01)return true;
-    const hit=p.dimension.getBlockFromRay(from,{x:d.x/length,y:d.y/length,z:d.z/length},{maxDistance:length,includeLiquidBlocks:false,includePassableBlocks:false});
+    const hit=dimension.getBlockFromRay(from,{x:d.x/length,y:d.y/length,z:d.z/length},{maxDistance:length,includeLiquidBlocks:false,includePassableBlocks:false});
     return !hit;
   }catch{return false;}
 }
 function targets(p:Player,radius:number,angle:number,exclude?:string):Entity[]{
-  const origin=p.location,direction=p.getViewDirection();
-  return p.dimension.getEntities({location:origin,maxDistance:radius,closest:C.maxCandidates,excludeTypes:['minecraft:item','minecraft:xp_orb']})
-    .filter(e=>e.id!==exclude&&equipmentCanAffect(p,e)&&inCombatCone(origin,direction,e.location,radius,angle)&&visible(p,e))
-    .sort((a,b)=>{const dist=(e:Entity)=>Math.hypot(e.location.x-origin.x,e.location.y-origin.y,e.location.z-origin.z);return dist(a)-dist(b)||a.id.localeCompare(b.id);});
+  const origin=p.location,head=p.getHeadLocation(),direction=p.getViewDirection(),dimension=p.dimension;
+  const candidates:{entity:Entity;distance:number}[]=[];
+  for(const e of dimension.getEntities({location:origin,maxDistance:radius,closest:C.maxCandidates,excludeTypes:['minecraft:item','minecraft:xp_orb']}))try{
+    if(!e.isValid||e.id===exclude)continue;
+    const at=e.location;
+    if(inCombatCone(origin,direction,at,radius,angle)&&equipmentCanAffect(p,e)&&visible(dimension,head,e))
+      candidates.push({entity:e,distance:Math.hypot(at.x-origin.x,at.y-origin.y,at.z-origin.z)});
+  }catch{/* Una entidad descargada no cancela la selección. */}
+  return candidates.sort((a,b)=>a.distance-b.distance||a.entity.id.localeCompare(b.entity.id)).map(c=>c.entity);
 }
 function sound(p:Player,id:string,pitch:number){try{p.playSound(id,{volume:.4,pitch});}catch{/* Presentación opcional. */}}
 function startNativeScytheCooldown(p:Player,item:ItemStack):void {
@@ -63,7 +70,8 @@ function writeHud(p:Player,item:ItemStack,time:number,left:number,piece:ReturnTy
   const text=equipmentHudText(item.typeId===C.spear,left,status);
   const changed=displays.get(p.id)!==text;
   if(changed||system.currentTick-(hudWrites.get(p.id)??-Infinity)>=UI.refreshTicks){
-    p.onScreenDisplay.setActionBar(text);displays.set(p.id,text);hudWrites.set(p.id,system.currentTick);
+    if(!actionBar(p,status?'result':'weapon',text))return false;
+    displays.set(p.id,text);hudWrites.set(p.id,system.currentTick);
   }
   return changed;
 }
@@ -114,7 +122,7 @@ function drainStep(p:Player,drain:Drain):void {
 }
 function activate(p:Player,type:string,slot:number):void {
   if(!p.isValid||p.selectedSlotIndex!==slot)return;
-  const item=held(p);if(item?.typeId!==type||isCameraActive(p)){if(isCameraActive(p))warn(p,T.blocked);return;}
+  const item=held(p),camera=isCameraActive(p);if(item?.typeId!==type||camera){if(camera)warn(p,T.blocked);return;}
   const pending=drains.get(p.id);
   if(type===C.scythe&&pending){showHud(p);return;}
   const pulse=type===C.spear;if(pulse&&!p.isSneaking)return;
@@ -132,10 +140,16 @@ function activate(p:Player,type:string,slot:number):void {
     const read=container.getItem(slot);
     if(read?.typeId!==type||read.getComponent('minecraft:durability')?.damage!==durability.damage)throw Error('Coste no confirmado');
     let reached=0;
-    for(const e of chosen)if(equipmentCanAffect(p,e)&&inCombatCone(p.location,p.getViewDirection(),e.location,C.pulse.radius,C.pulse.angle)&&visible(p,e)){
-      const dx=e.location.x-p.location.x,dz=e.location.z-p.location.z,length=Math.hypot(dx,dz)||1;
-      try{e.applyKnockback({x:dx/length*C.pulse.push,z:dz/length*C.pulse.push},C.pulse.lift);reached++;if(e.addEffect('slow_falling',C.pulse.slowFallTicks,{amplifier:0,showParticles:true}))targetEffect(e,'lift');}catch{/* Objetivo descargado; no repetir el cargo. */}
-    }
+    const origin=p.location,head=p.getHeadLocation(),direction=p.getViewDirection(),dimension=p.dimension;
+    for(const e of chosen)try{
+      if(!equipmentCanAffect(p,e))continue;
+      const at=e.location;
+      if(!inCombatCone(origin,direction,at,C.pulse.radius,C.pulse.angle)||!visible(dimension,head,e))continue;
+      const dx=at.x-origin.x,dz=at.z-origin.z,length=Math.hypot(dx,dz)||1;
+      e.applyKnockback({x:dx/length*C.pulse.push,z:dz/length*C.pulse.push},C.pulse.lift);
+      reached++;
+      if(e.addEffect('slow_falling',C.pulse.slowFallTicks,{amplifier:0,showParticles:true}))targetEffect(e,'lift');
+    }catch{/* Objetivo descargado; no repetir el cargo. */}
     pulseCast(p);sound(p,'beacon.activate',1.5);feedback(p,type,pulseResultText(reached));
   }else{
     const health=p.getComponent('minecraft:health');if(!health||health.currentValue<=C.cut.hp){warn(p,T.lowHealth);return;}
@@ -162,6 +176,7 @@ function onScytheHit(p:Player,principal:Entity,item:ItemStack):void {
     if(!equipmentCanAffect(p,e))continue;
     const key=p.id+':'+e.id;secondary.add(key);secondaryAdmissions.add(key);
     try{if(e.applyDamage(C.sweep.damage,{cause:EntityDamageCause.entityAttack,damagingEntity:p}))targetEffect(e,'sweep');}
+    catch{/* Un blanco descargado no cancela el resto del barrido. */}
     finally{secondaryAdmissions.delete(key);system.run(()=>secondary.delete(key));}
   }
 }

@@ -47,7 +47,6 @@ export const MSG = {
   permissions: "[Venue] Se requiere un jugador administrador para esta acción.",
   commandPermissions: "[Venue] Este comando requiere un jugador operador o la consola del servidor.",
   officialSetting: "[Venue] Ese ajuste ya forma parte del meteorito oficial y no se puede cambiar.",
-  cameraFollowing: "[Venue] Cámara V2: seguimiento de caída. Se devolverá al terminar (máximo 8 s).",
   cameraSession: "[Venue] Cámara omitida: autoriza tu sesión en Desarrollo (10 min).",
   cameraHealth: "[Venue] Cámara omitida: necesitas al menos 6 corazones.",
   cameraDamage: "[Venue] Cámara omitida: recibiste daño en los últimos 10 s.",

@@ -9030,7 +9030,14 @@
                 0
               ]
             }
-          ]
+          ],
+          "locators": {
+            "duel_left": [
+              27,
+              19,
+              -38
+            ]
+          }
         },
         {
           "name": "dedo_maza",
@@ -10621,7 +10628,14 @@
                 0
               ]
             }
-          ]
+          ],
+          "locators": {
+            "duel_right": [
+              -26,
+              16,
+              -42
+            ]
+          }
         },
         {
           "name": "palpo_izq",
@@ -10716,7 +10730,14 @@
                 17
               ]
             }
-          ]
+          ],
+          "locators": {
+            "duel_mouth": [
+              1,
+              15,
+              -17
+            ]
+          }
         },
         {
           "name": "palpo_der",

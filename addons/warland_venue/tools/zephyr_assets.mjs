@@ -1,3 +1,5 @@
+import {owlBoxes} from '../src/core/ColossusBody.ts';
+import {compactConstantTracks} from './constant_tracks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -31,21 +33,44 @@ export function buildZephyr(root,write){
    if(bird){
      const sounds=read(rp+'sounds/sound_definitions.json'),mapping={};
      let start=0;
-     for(const k of Z.poses.filter(k=>k!=='estatua')){
+     for(const k of Z.poses.filter(k=>k!=='estatua'&&k!=='presa')){
        const track=clips[aliases[k]],rel='sounds/warland_venue/owl_'+k,sound='warland_venue.owl_'+k;
        execFileSync('ffmpeg',['-nostdin','-v','error','-y','-ss',String(start),'-i',path.join(root,'../previews/buho_aureo/revision_03/buho_en_movimiento.mp4'),
          '-t',String(track.animation_length),'-vn','-ac','1','-c:a','libvorbis','-q:a','4','-fflags','+bitexact','-flags:a','+bitexact','-map_metadata','-1',path.join(root,rp+rel+'.ogg')]);
        sounds.sound_definitions[sound]={category:'neutral',max_distance:48,sounds:[rel]};
        track.sound_effects={'0.0':{effect:k}};mapping[k]=sound;start+=track.animation_length;
      }
+     // Close the feet under the breast, beat twice and open the claws on release.
+     // This overlay has its own pose so the original dive and its audio stay untouched.
+     const grab={
+       tronco:{rotation:{'0':[24,0,0],'0.18':[7,0,0],'0.58':[3,0,0],'1.08':[8,0,0],'1.5':[30,0,0]}},
+       cabeza:{rotation:{'0':[-8,0,0],'0.22':[9,0,0],'0.98':[14,0,0],'1.5':[-22,0,0]}}
+     };
+     for(const side of [-1,1]){
+       const suffix=side<0?'_neg_1':'1';
+       const keys=(a,b,c,d,e,f,g)=>({'0':a,'0.2':b,'0.43':c,'0.68':d,'0.92':e,'1.12':f,'1.5':g});
+       grab['pata'+suffix]={
+         position:keys([0,0,-4],[side*1.8,-1,-2],[side*2,-1,0],[side*2,-1,0],[side*2,-1,0],[0,0,-1],[0,0,0]),
+         rotation:keys([-23,0,0],[-9,0,side*3],[-4,0,side*3],[-4,0,side*3],[-4,0,side*3],[4,0,-side*9],[54,0,side*3.78])
+       };
+       const beat=(x,y,z)=>[x,y*side,z*side];
+       grab['hombro'+suffix]={rotation:keys(beat(-54,-30,93),beat(-37,-21,121),beat(-14,-9,55),
+         beat(-39,-22,119),beat(-14,-9,57),beat(-32,-18,93),beat(-33,-21,77))};
+       grab['muneca'+suffix]={rotation:keys(beat(-6,-27,24),beat(-8,-33,27),beat(-3,-14,10),
+         beat(-8,-33,27),beat(-3,-14,10),beat(-6,-24,16),beat(-4,-19,10))};
+     }
+     aliases.presa='animation.warland_venue.golden_owl.presa';
+     clips[aliases.presa]={animation_length:1.5,bones:grab};
      write(rp+'sounds/sound_definitions.json',sounds);
      const pose="q.property('"+Z.pose+"')";
-     states=Object.fromEntries(Z.poses.map((k,i)=>[k,{blend_transition:i===7?0:.16,...(i!==7?{animations:[k]}:{}),transitions:Z.poses.flatMap((name,n)=>i===n?[]:[{[name]:pose+' == '+n}])}]));
+     // Old saves may still carry 7. Keep its index so talons remain pose 8,
+     // but draw a living resting owl until the shared R2 departure takes over.
+     states=Object.fromEntries(Z.poses.map((k,i)=>[k,{blend_transition:i===7?0:.16,animations:[i===7?'reposo':k],transitions:Z.poses.flatMap((name,n)=>i===n?[]:[{[name]:pose+' == '+n}])}]));
      write(rp+'entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
-       identifier:Z.owl,sound_effects:mapping,materials:{default:'entity_alphatest'},textures:{default:tex,stone:tex+'_stone'},geometry:{default:'geometry.warland_venue.'+id},
+       identifier:Z.owl,sound_effects:mapping,materials:{default:'entity_alphatest'},textures:{default:tex},geometry:{default:'geometry.warland_venue.'+id},
        animations:{...aliases,movement:controller},scripts:{animate:['movement']},render_controllers:['controller.render.warland_venue.golden_owl']}}});
      write(rp+'render_controllers/golden_owl.json',{format_version:'1.8.0',render_controllers:{'controller.render.warland_venue.golden_owl':{
-       geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:[pose+' == 7 ? Texture.stone : Texture.default']}}});
+       geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}});
    }else{
      const open='v.zephyr_mode > 0',close='v.zephyr_mode == 0';
      const up='v.zephyr_look < -12',level='v.zephyr_look > -6',burstUp='v.zephyr_mode == 2 && '+up;
@@ -88,18 +113,27 @@ export function buildZephyr(root,write){
        scripts:{parent_setup:'v.chest_layer_visible = 0.0;',pre_animation:[
          "v.zephyr_look = math.lerp((v.zephyr_look ?? 0.0), (c.owning_entity->q.head_x_rotation(0)), math.clamp(q.delta_time * 7.0, 0.0, 1.0)); v.zephyr_flap = math.hermite_blend(math.clamp((-v.zephyr_look - 6.0) / 24.0, 0.0, 1.0)); t.age = (c.owning_entity->q.life_time) - ((c.owning_entity->v.zephyr_update) ?? -100.0); t.local = (c.owning_entity->q.cooldown_time_remaining('slot.armor.chest')); v.zephyr_mode = (c.owning_entity->q.is_on_ground) ? 0.0 : t.age < 2.0 ? ((c.owning_entity->v.zephyr_state) ?? 0.0) : (t.local > 1.6 ? 2.0 : (t.local > 0.05 ? 1.0 : 0.0));"],animate:[{offset:'!c.is_first_person'},{movement:'!c.is_first_person'}]},render_controllers:[{'controller.render.armor':'!c.is_first_person'}]}}});
    }
+   if(id==='zephyr_cloak')compactConstantTracks(clips);
    write(rp+'animations/'+id+'.animation.json',{format_version:'1.8.0',animations:clips});
    write(rp+'animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{[controller]:{initial_state:'reposo',states}}});
  }
+ // Anchors in blocks from the approved rig. Only the phase II controller adds these groups.
+ const owlGroups={},owlEvents={};
+ const groupIds=['perched','air','talons'].map(k=>'warland_venue:owl_'+k);
+ for(const [index,id] of groupIds.entries()){
+   const hitboxes=owlBoxes[index===1?'air':index===2?'talons':'perched'];
+   owlGroups[id]={'minecraft:custom_hit_test':{hitboxes}};
+   owlEvents[id]={remove:{component_groups:groupIds.filter(other=>other!==id)},add:{component_groups:[id]}};
+ }
  const health=value=>({'minecraft:health':{value,max:value}});
  write(bp+'entities/golden_owl.json',{format_version:'1.21.0','minecraft:entity':{
-   description:{identifier:Z.owl,is_spawnable:false,is_summonable:true,properties:{[Z.pose]:{type:'int',range:[0,7],default:0,client_sync:true}}},
+   description:{identifier:Z.owl,is_spawnable:false,is_summonable:true,properties:{[Z.pose]:{type:'int',range:[0,Z.poses.length-1],default:0,client_sync:true}}},
    components:{...health(Z.health),'minecraft:type_family':{family:['warland_colossus','mob']},'minecraft:persistent':{},
      'minecraft:boss':{name:'entity.'+Z.owl+'.name',hud_range:100,should_darken_sky:false},'minecraft:collision_box':{width:3.6,height:6.8},
      'minecraft:physics':{has_gravity:false,has_collision:false},'minecraft:knockback_resistance':{value:1},
      'minecraft:pushable':{is_pushable:false,is_pushable_by_piston:false},'minecraft:loot':{table:'loot_tables/empty.json'},
      'minecraft:damage_sensor':{triggers:['fall','freezing'].map(cause=>({cause,deals_damage:false}))}},
-   component_groups:{'warland_venue:short_health':health(500)},events:{'warland_venue:short':{add:{component_groups:['warland_venue:short_health']}}}
+   component_groups:{...owlGroups,'warland_venue:short_health':health(500)},events:{...owlEvents,'warland_venue:short':{add:{component_groups:['warland_venue:short_health']}}}
  }});
  const wind=read(rp+'particles/shadow_step.json').particle_effect;
  wind.description.identifier='warland_venue:zephyr_wind';

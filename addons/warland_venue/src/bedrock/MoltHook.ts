@@ -1,3 +1,4 @@
+import {actionBar} from './ActionBar.js';
 import {wearMobilityItem} from './MobilityWear.js';
 import {Direction,EntityDamageCause,GameMode,Player,system,world,type BlockRaycastHit,type Dimension,type Entity,type ItemComponentRegistry,type Vector3} from '@minecraft/server';
 import {MOLT_HOOK as C,hookAtLedge,hookDestination,hookDistance,hookExtension,hookPace,hookPull,hookReach,hookTiming,tetherPose,type HookDestination,type HookRank} from '../equipment/MoltHook.js';
@@ -76,7 +77,7 @@ function end(id:string,text?:string){
     const p=c.player;
     if(p.isValid){
       p.startItemCooldown(gesture(c.reel),0);
-      if(text)p.onScreenDisplay.setActionBar(text);
+      if(text)actionBar(p,'weapon',text);
     }
   }
 }
@@ -130,11 +131,11 @@ function start(p:Player){
   const item=slot?.getItem();if(!slot||item?.typeId!==C.item)return;
   const now=clock.now(Date.now());
   if(remainingCooldown(p.getDynamicProperty(C.reuseKey),now)>0)return;
-  if(casts.size>=C.maxActive){p.onScreenDisplay.setActionBar(notes.busy);return;}
+  if(casts.size>=C.maxActive){actionBar(p,'result',notes.busy);return;}
   const range=hookReach(readRiftRank(item,'hook_reach')),reel=readRiftRank(item,'hook_reel'),timing=hookTiming(reel);
   let target:ReturnType<typeof aim>;
   try{target=aim(p,range);}catch{/* Un chunk descargado o el límite del mundo pueden interrumpir el sondeo. */}
-  if(!target){p.onScreenDisplay.setActionBar(notes.aim(range));return;}
+  if(!target){actionBar(p,'result',notes.aim(range));return;}
   const lastCast=p.getGameMode()!==GameMode.Creative&&wearMobilityItem(slot,item);
   if(lastCast)p.playSound('random.break');
   reserveCooldown(p,C.reuseKey,now,timing.end*50);

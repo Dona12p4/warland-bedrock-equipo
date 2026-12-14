@@ -244,8 +244,8 @@ export function withImpactInventory(player, effect) {
         active.delete(player.id);
     }
 }
-export function tickImpactInventory() {
-    for (const player of world.getAllPlayers()) {
+export function tickImpactInventory(players = world.getAllPlayers()) {
+    for (const player of players) {
         if (active.has(player.id))
             continue;
         try {
@@ -258,5 +258,13 @@ export function tickImpactInventory() {
         catch (error) {
             warn(player, reason(error));
         }
+    }
+}
+export function hasPendingImpact(p) {
+    try {
+        return (read(p, journal(p))?.stage ?? 'idle') !== 'idle';
+    }
+    catch {
+        return true;
     }
 }

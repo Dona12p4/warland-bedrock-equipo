@@ -10,7 +10,25 @@
           "type": "int",
           "range": [
             0,
-            7
+            8
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:duel_phase": {
+          "type": "int",
+          "range": [
+            0,
+            239
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:reveal": {
+          "type": "int",
+          "range": [
+            0,
+            3
           ],
           "default": 0,
           "client_sync": true
@@ -66,6 +84,168 @@
       }
     },
     "component_groups": {
+      "warland_venue:owl_perched": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                3.06,
+                0
+              ],
+              "width": 2.35,
+              "height": 3.18
+            },
+            {
+              "pivot": [
+                0,
+                5.8,
+                0.24
+              ],
+              "width": 3.18,
+              "height": 2.75
+            },
+            {
+              "pivot": [
+                -0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            }
+          ]
+        }
+      },
+      "warland_venue:owl_air": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                3.06,
+                0
+              ],
+              "width": 2.35,
+              "height": 3.18
+            },
+            {
+              "pivot": [
+                0,
+                5.2,
+                1.45
+              ],
+              "width": 3.18,
+              "height": 2.75
+            },
+            {
+              "pivot": [
+                -0.56,
+                1.72,
+                -1.28
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                -1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            },
+            {
+              "pivot": [
+                0.56,
+                1.72,
+                -1.28
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            }
+          ]
+        }
+      },
+      "warland_venue:owl_talons": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                3.06,
+                0
+              ],
+              "width": 2.35,
+              "height": 3.18
+            },
+            {
+              "pivot": [
+                0,
+                5.8,
+                0.24
+              ],
+              "width": 3.18,
+              "height": 2.75
+            },
+            {
+              "pivot": [
+                -0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                -1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            },
+            {
+              "pivot": [
+                0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            }
+          ]
+        }
+      },
       "warland_venue:short_health": {
         "minecraft:health": {
           "value": 500,
@@ -74,6 +254,45 @@
       }
     },
     "events": {
+      "warland_venue:owl_perched": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:owl_air",
+            "warland_venue:owl_talons"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland_venue:owl_perched"
+          ]
+        }
+      },
+      "warland_venue:owl_air": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:owl_perched",
+            "warland_venue:owl_talons"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland_venue:owl_air"
+          ]
+        }
+      },
+      "warland_venue:owl_talons": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:owl_perched",
+            "warland_venue:owl_air"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland_venue:owl_talons"
+          ]
+        }
+      },
       "warland_venue:short": {
         "add": {
           "component_groups": [

@@ -1,5 +1,48 @@
 # Venue · plan de desarrollo
 
+**Por validar · 0.1.171.** [Ensayo del Búho](evidencias/0.1.171/README.md). Observar el despegue al agotarse el tiempo, sin estatua ni espera adicional. Con acompañante, contrastar la cámara con la vista libre.
+
+**Por validar · 0.1.170.** [Una ronda en cliente](evidencias/0.1.170/README.md) para comprobar el gesto completo de cada coloso sin marcha superpuesta. Priorizar al Gorila en selva, las mandíbulas del Ciempiés y la recuperación de cámara. Pendiente la separación entre dos observadores.
+
+**Por validar · 0.1.169.** [Una ronda de cinco ensayos](evidencias/0.1.169/README.md). Comprobar el gesto privado al llegar, el relevo del desembarco, el Búho en vuelo, la recuperación de cámara y audio, la despedida natural y la separación del emblema. Pendiente la comprobación en grupo.
+
+**Por validar · 0.1.168.** [Una aproximación al Crustáceo](evidencias/0.1.168/README.md). Confirmar que la columna acompaña al animal al desplazarse, se apaga al acercarse y no aparece en un punto intermedio durante la búsqueda.
+
+**Por validar · 0.1.167.** [Búsqueda de Geoda y salida del Crustáceo](evidencias/0.1.167/README.md). Observar el emblema en vuelo, la presentación al llegar saltando y la devolución de controles al terminar o interrumpir la escena. Comprobar el comportamiento sin rival y el sonido al subir del agua a la piedra.
+
+**Por validar · 0.1.166.** [Recorrido con dos jugadores](evidencias/0.1.166/README.md). Observar dirección desde zonas distintas, legibilidad de los aros, descubrimiento individual y retirada. Probar en selva el margen de marcha bajo hojas. Los resultados simulados se registran aparte.
+
+**Por validar · 0.1.165.** Revisar en cliente la coincidencia entre aviso y contacto del [agarre ampliado](evidencias/0.1.165/README.md) en el ensayo del Búho.
+
+**Por validar · 0.1.164.** [Una pasada de combate](evidencias/0.1.164/README.md) para observar la repetición desde fase I, el ajuste de pareja, la cobertura, la selección de presa y el agarre.
+
+**Por validar · 0.1.163.** El usuario eligió Colosos 2.0 para todos los encuentros nuevos. Un solo modo de prueba, daño doble en frenesí, agarre del Búho y [cuatro mejoras](docs/disenos/colosos_proximas_mejoras.md). Los apartados anteriores por versión reflejan su alcance histórico. [Evidencias y guion](evidencias/0.1.163/README.md).
+
+**Por validar · 0.1.162.** [Correcciones tras Test colosos](evidencias/0.1.162/README.md). Revisar en cliente que se distingan marcha, ataques y fin del rojo. Las reglas de la 0.1.162 reemplazan el umbral y el color persistente de la revisión anterior.
+
+**Por validar · Colosos 2.4 · 0.1.161.** [Frenesí y ruptura de postura](docs/disenos/colosos_frenesi_y_ruptura.md) en las cinco especies, solo en ensayos breves 2.0. [Comprobaciones automáticas](evidencias/0.1.161/README.md) y [guion único](docs/pruebas/colosos_0_1_161.md). Pendientes la lectura de los ojos y gestos, la esquiva, el escudo y el balance en cliente.
+
+
+**0.1.160 · Por validar.** [Colosos 2.3](docs/disenos/colosos_2_3.md) reúne en una sola entrega la IA, las cinco combinaciones, fase II, balance, presentación y automatización. La [prueba única](docs/pruebas/colosos_0_1_160.md) cubre la percepción de dificultad con Protección IV, la claridad de las señales y la cámara. Quedan pendientes la experiencia [PC] [móvil] y una partida real [multi]. Se conserva el recorrido clásico y no se promueve el ensayo al evento programado.
+
+**0.1.159 · Por validar.** [Colosos y prueba](docs/feedback/colosos_0_1_159.md). Pendiente observar remontada del Búho, separación de Geoda y presión ante ataques repetidos. Comparación multijugador pendiente.
+
+**0.1.158 · Por validar.** [Colosos 2.2](docs/disenos/colosos_2_2.md) · [Prueba única](docs/pruebas/colosos_0_1_158.md). Pendientes registro del golpe en cliente, dificultad con Protección IV, movimiento y HUD. Mantener el recorrido clásico como respaldo.
+
+**0.1.157 · Por validar.** [Ensayo 2.0 de un minuto](docs/pruebas/colosos_0_1_157.md). Música individual en la zona de 100 bloques, cambio de tema en fase II, flanqueo y memoria de ataques de las cinco especies. Daño sin cambios. 0.1.156 quedó en laboratorio.
+
+**0.1.155.** Por validar. [Ensayo corto](docs/pruebas/colosos_0_1_155.md). Pendientes balance, flanqueo y memoria del resto de especies.
+
+**0.1.154.** Por validar. [Ensayo de combate y hitboxes](docs/pruebas/colosos_0_1_154.md). Pendiente afinar en cliente y decidir transiciones de fase por especie.
+
+**0.1.153.** Por validar en PC y móvil. Comprobar ascenso en creativo, dificultad, señal de fase, círculo y cámara. La versión completa conserva el combate anterior. [Prueba](docs/pruebas/fase_ii_0_1_153.md).
+
+**0.1.152 · Por validar.** Comparar las dos modalidades breves, la señal del 50 %, la apertura de contraataque, el reto compartido y los trofeos. El usuario acepta la apariencia de los trofeos R3. Quedan por comprobar en cliente la colocación, el audio, el cambio de fase y el planeo con movimiento reducido. El recorrido completo y el programado conservan el combate clásico hasta aprobación. [Guion de prueba](docs/pruebas/colosos_2_0_0_1_152.md).
+
+**0.1.151 · Por validar.** Probar el Crustáceo con Protección IV y la roca del Gorila durante el vuelo. Queda por medir el combate a más de 32 bloques. [Cambios y prueba](docs/pruebas/combate_0_1_151.md).
+
+**0.1.150 · Por validar.** Comprobar orilla y terraza, retorno de la cámara con Saltar en PC y móvil, reparación con tótem, mensajes de oleada y libros. Sigue aplazado el temblor de planeo en primera persona. [Cambios y prueba](docs/pruebas/experiencia_0_1_150.md).
+
 **0.1.144 · Por validar.** Gorila con tres ataques y recompensa Tótem del Rugido Primordial. Revisar movimiento, gesto FP/TP, control en móvil y Paso del Dosel. [Guion único](docs/pruebas/gorila_totem_0_1_144.md).
 
 **Gorila · En desarrollo.** Revisar las lianas sobre el modelo en [la preview R2](previews/gorila/revision_02/README.md). El usuario eligió el Tótem del Rugido Primordial. Pendiente revisar [el modelo y el gesto en mano secundaria](previews/totem_rugido_primordial/revision_01/README.md).

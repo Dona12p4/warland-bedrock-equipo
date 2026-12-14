@@ -1,3 +1,4 @@
+import {actionBar} from './ActionBar.js';
 import {world,system,Player,EntityDamageCause,EntitySwingSource,type Entity,type ItemStack,type ItemComponentRegistry} from '@minecraft/server';
 import {SHADOW as C,SHADOW_TEXT as T,shadowHudText,shadowHeading,sweptCells,passableForShadow,shadowMotion,shadowGroundBoost,shadowPhase,type Point} from '../equipment/ShadowStep.js';
 import {AbilityClock,readCooldown,reserveCooldown} from '../equipment/Cooldowns.js';
@@ -89,8 +90,8 @@ function update(){
     const result=feedback.get(p.id);if(result&&result.until<=tick)feedback.delete(p.id);
     const phase=shadowPhase(readCooldown(p.getDynamicProperty(C.cooldownKey)),now());
     const hint=feedback.get(p.id)?.text;
-    p.onScreenDisplay.setActionBar(phase.phase==='active'?`${hint&&hint!==T.active?hint:'§5Paso Umbrío · usa para repetir'} · ${phase.seconds} s`:shadowHudText(phase.seconds,feedback.get(p.id)?.text));
-  }catch{try{p.onScreenDisplay.setActionBar(T.failed);}catch{}}
+    actionBar(p,'weapon',phase.phase==='active'?`${hint&&hint!==T.active?hint:'§5Paso Umbrío · usa para repetir'} · ${phase.seconds} s`:shadowHudText(phase.seconds,feedback.get(p.id)?.text));
+  }catch{try{actionBar(p,'weapon',T.failed);}catch{}}
 }
 export function registerShadowDaggersComponents(registry:ItemComponentRegistry):void {
   // Mantiene el ciclo nativo usar/soltar, sin botón interactivo personalizado.

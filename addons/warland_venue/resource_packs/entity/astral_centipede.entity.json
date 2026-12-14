@@ -4,10 +4,16 @@
     "description": {
       "identifier": "warland_meteor:astral_centipede",
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_alphatest",
+        "charged": "entity_emissive_alpha"
       },
       "textures": {
-        "default": "textures/entity/warland_venue/astral_centipede"
+        "default": "textures/entity/warland_venue/astral_centipede",
+        "frenzy": "textures/entity/warland_venue/astral_centipede_frenzy",
+        "wear1": "textures/entity/warland_venue/astral_centipede_wear1",
+        "wear1_frenzy": "textures/entity/warland_venue/astral_centipede_wear1_frenzy",
+        "wear2": "textures/entity/warland_venue/astral_centipede_wear2",
+        "wear2_frenzy": "textures/entity/warland_venue/astral_centipede_wear2_frenzy"
       },
       "geometry": {
         "default": "geometry.warland_venue.astral_centipede"
@@ -22,14 +28,24 @@
         "latigazo": "animation.warland_venue.astral_centipede.latigazo",
         "emboscada": "animation.warland_venue.astral_centipede.emboscada",
         "motion": "controller.animation.warland_venue.astral_centipede",
-        "terrain": "animation.warland_venue.astral_centipede.terrain"
+        "terrain": "animation.warland_venue.astral_centipede.terrain",
+        "duel_rage": "animation.warland_venue.astral_centipede.duel_rage",
+        "duel_special": "animation.warland_venue.astral_centipede.duel_special",
+        "duel_warn": "animation.warland_venue.astral_centipede.duel_warn",
+        "duel_break": "animation.warland_venue.astral_centipede.duel_break",
+        "duel_tension": "animation.warland_venue.astral_centipede.duel_tension",
+        "wv_reveal": "controller.animation.warland_venue.reveal_astral_centipede",
+        "wv_entry": "animation.warland_venue.entry_astral_centipede",
+        "wv_exit": "animation.warland_venue.exit_astral_centipede"
       },
       "sound_effects": {
         "marcha": "warland_venue.astral_centipede_marcha",
         "ataque": "warland_venue.astral_centipede_ataque",
         "enterrarse": "warland_venue.astral_centipede_enterrarse",
         "latigazo": "warland_venue.astral_centipede_latigazo",
-        "emboscada": "warland_venue.astral_centipede_emboscada"
+        "emboscada": "warland_venue.astral_centipede_emboscada",
+        "duel_warn": "warland_venue.frenzy_astral_centipede",
+        "duel_break": "warland_venue.frenzy_open"
       },
       "scripts": {
         "initialize": [
@@ -67,7 +83,17 @@
           "v.foot_y_24 = 0;",
           "v.foot_y_25 = 0;",
           "v.foot_y_26 = 0;",
-          "v.foot_y_27 = 0;"
+          "v.foot_y_27 = 0;",
+          "v.duel_start = -10;",
+          "v.wl_timer = 0;",
+          "v.wl_act = 0;",
+          "v.wl_red = 0;",
+          "v.wl_raw = 0;",
+          "v.wl_skin = 0;",
+          "v.wl_wear = 0;",
+          "v.reveal_last = 0;",
+          "v.reveal_since = 0;",
+          "v.reveal_active = 0;"
         ],
         "pre_animation": [
           "v.ground_x = q.position(0);",
@@ -178,16 +204,53 @@
           "v.surface_pitch_10 = math.clamp(math.atan((v.surface_y_11 - v.surface_y_9) / 26.6), -38, 38);",
           "v.surface_pitch_11 = math.clamp(math.atan((v.surface_y_12 - v.surface_y_10) / 26.599999999999994), -38, 38);",
           "v.surface_pitch_12 = math.clamp(math.atan((v.surface_y_13 - v.surface_y_11) / 29.5), -38, 38);",
-          "v.surface_pitch_13 = math.clamp(math.atan((v.surface_y_13 - v.surface_y_12) / 16.200000000000003), -38, 38);"
+          "v.surface_pitch_13 = math.clamp(math.atan((v.surface_y_13 - v.surface_y_12) / 16.200000000000003), -38, 38);",
+          "v.wl_bank = q.property('warland_venue:duel_phase');",
+          "v.wl_rare = v.wl_bank >= 120;",
+          "v.wl_bank = v.wl_rare ? v.wl_bank - 120 : v.wl_bank;",
+          "v.wl_wear = v.wl_bank >= 80 ? 2 : (v.wl_bank >= 40 ? 1 : 0);",
+          "v.wl_raw = v.wl_bank - 40 * v.wl_wear;",
+          "v.wl_phase = v.wl_raw >= 20 ? v.wl_raw - 20 : v.wl_raw;",
+          "v.wl_red = v.wl_raw >= 28 && v.wl_raw < 36;",
+          "v.wl_skin = v.wl_wear * 2 + v.wl_red + 6 * v.wl_rare;",
+          "v.wl_hit = v.wl_phase >= 4 && v.wl_phase < 8;",
+          "v.wl_act = (v.wl_phase == 1 || v.wl_phase == 5) ? 1 : 0;",
+          "v.wl_act = (v.wl_phase == 3 || v.wl_phase == 7 || v.wl_phase == 15) ? 3 : v.wl_act;",
+          "v.wl_act = ((v.wl_phase == 4 || v.wl_phase == 6) && (q.property('warland_venue:pose') == 0)) ? 6 : v.wl_act;",
+          "v.wl_act = (v.wl_phase >= 8 && v.wl_phase < 12) ? 8 : v.wl_act;",
+          "v.wl_act = v.wl_phase >= 16 ? 16 : v.wl_act;",
+          "v.wl_hot = v.wl_hit || v.wl_act == 8;",
+          "v.wl_timer = v.wl_hot ? v.wl_timer + q.delta_time : 0;",
+          "v.wl_beat = math.sin(360 * math.clamp(v.wl_timer / 0.6, 0, 1));",
+          "v.wl_blink = v.wl_hit ? 0.22 * v.wl_beat * v.wl_beat : 0;",
+          "v.wl_blink = v.wl_act == 8 ? 0.19 : v.wl_blink;",
+          "v.wl_blink = v.wl_act == 16 ? 0.19 : v.wl_blink;",
+          "v.wl_roar = math.clamp((q.life_time - v.duel_start) / 1.6, 0, 1);",
+          "v.wl_blink = v.wl_phase == 1 ? 0.19 * math.sin(180 * v.wl_roar) : v.wl_blink;",
+          "v.reveal_raw = math.clamp(q.property('warland_venue:grade_rear') - 100, 0, 3);",
+          "v.reveal_since = v.reveal_last == v.reveal_raw ? v.reveal_since : q.life_time;",
+          "v.reveal_last = v.reveal_raw;",
+          "v.reveal_active = q.life_time - v.reveal_since < 4.15 ? v.reveal_raw : 0;",
+          "v.reveal_active = v.reveal_active == 3 ? 0 : v.reveal_active;"
         ],
         "animate": [
-          "motion",
-          "terrain"
+          {
+            "motion": "v.reveal_active == 0"
+          },
+          {
+            "terrain": "v.reveal_active == 0"
+          },
+          "wv_reveal"
         ]
       },
       "render_controllers": [
-        "controller.render.default"
-      ]
+        "controller.render.warland_venue.astral_centipede"
+      ],
+      "particle_effects": {
+        "duel_accent": "warland_venue:duel_astral_centipede",
+        "frenzy_heat": "warland_venue:frenzy_heat_astral_centipede",
+        "frenzy_open": "warland_venue:frenzy_open_astral_centipede"
+      }
     }
   }
 }

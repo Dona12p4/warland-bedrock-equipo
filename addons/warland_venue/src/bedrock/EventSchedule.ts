@@ -1,10 +1,9 @@
-import type {ColossusKind} from '../core/Colossi.js';
 import {riftBusy} from '../core/RiftActivity.js';
 import {colossiBusy} from '../core/ColossusActivity.js';
 import {world,system,BlockTypes,BlockVolume,type Dimension,type Player} from '@minecraft/server';
 import type {Venue} from './Venue.js';
 import {eventSettings,saveEventSettings} from './EventSettings.js';
-import {countMeteor,smithDue,afterScheduledVisit,eligibleSpecies,speciesLabels,type EventSchedule} from '../core/EventSchedule.js';
+import {countMeteor,smithDue,afterScheduledVisit,type ScheduledSpecies,speciesLabels,type EventSchedule} from '../core/EventSchedule.js';
 import {smithBusy,createSmithPreview} from './SmithPreview.js';
 import {SMITH_VISIT as C,SMITH_VISIT_TEXT as T} from '../config/SmithVisit.js';
 import {clearPreviewSite,smithMarginTypes,smithOutsideExclusions,smithSurface,type PreviewPoint} from '../core/SmithPreviewPlacement.js';
@@ -80,7 +79,7 @@ export function updateSchedule(p:Player,patch:Partial<EventSchedule>,riftTrial=f
  saveEventSettings(s);if(!s.visits)cancelSmithSearch();
  p.sendMessage('[Venue] Programación guardada.');
 }
-type StartColossus=(p:Player,kind:ColossusKind,quick:false,mode:'automatic',current:()=>boolean)=>Promise<void>;
+type StartColossus=(p:Player,kind:ScheduledSpecies,quick:false,mode:'automatic',current:()=>boolean)=>Promise<void>;
 export function registerEventSchedule(v:Venue,startColossus:StartColossus,startRift:(p:Player,current:()=>boolean)=>Promise<void>):void{
  removeArea();try{eventSettings();}catch(error){console.warn('[Venue/programación] '+String(error));return;}
  system.runInterval(()=>{
@@ -111,17 +110,14 @@ export function registerEventSchedule(v:Venue,startColossus:StartColossus,startR
      }
    }
    if(!s.colossiAuto||now<s.nextColossi)return;
-   const d=dimension(),eligible=d.getPlayers().flatMap(player=>{
-     const kind=eligibleSpecies(d.getBiome(player.location).id,s.colossiSpecies);
-     return kind&&(kind!=='golden_owl'||player.location.y>=110)?[{player,kind}]:[];
-   });
-   const origin=eligible[Math.floor(Math.random()*eligible.length)];if(!origin)return;
+   const origin=dimension().getPlayers()[0];if(!origin)return;
    const reserved=Math.round(now+s.colossiHours*3600000);
    saveEventSettings({...s,nextColossi:reserved});lastTry=now;
    const current=()=>{const live=eventSettings();return live.colossiAuto&&live.nextColossi===reserved&&live.colossiSpecies===s.colossiSpecies&&live.colossiHours===s.colossiHours;};
-   void startColossus(origin.player,origin.kind,false,'automatic',current).catch(error=>{
-     if(current())saveEventSettings({...eventSettings(),nextColossi:Date.now()+600000});
-     console.warn('[Venue/colosos] '+String(error));
+   void startColossus(origin,s.colossiSpecies,false,'automatic',current).catch(error=>{
+     if(!current())return;
+     saveEventSettings({...eventSettings(),nextColossi:Date.now()+600000});
+     console.warn('[Venue/colosos] Búsqueda de 256 a 2048 bloques. Reintento en 10 minutos. '+String(error));
    });
   }catch(error){console.warn('[Venue/programación] '+String(error));}
  },100);

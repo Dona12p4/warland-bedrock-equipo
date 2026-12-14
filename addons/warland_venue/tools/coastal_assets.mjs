@@ -188,15 +188,25 @@ function crabAssets(root,write,source,texture){
  }
  const sounds=read(path.join(root,'resource_packs/sounds/sound_definitions.json'));
  const mapping={};
- const addAudio=(key,video,from,duration,category='neutral')=>{
+ const addAudio=(key,video,from,duration,category='neutral',fade=false)=>{
   const name='coastal_'+key,rel='sounds/warland_venue/'+name,file=path.join(root,'resource_packs',rel+'.ogg');
-  execFileSync('ffmpeg',['-v','error','-nostdin','-y','-ss',String(from),'-i',video,'-t',String(duration),'-vn','-ac','1','-c:a','libvorbis','-q:a','4','-fflags','+bitexact','-flags:a','+bitexact','-map_metadata','-1',file]);
+  execFileSync('ffmpeg',['-v','error','-nostdin','-y','-ss',String(from),'-i',video,'-t',String(duration),...(fade?['-af','afade=t=in:d=0.008,afade=t=out:st=0.19:d=0.06']:[]),'-vn','-ac','1','-c:a','libvorbis','-q:a','4','-fflags','+bitexact','-flags:a','+bitexact','-map_metadata','-1',file]);
   const id='warland_venue.'+name;
   sounds.sound_definitions[id]={category,max_distance:42,sounds:[rel]};return id;
  };
  const previews=path.join(root,'../previews/crustaceo_costero');
  let frame=0;
  for(const [key,frames] of [['desembarco',134],['reposo',77],['marcha',60],['roquedo',150],['nado',96],['garfio',70],['barrido',67],['muda',62]]){
+  // Never start a 2.5–6.25 second footstep sequence when a pose loops.
+  // The encounter emits a single sound only when the crab actually moves.
+  if(['marcha','roquedo','nado'].includes(key)){
+   fs.rmSync(path.join(root,'resource_packs/sounds/warland_venue/coastal_'+key+'.ogg'),{force:true});
+   delete sounds.sound_definitions['warland_venue.coastal_'+key];
+   if(key!=='roquedo')addAudio(key==='marcha'?'pisada':'nado_breve',
+    path.join(previews,'revision_01/crustaceo_en_movimiento.mp4'),frame/24+(key==='marcha'?.575:.31),.25,'neutral',true);
+   frame+=frames;
+   continue;
+  }
   // Sound is aligned to each authored clip’s timeline.
   const duration=Math.min(frames/24,clips[aliases[key]].animation_length);
   mapping[key]=addAudio(key,path.join(previews,'revision_01/crustaceo_en_movimiento.mp4'),frame/24,duration);
@@ -347,9 +357,18 @@ export function buildCoastalAssets(root,write){
  hookAssets(root,write,hook,texture('molt_hook',hook));
  execFileSync('python3',[path.join(root,'tools/coast_icons.py'),hookFile,path.join(root,'resource_packs/textures/items')]);
  const grain=read(path.join(root,'resource_packs/particles/chitin_trail.json'));
+ const sprite=(effect,texture,size,crest=false)=>{
+  effect.description.basic_render_parameters={material:'particles_blend',texture:'textures/particle/'+texture};
+  effect.components['minecraft:particle_appearance_billboard']={
+   size,facing_camera_mode:'lookat_xyz',
+   uv:crest?{texture_width:64,texture_height:16,flipbook:{base_UV:[0,0],size_UV:[16,16],step_UV:[16,0],max_frame:4,stretch_to_lifetime:true,loop:false}}
+           :{texture_width:16,texture_height:16,uv:[0,0],uv_size:[16,16]}
+  };
+ };
  for(const [name,foam] of [['coast_sand',false],['coast_foam',true]]){
   const effect=structuredClone(grain),e=effect.particle_effect,components=e.components;
   e.description.identifier=ns+name;
+  sprite(e,foam?'coast_crest':'coast_grit',foam?[.22,.16]:[.13,.11],foam);
   components['minecraft:emitter_rate_instant'].num_particles=foam?3:7;
   components['minecraft:particle_lifetime_expression'].max_lifetime=foam?'.14 + .12*v.particle_random_1':'.25 + .22*v.particle_random_1';
   components['minecraft:particle_initial_speed']=foam?['math.random(-.25,.25)','math.random(.18,.6)','math.random(-.25,.25)']:['math.random(-1.1,1.1)','math.random(.6,1.9)','math.random(-1.1,1.1)'];
@@ -358,6 +377,7 @@ export function buildCoastalAssets(root,write){
  }
  const drip=read(path.join(root,'resource_packs/particles/coast_foam.json'));
  drip.particle_effect.description.identifier=ns+'coast_drip';
+ sprite(drip.particle_effect,'coast_drop',[.09,.14]);
  const dripComponents=drip.particle_effect.components;
  dripComponents['minecraft:emitter_rate_instant'].num_particles=2;
  dripComponents['minecraft:particle_initial_speed']=['math.random(-.1,.1)','-.65','math.random(-.1,.1)'];

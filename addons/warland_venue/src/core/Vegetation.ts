@@ -30,3 +30,13 @@ export function naturalVineChange(before:BlockValue,current:BlockValue):boolean{
  const old=Number(before.states.vine_direction_bits),now=Number(current.states.vine_direction_bits);
  return (old&now)===now;
 }
+
+/** Permite registrar edad y hojas del mismo tallo certificado antes del fill. */
+export function naturalBambooChange(before:BlockValue,current:BlockValue):boolean{
+ const certified=(b:BlockValue)=>b.type==='minecraft:bamboo'&&b.terrainSafety==='ordinary'&&!b.protected&&!b.waterlogged&&
+  Object.keys(b.states).length===3&&typeof b.states.age_bit==='boolean'&&
+  ['no_leaves','small_leaves','large_leaves'].some(size=>size===b.states.bamboo_leaf_size)&&
+  (b.states.bamboo_stalk_thickness==='thin'||b.states.bamboo_stalk_thickness==='thick');
+ return certified(before)&&certified(current)&&before.states.bamboo_stalk_thickness===current.states.bamboo_stalk_thickness&&
+  (before.states.age_bit===false||current.states.age_bit===true);
+}

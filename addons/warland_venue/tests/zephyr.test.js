@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 import {existsSync,readFileSync} from 'node:fs';
@@ -19,11 +20,46 @@ test('Céfiro: el coste completo cabe en dos recetas y coincide con la ficha',()
   }
   assert.deepEqual(costs,{'warland_meteor:zephyr_feather':12,'minecraft:phantom_membrane':2,'minecraft:gold_ingot':2,'minecraft:amethyst_shard':2,'minecraft:string':1});
 });
+// On these two rigs the eye pixels are also used on feathers or chitin.
+// Reconstruct the relocated faces independently, then compare the entire neutral atlas.
+function verifyIrisCopy(id,original){
+  execFileSync('python3',['-c',`
+import sys,json,io
+from pathlib import Path
+from PIL import Image
+kind=sys.argv[1]
+expected=Image.open(io.BytesIO(sys.stdin.buffer.read())).convert('RGBA')
+actual=Image.open('resource_packs/textures/entity/warland_venue/'+kind+'.png').convert('RGBA')
+assert actual.size==expected.size==(512,512)
+model=json.loads(Path('resource_packs/models/entity/'+kind+'.geo.json').read_text())['minecraft:geometry'][0]
+head=next(b for b in model['bones'] if b['name']=='cabeza')
+indices=(20,21,22,51,52,53) if kind=='golden_owl' else (5,9)
+relocated=set()
+for i in indices:
+    for face in head['cubes'][i]['uv'].values():
+        x,y=face['uv']
+        w,h=face['uv_size']
+        x0,x1=sorted((x,x+w))
+        y0,y1=sorted((y,y+h))
+        assert y0>=256
+        for px in range(x0,x1):
+            for py in range(y0,y1):
+                relocated.add((px,py))
+                expected.putpixel((px,py),expected.getpixel((px,py-256)))
+assert len(relocated)==(56 if kind=='golden_owl' else 96)
+assert expected.tobytes()==actual.tobytes(),kind+' atlas differs outside eye UV copies'
+`,id],{input:original,cwd:root});
+}
+test('Ciempiés: copia exacta de iris sin alterar las placas ni los demás píxeles del atlas',()=>{
+  verifyIrisCopy('astral_centipede',readFileSync(path.join(root,'../models_src/colosos/astral_centipede/revision_05/material.png')));
+});
 test('Céfiro: cada cubo, atlas, pivote y clip del estudio llega al RP',()=>{
   for(const [id,source] of [['zephyr_cloak','items/capa_cefiros/revision_04/capa_cefiros'],['golden_owl','colosos/buho_aureo/revision_03/buho_aureo']]){
     const bb=json('../models_src/'+source+'.bbmodel'),geo=json('resource_packs/models/entity/'+id+'.geo.json')['minecraft:geometry'][0];
     const bones=new Map(geo.bones.map(b=>[b.name,b]));
-    assert.deepEqual(readFileSync(path.join(root,'resource_packs/textures/entity/warland_venue/'+id+'.png')),Buffer.from(bb.textures[0].source.split(',')[1],'base64'));
+    const original=Buffer.from(bb.textures[0].source.split(',')[1],'base64');
+    if(id==='golden_owl')verifyIrisCopy(id,original);
+    else assert.ok(readFileSync(path.join(root,'resource_packs/textures/entity/warland_venue/'+id+'.png')).equals(original));
     assert.equal(geo.bones.reduce((n,b)=>n+(b.cubes?.length??0),0),bb.elements.length);
     for(const g of bb.groups){const b=bones.get(g.name.replace(/-(\d+)/g,'_neg_$1'));
       assert.ok(b.pivot.every((v,i)=>Math.abs(v-g.origin[i]*(i===0?-1:1))<1e-7),g.name);
@@ -52,9 +88,10 @@ const api='data:text/javascript,'+encodeURIComponent(`
   export const system={currentTick:100,runInterval(f){events.tick=f;}};
 `);
 registerHooks({resolve(spec,ctx,next){return spec==='@minecraft/server'?{url:api,shortCircuit:true}:next(spec,ctx);}});
+const {claimVenueCamera}=await import('../src/bedrock/VenueCamera.js');
 const {registerZephyrCloak}=await import('../src/bedrock/ZephyrCloak.js');
 const {Player,events,players,system}=await import('@minecraft/server');
-test('Un botón abre, impulsa y pliega; el vuelo creativo y las élitras ordinarias quedan a cargo de Bedrock',t=>{
+test('En supervivencia, Saltar abre, impulsa y pliega la capa y las élitras ordinarias conservan su vuelo',t=>{
  t.mock.timers.enable({apis:['Date'],now:1900000000000});
  registerZephyrCloak(()=>true);
  const props=new Map(),impulses=[],clips=[],particles=[];
@@ -63,7 +100,7 @@ test('Un botón abre, impulsa y pliega; el vuelo creativo y las élitras ordinar
  const wear={damage:0,maxDurability:592,getDamageChance:()=>100};
  item.getItem=()=>item;item.setItem=v=>assert.equal(v,item);
  item.getComponent=k=>k==='minecraft:durability'?wear:undefined;
- const p=Object.assign(new Player(),{id:'prueba',isGliding:false,isFlying:false,isOnGround:false,location:{x:0,y:80,z:0},
+ const p=Object.assign(new Player(),{id:'prueba',isValid:true,isGliding:false,isFlying:false,isOnGround:false,location:{x:0,y:80,z:0},
    inputInfo:{getButtonState:()=>jump},getGameMode:()=>mode,getComponent:k=>k==='minecraft:equippable'?{getEquipmentSlot:()=>item}:undefined,
    getVelocity:()=>({x:.4,y:-.2,z:0}),getViewDirection:()=>({x:1,y:0,z:0}),getDynamicProperty:k=>props.get(k),
    setDynamicProperty:(k,v)=>props.set(k,v),applyImpulse:i=>impulses.push(i),playAnimation:id=>clips.push(id.split('_').pop()),startItemCooldown(){},
@@ -89,8 +126,66 @@ test('Un botón abre, impulsa y pliega; el vuelo creativo y las élitras ordinar
    p.isFalling=false;tap();tick(1);tap();tap();assert.equal(bursts(),3);
    assert.equal(JSON.parse(props.get('warland_venue:zephyr_ready')).expires-Date.now(),8000);
    item.typeId='minecraft:elytra';impulses.length=0;tap();tick(10);assert.equal(impulses.length,0);
-   item.typeId='warland_meteor:zephyr_cloak';mode='creative';tap();tap();tick();p.isFlying=true;tick(12);assert.equal(impulses.length,0);
-   p.isFlying=false;p.isFalling=true;tick();tap();tick(3);assert.ok(impulses.length>0);
+   item.typeId='warland_meteor:zephyr_cloak';p.isFalling=true;tick();tap();tick(3);assert.ok(impulses.length>0);
+   const prior=clips.length;
+   assert.ok(claimVenueCamera(p,'meteor',Date.now()+5000,Date.now()+5000));
+   tap();tap();assert.equal(clips.length,prior,'Saltar para salir de la toma no consume otra ráfaga ni pliega la capa');
+   const beforeCreative=impulses.length;
+   mode='creative';p.isFlying=true;tick(12);
+   assert.equal(impulses.length,beforeCreative);
+   assert.equal(clips.at(-1),'stop');
+ }finally{players.length=0;events.leave({playerId:p.id});}
+});
+test('En creativo, saltar o volar nunca activa la capa, incluso si Bedrock tarda en marcar el vuelo',()=>{
+ registerZephyrCloak(()=>true);
+ const impulses=[],animations=[],cooldowns=[],particles=[],properties=new Map();
+ let jump='released';
+ const item={typeId:'warland_meteor:zephyr_cloak',hasItem:()=>true,getDynamicProperty:()=>undefined};
+ const p=Object.assign(new Player(),{id:'creativo',isValid:true,isGliding:false,isFlying:false,isOnGround:true,isFalling:false,
+   location:{x:0,y:80,z:0},getGameMode:()=> 'creative',inputInfo:{getButtonState:()=>jump},
+   getComponent:key=>key==='minecraft:equippable'?{getEquipmentSlot:()=>item}:undefined,
+   getVelocity:()=>({x:.3,y:-.25,z:0}),getViewDirection:()=>({x:1,y:0,z:0}),
+   getDynamicProperty:key=>properties.get(key),setDynamicProperty:(key,value)=>properties.set(key,value),
+   applyImpulse:impulse=>impulses.push(impulse),playAnimation:id=>animations.push(id),
+   startItemCooldown:(...args)=>cooldowns.push(args),dimension:{spawnParticle:id=>particles.push(id)}});
+ const edge=(button,newButtonState)=>{
+   if(button==='jump')jump=newButtonState;
+   events.jump({player:p,button,newButtonState});
+ };
+ const tap=button=>{edge(button,'pressed');edge(button,'released');};
+ const tick=(n=1)=>{for(let i=0;i<n;i++){system.currentTick++;events.tick();}};
+ players.push(p);
+ try{
+   edge('jump','pressed');tick();p.isOnGround=false;tick(6);edge('jump','released');
+   p.isFalling=true;tick();tap('jump');tick(5);tap('jump');tick(8);
+   p.isFlying=true;edge('jump','pressed');tick(20);edge('jump','released');
+   tap('sneak');tick(3);tap('sneak');tick(6);
+   assert.deepEqual([impulses,animations,cooldowns,particles],[[],[],[],[]]);
+   assert.equal(properties.size,0);
+
+   p.isFlying=false;tick();tap('sneak');tick(12);tap('sneak');tick();
+   assert.equal(impulses.length,0,'Dos pulsaciones separadas no activan la capa');
+   tap('jump');tick();
+   edge('sneak','pressed');tick(2);edge('sneak','pressed');tick();
+   assert.equal(impulses.length,0,'Mantener el botón no cuenta como una segunda pulsación');
+   edge('sneak','released');tap('sneak');tick(5);
+   assert.equal(impulses.length,5);
+   assert.ok(impulses.every(impulse=>impulse.y<1));
+   assert.deepEqual(animations,['animation.warland_venue.zephyr_signal_glide']);
+   assert.equal(properties.size,0,'El planeo creativo no consume carga de ráfaga');
+   const fall={hurtEntity:p,damageSource:{cause:'fall'},cancel:false};
+   events.hurt(fall);
+   assert.equal(fall.cancel,false);
+
+   edge('jump','pressed');tick(4);edge('jump','released');
+   assert.equal(impulses.length,5);
+   assert.equal(animations.at(-1),'animation.warland_venue.zephyr_signal_stop');
+   tap('sneak');tick(2);tap('sneak');tick(2);
+   assert.equal(impulses.length,7);
+   p.isFlying=true;tick(8);
+   assert.equal(impulses.length,7);
+   assert.equal(animations.at(-1),'animation.warland_venue.zephyr_signal_stop');
+   assert.equal(animations.some(id=>id.includes('_pose_')),false);
  }finally{players.length=0;events.leave({playerId:p.id});}
 });
 test('La capa tiene geometría y controlador propios sin sobreescribir el attachable vanilla',()=>{

@@ -1,3 +1,5 @@
+import {cameraLease,usesReducedCameraMotion} from './VenueCamera.js';
+import {actionBar} from './ActionBar.js';
 import {wearMobilityItem} from './MobilityWear.js';
 import {observeGlideVelocity,glideCeiling,glideImpulse} from '../core/ZephyrGlide.js';
 import {ButtonState,EntityDamageCause,EquipmentSlot,GameMode,InputButton,ItemStack,Player,system,world} from '@minecraft/server';
@@ -7,8 +9,9 @@ import {remainingCooldown,reserveCooldown,restartCooldown} from '../equipment/Co
 import {copyEquipmentData} from './EquipmentConversion.js';
 
 const cooldown='warland_venue:zephyr_ready',spent='warland_venue:zephyr_needs_ground',bonus='warland_venue:zephyr_extra_after';
+const creativeGestureTicks=10;
 type Pose='stop'|'glide'|'burst';
-interface Flight {jumpInput:'idle'|'held'|'ready';ceiling?:number;motion?:ReturnType<typeof observeGlideVelocity>;steering?:ReturnType<typeof glideImpulse>;nextWear:number;open:boolean;creativeTaps:number[];visual:Pose;burstUntil:number;lastGlide:number;hud:string}
+interface Flight {reduced?:boolean;jumpInput:'idle'|'held'|'ready';ceiling?:number;motion?:ReturnType<typeof observeGlideVelocity>;steering?:ReturnType<typeof glideImpulse>;nextWear:number;open:boolean;creative:boolean;sneakAt?:number;sneakHeld?:boolean;visual:Pose;posed:boolean;burstUntil:number;lastGlide:number;hud:string}
 const flights=new Map<string,Flight>();
 const conversionErrors=new Set<string>();
 const chest=(p:Player)=>p.getComponent('minecraft:equippable')?.getEquipmentSlot(EquipmentSlot.Chest);
@@ -21,7 +24,7 @@ export function restoreZephyr(item:ItemStack){
 }
 function state(p:Player){
   let f=flights.get(p.id);
-  if(!f){f={jumpInput:'idle',nextWear:0,open:false,creativeTaps:[],lastGlide:-100,burstUntil:0,visual:'stop',hud:''};flights.set(p.id,f);}
+  if(!f){f={jumpInput:'idle',nextWear:0,open:false,creative:false,lastGlide:-100,burstUntil:0,visual:'stop',posed:false,hud:''};flights.set(p.id,f);}
   return f;
 }
 function signal(p:Player,f:Flight,name:Pose){
@@ -31,17 +34,24 @@ function signal(p:Player,f:Flight,name:Pose){
   }
   if(!changed)return;
   const stop=name==='stop'?'q.any_animation_finished':"q.is_on_ground || !q.is_item_name_any('slot.armor.chest','warland_meteor:zephyr_cloak')";
-  for(const layer of ['signal','pose']){
-    p.playAnimation('animation.warland_venue.zephyr_'+layer+'_'+name,{controller:'controller.animation.warland_venue.zephyr_'+layer,
+  p.playAnimation('animation.warland_venue.zephyr_signal_'+name,{controller:'controller.animation.warland_venue.zephyr_signal',
+    blendOutTime:.18,stopExpression:stop});
+  if(!f.creative||f.posed){
+    p.playAnimation('animation.warland_venue.zephyr_pose_'+name,{controller:'controller.animation.warland_venue.zephyr_pose',
       blendOutTime:.18,stopExpression:stop});
+    f.posed=name!=='stop';
   }
   f.visual=name;
 }
-function airborneAllowed(p:Player){
-  return !p.isGliding&&!p.isSwimming&&!p.isInWater&&!p.isClimbing&&!p.getComponent('minecraft:riding')&&p.getGameMode()!==GameMode.Spectator;
+function airborneAllowed(p:Player,mode:GameMode){
+  return !p.isGliding&&!p.isSwimming&&!p.isInWater&&!p.isClimbing&&!p.getComponent('minecraft:riding')&&mode!==GameMode.Spectator;
+}
+function openGlide(p:Player,f:Flight){
+  f.ceiling=Math.min(f.ceiling??p.location.y,p.location.y);
+  f.motion=undefined;f.open=true;signal(p,f,'glide');
 }
 function tap(p:Player,f:Flight,slot:NonNullable<ReturnType<typeof chest>>){
-  if(!f.open){f.ceiling=Math.min(f.ceiling??p.location.y,p.location.y);f.motion=undefined;f.open=true;signal(p,f,'glide');return;}
+  if(!f.open){openGlide(p,f);return;}
   const rank=readRiftRank(slot,'zephyr_burst'),now=Date.now();
   if(p.getDynamicProperty(spent)){
     if(!rank||typeof p.getDynamicProperty(bonus)!=='number'){fold(p,f);return;}
@@ -65,27 +75,55 @@ function tap(p:Player,f:Flight,slot:NonNullable<ReturnType<typeof chest>>){
 function fold(p:Player,f:Flight){
   f.open=false;f.burstUntil=0;f.lastGlide=-100;signal(p,f,'stop');
 }
+function flightMode(p:Player,f:Flight,creative:boolean){
+  if(f.creative===creative)return;
+  f.creative=creative;f.jumpInput='idle';f.sneakAt=undefined;f.sneakHeld=false;
+  f.ceiling=undefined;f.motion=undefined;fold(p,f);
+}
+function creativeInput(p:Player,f:Flight,button:InputButton,edge:ButtonState){
+  if(button===InputButton.Jump){
+    f.sneakAt=undefined;
+    if(edge===ButtonState.Pressed)fold(p,f);
+    return;
+  }
+  if(edge===ButtonState.Released){f.sneakHeld=false;return;}
+  if(f.sneakHeld)return;
+  f.sneakHeld=true;
+  if(p.isFlying||p.isOnGround||(!f.open&&!p.isFalling)||cameraLease(p)||
+    p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Pressed){f.sneakAt=undefined;return;}
+  const now=system.currentTick,previous=f.sneakAt;
+  if(previous!==undefined&&now>previous&&now-previous<=creativeGestureTicks){
+    f.sneakAt=undefined;
+    if(f.open)fold(p,f);
+    else openGlide(p,f);
+  }else f.sneakAt=now;
+}
 export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
   world.afterEvents.playerButtonInput.subscribe(({player:p,button,newButtonState})=>{
-    if(button!==InputButton.Jump||p.isFlying)return;
+    if(button!==InputButton.Jump&&button!==InputButton.Sneak)return;
+    const mode=p.getGameMode(),creative=mode===GameMode.Creative;
+    if(!creative&&button!==InputButton.Jump)return;
     const slot=chest(p);
-    if(!slot?.hasItem()||slot.typeId!==Z.cloak||!airborneAllowed(p))return;
+    if(!slot?.hasItem()||slot.typeId!==Z.cloak||!airborneAllowed(p,mode))return;
     const f=state(p);
+    flightMode(p,f,creative);
+    if(creative){creativeInput(p,f,button,newButtonState);return;}
+    if(p.isFlying)return;
     if(newButtonState===ButtonState.Released){
       f.jumpInput=p.isOnGround?'idle':'ready';
       return;
     }
+    if(cameraLease(p))return; // Saltar durante una toma pertenece a la salida de cámara.
     // The takeoff press can arrive after Bedrock already reports airborne.
     const deliberateTap=!p.isOnGround&&f.jumpInput==='ready';
     f.jumpInput='held';
     if(!deliberateTap)return;
-    if(p.getGameMode()===GameMode.Creative)f.creativeTaps.push(system.currentTick+3);
-    else tap(p,f,slot);
+    tap(p,f,slot);
   });
   world.beforeEvents.entityHurt.subscribe(e=>{
     if(!(e.hurtEntity instanceof Player)||e.cancel||e.damageSource.cause!==EntityDamageCause.fall)return;
     const p=e.hurtEntity,f=flights.get(p.id),slot=chest(p);
-    if(f&&!p.isFlying&&system.currentTick-f.lastGlide<=2&&slot?.hasItem()&&slot.typeId===Z.cloak)e.cancel=true;
+    if(f&&p.getGameMode()!==GameMode.Creative&&!p.isFlying&&system.currentTick-f.lastGlide<=2&&slot?.hasItem()&&slot.typeId===Z.cloak)e.cancel=true;
   });
   const forget=(id:string)=>{flights.delete(id);conversionErrors.delete(id);};
   world.afterEvents.playerLeave.subscribe(e=>forget(e.playerId));
@@ -106,24 +144,24 @@ export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
           }
         }
       }else conversionErrors.delete(p.id);
-      if(!slot?.hasItem()||slot.typeId!==Z.cloak||!airborneAllowed(p)){
+      const mode=p.getGameMode(),creative=mode===GameMode.Creative;
+      if(!slot?.hasItem()||slot.typeId!==Z.cloak||!airborneAllowed(p,mode)){
         const f=flights.get(p.id);
         if(f){signal(p,f,'stop');flights.delete(p.id);}
         continue;
       }
       const f=state(p);
-      if(p.isOnGround||p.isFlying)f.jumpInput='idle';
-      // Walking off a ledge has no takeoff press to release.
-      else if(f.jumpInput==='idle'&&p.isFalling&&p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Released)f.jumpInput='ready';
-      if(p.isFlying){
-        f.open=false;f.ceiling=undefined;f.motion=undefined;f.burstUntil=0;f.lastGlide=-100;f.creativeTaps.length=0;
-        signal(p,f,'glide');continue;
+      flightMode(p,f,creative);
+      if(p.isFlying||(creative&&(p.isOnGround||cameraLease(p)||p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Pressed))){
+        f.jumpInput='idle';f.sneakAt=undefined;f.ceiling=undefined;f.motion=undefined;
+        fold(p,f);continue;
       }
-      if(p.isOnGround||p.getGameMode()!==GameMode.Creative)f.creativeTaps.length=0;
-      while(f.creativeTaps.length&&f.creativeTaps[0]!<=tick){f.creativeTaps.shift();tap(p,f,slot);}
+      if(p.isOnGround)f.jumpInput='idle';
+      // Walking off a ledge has no takeoff press to release.
+      else if(!creative&&f.jumpInput==='idle'&&p.isFalling&&p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Released)f.jumpInput='ready';
       if(p.isOnGround){f.open=false;f.ceiling=undefined;f.motion=undefined;f.burstUntil=0;}
       if(f.open){
-        if(tick>=f.nextWear&&p.getGameMode()!==GameMode.Creative){
+        if(tick>=f.nextWear&&!creative){
           f.nextWear=tick+20;
           const worn=slot.getItem();
           if(worn&&wearMobilityItem(slot,worn)){fold(p,f);p.playSound('random.break');continue;}
@@ -135,17 +173,18 @@ export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
         const ceiling=f.ceiling??pos.y;
         f.ceiling=launching?ceiling-Z.glideSink[rank]:glideCeiling(ceiling,pos.y,rank);
         const previous=f.motion.before?f.steering:undefined;
-        f.steering=glideImpulse(v,p.getViewDirection(),rank,f.ceiling-pos.y,launching,previous);
+        if(!previous||tick%20===0)f.reduced=usesReducedCameraMotion(p);
+        f.steering=glideImpulse(v,p.getViewDirection(),rank,f.ceiling-pos.y,launching,previous,f.reduced);
         p.applyImpulse(f.steering);
         f.lastGlide=tick;
         if(tick%8===0)p.dimension.spawnParticle('warland_venue:zephyr_wind',p.location);
       }
       signal(p,f,tick<f.burstUntil?'burst':f.open?'glide':'stop');
-      if(tick%5===0){
+      if(!creative&&tick%5===0){
         const seconds=Math.ceil(remainingCooldown(p.getDynamicProperty(cooldown),Date.now())/1000);
         const extra=!p.isOnGround&&typeof p.getDynamicProperty(bonus)==='number'&&readRiftRank(slot,'zephyr_burst')>0;
         const msg=extra?'Segunda ráfaga disponible':seconds?'Ráfaga ascendente · '+seconds+' s':p.getDynamicProperty(spent)?'Ráfaga · aterriza para recargar':'Ráfaga disponible';
-        if(msg!==f.hud&&(seconds||extra||f.hud))p.onScreenDisplay.setActionBar(msg);
+        if(msg!==f.hud&&(seconds||extra||f.hud))actionBar(p,'weapon',msg);
         f.hud=msg;
       }
     }

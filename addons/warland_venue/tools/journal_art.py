@@ -26,7 +26,7 @@ bestiary_pages = [
 def font(size, face='LiberationSerif-Bold.ttf'):
     return ImageFont.truetype(face, size)
 
-def spread(page, habitat=None):
+def spread(page, habitat=None, mastery=False):
     bestiary = habitat is not None
     key, title, numeral, accent, source, crop = page
     im = Image.new('RGBA', (600, 348))
@@ -50,7 +50,10 @@ def spread(page, habitat=None):
     d.text((38,24),'WARLAND   /   III',font=font(14,'LiberationSans-Bold.ttf'),fill='#4f5145')
     d.text((269,23),numeral,font=font(16),anchor='ra',fill=accent)
     d.line((38,47,268,47),fill='#aa976e',width=2)
-    portrait=Image.open(previews/source).convert('RGB').crop(crop)
+    if mastery:
+        portrait=Image.open(addon.parent/'models_src/colosos/maestria_01'/(key+'.png')).convert('RGB')
+    else:
+        portrait=Image.open(previews/source).convert('RGB').crop(crop)
     plate=(ImageOps.pad(portrait,(232,155),color=portrait.getpixel((0,0)))
            if bestiary else ImageOps.fit(portrait,(232,155)))
     im.paste(plate,(38,56))
@@ -67,10 +70,15 @@ def spread(page, habitat=None):
     else:
         d.line((120,267,186,267),fill=accent,width=2)
         d.polygon([(147,267),(153,261),(159,267),(153,273)],fill=accent)
-    d.text((331,34),'BESTIARIO' if bestiary else 'AGENDA DE EVENTOS',font=font(14,'LiberationSans-Bold.ttf'),fill=accent)
-    d.text((328,56),'El coloso' if bestiary else 'En el mundo',font=font(29),fill='#302a29')
+    d.text((331,34),'Maestría' if mastery else ('BESTIARIO' if bestiary else 'AGENDA DE EVENTOS'),font=font(14,'LiberationSans-Bold.ttf'),fill=accent)
+    d.text((328,56),'Mi registro' if mastery else ('El coloso' if bestiary else 'En el mundo'),font=font(29),fill='#302a29')
     d.line((331,99,553,99), fill='#b19a75', width=2)
     return im
+
+# Unlocked records share the existing text area and touch controls.
+for page in bestiary_pages+[('geode_colossus_rare','Geoda excepcional','I · II','#9b5030',None,None)]:
+    label='Variante excepcional' if page[0].endswith('_rare') else 'Esquiva perfecta'
+    spread(page,habitat=label,mastery=True).save(assets.parent/('mastery_'+page[0]+'.png'),optimize=True)
 
 for page in pages:
     spread(page).save(assets / (page[0]+'.png'), optimize=True)
@@ -87,7 +95,10 @@ for page, loot in zip(bestiary_pages, loot_items, strict=True):
     }[page[0]])
     leaf.save(assets / (page[0]+'.png'), optimize=True)
     item = json.loads((addon/'behavior_packs/items'/f'{loot}.json').read_text())['minecraft:item']
-    texture = atlas[item['components']['minecraft:icon']]['textures']
+    icon_key = item['components']['minecraft:icon']
+    if isinstance(icon_key, dict):
+        icon_key = icon_key['textures']['default']
+    texture = atlas[icon_key]['textures']
     icon = Image.open(addon/'resource_packs'/f'{texture}.png').convert('RGBA')
     leaf.alpha_composite(icon.resize((36,36),Image.Resampling.NEAREST),(508,54))
     leaf.save(assets / (page[0]+'_observed.png'), optimize=True)

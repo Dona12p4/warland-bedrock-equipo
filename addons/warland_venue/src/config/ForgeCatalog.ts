@@ -32,5 +32,8 @@ export function offerCost(id:ForgeOfferId):string{
  return `${bases[r.baseId.split(':')[1]!]} + ${r.count} lingote${r.count===1?'':'s'} de ${ingots[r.materialId.split(':')[1]!]}`+fuel;
 }
 export function pieceLabel(slot:number,name:string|undefined,damage:number,max:number,enchants:string):string{
- return `${name||'Sin nombre personalizado'} · ranura ${slot+1}\nDesgaste ${damage}/${max} · ${enchants||'Sin encantamientos'}`;
+ const chars=Array.from(name?.replace(/[\r\n]+/g,' ').trim()||'Sin nombre');
+ const label=chars.length>16?chars.slice(0,15).join('')+'…':chars.join('');
+ const count=enchants?enchants.split(', ').length:0;
+ return `${label} · ranura ${slot+1}\n${damage}/${max} desgaste · ${count} enc.`;
 }

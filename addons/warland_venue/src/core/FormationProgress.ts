@@ -1,7 +1,7 @@
 import {naturalAquaticChange} from './AquaticPlants.js';
 import {sameBlock,type BlockValue,type EventRecord,type State} from './Types.js';
 import {sameLiquid} from './Fluids.js';
-import {naturalLeafChange,naturalVineChange,naturalSoilChange} from './Vegetation.js';
+import {naturalBambooChange,naturalLeafChange,naturalVineChange,naturalSoilChange} from './Vegetation.js';
 import {clearPendingLimit} from './GroupedClear.js';
 
 type Progress={kind:'formation_v1'|'formation_v2'|'formation_v3'|'formation_v4';eventId:string;phase:'falling'|'building';cursor:number;pendingEnd:number;hadWrites:boolean;rebases:[number,BlockValue][];sceneElapsed?:number;clearCursor?:number;clearPendingEnd?:number};
@@ -28,9 +28,13 @@ export function applyFormationProgress(state:State,value:unknown):void {
   for(const pair of p.rebases){
     if(!Array.isArray(pair)||pair.length!==2)throw Error('formation-progress-rebase');
     const [index,before]=pair,cell=e.cells[index];
-    if(!Number.isSafeInteger(index)||(!(index>=e.cursor&&index<p.pendingEnd)&&!rebaseClearWindow.has(index))||seen.has(index)||!cell||!before||typeof before.type!=='string'||!before.states||typeof before.states!=='object'||Array.isArray(before.states)||before.protected||(before.preserve&&!(e.fluidHandoff&&before.terrainSafety==='ordinary'&&(naturalVineChange(cell.before,before)||e.aquaticPlants&&naturalAquaticChange(cell.before,before)))))throw Error('formation-progress-rebase');
-    const target=rebaseClearWindow.has(index)?cell.intermediate!:cell.after;
-    if(!naturalLeafChange(cell.before,before)&&!(e.fluidHandoff&&(naturalVineChange(cell.before,before)||naturalSoilChange(cell.before,before)||e.aquaticPlants&&naturalAquaticChange(cell.before,before)))&&!(target.type==='minecraft:air'&&sameBlock(before,target))&&!sameLiquid(before,target))throw Error('formation-progress-foreign');
+    const groupedRebase=rebaseClearWindow.has(index);
+    if(!Number.isSafeInteger(index)||(!(index>=e.cursor&&index<p.pendingEnd)&&!groupedRebase)||seen.has(index)||!cell||!before||typeof before.type!=='string'||!before.states||typeof before.states!=='object'||Array.isArray(before.states)||before.protected)throw Error('formation-progress-rebase');
+    const certifiedPlant=e.fluidHandoff&&(naturalVineChange(cell.before,before)||e.aquaticPlants&&naturalAquaticChange(cell.before,before)||
+      e.groupedClear&&groupedRebase&&naturalBambooChange(cell.before,before));
+    if(before.preserve&&!(before.terrainSafety==='ordinary'&&certifiedPlant))throw Error('formation-progress-rebase');
+    const target=groupedRebase?cell.intermediate!:cell.after;
+    if(!certifiedPlant&&!naturalLeafChange(cell.before,before)&&!(e.fluidHandoff&&naturalSoilChange(cell.before,before))&&!(target.type==='minecraft:air'&&sameBlock(before,target))&&!sameLiquid(before,target))throw Error('formation-progress-foreign');
     cell.before=before;seen.add(index);
   }
   // El prefijo confirmado es contiguo. La ventana incierta se concilia al recargar.

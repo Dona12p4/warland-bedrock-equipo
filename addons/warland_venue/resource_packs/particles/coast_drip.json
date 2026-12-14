@@ -4,8 +4,8 @@
     "description": {
       "identifier": "warland_venue:coast_drip",
       "basic_render_parameters": {
-        "material": "particles_alpha",
-        "texture": "textures/particle/grano_coloso"
+        "material": "particles_blend",
+        "texture": "textures/particle/coast_drop"
       }
     },
     "components": {
@@ -34,19 +34,19 @@
       "minecraft:particle_appearance_billboard": {
         "size": [
           0.09,
-          0.07
+          0.14
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
-          "texture_width": 8,
-          "texture_height": 8,
+          "texture_width": 16,
+          "texture_height": 16,
           "uv": [
             0,
             0
           ],
           "uv_size": [
-            8,
-            8
+            16,
+            16
           ]
         }
       },

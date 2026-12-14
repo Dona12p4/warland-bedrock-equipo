@@ -40,7 +40,7 @@ async function editSchedule(p, selection) {
     else if (selection === 2)
         form.title('Programación · Colosos').toggle('Aparición automática', { defaultValue: s.colossiAuto })
             .textField('Intervalo (1–720 horas)', '24', { defaultValue: String(s.colossiHours) })
-            .dropdown('Criatura (Geoda en sabana, Ciempiés en desierto, Crustáceo en costa, Búho en cumbres)', species.map(k => speciesLabels[k]), { defaultValueIndex: species.indexOf(s.colossiSpecies) });
+            .dropdown('Criatura · hábitat a 256 bloques o más de todos', species.map(k => speciesLabels[k]), { defaultValueIndex: species.indexOf(s.colossiSpecies) });
     else
         form.title('Programación · Grietas del Vacío').toggle('Aparición automática', { defaultValue: s.riftAuto })
             .textField('Intervalo entre intentos (1–720 horas)', '24', { defaultValue: String(s.riftHours) })

@@ -18,6 +18,21 @@
     },
     "warland_meteor_readable_rock": {
       "textures": "textures/blocks/warland_meteor_readable_rock"
+    },
+    "warland_venue_trophy_geode_colossus": {
+      "textures": "textures/blocks/trophy_geode_colossus"
+    },
+    "warland_venue_trophy_astral_centipede": {
+      "textures": "textures/blocks/trophy_astral_centipede"
+    },
+    "warland_venue_trophy_golden_owl": {
+      "textures": "textures/blocks/trophy_golden_owl"
+    },
+    "warland_venue_trophy_coastal_crab": {
+      "textures": "textures/blocks/trophy_coastal_crab"
+    },
+    "warland_venue_trophy_gorilla": {
+      "textures": "textures/blocks/trophy_gorilla"
     }
   }
 }

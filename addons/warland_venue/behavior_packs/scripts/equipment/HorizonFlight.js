@@ -8,8 +8,15 @@ export function advanceFlight(previous, next, travelled) {
 }
 /** Propietario nativo obligatorio y coincidencia única. Nunca adivina por proximidad sola. */
 export function matchingArrow(release, candidates) {
-    const matches = candidates.filter(c => c.owner === release.owner && c.dimension === release.dimension && Math.abs(c.tick - release.tick) <= BOW.matchTicks && distance(c.origin, release.origin) <= 4);
-    return matches.length === 1 ? matches[0].id : undefined;
+    let match;
+    for (const c of candidates) {
+        if (c.owner === release.owner && c.dimension === release.dimension && Math.abs(c.tick - release.tick) <= BOW.matchTicks && distance(c.origin, release.origin) <= 4) {
+            if (match !== undefined)
+                return;
+            match = c.id;
+        }
+    }
+    return match;
 }
 /** No rebajar ni acumular efectos ajenos. Duración finita, nunca quitar un efecto del motor. */
 export function shouldApplyAnchor(existing, lease) {

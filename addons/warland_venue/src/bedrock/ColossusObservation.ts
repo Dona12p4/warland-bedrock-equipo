@@ -1,10 +1,14 @@
-import type {Entity,Vector3} from '@minecraft/server';
+import type {Entity,Player,Vector3} from '@minecraft/server';
 import {creatures,type ColossusKind} from '../core/Colossi.js';
-import {observationKey} from '../core/JournalPages.js';
+import {observationKey} from '../core/BestiaryProgress.js';
+import {recordColossusObservation} from './BestiaryProgress.js';
+import {colossusCameraView} from './ColossusExit.js';
 import {coastalCameraView} from './CoastalCamera.js';
+import {isColossusTarget} from './ColossusReach.js';
 
 let nextSample=0;
 let nextWarning=0;
+let observedVisit:{token:string;seen:Set<string>;shared:Set<string>;notes:Set<string>}|undefined;
 function warn(tick:number,error:unknown){
   if(tick>=nextWarning){nextWarning=tick+200;console.warn('[Venue/bestiario] '+String(error));}
 }
@@ -15,19 +19,50 @@ export function observeColossus(kind:ColossusKind,mob:Entity,target:Vector3,tick
   nextSample=tick+6;
   const key=observationKey(kind),d=mob.dimension;
   try{
-    for(const p of d.getPlayers({location:target,maxDistance:40})){
+    const token=mob.getDynamicProperty('warland_venue:colossus_token');
+    if(typeof token==='string'&&observedVisit?.token!==token)
+      observedVisit={token,seen:new Set(),shared:new Set(),notes:new Set()};
+    const visit=typeof token==='string'?observedVisit:undefined;
+    const players=d.getPlayers({location:target,maxDistance:40});
+    const witnesses=new Set<string>();
+    const seekGroup=visit&&players.length>=2&&players.some(p=>!visit.shared.has(p.id));
+    if(visit)for(const p of players)try{
+      if(!seekGroup&&visit.seen.has(p.id))continue;
+      if(isColossusTarget(p)&&(p.getComponent('minecraft:health')?.currentValue??0)>0)witnesses.add(p.id);
+    }catch(error){warn(tick,error);}
+    const shared=!!visit&&witnesses.size>=2&&Array.from(witnesses).some(id=>!visit.shared.has(id));
+    const visible=new Map<string,Player>();
+    for(const p of players){
       try{
-        if(p.getDynamicProperty(key)===true)continue;
-        const shot=coastalCameraView(p,mob);
+        const id=p.id,track=witnesses.has(id);
+        const noteKnown=visit?.notes.has(id)||p.getDynamicProperty(key)===true;
+        if(noteKnown)visit?.notes.add(id);
+        if(noteKnown&&(!track||(!shared&&visit?.seen.has(id))))continue;
+        const shot=coastalCameraView(p,mob)??colossusCameraView(p,mob);
         const eye=shot?.location??p.getHeadLocation();
         const aim=shot?.facingLocation;
         const look=aim?{x:aim.x-eye.x,y:aim.y-eye.y,z:aim.z-eye.z}:p.getViewDirection();
         const x=target.x-eye.x,y=target.y-eye.y,z=target.z-eye.z,n=Math.hypot(x,y,z);
         if(n<.1||x*look.x+y*look.y+z*look.z<.82*n*Math.hypot(look.x,look.y,look.z))continue;
         if(d.getBlockFromRay(eye,{x:x/n,y:y/n,z:z/n},{maxDistance:Math.max(.05,n-.25),includePassableBlocks:false,includeLiquidBlocks:false}))continue;
-        p.setDynamicProperty(key,true);
-        p.sendMessage('[Bestiario] Nueva nota · '+creatures[kind].name);
+        if(track)visible.set(id,p);
+        if(!noteKnown){
+          p.setDynamicProperty(key,true);
+          visit?.notes.add(id);
+          p.sendMessage('[Bestiario] Nueva nota · '+creatures[kind].name);
+        }
       }catch(error){warn(tick,error);}
+    }
+    if(visit){
+      const together=shared&&visible.size>=2;
+      for(const [id,p] of visible){
+        if(visit.seen.has(id)&&(!together||visit.shared.has(id)))continue;
+        try{
+          recordColossusObservation(p,kind,visit.token,together);
+          visit.seen.add(id);
+          if(together)visit.shared.add(id);
+        }catch(error){warn(tick,error);}
+      }
     }
   }catch(error){warn(tick,error);}
 }

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
+import {ColossusCombat} from '../src/core/ColossusCombat.js';
 import {AbilityTriggers,colossusImpactDamage,arc,inCollapse,globalAttackTicks,mortarFlightTicks,mortarLaunch,mortarWarningTicks} from '../src/core/ColossusAbilities.js';
 const engine='data:text/javascript,'+encodeURIComponent(`
  export const EntityDamageCause={contact:'contact'}, EquipmentSlot={Offhand:'offhand',Mainhand:'mainhand'},
@@ -60,15 +61,15 @@ test('Mortero espera 18–22 s y prioriza jugadores a distancia o inmóviles a r
 });
 function player(id,pos){
  return {id,location:pos,isValid:true,isSneaking:false,mode:'survival',shield:false,hits:[],effects:[],knock:[],
-   getGameMode(){return this.mode;},getViewDirection(){return {x:-1,y:0,z:0};},getItemCooldown(){return 0;},
+   getGameMode(){return this.mode;},getHeadLocation(){return {...this.location,y:this.location.y+1.62};},getViewDirection(){return {x:-1,y:0,z:0};},getItemCooldown(){return 0;},
    getComponent(key){return key==='minecraft:health'?{currentValue:20}:{getEquipment:slot=>this.shield&&slot==='offhand'?{typeId:'minecraft:shield'}:undefined};},
    applyDamage(d,opt){assert.equal(opt.cause,'contact');const event={hurtEntity:this,damageSource:opt,damage:d};capColossusContact(event);this.hits.push(event.damage);return true;},
    applyKnockback(x,y){this.knock.push({x,y});},addEffect(id,t,o){this.effects.push([id,t,o.amplifier]);}};
 }
-function setup(kind,attack,players,target){
- const fx=[],mob={dimension:{getPlayers:()=>players,spawnParticle:(id,p)=>fx.push([id,p])}};
+function setup(kind,attack,players,target,ground=()=>64,ray=()=>undefined){
+ const fx=[],mob={dimension:{getPlayers:()=>players,spawnParticle:(id,p)=>fx.push([id,p]),getBlockFromRay:ray}};
  const rules=new ColossusAbilities(0,0),t={...h,kind,position:o,paid:0},safe=(m,p)=>!p.protected;
- const cast=rules.choose(t,mob,0,safe,()=>64,attack,target);
+ const cast=rules.choose(t,mob,0,safe,ground,attack,target);
  assert.ok(cast);rules.start(cast,0);
  return {cast,fx,render(n){rules.render(cast,mob,n,safe);}};
 }
@@ -119,4 +120,146 @@ test('Impacto de jefe: las defensas conservan su orden hasta la inmunidad y el e
   assert.equal(colossusImpactDamage(0,cap),0);
   assert.equal(colossusImpactDamage(30,cap),cap);
  }
+});
+
+
+test('El latigazo sigue el ángulo barrido y permite apartarse antes del contacto',()=>{
+ const front=player('frente',at(0,5)),tail=player('cola',at(0,-5)),near=player('pegado',at(.4,0));
+ const scene=setup(cent,'latigazo',[front,tail,near],front.location);
+ scene.render(22);assert.deepEqual(near.hits,[]);
+ scene.render(24);assert.deepEqual(tail.hits,[14]);assert.deepEqual(near.hits,[14]);assert.deepEqual(front.hits,[]);
+ front.location=at(0,5.51);scene.render(30);scene.render(36);
+ assert.deepEqual(front.hits,[]);assert.deepEqual(tail.hits,[14]);assert.deepEqual(near.hits,[14]);
+});
+
+test('Desplome usa la altura del flanco anunciado y una pared bloquea el golpe',()=>{
+ const a=player('terraza',at(-3.9,2.8,67)),b=player('piso inferior',at(-3,2.8,63));
+ const c=player('pared',at(-3,-1,67));
+ const wall={block:{x:-1,y:65,z:-1},faceLocation:{x:0,y:0,z:0}};
+ const scene=setup(geo,'desplome',[a,b,c],a.location,x=>x<0?67:64,(_from,direction)=>direction.z<0?wall:undefined);
+ scene.render(32);scene.render(34);
+ assert.deepEqual(a.hits,[18]);assert.deepEqual(b.hits,[]);assert.deepEqual(c.hits,[]);
+});
+
+test('Un techo corta el vuelo del mortero incluso si el tick de impacto se salta',()=>{
+ const target=at(0,12),a=player('cubierto',target);
+ const scene=setup(geo,'mortero',[a],target,()=>64,(from,h,{maxDistance})=>{
+   const distance=(68-from.y)/h.y;
+   if(h.y<=0||distance<0||distance>maxDistance)return;
+   const x=from.x+h.x*distance,z=from.z+h.z*distance;
+   return {block:{x:Math.floor(x),y:68,z:Math.floor(z)},faceLocation:{x:x-Math.floor(x),y:0,z:z-Math.floor(z)}};
+ });
+ scene.render(22);scene.render(70);
+ assert.deepEqual(a.hits,[]);
+ assert.equal(scene.cast.intercepted.size,4);
+ assert.ok(scene.fx.filter(([id])=>id.endsWith('mortero_impacto')).every(([,p])=>p.y===68));
+});
+
+
+test('Ciempiés y Geoda fijan una marca futura que alcanza al corredor predecible y permite invertir',()=>{
+ function simulate(kind,reverse){
+   const p=player('corredor',at(-5.8,10)),combat=new ColossusCombat(),rules=new ColossusAbilities(0,0);
+   const mob={dimension:{getPlayers:()=>[p],spawnParticle(){},getBlockFromRay(){}}},t={...h,kind,position:o,paid:0};
+   for(let tick=492;tick<=500;tick+=2){
+     p.location=at(-5.8+(tick-500)*.20,10);
+     combat.observe(tick,[p]);
+   }
+   const centipede=kind===cent;
+   rules.noteHit(p.id,true,500);rules.observe(t,mob,centipede?2:0,500,()=>true);
+   const cast=rules.choose(t,mob,500,()=>true,()=>64,undefined,undefined,combat);
+   assert.equal(cast.kind,centipede?'emboscada':'mortero');
+   const original={...cast.marks[0].center};
+   assert.ok(original.x>(centipede?0:5));
+   rules.start(cast,500);
+   for(let elapsed=0;elapsed<=62;elapsed+=2){
+     p.location=at(-5.8+.20*(reverse&&elapsed>8?16-elapsed:elapsed),10);
+     combat.observe(500+elapsed,[p]);
+     rules.render(cast,mob,500+elapsed,()=>true,combat);
+     assert.deepEqual(cast.marks[0].center,original);
+   }
+   return p.hits[0];
+ }
+ assert.equal(simulate(geo,false),11);
+ assert.equal(simulate(cent,false),16);
+ assert.equal(simulate(geo,true),undefined);
+ assert.equal(simulate(cent,true),undefined);
+});
+
+test('Ciempiés defiende el segmento de cola que queda fuera del giro principal con una marca fija',()=>{
+  const p=player('cola',at(0,-7.6));
+  const combat=new ColossusCombat(),fx=[];
+  const mob={dimension:{getPlayers:()=>[p],spawnParticle:(id,p)=>fx.push([id,p]),getBlockFromRay(){}}};
+  const rules=new ColossusAbilities(0,0),t={...h,kind:cent,position:o};
+  const cast=rules.choose(t,mob,0,()=>true,()=>64,'latigazo',p.location,combat);
+  assert.ok(cast?.tail);assert.equal(cast.tail.source.z,-5.5);
+  rules.start(cast,0);rules.render(cast,mob,0,()=>true,combat);
+  assert.ok(fx.some(([,point])=>point.z<=-7.6));assert.deepEqual(p.hits,[]);
+  rules.render(cast,mob,24,()=>true,combat);
+  assert.deepEqual(p.hits,[14]);
+  rules.render(cast,mob,28,()=>true,combat);
+  assert.deepEqual(p.hits,[14]);
+});
+
+test('Mortero desde 17 y desde una terraza frontal y emboscada desde 19 conservan marca, daño y esquiva',()=>{
+  const combat=new ColossusCombat();
+  for(const [species,kind,pos,damage] of [
+    [geo,'mortero',at(0,17),11],
+    [geo,'mortero',at(0,2.2,66.8),11],
+    [cent,'emboscada',at(0,19),16],
+  ]){
+    for(const dodge of [false,true]){
+      const p=player('agresor',{...pos}),rules=new ColossusAbilities(0,0);
+      const mob={dimension:{getPlayers:()=>[p],spawnParticle(){},getBlockFromRay(){}}},t={...h,kind:species,position:o};
+      const cast=rules.choose(t,mob,0,()=>true,()=>pos.y,kind,pos,combat);
+      assert.ok(cast);
+      assert.ok(Math.abs(cast.marks[0].center.z-pos.z)<=.35+.00001);
+      rules.start(cast,0);rules.render(cast,mob,16,()=>true,combat);
+      assert.deepEqual(p.hits,[]);
+      if(dodge)p.location={...pos,x:7};
+      rules.render(cast,mob,64,()=>true,combat);
+      assert.equal(p.hits[0],dodge?undefined:damage);
+    }
+  }
+  const rules=new ColossusAbilities(0,0),mob={dimension:{getPlayers:()=>[]}};
+  assert.equal(rules.choose({...h,kind:cent,position:o},mob,0,()=>true,()=>64,'emboscada',at(0,19)),undefined);
+});
+
+test('El ajuste costero conserva la progresión, respeta el límite y se limpia si Bedrock cancela o falla',async()=>{
+  const {coastalImpactDamage}=await import('../src/core/ColossusAbilities.js');
+  const {dealColossusContact}=await import('../src/bedrock/ColossusAbilities.js');
+  for(const cap of [12,16,20]){
+    let previous=0;
+    for(let i=0;i<=cap*100;i++){
+      const raw=i/100,hit=coastalImpactDamage(raw,cap);
+      assert.ok(hit>=previous&&hit>=raw&&hit<=(raw+cap)/2+1e-9);
+      previous=hit;
+    }
+    assert.equal(coastalImpactDamage(cap+5,cap),cap);
+  }
+  const target={id:'prueba',applyDamage(){throw Error('retirada');}};
+  assert.throws(()=>dealColossusContact(target,12,12,coastalImpactDamage),/retirada/);
+  const e={hurtEntity:target,damageSource:{cause:'contact'},damage:1};
+  capColossusContact(e);assert.equal(e.damage,1);
+  target.applyDamage=()=>false;
+  assert.equal(dealColossusContact(target,12,12,coastalImpactDamage),false);
+  capColossusContact(e);assert.equal(e.damage,1);
+});
+
+import {geodeFormation} from '../src/core/GeodeFormation.js';
+test('Geoda · límite del flanco y doble formación de variante, con suelo y sin daño adicional',()=>{
+ const ground=()=>64;
+ assert.equal(geodeFormation(o,h,1,ground,false).points.length,3);
+ assert.equal(geodeFormation(o,h,1,()=>undefined,true),undefined);
+ assert.equal(geodeFormation(o,h,1,()=>67,true),undefined);
+ const p=player('a',at(2.5,0)),fx=[];
+ const mob={dimension:{getPlayers:()=>[p],spawnParticle:id=>fx.push(id),getBlockFromRay(){}}};
+ const rules=new ColossusAbilities(0,5),combat=new ColossusCombat(true);
+ const t={kind:geo,position:o,...h,frenzy:true,duel:true,quick:false,exceptional:true,paid:0};
+ combat.cue(5,0);combat.hit(p.id,p.location,false,0,o);
+ const cast=rules.choose(t,mob,12,()=>true,ground,'mortero',p.location,combat);
+ assert.equal(cast.kind,'desplome');assert.equal(cast.spires.points.length,6);
+ rules.start(cast,12);
+ for(const tick of [12,14,16])rules.render(cast,mob,tick,()=>true);
+ assert.equal(fx.filter(id=>id.endsWith('geode_spire_rare')).length,6);
+ assert.deepEqual(p.hits,[]);
 });

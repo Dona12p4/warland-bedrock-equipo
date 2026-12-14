@@ -12,8 +12,9 @@ def rotate(p,angles):
         if axis==1:x,z=c*x+s*z,-s*x+c*z
         if axis==2:x,y=c*x-s*y,s*x+c*y
     return x,y,z
-def project(p,weapon):
-    x,y,z=rotate(p,(-12,24,(-34 if weapon else 0)))
+def project(p,weapon,shadow):
+    # La rama de Oscuridad muestra el perfil opuesto incluso sin distinguir colores.
+    x,y,z=rotate(p,(-12,-36 if shadow else 24,(-34 if weapon else 0)))
     return x,-y,-z
 CORNERS={'north':(0,1,3,2),'south':(5,4,6,7),'west':(4,0,2,6),'east':(1,5,7,3),'up':(2,3,7,6),'down':(4,5,1,0)}
 def icon(name,material,weapon):
@@ -28,7 +29,7 @@ def icon(name,material,weapon):
             for i in range(8):
                 p=[low[k]+size[k]*((i>>k)&1) for k in range(3)];p[0]=-p[0]
                 v=rotate([p[k]-piv[k] for k in range(3)],(-ax,-ay,az))
-                corners.append(project([v[k]+piv[k] for k in range(3)],weapon))
+                corners.append(project([v[k]+piv[k] for k in range(3)],weapon,name.startswith('astral_dark_')))
             for face,indices in CORNERS.items():
                 u=cube['uv'][face]
                 polys.append(([corners[i] for i in indices],u['uv'],u['uv_size'],{'north':1,'south':.83,'east':.87,'west':.90,'up':1.1,'down':.72}[face]))
@@ -54,7 +55,7 @@ def icon(name,material,weapon):
                 rgba=atlas.getpixel((max(0,min(atlas.width-1,tx)),max(0,min(atlas.height-1,ty))))
                 if rgba[3]==0:continue
                 depth[idx]=zz;out.putpixel((sx2,sy2),tuple(min(255,round(rgb*light)) for rgb in rgba[:3])+(255,))
-    assert out.getbbox() and len(set(out.getdata()))>8,name
+    assert out.getbbox() and len(out.getcolors(SIZE*SIZE))>8,name
     out.save(RP/'textures/items'/('warland_meteor_'+name+'.png'))
 def jaw_sheet():
     """Sixteen frames of the opposing segmented mandibles from the R2 strike study."""

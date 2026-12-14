@@ -29,7 +29,5 @@ export const PRESENTATION_V3 = {
     },
 };
 export const PRESENTATION_V3_MSG = {
-    cameraFormationFollowing: '[Venue] Cámara automática: caída de Impacto Astral. Volverás al jugador tras el impacto; la formación puede continuar.',
-    cameraFollowing: '[Venue] Cámara automática: caída de Impacto Astral. Volverás al jugador al terminar el relevo.',
     cameraStalled: '[Venue] La presentación dejó de avanzar. Devolviendo la cámara al jugador.',
 };

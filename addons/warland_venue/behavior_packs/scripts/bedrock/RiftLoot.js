@@ -200,3 +200,11 @@ export function claimRiftLoot(p, eventId, source = 'altar', index) {
         return failed(e);
     }
 }
+export function hasRiftLootTransaction(p) {
+    try {
+        return sources.some(source => { const claim = read(p, source); return !!claim && claim.phase !== 'rolled'; });
+    }
+    catch {
+        return true;
+    }
+}

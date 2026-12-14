@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {naturalLeafChange} from '../src/core/Vegetation.js';
+import {naturalBambooChange,naturalLeafChange} from '../src/core/Vegetation.js';
 import {cleanupDecision,reconcileWrite} from '../src/core/Transaction.js';
 import {IDS} from '../src/config/Constants.js';
 const leaf={type:'minecraft:oak_leaves',states:{persistent_bit:false,update_bit:false}};
@@ -34,5 +34,18 @@ test('Suelo: césped y tierra sin datos se concilian; contenedores/estados ajeno
  assert.equal(naturalSoilChange({type:'minecraft:dirt',states:{}},grass),true,'Permutación legado sin estado sigue legible');
  for(const value of [{...dirt,states:{dirt_type:'coarse'}},{type:'minecraft:barrel',states:{},protected:true},{...grass,protected:true},{...grass,preserve:true},{...grass,terrainSafety:'foreign_data'},{...grass,states:{foreign:true}},{type:'minecraft:stone',states:{}}]){
   assert.equal(naturalSoilChange(dirt,value),false);assert.equal(naturalSoilChange(value,grass),false);
+ }
+});
+
+test('Bambú: solo admite hojas y edad del mismo tallo vanilla certificado',()=>{
+ const before={type:'minecraft:bamboo',states:{age_bit:false,bamboo_leaf_size:'no_leaves',bamboo_stalk_thickness:'thin'},preserve:true,terrainSafety:'ordinary'};
+ const grown={...before,states:{...before.states,age_bit:true,bamboo_leaf_size:'small_leaves'}};
+ assert.equal(naturalBambooChange(before,grown),true);
+ assert.equal(naturalBambooChange(grown,before),false);
+ for(const foreign of [air,{...grown,type:'minecraft:bamboo_sapling'},{...grown,protected:true},
+  {...grown,waterlogged:true},{...grown,terrainSafety:undefined},{...grown,terrainSafety:'foreign_data'},
+  {...grown,states:{...grown.states,bamboo_stalk_thickness:'thick'}},{...grown,states:{...grown.states,age_bit:undefined}},
+  {...grown,states:{...grown.states,bamboo_leaf_size:'custom'}},{...grown,states:{...grown.states,extra_bit:false}}]){
+  assert.equal(naturalBambooChange(before,foreign),false);
  }
 });

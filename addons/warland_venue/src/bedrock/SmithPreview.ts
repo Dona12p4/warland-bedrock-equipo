@@ -11,6 +11,8 @@ import {SMITH_PREVIEW_MSG as M} from '../config/SmithPreviewMessages.js';
 import {surveySmithCamp,manualSmithSites,smithOutsideExclusions,smithSurface,type PreviewPoint} from '../core/SmithPreviewPlacement.js';
 import type {Box} from '../core/Types.js';
 import {Journal} from '../core/Persistence.js';
+import {journalTime} from '../core/JournalPages.js';
+import {recordVenueEventStart} from './RecentVenueEvents.js';
 import {buildCampSlice,cleanCampSlice,validateCamp,sameOwnedCamp,type CampRecord,type CampPort,type CampValue,type CampPoint} from '../core/SmithCamp.js';
 import {requireVenueOperator} from './Permissions.js';
 const journal=new Journal<CampRecord>(world,validateCamp,C.journalKey);
@@ -141,9 +143,9 @@ function spawnNpc():void{
  npc=dim().spawnEntity(C.npc,{x:record.anchor.x+.5+C.npcOffset.x,y:record.anchor.y+C.npcOffset.y,z:record.anchor.z+.5+C.npcOffset.z});npc.setRotation({x:0,y:180});npc.setDynamicProperty(C.tokenKey,record.token);
 }
 export function smithVisitId(e:Entity):string|undefined{return smithForgeToken(e)?record?.visit?.id:undefined;}
-export function smithJournalStatus(){
+export function smithJournalStatus(now=Date.now()){
  if(fault)return 'Estado no disponible.';
- if(record?.phase==='open')return 'Campamento abierto.';
+ if(record?.phase==='open')return record.visit?'Campamento abierto. Cierre en '+journalTime(record.visit.endsAt,now)+'.':'Campamento abierto.';
  if(record?.phase==='building')return 'Campamento en preparación.';
  if(record?.phase==='cleaning')return 'Visita terminada.';
 }
@@ -160,7 +162,9 @@ function tick():void{
    const players=dim().getPlayers({location:record.anchor,maxDistance:9});
    buildCampSlice(record,{...port,blockedByPlayer:c=>players.some(p=>overlaps(p,c))});
    if((record.phase as string)==='open'){
-    spawnNpc();notify?.(M.placed);notify=undefined;
+    spawnNpc();
+    recordVenueEventStart('smith',record.token);
+    notify?.(M.placed);notify=undefined;
    }
   }else if(record.phase==='open'){
    if(!npc?.isValid)spawnNpc();

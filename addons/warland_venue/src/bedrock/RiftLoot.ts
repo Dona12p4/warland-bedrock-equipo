@@ -159,3 +159,8 @@ export function claimRiftLoot(p:Player,eventId:string,source:RiftLootSource='alt
     return complete(p,c,index===undefined?available:[index]);
   }catch(e){return failed(e);}
 }
+
+export function hasRiftLootTransaction(p:Player):boolean{
+  try{return sources.some(source=>{const claim=read(p,source);return !!claim&&claim.phase!=='rolled';});}
+  catch{return true;}
+}

@@ -32,3 +32,44 @@ export function leaveExit(x, z, center, player) {
         return Math.abs(z - pz) <= 1 && (x - px) * (dx < 0 ? -1 : 1) >= -1;
     return Math.abs(x - px) <= 1 && (z - pz) * (dz < 0 ? -1 : 1) >= -1;
 }
+const grids = new Map();
+/** Keep the original eight spokes first. Fill their gaps on a three-block grid
+ * from near to far. A remote probe stays within its already loaded sector. */
+export function* landCandidates(at, h, remote) {
+    const used = new Set(), radius = remote ? 32 : 40;
+    const add = (p) => {
+        const key = p.x + ',' + p.z;
+        if (used.has(key))
+            return false;
+        used.add(key);
+        return true;
+    };
+    const x = Math.floor(at.x) + .5, z = Math.floor(at.z) + .5;
+    if (remote) {
+        add({ x, z });
+        yield { x, z };
+    }
+    for (const p of summonSites(at, h)) {
+        if (remote && Math.hypot(p.x - at.x, p.z - at.z) > radius)
+            continue;
+        if (add(p))
+            yield p;
+    }
+    let offsets = grids.get(radius);
+    if (!offsets) {
+        offsets = [];
+        for (let a = -39; a <= 39; a += 3)
+            for (let b = -39; b <= 39; b += 3) {
+                const r = Math.hypot(a, b);
+                if (r <= radius && (remote || r >= 8))
+                    offsets.push({ x: a, z: b });
+            }
+        offsets.sort((a, b) => a.x * a.x + a.z * a.z - b.x * b.x - b.z * b.z);
+        grids.set(radius, offsets);
+    }
+    for (const v of offsets) {
+        const candidate = { x: x + v.x, z: z + v.z };
+        if (add(candidate))
+            yield candidate;
+    }
+}

@@ -107,3 +107,25 @@ test('Costa: el torso gira alrededor de su pivote con el contrato de inclinació
   for(const axis of ['roll','pitch'])assert.deepEqual(bp.properties['warland_venue:coast_'+axis],{type:'int',range:[-250,250],default:0,client_sync:true});
   for(const n of [3,4,6])assert.ok(terrain.blend_weight.includes('!= '+n));
 });
+
+test('Costa · las poses de desplazamiento no lanzan pistas largas al reiniciarse',async()=>{
+  const {execFileSync}=await import('node:child_process');
+  const entity=read('resource_packs/entity/coastal_crab.entity.json')['minecraft:client_entity'].description;
+  const sounds=read('resource_packs/sounds/sound_definitions.json').sound_definitions;
+  for(const key of ['marcha','roquedo','nado']){
+    assert.equal(anim[prefix+key].loop,true);
+    assert.equal(anim[prefix+key].sound_effects,undefined);
+    assert.equal(entity.sound_effects[key],undefined);
+    assert.equal(sounds['warland_venue.coastal_'+key],undefined);
+  }
+  for(const k of ['reposo','garfio','barrido','desembarco','muda','carga_de_costado','chorro_de_salmuera']){
+    assert.equal(anim[prefix+k].sound_effects['0.0'].effect,k);
+    assert.equal(entity.sound_effects[k],'warland_venue.coastal_'+k);
+  }
+  for(const key of ['pisada','nado_breve']){
+    const sound=sounds['warland_venue.coastal_'+key],file='resource_packs/'+sound.sounds[0]+'.ogg';
+    const info=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=channels,duration','-of','json',file]));
+    assert.equal(info.streams[0].channels,1);
+    assert.ok(Math.abs(Number(info.streams[0].duration)-.25)<.01);
+  }
+});

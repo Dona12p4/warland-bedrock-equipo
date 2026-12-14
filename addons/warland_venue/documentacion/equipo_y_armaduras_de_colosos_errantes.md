@@ -104,6 +104,12 @@ Cada conjunto aporta 28 puntos de armadura, repartidos en casco (5), peto (10), 
 
 ---
 
+### 4.3. Capa de los Céfiros
+
+En supervivencia, pulsa **Saltar** durante la caída para abrir la capa. Otro toque usa la ráfaga si está disponible o pliega las alas.
+
+En creativo, deja de volar y toca **Agacharse** dos veces en medio segundo durante una caída para abrir o plegar la capa. **Saltar** cierra el planeo y conserva el salto, el ascenso y la activación del vuelo de Minecraft. La ráfaga ascendente se usa en supervivencia.
+
 ## 5. Reglas de Seguridad y Consistencia (Codex)
 
 1. **Filtro único de combate:** Todas las habilidades en área (*Onda Sísmica*, *Erupción de Mandíbulas*, *Pisotón de Geoda* y *Erupción Subterránea*) pasan obligatoriamente por `canAffectTarget(attacker, target)` (excluyendo mascotas domesticadas, NPCs protegidos y jugadores dentro de zonas No-PvP como el Santuario del Herrero Nómada).

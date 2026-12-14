@@ -1,5 +1,113 @@
 # Venue · registro de desarrollo y pruebas
 
+## 0.1.171 · 14 de diciembre de 2026 · Por validar
+
+Entre 4:44 y 4:48 de «Colosos cinematcas.mp4» aparece el Búho de piedra. La 0.1.171 retira la estatua y activa el despegue R2 en la entidad. [BDS aislado](evidencias/0.1.171/bds_buho.log) registró 81 ticks de señal compartida con un observador simulado y sin observadores. 1.322 pruebas automáticas correctas. El servidor cargó Venue a las 01:30:08 de Bogotá con [826 archivos coincidentes](evidencias/0.1.171/entrega_verificada.json) y Sports intacto. [Prueba visual pendiente](evidencias/0.1.171/README.md).
+
+## 0.1.170 · 14 de diciembre de 2026 · Por validar
+
+El vídeo de la 0.1.169 muestra la toma de cámara y gestos incompletos. El usuario informó además que el Gorila seguía caminando. La 0.1.170 separa el gesto de la marcha con un controlador privado por observador. Pausa el avance del coloso y protege el encuadre cuando la vegetación bloquea el recorrido.
+
+El servidor de pruebas cargó Venue a las 01:15:56 de Bogotá. [Paquete y entrega](evidencias/0.1.170/entrega_verificada.json) con 826 archivos idénticos, Sports sin cambios y 1.319 pruebas automáticas aprobadas. [BDS aislado](evidencias/0.1.170/bds_ubicaciones.log) con cinco actores reales y jugadores simulados. El Gorila se mantuvo inmóvil durante 80 ticks y retomó su ruta. [Guion de cliente](evidencias/0.1.170/README.md) pendiente en todos los casos.
+
+## 0.1.169 · 14 de diciembre de 2026 · Por validar
+
+Integrada la [revisión 02](previews/entradas_colosos/revision_02/README.md) con adaptaciones de posición al descubrir al coloso vivo. Curvas de cámara, gestos privados de 80 ticks, sonido y partículas. La cámara de desembarco cuenta como descubrimiento. El despegue del Búho se reserva para el final de la estatua. El emblema deja 0,8 bloques libres junto al haz.
+
+[Guion único y límites de cliente](evidencias/0.1.169/README.md). Pasaron 54 pruebas aisladas de cámaras y sistemas relacionados y 1.307 en la suite completa. Los 201 scripts coincidieron byte a byte tras recompilar. Los diez OGG obtuvieron una correlación de al menos 0,987 con la revisión 02. La [sonda aislada](evidencias/0.1.169/bds_ubicaciones.log) registró la interrupción de la entrada y 80 ticks de despedida en las cinco especies con espectador simulado. Resultado inicial en Bedrock con jugador real · No probado.
+
+[Instalada y cargada](evidencias/0.1.169/despliegue.log) el 14 de diciembre a las 00:59:20 de Bogotá con Sports 1.10.50. [825 archivos coincidentes](evidencias/0.1.169/entrega_verificada.json), 298 BP y 527 RP.
+
+## 0.1.168 · 14 de diciembre de 2026 · Por validar
+
+«Busqueda test.mp4» de la 0.1.167. El haz y el icono se emiten sobre la posición viva del coloso. Eliminada la búsqueda de suelo intermedio. Se apagan a 48 bloques y vuelven por encima de 56. Se conserva la flecha a larga distancia y cuando el destino queda fuera del máximo de renderizado comunicado por el dispositivo.
+
+[Resultados y guion de cliente](evidencias/0.1.168/README.md). Pasaron 1.296 pruebas automáticas y la sonda de las cinco especies en servidor aislado con observadores simulados. Se recompilaron 199 scripts idénticos. Los 508 recursos del RP, excluido el manifiesto, se conservan. Visibilidad y comodidad en cliente pendientes.
+
+Instalada a las 00:25 de Bogotá con Sports 1.10.50. Los 805 archivos de Venue coinciden entre la compilación, el paquete y el servidor. [Diferencias con la 0.1.167](evidencias/0.1.168/alcance_167_168.json).
+
+## 0.1.167 · 14 de diciembre de 2026 · Por validar
+
+«Busqueda test.mp4» y «Cangrejo subida.mp4». Se sustituye el aro cercano a la cámara por una columna con emblema privado al mirarla. Pausa direccional con recuperación de controles. Revisión del inicio de ataques sin rival. El Crustáceo conserva el rumbo al tocar la ribera, busca un paso lateral y emite sonidos breves según el desplazamiento. [Evidencias y guion único](evidencias/0.1.167/README.md).
+
+En BDS 1.26.70.3 aislado pasaron siete grupos de pruebas. La versión anterior quedó en agua en cuatro recorridos. Esta llegó a Y 64 en los cuatro y rodeó la pared sin modificarla. Se observaron cero ataques sin jugador en 900 muestras. Tras las pruebas de servidor se actualizaron únicamente [tres texturas de emblemas](evidencias/0.1.167/comparacion_arte.json). [Comparativa](evidencias/0.1.167/emblemas.png). Vista, audio, control y comportamiento en el mundo de los jugadores pendientes de prueba.
+
+[Pruebas finales](evidencias/0.1.167/pruebas.log) 1.294/1.294, recompilación de 199 scripts idénticos, 346 JSON analizados y 805 archivos coincidentes entre [paquete, compilación e instalación](evidencias/0.1.167/entrega_verificada.json). [Arranque](evidencias/0.1.167/despliegue.log) a las 00:14 de Bogotá junto con Sports 1.10.50.
+
+## 0.1.166 · 13 de diciembre de 2026 · Por validar
+
+Recorridos completos y programados a 256–2.048 bloques del participante más cercano en el Overworld. El ensayo de un minuto permanece local. Los anuncios omiten coordenadas y la guía orienta por jugador. Presentación al descubrir al coloso y cámara breve durante la retirada. Se ajustaron la búsqueda de claros, la lectura bajo copas, las variantes de bioma y la salida inicial. [Evidencia y una pasada en cliente](evidencias/0.1.166/README.md).
+
+1.262 pruebas automáticas superadas. Seis sondas de Bedrock dedicado pasaron, incluida la de aparición de las cinco especies con dos posiciones simuladas. En la primera ejecución local del Búho se había descargado el área del invocador simulado al limpiar Geoda. La sonda mantuvo esa zona durante la invocación y la liberó antes de probar el final por vida. Los resultados en cliente y multijugador real quedan pendientes.
+
+## 0.1.165 · 13 de diciembre de 2026 · Por validar
+
+Duplicado el radio horizontal de las garras del Búho. Se actualizó el caso de esquiva que esperaba evitar el agarre a cuatro bloques. En la secuencia completa ahora hay contacto a 4 y se evita a 4,25. Pasaron 1.240 pruebas. En Bedrock dedicado se comprobó el borde con posición de soporte de armadura y jugador simulado. Quedan pendientes el anillo y la elevación en cliente. [Evidencias y guía del entorno](evidencias/0.1.165/README.md).
+
+## 0.1.164 · 13 de diciembre de 2026 · Por validar
+
+El usuario confirmó que ve la ruptura y la elevación del Búho en el recorrido anterior. Reportó frenesí tardío, agarre estrecho y poca dificultad en pareja. [Diagnóstico, cambios y guion único](evidencias/0.1.164/README.md). Se añadió presión compartida desde fase I, ciclos repetibles, prioridad por contacto visible, resistencia por participantes y agarre ampliado. Se conserva el comportamiento de un solo ciclo al cargar encuentros previos sin contador.
+
+1.239 pruebas automáticas superadas y cinco sondas de servidor dedicado satisfactorias. Sin prueba humana de esta entrega. Quedan por observar el ritmo real en pareja, el cambio de presa antes del aviso y el margen para esquivar el agarre.
+
+## 0.1.163 · 13 de diciembre de 2026 · Por validar
+
+Colosos 2.0 oficial para todos los encuentros nuevos, incluidos los programados. Retirados el selector de frenesí y las modalidades duplicadas de prueba. [Evidencias y una sola pasada](evidencias/0.1.163/README.md). El frenesí duplica el daño, el Búho eleva hasta el objetivo de diez bloques y suelta sin efecto en condiciones normales. Se incorporan desgaste, interacción con el terreno, Geoda excepcional y maestría. Se corrigieron 49 valores de animación del Ciempiés.
+
+La primera suite detectó una expectativa antigua sobre el texto de encuentros completados. Se actualizó para exigir el total y la nota de registros anteriores sin clasificar. Pasaron 1.215 pruebas y cinco sondas de BDS. El recorrido automático del Crustáceo se inició y canceló. No se esperó su vencimiento. [PC] [móvil] [ind] [multi] — No probado en cliente.
+
+## 0.1.162 · 13 de diciembre de 2026 · Por validar
+
+[Test colosos y evidencias](evidencias/0.1.162/README.md). En 0.1.161 el jugador informó pérdida de animaciones y demora. Los registros muestran dos activaciones tardías y seis intentos sin éxito del Ciempiés. En 0.1.162 se separan los gestos de frenesí de las bibliotecas anteriores y se simplifica el controlador. Tres golpes en cuatro segundos, con el decisivo en fase II. El rojo termina al salir del frenesí independientemente del resultado. Sin cambios de daño ni de la duración del aviso.
+
+Pasaron 1.182 pruebas automáticas. Se compararon 52 clips originales, 50 estados y 464 transiciones con la 0.1.160. La recompilación independiente reprodujo los 189 scripts. Reproducción en cliente [PC] [móvil] — No probado.
+
+## 0.1.161 · 13 de diciembre de 2026 · Por validar
+
+[Frenesí y ruptura](docs/disenos/colosos_frenesi_y_ruptura.md) · [Estudio ocular](previews/colosos_errantes/combate_06/ojos.jpg) · [Evidencias](evidencias/0.1.161/README.md) · [Prueba única](docs/pruebas/colosos_0_1_161.md).
+
+Las cinco especies usan el frenesí una vez en el ensayo 2.0 con el ajuste activo por defecto. Los ojos rojos persisten al mantener la guardia y se apagan al romperse. La curación queda reservada antes de modificar vida. La ruptura abre tres segundos para el grupo. La variante 2.3 sigue disponible entre ensayos.
+
+Pasaron 1.176 pruebas, sin omisiones, y cinco sondas aisladas en BDS 1.26.70.3. La primera ejecución conjunta agotó memoria. Se corrigió la comparación de los dos atlas que reubican el iris y se repitieron las pruebas con cargas separadas. En tres arranques, Geoda conservó la señal de guardia, la ruptura y el recuento de 12 fragmentos previstos. Cliente [PC] [móvil] [ind] [multi] — No probado.
+
+## 0.1.160 · 13 de diciembre de 2026 · Por validar
+
+[Colosos 2.3](docs/disenos/colosos_2_3.md) · [Estudio](previews/colosos_errantes/combate_05/README.md) · [Evidencias](evidencias/0.1.160/README.md) · [Una pasada en cliente](docs/pruebas/colosos_0_1_160.md).
+
+La prueba corta 2.0 incorpora lectura de conducta, cinco secuencias, ajuste de armadura, efectos locales, cámara y música. Se corrigieron la prioridad del Búho frente a un arquero, la oportunidad de andanada, el recuento de sus impactos y las acciones pendientes al cierre del ensayo. Se conserva el recorrido clásico.
+
+La primera ejecución de reinicio esperaba que siguieran pendientes todos los pagos. El servidor ya había reanudado el primero. La prueba definitiva guardó 3/5, reanudó hasta 5/5 y contó 12/12 fragmentos. Pasaron las cinco sondas en BDS 1.26.70.3, incluidas 114 muestras de daño, 4.752 rayos y seis flechas. Suite final de 1.128 pruebas sin fallos ni omisiones, con 17 minutos equivalentes de simulación. Escudo simulado y armadura aplicada por Bedrock.
+
+Servidor compartido iniciado a las 20:29:29 de Bogotá con Venue 0.1.160 y Sports 1.10.50. Coinciden 711 archivos y 319 JSON. Sin dependencias beta. [Paquete](paquetes/warland_venue_0.1.160.mcaddon) · [SHA-256](paquetes/warland_venue_0.1.160.mcaddon.sha256). Sin cambios en Sports. Cliente [PC] [móvil] y partida [multi] — No probado.
+
+**0.1.159 · Por validar.** [Colosos y prueba](docs/feedback/colosos_0_1_159.md). Test colosos de 0.1.158 revisado con Neon. En 0.1.159 pasan 1074 pruebas y tres sondas aisladas. Cliente pendiente.
+
+**0.1.158 · Por validar.** [Colosos 2.2](docs/disenos/colosos_2_2.md) · [Prueba única](docs/pruebas/colosos_0_1_158.md). El usuario informó que no podía golpear cabeza y grupa de Geoda ni extremos del Ciempiés. Se reprodujo en BDS el fallo de pivotes y la lectura de vida proyectada. 1067 pruebas automáticas sin fallos. [Evidencias y despliegue](evidencias/0.1.158/README.md). Cliente PC, móvil y multijugador sin comprobar. Sin cambios de versión en Sports.
+
+**0.1.157 · Por validar.** [Ensayo 2.0 de un minuto](docs/pruebas/colosos_0_1_157.md). Música individual en la zona de 100 bloques, cambio de tema en fase II, flanqueo y memoria de ataques de las cinco especies. Daño sin cambios. 0.1.156 quedó en laboratorio. 1047 pruebas automáticas sin fallos y sonda estable de Geoda completada. Pendientes audio en cliente y dificultad con Protección IV. [Evidencias](evidencias/0.1.157/README.md).
+
+**0.1.155.** Por validar. 1.038 pruebas, sonda BDS aislada y 694 archivos cotejados en el servidor. [Evidencias](evidencias/0.1.155/README.md) · [Guion](docs/pruebas/colosos_0_1_155.md).
+
+**0.1.154.** Por validar. Revisado Test colosos actualizado. Eliminado el daño autónomo y ajustadas cinco especies. Compilación, 1.029 pruebas, sonda estable y cotejo de 665 archivos correctos. [Evidencias](evidencias/0.1.154/README.md) · [Guion](docs/pruebas/colosos_0_1_154.md).
+
+**0.1.153.** Por validar. Revisados Test colosos y Bestiario. La sonda repitió Geoda después de retirar 94 bloques. Pasaron 1.018 pruebas y 14 del instalador. Se cotejaron los 651 archivos con el servidor compartido. [Evidencias](evidencias/0.1.153/README.md). [Prueba](docs/pruebas/fase_ii_0_1_153.md).
+
+**0.1.152 · Por validar.** El usuario acepta los trofeos R3 tras revisar Geoda y Ciempiés. Se conservan los tres restantes de R2. Se corrigieron el doble par de ojos de Geoda, la ventana tras cancelar un salto, el crédito al reconectar y las reservas de entrega. Pasaron 1.012 pruebas de Venue y 14 del instalador. En la sonda aislada las cinco especies alcanzaron fase 2 con 250/500 de vida. El servidor de pruebas cargó 0.1.152 y se cotejaron 647 archivos. Pendientes PC, móvil y grupo. [Evidencias](evidencias/0.1.152/README.md) · [Guion de prueba](docs/pruebas/colosos_2_0_0_1_152.md).
+
+**0.1.151 · Por validar.** Revisado Test colosos de 3 min 50 s. Corregidos el contacto de la roca, los rayos cortos y el apuntado de Salmuera. La sonda aislada midió 2,08–2,95 corazones con Protección IV y mantuvo los límites sin equipo. Pasaron 964 pruebas de Venue y 14 del instalador. El servidor de pruebas cargó la versión y se cotejaron 585 archivos. [Evidencias](evidencias/0.1.151/README.md). Pendiente la prueba en cliente. [Cambios y prueba](docs/pruebas/combate_0_1_151.md).
+
+**0.1.150 · Por validar.** Revisado Test colosos actualizado. Se corrigieron la respuesta del Gorila en orillas y la Salmuera inclinada. Se integraron cámaras, controles, barra, efectos, libros, comercio y optimización de pistas constantes. Pasaron 956 pruebas de Venue, 14 de integración y la sonda aislada en Bedrock 1.26.70.3. El servidor compartido cargó la entrega y se cotejaron los 585 archivos. [Evidencias](evidencias/0.1.150/README.md). Pruebas gráficas y táctiles pendientes. [Cambios y prueba](docs/pruebas/experiencia_0_1_150.md).
+
+**0.1.149.** Hydrogen detectó posiciones desde las que los colosos no respondían. En la comparación, el Gorila de 0.1.149 se acercó desde 13 hasta 2,44 bloques y lanzó la Carga. Desde la terraza visible anunció el Salto. La pared y el arquero sin impactos quedaron sin contacto. Pasaron 935 pruebas de Venue, 14 de integración y la sonda de Bedrock estable. Se cotejaron los 573 archivos instalados en el servidor de pruebas. Combate y visibilidad del tótem pendientes en cliente. [Guion](docs/pruebas/respuesta_por_alcance_0_1_149.md) · [Evidencia](evidencias/0.1.149/README.md).
+
+**0.1.148.** El tótem usa el icono propio de Bedrock en ambas manos. Los colosos recuperan apoyo y responden al combate en desniveles. Pasaron 929 pruebas de Venue, 14 de integración y la sonda estable en ambas ranuras del tótem. La simulación del Gorila confirmó un ataque al bordear el escalón y al responder a un agresor visible desde el mismo apoyo. La pared y la esquiva evitaron el contacto. Se cotejaron los 573 archivos instalados. Agarre y combate con jugadores por validar en PC y móvil. [Guion](docs/pruebas/totem_y_terreno_0_1_148.md) · [Evidencia](evidencias/0.1.148/README.md).
+
+**0.1.147.** Los colosos anticipan trayectorias consistentes antes de avisar el ataque y comprueban cruces entre muestras durante el contacto. En el ensayo de Salmuera con el adaptador real, el cruce lateral constante pasó de 0 a 12 PV de daño al tick 38. Invertir en el tick 16 siguió evitando el chorro. Pasaron 922 pruebas de Venue, 14 de integración y la sonda estable. En el servidor de pruebas se cotejaron los 576 archivos instalados. Combate con jugadores por validar en PC y móvil. [Guion](docs/pruebas/blancos_en_movimiento_0_1_147.md) · [Evidencia](evidencias/0.1.147/README.md).
+
+**0.1.146.** Tótem con poses por mano y perspectiva, respuestas de colosos a la insistencia y registro conservador del bambú. Pasaron 915 pruebas de Venue, 14 de integración y una sonda estable de colosos y despeje/restauración de bambú. Se cotejaron los 576 archivos en el servidor de pruebas y el puerto 19132 volvió a escuchar. Agarre y combate con jugadores quedan por validar en PC y móvil. [Guion](docs/pruebas/agarre_y_combate_0_1_146.md) · [Evidencia](evidencias/0.1.146/README.md).
+
+**0.1.145.** Pasaron 905 pruebas y una sonda estable aislada de los cinco colosos, rayos y daño nativo. Se cotejaron los 575 archivos de la instalación en el servidor de pruebas. En la grabación posterior se observaron el agarre del tótem, combates cuerpo a cuerpo y el conflicto del bambú seguido de retirada completa. [Evidencia](evidencias/0.1.145/README.md) · [Observaciones del vídeo](docs/pruebas/agarre_y_combate_0_1_146.md#observaciones-de-la-grabación).
+
 **0.1.144.** Gorila y tótem compilados y publicados. Servidor compartido cargó 0.1.144 y abrió el puerto 19132. Se cotejaron los 573 archivos compilados y recursos con el manifiesto. Pasaron 890 pruebas automáticas. El BDS estable aislado comprobó aparición, marcha, pago único, limpieza y daños 14/16/18 HP sobre un gólem. Recompensa al 20 % elegida para este lote. Jugadores aliados confirmados por el usuario. Prueba en cliente pendiente. [Guion y límites](docs/pruebas/gorila_totem_0_1_144.md).
 
 **Tótem del Rugido Primordial · estudio R1.** Modelo y tres clips en Blockbench para la recompensa del gorila. Preview con sonido y partículas por revisar. Prueba en cliente pendiente. [Ver el estudio](previews/totem_rugido_primordial/revision_01/README.md).
@@ -1368,3 +1476,7 @@ Implementado en candidato: precarga visual y cámara elevada, golpe ambiental si
 Paridad comprobada de los 82 archivos/34 JSON entre compilado, paquete, copia aislada e instalación compartida; archivo original R3 y cinco paquetes previos idénticos. Sports observado 1.10.50, sin cambios en sus packs ni server.properties durante este despliegue. Puerto TCP 19132 escuchando y carga de scripts de ambos addons confirmada. Respaldo `venue/integracion_servidor/respaldos/20261201_232111_382304829`. [Evidencia final](evidencias/0.1.5/entrega_verificada.json).
 
 V3 oficial y terreno adaptable ON; evento/excavación/cámara/empuje previos conservados. No se inició ningún meteorito ni se dañó a ningún jugador del servidor compartido. Render, sonido percibido, impulso real del Player, muerte/respawn, inventario y convivencia durante partido siguen **No probado en cliente para 0.1.5**. No se asignan etiquetas ni se declara Hecho.
+
+### Revisión posterior de Test colosos · 0.1.157
+
+[Informe de IA, HUD y balance](docs/feedback/retro_colosos_0_1_157.md). El jugador percibe poca dificultad con Protección IV completa. En 1:13 y 2:28 coinciden «FASE II» y «Contraataca ahora · +25 %». El dispositivo y la causa del cierre de cada encuentro quedan por confirmar. Se repitieron 196 pruebas automáticas de combate y se midieron los relojes de fase por separado. Pendiente de aprobación y prueba en cliente. Sin cambios al paquete ni al servidor.

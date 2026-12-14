@@ -112,7 +112,11 @@ test('Forja pública rechaza base personal, marca incompleta y lingotes personal
 });
 test('Forja pública solo consume lingotes marcados y conserva marca en arma resultante',async()=>{
  const {slots,player}=setup('sample-forge');slots[0]=mark(new ItemStack('minecraft:netherite_axe'),true);slots[1]=new ItemStack('warland_meteor:dark_ingot',64);slots[2]=mark(new ItemStack('warland_meteor:dark_ingot',3));
+ const bag=player.getComponent('minecraft:inventory').container,get=bag.getItem;
+ let reads=0,previewReads=0;
+ bag.getItem=i=>{reads++;return get(i);};world.onShow=()=>{previewReads=reads;};
  await visit(player);assert.equal(world.writes,2);assert.equal(slots[1].amount,64);assert.equal(slots[2],undefined);
+ assert.equal(previewReads,37);assert.ok(reads>previewReads);
  assert.equal(slots[0].typeId,'warland_meteor:void_scythe');assert.ok(slots[0].getLore().includes(FORGE_SAMPLE_LORE));assert.equal(slots[0].getDynamicProperty(sampleKey),'test-sample');
 });
 test('Repetir muestras exige confirmación vigente aunque se haya vaciado el inventario',()=>{
@@ -448,4 +452,11 @@ test('Herrero ofrece los dos conjuntos y ambas armas con un único cobro, combus
    assert.equal(receipt.stage,'committed');assert.equal(receipt.visitId,'test-visit');assert.equal(receipt.plan.recipe,name);
   }
  }
+});
+
+test('Forja ocupada cuatro veces avisa al salir sin cobrar',async()=>{
+ const {player}=setup('busy-final');
+ await visitCamp(player,Array(4).fill({canceled:true,cancelationReason:'busy'}));
+ assert.equal(world.shows,4);assert.equal(world.writes,0);
+ assert.ok(player.messages.some(m=>m.includes('La forja sigue ocupada')));
 });

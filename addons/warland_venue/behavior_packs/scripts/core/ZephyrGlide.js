@@ -17,7 +17,7 @@ export function observeGlideVelocity(prior, pos, reported) {
 export function glideCeiling(previous, altitude, rank) {
     return Math.min(previous - ZEPHYR.glideSink[rank], altitude + 3);
 }
-export function glideImpulse(v, look, rank, headroom, launching = false, previous) {
+export function glideImpulse(v, look, rank, headroom, launching = false, previous, reduced = false) {
     const speed = Math.hypot(v.x, v.z), flat = Math.hypot(look.x, look.z);
     const up = Math.max(0, look.y), down = Math.max(0, -look.y);
     const cruise = ZEPHYR.cruise[rank];
@@ -40,9 +40,12 @@ export function glideImpulse(v, look, rank, headroom, launching = false, previou
     if (!previous)
         return { x, y: vertical, z };
     // Ease changes to steering over a few ticks. Keep vanilla collisions and the paid launch immediate.
-    const vx = v.x + .45 * x + .55 * previous.x, vz = v.z + .45 * z + .55 * previous.z;
+    // Keep the correction for sudden turns, collisions and launch. Filter small fluctuations only.
+    const weight = reduced && !launching && Math.hypot(x - previous.x, z - previous.z) < .055 ? .26 : .45;
+    const vx = v.x + weight * x + (1 - weight) * previous.x, vz = v.z + weight * z + (1 - weight) * previous.z;
     const speedLimit = Math.max(ZEPHYR.glideLimit, speed - .17);
     const scale = Math.min(1, speedLimit / Math.max(.001, Math.hypot(vx, vz)));
-    const vy = .45 * vertical + .55 * previous.y;
+    const liftWeight = reduced && Math.abs(vertical - previous.y) < .045 ? .23 : .45;
+    const vy = liftWeight * vertical + (1 - liftWeight) * previous.y;
     return { x: vx * scale - v.x, y: launching ? vertical : headroom <= 0 ? Math.min(vy, vertical) : vy, z: vz * scale - v.z };
 }

@@ -66,8 +66,8 @@ export function protectImpactFall(event:EntityHurtBeforeEvent):void{
  event.cancel=true;
  system.run(()=>{if(player.isValid&&player.getDynamicProperty(FALL)===stamp)player.setDynamicProperty(FALL,undefined);});
 }
-export function tickImpactFalls():void{
- for(const p of world.getAllPlayers())try{
+export function tickImpactFalls(players:ReadonlyArray<Player>=world.getAllPlayers()):void{
+ for(const p of players)try{
   const stamp=p.getDynamicProperty(FALL);
   if(typeof stamp==='number'&&Date.now()-stamp>=750&&p.isOnGround)p.setDynamicProperty(FALL,undefined);
  }catch{/* Reentrada conserva el marcador hasta aterrizar; ningún ítem intervenido. */}

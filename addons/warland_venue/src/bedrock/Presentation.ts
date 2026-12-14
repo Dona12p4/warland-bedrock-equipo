@@ -1,4 +1,6 @@
-import {hasCoastalCamera,releasePlayerCoastalCamera} from './CoastalCamera.js';
+import {cameraLease,claimVenueCamera,extendMeteorCamera,followsCamera,hasVenueCamera,recoverVenueCamera,
+  registerVenueCamera,releaseVenueCamera,requestOwnCameraReturn,showCameraExitHint,tickVenueCamera,
+  usesReducedCameraMotion,type CameraLease} from './VenueCamera.js';
 import {world,system,Player,EasingType,type Entity} from "@minecraft/server";
 import {IDS,PRESENTATION} from "../config/Constants.js";
 import {PRESENTATION_V3,PRESENTATION_V3_MSG} from "../config/PresentationV3.js";
@@ -7,10 +9,10 @@ import {cameraPose,cameraPoseForEvent,cameraReason,visualPositionForEvent,physic
 import {formationCameraReleaseTick} from '../events/meteor/ImpactFormation.js';
 import {distanceXZ} from "../core/Rules.js";
 import {add,type EventRecord,type Vec} from "../core/Types.js";
-const CAMERA="warland_venue:camera_until",SESSION="warland_venue:camera_session";
+const SESSION="warland_venue:camera_session";
 const recentDamage=new Map<string,number>();
 type CameraPose=ReturnType<typeof cameraPose>;
-const followers=new Map<string,{event:EventRecord;nextCameraTick?:number;damageAtStart?:number;pose?:CameraPose}>();
+const followers=new Map<string,{event:EventRecord;lease:CameraLease;nextCameraTick?:number;damageAtStart?:number;pose?:CameraPose}>();
 const dustSteps=new WeakMap<EventRecord,number>();
 const formationDust=new WeakMap<EventRecord,{start:number}>();
 const trailSteps=new WeakMap<EventRecord,number>();
@@ -22,98 +24,92 @@ const scenes=new WeakMap<EventRecord,{camera:boolean;cut:boolean;sound:boolean}>
 const cameraChecks=new WeakMap<EventRecord,{tick:number;values:Map<string,boolean>}>();
 type CameraTrack={floorY:number;offset?:{x:number;z:number};failed?:boolean;last?:CameraPose;tick?:number;elapsed?:number;pose?:CameraPose};
 const cameraTracks=new WeakMap<EventRecord,CameraTrack>();
-type FluidReturn={event:EventRecord;startTick:number;startedAt:number;damageAtStart:number;fadeTick?:number;fadeAt?:number};
-type CameraReturn={nextTick:number;attempts:number;successes:number;quiet:boolean;transition?:FluidReturn};
-const returning=new Map<string,CameraReturn>();
+type FluidReturn={event:EventRecord;lease:CameraLease;startTick:number;startedAt:number;damageAtStart:number;fadeTick?:number;fadeAt?:number};
+const returning=new Map<string,FluidReturn>();
+const leaveOwnCamera=(p:Player)=>clearOwnedCamera(p,true);
 export function registerPresentation():void {
   world.afterEvents.entityHurt.subscribe(e=>{if(e.hurtEntity instanceof Player)recentDamage.set(e.hurtEntity.id,Date.now());});
-  world.afterEvents.playerSpawn.subscribe(({player})=>system.run(()=>{if(hasOwnedCamera(player))clearOwnedCamera(player,true);}));
+  registerVenueCamera();
   world.afterEvents.playerLeave.subscribe(e=>{recentDamage.delete(e.playerId);followers.delete(e.playerId);returning.delete(e.playerId);});
 }
-export function hasOwnedCamera(player:Player):boolean{return hasCoastalCamera(player)||player.getDynamicProperty(CAMERA)!==undefined||followers.has(player.id)||returning.has(player.id);}
-// Marca retenida para recuperación no equivale a una cinemática todavía activa.
-export function isCameraActive(player:Player):boolean{
-  if(hasCoastalCamera(player))return true;
-  if(returning.has(player.id))return false;
+export const hasOwnedCamera=hasVenueCamera;
+export function isCameraActive(player:Player):boolean {
+  const lease=cameraLease(player);
+  if(!lease||!followsCamera(player,lease)||returning.has(player.id))return false;
+  if(lease.source==='coast')return true;
+  if(lease.source!=='meteor')return false;
   const follow=followers.get(player.id);
   if(follow?.event.impactV3){
     const moved=progress.get(follow.event);
     return !!moved&&Date.now()-moved.at<PRESENTATION_V3.cameraStallMs;
   }
-  const until=player.getDynamicProperty(CAMERA);
-  return typeof until==='number'&&until>Date.now();
+  return lease.expires>Date.now();
 }
-export function clearOwnedCamera(player:Player,explicit=false):void {
-  if(hasCoastalCamera(player)){
-    if(explicit)releasePlayerCoastalCamera(player);
-    if(player.getDynamicProperty(CAMERA)===undefined&&!followers.has(player.id)&&!returning.has(player.id))return;
-  }
-  if(!explicit&&!hasOwnedCamera(player))return;
-  const pending=returning.get(player.id);
-  const quiet=!explicit&&(followers.get(player.id)?.event.formationV2===true||returning.get(player.id)?.quiet===true);
-  followers.delete(player.id);
-  if(explicit&&player.getDynamicProperty(CAMERA)===undefined)player.setDynamicProperty(CAMERA,Date.now());
-  if(pending?.transition?.fadeAt!==undefined)try{
-    player.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.1}});
+function stopMeteorCamera(p:Player):void {
+  const lease=cameraLease(p);
+  if(lease?.source!=='meteor')return;
+  const pending=returning.get(p.id);
+  if(pending?.fadeAt!==undefined&&followsCamera(p,lease))try{
+    p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.1}});
   }catch{/* El fundido nunca bloquea la devolución urgente. */}
-  if(!pending||explicit||pending.transition)returning.set(player.id,{nextTick:system.currentTick+1,attempts:0,successes:0,quiet});
+  const quiet=followers.get(p.id)?.event.formationV2===true||pending!==undefined;
+  followers.delete(p.id);returning.delete(p.id);
+  releaseVenueCamera(p,lease,quiet);
 }
-function returnCamera(player:Player,request:CameraReturn):void{
-  const transition=request.transition;
-  if(transition){
-    const e=transition.event,now=Date.now(),settings=PRESENTATION_V3.fluidHandoff;
-    if(!['building','sealed','open'].includes(e.phase)||player.dimension.id!==e.dimension||
-      (player.getComponent('minecraft:health')?.currentValue??0)<=0||
-      (recentDamage.get(player.id)??0)!==transition.damageAtStart||now-transition.startedAt>=settings.returnMaxWaitMs){
-      clearOwnedCamera(player);return;
-    }
-    if(transition.fadeAt===undefined){
-      if(system.currentTick-transition.startTick<settings.finalViewTicks&&now-transition.startedAt<settings.finalViewMs)return;
-      try{
-        player.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:settings.returnFade});
-        transition.fadeAt=now;transition.fadeTick=system.currentTick;
-      }catch{clearOwnedCamera(player);}
-      return;
-    }
-    if(request.attempts===0&&system.currentTick-(transition.fadeTick??system.currentTick)<settings.returnFadeInTicks&&
-      now-transition.fadeAt<settings.returnFadeInMs)return;
+export function clearOwnedCamera(p:Player,explicit=false):boolean {
+  if(!explicit){stopMeteorCamera(p);return false;}
+  if(returning.has(p.id))stopMeteorCamera(p);
+  return requestOwnCameraReturn(p);
+}
+function returnCamera(player:Player,transition:FluidReturn):void {
+  if(!followsCamera(player,transition.lease)){returning.delete(player.id);return;}
+  const e=transition.event,now=Date.now(),settings=PRESENTATION_V3.fluidHandoff;
+  if(!['building','sealed','open'].includes(e.phase)||player.dimension.id!==e.dimension||
+     (player.getComponent('minecraft:health')?.currentValue??0)<=0||
+     (recentDamage.get(player.id)??0)!==transition.damageAtStart||now-transition.startedAt>=settings.returnMaxWaitMs){
+    stopMeteorCamera(player);return;
   }
-  if(system.currentTick<request.nextTick)return;
-  request.attempts++;
-  try{
-    // Nunca comparte tick con setCamera de Venue. Dos envíos separados; ambos solo a este jugador.
-    if(request.attempts===2){
-      const result=player.runCommand('camera @s clear');
-      if(result.successCount<1)throw Error('camera clear no aceptado');
-    }else player.camera.clear();
-    request.successes++;
-    if(request.successes>=2){
-      player.setDynamicProperty(CAMERA,undefined);returning.delete(player.id);
-      if(!request.quiet)player.sendMessage(MSG.cameraReturned);return;
-    }
-  }catch{/* Conservar propiedad propia para reintento y reentrada. */}
-  if(request.attempts>=PRESENTATION.cameraReturnAttempts){
-    request.nextTick=Infinity;player.sendMessage(MSG.cameraReturnFailed);
-  }else request.nextTick=system.currentTick+PRESENTATION.cameraReturnInterval;
+  if(transition.fadeAt===undefined){
+    if(system.currentTick-transition.startTick<settings.finalViewTicks&&now-transition.startedAt<settings.finalViewMs)return;
+    if(usesReducedCameraMotion(player)){stopMeteorCamera(player);return;}
+    try{
+      player.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:settings.returnFade});
+      transition.fadeAt=now;transition.fadeTick=system.currentTick;
+    }catch{stopMeteorCamera(player);}
+    return;
+  }
+  if(system.currentTick-(transition.fadeTick??system.currentTick)<settings.returnFadeInTicks&&
+     now-transition.fadeAt<settings.returnFadeInMs)return;
+  returning.delete(player.id);
+  // The shot was already held while the return fade played on earlier ticks.
+  releaseVenueCamera(player,transition.lease,true,true);
 }
-export function clearCameras():void{for(const p of world.getAllPlayers())try{clearOwnedCamera(p);}catch{/* Reintentar al reaparecer. */}}
+export function clearCameras():void {
+  for(const p of world.getAllPlayers())try{stopMeteorCamera(p);}catch{/* Reintentar al reaparecer. */}
+}
 /** Sólo cierre normal de una escena confirmada; cancelación/daño siguen clear inmediato. */
 export function finishSceneCamera(e:EventRecord):void{
   for(const p of world.getAllPlayers())try{
     const follow=followers.get(p.id);if(follow?.event!==e)continue;
     if(!e.fluidHandoff||!e.visualComplete){clearOwnedCamera(p);continue;}
     followers.delete(p.id);
-    returning.set(p.id,{nextTick:system.currentTick+1,attempts:0,successes:0,quiet:true,
-      transition:{event:e,startTick:system.currentTick,startedAt:Date.now(),damageAtStart:follow.damageAtStart??0}});
+    returning.set(p.id,{event:e,lease:follow.lease,startTick:system.currentTick,startedAt:Date.now(),damageAtStart:follow.damageAtStart??0});
   }catch{try{clearOwnedCamera(p);}catch{/* Desconectado: recuperar al reaparecer. */}}
 }
-export function tickCameras():void {
-  for(const p of world.getAllPlayers()){
+export function tickCameras(players:ReadonlyArray<Player>=world.getAllPlayers()):void {
+  for(const p of players){
     try{
       const request=returning.get(p.id);
-      if(request){returnCamera(p,request);continue;}
-      const until=p.getDynamicProperty(CAMERA),follow=followers.get(p.id);
-      if(typeof until!=="number")continue;
+      if(request){
+        returnCamera(p,request);tickVenueCamera(p,leaveOwnCamera);continue;
+      }
+      const marker=cameraLease(p);
+      if(!marker&&hasVenueCamera(p,'meteor'))recoverVenueCamera(p,'meteor');
+      const follow=followers.get(p.id);
+      if(marker?.source!=='meteor'||!followsCamera(p,marker)){
+        followers.delete(p.id);tickVenueCamera(p,leaveOwnCamera);continue;
+      }
+      const until=marker.expires;
       if(follow?.event.visualComplete){
         if(follow.event.fluidHandoff)finishSceneCamera(follow.event);else clearOwnedCamera(p);
         continue;
@@ -129,8 +125,10 @@ export function tickCameras():void {
         }
         // Concesión renovable, no duración normal del evento. Queda como respaldo tras recarga.
         const nextUntil=moved.at+PRESENTATION_V3.cameraStallMs;
-        if(now>=until||nextUntil-until>=PRESENTATION_V3.cameraLeaseRefreshMs)p.setDynamicProperty(CAMERA,nextUntil);
+        if(now>=until||nextUntil-until>=PRESENTATION_V3.cameraLeaseRefreshMs)extendMeteorCamera(p,marker,nextUntil);
       }else if(Date.now()>=until){clearOwnedCamera(p);continue;}
+      tickVenueCamera(p,leaveOwnCamera);
+      if(!followsCamera(p,marker)){followers.delete(p.id);continue;}
       if(follow){
         const e=follow.event,health=p.getComponent('minecraft:health'),session=p.getDynamicProperty(SESSION);
         if(!['falling','building'].includes(e.phase)||p.dimension.id!==e.dimension||!health||health.currentValue<=0){clearOwnedCamera(p);continue;}
@@ -163,15 +161,16 @@ export function spawnVisual(e:EventRecord,camera:boolean):Entity {
   const dim=world.getDimension(e.dimension),entity=dim.spawnEntity(IDS.meteor,e.center);
   entity.addTag(`warland_venue:event_${e.id}`);
   if(camera)for(const p of nearby(e,30)){
-    if(hasCoastalCamera(p))continue;
+    if(hasVenueCamera(p))continue;
     const session=p.getDynamicProperty(SESSION),health=p.getComponent('minecraft:health');
     if(typeof session!=="number"||session<Date.now()||!health||health.currentValue<12||Date.now()-(recentDamage.get(p.id)??0)<10_000)continue;
     const location={x:e.center.x+18,y:e.center.y+14,z:e.center.z+18};
     if(!dim.isChunkLoaded(location))continue;
     try{
-      p.setDynamicProperty(CAMERA,Date.now()+4500);
-      returning.delete(p.id);
+      const expires=Date.now()+4500;
+      if(!claimVenueCamera(p,'meteor',expires,expires))continue;
       p.camera.setCamera('minecraft:free',{location,facingLocation:{x:e.center.x,y:e.center.y+14,z:e.center.z},easeOptions:{easeTime:.2,easeType:EasingType.Linear}});
+      showCameraExitHint(p);
     }catch{try{clearOwnedCamera(p);}catch{/* Recarga/respawn. */}}
   }
   return entity;
@@ -185,13 +184,17 @@ export function impactSound(e:EventRecord):void {
     soundV2(e,'random.explode',.9,.8);
     for(const name of ['polvo_impacto','onda_astral','flash_impacto','humo_explosion','escombros_impacto','chispas_aterrizaje'])particle(e,name,e.center);
     if(e.groupedClear)fractureDust(e);
-    for(const p of (e.impactV3?world.getAllPlayers():nearby(e,PRESENTATION.radius)))if(followers.has(p.id))try{p.runCommand('camerashake add @s 0.15 0.35 rotational');}catch{/* Opcional. */}
+    for(const p of (e.impactV3?world.getAllPlayers():nearby(e,PRESENTATION.radius)))try{
+      if(followingMeteor(p,e)&&!usesReducedCameraMotion(p))p.runCommand('camerashake add @s 0.15 0.35 rotational');
+    }catch{/* Opcional. */}
     return;
   }
   for(const p of nearby(e,30)){
     p.playSound('random.explode',{location:e.center,volume:1,pitch:.7});
     p.playSound('beacon.deactivate',{location:e.center,volume:.7,pitch:.5});
-    if(typeof p.getDynamicProperty(CAMERA)==="number")try{p.runCommand('camerashake add @s 0.15 0.35 rotational');}catch{/* Opcional. */}
+    try{
+      if(cameraLease(p)?.source==='meteor'&&isCameraActive(p)&&!usesReducedCameraMotion(p))p.runCommand('camerashake add @s 0.15 0.35 rotational');
+    }catch{/* Opcional. */}
   }
 }
 function particle(e:EventRecord,name:string,point:{x:number;y:number;z:number}):void{
@@ -214,6 +217,10 @@ export function prepareFormationVisual(e:EventRecord):boolean{
   }
   return system.currentTick-dust.start>=PRESENTATION.fractureDustLeadTicks;
 }
+function followingMeteor(p:Player,e:EventRecord){
+  const follow=followers.get(p.id);
+  return follow?.event===e&&followsCamera(p,follow.lease)?follow:undefined;
+}
 function soundV2(e:EventRecord,id:string,volume:number,pitch=1):void{
   for(const p of (e.impactV3?world.getAllPlayers():nearby(e,PRESENTATION.radius)))try{
     if(p.dimension.id!==e.dimension)continue;
@@ -223,7 +230,7 @@ function soundV2(e:EventRecord,id:string,volume:number,pitch=1):void{
     // free escucha desde la cámara: emitir junto a su pose, no en el impacto
     // remoto. Sin cámara propia, la API reproduce localmente al omitir location.
     // La ganancia por distancia se aplica una sola vez aquí; no prueba el mixer cliente.
-    const follow=followers.get(p.id),location=follow?.event===e?
+    const follow=followingMeteor(p,e),location=follow?
       (follow.pose??cameraPoseForEvent(e,elapsedForEvent(e,system.currentTick-(e.visualTick??system.currentTick)))).location:
       e.impactV3?undefined:p.getHeadLocation();
     p.playSound(id,{...(location?{location}:{}),volume:volume*gain,pitch});
@@ -317,7 +324,7 @@ function markProgress(e:EventRecord,elapsed:number):void{
 function startSceneCamera(e:EventRecord,camera:boolean,elapsed:number):void{
   if(e.visualComplete||(e.formationV2&&!e.fluidHandoff&&elapsed>=formationCameraReleaseTick(e)))return;
   if(camera)for(const p of world.getAllPlayers())try{
-    if(p.dimension.id!==e.dimension||hasCoastalCamera(p))continue;
+    if(p.dimension.id!==e.dimension||hasVenueCamera(p))continue;
     if(e.impactV3){
       // Política oficial: cualquier distancia en Overworld, sin autorización individual.
       if((p.getComponent('minecraft:health')?.currentValue??0)<=0)continue;
@@ -332,16 +339,17 @@ function startSceneCamera(e:EventRecord,camera:boolean,elapsed:number):void{
     const pose=e.impactV3&&sceneWarmupTicks(e)>0?sceneCameraPose(e,elapsed):cameraPoseForEvent(e,elapsed);
     if(!pose||!cameraPointClear(e,pose.location)){p.sendMessage(MSG.cameraBlocked);continue;}
     try{
-      p.setDynamicProperty(CAMERA,Date.now()+(e.impactV3?PRESENTATION_V3.cameraStallMs:PRESENTATION.cameraMs));
-      returning.delete(p.id);
+      const expires=Date.now()+(e.impactV3?PRESENTATION_V3.cameraStallMs:PRESENTATION.cameraMs);
+      const lease=claimVenueCamera(p,'meteor',expires,expires);
+      if(!lease)continue;
       // Corte inicial a escena cargada. No interpolar miles de bloques desde el jugador remoto.
       if(e.impactV3)p.camera.setCamera(PRESENTATION_V3.cameraPreset,pose);
       else p.camera.setCamera('minecraft:free',{...pose,easeOptions:{easeTime:.15,easeType:EasingType.Linear}});
-      if(sceneWarmupTicks(e)>0)try{
+      if(sceneWarmupTicks(e)>0&&!usesReducedCameraMotion(p))try{
         p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:e.fluidHandoff?PRESENTATION_V3.fluidHandoff.introFade:PRESENTATION_V3.cameraFade});
       }catch{/* Fundido decorativo opcional: la escena y su recuperación permanecen activas. */}
-      followers.set(p.id,{event:e,nextCameraTick:system.currentTick+1,damageAtStart:recentDamage.get(p.id)??0,pose});
-      if(!e.formationV2)p.sendMessage(e.impactV3?PRESENTATION_V3_MSG.cameraFollowing:MSG.cameraFollowing);
+      followers.set(p.id,{event:e,lease,nextCameraTick:system.currentTick+1,damageAtStart:recentDamage.get(p.id)??0,pose});
+      showCameraExitHint(p);
     }catch{clearOwnedCamera(p);p.sendMessage(MSG.cameraError);}
   }catch{/* Un jugador que sale no impide iniciar al resto. */}
 }
@@ -420,6 +428,7 @@ export function visualSettled(e:EventRecord):boolean{
 }
 export function ambient(e:EventRecord):void {
   const point={x:e.center.x,y:e.center.y+3,z:e.center.z};
-  for(const p of nearby(e,28))p.playSound('beacon.ambient',{location:point,volume:.25,pitch:.7});
-  if(nearby(e,28).length)try{world.getDimension(e.dimension).spawnParticle('warland_meteor:estela_astral',point);}catch{/* Diagnóstico del RP en el guion. */}
+  const listeners=nearby(e,28);
+  for(const p of listeners)try{p.playSound('beacon.ambient',{location:point,volume:.25,pitch:.7});}catch{/* Un oyente no interrumpe el evento. */}
+  if(listeners.length)try{world.getDimension(e.dimension).spawnParticle('warland_meteor:estela_astral',point);}catch{/* Diagnóstico del RP en el guion. */}
 }

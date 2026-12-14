@@ -65,6 +65,12 @@ test('Adapter: sin munición/propietario o dos flechas ambiguas no hay coste ni 
   advance(3);assert.equal(p.item.wear.damage,1);assert.equal(p.getDynamicProperty(C.cooldownKey),undefined);for(const a of arrows)assert.equal(a.projectile.gravity,.05);leave(p);
  }
 });
+test('Adapter: las flechas de criaturas no consumen cupos de atribución del Arco de Horizonte',()=>{
+ const p=player(),skeleton=new Entity('skeleton');skeleton.typeId='minecraft:skeleton';
+ for(let i=0;i<C.maxPending;i++)world.afterEvents.entitySpawn.emit({entity:new Entity('mob-arrow-'+i,skeleton)});
+ const a=shoot(p,{active:true});advance();
+ assert.equal(a.projectile.gravity,.0125);assert.equal(p.item.wear.damage,13);leave(p);
+});
 test('Adapter: anclaje cobra una vez, no reinicia cooldown, campo finito respeta protección/efecto fuerte',()=>{
  const p=player(),a=shoot(p,{active:true});advance();assert.equal(p.item.wear.damage,13);
  const raw=p.getDynamicProperty(C.cooldownKey),cd=JSON.parse(raw);assert.equal(cd.expires-cd.started,14000);

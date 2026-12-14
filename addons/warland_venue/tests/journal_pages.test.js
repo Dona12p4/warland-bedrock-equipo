@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {initialSchedule} from '../src/core/EventSchedule.js';
-import {journalEntry,journalTitle,bestiaryTitle,chapters} from '../src/core/JournalPages.js';
+import {journalEntry,journalTime,journalTitle,bestiaryTitle,chapters} from '../src/core/JournalPages.js';
 
 test('Agenda pública: vencimientos, cuenta de meteoritos y estados activos',()=>{
  const now=500000,s=initialSchedule(now);
@@ -14,7 +14,7 @@ test('Agenda pública: vencimientos, cuenta de meteoritos y estados activos',()=
  s.nextRift=now;assert.equal(read('rift'),'A la espera de condiciones.');
  for(const id of ['smith','meteor','colossi'])assert.equal(read(id),'Sin fecha programada.');
  Object.assign(s,{meteorAuto:true,nextMeteor:now+3601000,colossiAuto:true,nextColossi:now-1});
- assert.equal(read('meteor'),'Intento en 1 h 1 min.');
+ assert.equal(read('meteor'),'Intento en 1 h 1 s.');
  assert.equal(read('meteor',{},false),'Sin fecha programada.');
  assert.equal(read('colossi'),'A la espera de condiciones.');
  Object.assign(s,{smithAuto:true,smithMode:'meteors',smithMeteors:3,completed:1,nextSmith:now+60000});
@@ -23,6 +23,12 @@ test('Agenda pública: vencimientos, cuenta de meteoritos y estados activos',()=
  s.completed=3;assert.equal(read('smith'),'Intento en 1 min.');
  s.visits=false;assert.equal(read('smith'),'Sin fecha programada.');
  assert.equal(read('smith',{smith:'Campamento abierto.'}),'Campamento abierto.');
+});
+
+test('Agenda muestra segundos reales sin redondear a un minuto; un plazo vencido no se vuelve negativo',()=>{
+ assert.equal(journalTime(19_350,10_000),'10 s');
+ assert.equal(journalTime(19_350,13_000),'7 s');
+ assert.equal(journalTime(19_350,19_351),'0 s');
 });
 
 test('Cada título muestra una lámina distinta; los controles usan los botones nativos',()=>{

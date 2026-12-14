@@ -114,8 +114,8 @@ export function protectImpactFall(event) {
     system.run(() => { if (player.isValid && player.getDynamicProperty(FALL) === stamp)
         player.setDynamicProperty(FALL, undefined); });
 }
-export function tickImpactFalls() {
-    for (const p of world.getAllPlayers())
+export function tickImpactFalls(players = world.getAllPlayers()) {
+    for (const p of players)
         try {
             const stamp = p.getDynamicProperty(FALL);
             if (typeof stamp === 'number' && Date.now() - stamp >= 750 && p.isOnGround)

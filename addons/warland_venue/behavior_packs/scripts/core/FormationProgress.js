@@ -1,7 +1,7 @@
 import { naturalAquaticChange } from './AquaticPlants.js';
 import { sameBlock } from './Types.js';
 import { sameLiquid } from './Fluids.js';
-import { naturalLeafChange, naturalVineChange, naturalSoilChange } from './Vegetation.js';
+import { naturalBambooChange, naturalLeafChange, naturalVineChange, naturalSoilChange } from './Vegetation.js';
 import { clearPendingLimit } from './GroupedClear.js';
 const progressKind = (e) => e.groupedClear ? 'formation_v4' : e.fluidHandoff ? 'formation_v3' : e.contactDestruction ? 'formation_v2' : 'formation_v1';
 /** Solo cursor, intención y rebases ya inspeccionados; el plan original permanece en la base. */
@@ -37,10 +37,15 @@ export function applyFormationProgress(state, value) {
         if (!Array.isArray(pair) || pair.length !== 2)
             throw Error('formation-progress-rebase');
         const [index, before] = pair, cell = e.cells[index];
-        if (!Number.isSafeInteger(index) || (!(index >= e.cursor && index < p.pendingEnd) && !rebaseClearWindow.has(index)) || seen.has(index) || !cell || !before || typeof before.type !== 'string' || !before.states || typeof before.states !== 'object' || Array.isArray(before.states) || before.protected || (before.preserve && !(e.fluidHandoff && before.terrainSafety === 'ordinary' && (naturalVineChange(cell.before, before) || e.aquaticPlants && naturalAquaticChange(cell.before, before)))))
+        const groupedRebase = rebaseClearWindow.has(index);
+        if (!Number.isSafeInteger(index) || (!(index >= e.cursor && index < p.pendingEnd) && !groupedRebase) || seen.has(index) || !cell || !before || typeof before.type !== 'string' || !before.states || typeof before.states !== 'object' || Array.isArray(before.states) || before.protected)
             throw Error('formation-progress-rebase');
-        const target = rebaseClearWindow.has(index) ? cell.intermediate : cell.after;
-        if (!naturalLeafChange(cell.before, before) && !(e.fluidHandoff && (naturalVineChange(cell.before, before) || naturalSoilChange(cell.before, before) || e.aquaticPlants && naturalAquaticChange(cell.before, before))) && !(target.type === 'minecraft:air' && sameBlock(before, target)) && !sameLiquid(before, target))
+        const certifiedPlant = e.fluidHandoff && (naturalVineChange(cell.before, before) || e.aquaticPlants && naturalAquaticChange(cell.before, before) ||
+            e.groupedClear && groupedRebase && naturalBambooChange(cell.before, before));
+        if (before.preserve && !(before.terrainSafety === 'ordinary' && certifiedPlant))
+            throw Error('formation-progress-rebase');
+        const target = groupedRebase ? cell.intermediate : cell.after;
+        if (!certifiedPlant && !naturalLeafChange(cell.before, before) && !(e.fluidHandoff && naturalSoilChange(cell.before, before)) && !(target.type === 'minecraft:air' && sameBlock(before, target)) && !sameLiquid(before, target))
             throw Error('formation-progress-foreign');
         cell.before = before;
         seen.add(index);

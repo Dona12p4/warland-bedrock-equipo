@@ -5,7 +5,7 @@
       "identifier": "warland_venue:mortero_marca",
       "basic_render_parameters": {
         "material": "particles_blend",
-        "texture": "textures/particle/estela_astral"
+        "texture": "textures/particle/strata_crack"
       }
     },
     "components": {
@@ -41,20 +41,20 @@
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.23,
-          0.075
+          0.26,
+          0.14
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
-          "texture_width": 8,
-          "texture_height": 8,
+          "texture_width": 16,
+          "texture_height": 16,
           "uv": [
             0,
             0
           ],
           "uv_size": [
-            8,
-            8
+            16,
+            16
           ]
         }
       },

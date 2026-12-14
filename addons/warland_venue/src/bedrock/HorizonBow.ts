@@ -1,3 +1,4 @@
+import {actionBar} from './ActionBar.js';
 import {world,system,Player,type Entity,type Dimension,type ItemStack,type ProjectileHitBlockAfterEvent,type ProjectileHitEntityAfterEvent} from '@minecraft/server';
 import {BOW as C,BOW_TEXT as T,bowHudText} from '../config/HorizonBow.js';
 import {advanceFlight,matchingArrow,shouldApplyAnchor,readGravity,type Point} from '../equipment/HorizonFlight.js';
@@ -32,7 +33,11 @@ export function restoreHorizonGravity(e:Entity):void {
 }
 function releaseFlight(id:string){const f=flights.get(id);if(!f)return;try{restoreHorizonGravity(f.entity);}catch{/* La marca persiste para entityLoad. */}flights.delete(id);}
 function ownerAvailable(p:Player,dimension:string){try{return p.isValid&&p.dimension.id===dimension&&(p.getComponent('minecraft:health')?.currentValue??0)>0&&!isCameraActive(p);}catch{return false;}}
-function occupied(owner:string){return fields.has(owner)||[...flights.values()].some(f=>f.player.id===owner&&f.active);}
+function occupied(owner:string){
+  if(fields.has(owner))return true;
+  for(const f of flights.values())if(f.active&&f.player.id===owner)return true;
+  return false;
+}
 function payAnchor(r:Release):boolean {
   if(!r.active)return false;
   const p=r.player;
@@ -88,6 +93,7 @@ function observe(e:Entity){
     if(e.typeId!==C.arrow||candidates.has(e.id)||flights.has(e.id)||candidates.size>=C.maxPending)return;
     // Owner puede publicarse al tick siguiente: conservar candidato, nunca inferir por jugador cercano.
     const owner=projectile(e)?.owner;
+    if(owner&&!(owner instanceof Player))return;
     candidates.set(e.id,{entity:e,id:e.id,owner:owner?.id??'',tick:system.currentTick,dimension:e.dimension.id,origin:copy(e.location)});
   }catch{/* Una entidad ya eliminada no se atribuye. */}
 }
@@ -100,12 +106,17 @@ function hit(event:ProjectileHitBlockAfterEvent|ProjectileHitEntityAfterEvent){
 }
 function update(){
   const tick=system.currentTick;
-  for(const c of candidates.values())try{if(!c.owner&&c.entity.isValid)c.owner=projectile(c.entity)?.owner?.id??'';}catch{/* Aún no atribuible. */}
+  for(const [id,c] of candidates)try{
+    if(c.owner||!c.entity.isValid)continue;
+    const owner=projectile(c.entity)?.owner;
+    if(owner instanceof Player)c.owner=owner.id;
+    else if(owner)candidates.delete(id);
+  }catch{/* Aún no atribuible. */}
   for(const [owner,r] of releases){
     // Agrupar una ventana pequeña permite detectar ambigüedad y ambos órdenes de eventos.
     if(tick-r.tick<C.matchTicks)continue;
     releases.delete(owner);
-    const id=matchingArrow(r,[...candidates.values()]);if(!id)continue;
+    const id=matchingArrow(r,candidates.values());if(!id)continue;
     const c=candidates.get(id)!;candidates.delete(id);
     try{bind(r,c);}catch(error){try{restoreHorizonGravity(c.entity);}catch{}console.warn('[Venue/arco] '+String(error));}
   }
@@ -135,8 +146,8 @@ function update(){
     if(held(p)?.typeId!==C.id||isCameraActive(p))continue;
     const seconds=Math.ceil(remainingCooldown(p.getDynamicProperty(C.cooldownKey),now())/1000),message=feedback.get(p.id);
     if(message&&message.until<=tick)feedback.delete(p.id);
-    p.onScreenDisplay.setActionBar(bowHudText(seconds,feedback.get(p.id)?.text??(fields.has(p.id)?T.field:occupied(p.id)?T.flight:undefined)));
-  }catch{try{p.onScreenDisplay.setActionBar(T.invalidCooldown);}catch{}}
+    actionBar(p,'weapon',bowHudText(seconds,feedback.get(p.id)?.text??(fields.has(p.id)?T.field:occupied(p.id)?T.flight:undefined)));
+  }catch{try{actionBar(p,'weapon',T.invalidCooldown);}catch{}}
 }
 function cancelOwner(id:string){releases.delete(id);fields.delete(id);feedback.delete(id);for(const [arrow,f] of flights)if(f.player.id===id)releaseFlight(arrow);}
 export function registerHorizonBow():void {
@@ -149,7 +160,7 @@ export function registerHorizonBow():void {
   world.afterEvents.projectileHitBlock.subscribe(hit);world.afterEvents.projectileHitEntity.subscribe(hit);
   world.afterEvents.playerLeave.subscribe(({playerId})=>cancelOwner(playerId));
   world.afterEvents.entityDie.subscribe(({deadEntity})=>{if(deadEntity instanceof Player)cancelOwner(deadEntity.id);});
-  world.afterEvents.entityLoad.subscribe(({entity})=>{try{restoreHorizonGravity(entity);}catch(error){console.warn('[Venue/arco recuperación] '+String(error));}});
+  world.afterEvents.entityLoad.subscribe(({entity})=>{if(entity.typeId===C.arrow)try{restoreHorizonGravity(entity);}catch(error){console.warn('[Venue/arco recuperación] '+String(error));}});
   // Recuperar solo nuestras flechas cargadas; sin escanear flechas vanilla del mundo.
   for(const name of ['overworld','nether','the_end'])try{for(const e of world.getDimension(name).getEntities({type:C.arrow,tags:[C.tag]}))restoreHorizonGravity(e);}catch{}
   system.runInterval(update,1);

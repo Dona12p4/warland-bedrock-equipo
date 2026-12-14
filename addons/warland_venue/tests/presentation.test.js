@@ -44,13 +44,14 @@ const engine=data(`
 export const EasingType={Linear:'Linear'};
 export const CommandPermissionLevel={GameDirectors:1};
 export const CustomCommandSource={Entity:'Entity',Server:'Server'};
+export const InputButton={Jump:'jump'},ButtonState={Pressed:'pressed',Released:'released'};
 export const BlockPermutation={resolve:(type,states)=>({type,states})};
 export class Player {
-  constructor(id,x=120){this.id=id;this.isValid=true;this.location={x,y:100,z:100};this.dimension={id:'minecraft:overworld'};this.props=new Map();this.messages=[];this.sounds=[];this.poses=[];this.cameraCalls=[];this.fades=[];this.commandPermissionLevel=1;this.camera={fade:options=>{this.fades.push({tick:system.currentTick,options});},setCamera:(_id,pose)=>{this.poses.push(pose);this.cameraCalls.push({kind:'set',tick:system.currentTick});},clear:()=>{this.poses.push('clear');this.cameraCalls.push({kind:'clear',tick:system.currentTick});}};}
+  constructor(id,x=120){this.id=id;this.isValid=true;this.location={x,y:100,z:100};this.dimension={id:'minecraft:overworld'};this.props=new Map();this.messages=[];this.sounds=[];this.commands=[];this.poses=[];this.cameraCalls=[];this.fades=[];this.commandPermissionLevel=1;this.camera={fade:options=>{this.fades.push({tick:system.currentTick,options});},setCamera:(_id,pose)=>{this.poses.push(pose);this.cameraCalls.push({kind:'set',tick:system.currentTick});},clear:()=>{this.poses.push('clear');this.cameraCalls.push({kind:'clear',tick:system.currentTick});}};}
   getDynamicProperty(k){return this.props.get(k);} setDynamicProperty(k,v){this.props.set(k,v);}
   getComponent(){return {currentValue:20};} sendMessage(m){this.messages.push(m);}
   getHeadLocation(){return {...this.location,y:this.location.y+1.6};}
-  playSound(id,opts){this.sounds.push({id,opts});} runCommand(command){if(command==='camera @s clear'){this.poses.push('clear');this.cameraCalls.push({kind:'clear',tick:system.currentTick,command:true});}return {successCount:1};}
+  playSound(id,opts){this.sounds.push({id,opts});} runCommand(command){this.commands.push(command);if(command==='camera @s clear'){this.poses.push('clear');this.cameraCalls.push({kind:'clear',tick:system.currentTick,command:true});}return {successCount:1};}
 }
 const entities=new Map();
 export const dim={particles:[],heightRange:{min:-64,max:320},isChunkLoaded:()=>true,getBlock:()=>({isAir:true}),getTopmostBlock:p=>({location:{...p,y:99}}),getBlockFromRay:()=>undefined,
@@ -58,7 +59,7 @@ export const dim={particles:[],heightRange:{min:-64,max:320},isChunkLoaded:()=>t
  getEntities(options){return [...entities.values()].filter(e=>e.isValid&&(!options.type||e.typeId===options.type)&&(!options.maxDistance||Math.hypot(e.location.x-options.location.x,e.location.y-options.location.y,e.location.z-options.location.z)<=options.maxDistance));},spawnParticle(id,point){this.particles.push({id,point,tick:system.currentTick});}
 };
 const signal=()=>({listeners:[],subscribe(fn){this.listeners.push(fn);}});
-export const world={afterEvents:{entityHurt:signal(),playerSpawn:signal(),playerLeave:signal()},players:[],getAllPlayers(){return this.players;},getDimension:()=>dim,getEntity:id=>entities.get(id)};
+export const world={afterEvents:{entityHurt:signal(),playerSpawn:signal(),playerLeave:signal(),playerButtonInput:signal()},players:[],getAllPlayers(){return this.players;},getDimension:()=>dim,getEntity:id=>entities.get(id)};
 export const system={currentTick:0,run:f=>queueMicrotask(f),runTimeout:f=>queueMicrotask(f)};
 `);
 registerHooks({resolve(specifier,context,next){
@@ -68,6 +69,7 @@ registerHooks({resolve(specifier,context,next){
 }});
 const {Player,world,system,dim}=await import('@minecraft/server');
 const {spawnVisual,tickVisual,tickCameras,clearCameras,clearOwnedCamera,authorizeOwnCamera,impactSound,completeVisual,registerPresentation,isCameraActive,stopPresentation,finishSceneCamera,visualSettled,prepareFormationVisual}=await import('../src/bedrock/Presentation.js');
+const {claimVenueCamera,followsCamera,releaseVenueCamera,setReducedCameraMotion}=await import('../src/bedrock/VenueCamera.js');
 const {WorldPort}=await import('../src/bedrock/WorldPort.js');
 const {showForm}=await import('../src/bedrock/Forms.js');
 const event=()=>({id:'test',center,dimension:'minecraft:overworld',phase:'falling',visualTick:0,presentationV2:true});
@@ -115,15 +117,69 @@ test('Cámara: reintentos agotados conservan propiedad, no afectan a otros y per
   for(let tick=30;tick<35;tick++){system.currentTick=tick;tickCameras();}
   assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);world.players=[];
 });
-test('Comando de cámara: recupera una vista antigua sin marcador ni evento activo y sólo al solicitante',()=>{
+test('Comando de cámara: deja intacta la vista sin una marca de Venue',()=>{
   const p=new Player('sin-marca'),other=new Player('espectador-ajeno');world.players=[p,other];system.currentTick=40;
-  assert.equal(p.props.size,0);clearOwnedCamera(p,true);
-  assert.equal(p.cameraCalls.length,0);
+  assert.equal(clearOwnedCamera(p,true),false);
   for(let tick=41;tick<=55;tick++){system.currentTick=tick;tickCameras();}
-  const returns=p.cameraCalls.filter(c=>c.kind==='clear');
-  assert.ok(returns.length>=2);assert.ok(returns[1].tick>returns[0].tick);
-  assert.ok(returns.some(c=>c.command));assert.equal(other.cameraCalls.length,0);
+  assert.deepEqual(p.cameraCalls,[]);assert.deepEqual(other.cameraCalls,[]);
   assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);world.players=[];
+});
+test('Las cuatro tomas son excluyentes y una devolución antigua no alcanza a una toma posterior',()=>{
+  const p=new Player('camera-exclusive');world.players=[p];system.currentTick=0;
+  const expiry=Date.now()+10_000;
+  const herald=claimVenueCamera(p,'herald','uno',expiry);
+  assert.ok(herald);
+  assert.equal(claimVenueCamera(p,'coast','dos',expiry),undefined);
+  assert.equal(claimVenueCamera(p,'dive',true,expiry),undefined);
+  const e={...event(),impactV3:true},entity=spawnVisual(e,true);e.visualId=entity.id;
+  assert.equal(p.poses.length,0,'El meteorito no sustituye la vista del Heraldo');
+  clearCameras();assert.ok(followsCamera(p,herald));
+  assert.equal(clearOwnedCamera(p,true),true);
+  for(let tick=1;tick<=4;tick++){system.currentTick=tick;tickCameras();}
+  const dive=claimVenueCamera(p,'dive',true,expiry);
+  assert.ok(dive);
+  const count=p.cameraCalls.length;
+  releaseVenueCamera(p,herald);
+  for(let tick=5;tick<=8;tick++){system.currentTick=tick;tickCameras();}
+  assert.equal(p.cameraCalls.length,count);assert.ok(followsCamera(p,dive));
+  releaseVenueCamera(p,dive);entity.remove();
+  for(let tick=9;tick<=12;tick++){system.currentTick=tick;tickCameras();}
+  world.players=[];
+});
+test('Saltar mantenido abandona la toma propia; una pulsación corta conserva la vista',()=>{
+  const p=new Player('camera-touch'),other=new Player('camera-touch-other');
+  world.players=[];registerPresentation();
+  world.players=[p,other];system.currentTick=0;
+  const e={...event(),impactV3:true},entity=spawnVisual(e,true);e.visualId=entity.id;
+  const button=(newButtonState,tick)=>{
+    system.currentTick=tick;
+    for(const fn of world.afterEvents.playerButtonInput.listeners)fn({player:p,button:'jump',newButtonState});
+  };
+  button('pressed',1);button('released',6);
+  system.currentTick=14;tickVisual(e);tickCameras();assert.equal(isCameraActive(p),true);
+  button('pressed',15);
+  for(let tick=16;tick<=31;tick++){system.currentTick=tick;tickVisual(e);tickCameras();}
+  assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);
+  assert.equal(p.cameraCalls.filter(call=>call.kind==='clear').length,2);
+  assert.equal(other.cameraCalls.filter(call=>call.kind==='clear').length,0);
+  assert.equal(isCameraActive(other),true);
+  stopPresentation(e);entity.remove();world.players=[];
+});
+test('Movimiento reducido conserva toma global y audio y omite fundido y sacudida',()=>{
+  const standard=new Player('camera-standard',10_000),reduced=new Player('camera-reduced',10_000);
+  setReducedCameraMotion(reduced,true);
+  world.players=[standard,reduced];system.currentTick=0;
+  const e={...event(),impactV3:true,sceneWarmupTicks:40},entity=spawnVisual(e,true);e.visualId=entity.id;
+  for(const tick of [20,40]){system.currentTick=tick;tickVisual(e);tickCameras();}
+  impactSound(e);
+  assert.ok(standard.poses.length>=1);assert.deepEqual(reduced.poses,standard.poses);
+  assert.deepEqual(reduced.sounds,standard.sounds);assert.ok(reduced.sounds.length>0);
+  assert.equal(standard.fades.length,1);assert.equal(reduced.fades.length,0);
+  assert.ok(standard.commands.some(c=>c.startsWith('camerashake ')));
+  assert.equal(reduced.commands.some(c=>c.startsWith('camerashake ')),false);
+  stopPresentation(e);entity.remove();
+  for(let tick=41;tick<=45;tick++){system.currentTick=tick;tickCameras();}
+  world.players=[];
 });
 test('Estela: emisiones limitadas a 16 por tipo, solo durante caída y sin duplicar por tick',()=>{
   world.players=[];dim.particles=[];system.currentTick=0;const e=event(),entity=spawnVisual(e,false);e.visualId=entity.id;
@@ -363,7 +419,7 @@ test('Formación V2: la cámara vuelve tras impacto y asentamiento aunque la col
     }
     assert.equal(p.poses.at(-1),'clear');assert.equal(p.fades.length,1);
     assert.equal(p.cameraCalls.some(c=>c.kind==='set'&&c.tick>=180),false,'La formación tardía no recupera la cámara');
-    assert.deepEqual(p.messages,[],'La cinemática nueva no añade avisos técnicos al chat');
+    assert.deepEqual(p.messages,['[Venue] Salir de la toma: mantén pulsado Saltar.']);
     assert.equal(e.phase,'building');assert.equal(entity.isValid,true,'La transición de entidad sigue pendiente');
     assert.equal(entity[IDS.handoff],0,'Devolver cámara no oculta prematuramente el modelo');
     assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);
@@ -385,9 +441,9 @@ test('Formación V2: salir explícitamente conserva el acuse aunque el retorno a
  system.currentTick=0;const p=new Player('formation-explicit');world.players=[p];
  const e={...event(),impactV3:true,formationV2:true},entity=spawnVisual(e,true);e.visualId=entity.id;
  try{
-  assert.deepEqual(p.messages,[]);clearOwnedCamera(p,true);
+  assert.equal(p.messages.length,1);assert.match(p.messages[0],/Saltar/);clearOwnedCamera(p,true);
   for(let tick=1;tick<=8;tick++){system.currentTick=tick;tickCameras();}
-  assert.equal(p.messages.length,1);assert.match(p.messages[0],/cámara/i);
+  assert.equal(p.messages.length,2);assert.match(p.messages[1],/cámara/i);
   assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);
  }finally{stopPresentation(e);entity.remove();world.players=[];}
 });
@@ -548,7 +604,7 @@ test('Despeje al paso: devuelve cámara cuatro segundos efectivos tras contacto 
     system.currentTick=1001;e.sceneElapsed=180;tickCameras();tickVisual(e);assert.equal(isCameraActive(p),false);
     for(let tick=1002;tick<=1008;tick++){system.currentTick=tick;tickCameras();tickVisual(e);}
     assert.equal(p.poses.at(-1),'clear');assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);
-    assert.equal(p.cameraCalls.some(c=>c.kind==='set'&&c.tick>=1001),false);assert.deepEqual(p.messages,[]);
+    assert.equal(p.cameraCalls.some(c=>c.kind==='set'&&c.tick>=1001),false);assert.deepEqual(p.messages,['[Venue] Salir de la toma: mantén pulsado Saltar.']);
     assert.equal(e.phase,'building');assert.equal(entity.isValid,true);
   }finally{stopPresentation(e);entity.remove();world.players=[];}
 });
@@ -571,7 +627,7 @@ test('Despeje al paso: cuerpo completo permite relevo y retiro antes de terminar
     assert.equal(e.phase,'building');assert.ok(e.cursor<e.cells.length);assert.equal(entity.isValid,false);
     assert.equal(p.poses.at(-1),'clear');assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);
     assert.equal(dim.particles.length,particles,'No emite polvo ni cobertura después de retirar la entidad');
-    assert.equal(entity.propertyCalls.length,properties);assert.deepEqual(p.messages,[]);
+    assert.equal(entity.propertyCalls.length,properties);assert.deepEqual(p.messages,['[Venue] Salir de la toma: mantén pulsado Saltar.']);
   }finally{stopPresentation(e);entity.remove();world.players=[];}
 });
 
@@ -755,7 +811,7 @@ test('Relevo fluido: vistas laterales tapadas usan punto elevado seguro, sin mov
  const e=fluidEvent(),entity=spawnVisual(e,true);e.visualId=entity.id;
  try{
   system.currentTick=1;e.sceneElapsed=1;tickVisual(e);assert.equal(rays,3);assert.equal(p.poses[0].location.x,100);assert.equal(p.poses[0].location.z,102);
-  assert.deepEqual(p.location,body);assert.equal(p.messages.length,0);
+  assert.deepEqual(p.location,body);assert.equal(p.messages.length,1);assert.match(p.messages[0],/Saltar/);
  }finally{stopPresentation(e);dim.getBlockFromRay=ray;entity.remove();world.players=[];}
 });
 
@@ -813,7 +869,7 @@ test('Relevo fluido: retorno normal breve, fundido antes de clear y dos envíos 
   assert.equal(p.fades.length,2);assert.equal(p.fades[1].tick,206);assert.deepEqual(p.fades[1].options.fadeTime,PRESENTATION_V3.fluidHandoff.returnFade);
   assert.deepEqual(p.cameraCalls.filter(c=>c.kind==='clear').map(c=>c.tick),[209,211]);
   assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);assert.equal(p.cameraCalls.filter(c=>c.kind==='set').length,sets);
-  assert.deepEqual(p.location,original);assert.deepEqual(p.messages,[]);
+  assert.deepEqual(p.location,original);assert.deepEqual(p.messages,['[Venue] Salir de la toma: mantén pulsado Saltar.']);
  }finally{stopPresentation(e);entity.remove();world.players=[];}
 });
 

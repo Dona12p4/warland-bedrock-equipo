@@ -29,7 +29,7 @@ import {SURFACE_STATE_IDS} from '../events/meteor/SurfaceData.js';
 import {ContactProbe} from './ContactProbe.js';
 import {probeSurface,SurfaceProbeError} from "./SurfaceProbe.js";
 import {sameLiquid,liquidKind} from '../core/Fluids.js';
-import {naturalLeafChange,naturalVineChange,naturalSoilChange} from '../core/Vegetation.js';
+import {naturalBambooChange,naturalLeafChange,naturalVineChange,naturalSoilChange} from '../core/Vegetation.js';
 import {WorldPort} from "./WorldPort.js";
 import {isVenueOperator} from "./Permissions.js";
 import {spawnVisual,impactSound,nearby,ambient,clearCameras,tickCameras,tickVisual,stopPresentation,completeVisual,finishSceneCamera,visualSettled,prepareFormationVisual} from "./Presentation.js";
@@ -37,6 +37,7 @@ import {applyImpact,ownImpactDamage,protectImpactFall,tickImpactFalls} from "./I
 import {clearConstruction,cleanupCellClear,cleanupSupportSafe,protectCleanupSupport,excavationSupportSafe} from "./Occupants.js";
 import {tickImpactInventory} from "./InventoryImpact.js";
 import {isCameraActive} from "./Presentation.js";
+import {recordVenueEventStart} from './RecentVenueEvents.js';
 import {impactTick,presentationOrder,elapsedForEvent} from "../events/meteor/PresentationPlan.js";
 
 import {WorkSlice} from '../core/WorkSlice.js';
@@ -242,7 +243,9 @@ export class Venue {
   }
   tick():void {
     const accelerated=this.state.event?.contactDestruction&&['falling','building'].includes(this.state.event.phase);
-    this.port.budget.reset(accelerated?(this.state.event?.groupedClear&&this.state.event.phase==='falling'?LIMITS.groupedOperationsPerTick:this.state.event?.fluidHandoff?LIMITS.fluidOperationsPerTick:LIMITS.contactOperationsPerTick):LIMITS.operationsPerTick);tickCameras();tickImpactInventory();tickImpactFalls();
+    this.port.budget.reset(accelerated?(this.state.event?.groupedClear&&this.state.event.phase==='falling'?LIMITS.groupedOperationsPerTick:this.state.event?.fluidHandoff?LIMITS.fluidOperationsPerTick:LIMITS.contactOperationsPerTick):LIMITS.operationsPerTick);
+    const players=world.getAllPlayers();
+    tickCameras(players);tickImpactInventory(players);tickImpactFalls(players);
     if(system.currentTick%200===0)for(const [key,time] of this.noticeTimes)if(Date.now()-time>30_000)this.noticeTimes.delete(key);
     if(this.fault)return;
     const e=this.state.event;if(!e){this.tickRandom();return;}
@@ -411,6 +414,7 @@ export class Venue {
     e.visualTick=system.currentTick;this.save();
     world.sendMessage(MSG.warning);
     const entity=spawnVisual(e,this.state.settings.camera);e.visualId=entity.id;this.save();
+    recordVenueEventStart('meteor',e.id);
   }
   private fall(e:EventRecord):void {
     if(e.contactDestruction&&!e.visualId){this.showFall(e);return;}
@@ -540,6 +544,8 @@ export class Venue {
     const window=clearGroupWindow(e,clearEnd(e,throughTick));if(!window)return;
     const priorPending=e.clearPendingEnd??window.start,target=window.target;
     const staged:{ordinal:number;entry:GroupClearEntry;rebase:boolean;write:boolean;wasPending:boolean}[]=[];
+    const changedNaturally=(before:BlockValue,current:BlockValue)=>naturalLeafChange(before,current)||naturalVineChange(before,current)||
+      naturalSoilChange(before,current)||naturalBambooChange(before,current)||e.aquaticPlants&&naturalAquaticChange(before,current);
     let blockedSupport=false;
     const conflictReason=this.port.withReadCache(()=>{
     for(let ordinal=window.start;ordinal<window.end;ordinal++){
@@ -549,11 +555,12 @@ export class Venue {
       const index=plan.indices[ordinal]!,cell=e.cells[index]!,current=this.port.read(e.dimension,cell.p);
       const already=matchesClear(current,target),wasPending=ordinal<priorPending;
       const original=matchesClear(current,cell.before);
-      const natural=naturalLeafChange(cell.before,current)||naturalVineChange(cell.before,current)||naturalSoilChange(cell.before,current)||e.aquaticPlants&&naturalAquaticChange(cell.before,current);
       // Aire/líquido dentro de una intención anterior puede proceder de una
       // llamada parcial: no rebajar before ni perder el dato de restauración.
       const rebase=!original&&!(wasPending&&already);
-      if(rebase&&!already&&!natural){
+      if(rebase&&!already&&!changedNaturally(cell.before,current)){
+        if(this.state.settings.diagnostics&&cell.before.type===current.type)
+          console.warn(`[Venue diagnóstico] ${e.id}: ${keyOf(cell.p)} ${current.type}; estados ${JSON.stringify(cell.before.states)} -> ${JSON.stringify(current.states)}`);
         return `Celda modificada antes del despeje agrupado: ${keyOf(cell.p)} (${cell.before.type} -> ${current.type})`;
       }
       if(!already){
@@ -600,7 +607,7 @@ export class Venue {
         if(prefix)e.clearCursor=step.ordinal+1;
       }else{
         prefix=false;
-        if(!matchesClear(current,cell.before)&&!naturalLeafChange(cell.before,current)&&!naturalVineChange(cell.before,current)&&!naturalSoilChange(cell.before,current)||e.aquaticPlants&&naturalAquaticChange(cell.before,current))failure??=Error(`Resultado ajeno tras despeje agrupado: ${keyOf(cell.p)} (${current.type})`);
+        if(!matchesClear(current,cell.before)&&!changedNaturally(cell.before,current))failure??=Error(`Resultado ajeno tras despeje agrupado: ${keyOf(cell.p)} (${current.type})`);
       }
     }
     // Nunca reducir la ventana parcial a su cantidad de resultados: puede haber

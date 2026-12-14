@@ -59,12 +59,32 @@ test('Ciempiés: parejas de patas y pinzas con nombres seguros y los seis movimi
  assert.ok(bones.get('pinza_der').cubes.length>0&&bones.get('pinza_izq').cubes.length>0);
  const past=json('../models_src/colosos/astral_centipede/revision_04/astral_centipede.animation.json').animations;
  const clips=json(sub+'animations/astral_centipede.animation.json').animations;
- assert.deepEqual(Object.keys(clips).filter(name=>!name.endsWith('.latigazo')&&!name.endsWith('.emboscada')).sort(),Object.keys(past).sort());
+ assert.deepEqual(Object.keys(clips).filter(name=>!name.endsWith('.latigazo')&&!name.endsWith('.emboscada')&&!/[.]duel_(rage|special)$/.test(name)).sort(),Object.keys(past).sort());
+ const source=json('../models_src/colosos/astral_centipede/revision_05/ciempies_astral.bbmodel');
+ let rescued=0;
  for(const name of Object.keys(past)){
    const clip=clips[name];
    assert.equal(clip.animation_length,past[name].animation_length);
    const remap=n=>n.replace(/^(pata_\d+|pinza)_(-?1)(?=_|$)/,(_,p,s)=>p+(s==='-1'?'_der':'_izq'));
-   assert.deepEqual(clip.bones,Object.fromEntries(Object.entries(past[name].bones).map(([n,track])=>[remap(n),track])));
+   const prior=Object.fromEntries(Object.entries(past[name].bones).map(([n,track])=>[remap(n),track]));
+   const anim=source.animations.find(c=>c.name===name);
+   for(const bone of Object.values(anim.animators)){
+     for(const key of bone.keyframes){
+       const time=Number.isInteger(key.time)?key.time.toFixed(1):String(key.time);
+       const vector=prior[bone.name]?.[key.channel]?.[time];
+       if(!Array.isArray(vector)||!/^[-]?[1-9]e[+]05$/.test(String(vector[0])))continue;
+       vector[0]=-Number(key.data_points[0].x);
+       assert.ok(Math.abs(vector[0])<.0001);
+       rescued++;
+     }
+   }
+   assert.deepEqual(clip.bones,prior);
+ }
+ assert.equal(rescued,49);
+ for(const clip of Object.values(clips))for(const bone of Object.values(clip.bones)){
+   for(const track of Object.values(bone))for(const values of Object.values(track)){
+     if(Array.isArray(values))for(const value of values)assert.ok(Math.abs(Number(value))<512);
+   }
  }
 });
 test('Colosos: guarda umbrales aún no pagados y el cierre sin repetir lotes tras una migración',()=>{
@@ -129,7 +149,7 @@ test('Colosos: cada capa de terreno mueve los apoyos una sola vez y se enlaza co
     const bp=json('behavior_packs/entities/'+kind+'.json')['minecraft:entity'].description;
     const rp=json('resource_packs/entity/'+kind+'.entity.json')['minecraft:client_entity'].description;
     const clip=json('resource_packs/animations/'+kind+'_terrain.animation.json').animations[rp.animations.terrain];
-    assert.deepEqual(rp.scripts.animate,['motion','terrain']);
+    assert.deepEqual(rp.scripts.animate,[{motion:'v.reveal_active == 0'},{terrain:'v.reveal_active == 0'},'wv_reveal']);
     for(const s of ['rear','front'])assert.equal(bp.properties['warland_venue:grade_'+s].client_sync,true);
     const rig=contactRig[kind];
     assert.ok(Object.keys(bp.properties).length<=32);
@@ -310,7 +330,7 @@ test('Ataques de colosos: la pose sincronizada reproduce las curvas aprobadas de
      const exported=compiled[rp.animations[pose]];
      assert.deepEqual(states[pose].animations,[pose]);
      for(const [other,state] of Object.entries(states)){
-       if(other!==pose)assert.ok(state.transitions.some(tr=>tr[pose]==="q.property('warland_venue:pose') == "+index));
+       if(other!==pose&&!other.startsWith("duel_"))assert.ok(state.transitions.some(tr=>tr[pose]==="q.property('warland_venue:pose') == "+index));
      }
      assert.equal(exported.animation_length,bb.length);
      assert.equal(exported.sound_effects['0.0'].effect,original);

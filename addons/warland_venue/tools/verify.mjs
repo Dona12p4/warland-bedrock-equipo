@@ -108,14 +108,15 @@ for(const [name,revision,model] of [['coastal_crab','03','crustaceo'],['molt_hoo
  assert.equal(g.bones.reduce((sum,bone)=>sum+(bone.cubes?.length??0),0),bb.elements.length);
  assert.deepEqual(fs.readFileSync(path.join(root,'resource_packs',desc.textures.default+'.png')),Buffer.from(bb.textures[0].source.split(',')[1],'base64'));
 }
-const coastClips=read('resource_packs/animations/coastal_crab.animation.json').animations;
+const coastClips={...read('resource_packs/animations/coastal_crab.animation.json').animations,
+ ...read('resource_packs/animations/coastal_crab_frenzy.animation.json').animations};
 const coastDesc=read('resource_packs/entity/coastal_crab.entity.json')['minecraft:client_entity'].description;
 const coastStates=read('resource_packs/animation_controllers/coastal_crab.json').animation_controllers[coastDesc.animations.motion].states;
-assert.equal(Object.keys(coastStates).length,10);
+assert.equal(Object.keys(coastStates).length,15);
 for(const [pose,state] of Object.entries(coastStates)){
  assert.ok(coastClips[coastDesc.animations[pose]]);
- assert.deepEqual(state.animations,[pose]);
- assert.equal(state.transitions.length,9);
+ assert.deepEqual(state.animations,pose==='duel_tension'?['reposo',pose]:[pose]);
+ assert.equal(state.transitions.length,14);
 }
 const client=read('resource_packs/entity/falling_meteor.entity.json')['minecraft:client_entity'].description;
 const geo=read('resource_packs/models/entity/meteorito_astral.geo.json')['minecraft:geometry'][0];

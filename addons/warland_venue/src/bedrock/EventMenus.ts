@@ -34,7 +34,7 @@ async function editSchedule(p:Player,selection:number){
  else if(selection===1)form.title('Programación · Herrero').toggle('Visitas del herrero (respaldo manual si OFF)',{defaultValue:s.visits}).toggle('Aparición automática',{defaultValue:s.smithAuto}).dropdown('Disparador',['Intervalo de horas','Cantidad de meteoritos completados'],{defaultValueIndex:s.smithMode==='hours'?0:1}).textField('Intervalo de horas (1–720)','48',{defaultValue:String(s.smithHours)}).textField('Meteoritos por visita (1–20)','3',{defaultValue:String(s.smithMeteors)}).textField('Estancia (30–45 minutos)','35',{defaultValue:String(s.smithMinutes)});
  else if(selection===2)form.title('Programación · Colosos').toggle('Aparición automática',{defaultValue:s.colossiAuto})
    .textField('Intervalo (1–720 horas)','24',{defaultValue:String(s.colossiHours)})
-   .dropdown('Criatura (Geoda en sabana, Ciempiés en desierto, Crustáceo en costa, Búho en cumbres)',species.map(k=>speciesLabels[k]),{defaultValueIndex:species.indexOf(s.colossiSpecies)});
+   .dropdown('Criatura · hábitat a 256 bloques o más de todos',species.map(k=>speciesLabels[k]),{defaultValueIndex:species.indexOf(s.colossiSpecies)});
  else form.title('Programación · Grietas del Vacío').toggle('Aparición automática',{defaultValue:s.riftAuto})
    .textField('Intervalo entre intentos (1–720 horas)','24',{defaultValue:String(s.riftHours)})
    .toggle('Ensayar el próximo intento en 1 minuto',{defaultValue:false});

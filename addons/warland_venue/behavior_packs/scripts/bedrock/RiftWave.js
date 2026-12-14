@@ -1,9 +1,10 @@
+import { actionBar } from './ActionBar.js';
 import { balanceHeraldHit, followHerald, stopHeraldDuel } from './HeraldDuel.js';
 import { startHeraldEntrance, stopHeraldEntrance } from './HeraldEntrance.js';
 import { HERALD_ENTRANCE } from '../config/HeraldEntrance.js';
 import { world } from '@minecraft/server';
 import { RIFT_HERALD_GATE_Z } from '../config/RiftFootprint.js';
-import { offset, VOID_RIFT_CONFIG } from '../core/RiftLayout.js';
+import { offset, withinRepairRadius, VOID_RIFT_CONFIG } from '../core/RiftLayout.js';
 const tuning = VOID_RIFT_CONFIG.waves;
 export const RIFT_WAVE = {
     core: 'warland_venue:ancient_crystal',
@@ -112,7 +113,7 @@ export function clearRiftWave(d, center, id, keepCore = false) {
 function tell(audience, text) {
     for (const player of audience)
         if (player.isValid)
-            player.onScreenDisplay.setActionBar(text);
+            actionBar(player, 'defense', text);
 }
 const enemyNames = {
     [RIFT_WAVE.stalker]: 'Acechador umbrío', [RIFT_WAVE.archer]: 'Tirador umbrío',
@@ -201,7 +202,7 @@ function repairCore(s, health, at, players) {
         return '';
     }
     const near = players.filter(p => p.isValid && p.isSneaking &&
-        Math.hypot(p.location.x - at.x, p.location.y - at.y, p.location.z - at.z) <= config.radius);
+        withinRepairRadius(p.location, at));
     if (!near.length) {
         delete s.channel;
         return '';

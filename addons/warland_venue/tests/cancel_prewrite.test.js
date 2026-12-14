@@ -209,6 +209,7 @@ test('Venue contacto: el gate de frame cero queda despejado y confirmado antes d
    trace.push('spawn');const saved=readFormationJournal().event;
    assert.equal(saved.cursor,1);assert.equal(saved.pendingEnd,1);assert.equal(saved.cells[0].touched,true);
    assert.equal(saved.visualId,undefined,'El ID se guarda después de crear la entidad');
+   assert.equal(world.store.has('warland_venue:recent_events'),false);
    assert.equal(world.blocks.get(JSON.stringify(position)).type,'minecraft:air');assert.equal(e.sceneElapsed,0);
   };
   e.deadline=Date.now()+1;const beforeFall=Date.now();
@@ -216,10 +217,13 @@ test('Venue contacto: el gate de frame cero queda despejado y confirmado antes d
   assert.ok(e.deadline>=beforeFall+LIMITS.maxPreparationMs,'La caída recibe presupuesto nuevo aunque el sondeo agotara el anterior');
   assert.equal(e.phase,'falling');assert.equal(e.visualId,undefined);assert.equal(v.port.writes,0);
   assert.equal(world.presentation.spawns??0,0);assert.equal(world.impactCalls??0,0);
+  assert.equal(world.store.has('warland_venue:recent_events'),false);
   system.currentTick=41;v.port.budget.reset();v.fall(e);
   assert.deepEqual(trace,['write','spawn']);assert.equal(world.presentation.spawns,1);
   assert.equal(e.sceneElapsed,0);assert.equal(e.visualTick,41);assert.equal(e.hadImpact,false);
   assert.equal(readFormationJournal().event.visualId,'actor-de-prueba');assert.equal(world.impactCalls??0,0);
+  const [start]=JSON.parse(world.store.get('warland_venue:recent_events')).starts;
+  assert.deepEqual({kind:start.kind,token:start.token},{kind:'meteor',token:e.id});
  }finally{console.warn=warn;reset();}
 });
 
@@ -377,6 +381,31 @@ test('Grupo: cambio ajeno dentro de ventana parcial impide nueva llamada y no so
   v.advanceClear(e,99);const chest={type:'minecraft:chest',states:{},protected:true};world.blocks.set(JSON.stringify(cells[2].p),chest);
   world.onFill=undefined;system.currentTick++;v.port.budget.reset(LIMITS.groupedOperationsPerTick);v.advanceClear(e,99);
   assert.equal(e.phase,'conflict');assert.equal(v.port.fills.length,1);assert.equal(world.blocks.get(JSON.stringify(cells[2].p)),chest);assert.ok(e.cells.every(c=>c.before.type==='minecraft:stone'));
+ }finally{console.warn=warn;reset();}
+});
+test('Grupo: bambú con hojas nuevas persiste la permutación observada y recupera solo esa tras un corte',()=>{
+ const warn=console.warn;console.warn=()=>{};
+ try{
+  const {v,e,cells}=groupedFixture(2),planted=cells[0];
+  const before={type:'minecraft:bamboo',states:{age_bit:false,bamboo_leaf_size:'no_leaves',bamboo_stalk_thickness:'thin'},preserve:true,terrainSafety:'ordinary'};
+  const grown={...before,states:{...before.states,age_bit:true,bamboo_leaf_size:'small_leaves'}};
+  planted.before=before;v.save();
+  const key=JSON.stringify(planted.p);world.blocks.set(key,grown);
+  let guarded=false;
+  world.onGuard=(_e,pos)=>{if(JSON.stringify(pos)===key)guarded=true;};
+  world.onFill=(_e,entries,target)=>{
+   assert.equal(guarded,true);
+   const saved=readFormationJournal().event;
+   assert.equal(saved.clearPendingEnd,2);assert.deepEqual(saved.cells[0].before,grown);
+   assert.deepEqual(entries[0].before,grown);
+   world.blocks.set(key,target);throw Error('corte parcial de bambú');
+  };
+  assert.throws(()=>v.advanceClear(e,99),/corte parcial de bambú/);
+  const recovered=new Venue();assert.equal(recovered.state.event.phase,'rollback');
+  assert.deepEqual(recovered.state.event.cells[0].before,grown);
+  world.allowCleanup=true;world.onFill=undefined;
+  for(let i=0;i<5&&recovered.state.event;i++){recovered.port.budget.reset();recovered.cleanup(recovered.state.event);}
+  assert.equal(recovered.state.event,undefined);assert.deepEqual(world.blocks.get(key),grown);
  }finally{console.warn=warn;reset();}
 });
 test('Grupo: guardia rechazada no publica intención; apoyo bloqueado conserva su celda y permiso de cámara',()=>{

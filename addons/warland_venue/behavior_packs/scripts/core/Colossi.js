@@ -1,3 +1,4 @@
+import { atRetirementHealth } from './ColossusHealth.js';
 import { COAST } from './CoastalCrab.js';
 import { COLOSSI as C } from '../config/Colossi.js';
 export const smallFlora = new Set(['short_grass', 'tallgrass', 'fern', 'dandelion', 'poppy', 'deadbush', 'dead_bush', 'azure_bluet', 'oxeye_daisy', 'blue_orchid'].map(id => 'minecraft:' + id));
@@ -21,7 +22,7 @@ export function rewardPlan(random) {
     return amounts;
 }
 export function damageStage(hp, max) {
-    return hp <= 1 ? 10 : Math.max(0, Math.min(9, Math.floor(10 * (max - hp) / max)));
+    return atRetirementHealth(hp) ? 10 : Math.max(0, Math.min(9, Math.floor(10 * (max - hp) / max)));
 }
 export function inColossusAura(t, p, dimension) {
     return !!t && t.phase === 'walk' && dimension === 'minecraft:overworld' && Math.hypot(p.x - t.position.x, p.y - t.position.y, p.z - t.position.z) <= C.pvpRadiusBlocks;
@@ -32,10 +33,20 @@ const rock = (c) => c && point(c.p) && (c.before === undefined || smallFlora.has
         Object.values(c.states).every(v => typeof v === 'string' || typeof v === 'boolean' || Number.isFinite(v)))) && ['minecraft:stone', 'minecraft:andesite', 'minecraft:tuff'].includes(c.type);
 export function validateColossi(value) {
     const r = value, t = r?.trip;
-    if (r?.schema !== 1 || r.formation && (!Array.isArray(r.formation) || r.formation.length > 180 || !r.formation.every(rock)))
+    if (r?.schema !== 1 || (r.disableFrenzy !== undefined && typeof r.disableFrenzy !== 'boolean') || r.formation && (!Array.isArray(r.formation) || r.formation.length > 180 || !r.formation.every(rock)))
         throw Error('Registro de formación incompatible.');
     const coast = t?.kind === 'coastal_crab', single = coast || t?.kind === 'gorilla', lots = single ? 1 : 10;
     if (t && (!Object.hasOwn(creatures, t.kind) || !t.token || typeof t.entityId !== 'string' || !point(t.origin) || !point(t.position) || (t.rockCenter !== undefined && !point(t.rockCenter)) ||
+        (t.duel !== undefined && (t.duel !== true || typeof t.quick !== 'boolean' || !t.quick && !t.frenzy)) ||
+        (t.frenzy !== undefined && (!t.duel || t.frenzy !== true)) ||
+        (t.wear !== undefined && (!t.frenzy || t.wear !== 1 && t.wear !== 2)) ||
+        (t.exceptional !== undefined && (t.exceptional !== true || !t.frenzy || t.kind !== 'geode_colossus')) ||
+        (t.completedMs !== undefined && (t.quick || !Number.isSafeInteger(t.completedMs) || t.completedMs <= 0 || t.completedMs >= t.due - t.start)) ||
+        (t.frenzyBroken !== undefined && (t.frenzyBroken !== true || t.frenzyStage === undefined)) ||
+        (t.frenzyCycles !== undefined && (!t.frenzy || !Number.isSafeInteger(t.frenzyCycles) || t.frenzyCycles < 0 ||
+            (t.frenzyCycles > 0) !== (t.frenzyStage !== undefined))) ||
+        (t.frenzyReadyAt !== undefined && (!t.frenzyCycles || !Number.isSafeInteger(t.frenzyReadyAt) || t.frenzyReadyAt < 0)) ||
+        (t.frenzyStage !== undefined && (!t.frenzy || !Number.isInteger(t.frenzyStage) || t.frenzyStage < (t.frenzyCycles ? 0 : 5) || t.frenzyStage > 9)) ||
         (t.coastLanding !== undefined && (t.kind !== 'coastal_crab' || !point(t.coastLanding))) ||
         (t.coastAnchor !== undefined && (!coast || !point(t.coastAnchor))) ||
         (t.coastStone !== undefined && (!coast || !point(t.coastStone) || ![t.coastStone.x, t.coastStone.y, t.coastStone.z].every(Number.isInteger))) ||

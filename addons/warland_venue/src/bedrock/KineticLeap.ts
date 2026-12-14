@@ -59,14 +59,16 @@ export function registerKineticLeap(){
   });
   system.runInterval(()=>{
     const tick=system.currentTick;
-    for(const p of world.getAllPlayers()){
+    for(const p of world.getAllPlayers())try{
+      if(!p.isValid)continue;
       if(tick%20===0)updateWornTestBoots(p);
-      const id=p.id,y=p.location.y,dimension=p.dimension.id,lease=armed.get(id);
+      const id=p.id,lease=armed.get(id),flight=flights.get(id);
+      if(!lease&&!flight&&(!p.isSprinting||p.isSneaking||!p.isOnGround))continue;
       if(p.isFlying||p.isGliding||p.isClimbing||p.isInWater||p.getComponent('minecraft:riding')||
          p.getGameMode()===GameMode.Spectator){
         if(lease)release(p,lease);forget(id);continue;
       }
-      const flight=flights.get(id);
+      const y=p.location.y,dimension=p.dimension.id;
       if(flight){
         if(dimension!==flight.dimension||Math.abs(y-flight.last)>4||flight.touched!==undefined&&tick>flight.touched){
           flights.delete(id);
@@ -110,7 +112,7 @@ export function registerKineticLeap(){
         if(p.addEffect(KINETIC.effect,KINETIC.effectTicks,{amplifier:amp,showParticles:false}))
           armed.set(id,{dimension,floor:y,level,expiresTick:tick+KINETIC.effectTicks});
       }finally{writing.delete(id);}
-    }
+    }catch{/* La actualización de un jugador no detiene las demás; el efecto vence solo. */}
   },1);
 }
 

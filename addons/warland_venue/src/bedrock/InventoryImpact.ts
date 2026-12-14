@@ -184,8 +184,8 @@ export function withImpactInventory(player:Player,effect:()=>boolean):Outcome {
   }finally{active.delete(player.id);}
 }
 
-export function tickImpactInventory():void {
-  for(const player of world.getAllPlayers()){
+export function tickImpactInventory(players:ReadonlyArray<Player>=world.getAllPlayers()):void {
+  for(const player of players){
     if(active.has(player.id))continue;
     try{
       const j=journal(player),ledger=read(player,j);
@@ -193,4 +193,8 @@ export function tickImpactInventory():void {
       restore(player,j,ledger);warnings.delete(player.id);
     }catch(error){warn(player,reason(error));}
   }
+}
+
+export function hasPendingImpact(p:Player):boolean{
+  try{return (read(p,journal(p))?.stage??'idle')!=='idle';}catch{return true;}
 }

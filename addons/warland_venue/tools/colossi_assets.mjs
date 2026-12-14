@@ -1,3 +1,5 @@
+import {repairCentipedeTracks} from './centipede_tracks.mjs';
+import {compactConstantTracks} from './constant_tracks.mjs';
 import fs from 'node:fs';
 import {addAttackClips, writeAttackParticles} from './colossus_attack_assets.mjs';
 import path from 'node:path';
@@ -26,6 +28,7 @@ export function buildColossi(write){
   const id='warland_meteor:'+c.type,src=path.join(root,'../models_src/colosos',c.type,'revision_'+c.rev);
   const bb=read(path.join(src,c.stem+'.bbmodel')),geo=read(path.join(src,c.type+'.geo.json'));
   const g=geo['minecraft:geometry'][0],animations=read(path.join(src,c.type+'.animation.json'));
+  if(c.type==='astral_centipede')repairCentipedeTracks(bb,animations.animations);
   assert.equal(g.bones.reduce((n,b)=>n+(b.cubes?.length??0),0),bb.elements.length);
   assert.equal(g.bones.length,bb.groups.length);
   assert.deepEqual(Object.keys(animations.animations).sort(),bb.animations.map(a=>a.name).sort());
@@ -73,6 +76,7 @@ export function buildColossi(write){
    soundMap[pose]='warland_venue.'+n;animations.animations[prefix+pose].sound_effects=Object.fromEntries(cues.map(t=>[t.toFixed(3),{effect:pose}]));
   }
   addAttackClips(root,write,c.type,g,animations.animations,sounds,soundMap);
+  if(c.type==='geode_colossus')compactConstantTracks(animations.animations);
   write('resource_packs/animations/'+c.type+'.animation.json',animations);
   // One 100 ms server step spans several render frames. A 50 ms half-life
   // filters both the root and relative feet equally, preserving their sum.
