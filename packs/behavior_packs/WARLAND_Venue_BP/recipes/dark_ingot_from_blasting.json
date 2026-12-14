@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "warland_meteor:dark_ingot_from_blasting"
+    },
+    "tags": [
+      "blast_furnace"
+    ],
+    "input": "warland_meteor:raw_dark_ingot",
+    "output": "warland_meteor:dark_ingot"
+  }
+}

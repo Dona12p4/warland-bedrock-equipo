@@ -32,7 +32,8 @@ export function registerSelectedCreeperEffects(teams,ready){
   const s=e.source;if(!s||!selected.has(s.typeId))return;
   try{
    const p={...s.location};
-   if(!allowed(e.dimension,p,12)||e.getImpactedBlocks().some(b=>!allowed(e.dimension,b.location))){e.cancel=true;return;}
+   if(!ready()||inSanctuary(e.dimension.id,p,12)){e.cancel=true;return;}
+   if(!allowed(e.dimension,p,12)||e.getImpactedBlocks().some(b=>!allowed(e.dimension,b.location))){e.setImpactedBlocks([]);return;}
    if(s.typeId===SCULK&&!e.cancel)pending.set(s.id,{dimension:e.dimension,location:p});
   }catch{e.cancel=true;}
  });
@@ -59,10 +60,10 @@ export function registerSelectedCreeperEffects(teams,ready){
   }catch{}
  });
  world.afterEvents.entityHurt.subscribe(event=>{
-  applyUmbralCreeperFeedback(event,allowed);
+  applyUmbralCreeperFeedback(event,(d,p)=>ready()&&!inSanctuary(d.id,p));
   const {hurtEntity,damage,damageSource}=event;
   if(damage<=0||damageSource.damagingEntity?.typeId!==MUMMY)return;
-  try{if(allowed(hurtEntity.dimension,hurtEntity.location))hurtEntity.addEffect('hunger',300,{amplifier:0});}catch{}
+  try{if(ready()&&!inSanctuary(hurtEntity.dimension.id,hurtEntity.location))hurtEntity.addEffect('hunger',300,{amplifier:0});}catch{}
  });
  // Cancelled explosions have no after-event; keep the snapshot bounded by events.
  world.afterEvents.entityRemove.subscribe(({removedEntityId})=>pending.delete(removedEntityId));

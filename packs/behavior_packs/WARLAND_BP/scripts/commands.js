@@ -1,5 +1,6 @@
+import { operator } from './operators.js';
 import { world, system, Player, GameMode, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from "@minecraft/server";
-import { CONFIG, ADMIN_NAMES, teamFor, chunkAt, sameChunk, leaveTeam, releaseClaim, acceptInvite } from "./core.js";
+import { CONFIG, teamFor, plotZones, sameChunk, leaveTeam, releaseZone, acceptInvite } from "./core.js";
 import { registerAction, performAction } from './actions.js';
 import { validateTeamName, teamNameKey } from './team-style.js';
 import { createTerritorySelector } from './territory-selector.js';
@@ -34,7 +35,7 @@ export function registerCommands(ctx) {
             message(p, `${r.coins} Warcoins · ${Math.floor(r.playMs / 60000)} min · Próxima moneda: ${Math.ceil((CONFIG.coinsEveryMs - r.playMs % CONFIG.coinsEveryMs) / 60000)} min.\nMuertes: ${r.deaths} · Bajas: ${r.kills} · Mobs: ${r.mobs}\nBloques survival: ${r.broken} rotos / ${r.placed} colocados.`);
         });
         register("modo", "Administradores: creativo o survival", (p, mode) => {
-            if (!ADMIN_NAMES.includes(p.name.toLowerCase()))
+            if (!operator(p))
                 throw new Error("Solo administradores autorizados.");
             if (mode !== "creativo" && mode !== "survival")
                 throw new Error("Usa /warland:modo creativo|survival.");
@@ -65,7 +66,7 @@ export function registerCommands(ctx) {
                 throw new Error("Ese jugador ya tiene equipo.");
             t.invites[r.id] = Date.now() + 10 * 60000;
             persistTeam(t);
-            message(target, `${p.name} te invita a ${t.name}§r (10 min). Acepta en Administración > Equipos.`);
+            message(target, `${p.name} te invita a ${t.name}§r (10 min). Acepta en Bitácora > Equipos.`, 'important');
             message(p, "Invitación enviada.");
         }, "jugador");
         register("aceptar", "Aceptar invitación", (p, name) => {
@@ -77,20 +78,20 @@ export function registerCommands(ctx) {
             audit("team_join", p.name, t.name);
             message(p, `Te uniste a ${t.name}§r. Acceso a sus terrenos activo.`);
         }, "equipo");
-        register("salir", "Salir sin dejar terrenos sin cupo", p => {
+        register("salir", "Salir del equipo y liberar tu parcela", (p, expected) => {
             const t = ownTeam(p);
-            leaveTeam(t, recordFor(p).id);
-            persistTeam(t);
-            if (!t.members.length)
-                teams.splice(teams.indexOf(t), 1);
-            audit("team_leave", p.name, t.name);
-            message(p, "Saliste del equipo.");
+            if (expected !== undefined && expected !== t.id) throw Error('Tu equipo cambió. Abre la Bitácora otra vez.');
+            const released = leaveTeam(t, recordFor(p).id, persistTeam);
+            if (!t.members.length) teams.splice(teams.indexOf(t), 1);
+            selector.clear(p);
+            audit("team_leave", p.name, JSON.stringify({team:t.id, name:t.name, released}));
+            message(p, released.length ? "Saliste del equipo. Tu parcela quedó libre. Las construcciones se conservan." : "Saliste del equipo.");
         });
         register('disolver', 'Disolver tu equipo; admins pueden elegir cualquiera', (p, name) => {
             const t = teams.find(t => t.id === name || teamNameKey(t.name) === teamNameKey(name ?? ''));
             if (!t)
                 throw Error('Equipo inexistente.');
-            if (t.owner !== recordFor(p).id && !ADMIN_NAMES.includes(p.name.toLowerCase()))
+            if (t.owner !== recordFor(p).id && !operator(p))
                 throw Error('Solo el líder o un administrador puede disolverlo.');
             const detail = JSON.stringify({ id: t.id, name: t.name, members: [...t.members], claims: [...t.claims] });
             const members = new Set(t.members);
@@ -106,7 +107,10 @@ export function registerCommands(ctx) {
         }, 'equipo');
         register("equipo", "Ver miembros y parcelas", p => {
             const t = ownTeam(p);
-            message(p, `${t.name}: ${t.members.map(id => records.get(id)?.name ?? id).join(", ")}\nParcelas: ${t.claims.length}/${t.members.length * CONFIG.chunksPerMember} (${t.claims.length * 256} bloques²).\n${t.claims.map(c => `${c.dimension.replace("minecraft:", "")}: X ${c.x * 16} a ${c.x * 16 + 15}, Z ${c.z * 16} a ${c.z * 16 + 15}`).join("\n") || "Sin parcelas."}`);
+            const zones=plotZones(t);
+            const members=t.members.map(id=>records.get(id)?.name??id).join(', ');
+            const area=zones.map(([c,...rest],i)=>'Zona '+(i+1)+' · X '+c.x*16+' Z '+c.z*16).join('\n');
+            message(p,t.name+'§r · '+members+'\n'+(area||'Sin zonas.'));
         });
         register('reclamar', 'Aportar tu superficie al equipo, unida o separada', p => selector.begin(p));
         register('verparcela', 'Mostrar el contorno de un terreno del equipo', p => selector.view(p));
@@ -115,17 +119,20 @@ export function registerCommands(ctx) {
             if (teams.some(other => other.id !== t.id && teamNameKey(other.name) === teamNameKey(next)))
                 throw Error('Ese nombre ya existe.');
             const previous = t.name;
+            const oldColor=t.color;
             t.name = next;
             delete t.color;
-            persistTeam(t);
+            try { persistTeam(t); } catch(e) {
+                t.name=previous;
+                if(oldColor!==undefined)t.color=oldColor;
+                throw e;
+            }
             audit('team_rename', p.name, JSON.stringify({ team: t.id, previous, name: next }));
             message(p, `Equipo: ${next}§r.`);
         }, 'nombre');
-        register("liberar", "Libera aquí una parcela tuya o del equipo si eres líder", p => {
-            const t = ownTeam(p), c = releaseClaim(t, recordFor(p).id, chunkAt(p.dimension.id, p.location.x, p.location.z));
-            persistTeam(t);
-            audit("unclaim", p.name, JSON.stringify({ team: t.id, ...c }));
-            message(p, "Parcela liberada: sin protección. Las construcciones se conservan.");
+        register("liberar", "Selecciona una zona completa en Mis zonas", p => {
+            // No unconfirmed command can turn the old one-cell action into a bulk release.
+            message(p,'Bitácora → Parcelas → Mis zonas. Pulsa Eliminar junto a la zona y confirma.');
         });
         register('liberarparcela', 'Libera la parcela elegida en el menú', (p, arg) => {
             const t = ownTeam(p);
@@ -134,24 +141,25 @@ export function registerCommands(ctx) {
                 selected = JSON.parse(arg ?? '');
             }
             catch {
-                throw Error('Selecciona una parcela en Equipos y terrenos.');
+                throw Error('Elige una zona en Mis zonas.');
             }
             if (selected.team !== t.id || !Number.isInteger(selected.x) || !Number.isInteger(selected.z) || typeof selected.dimension !== 'string')
                 throw Error('La selección ya no es válida; abre el menú otra vez.');
             const current = t.claims.find(c => sameChunk(c, selected));
             if (!current || current.contributor !== selected.contributor)
                 throw Error('Esta parcela cambió mientras el menú estaba abierto. Vuelve a seleccionarla.');
-            const c = releaseClaim(t, recordFor(p).id, current);
-            persistTeam(t);
-            audit('unclaim', p.name, JSON.stringify({ team: t.id, ...c }));
-            message(p, 'Parcela liberada: sin protección. Las construcciones se conservan.');
+            if(typeof selected.zone !== 'string')throw Error('Confirma la zona en Mis zonas.');
+            const cells=releaseZone(t,recordFor(p).id,current,selected.zone,persistTeam);
+            selector.clear(p);
+            audit('unclaim',p.name,JSON.stringify({team:t.id,cells}));
+            message(p,'Zona liberada. Se conservan las construcciones.');
         }, 'seleccion');
         registry.registerCommand({ name: "warland:exportar", description: "Guardar estadísticas para Excel", permissionLevel: CommandPermissionLevel.Owner, cheatsRequired: false }, () => {
             system.run(() => { if (ctx.ready())
                 ctx.exportData(); });
             return { status: CustomCommandStatus.Success };
         });
-        registerAction('exportar', p => { if (!ADMIN_NAMES.includes(p.name.toLowerCase()))
+        registerAction('exportar', p => { if (!operator(p))
             throw Error('Solo administradores.'); if (ctx.ready())
             ctx.exportData(); });
     });

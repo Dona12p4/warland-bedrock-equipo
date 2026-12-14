@@ -1,0 +1,88 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:coastal_crab",
+      "geometry": {
+        "default": "geometry.warland_venue.coastal_crab"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/coastal_crab"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "animations": {
+        "reposo": "animation.warland_venue.crustaceo_costero.reposo",
+        "marcha": "animation.warland_venue.crustaceo_costero.marcha",
+        "roquedo": "animation.warland_venue.crustaceo_costero.roquedo",
+        "nado": "animation.warland_venue.crustaceo_costero.nado",
+        "garfio": "animation.warland_venue.crustaceo_costero.garfio",
+        "barrido": "animation.warland_venue.crustaceo_costero.barrido",
+        "desembarco": "animation.warland_venue.crustaceo_costero.desembarco",
+        "muda": "animation.warland_venue.crustaceo_costero.muda",
+        "carga_de_costado": "animation.warland_venue.crustaceo_costero.carga_de_costado",
+        "chorro_de_salmuera": "animation.warland_venue.crustaceo_costero.chorro_de_salmuera",
+        "motion": "controller.animation.warland_venue.coastal_crab",
+        "terrain": "animation.warland_venue.crustaceo_costero.suelo"
+      },
+      "scripts": {
+        "initialize": [
+          "v.coast_ax = 0.0;",
+          "v.coast_ay = 0.0;",
+          "v.coast_az = 0.0;",
+          "v.coast_pitch = 0.0;",
+          "v.coast_yaw = 0.0;",
+          "v.coast_cable_pitch = 0.0;",
+          "v.coast_cable_yaw = 0.0;",
+          "v.coast_cable = 0.0;",
+          "v.coast_last_tick = -1.0;",
+          "v.coast_clock = 0.0;",
+          "v.ground_pitch = 0.0;",
+          "v.ground_roll = 0.0;",
+          "v.foot_0 = 0;",
+          "v.foot_1 = 0;",
+          "v.foot_2 = 0;",
+          "v.foot_3 = 0;",
+          "v.foot_4 = 0;",
+          "v.foot_5 = 0;",
+          "v.foot_6 = 0;",
+          "v.foot_7 = 0;"
+        ],
+        "pre_animation": [
+          "v.coast_retain = math.pow(0.5,q.delta_time / 0.07);",
+          "(q.property('warland_venue:coast_pose') == 6 || q.property('warland_venue:coast_pose') == 4) ? { t.tick = q.property('warland_venue:coast_entrance_tick'); t.start = t.tick * 0.05; t.end = q.property('warland_venue:coast_pose') == 4 ? 2.9 : 5.6; v.coast_clock = t.tick < v.coast_last_tick ? t.start : math.clamp(v.coast_clock + q.delta_time,t.start,math.min(t.end,t.start + 0.10)); v.coast_last_tick = t.tick; t.x = q.property('warland_venue:coast_anchor_x') * 0.25; t.y = q.property('warland_venue:coast_anchor_y') * 0.25; t.z = q.property('warland_venue:coast_anchor_z') * 0.25; t.horizontal = math.sqrt(t.x*t.x + t.z*t.z); t.active = t.horizontal*t.horizontal + t.y*t.y > 0.0; v.coast_pitch = t.active ? -math.atan2(t.y,math.max(0.00001,t.horizontal)) : 0.0; v.coast_yaw = t.horizontal > 0.00001 ? math.atan2(t.x,-t.z) : 0.0; t.cp = math.cos(-v.coast_pitch); t.sp = math.sin(-v.coast_pitch); t.cy = math.cos(-v.coast_yaw); t.sy = math.sin(-v.coast_yaw); t.h = 1.2*t.cp - (-10.9)*t.sp; t.d = 1.2*t.sp + (-10.9)*t.cp; v.coast_ax = t.active ? t.x - ((-0.8)*t.cy + t.d*t.sy) : 0.0; v.coast_ay = t.active ? t.y - t.h : 0.0; v.coast_az = t.active ? t.z - (- (-0.8)*t.sy + t.d*t.cy) : 0.0; t.flat = math.sqrt(v.coast_ax*v.coast_ax + v.coast_az*v.coast_az); v.coast_cable = math.sqrt(t.flat*t.flat + v.coast_ay*v.coast_ay); v.coast_cable_pitch = v.coast_cable > 0.00001 ? -math.atan2(v.coast_ay,math.max(0.00001,t.flat)) : 0.0; v.coast_cable_yaw = t.flat > 0.00001 ? math.atan2(v.coast_ax,-v.coast_az) : 0.0; };",
+          "t.sample = 0.1 * q.property('warland_venue:coast_pitch'); v.ground_pitch = t.sample + v.coast_retain * (v.ground_pitch - t.sample);",
+          "t.sample = 0.1 * q.property('warland_venue:coast_roll'); v.ground_roll = t.sample + v.coast_retain * (v.ground_roll - t.sample);",
+          "t.sample = q.property('warland_venue:leg_0'); v.foot_0 = t.sample + v.coast_retain * (v.foot_0 - t.sample); t.h = -11.95 + v.foot_0; t.r = math.clamp(math.sqrt(380.25 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,19.5) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_0 = -1*(t.a - (15.8255)); v.tibia_0 = -1*(math.atan2(t.h-13*math.sin(t.a),19.5-13*math.cos(t.a))-t.a - (-81.5366));",
+          "t.sample = q.property('warland_venue:leg_1'); v.foot_1 = t.sample + v.coast_retain * (v.foot_1 - t.sample); t.h = -11.95 + v.foot_1; t.r = math.clamp(math.sqrt(510.76000000000005 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,22.6) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_1 = -1*(t.a - (8.74046)); v.tibia_1 = -1*(math.atan2(t.h-13*math.sin(t.a),22.6-13*math.cos(t.a))-t.a - (-63.73975));",
+          "t.sample = q.property('warland_venue:leg_2'); v.foot_2 = t.sample + v.coast_retain * (v.foot_2 - t.sample); t.h = -11.95 + v.foot_2; t.r = math.clamp(math.sqrt(552.25 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,23.5) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_2 = -1*(t.a - (6.01895)); v.tibia_2 = -1*(math.atan2(t.h-13*math.sin(t.a),23.5-13*math.cos(t.a))-t.a - (-57.56667));",
+          "t.sample = q.property('warland_venue:leg_3'); v.foot_3 = t.sample + v.coast_retain * (v.foot_3 - t.sample); t.h = -11.95 + v.foot_3; t.r = math.clamp(math.sqrt(400 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,20) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_3 = -1*(t.a - (14.87648)); v.tibia_3 = -1*(math.atan2(t.h-13*math.sin(t.a),20-13*math.cos(t.a))-t.a - (-78.9386));",
+          "t.sample = q.property('warland_venue:leg_4'); v.foot_4 = t.sample + v.coast_retain * (v.foot_4 - t.sample); t.h = -11.95 + v.foot_4; t.r = math.clamp(math.sqrt(380.25 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,19.5) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_4 = 1*(t.a - (15.8255)); v.tibia_4 = 1*(math.atan2(t.h-13*math.sin(t.a),19.5-13*math.cos(t.a))-t.a - (-81.5366));",
+          "t.sample = q.property('warland_venue:leg_5'); v.foot_5 = t.sample + v.coast_retain * (v.foot_5 - t.sample); t.h = -11.95 + v.foot_5; t.r = math.clamp(math.sqrt(510.76000000000005 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,22.6) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_5 = 1*(t.a - (8.74046)); v.tibia_5 = 1*(math.atan2(t.h-13*math.sin(t.a),22.6-13*math.cos(t.a))-t.a - (-63.73975));",
+          "t.sample = q.property('warland_venue:leg_6'); v.foot_6 = t.sample + v.coast_retain * (v.foot_6 - t.sample); t.h = -11.95 + v.foot_6; t.r = math.clamp(math.sqrt(552.25 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,23.5) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_6 = 1*(t.a - (6.01895)); v.tibia_6 = 1*(math.atan2(t.h-13*math.sin(t.a),23.5-13*math.cos(t.a))-t.a - (-57.56667));",
+          "t.sample = q.property('warland_venue:leg_7'); v.foot_7 = t.sample + v.coast_retain * (v.foot_7 - t.sample); t.h = -11.95 + v.foot_7; t.r = math.clamp(math.sqrt(400 + t.h*t.h),4.05,29.95); t.a = math.atan2(t.h,20) + math.acos(math.clamp((t.r*t.r - 120.0)/(26*t.r),-1,1)); v.coxa_7 = 1*(t.a - (14.87648)); v.tibia_7 = 1*(math.atan2(t.h-13*math.sin(t.a),20-13*math.cos(t.a))-t.a - (-78.9386));"
+        ],
+        "animate": [
+          "motion",
+          "terrain"
+        ]
+      },
+      "sound_effects": {
+        "desembarco": "warland_venue.coastal_desembarco",
+        "reposo": "warland_venue.coastal_reposo",
+        "marcha": "warland_venue.coastal_marcha",
+        "roquedo": "warland_venue.coastal_roquedo",
+        "nado": "warland_venue.coastal_nado",
+        "garfio": "warland_venue.coastal_garfio",
+        "barrido": "warland_venue.coastal_barrido",
+        "muda": "warland_venue.coastal_muda",
+        "carga_de_costado": "warland_venue.coastal_carga_de_costado",
+        "chorro_de_salmuera": "warland_venue.coastal_chorro_de_salmuera"
+      }
+    }
+  }
+}

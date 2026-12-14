@@ -254,7 +254,7 @@ export function createInventoryInsurance(ctx) {
             sync(p);
             if (p.getDynamicProperty('warland:insurance_used')) {
                 p.setDynamicProperty('warland:insurance_used', undefined);
-                ctx.message(p, 'Seguro consumido.');
+                ctx.message(p, 'Seguro consumido.', 'important');
             }
         }
         catch (error) {

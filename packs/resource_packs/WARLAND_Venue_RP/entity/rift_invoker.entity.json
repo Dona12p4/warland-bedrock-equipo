@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:rift_invoker",
+      "min_engine_version": "1.8.0",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/rift_invoker"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.rift_invoker"
+      },
+      "scripts": {
+        "scale": "0.9375",
+        "animate": [
+          "look",
+          "rest",
+          {
+            "walk": "q.ground_speed > 0.05"
+          },
+          "actions"
+        ]
+      },
+      "animations": {
+        "rest": "animation.warland_venue.rift_invoker.rest",
+        "walk": "animation.warland_venue.rift_invoker.walk",
+        "strike": "animation.warland_venue.rift_invoker.strike",
+        "cast": "animation.warland_venue.rift_invoker.cast",
+        "actions": "controller.animation.warland_venue.rift_spell",
+        "look": "animation.common.look_at_target"
+      },
+      "particle_effects": {
+        "spell": "minecraft:evoker_spell"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

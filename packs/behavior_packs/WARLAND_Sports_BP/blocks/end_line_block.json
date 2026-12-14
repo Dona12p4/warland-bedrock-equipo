@@ -1,0 +1,64 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:end_line_block",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "warland:mark": [
+          "ns",
+          "w",
+          "e"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_pitch",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "warland_end_line",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:mark') == 'w'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_end_line_w",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'e'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_end_line_e",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

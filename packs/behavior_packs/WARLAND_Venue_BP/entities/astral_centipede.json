@@ -1,0 +1,403 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_meteor:astral_centipede",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland_venue:contact_0": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_1": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_2": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_3": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_4": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_5": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_6": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_7": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_8": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_9": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_10": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_11": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_12": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_13": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_14": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_15": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_16": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_17": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_18": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_19": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_20": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_21": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_22": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_23": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_24": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_25": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_26": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:contact_27": {
+          "type": "int",
+          "range": [
+            -256,
+            256
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:grade_rear": {
+          "type": "int",
+          "range": [
+            -100,
+            100
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:grade_front": {
+          "type": "int",
+          "range": [
+            -100,
+            100
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:pose": {
+          "type": "int",
+          "range": [
+            0,
+            7
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "warland_venue:short_health": {
+        "minecraft:health": {
+          "value": 500,
+          "max": 500
+        }
+      }
+    },
+    "events": {
+      "warland_venue:short": {
+        "add": {
+          "component_groups": [
+            "warland_venue:short_health"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "warland_colossus",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 3000,
+        "max": 3000
+      },
+      "minecraft:boss": {
+        "name": "entity.warland_meteor:astral_centipede.name",
+        "hud_range": 100,
+        "should_darken_sky": false
+      },
+      "minecraft:collision_box": {
+        "width": 2.4,
+        "height": 1.2
+      },
+      "minecraft:custom_hit_test": {
+        "hitboxes": [
+          {
+            "pivot": [
+              0,
+              0.72,
+              -5
+            ],
+            "width": 2,
+            "height": 1.45
+          },
+          {
+            "pivot": [
+              0,
+              0.72,
+              -3
+            ],
+            "width": 2,
+            "height": 1.45
+          },
+          {
+            "pivot": [
+              0,
+              0.72,
+              -1
+            ],
+            "width": 2,
+            "height": 1.45
+          },
+          {
+            "pivot": [
+              0,
+              0.72,
+              1
+            ],
+            "width": 2,
+            "height": 1.45
+          },
+          {
+            "pivot": [
+              0,
+              0.72,
+              3
+            ],
+            "width": 2,
+            "height": 1.45
+          },
+          {
+            "pivot": [
+              0,
+              0.72,
+              5
+            ],
+            "width": 2,
+            "height": 1.45
+          }
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:persistent": {},
+      "minecraft:fire_immune": {},
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      }
+    }
+  }
+}

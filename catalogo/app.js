@@ -4,20 +4,20 @@ const D=window.WARLAND_CATALOG;
 if(!D){document.querySelector('#content').textContent='Falta generar los datos. Abre ABRIR-CATALOGO.cmd para actualizar y ver el atlas.';return;}
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const topics={combat:'Combate tipo Java',creepers:'Creepers',lobby:'Lobby',calendar:'Días y semanas',security:'Seguridad y terrenos'};
+const topics={venue:'Eventos y forja astral',sports:'Fútbol y Ultimate',combat:'Combate tipo Java',creepers:'Creepers',lobby:'Lobby',calendar:'Días y semanas',security:'Seguridad y terrenos'};
 const sections=[['inicio','Inicio','⌂'],...Object.entries(topics).map(([id,name])=>[id,name,'◆']),['systems','Todos los sistemas','◈'],['mobs','Todas las criaturas','◉'],['items','Objetos y equipo','◇'],['blocks','Bloques','▧'],['recipes','Recetas','▦'],['biomes','Biomas','△'],['commands','Comandos','›_'],['animations','Animaciones','▷'],['sounds','Sonidos','♪'],['effects','Partículas y ambiente','✧'],['interface','Pantallas y HUD','▣'],['rules','Reglas y controladores','⌘'],['settings','Configuración','⚙'],['textures','Texturas','▨'],['modules','Módulos de lógica','⌗'],['packs','Paquetes y versiones','▤'],['files','Todos los archivos','≡'],['updates','Estado y actualizaciones','↻']];
 let section='inicio',limit=36, filtered=[],viewer=null,detailToken=0;
 async function loadModel(desc){if(!window.WARLAND_MODEL_BANK?.[desc.key])await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=desc.asset;s.onload=resolve;s.onerror=()=>reject(Error('No se pudo cargar el modelo'));document.head.append(s);});return window.WARLAND_MODEL_BANK[desc.key];}
 const categoryName=cat=>sections.find(x=>x[0]===cat)?.[1]??cat;
-const href=path=>'../'+path.split('/').map(encodeURIComponent).join('/');
+const href=path=>D.files.find(f=>f.path===path)?.externalSource??'../'+path.split('/').map(encodeURIComponent).join('/');
 const fileLink=path=>`<a class="source-link" href="${esc(href(path))}" target="_blank" rel="noopener">Abrir archivo original ↗</a>`;
 const formatBytes=n=>n>1024*1024?(n/1024/1024).toFixed(1)+' MB':n>1024?Math.ceil(n/1024)+' KB':n+' B';
 const humanDate=iso=>iso?new Intl.DateTimeFormat('es-CO',{dateStyle:'medium',timeZone:'America/Bogota'}).format(new Date(iso)):'Base compartida';
 $('#nav').innerHTML=sections.map(([id,name,icon])=>`${id==='commands'?'<div class="nav-label">RECURSOS Y HERRAMIENTAS</div>':''}<button data-section="${id}"><span class="symbol">${icon}</span>${name}<span class="badge">${topics[id]?D.entries.filter(e=>e.topics?.includes(id)).length:D.counts[id]??(id==='files'?D.files.length:id==='packs'?D.packs.length:'')}</span></button>`).join('');
-const topicDescriptions={combat:'Recarga, críticos, barrido y escudos',creepers:'Térmico y seis variantes con modelo 3D',lobby:'La Cuna, protección, luz y regalos',calendar:'Siete etapas del lobby, misiones y pendientes',security:'Cofres, explosiones, permisos y auditoría'};
+const topicDescriptions={venue:'Colosos errantes, grietas, equipo y recetas',sports:'Controles de juego, canchas y equipo',combat:'Recarga, críticos, barrido y escudos',creepers:'Térmico y seis variantes con modelo 3D',lobby:'La Cuna, protección, luz y regalos',calendar:'Calendario de 30 días, lobby y misiones',security:'Cofres, explosiones, permisos y auditoría'};
 $('#shortcuts').innerHTML=Object.entries(topics).map(([id,name])=>`<button data-section="${id}"><strong>${esc(name)}</strong><span>${esc(topicDescriptions[id])}</span><b aria-hidden="true">→</b></button>`).join('');
 $('#pack').innerHTML+=[...new Set(D.files.map(f=>f.pack))].sort().map(p=>`<option value="${esc(p)}">${esc(p.replace('WARLAND_',''))}</option>`).join('');
-$('#edition').textContent='Base instalada · '+humanDate(D.snapshot);
+$('#edition').textContent='Captura de referencia · '+humanDate(D.snapshot);
 $('#coverage').textContent=`${D.coverage.indexed} de ${D.coverage.total} archivos incluidos`;
 $('#world-link').href=`https://github.com/${D.toolchain.repository}/releases/tag/${D.world.tag}`;
 $('#metrics').innerHTML=[['mobs',D.entries.filter(e=>e.category==='mobs'&&!e.auxiliary).length,'CRIATURAS Y PERSONAJES'],['items',D.entries.filter(e=>e.category==='items'&&!e.variants).length,'OBJETOS PRINCIPALES'],['biomes',D.counts.biomes,'HÁBITATS'],['files',D.files.length,'ARCHIVOS INVENTARIADOS']].map(([id,n,l])=>`<button data-section="${id}"><strong>${n}</strong><span>${l}</span></button>`).join('');
@@ -59,7 +59,7 @@ async function openDetail(e){
  const facts=e.facts?`<div class="facts">${Object.entries(e.facts).filter(([,v])=>v!==undefined).map(([k,v])=>`<div class="fact">${esc(k)}<b>${esc(typeof v==='object'?JSON.stringify(v):v)}</b></div>`).join('')}</div>`:'';
  const links=e.sources?`<details><summary>${e.sources.length} archivos conectados con este sistema</summary><ul class="source-list">${e.sources.map(p=>`<li><a href="${esc(href(p))}" target="_blank" rel="noopener">${esc(p)}</a></li>`).join('')}</ul></details>`:'';
  const cmd=commands.length?'<p class="eyebrow">COMANDOS DE REFERENCIA</p>'+commands.map(c=>`<div class="command"><code>${esc(c)}</code><button data-copy="${esc(c)}">Copiar</button></div>`).join(''):'';
- const audio=e.audio?.map(p=>`<div><small>${esc(p.split('/').at(-1))}</small><audio controls preload="none" src="${esc(href(p))}"></audio></div>`).join('')??'';
+ const audio=(e.audio?.map(p=>`<div><small>${esc(p.split('/').at(-1))}</small><audio controls preload="none" src="${esc(href(p))}"></audio></div>`).join('')??'')+(e.sourceUrl?`<a class="source-link" href="${esc(e.sourceUrl)}" target="_blank" rel="noopener">Escuchar en Mixkit ↗</a>`:'');
  const recipe=e.category==='recipes'&&e.details.pattern?`<div class="recipe">${e.details.pattern.flatMap(r=>[...r]).map(c=>`<div>${esc(c===' '?'':e.details.key?.[c]?.item??c)}</div>`).join('')}</div><p>Resultado: ${esc(JSON.stringify(e.details.result))}</p>`:'';
  const image=e.image&&D.images[e.image]?`<img class="detail-image" src="${D.images[e.image]}" alt="Textura de ${esc(e.name)}">`:'';
  const technical=`${fileLink(e.path)}<details><summary>Datos exactos del archivo</summary><pre>${esc(JSON.stringify(e.details??e,null,2))}</pre></details>`;

@@ -13,3 +13,9 @@
 *.ogg binary
 packs/** -text
 pack-order/** -text
+*.yml text eol=lf
+*.mjs text eol=lf
+# Collapse generated artifacts on GitHub while keeping their sources readable.
+catalogo/coloso-reposo/viewer.js linguist-generated=true
+catalogo/coloso-reposo/model.json linguist-generated=true
+packs/resource_packs/WARLAND_Cajero_RP/ui/warland_book.json linguist-generated=true

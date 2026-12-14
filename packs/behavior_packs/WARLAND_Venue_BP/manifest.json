@@ -1,0 +1,58 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Warland Venue 0.1.144 · laboratorio",
+    "description": "Impacto Astral · paquete independiente · pendiente de pruebas",
+    "uuid": "4c4eb426-3f3f-4c6c-a92b-d94710768b03",
+    "version": [
+      0,
+      1,
+      147
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "54012c66-a49a-4474-bcbd-4ef42b1a4dc3",
+      "version": [
+        0,
+        1,
+        147
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "ac7a4c8e-0b8b-4ab6-8b16-68f5a5ae9927",
+      "version": [
+        0,
+        1,
+        147
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7f6687b1-c9cd-48c5-a0bb-4ce89992d6c5",
+      "version": [
+        0,
+        1,
+        145
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}

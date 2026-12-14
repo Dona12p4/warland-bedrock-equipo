@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "WARLAND · Fireworks RP",
+    "description": "Celebración anual y confeti. Adaptado de Fireworks! para WARLAND.",
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "uuid": "6204aab8-15ca-5fd8-8694-5661e157d40f",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d64579b7-bbea-5eb8-b0a5-aba60e16c0eb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { world, system, EquipmentSlot, EntitySwingSource, EntityDamageCause, Gam
 
 // config/apagavelas.json
 var apagavelas_default = {
-  name: "El Apagavelas",
+  name: "El Espectro",
   version: "0.4.0",
   reference: "42452.png \u2014 capucha c\xFAbica, calavera, hombros rasgados y cuerpo semitransparente",
   identifier: "warland:apagavelas_prototype",
@@ -166,6 +166,8 @@ function wearsOsario(entity) {
     return false;
   }
 }
+// The same ray, wall check, cooldown and durability apply to all spectral victims.
+const physicalSpecters = new Set(["warland:ghost_creeper", "minecraft:phantom"]);
 function guardSpectralDamage(event) {
   const attacker = event.damageSource.damagingEntity;
   if (event.damageSource.cause === EntityDamageCause.entityAttack && attacker) {
@@ -212,17 +214,19 @@ function mark(e, n, v) {
 }
 world.beforeEvents.entityHurt.subscribe((e) => {
   guardSpectralDamage(e);
-  if (e.hurtEntity.typeId === TYPE && !authorized.has(e.hurtEntity.id)) e.cancel = true;
+  if ((e.hurtEntity.typeId === TYPE || physicalSpecters.has(e.hurtEntity.typeId)) && !authorized.has(e.hurtEntity.id)) e.cancel = true;
 });
 function damageGhost(ghost, attacker, damage = cfg.weaponDamage) {
   if (!living(ghost) || !canCombat()) return false;
+  if (ghost.typeId !== TYPE && (!physicalSpecters.has(ghost.typeId) || attacker?.typeId !== 'minecraft:player' ||
+      !cfg.weaponIds.includes(attacker.getComponent('minecraft:equippable')?.getEquipment(EquipmentSlot.Mainhand)?.typeId))) return false;
   authorized.add(ghost.id);
-  ghost.addTag("wl_apagavelas_damage_open");
+  if (ghost.typeId === TYPE) ghost.addTag("wl_apagavelas_damage_open");
   try {
     return ghost.applyDamage(damage, { cause: EntityDamageCause.magic, damagingEntity: attacker });
   } finally {
     authorized.delete(ghost.id);
-    if (ghost.isValid) ghost.removeTag("wl_apagavelas_damage_open");
+    if (ghost.isValid && ghost.typeId === TYPE) ghost.removeTag("wl_apagavelas_damage_open");
   }
 }
 function strikeWithSpecial(attacker) {
@@ -235,14 +239,19 @@ function performSpecialStrike(attacker, equipment) {
   if (system.currentTick < (swordCooldown.get(attacker.id) ?? 0)) return { hit: false, reason: "cooldown" };
   const origin = attacker.getHeadLocation(), direction = attacker.getViewDirection(), d = attacker.dimension;
   let limit = cfg.weaponReach;
+  const physicalHits = [];
   try {
     const wall = d.getBlockFromRay(origin, direction, { maxDistance: limit, includePassableBlocks: false, includeLiquidBlocks: false });
     if (wall) limit = Math.min(limit, length(sub(add(wall.block.location, wall.faceLocation), origin)));
-    for (const hit of d.getEntitiesFromRay(origin, direction, { maxDistance: limit, ignoreBlockCollision: false })) if (hit.entity.id !== attacker.id && hit.entity.typeId !== TYPE && hit.entity.typeId !== ORB) limit = Math.min(limit, hit.distance);
+    for (const hit of d.getEntitiesFromRay(origin, direction, { maxDistance: limit, ignoreBlockCollision: false })) {
+      if (hit.entity.id === attacker.id || hit.entity.typeId === TYPE || hit.entity.typeId === ORB) continue;
+      if (physicalSpecters.has(hit.entity.typeId) && living(hit.entity)) physicalHits.push({ghost:hit.entity, distance:hit.distance});
+      else limit = Math.min(limit, hit.distance);
+    }
   } catch {
     return { hit: false, reason: "unloaded" };
   }
-  const hits = d.getEntities({ type: TYPE, location: origin, maxDistance: cfg.weaponReach + 3 }).filter(living).map((ghost2) => ({ ghost: ghost2, distance: mobileGhostHitDistance(origin, direction, ghost2.location, limit, ghost2.getRotation().y, ghost2.getProperty('warland:casting')?['cast','burst','fan'][ghost2.getProperty('warland:attack_style')]:ghost2.getProperty('warland:searching')?'search':ghost2.getProperty('warland:moving')?'glide':'hover') })).filter((h) => h.distance !== null && h.distance < limit - 1e-3).sort((a, b) => a.distance - b.distance);
+  const hits = d.getEntities({ type: TYPE, location: origin, maxDistance: cfg.weaponReach + 3 }).filter(living).map((ghost2) => ({ ghost: ghost2, distance: mobileGhostHitDistance(origin, direction, ghost2.location, limit, ghost2.getRotation().y, ghost2.getProperty('warland:casting')?['cast','burst','fan'][ghost2.getProperty('warland:attack_style')]:ghost2.getProperty('warland:searching')?'search':ghost2.getProperty('warland:moving')?'glide':'hover') })).concat(physicalHits).filter((h) => h.distance !== null && h.distance < limit - 1e-3).sort((a, b) => a.distance - b.distance);
   if (!hits.length) return { hit: false, reason: "no_target" };
   swordCooldown.set(attacker.id, system.currentTick + cfg.weaponCooldownTicks);
   const ghost = hits[0].ghost, at = center(ghost), id = ghost.id, applied = damageGhost(ghost, attacker);

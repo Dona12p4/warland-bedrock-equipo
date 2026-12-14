@@ -7,6 +7,11 @@
             "sound": "step.gravel",
             "volume": 0.7,
             "pitch": 0.9
+          },
+          "hurt": {
+            "sound": "mob.husk.hurt",
+            "volume": 0.92,
+            "pitch": 0.86
           }
         }
       }

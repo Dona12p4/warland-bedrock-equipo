@@ -1,0 +1,41 @@
+{
+  "format_version": "1.21.50",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "hog:confetti_gun"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "RGB",
+      "P# "
+    ],
+    "unlock": [
+      {
+        "item": "minecraft:paper"
+      }
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:paper"
+      },
+      "R": {
+        "item": "minecraft:red_dye"
+      },
+      "G": {
+        "item": "minecraft:green_dye"
+      },
+      "B": {
+        "item": "minecraft:blue_dye"
+      },
+      "#": {
+        "item": "minecraft:gunpowder"
+      }
+    },
+    "result": {
+      "item": "hog:confetti_gun",
+      "count": 1
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { operator } from '../operators.js';
 import { world, system, Player, GameMode, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from '@minecraft/server';
 import { ADMIN_NAMES, teamFor, count } from '../core.js';
 import { SeasonRepository } from './repository.js';
@@ -14,6 +15,9 @@ const tiers = ['easy', 'medium', 'hard'];
 const aliases = { facil: 'easy', media: 'medium', dificil: 'hard' };
 const labels = { easy: 'Fácil', medium: 'Media', hard: 'Difícil' };
 const hostile = new Set(['zombie', 'husk', 'drowned', 'skeleton', 'stray', 'bogged', 'wither_skeleton', 'creeper', 'spider', 'cave_spider', 'witch', 'slime', 'magma_cube', 'blaze', 'ghast', 'piglin_brute', 'hoglin', 'zoglin', 'pillager', 'vindicator', 'evoker', 'ravager', 'phantom', 'silverfish', 'endermite', 'guardian', 'elder_guardian', 'breeze', 'warden'].map(s => 'minecraft:' + s));
+// A calendar override changes content, never timestamps, daily claims or the death rule.
+let calendar;
+export function registerWeekControl(source){ calendar=source; }
 export function createWarland3(ctx) {
     const repo = new SeasonRepository(bedrockSeasonStore);
     let season = newSeason();
@@ -30,15 +34,23 @@ export function createWarland3(ctx) {
         ctx.persistPlayer(r);
         updateWarcoinSidebar(r);
     }
-    function publishDay() { const o = world.scoreboard.getObjective('wl_season') ?? world.scoreboard.addObjective('wl_season', 'WARLAND season'); o.setScore('day', Math.min(30, Math.max(0, seasonDay(season, Date.now())))); }
+    const getPlayDay=(at=Date.now())=>calendar?.manualDay()||seasonDay(season,at);
+    let lastManualDay=0;
+    function publishDay() { const o = world.scoreboard.getObjective('wl_season') ?? world.scoreboard.addObjective('wl_season', 'WARLAND season'); o.setScore('day', Math.min(30, Math.max(0, getPlayDay()))); }
     function saveSeason() { world.setDynamicProperty(isBeta() ? 'warland:beta_season' : 'warland3:season', JSON.stringify(season)); publishDay(); }
-    system.runInterval(() => { if (ctx.ready())
-        publishDay(); }, 200);
+    system.runInterval(() => {
+        if (!ctx.ready()) return;
+        const selected=calendar?.manualDay()||0;
+        if (selected!==lastManualDay || system.currentTick%200<10) {
+            publishDay();
+            lastManualDay=selected;
+        }
+    }, 10);
     function ensure(p) {
         const r = ctx.recordFor(p);
         let a = repo.get(r.id);
         if (!a) {
-            a = createAccount(r.id, p.name, ADMIN_NAMES.includes(p.name.toLowerCase()), r.coins, teamFor(ctx.teams, r.id)?.id ?? null);
+            a = createAccount(r.id, p.name, operator(p), r.coins, teamFor(ctx.teams, r.id)?.id ?? null);
             a.playMs = Math.floor(r.playMs);
             recordOpening(a, Date.now());
             repo.saveInitial(a);
@@ -50,12 +62,12 @@ export function createWarland3(ctx) {
         return r;
     }
     function definitions(at) {
-        const week = Math.min(4, Math.max(1, Math.ceil(seasonDay(season, at) / 7)));
+        const week = Math.min(4, Math.max(1, Math.ceil(getPlayDay(at) / 7)));
         return { easy: { id: 'survival_time', target: 600000 }, medium: { id: 'hostile_kills', target: 8 + 4 * (week - 1) }, hard: { id: 'explore_chunks', target: 16 + 8 * (week - 1) } };
     }
     function prepare(a, p, at) {
         a.name = p.name;
-        a.admin = ADMIN_NAMES.includes(p.name.toLowerCase());
+        a.admin = operator(p);
         a.teamId = teamFor(ctx.teams, a.id)?.id ?? null;
         assignDailyMissions(a, at, definitions(at));
     }
@@ -67,19 +79,20 @@ export function createWarland3(ctx) {
         ctx.persistPlayer(r);
         updateWarcoinSidebar(r);
         for (const { tier, transaction } of rewards)
-            ctx.message(p, `§aMisión ${labels[tier]}: +${transaction.delta} WC · Saldo: ${r.coins}.`);
+            ctx.message(p, `§aMisión ${labels[tier]}: +${transaction.delta} WC · Saldo: ${r.coins}.`, 'important');
     }
-    function sync(p, survivalMs = 0, at = Date.now()) {
+    function sync(p, connectedMs = 0, at = Date.now()) {
         const r = ensure(p);
         const result = repo.mutate(r.id, a => {
             prepare(a, p, at);
             const tx = creditConnectedTime(a, Math.floor(r.playMs), at);
+            // Keep the stored id, including progress from worlds before 0.8.31.
+            advanceMission(a, at, 'easy', 'survival_time', Math.floor(connectedMs));
             if (p.getGameMode() === GameMode.Survival) {
-                advanceMission(a, at, 'easy', 'survival_time', Math.floor(survivalMs));
                 const date = localDay(at), key = `${p.dimension.id}:${Math.floor(p.location.x / 16)}:${Math.floor(p.location.z / 16)}`;
                 const mission = a.days[date].hard;
                 const seen = (a.explored ??= {})[date] ??= [];
-                if (seen.length < mission.target && !seen.includes(key)) {
+                if (a.days[date].easy.paid && a.days[date].medium.paid && !mission.paid && seen.length < mission.target && !seen.includes(key)) {
                     seen.push(key);
                     advanceMission(a, at, 'hard', 'explore_chunks', 1);
                 }
@@ -105,10 +118,10 @@ export function createWarland3(ctx) {
                 repo.saveInitial(a);
             }
     }
-    function finishSession(r, at, survivalMs = 0) {
+    function finishSession(r, at, connectedMs = 0) {
         const earned = repo.mutate(r.id, a => {
             assignDailyMissions(a, at, definitions(at));
-            advanceMission(a, at, 'easy', 'survival_time', Math.floor(survivalMs));
+            advanceMission(a, at, 'easy', 'survival_time', Math.floor(connectedMs));
             const tx = creditConnectedTime(a, Math.floor(r.playMs), at);
             return (tx?.delta ?? 0) + rewardCompletedMissions(a, at).reduce((sum, reward) => sum + reward.transaction.delta, 0);
         });
@@ -158,12 +171,7 @@ export function createWarland3(ctx) {
                 return { status: CustomCommandStatus.Success };
             });
         };
-        command('misiones', 'Ver las tres misiones diarias', p => {
-            sync(p);
-            const a = repo.get(ctx.recordFor(p).id), today = a.days[localDay(Date.now())];
-            const descriptions = { easy: 'Minutos', medium: 'Enemigos', hard: 'Chunks nuevos' };
-            ctx.message(p, '§eMisiones · Colombia · Solo survival\n' + tiers.map(t => { const m = today[t]; const divisor = t === 'easy' ? 60000 : 1; return `${labels[t]}: ${descriptions[t]} ${Math.floor(m.progress / divisor)}/${m.target / divisor} · ${W3.missionRewards[t]} WC${m.paid ? ' · Pagada' : ''}`; }).join('\n') + '\nPago automático · Hasta 6 WC/día + monedas por tiempo.');
-        });
+        command('misiones', 'Ver la misión diaria', p => performAction('menu', p));
         // Compatibilidad con el comando antiguo: informa del estado, sin crear otro pago.
         command('cobrar', 'Consultar recompensa automática de una misión', (p, arg) => {
             const tier = aliases[arg ?? ''];
@@ -174,7 +182,7 @@ export function createWarland3(ctx) {
             const m = repo.get(r.id).days[localDay(Date.now())]?.[tier];
             ctx.message(p, m?.paid ? `Misión ${labels[tier]} ya pagada · Saldo: ${r.coins} WC.` : 'En progreso. Pago automático al completar.');
         }, 'dificultad');
-        command('temporada', 'Ver estado de WARLAND 3', p => ctx.message(p, season.startedAt === null ? 'Temporada en preparación · 30 días sin iniciar.' : `Día ${seasonDay(season, Date.now())}/30 · ${phaseAt(season, Date.now())}. Primer Mandato: ${season.firstMandateAt === null ? 'pendiente' : 'activo'}.`));
+        command('temporada', 'Ver estado de WARLAND 3', p => ctx.message(p, calendar?.manualDay()? `Semana ${Math.ceil(getPlayDay()/7)} · Día ${getPlayDay()}/30 · Selección manual. Primer Mandato: ${season.firstMandateAt===null?'pendiente':'activo'}.` : season.startedAt === null ? 'Temporada en preparación · 30 días sin iniciar.' : `Día ${seasonDay(season, Date.now())}/30 · ${phaseAt(season, Date.now())}. Primer Mandato: ${season.firstMandateAt === null ? 'pendiente' : 'activo'}.`));
         command('vida', 'Consultar corazones máximos y regla de muerte', p => ctx.message(p, `Vida máxima: ${repo.get(ctx.recordFor(p).id).maximumHealth / 2} corazones. ${season.firstMandateAt === null ? 'Sin pérdida hasta el Primer Mandato.' : '−1 corazón al morir. Mínimo: ½.'}`));
         command('corazon', 'Beta: recuperar un corazón por 100 Warcoins', p => {
             if (world.getDynamicProperty('warland:beta') !== true)
@@ -195,13 +203,13 @@ export function createWarland3(ctx) {
             updateWarcoinSidebar(r);
         });
         command('seguroprueba', 'Admin: seguro gratuito de validación', p => {
-            if (!ADMIN_NAMES.includes(p.name.toLowerCase()) || world.getDynamicProperty('warland:insurance_preview') !== true)
+            if (!operator(p) || world.getDynamicProperty('warland:insurance_preview') !== true)
                 throw Error('Solo administradores en la copia de prueba.');
             insurance.activate(p, true);
         });
         // Estas acciones requieren dos condiciones: mundo beta y administrador autenticado.
         command('betaprueba', 'Admin: controles del mundo beta', (p, arg) => {
-            if (world.getDynamicProperty('warland:beta') !== true || !ADMIN_NAMES.includes(p.name.toLowerCase()))
+            if (world.getDynamicProperty('warland:beta') !== true || !operator(p))
                 throw Error('Solo administradores dentro de la beta.');
             const r = ctx.recordFor(p);
             if (arg === 'mandato_on' || arg === 'mandato_off') {
@@ -213,13 +221,12 @@ export function createWarland3(ctx) {
                     season.firstMandateAt = null;
                 saveSeason();
             }
-            else if (/^semana[1-4]$/.test(arg ?? '')) {
-                const week = Number(arg.slice(-1));
-                season = { schema: 1, startedAt: Date.now() - (week - 1) * 7 * 86400000, firstMandateAt: week >= 2 ? Date.now() : null };
-                saveSeason();
-                ctx.message(p, `Semana ${week} de prueba. Misiones y Mandato disponibles; eventos y contenido semanal aún pendientes.`);
+            else if (/^semana[1-5]$/.test(arg ?? '')) {
+                if (!calendar) throw Error('Falta la línea del tiempo del lobby.');
+                return void calendar.showTimeline(p,Number(arg.slice(-1)));
             }
             else if (arg === 'preparacion') {
+                if (calendar?.manualDay()) throw Error('Primero usa Volver al calendario real en Línea del tiempo.');
                 season = newSeason();
                 saveSeason();
             }
@@ -241,7 +248,7 @@ export function createWarland3(ctx) {
             ctx.message(p, 'Prueba aplicada en esta beta.');
         }, 'accion');
         command('iniciartemporada', 'Admin: comenzar los 30 días', (p, arg) => {
-            if (!ADMIN_NAMES.includes(p.name.toLowerCase()))
+            if (!operator(p))
                 throw Error('Solo administradores autorizados.');
             if (arg !== 'CONFIRMAR')
                 throw Error('Usa /warland:iniciartemporada CONFIRMAR.');
@@ -252,7 +259,7 @@ export function createWarland3(ctx) {
                 ctx.message(q, '§6Comienza WARLAND 3. Día 1 de 30.');
         }, 'confirmacion');
         command('primermandato', 'Admin: activar la pérdida de corazones', (p, arg) => {
-            if (!ADMIN_NAMES.includes(p.name.toLowerCase()))
+            if (!operator(p))
                 throw Error('Solo administradores autorizados.');
             if (arg !== 'CONFIRMAR')
                 throw Error('Usa /warland:primermandato CONFIRMAR.');
@@ -265,6 +272,6 @@ export function createWarland3(ctx) {
                 ctx.message(q, '§cPrimer Mandato: cada muerte resta un corazón. Mínimo: medio corazón.');
         }, 'confirmacion');
     });
-    return { ensure, sync, importScoreboard, initialize, finishSession, exportEconomy, repo, health, insurance, getSeason: () => season };
+    return { ensure, sync, importScoreboard, initialize, finishSession, exportEconomy, repo, health, insurance, getPlayDay, getSeason: () => season };
 }
 //# sourceMappingURL=runtime.js.map

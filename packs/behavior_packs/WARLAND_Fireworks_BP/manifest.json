@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "WARLAND · Fireworks BP",
+    "description": "Celebración anual y confeti. Adaptado de Fireworks! para WARLAND.",
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "uuid": "55a6154d-c715-5fb5-8aa3-b053cfb2763d",
+    "version": [
+      1,
+      0,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "46d29972-abbe-589f-b141-a4b077e40325",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "uuid": "8ea7fee3-1842-5c4f-9653-128661650c1b",
+      "language": "javascript",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6204aab8-15ca-5fd8-8694-5661e157d40f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_meteor:gorilla",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/gorilla"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.gorilla"
+      },
+      "animations": {
+        "reposo": "animation.warland_venue.gorila.reposo",
+        "marcha": "animation.warland_venue.gorila.marcha",
+        "manotazo": "animation.warland_venue.gorila.manotazo",
+        "carga": "animation.warland_venue.gorila.carga",
+        "salto": "animation.warland_venue.gorila.salto",
+        "movement": "controller.animation.warland_venue.gorilla"
+      },
+      "scripts": {
+        "animate": [
+          "movement"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

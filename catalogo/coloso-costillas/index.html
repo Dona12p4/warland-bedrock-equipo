@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WARLAND · Costillas del Coloso</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#101419;color:#e6ecf2;font:15px system-ui}header{padding:18px 24px;border-bottom:1px solid #35404c;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:21px;margin:0 0 5px}p{color:#aebcca;margin:0}button{background:#283341;color:inherit;border:1px solid #506073;padding:9px 13px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{background:#475e70}main{display:grid;grid-template-columns:1fr 1fr}section{position:relative;min-width:0}section+section{border-left:1px solid #35404c}.stage{height:calc(100vh - 160px);min-height:480px}h2{position:absolute;top:10px;left:22px;font-size:16px;pointer-events:none}.bar{padding:12px 24px;display:flex;gap:9px;flex-wrap:wrap}small{display:block;color:#aebcca;padding:0 24px 15px}@media(max-width:720px){main{grid-template-columns:1fr}.stage{height:65vh}.bar{padding:10px}}
+</style><header><div><h1>Coloso · Caja torácica</h1><p>Costillas recogidas en el pecho y abdomen despejado.</p></div><div><button data-view="chest">Pecho</button> <button data-view="front">Frente</button> <button data-view="three">Tres cuartos</button> <button data-view="left">Perfil</button></div></header>
+<main><section><h2>Anterior</h2><div class="stage" id="before"></div></section><section><h2>Ajustado</h2><div class="stage" id="after"></div></section></main>
+<div class="bar"><button id="still">De pie</button><button id="idle">Respirar</button><button id="rise">Levantarse</button><button id="film">Reposo anterior</button><button id="pause">Pausar</button><span id="status">Cargando modelos…</span></div>
+<small>Arrastra para girar y usa la rueda para acercar. Vista previa 3D. Ajuste instalado en WARLAND 3 BETA 0.8.22; comprobación visual dentro del juego pendiente.</small>
+<script src="../coloso-reposo/viewer.js"></script><script>
+const viewers=[];
+Promise.all(['before','after'].map(async id=>{const source=await(await fetch(id+'.json')).json();const v=createWarlandViewer(document.getElementById(id),source,{coloso:'../coloso-reposo/coloso.png',emissive:'../coloso-reposo/coloso-emissive.png'});v.setClip('kneel');v.setTime(9.2);requestAnimationFrame(()=>requestAnimationFrame(()=>v.setView('chest')));viewers.push(v);})).then(()=>{document.getElementById('status').textContent='Listo';window.ribReview=viewers;}).catch(e=>document.getElementById('status').textContent=e.message);
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewers.forEach(v=>v.setView(b.dataset.view)));
+document.getElementById('still').onclick=()=>viewers.forEach(v=>{v.setClip('kneel');v.setTime(9.2);});
+document.getElementById('rise').onclick=()=>viewers.forEach(v=>v.setClip('kneel'));
+document.getElementById('idle').onclick=()=>viewers.forEach(v=>{v.setClip('kneel');v.setTime(12);v.toggle();});
+document.getElementById('film').onclick=()=>viewers.forEach(v=>v.setClip('previous'));
+document.getElementById('pause').onclick=()=>viewers.forEach(v=>v.toggle());
+</script></html>

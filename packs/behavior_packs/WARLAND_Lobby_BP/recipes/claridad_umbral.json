@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:claridad_umbral"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " E ",
+      "GPG",
+      "   "
+    ],
+    "key": {
+      "P": {
+        "item": "warland:claridad_umbral_i"
+      },
+      "G": {
+        "item": "minecraft:golden_carrot"
+      },
+      "E": {
+        "item": "minecraft:ender_pearl"
+      }
+    },
+    "unlock": [
+      {
+        "item": "warland:claridad_umbral_i"
+      }
+    ],
+    "result": {
+      "item": "warland:claridad_umbral",
+      "count": 1
+    }
+  }
+}

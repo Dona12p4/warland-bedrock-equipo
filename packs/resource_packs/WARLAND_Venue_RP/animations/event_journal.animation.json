@@ -1,0 +1,41 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland_venue.agenda.first": {
+      "loop": true,
+      "bones": {
+        "book_pose": {
+          "rotation": [
+            -16,
+            26,
+            -10
+          ],
+          "position": [
+            0.7,
+            1.4,
+            0.2
+          ],
+          "scale": 0.78
+        }
+      }
+    },
+    "animation.warland_venue.agenda.third": {
+      "loop": true,
+      "bones": {
+        "book_pose": {
+          "rotation": [
+            -70,
+            10,
+            8
+          ],
+          "position": [
+            0,
+            1.25,
+            0
+          ],
+          "scale": 0.86
+        }
+      }
+    }
+  }
+}

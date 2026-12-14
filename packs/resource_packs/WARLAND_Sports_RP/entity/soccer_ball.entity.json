@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:soccer_ball_entity",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "classic": "textures/entity/soccer_ball_classic",
+        "neon": "textures/entity/soccer_ball_neon",
+        "retro": "textures/entity/soccer_ball_retro"
+      },
+      "geometry": {
+        "default": "geometry.warland.soccer_ball"
+      },
+      "animations": {
+        "roll": "animation.soccer.ball_roll"
+      },
+      "scripts": {
+        "animate": ["roll"]
+      },
+      "render_controllers": [
+        "controller.render.soccer_ball"
+      ]
+    }
+  }
+}

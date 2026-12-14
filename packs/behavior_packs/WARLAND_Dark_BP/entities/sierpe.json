@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:sierpe",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland:maniobra": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "sierpe",
+          "cave_fauna",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:collision_box": {
+        "width": 1.45,
+        "height": 1.02
+      },
+      "minecraft:health": {
+        "value": 24,
+        "max": 24
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.55
+      },
+      "minecraft:movement": {
+        "value": 0.17
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.random_stroll": {
+        "priority": 6,
+        "speed_multiplier": 0.52,
+        "xz_dist": 4,
+        "y_dist": 1,
+        "interval": 70
+      }
+    }
+  }
+}

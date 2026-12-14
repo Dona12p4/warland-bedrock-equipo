@@ -6,27 +6,18 @@
     },
     "components": {
       "minecraft:display_name": {
-        "value": "Selector de terreno"
+        "value": "Delimitador"
       },
       "minecraft:icon": {
         "textures": {
-          "default": "stick"
+          "default": "warland_delimitador"
         }
       },
       "minecraft:max_stack_size": 1,
       "minecraft:hand_equipped": false,
       "minecraft:allow_off_hand": false,
-      "minecraft:food": {
-        "nutrition": 0,
-        "saturation_modifier": 0,
-        "can_always_eat": true
-      },
-      "minecraft:use_modifiers": {
-        "use_duration": 1.6,
-        "movement_modifier": 1
-      },
-      "minecraft:use_animation": "eat",
-      "minecraft:interact_button": "Confirmar terreno"
+      "minecraft:interact_button": "Confirmar terreno",
+      "warland:zone_use": {}
     }
   }
 }

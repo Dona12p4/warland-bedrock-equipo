@@ -1,0 +1,87 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_meteor:geode_colossus",
+      "materials": {
+        "default": "entity_alphatest",
+        "charged": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/geode_colossus"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.geode_colossus"
+      },
+      "animations": {
+        "idle": "animation.warland_venue.geode_colossus.idle",
+        "walk": "animation.warland_venue.geode_colossus.walk",
+        "shake": "animation.warland_venue.geode_colossus.shake",
+        "stomp": "animation.warland_venue.geode_colossus.stomp",
+        "petrify": "animation.warland_venue.geode_colossus.petrify",
+        "desplome": "animation.warland_venue.geode_colossus.desplome",
+        "desplome_espejo": "animation.warland_venue.geode_colossus.desplome_espejo",
+        "mortero": "animation.warland_venue.geode_colossus.mortero",
+        "motion": "controller.animation.warland_venue.geode_colossus",
+        "terrain": "animation.warland_venue.geode_colossus.terrain"
+      },
+      "sound_effects": {
+        "walk": "warland_venue.geode_colossus_walk",
+        "stomp": "warland_venue.geode_colossus_stomp",
+        "desplome": "warland_venue.geode_colossus_desplome",
+        "mortero": "warland_venue.geode_colossus_mortero"
+      },
+      "scripts": {
+        "initialize": [
+          "v.ground_ready = 0;",
+          "v.last_x = 0;",
+          "v.lag_x = 0;",
+          "v.last_y = 0;",
+          "v.lag_y = 0;",
+          "v.last_z = 0;",
+          "v.lag_z = 0;",
+          "v.foot_y_0 = 0;",
+          "v.foot_y_1 = 0;",
+          "v.foot_y_2 = 0;",
+          "v.foot_y_3 = 0;",
+          "v.front_grade = 0;",
+          "v.mortar_start = -10;"
+        ],
+        "pre_animation": [
+          "v.ground_x = q.position(0);",
+          "v.ground_y = q.position(1);",
+          "v.ground_z = q.position(2);",
+          "v.retain = (v.ground_ready && q.delta_time < 0.25 && math.abs(v.ground_x - v.last_x) < 2 && math.abs(v.ground_y - v.last_y) < 2 && math.abs(v.ground_z - v.last_z) < 2) ? math.pow(0.5, q.delta_time / 0.05) : 0;",
+          "v.lag_x = v.retain * (v.lag_x + (v.last_x - v.ground_x));",
+          "v.last_x = v.ground_x;",
+          "v.lag_y = v.retain * (v.lag_y + (v.last_y - v.ground_y));",
+          "v.last_y = v.ground_y;",
+          "v.lag_z = v.retain * (v.lag_z + (v.last_z - v.ground_z));",
+          "v.last_z = v.ground_z;",
+          "v.ground_ready = 1;",
+          "v.sample = q.property('warland_venue:contact_0');",
+          "v.foot_y_0 = v.sample + v.retain * (v.foot_y_0 - v.sample);",
+          "v.sample = q.property('warland_venue:contact_1');",
+          "v.foot_y_1 = v.sample + v.retain * (v.foot_y_1 - v.sample);",
+          "v.sample = q.property('warland_venue:contact_2');",
+          "v.foot_y_2 = v.sample + v.retain * (v.foot_y_2 - v.sample);",
+          "v.sample = q.property('warland_venue:contact_3');",
+          "v.foot_y_3 = v.sample + v.retain * (v.foot_y_3 - v.sample);",
+          "v.sample = q.property('warland_venue:grade_front');",
+          "v.front_grade = v.sample + v.retain * (v.front_grade - v.sample);",
+          "v.leg_scale_0 = math.clamp(1 - (v.foot_y_0 - 17 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
+          "v.leg_scale_1 = math.clamp(1 - (v.foot_y_1 - 17 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
+          "v.leg_scale_2 = math.clamp(1 - (v.foot_y_2 - -25 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);",
+          "v.leg_scale_3 = math.clamp(1 - (v.foot_y_3 - -25 * math.sin(math.atan(v.front_grade / 100.0))) / (22 * math.cos(math.atan(v.front_grade / 100.0))), 0.625, 1.375);"
+        ],
+        "animate": [
+          "motion",
+          "terrain"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.geode_colossus"
+      ]
+    }
+  }
+}

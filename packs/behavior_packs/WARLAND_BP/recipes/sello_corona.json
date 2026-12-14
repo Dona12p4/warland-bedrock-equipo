@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "warland:sello_corona"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:opalo_corona"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "warland:opalo_corona"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      }
+    ],
+    "result": {
+      "item": "warland:sello_corona",
+      "count": 1
+    }
+  }
+}

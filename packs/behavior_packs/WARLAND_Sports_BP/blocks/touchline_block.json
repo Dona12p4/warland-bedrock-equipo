@@ -1,0 +1,64 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:touchline_block",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "warland:mark": [
+          "ew",
+          "n",
+          "s"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_pitch",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "warland_touchline",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:mark') == 'n'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_touchline_n",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 's'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_touchline_s",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

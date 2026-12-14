@@ -1,0 +1,33 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:botas_corona",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Botas de Corona"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "botas_corona"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 3
+      },
+      "minecraft:durability": {
+        "max_durability": 481
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_feet",
+        "value": 15
+      }
+    }
+  }
+}

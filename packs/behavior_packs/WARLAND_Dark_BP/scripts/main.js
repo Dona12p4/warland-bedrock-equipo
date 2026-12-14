@@ -1,3 +1,6 @@
+import {installUnderground} from './cave-life.js';
+import {umbralMusic,setUmbralMusicLoading} from './umbral-music.js';
+import {routeNotice} from './route-notice.js';
 import './umbral-building-rules.js';
 import {echoFogTransitioning} from './umbral-clear-sight.js';
 import {CLEAR_POTION,BASIC_POTION,remainingClearSight,remainingBasicSight,clarityLevel} from './umbral-clear-sight.js';
@@ -11,22 +14,24 @@ import {prepareRiftArrival} from './umbral-rift-route.js';
 import {installRift} from './umbral-rift.js';
 import {returnToSpawn} from './umbral-rift-return.js';
 import {habitatForSpawn,chooseResidentMob} from './umbral-habitat-population.js';
+import {createPopulationCadence} from './umbral-population-cadence.js';
 import './shriekers.js';
 import {world,system,ItemStack,ItemTypes,CommandPermissionLevel,CustomCommandStatus} from '@minecraft/server';
 import {ActionFormData} from '@minecraft/server-ui';
 import {cfg} from './void-config.js';
-import {biomeAt,terrainAt,surfaceAt,generatedBiomeAt,naturalGround,prepareSilentBiome,prepareBiome,isGenerated,prepareArrival,requestAround} from './terrain.js';
+import {caverns,biomeAt,terrainAt,surfaceAt,generatedBiomeAt,naturalGround,prepareSilentBiome,prepareBiome,prepareCavern,isGenerated,prepareArrival,requestAround} from './terrain.js';
 import {installDevour} from './devour.js';
 import {POTION} from './atmosphere.js';
 import {remainingVision,reconcileNightVision,drinkUmbralVision,clearUmbralVision} from './vision.js';
 import './habitat-atmosphere.js';
 export const inUmbral=e=>e.dimension.id==='minecraft:the_end';
-const mobs=['warland:shadow_boss_prototype','warland:thermal_creeper_prototype','warland:palpador_prototype','warland:rastreador_prototype','warland:apagavelas_prototype','warland:garganta_abierta_prototype',"warland:ender_creeper","warland:ghost_creeper","warland:magma_creeper","warland:mummy_creeper","warland:sculk_creeper","warland:skeleton_creeper"];
+const mobs=['warland:shadow_boss_prototype','warland:thermal_creeper_prototype','warland:palpador_prototype','warland:rastreador_prototype','warland:apagavelas_prototype','warland:garganta_abierta_prototype',"warland:ghost_creeper","warland:magma_creeper","warland:sculk_creeper"];
 export const residentForBiome=id=>cfg.biomes.catalog.find(b=>b.id===(id==='forest'?'roots':id))?.mob??mobs[1];
 export function chooseHabitatMob(id,existing,players=1,random=Math.random){return chooseResidentMob(cfg,mobs,id,existing,players,random);}
 
-const FOG='warland_dark_zone',RETURN='warland:dark_return',fog=new Map();let ready=null,nextSpawn=0;
+const FOG='warland_dark_zone',RETURN='warland:dark_return',fog=new Map();let ready=null;
 const arriving=new Map(),distantNatural=new Map();
+setUmbralMusicLoading(p=>arriving.has(p.id));
 const deathSpectator=p=>p.hasTag('warland_heart_spectator')||String(p.getGameMode()).toLowerCase()==='spectator';
 function protectArrival(p){
  if(deathSpectator(p)||arriving.has(p.id))return;
@@ -35,7 +40,7 @@ function protectArrival(p){
 }
 world.beforeEvents.entityHurt.subscribe(e=>{if(arriving.has(e.hurtEntity.id))e.cancel=true;});
 system.runInterval(()=>{for(const [id,p]of arriving){if(!p.isValid||!inUmbral(p)||deathSpectator(p)){arriving.delete(id);continue;}p.teleport({x:cfg.arrival.x,y:53,z:cfg.arrival.z});}},1);
-const admin=p=>cfg.admins.some(n=>n.toLowerCase()===p.name.toLowerCase());
+const admin=p=>cfg.admins.some(n=>n.toLowerCase()===p.name.toLowerCase())||typeof world.getDynamicProperty('warland:operator_'+p.id)==='string';
 export function ensureRealm(){if(!ready)ready=prepareArrival().then(prepareRiftArrival).catch(e=>{ready=null;throw e;});return ready;}
 function clearFog(p){try{p.runCommand(`fog @s remove ${FOG}`);}catch{}fog.delete(p.id);}
 function applyGenerationFog(p){if(!inUmbral(p)){if(fog.has(p.id))clearFog(p);return;}const mode=generationFogFor(p);if(fog.get(p.id)!==mode){clearFog(p);p.runCommand(`fog @s push warland:dark_${mode} ${FOG}`);fog.set(p.id,mode);}}
@@ -44,7 +49,7 @@ export async function enter(p,returnPoint,stillValid=()=>true){
  const arrival=await ensureRealm();if(!p.isValid||!stillValid())return false;
  const back=returnPoint??{dimension:p.dimension.id,location:p.location,rotation:p.getRotation()};
  if(!alreadyHere)p.setDynamicProperty(RETURN,JSON.stringify(back));p.teleport(arrival,{dimension:world.getDimension('the_end'),rotation:{x:0,y:0}});
- applyGenerationFog(p);p.onScreenDisplay.setTitle('§8EL UMBRAL');p.sendMessage('§7Consulta la brújula. Materiales del Umbral: permanentes. Otros bloques: 15 s.');return true;
+ applyGenerationFog(p);routeNotice(p,'Consulta la brújula. Materiales del Umbral: permanentes. Otros bloques: 15 s.');return true;
 }
 export async function leave(p){
  const ok=await returnToSpawn(p);
@@ -59,10 +64,18 @@ export function forbidden(e){
 export function suppressVanilla(entities=world.getDimension('the_end').getEntities()){for(const e of entities)try{if(forbidden(e))e.remove();}catch{}}
 world.afterEvents.entitySpawn.subscribe(({entity})=>{try{if(forbidden(entity))entity.remove();}catch{}});
 const distanceTo=(e,p)=>Math.hypot(e.location.x-p.location.x,e.location.y-p.location.y,e.location.z-p.location.z);
-export function nearbyPopulation(players,entities=world.getDimension('the_end').getEntities()){return entities.filter(e=>mobs.includes(e.typeId)&&players.some(p=>distanceTo(e,p)<=cfg.population.activeRadius));}
+// A pack left on another storey or far behind a runner is not an encounter.
+const sameArea=(a,b,radius)=>Math.abs(a.location.y-b.location.y)<=10&&distanceTo(a,b)<=radius;
+export function nearbyPopulation(players,entities=world.getDimension('the_end').getEntities()){
+ return entities.filter(e=>e.isValid!==false&&mobs.includes(e.typeId)&&players.some(p=>sameArea(e,p,cfg.population.activeRadius)));
+}
+// Older builds selected these three from the End pool. Keep manual and named mobs.
+const retiredResidents=new Set(['warland:ender_creeper','warland:mummy_creeper','warland:skeleton_creeper']);
 export function retireDistantNatural(players,tick,entities=world.getDimension('the_end').getEntities()){
  const present=players.filter(inUmbral),d=world.getDimension('the_end'),seen=new Set();let removed=0;
- for(const e of entities)if(e.isValid&&mobs.includes(e.typeId)&&e.hasTag('wl_umbral_natural')){
+ for(const e of entities)if(e.isValid&&e.hasTag('wl_umbral_natural')){
+  if(retiredResidents.has(e.typeId)&&inUmbral(e)&&!e.nameTag){e.remove();removed++;continue;}
+  if(!mobs.includes(e.typeId))continue;
   seen.add(e.id);
   if(e.nameTag||present.some(p=>distanceTo(e,p)<=cfg.population.despawnDistance)){distantNatural.delete(e.id);continue;}
   if(!distantNatural.has(e.id))distantNatural.set(e.id,tick);
@@ -70,49 +83,127 @@ export function retireDistantNatural(players,tick,entities=world.getDimension('t
  }
  for(const id of distantNatural.keys())if(!seen.has(id))distantNatural.delete(id);return removed;
 }
+const caveUpdate=installUnderground({caverns,isGenerated});
+const populationClocks=new Map();
+let nextAnchor=0;
+function encounterFloor(x,z,y,cx,cz){
+ // Caverns are carved below surfaceAt. Resolve the actual room we are walking in.
+ const site=caverns.saved(cx,cz);
+ const room=site&&caverns.column(site,Math.floor(x),Math.floor(z));
+ if(room&&Math.abs(room.floor+1-y)<=6)return site.version===2?undefined:room.floor;
+ const t=surfaceAt(x,z);
+ if(!t.solid&&Math.abs(t.floor+1-y)<=8)return t.floor;
+}
 export function spawnPopulation(players,tick,random=Math.random,entities){
- const present=players.filter(inUmbral);if(!present.length||tick<nextSpawn)return null;nextSpawn=tick+cfg.population.retryTicks;
- const d=world.getDimension('the_end'),existing=nearbyPopulation(present,entities),cap=Math.min(cfg.population.maximum,cfg.population.cap+present.length-1);
- if(existing.length>=cap)return null;
- for(let i=0;i<48;i++){
-  const anchor=present[Math.floor(random()*present.length)],a=random()*Math.PI*2,r=cfg.population.minimumDistance+random()*(cfg.population.maximumDistance-cfg.population.minimumDistance);
-  const x=Math.floor(anchor.location.x+Math.cos(a)*r)+.5,z=Math.floor(anchor.location.z+Math.sin(a)*r)+.5,t=surfaceAt(x,z),pos={x,y:t.floor+1,z};
-  if(t.solid||!isGenerated(Math.floor(x/16),Math.floor(z/16))||present.some(p=>Math.hypot(p.location.x-x,p.location.z-z)<cfg.population.minimumDistance))continue;
-  try{let clear=true;for(let y=0;y<5;y++)if(!d.getBlock({...pos,y:pos.y+y})?.isAir)clear=false;
-   if(!clear||!naturalGround(d.getBlock({...pos,y:pos.y-1})?.typeId))continue;
-   const biome=habitatForSpawn(x,z,generatedBiomeAt,biomeAt),type=chooseHabitatMob(biome,existing,present.length,random),e=d.spawnEntity(type,pos);e.addTag('wl_umbral_natural');e.addTag('wl_habitat_'+biome);nextSpawn=tick+(biome==='watch'?(cfg.population.shadowIntervalTicks??80):cfg.population.intervalTicks);return e;
-  }catch{}
+ const present=players.filter(p=>inUmbral(p)&&!deathSpectator(p)&&!arriving.has(p.id));
+ for(const id of populationClocks.keys())if(!present.some(p=>p.id===id))populationClocks.delete(id);
+ if(!present.length)return null;
+ const d=world.getDimension('the_end'),pool=nearbyPopulation(present,entities),c=cfg.population;
+ // At most one search and one spawn per pass, even with many separate parties.
+ for(let j=0;j<present.length;j++){
+  const anchor=present[nextAnchor++%present.length];
+  const group=present.filter(p=>sameArea(anchor,p,c.activeRadius));
+  const existing=nearbyPopulation(group,pool),cap=Math.min(c.maximum,c.cap+group.length-1);
+  let clock=populationClocks.get(anchor.id);
+  if(!clock){clock=createPopulationCadence(c);populationClocks.set(anchor.id,clock);}
+  const velocity=anchor.getVelocity(),running=anchor.isSprinting||Math.hypot(velocity.x,velocity.z)>.16;
+  if(!clock.ready(tick,existing.length,cap,group.length,running))continue;
+  const heading=Math.atan2(velocity.z,velocity.x);
+  for(let i=0;i<48;i++){
+   // Give runners a chance to see danger ahead. Keep a full-circle fallback.
+   const a=running&&i<32?heading+(random()-.5)*1.35:random()*Math.PI*2;
+   const r=c.minimumDistance+random()*(c.maximumDistance-c.minimumDistance);
+   const x=Math.floor(anchor.location.x+Math.cos(a)*r)+.5,z=Math.floor(anchor.location.z+Math.sin(a)*r)+.5;
+   const cx=Math.floor(x/16),cz=Math.floor(z/16);
+   if(present.some(p=>Math.hypot(p.location.x-x,p.location.z-z)<c.minimumDistance))continue;
+   try{
+    if(!isGenerated(cx,cz))continue;
+    const floor=encounterFloor(x,z,anchor.location.y,cx,cz);
+    if(floor===undefined)continue;
+    const pos={x,y:floor+1,z},ground=d.getBlock({x,y:floor,z})?.typeId;
+    if(!naturalGround(ground)&&ground!=='minecraft:calcite')continue;
+    if(existing.some(e=>distanceTo(e,{location:pos})<3))continue;
+    const biome=habitatForSpawn(x,z,generatedBiomeAt,biomeAt),type=chooseHabitatMob(biome,existing,group.length,random);
+    const clearance=type==='warland:shadow_boss_prototype'?5:3;
+    let clear=true;
+    for(let y=0;y<clearance;y++)if(!d.getBlock({...pos,y:pos.y+y})?.isAir){clear=false;break;}
+    if(!clear)continue;
+    const e=d.spawnEntity(type,pos);e.addTag('wl_umbral_natural');e.addTag('wl_habitat_'+biome);
+    for(const p of group){
+     let local=populationClocks.get(p.id);
+     if(!local){local=createPopulationCadence(c);populationClocks.set(p.id,local);}
+     local.spawned(tick,existing.length+1,cap,biome);
+    }
+    return e;
+   }catch{} // Simulation edge can unload between the floor and the spawn.
+  }
+  return null;
  }
  return null;
 }
 async function menu(p){
+ if(!inUmbral(p)&&!admin(p))return;
  const here=inUmbral(p),f=new ActionFormData().title('El Umbral').body(here?`${generatedBiomeAt(p.location.x,p.location.z).name}\nMobs: ${nearbyPopulation([p]).length}\nEcolocalizador: clic derecho para emitir un pulso\nClaridad ${clarityLevel(p)===2?'II':clarityLevel(p)===1?'I':'—'}: ${Math.ceil((clarityLevel(p)===2?remainingClearSight(p):remainingBasicSight(p))/20)} s`:'Viajar al Umbral.');
- const actions=[],button=(label,action)=>{f.button(label);actions.push(action);};
- if(!here)button('Entrar al Umbral',()=>enter(p));
+ const icons={'Entrar al Umbral':'mob_shadow','Salir · Prueba':'back','Brújula · Prueba':'plot',
+  'Ver grieta · Prueba':'sanctuary','Explorar biomas':'guide','Probar pulso de ecolocalización':'mob_sculk',
+  'Claridad I · Prueba':'potion1','Claridad II · Prueba':'potion2','Ecolocalizador · Reutilizable':'mob_beetle'};
+ const actions=[],button=(label,action,glyph=icons[label])=>{f.button(label,'textures/ui/bitacora/'+glyph);actions.push(action);};
+ if(!here&&admin(p))button('Entrar al Umbral',()=>admin(p)&&!inUmbral(p)&&enter(p));
  else if(admin(p))button('Salir · Prueba',()=>leave(p));
  if(here)button('Brújula · Prueba',()=>compass.provide(p,true));
  if(admin(p)&&here){
   button('Ver grieta · Prueba',()=>rift.preview(p));
   button('Explorar biomas',()=>biomeMenu(p));
   button('Probar pulso de ecolocalización',()=>remainingVision(p)>0?clearUmbralVision(p):drinkUmbralVision(p));
-  for(const [i,name]of ['Sombra','Creeper térmico','Palpador','Rastreador','Apagavelas','Garganta Abierta'].entries())button('Invocar '+name,()=>{const v=p.getViewDirection(),x=p.location.x+v.x*8,z=p.location.z+v.z*8,t=surfaceAt(x,z);if(!t.solid)p.dimension.spawnEntity(mobs[i],{x,y:t.floor+1,z});});
+  for(const [i,name]of ['Sombra','Creeper térmico','Palpador','Cucaracha Umbral','Espectro','Aullador'].entries())button('Invocar '+name,()=>{const v=p.getViewDirection(),x=p.location.x+v.x*8,z=p.location.z+v.z*8,t=surfaceAt(x,z);if(!t.solid)p.dimension.spawnEntity(mobs[i],{x,y:t.floor+1,z});},['mob_shadow','mob_thermal','mob_tendrils','mob_beetle','mob_ghost','mob_jaw'][i]);
  }
  if(admin(p))for(const [label,item]of [['Claridad I · Prueba',BASIC_POTION],['Claridad II · Prueba',CLEAR_POTION]])button(label,()=>{const left=p.getComponent('inventory').container.addItem(new ItemStack(item));if(left)p.sendMessage('§7Libera un hueco.');});
  if(admin(p))button('Ecolocalizador · Reutilizable',()=>{const left=p.getComponent('inventory').container.addItem(new ItemStack(POTION));p.sendMessage(left?'§7Libera un hueco del inventario.':'§3Ecolocalizador entregado. Clic derecho: pulso hacia delante.');});
- const a=await f.show(p);if(!a.canceled&&p.isValid)await actions[a.selection]?.();
+ if(here)button('Reanudar música',()=>{
+  if(!inUmbral(p))return;
+  try{
+   if(umbralMusic.restart(p))p.sendMessage('§7Música reiniciada solo para ti. Revisa el volumen de ambiente.');
+   else p.sendMessage('§7La pista se iniciará al terminar la carga.');
+  }catch{p.sendMessage('§7Reintentando la reproducción en unos segundos.');}
+ },'alarma');
+ const privileged=admin(p),a=await f.show(p);if(!a.canceled&&p.isValid&&(!privileged||admin(p)))await actions[a.selection]?.();
 }
 async function biomeMenu(p){
  if(!admin(p)||!inUmbral(p))return;
  const f=new ActionFormData().title('Biomas del Umbral').body('Elige una zona nueva.');
- for(const b of cfg.biomes.catalog)f.button(b.name);f.button('Volver');
- const a=await f.show(p);if(a.canceled)return;if(a.selection===cfg.biomes.catalog.length)return menu(p);
+ for(const b of cfg.biomes.catalog)f.button(b.name,'textures/ui/bitacora/plot');
+ f.button('Cuevas del Vacío','textures/ui/bitacora/plot');f.button('Volver','textures/ui/bitacora/back');
+ const a=await f.show(p);if(a.canceled||!p.isValid||!admin(p))return;
+ if(a.selection===cfg.biomes.catalog.length+1)return menu(p);
+ if(a.selection===cfg.biomes.catalog.length&&inUmbral(p)){
+  const {location,facingLocation}=await prepareCavern(p.location);
+  if(p.isValid&&admin(p)&&inUmbral(p))p.teleport(location,{facingLocation});
+  return;
+ }
  const b=cfg.biomes.catalog[a.selection];if(!b||!p.isValid||!inUmbral(p))return;p.sendMessage('§7Preparando '+b.name+'…');
  const pos=await prepareBiome(p.location,b.id);if(p.isValid&&inUmbral(p)){p.teleport(pos);p.sendMessage('§7'+b.name+' · '+Math.floor(pos.x)+', '+pos.y+', '+Math.floor(pos.z));}
 }
 system.beforeEvents.startup.subscribe(e=>e.customCommandRegistry.registerCommand({name:'warland:umbral',description:'Viajar a la dimensión oscura o regresar',permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},o=>{if(o.sourceEntity?.typeId==='minecraft:player')system.run(()=>menu(o.sourceEntity).catch(err=>o.sourceEntity.sendMessage('§c'+err)));return {status:CustomCommandStatus.Success};}));
 world.afterEvents.itemUse.subscribe(e=>{if(e.itemStack.typeId==='warland:umbral')menu(e.source).catch(console.warn);});
 world.afterEvents.worldLoad.subscribe(()=>ensureRealm().catch(e=>console.warn('[UMBRAL] Preparación: '+e)));
-world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{applyGenerationFog(p);if(inUmbral(p)&&(!isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))||p.location.y<terrainAt(p.location.x,p.location.z).floor+1))protectArrival(p);});
+function safeUnderground(p){
+ try{
+  const l=p.location,x=Math.floor(l.x),y=Math.floor(l.y),z=Math.floor(l.z);
+  const site=caverns.saved(Math.floor(x/16),Math.floor(z/16));
+  if(!site)return false;
+  const c=caverns.column(site,x,z);
+  if(!c||y<c.floor||y+1>c.ceiling)return false;
+  const at=dy=>p.dimension.getBlock({x,y:y+dy,z});
+  return !!at(-1)?.isSolid&&[0,1].every(i=>{const b=at(i);return b&&(b.isAir||b.isLiquid)});
+ }catch{return false}
+}
+world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{
+ applyGenerationFog(p);
+ if(!inUmbral(p))return;
+ const q=p.location;
+ if(!isGenerated(Math.floor(q.x/16),Math.floor(q.z/16))||
+    (q.y<terrainAt(q.x,q.z).floor+1&&!safeUnderground(p)))protectArrival(p);
+});
 world.afterEvents.playerSpawn.subscribe(({player:p})=>system.run(()=>{
  clearFog(p);applyGenerationFog(p);if(inUmbral(p)&&(!isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))||p.location.y<22))protectArrival(p);
  if(!ItemTypes.get('warland:administracion')&&admin(p)&&!p.getDynamicProperty('warland:umbral_book')){const left=p.getComponent('inventory').container.addItem(new ItemStack('warland:umbral'));if(!left)p.setDynamicProperty('warland:umbral_book',true);}
@@ -126,6 +217,7 @@ system.runInterval(()=>{
   if(p.location.y<22&&!deathSpectator(p)){const t=terrainAt(p.location.x,p.location.z);if(isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))&&!t.solid)p.teleport({...p.location,y:t.floor+1});else ensureRealm().then(pos=>{if(p.isValid&&inUmbral(p)&&!deathSpectator(p))p.teleport(pos);});}
   applyGenerationFog(p);
  }catch(e){console.warn('[UMBRAL] '+e);}
+ caveUpdate(players,entities,system.currentTick);
  retireDistantNatural(players,system.currentTick,entities);spawnPopulation(players,system.currentTick,Math.random,entities.filter(e=>e.isValid));
 },10);
 const rift=installRift({leave,canJoin:p=>!arriving.has(p.id)});

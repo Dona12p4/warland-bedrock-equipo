@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:locker_interior",
+      "states": {
+        "warland:door": [
+          "open_east",
+          "open_west"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.warland.locker_open",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_locker_interior",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -8
+        ],
+        "size": [
+          16,
+          16,
+          16
+        ]
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:custom_components": [
+        "warland:locker_door"
+      ]
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:door') == 'open_east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              -90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:door') == 'open_west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

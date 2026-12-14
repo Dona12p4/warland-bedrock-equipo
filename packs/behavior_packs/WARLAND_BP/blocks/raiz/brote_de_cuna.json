@@ -1,0 +1,65 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:brote_de_cuna"
+    },
+    "components": {
+      "minecraft:display_name": "Brote de La Cuna",
+      "minecraft:geometry": "geometry.warland.brote_de_cuna",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_raiz_bark",
+          "render_method": "opaque"
+        },
+        "bark": {
+          "texture": "wl_raiz_bark",
+          "render_method": "opaque"
+        },
+        "moss": {
+          "texture": "wl_raiz_moss",
+          "render_method": "opaque"
+        },
+        "wood": {
+          "texture": "wl_raiz_wood",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 0,
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          16,
+          12
+        ]
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "down"
+            ],
+            "block_filter": [
+              "minecraft:dark_oak_log",
+              "warland:trenza_viva"
+            ]
+          }
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.45
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1
+      },
+      "minecraft:loot": "loot_tables/blocks/raicilla.json"
+    }
+  }
+}

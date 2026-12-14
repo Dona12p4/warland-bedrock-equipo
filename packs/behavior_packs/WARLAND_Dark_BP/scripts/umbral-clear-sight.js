@@ -17,8 +17,7 @@ const recovery=p=>!!p.getDynamicProperty('warland:devour_recovery');
 // A wave temporarily suspends sight-blocking blindness, not the potion clock.
 // Persist only an external effect so reconnect cannot lose its remaining time.
 const echoViews=new Map();
-// Fog transitions complement the actual native blindness required without
-// either clarity potion. Never substitute darkness or fake an effect icon.
+// Explore with local fog. Attack blindness remains a distinct timed effect.
 const echoFades=new Map();
 export const ECHO_FADE_TICKS=24, ECHO_FOG_STEPS=12;
 function openness(id,tick=system.currentTick){
@@ -86,7 +85,8 @@ export function finishEchoSight(p,{discard=false}={}){
  reconcileAmbientBlindness(p);
 }
 world.afterEvents.playerLeave.subscribe(({playerId})=>{echoViews.delete(playerId);echoFades.delete(playerId);});
-export const activeClarityLevel=(p,time=now())=>inUmbral(p)&&!recovery(p)&&!spectator(p)?clarityLevel(p,time):0;
+const echoArmor=p=>p.getProperty?.('warland:echo_worn')===true;
+export const activeClarityLevel=(p,time=now())=>inUmbral(p)&&!recovery(p)&&!spectator(p)?(echoArmor(p)?2:clarityLevel(p,time)):0;
 export const clearSightActive=(p,time=now())=>activeClarityLevel(p,time)===2;
 
 export function reconcileAmbientBlindness(p,time=now()){
@@ -98,18 +98,12 @@ export function reconcileAmbientBlindness(p,time=now()){
  const effect=p.getEffect('blindness'),ownedUntil=Number(p.getDynamicProperty(BLIND_KEY)??0);
  const owns=ownedUntil>0&&effect?.amplifier===0&&effect.duration>=0&&Math.abs(effect.duration-(ownedUntil-time))<=12;
  if(activeClarityLevel(p,time)>0){
-  if(effect)p.removeEffect('blindness');
-  if(p.getEffect('darkness'))p.removeEffect('darkness');
- }else if(inUmbral(p)&&!spectator(p)){
-  // Give the closing visual transition time to finish before native blindness
-  // returns. Both potions and an active sweep remain explicit exceptions.
-  if(echoFogTransitioning(p))return;
-  if(!effect||(owns&&effect.duration<500)||(effect.duration>=0&&effect.duration<40)){
-   p.addEffect('blindness',600,{amplifier:0,showParticles:false});
-   p.setDynamicProperty(BLIND_KEY,time+600);return;
-  }
-  if(!owns&&ownedUntil)p.setDynamicProperty(BLIND_KEY,undefined);
-  return;
+  // Eco exempts only ambient fog. External attacks (including a live Warden) still count.
+  const potion=clarityLevel(p,time)>0;
+  if(effect&&(owns||potion))p.removeEffect('blindness');
+  if(potion&&p.getEffect('darkness'))p.removeEffect('darkness');
+ // Ambient darkness now uses the generation-safe fog alone. Clear only
+ // our legacy effect, leaving attacks and their timers intact.
  }else if(owns)p.removeEffect('blindness');
  // Leaving never clears an unrelated, externally applied blindness effect.
  if(ownedUntil)p.setDynamicProperty(BLIND_KEY,undefined);
@@ -137,10 +131,11 @@ export function reconcileNightVision(p,time=now()){
  if(inUmbral(p)){
   if(native&&!owns)saved=preserveNative(p,native,time,saved);
   if(clearSightActive(p,time)){
-   const until=Number(p.getDynamicProperty(CLEAR_KEY))+400;
+   // Renew in batches. Never grant the potion or extend its timer.
+   const until=Math.max(Number(p.getDynamicProperty(CLEAR_KEY)??0),echoArmor(p)?time+400:0)+400;
    // The extra 20 s are removed when the potion expires. Keeping the native
    // timer above its flashing threshold avoids brightness pulses at the end.
-   if(!owns||ownedUntil<until){
+   if(!owns||ownedUntil<(echoArmor(p)?time+430:until)){
     p.addEffect('night_vision',Math.max(401,until-time),{amplifier:0,showParticles:false});
     p.setDynamicProperty(NATIVE_KEY,until);
    }

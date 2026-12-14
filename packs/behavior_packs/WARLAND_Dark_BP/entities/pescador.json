@@ -1,0 +1,50 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:pescador",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland:maniobra": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 4,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "pescador",
+          "cave_fauna",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:collision_box": {
+        "width": 1.28,
+        "height": 3.5
+      },
+      "minecraft:health": {
+        "value": 26,
+        "max": 26
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    }
+  }
+}

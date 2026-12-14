@@ -7,7 +7,7 @@ const smooth=(a,b,t)=>{const f=Math.min(1,Math.max(0,(t-a)/(b-a)));return f*f*(3
 const point=(base,forward,y,d)=>({x:base.x+forward.x*d,y:base.y+y,z:base.z+forward.z*d});
 const forwardFromYaw=a=>{const yaw=a.getRotation().y*Math.PI/180;return {x:-Math.sin(yaw),y:0,z:Math.cos(yaw)};};
 export function devourTestTarget(issuer,selected){
- if(issuer?.typeId!=='minecraft:player'||!issuer.isValid||!cfg.admins.some(n=>n.toLowerCase()===issuer.name.toLowerCase()))return {error:'Solo DanielGamerSC y Hatsudemiku pueden usar esta prueba.'};
+ if(issuer?.typeId!=='minecraft:player'||!issuer.isValid||(!cfg.admins.some(n=>n.toLowerCase()===issuer.name.toLowerCase())&&typeof world.getDynamicProperty('warland:operator_'+issuer.id)!=='string'))return {error:'Solo los administradores pueden usar esta prueba.'};
  const targets=selected===undefined?[issuer]:selected;
  if(!Array.isArray(targets)||targets.length!==1)return {error:'Selecciona exactamente un jugador conectado.'};
  const target=targets[0];
@@ -27,6 +27,7 @@ function restore(p,state,returnToStart){
  try{p.playAnimation('animation.warland.player.devour_reset',{controller:'wl_devour_player',blendOutTime:0});}catch{}
  if(p.typeId==='minecraft:player'){
   try{p.camera.clear();p.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,state.movement);p.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,state.camera);}catch{}
+  if(world.getDynamicProperty('warland:heart_overlay_v1')!==true&&!p.hasTag('warland_past_film'))try{p.onScreenDisplay.setTitle('WL_DEVOUR|OFF',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});}catch{}
  }
  if(returnToStart)try{p.teleport(state.back.location,{dimension:world.getDimension(state.back.dimension),rotation:state.back.rotation});}catch{}
  p.setDynamicProperty(KEY,undefined);
@@ -57,7 +58,7 @@ export async function startCapture(attacker,victim,travel){
   s.visual=attacker.dimension.spawnEntity('warland:shadow_devour_visual',s.base);
   s.visual.teleport(s.base,{rotation:s.rotation});
   victim.playAnimation('animation.warland.player.devour',{controller:'wl_devour_player',blendOutTime:.05});
-  if(player){victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,false);victim.camera.setCamera('minecraft:first_person');}
+  if(player){victim.onScreenDisplay.setTitle('WL_DEVOUR|ON',{subtitle:' ',fadeInDuration:0,stayDuration:200,fadeOutDuration:0});victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,false);victim.camera.setCamera('minecraft:first_person');}
   attacker.dimension.playSound('warland.shadow.devour',attacker.location,{volume:1,pitch:1});
   s.travel=travel;return true;
  }catch(e){finish(s,true);throw e;}

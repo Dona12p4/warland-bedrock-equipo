@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.frisbee": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.frisbee_colors[query.variant]"
+      ],
+      "arrays": {
+        "textures": {
+          "Array.frisbee_colors": [
+            "Texture.blue",
+            "Texture.red",
+            "Texture.white",
+            "Texture.gold"
+          ]
+        }
+      }
+    },
+    "controller.render.frisbee_held": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    }
+  }
+}

@@ -142,11 +142,6 @@
           {
             "deals_damage": "no",
             "cause": "fall"
-          },
-          {
-            "on_damage": {
-              "event": "minecraft:start_exploding_forced"
-            }
           }
         ]
       },

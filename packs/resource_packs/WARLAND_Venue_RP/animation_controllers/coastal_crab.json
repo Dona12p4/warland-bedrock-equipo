@@ -1,0 +1,350 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.coastal_crab": {
+      "initial_state": "reposo",
+      "states": {
+        "reposo": {
+          "animations": [
+            "reposo"
+          ],
+          "transitions": [
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "marcha": {
+          "animations": [
+            "marcha"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "roquedo": {
+          "animations": [
+            "roquedo"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "nado": {
+          "animations": [
+            "nado"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "garfio": {
+          "animations": [
+            "garfio"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "barrido": {
+          "animations": [
+            "barrido"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "desembarco": {
+          "animations": [
+            "desembarco"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "muda": {
+          "animations": [
+            "muda"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "carga_de_costado": {
+          "animations": [
+            "carga_de_costado"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "chorro_de_salmuera": "q.property('warland_venue:coast_pose') == 9"
+            }
+          ]
+        },
+        "chorro_de_salmuera": {
+          "animations": [
+            "chorro_de_salmuera"
+          ],
+          "transitions": [
+            {
+              "reposo": "q.property('warland_venue:coast_pose') == 0"
+            },
+            {
+              "marcha": "q.property('warland_venue:coast_pose') == 1"
+            },
+            {
+              "roquedo": "q.property('warland_venue:coast_pose') == 2"
+            },
+            {
+              "nado": "q.property('warland_venue:coast_pose') == 3"
+            },
+            {
+              "garfio": "q.property('warland_venue:coast_pose') == 4"
+            },
+            {
+              "barrido": "q.property('warland_venue:coast_pose') == 5"
+            },
+            {
+              "desembarco": "q.property('warland_venue:coast_pose') == 6"
+            },
+            {
+              "muda": "q.property('warland_venue:coast_pose') == 7"
+            },
+            {
+              "carga_de_costado": "q.property('warland_venue:coast_pose') == 8"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

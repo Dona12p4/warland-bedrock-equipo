@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:umbral_abanico"
+    },
+    "components": {
+      "minecraft:display_name": "Abanico de fulgor",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.75
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          12,
+          12
+        ]
+      },
+      "minecraft:collision_box": false,
+      "minecraft:geometry": "geometry.warland.cueva_abanico",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_gruta_abanico",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        },
+        "gema": {
+          "texture": "wl_gruta_abanico_luz",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:light_emission": 11,
+      "minecraft:light_dampening": 0
+    }
+  }
+}

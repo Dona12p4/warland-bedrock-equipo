@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:rift_ravager",
+      "textures": {
+        "default": "textures/entity/warland_venue/rift_ravager"
+      },
+      "materials": {
+        "default": "ravager"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.rift_ravager"
+      },
+      "render_controllers": [
+        "controller.render.ravager"
+      ],
+      "animations": {
+        "rest": "animation.warland_venue.rift_ravager.rest",
+        "walk": "animation.warland_venue.rift_ravager.walk",
+        "strike": "animation.warland_venue.rift_ravager.strike",
+        "actions": "controller.animation.warland_venue.rift_claw",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "rest",
+          {
+            "walk": "q.ground_speed > 0.05"
+          },
+          "actions"
+        ]
+      },
+      "particle_effects": {
+        "stun_particles": "minecraft:stunned_emitter"
+      }
+    }
+  }
+}

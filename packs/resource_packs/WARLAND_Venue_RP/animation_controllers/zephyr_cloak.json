@@ -1,0 +1,81 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.zephyr_cloak": {
+      "initial_state": "reposo",
+      "states": {
+        "reposo": {
+          "animations": [
+            "reposo"
+          ],
+          "transitions": [
+            {
+              "despliegue": "v.zephyr_mode > 0"
+            }
+          ]
+        },
+        "despliegue": {
+          "animations": [
+            "despliegue"
+          ],
+          "blend_transition": 0.18,
+          "transitions": [
+            {
+              "repliegue": "v.zephyr_mode == 0"
+            },
+            {
+              "planeo": "q.any_animation_finished"
+            }
+          ]
+        },
+        "planeo": {
+          "animations": [
+            {
+              "planeo": "1.0 - v.zephyr_flap"
+            },
+            {
+              "aleteo": "v.zephyr_flap"
+            }
+          ],
+          "blend_transition": 0.32,
+          "transitions": [
+            {
+              "repliegue": "v.zephyr_mode == 0"
+            },
+            {
+              "rafaga": "v.zephyr_mode == 2 && v.zephyr_look < -12"
+            }
+          ]
+        },
+        "rafaga": {
+          "animations": [
+            "rafaga"
+          ],
+          "blend_transition": 0.24,
+          "transitions": [
+            {
+              "repliegue": "v.zephyr_mode == 0"
+            },
+            {
+              "planeo": "v.zephyr_look > -6 || v.zephyr_mode == 1"
+            }
+          ]
+        },
+        "repliegue": {
+          "animations": [
+            "repliegue"
+          ],
+          "blend_transition": 0.22,
+          "transitions": [
+            {
+              "despliegue": "v.zephyr_mode > 0"
+            },
+            {
+              "reposo": "q.any_animation_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

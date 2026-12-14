@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.soccer.ball_first_person": {
+      "loop": true,
+      "bones": {
+        "ball": {
+          "scale": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        }
+      }
+    },
+    "animation.soccer.ball_roll": {
+      "loop": true,
+      "bones": {
+        "ball": {
+          "rotation": ["query.modified_distance_moved * 71.62", 0, 0]
+        }
+      }
+    }
+  }
+}

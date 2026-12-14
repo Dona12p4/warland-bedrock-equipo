@@ -8,7 +8,6 @@
     "conditions": [
       {
         "minecraft:spawns_on_surface": {},
-        "minecraft:spawns_underground": {},
         "minecraft:brightness_filter": {
           "min": 0,
           "max": 7,
@@ -19,7 +18,7 @@
           "max": "hard"
         },
         "minecraft:weight": {
-          "default": 14
+          "default": 2
         },
         "minecraft:density_limit": {
           "surface": 2,
@@ -29,17 +28,11 @@
           "all_of": [
             {
               "test": "has_biome_tag",
-              "value": "monster"
+              "value": "overworld"
             },
             {
               "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "sulfur_caves"
-            },
-            {
-              "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "the_end"
+              "value": "warland_overworld_difficulty"
             }
           ]
         }

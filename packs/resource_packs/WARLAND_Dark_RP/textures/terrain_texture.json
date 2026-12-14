@@ -99,6 +99,78 @@
     },
     "warland_fungus_rim": {
       "textures": "textures/blocks/umbral_fungus_rim"
+    },
+    "wl_nacar_esquisto": {
+      "textures": "textures/blocks/nacar/esquisto"
+    },
+    "wl_nacar_pizarra": {
+      "textures": "textures/blocks/nacar/pizarra"
+    },
+    "wl_nacar_laja": {
+      "textures": "textures/blocks/nacar/laja"
+    },
+    "wl_nacar_manto": {
+      "textures": "textures/blocks/nacar/manto"
+    },
+    "wl_nacar_cuarzo": {
+      "textures": "textures/blocks/nacar/cuarzo"
+    },
+    "wl_nacar_aguja": {
+      "textures": "textures/blocks/nacar/aguja"
+    },
+    "wl_nacar_pendulo": {
+      "textures": "textures/blocks/nacar/pendulo"
+    },
+    "wl_nacar_drusa": {
+      "textures": "textures/blocks/nacar/drusa"
+    },
+    "wl_nacar_nido": {
+      "textures": "textures/blocks/nacar/nido"
+    },
+    "wl_gruta_brasa_luz": {
+      "textures": "textures/blocks/gruta/brasa_luz"
+    },
+    "wl_gruta_eco_luz": {
+      "textures": "textures/blocks/gruta/eco_luz"
+    },
+    "wl_gruta_corona_luz": {
+      "textures": "textures/blocks/gruta/corona_luz"
+    },
+    "wl_gruta_fulgurita": {
+      "textures": "textures/blocks/gruta/fulgurita"
+    },
+    "wl_gruta_fulgurita_luz": {
+      "textures": "textures/blocks/gruta/fulgurita_luz"
+    },
+    "wl_gruta_resina": {
+      "textures": "textures/blocks/gruta/resina"
+    },
+    "wl_gruta_resina_luz": {
+      "textures": "textures/blocks/gruta/resina_luz"
+    },
+    "wl_gruta_basalto_azul": {
+      "textures": "textures/blocks/gruta/basalto_azul"
+    },
+    "wl_gruta_lutita": {
+      "textures": "textures/blocks/gruta/lutita"
+    },
+    "wl_gruta_abanico": {
+      "textures": "textures/blocks/gruta/abanico"
+    },
+    "wl_gruta_abanico_luz": {
+      "textures": "textures/blocks/gruta/abanico_luz"
+    },
+    "wl_gruta_lagrima": {
+      "textures": "textures/blocks/gruta/lagrima"
+    },
+    "wl_gruta_lagrima_luz": {
+      "textures": "textures/blocks/gruta/lagrima_luz"
+    },
+    "wl_gruta_sombrilla": {
+      "textures": "textures/blocks/gruta/sombrilla"
+    },
+    "wl_gruta_sombrilla_luz": {
+      "textures": "textures/blocks/gruta/sombrilla_luz"
     }
   }
 }

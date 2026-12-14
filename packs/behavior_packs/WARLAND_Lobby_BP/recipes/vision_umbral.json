@@ -1,0 +1,39 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:vision_umbral"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " C ",
+      "ASA",
+      " R "
+    ],
+    "key": {
+      "S": {
+        "item": "minecraft:sculk_sensor"
+      },
+      "C": {
+        "item": "minecraft:copper_ingot"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "R": {
+        "item": "minecraft:redstone"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:sculk_sensor"
+      }
+    ],
+    "result": {
+      "item": "warland:vision_umbral",
+      "count": 1
+    }
+  }
+}

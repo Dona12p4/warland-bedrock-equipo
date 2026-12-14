@@ -30,6 +30,8 @@ export function* preservingDimension(d,cx,cz,{recorded=false}={}){
   const b=d.getBlock(p);if(!b)throw Error('Chunk descargado durante inspeccion');
   if(natural(b.typeId))naturalCount++;
   if(recorded&&naturalCount>=1024)return {dimension:d,adopt:true,preserved:0};
+  // Keep native obsidian pillars except for the bedrock seal under them.
+  if(p.y===0&&b.typeId==='minecraft:obsidian'&&Math.abs(Math.hypot(p.x+.5,p.z+.5)-43)<9)continue;
   protectedCells.add(cell(p));const key=p.x+','+p.z;if(!columns.has(key))columns.set(key,[]);columns.get(key).push(p.y);
   if(++visited%128===0)yield;
  }

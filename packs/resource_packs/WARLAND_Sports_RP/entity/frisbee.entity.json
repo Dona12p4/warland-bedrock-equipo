@@ -1,0 +1,31 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:frisbee_projectile",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "blue": "textures/entity/frisbee_blue",
+        "red": "textures/entity/frisbee_red",
+        "white": "textures/entity/frisbee_white",
+        "gold": "textures/entity/frisbee_gold"
+      },
+      "geometry": {
+        "default": "geometry.warland.frisbee"
+      },
+      "animations": {
+        "spin": "animation.frisbee.spin"
+      },
+      "scripts": {
+        "animate": [
+          "spin"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.frisbee"
+      ]
+    }
+  }
+}

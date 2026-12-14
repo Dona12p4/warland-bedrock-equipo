@@ -29,12 +29,15 @@
           "all_of": [
             {
               "test": "has_biome_tag",
+              "value": "overworld"
+            },
+            {
+              "test": "has_biome_tag",
               "value": "desert"
             },
             {
               "test": "has_biome_tag",
-              "operator": "!=",
-              "value": "the_end"
+              "value": "warland_overworld_difficulty"
             }
           ]
         }

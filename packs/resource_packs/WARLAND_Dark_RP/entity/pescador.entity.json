@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:pescador",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/pescador"
+      },
+      "geometry": {
+        "default": "geometry.warland.pescador"
+      },
+      "animations": {
+        "reposo": "animation.warland.pescador.reposo",
+        "recoger": "animation.warland.pescador.recoger",
+        "ocultarse": "animation.warland.pescador.ocultarse",
+        "emboscada": "animation.warland.pescador.emboscada",
+        "trampa": "animation.warland.pescador.trampa"
+      },
+      "scripts": {
+        "scale": "1.55",
+        "animate": [
+          {
+            "reposo": "query.property('warland:maniobra') == 0"
+          },
+          {
+            "recoger": "query.property('warland:maniobra') == 1"
+          },
+          {
+            "ocultarse": "query.property('warland:maniobra') == 2"
+          },
+          {
+            "emboscada": "query.property('warland:maniobra') == 3"
+          },
+          {
+            "trampa": "query.property('warland:maniobra') == 4"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ]
+    }
+  }
+}

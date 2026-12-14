@@ -1,0 +1,13 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_venue:smith_preview_camp",
+      "is_spawnable": false,
+      "is_summonable": false
+    },
+    "components": {
+      "minecraft:instant_despawn": {}
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "warland:ambar_ancestral",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "minecraft:netherite_pickaxe"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland.test_dummy.walk": {
+      "loop": true,
+      "bones": {
+        "rightLeg": { "rotation": ["math.sin(query.anim_time * 360) * 25", 0, 0] },
+        "leftLeg": { "rotation": ["-math.sin(query.anim_time * 360) * 25", 0, 0] },
+        "rightArm": { "rotation": ["-math.sin(query.anim_time * 360) * 20", 0, 0] },
+        "leftArm": { "rotation": ["math.sin(query.anim_time * 360) * 20", 0, 0] }
+      }
+    }
+  }
+}

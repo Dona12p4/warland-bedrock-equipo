@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:pasado_coloso",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/pasado_coloso"
+      },
+      "geometry": {
+        "default": "geometry.warland.pasado_coloso"
+      },
+      "animations": {
+        "idle": "animation.warland.pasado.idle",
+        "performance": "animation.warland.pasado.performance_v2",
+        "orb_hidden": "animation.warland.pasado.orb_hidden",
+        "kneel_hold": "animation.warland.pasado.kneel_hold",
+        "rise": "animation.warland.pasado.rise",
+        "bridge_idle": "animation.warland.pasado.bridge_idle",
+        "handoff": "animation.warland.pasado.handoff"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "!query.property('warland:performance') && query.property('warland:rest_state') == 0"
+          },
+          {
+            "kneel_hold": "!query.property('warland:performance') && query.property('warland:rest_state') == 1"
+          },
+          {
+            "rise": "!query.property('warland:performance') && query.property('warland:rest_state') == 2"
+          },
+          {
+            "bridge_idle": "!query.property('warland:performance') && query.property('warland:rest_state') == 3"
+          },
+          {
+            "handoff": "!query.property('warland:performance') && variable.warland_join > 0.0"
+          },
+          {
+            "orb_hidden": "!query.property('warland:performance')"
+          }
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0",
+        "initialize": [
+          "variable.warland_rise_time = 0.0;",
+          "variable.warland_rest_time = 1.2;",
+          "variable.warland_join = 0.0;",
+          "variable.warland_mix = 0.0;"
+        ],
+        "pre_animation": [
+          "variable.warland_rise_time = query.property('warland:rest_state') == 2 ? math.min(9.2, math.max(variable.warland_rise_time + query.delta_time, query.property('warland:rest_time'))) : 0.0;",
+          "variable.warland_rest_time = query.property('warland:rest_state') == 3 ? math.mod(variable.warland_rest_time + query.delta_time, 24.0) : 1.2;",
+          "variable.warland_join = query.property('warland:handoff') > 0.0 ? math.min(1.0, math.max(variable.warland_join + query.delta_time * 0.5, query.property('warland:handoff'))) : 0.0;",
+          "variable.warland_mix = variable.warland_join * variable.warland_join * (3.0 - 2.0 * variable.warland_join);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.pasado_coloso"
+      ],
+      "particle_effects": {
+        "power": "warland:past_power",
+        "departure": "warland:past_departure_piece",
+        "unfurl": "warland:past_unfurl",
+        "bracer": "warland:past_bracer"
+      },
+      "min_engine_version": "1.26.0"
+    }
+  }
+}

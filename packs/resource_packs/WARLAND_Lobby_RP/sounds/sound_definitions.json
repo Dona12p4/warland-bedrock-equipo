@@ -1,0 +1,88 @@
+{
+  "format_version": "1.14.0",
+  "sound_definitions": {
+    "warland.arrival.wind": {
+      "category": "weather",
+      "sounds": [
+        {
+          "name": "sounds/arrival/wind",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.arrival.reverse": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/arrival/reverse_mixkit",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.arrival.impact": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/arrival/impact_mixkit",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.arrival.drama": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/arrival/drama_mixkit",
+          "stream": false,
+          "is3D": false,
+          "volume": 1
+        }
+      ]
+    },
+    "warland.sirena.arranque": {
+      "category": "block",
+      "max_distance": 44,
+      "sounds": [
+        {
+          "name": "sounds/sirena/arranque",
+          "volume": 0.88
+        }
+      ]
+    },
+    "warland.sirena.motor": {
+      "category": "block",
+      "max_distance": 192,
+      "sounds": [
+        {
+          "name": "sounds/sirena/motor",
+          "volume": 0.88,
+          "is3D": false
+        }
+      ]
+    },
+    "warland.libro.pasar": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/sirena/pasar",
+          "is3D": false
+        }
+      ]
+    },
+    "warland.libro.pulsar": {
+      "category": "ui",
+      "sounds": [
+        {
+          "name": "sounds/sirena/pulsar",
+          "is3D": false
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "warland:prisma_eco"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:geoda_eco"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "warland:geoda_eco"
+      },
+      {
+        "item": "minecraft:amethyst_shard"
+      }
+    ],
+    "result": {
+      "item": "warland:prisma_eco",
+      "count": 1
+    }
+  }
+}

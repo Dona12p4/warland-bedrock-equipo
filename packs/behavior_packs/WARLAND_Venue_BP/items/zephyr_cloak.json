@@ -1,0 +1,43 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:zephyr_cloak",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "warland_venue_zephyr_cloak",
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:zephyr_cloak.name"
+      },
+      "minecraft:cooldown": {
+        "category": "warland_venue:zephyr_motion",
+        "duration": 0.05
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 6
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 592
+      },
+      "minecraft:enchantable": {
+        "slot": "elytra",
+        "value": 9
+      },
+      "minecraft:repairable": {
+        "repair_items": [
+          {
+            "items": [
+              "warland_meteor:zephyr_feather"
+            ],
+            "repair_amount": 148
+          }
+        ]
+      }
+    }
+  }
+}

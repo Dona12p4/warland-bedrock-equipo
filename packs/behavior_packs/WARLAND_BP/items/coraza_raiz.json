@@ -1,0 +1,33 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:coraza_raiz",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Coraza de Raíz"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "coraza_raiz"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 8
+      },
+      "minecraft:durability": {
+        "max_durability": 592
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 15
+      }
+    }
+  }
+}

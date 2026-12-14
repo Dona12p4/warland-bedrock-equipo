@@ -1,0 +1,45 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_meteor:golden_owl",
+      "sound_effects": {
+        "reposo": "warland_venue.owl_reposo",
+        "despegue": "warland_venue.owl_despegue",
+        "planeo": "warland_venue.owl_planeo",
+        "aterrizaje": "warland_venue.owl_aterrizaje",
+        "vortice": "warland_venue.owl_vortice",
+        "picado": "warland_venue.owl_picado",
+        "andanada": "warland_venue.owl_andanada"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/golden_owl",
+        "stone": "textures/entity/warland_venue/golden_owl_stone"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.golden_owl"
+      },
+      "animations": {
+        "reposo": "animation.warland_meteor.golden_owl.reposo",
+        "despegue": "animation.warland_meteor.golden_owl.despegue",
+        "planeo": "animation.warland_meteor.golden_owl.planeo",
+        "aterrizaje": "animation.warland_meteor.golden_owl.aterrizaje",
+        "vortice": "animation.warland_meteor.golden_owl.vortice",
+        "picado": "animation.warland_meteor.golden_owl.picado",
+        "andanada": "animation.warland_meteor.golden_owl.andanada",
+        "movement": "controller.animation.warland_venue.golden_owl"
+      },
+      "scripts": {
+        "animate": [
+          "movement"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.golden_owl"
+      ]
+    }
+  }
+}

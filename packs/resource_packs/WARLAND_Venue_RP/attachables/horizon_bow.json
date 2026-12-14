@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland_meteor:horizon_bow",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/items/warland_meteor_horizon_bow_standby",
+        "bow_pulling_0": "textures/items/warland_meteor_horizon_bow_pulling_0",
+        "bow_pulling_1": "textures/items/warland_meteor_horizon_bow_pulling_1",
+        "bow_pulling_2": "textures/items/warland_meteor_horizon_bow_pulling_2",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.horizon_bow_standby",
+        "bow_pulling_0": "geometry.warland_venue.horizon_bow_pulling_0",
+        "bow_pulling_1": "geometry.warland_venue.horizon_bow_pulling_1",
+        "bow_pulling_2": "geometry.warland_venue.horizon_bow_pulling_2"
+      },
+      "animations": {
+        "wield": "animation.warland_venue.horizon_bow.wield",
+        "wield_first_person_pull": "animation.warland_venue.horizon_bow.wield_first_person_pull"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.charge_amount = math.clamp((q.main_hand_item_max_duration - (q.main_hand_item_use_duration - q.frame_alpha + 1.0)) / 16.0, 0.0, 1.0);",
+          "v.bow_tex_idx = q.main_hand_item_use_duration > 0.0 ? math.min(3, 1 + math.floor(v.charge_amount * 3.0)) : 0;"
+        ],
+        "animate": [
+          "wield",
+          {
+            "wield_first_person_pull": "query.main_hand_item_use_duration > 0.0f && c.is_first_person"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.horizon_bow"
+      ]
+    }
+  }
+}

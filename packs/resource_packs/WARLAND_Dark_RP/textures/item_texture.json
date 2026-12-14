@@ -106,6 +106,12 @@
     },
     "warland_echolocator": {
       "textures": "textures/items/warland_echolocator"
+    },
+    "wl_claridad_umbral_i": {
+      "textures": "textures/items/claridad_i"
+    },
+    "wl_claridad_umbral": {
+      "textures": "textures/items/claridad_ii"
     }
   }
 }

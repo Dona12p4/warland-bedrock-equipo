@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:mordebrote",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/mordebrote"
+      },
+      "geometry": {
+        "default": "geometry.warland.mordebrote"
+      },
+      "animations": {
+        "reposo": "animation.warland.mordebrote.reposo",
+        "morder": "animation.warland.mordebrote.morder"
+      },
+      "scripts": {
+        "scale": "1.26",
+        "animate": [
+          {
+            "reposo": "query.property('warland:maniobra') == 0"
+          },
+          {
+            "morder": "query.property('warland:maniobra') == 1"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ]
+    }
+  }
+}

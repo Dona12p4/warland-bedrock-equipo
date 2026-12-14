@@ -11,7 +11,7 @@
         "server_form_factory": {
           "type": "factory",
           "control_ids": {
-            "long_form": "@server_form.long_form",
+            "long_form": "@warland_book.route",
             "custom_form": "@warland_cash.dispatch"
           }
         }

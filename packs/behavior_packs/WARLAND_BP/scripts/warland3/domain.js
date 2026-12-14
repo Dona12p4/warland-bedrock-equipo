@@ -63,6 +63,17 @@ function post(a, kind, delta, at, operation, extra = {}) {
         a.recentOperations.shift();
     return tx;
 }
+export function marketPurchase(a, product, amount, at, operation, free) {
+    const row = {bread:[4,8],torch:[3,16],trail:[24,1],badge:[16,1]}[product];
+    if (!Array.isArray(row) || amount !== (free ? 0 : row[0])) throw Error('La oferta cambió. Abre el puesto de nuevo.');
+    if (a.balance < amount) throw Error('Warcoins insuficientes.');
+    const unique = product==='trail'||product==='badge';
+    if (unique && a.market?.[product]) throw Error('Ya tienes este cosmético.');
+    const tx = post(a, 'market_purchase', -amount, at, operation, {product, quantity:row[1], lotPrice:amount});
+    a.spentShop += amount;
+    if (unique) a.market={...a.market,[product]:true};
+    return tx;
+}
 export function recordOpening(a, at) {
     if (a.sequence !== 0)
         throw new Error("La cuenta ya está inicializada.");
@@ -105,16 +116,19 @@ export function assignDailyMissions(a, at, definitions) {
             delete a.explored[old];
     }
 }
+export function activeMission(day) {
+    return ['easy', 'medium', 'hard'].find(t => day?.[t] && !day[t].paid);
+}
 export function advanceMission(a, at, tier, missionId, amount) {
     integer(amount, "Progreso");
     const mission = a.days[localDay(at)]?.[tier];
-    if (!mission || mission.id !== missionId || mission.paid)
+    if (!mission || mission.id !== missionId || activeMission(a.days[localDay(at)]) !== tier)
         return;
     mission.progress = Math.min(mission.target, mission.progress + amount);
 }
 export function claimMission(a, at, tier) {
     const day = localDay(at), mission = a.days[day]?.[tier];
-    if (!mission || mission.progress < mission.target)
+    if (!mission || mission.progress < mission.target || (!mission.paid && activeMission(a.days[day]) !== tier))
         throw new Error("Misión incompleta.");
     if (mission.paid)
         throw new Error("La misión de hoy ya fue cobrada.");
@@ -128,6 +142,7 @@ export function rewardCompletedMissions(a, at) {
     const rewards = [];
     for (const tier of ['easy', 'medium', 'hard']) {
         const mission = a.days[localDay(at)]?.[tier];
+        if (mission && !mission.paid && mission.progress < mission.target) break;
         if (mission && !mission.paid && mission.progress >= mission.target)
             rewards.push({ tier, transaction: claimMission(a, at, tier) });
     }

@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:candil",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/candil"
+      },
+      "geometry": {
+        "default": "geometry.warland.candil"
+      },
+      "animations": {
+        "reposo": "animation.warland.candil.reposo",
+        "caminar": "animation.warland.candil.caminar",
+        "refugio": "animation.warland.candil.refugio",
+        "esporas": "animation.warland.candil.esporas"
+      },
+      "scripts": {
+        "scale": "1.41",
+        "animate": [
+          {
+            "reposo": "query.property('warland:maniobra') == 0"
+          },
+          {
+            "caminar": "query.property('warland:maniobra') == 1"
+          },
+          {
+            "refugio": "query.property('warland:maniobra') == 2"
+          },
+          {
+            "esporas": "query.property('warland:maniobra') == 3"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ]
+    }
+  }
+}

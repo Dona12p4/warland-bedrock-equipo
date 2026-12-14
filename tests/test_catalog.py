@@ -33,7 +33,7 @@ class CatalogTests(unittest.TestCase):
             if entry['category'] == 'mobs' and not entry['auxiliary']:
                 self.assertIn(entry['id'], self.actual['models'], entry['id'])
             if entry['category'] == 'sounds':
-                self.assertTrue(entry['audio'], entry['id'])
+                self.assertTrue(entry['audio'] or entry.get('sourceUrl','').startswith('https://mixkit.co/'), entry['id'])
                 for source in entry['audio']:
                     self.assertTrue((ROOT/source).is_file())
         for image in self.actual['images'].values():
@@ -56,8 +56,24 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(len(creepers),7)
         self.assertTrue(all(not e['auxiliary'] and e.get('model') for e in creepers))
         timeline=[e for e in self.actual['entries'] if e['category']=='timeline']
-        self.assertEqual([e['facts']['Día'] for e in timeline if 'facts' in e],list(range(1,8)))
-        self.assertEqual(timeline[-1]['status'],'Pendiente · bloqueado')
+        self.assertEqual([e['facts']['Día'] for e in timeline if 'facts' in e],list(range(1,31)))
+        self.assertEqual([e['facts']['Semana'] for e in timeline], [1]*7+[2]*7+[3]*7+[4]*7+[5]*2)
+        self.assertIn('ámbar',timeline[7]['name'])
+        self.assertTrue(all(e['status']=='Etapa visual preparada' for e in timeline))
+
+    def test_venue_portraits_reach_the_main_bestiary(self):
+        encounters=[e for e in self.actual['entries'] if e['category']=='mobs' and 'venue' in e.get('topics',[])]
+        self.assertEqual(len(encounters),11)
+        self.assertEqual(len({e['image'] for e in encounters}),11)
+        for row in encounters:
+            self.assertFalse(row['auxiliary'])
+            self.assertFalse(row['commands'])
+            self.assertTrue(row['sections'] and row['summary'])
+            self.assertTrue(self.actual['models'][row['model']]['texture'])
+            self.assertIn(row['image'],self.actual['images'])
+        for e in self.actual['entries']:
+            if e['category']=='mobs' and e['id'] in ('warland_venue:molt_hook_tip','warland_venue:ancient_crystal'):
+                self.assertTrue(e['auxiliary'])
 
     def test_guide_changes_invalidate_catalog_cache(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -126,7 +142,7 @@ class CatalogTests(unittest.TestCase):
             self.assertFalse((site/'stale.txt').exists())
             self.assertFalse((site/'catalogo/models/stale.js').exists())
             self.assertEqual({p.name for p in site.iterdir()}, {'packs','catalogo','docs','index.html','.nojekyll'})
-            self.assertEqual({catalog.rel(p,site) for p in (site/'packs').rglob('*') if p.is_file()}, {f['path'] for f in self.actual['files']})
+            self.assertEqual({catalog.rel(p,site) for p in (site/'packs').rglob('*') if p.is_file()}, {f['path'] for f in self.actual['files'] if not f.get('externalSource')})
 
 
 if __name__ == '__main__': unittest.main()

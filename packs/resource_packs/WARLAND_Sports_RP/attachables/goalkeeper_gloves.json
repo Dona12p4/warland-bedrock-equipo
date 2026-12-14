@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland:goalkeeper_gloves",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/goalkeeper_gloves"
+      },
+      "geometry": {
+        "default": "geometry.warland.goalkeeper_gloves"
+      },
+      "render_controllers": [
+        "controller.render.goalkeeper_gloves"
+      ]
+    }
+  }
+}

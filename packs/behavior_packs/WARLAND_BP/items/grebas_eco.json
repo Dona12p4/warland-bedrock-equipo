@@ -1,0 +1,33 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:grebas_eco",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Grebas de Eco"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "grebas_eco"
+        }
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.legs",
+        "protection": 6
+      },
+      "minecraft:durability": {
+        "max_durability": 555
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_legs",
+        "value": 15
+      }
+    }
+  }
+}

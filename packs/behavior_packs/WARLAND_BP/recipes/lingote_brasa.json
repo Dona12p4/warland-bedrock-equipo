@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "warland:lingote_brasa"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
+    "input": "warland:brasa_en_bruto",
+    "output": "warland:lingote_brasa"
+  }
+}
