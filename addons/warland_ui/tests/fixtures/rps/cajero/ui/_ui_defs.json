@@ -1,0 +1,6 @@
+{
+  "ui_defs": [
+    "ui/warland_cash.json",
+    "ui/warland_book.json"
+  ]
+}

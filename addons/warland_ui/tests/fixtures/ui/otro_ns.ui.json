@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "namespace": "otro_panel",
+  "addonId": "otro",
+  "interfaceId": "panel",
+  "tree": {
+    "type": "page",
+    "size": [200, 120],
+    "background": {"texture": "textures/otro/fondo_pizarra", "color": [0.1, 0.4, 0.3]},
+    "children": [
+      {"type": "header", "size": [180, 12], "offset": [0, -50], "font": {"color": [1, 1, 1], "scale": 1.3, "align": "left"}},
+      {"type": "textBody", "size": [180, 80], "font": {"color": [0.9, 0.9, 0.6], "scale": 0.95, "align": "right"}}
+    ]
+  }
+}

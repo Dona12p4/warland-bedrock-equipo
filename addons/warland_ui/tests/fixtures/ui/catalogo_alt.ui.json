@@ -1,0 +1,1658 @@
+{
+ "schemaVersion": 1,
+ "namespace": "prueba_catalogo",
+ "addonId": "prueba",
+ "interfaceId": "catalogo",
+ "tokens": {
+  "flags": {
+   "tab": [
+    "perfil",
+    "misiones",
+    "guia",
+    "equipos",
+    "parcelas",
+    "lobby"
+   ],
+   "capa": [
+    "rejilla",
+    "horno"
+   ],
+   "cat": [
+    "salud",
+    "provisiones",
+    "estilo"
+   ],
+   "av": [
+    "disponible",
+    "agotado"
+   ]
+  }
+ },
+ "tree": {
+  "type": "group",
+  "id": "lienzo",
+  "size": [
+   612.5,
+   348.5
+  ],
+  "children": [
+   {
+    "type": "header",
+    "id": "titulo",
+    "size": [
+     400.5,
+     24.5
+    ],
+    "offset": [
+     100.5,
+     8.5
+    ],
+    "anchor": "top_left",
+    "font": {
+     "color": [
+      0.416,
+      0.341,
+      0.286
+     ],
+     "scale": 1.161,
+     "align": "right"
+    }
+   },
+   {
+    "type": "homeBook",
+    "id": "inicio",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "frame": {
+     "texture": "textures/alterno/marco_b",
+     "nineSlice": [
+      22,
+      22,
+      22,
+      22
+     ]
+    },
+    "tabFlag": "tab",
+    "tabs": [
+     {
+      "value": "perfil",
+      "buttonIndex": 0,
+      "hit": {
+       "offset": [
+        16.5,
+        54.5
+       ],
+       "size": [
+        198.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/pestana_perfil_reposo_b",
+       "hover": "textures/alterno/pestana_perfil_foco_b",
+       "pressed": "textures/alterno/pestana_perfil_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/alterno/pestana_perfil_activa_b"
+      }
+     },
+     {
+      "value": "misiones",
+      "buttonIndex": 1,
+      "hit": {
+       "offset": [
+        16.5,
+        100.5
+       ],
+       "size": [
+        198.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/pestana_misiones_reposo_b",
+       "hover": "textures/alterno/pestana_misiones_foco_b",
+       "pressed": "textures/alterno/pestana_misiones_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/alterno/pestana_misiones_activa_b"
+      }
+     },
+     {
+      "value": "guia",
+      "buttonIndex": 2,
+      "hit": {
+       "offset": [
+        16.5,
+        146.5
+       ],
+       "size": [
+        198.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/pestana_guia_reposo_b",
+       "hover": "textures/alterno/pestana_guia_foco_b",
+       "pressed": "textures/alterno/pestana_guia_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/alterno/pestana_guia_activa_b"
+      }
+     },
+     {
+      "value": "equipos",
+      "buttonIndex": 3,
+      "hit": {
+       "offset": [
+        16.5,
+        192.5
+       ],
+       "size": [
+        198.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/pestana_equipos_reposo_b",
+       "hover": "textures/alterno/pestana_equipos_foco_b",
+       "pressed": "textures/alterno/pestana_equipos_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/alterno/pestana_equipos_activa_b"
+      }
+     },
+     {
+      "value": "parcelas",
+      "buttonIndex": 4,
+      "hit": {
+       "offset": [
+        16.5,
+        238.5
+       ],
+       "size": [
+        198.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/pestana_parcelas_reposo_b",
+       "hover": "textures/alterno/pestana_parcelas_foco_b",
+       "pressed": "textures/alterno/pestana_parcelas_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/alterno/pestana_parcelas_activa_b"
+      }
+     },
+     {
+      "value": "lobby",
+      "buttonIndex": 5,
+      "hit": {
+       "offset": [
+        16.5,
+        284.5
+       ],
+       "size": [
+        198.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/pestana_lobby_reposo_b",
+       "hover": "textures/alterno/pestana_lobby_foco_b",
+       "pressed": "textures/alterno/pestana_lobby_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/alterno/pestana_lobby_activa_b"
+      }
+     }
+    ],
+    "actions": [
+     {
+      "role": "primary",
+      "buttonIndex": 6,
+      "hit": {
+       "offset": [
+        240.5,
+        280.5
+       ],
+       "size": [
+        160.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/accion_principal_reposo_b",
+       "hover": "textures/alterno/accion_principal_foco_b",
+       "pressed": "textures/alterno/accion_principal_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        6.5,
+        6.5
+       ]
+      }
+     },
+     {
+      "role": "secondary",
+      "buttonIndex": 7,
+      "hit": {
+       "offset": [
+        410.5,
+        280.5
+       ],
+       "size": [
+        160.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/accion_secundaria_reposo_b",
+       "hover": "textures/alterno/accion_secundaria_foco_b",
+       "pressed": "textures/alterno/accion_secundaria_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null
+     },
+     {
+      "role": "admin",
+      "buttonIndex": 8,
+      "hit": {
+       "offset": [
+        514.5,
+        10.5
+       ],
+       "size": [
+        36.5,
+        36.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/accion_admin_reposo_b",
+       "hover": "textures/alterno/accion_admin_foco_b",
+       "pressed": "textures/alterno/accion_admin_pulsado_b"
+      },
+      "label": null,
+      "icon": null
+     }
+    ],
+    "tiles": {
+     "channels": "012345",
+     "firstIndex": 9,
+     "columns": 2,
+     "offset": [
+      236.5,
+      60.5
+     ],
+     "tileSize": [
+      170.5,
+      58.5
+     ],
+     "gap": [
+      8.5,
+      6.5
+     ],
+     "background": {
+      "texture": "textures/alterno/tile_fondo_b",
+      "color": [
+       0.701,
+       0.681,
+       0.606
+      ]
+     },
+     "captions": [
+      "Tiempo",
+      "Bajas PvP",
+      "Criaturas",
+      "Muertes",
+      "Warcoins",
+      "Corazones"
+     ],
+     "caption": {
+      "font": {
+       "color": [
+        0.556,
+        0.341,
+        0.286
+       ],
+       "scale": 0.811,
+       "align": "center"
+      },
+      "offset": [
+       8.5,
+       4.5
+      ],
+      "size": [
+       154.5,
+       20.5
+      ]
+     },
+     "value": {
+      "font": {
+       "color": [
+        0.311,
+        0.341,
+        0.286
+       ],
+       "scale": 1.011,
+       "align": "left"
+      },
+      "offset": [
+       8.5,
+       28.5
+      ],
+      "size": [
+       154.5,
+       24.5
+      ]
+     }
+    }
+   },
+   {
+    "type": "detailCard",
+    "id": "ficha",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "heading": {
+     "font": {
+      "color": [
+       0.396,
+       0.341,
+       0.286
+      ],
+      "scale": 1.211,
+      "align": "center"
+     },
+     "offset": [
+      24.5,
+      16.5
+     ],
+     "size": [
+      400.5,
+      28.5
+     ]
+    },
+    "description": {
+     "font": {
+      "color": [
+       0.336,
+       0.341,
+       0.286
+      ],
+      "scale": 0.961,
+      "align": "center"
+     },
+     "offset": [
+      240.5,
+      60.5
+     ],
+     "size": [
+      340.5,
+      200.5
+     ]
+    },
+    "answers": [
+     {
+      "role": "cancel",
+      "buttonIndex": 15,
+      "hit": {
+       "offset": [
+        240.5,
+        280.5
+       ],
+       "size": [
+        160.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/respuesta_cancelar_reposo_b",
+       "hover": "textures/alterno/respuesta_cancelar_foco_b",
+       "pressed": "textures/alterno/respuesta_cancelar_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null
+     },
+     {
+      "role": "confirm",
+      "buttonIndex": 16,
+      "hit": {
+       "offset": [
+        410.5,
+        280.5
+       ],
+       "size": [
+        160.5,
+        44.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/respuesta_confirmar_reposo_b",
+       "hover": "textures/alterno/respuesta_confirmar_foco_b",
+       "pressed": "textures/alterno/respuesta_confirmar_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": {
+       "size": [
+        28.5,
+        28.5
+       ],
+       "offset": [
+        8.5,
+        8.5
+       ]
+      }
+     }
+    ],
+    "flipbook": {
+     "texturePrefix": "textures/catalogo/motion_",
+     "source": {
+      "buttonIndex": 16
+     },
+     "frames": 62,
+     "frameStep": 204.5,
+     "fps": 12.5,
+     "size": [
+      192.5,
+      192.5
+     ],
+     "offset": [
+      24.5,
+      60.5
+     ],
+     "uvSize": [
+      204.5,
+      204.5
+     ],
+     "loop": true
+    }
+   },
+   {
+    "type": "referenceText",
+    "id": "articulo",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "heading": {
+     "font": {
+      "color": [
+       0.386,
+       0.341,
+       0.286
+      ],
+      "scale": 1.131,
+      "align": "center"
+     },
+     "offset": [
+      24.5,
+      12.5
+     ],
+     "size": [
+      360.5,
+      28.5
+     ]
+    },
+    "wordRole": "palabra",
+    "xKeys": "01234567",
+    "yKeys": "89abcdefo",
+    "widthKeys": "ghijmnpq",
+    "heightKeys": "012345678",
+    "art": {
+     "size": [
+      180.5,
+      180.5
+     ],
+     "offset": [
+      24.5,
+      72.5
+     ],
+     "source": {
+      "buttonIndex": 17
+     }
+    },
+    "body": {
+     "offset": [
+      228.5,
+      54.5
+     ],
+     "size": [
+      366.5,
+      270.5
+     ],
+     "font": {
+      "color": [
+       0.291,
+       0.341,
+       0.286
+      ],
+      "scale": 1.031,
+      "align": "center"
+     },
+     "lineHeight": 22.5,
+     "scroll": {
+      "width": 10.5,
+      "barTexture": "textures/alterno/barra_articulo_b",
+      "barColor": [
+       0.501,
+       0.456,
+       0.401
+      ]
+     }
+    },
+    "link": {
+     "style": {
+      "texture": "textures/alterno/subrayado_b",
+      "color": [
+       0.351,
+       0.401,
+       0.651
+      ]
+     },
+     "height": 2.5
+    }
+   },
+   {
+    "type": "illustratedCells",
+    "id": "dibujo",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "art": {
+     "style": {
+      "texture": "textures/alterno/forja_b",
+      "keepRatio": false
+     },
+     "size": [
+      360.5,
+      240.5
+     ],
+     "offset": [
+      20.5,
+      60.5
+     ]
+    },
+    "region": {
+     "firstIndex": 18
+    },
+    "cells": [
+     {
+      "role": "input",
+      "offset": [
+       36.5,
+       164.5
+      ],
+      "size": [
+       50.5,
+       50.5
+      ],
+      "interactive": {
+       "default": "textures/alterno/celda_input_reposo_b",
+       "hover": "textures/alterno/celda_input_foco_b",
+       "pressed": "textures/alterno/celda_input_pulsado_b"
+      },
+      "staticStyle": {
+       "texture": "textures/alterno/celda_input_fija_b"
+      },
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        8.5,
+        8.5
+       ]
+      }
+     },
+     {
+      "role": "fuel",
+      "offset": [
+       90.5,
+       164.5
+      ],
+      "size": [
+       50.5,
+       50.5
+      ],
+      "interactive": {
+       "default": "textures/alterno/celda_fuel_reposo_b",
+       "hover": "textures/alterno/celda_fuel_foco_b",
+       "pressed": "textures/alterno/celda_fuel_pulsado_b"
+      },
+      "staticStyle": {
+       "texture": "textures/alterno/celda_fuel_fija_b"
+      },
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        8.5,
+        8.5
+       ]
+      }
+     },
+     {
+      "role": "station",
+      "offset": [
+       144.5,
+       164.5
+      ],
+      "size": [
+       50.5,
+       50.5
+      ],
+      "interactive": {
+       "default": "textures/alterno/celda_station_reposo_b",
+       "hover": "textures/alterno/celda_station_foco_b",
+       "pressed": "textures/alterno/celda_station_pulsado_b"
+      },
+      "staticStyle": {
+       "texture": "textures/alterno/celda_station_fija_b"
+      },
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        8.5,
+        8.5
+       ]
+      }
+     },
+     {
+      "role": "origin",
+      "offset": [
+       198.5,
+       164.5
+      ],
+      "size": [
+       50.5,
+       50.5
+      ],
+      "interactive": {
+       "default": "textures/alterno/celda_origin_reposo_b",
+       "hover": "textures/alterno/celda_origin_foco_b",
+       "pressed": "textures/alterno/celda_origin_pulsado_b"
+      },
+      "staticStyle": {
+       "texture": "textures/alterno/celda_origin_fija_b"
+      },
+      "icon": null
+     }
+    ]
+   },
+   {
+    "type": "recipeDiagram",
+    "id": "receta",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "layerFlag": "capa",
+    "layers": [
+     {
+      "id": "rejilla",
+      "background": {
+       "texture": "textures/alterno/capa_rejilla_b"
+      }
+     },
+     {
+      "id": "horno",
+      "background": {
+       "texture": "textures/alterno/capa_horno_b",
+       "nineSlice": [
+        13,
+        13,
+        13,
+        13
+       ]
+      }
+     }
+    ],
+    "region": {
+     "firstIndex": 22
+    },
+    "slots": [
+     {
+      "role": "g0",
+      "kind": "ingredient",
+      "offset": [
+       80.5,
+       120.5
+      ],
+      "size": [
+       44.5,
+       44.5
+      ],
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        6.5,
+        6.5
+       ]
+      },
+      "states": {
+       "default": "textures/alterno/casilla_g0_reposo_b",
+       "hover": "textures/alterno/casilla_g0_foco_b",
+       "pressed": "textures/alterno/casilla_g0_pulsado_b"
+      }
+     },
+     {
+      "role": "g1",
+      "kind": "ingredient",
+      "offset": [
+       128.5,
+       120.5
+      ],
+      "size": [
+       44.5,
+       44.5
+      ],
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        6.5,
+        6.5
+       ]
+      }
+     },
+     {
+      "role": "fuel",
+      "kind": "ingredient",
+      "offset": [
+       104.5,
+       180.5
+      ],
+      "size": [
+       44.5,
+       44.5
+      ],
+      "icon": {
+       "size": [
+        32.5,
+        32.5
+       ],
+       "offset": [
+        6.5,
+        6.5
+       ]
+      }
+     },
+     {
+      "role": "out",
+      "kind": "result",
+      "offset": [
+       426.5,
+       124.5
+      ],
+      "size": [
+       120.5,
+       120.5
+      ],
+      "icon": {
+       "size": [
+        96.5,
+        96.5
+       ],
+       "offset": [
+        12.5,
+        12.5
+       ]
+      },
+      "states": {
+       "default": "textures/alterno/casilla_resultado_reposo_b",
+       "hover": "textures/alterno/casilla_resultado_foco_b",
+       "pressed": "textures/alterno/casilla_resultado_pulsado_b"
+      }
+     }
+    ]
+   },
+   {
+    "type": "shopGrid",
+    "id": "tienda",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "categoryFlag": "cat",
+    "categories": [
+     {
+      "value": "salud",
+      "style": {
+       "texture": "textures/alterno/categoria_salud_b"
+      },
+      "icon": {
+       "size": [
+        80.5,
+        80.5
+       ],
+       "offset": [
+        76.5,
+        70.5
+       ]
+      }
+     },
+     {
+      "value": "provisiones",
+      "style": {
+       "texture": "textures/alterno/categoria_provisiones_b"
+      },
+      "icon": {
+       "size": [
+        80.5,
+        80.5
+       ],
+       "offset": [
+        76.5,
+        70.5
+       ]
+      }
+     },
+     {
+      "value": "estilo",
+      "style": {
+       "texture": "textures/alterno/categoria_estilo_b"
+      },
+      "icon": {
+       "size": [
+        80.5,
+        80.5
+       ],
+       "offset": [
+        76.5,
+        70.5
+       ]
+      }
+     }
+    ],
+    "balance": {
+     "font": {
+      "color": [
+       0.511,
+       0.341,
+       0.286
+      ],
+      "scale": 0.991,
+      "align": "right"
+     },
+     "offset": [
+      40.5,
+      240.5
+     ],
+     "size": [
+      180.5,
+      24.5
+     ]
+    },
+    "offers": {
+     "firstIndex": 26,
+     "count": 2,
+     "availabilityFlag": "av"
+    },
+    "offersOffset": [
+     238.5,
+     100.5
+    ],
+    "rowSize": [
+     342.5,
+     72.5
+    ],
+    "rowGap": 6.5,
+    "item": {
+     "hit": {
+      "offset": [
+       0.5,
+       0.5
+      ],
+      "size": [
+       342.5,
+       72.5
+      ]
+     },
+     "textures": {
+      "default": "textures/alterno/oferta_reposo_b",
+      "hover": "textures/alterno/oferta_foco_b",
+      "pressed": "textures/alterno/oferta_pulsado_b"
+     },
+     "label": {
+      "color": [
+       0.326,
+       0.366,
+       0.306
+      ],
+      "scale": 0.911,
+      "inset": 68
+     },
+     "icon": {
+      "size": [
+       36.5,
+       36.5
+      ],
+      "offset": [
+       4.5,
+       18.5
+      ]
+     }
+    },
+    "price": {
+     "font": {
+      "color": [
+       0.606,
+       0.341,
+       0.286
+      ],
+      "scale": 0.891,
+      "align": "left"
+     },
+     "offset": [
+      200.5,
+      44.5
+     ],
+     "size": [
+      132.5,
+      20.5
+     ]
+    },
+    "availability": {
+     "disponible": {
+      "style": {
+       "texture": "textures/alterno/oferta_disponible_b"
+      }
+     },
+     "agotado": {
+      "style": {
+       "texture": "textures/alterno/oferta_agotada_b",
+       "color": [
+        0.551,
+        0.551,
+        0.551
+       ]
+      },
+      "text": {
+       "font": {
+        "color": [
+         0.651,
+         0.341,
+         0.286
+        ],
+        "scale": 0.811,
+        "align": "center"
+       },
+       "offset": [
+        48.5,
+        44.5
+       ],
+       "size": [
+        140.5,
+        20.5
+       ]
+      }
+     }
+    },
+    "exit": {
+     "role": "exit",
+     "hit": {
+      "offset": [
+       238.5,
+       264.5
+      ],
+      "size": [
+       342.5,
+       46.5
+      ]
+     },
+     "textures": {
+      "default": "textures/alterno/salida_tienda_reposo_b",
+      "hover": "textures/alterno/salida_tienda_foco_b",
+      "pressed": "textures/alterno/salida_tienda_pulsado_b"
+     },
+     "label": {
+      "color": [
+       0.356,
+       0.366,
+       0.306
+      ],
+      "scale": 0.931,
+      "inset": 14
+     },
+     "icon": null
+    }
+   },
+   {
+    "type": "confirmPurchase",
+    "id": "compra",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "heading": {
+     "font": {
+      "color": [
+       0.381,
+       0.341,
+       0.286
+      ],
+      "scale": 1.141,
+      "align": "center"
+     },
+     "offset": [
+      24.5,
+      16.5
+     ],
+     "size": [
+      360.5,
+      28.5
+     ]
+    },
+    "quote": {
+     "font": {
+      "color": [
+       0.321,
+       0.341,
+       0.286
+      ],
+      "scale": 0.951,
+      "align": "center"
+     },
+     "offset": [
+      240.5,
+      72.5
+     ],
+     "size": [
+      338.5,
+      188.5
+     ]
+    },
+    "confirm": {
+     "buttonIndex": 33,
+     "hit": {
+      "offset": [
+       240.5,
+       280.5
+      ],
+      "size": [
+       160.5,
+       44.5
+      ]
+     },
+     "textures": {
+      "default": "textures/alterno/comprar_si_reposo_b",
+      "hover": "textures/alterno/comprar_si_foco_b",
+      "pressed": "textures/alterno/comprar_si_pulsado_b"
+     },
+     "label": {
+      "color": [
+       0.356,
+       0.366,
+       0.306
+      ],
+      "scale": 0.931,
+      "inset": 14
+     },
+     "icon": null
+    },
+    "cancel": {
+     "buttonIndex": 34,
+     "hit": {
+      "offset": [
+       410.5,
+       280.5
+      ],
+      "size": [
+       160.5,
+       44.5
+      ]
+     },
+     "textures": {
+      "default": "textures/alterno/comprar_no_reposo_b",
+      "hover": "textures/alterno/comprar_no_foco_b",
+      "pressed": "textures/alterno/comprar_no_pulsado_b"
+     },
+     "label": {
+      "color": [
+       0.356,
+       0.366,
+       0.306
+      ],
+      "scale": 0.931,
+      "inset": 14
+     },
+     "icon": null
+    },
+    "price": {
+     "buttonIndex": 35,
+     "font": {
+      "color": [
+       0.581,
+       0.341,
+       0.286
+      ],
+      "scale": 1.061,
+      "align": "left"
+     },
+     "offset": [
+      400.5,
+      240.5
+     ],
+     "size": [
+      172.5,
+      24.5
+     ]
+    }
+   },
+   {
+    "type": "slotGrid",
+    "id": "mochila",
+    "size": [
+     612.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "firstIndex": 36,
+    "count": 42,
+    "columns": 9,
+    "cell": {
+     "size": [
+      36.5,
+      36.5
+     ],
+     "gap": [
+      2.5,
+      4.5
+     ],
+     "background": {
+      "texture": "textures/alterno/casilla_b"
+     },
+     "icon": {
+      "size": [
+       32.5,
+       32.5
+      ],
+      "offset": [
+       2.5,
+       2.5
+      ]
+     },
+     "count": {
+      "font": {
+       "color": [
+        0.726,
+        0.341,
+        0.286
+       ],
+       "scale": 0.711,
+       "align": "left"
+      },
+      "offset": [
+       0.5,
+       18.5
+      ],
+      "size": [
+       34.5,
+       16.5
+      ]
+     }
+    },
+    "actions": [
+     {
+      "role": "back",
+      "buttonIndex": 78,
+      "hit": {
+       "offset": [
+        20.5,
+        300.5
+       ],
+       "size": [
+        186.5,
+        40.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/mochila_volver_reposo_b",
+       "hover": "textures/alterno/mochila_volver_foco_b",
+       "pressed": "textures/alterno/mochila_volver_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null
+     },
+     {
+      "role": "refresh",
+      "buttonIndex": 79,
+      "hit": {
+       "offset": [
+        212.5,
+        300.5
+       ],
+       "size": [
+        186.5,
+        40.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/mochila_actualizar_reposo_b",
+       "hover": "textures/alterno/mochila_actualizar_foco_b",
+       "pressed": "textures/alterno/mochila_actualizar_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null
+     }
+    ]
+   },
+   {
+    "type": "welcomeNotice",
+    "id": "aviso",
+    "size": [
+     592.5,
+     348.5
+    ],
+    "anchor": "top_left",
+    "background": {
+     "texture": "textures/alterno/aviso_fondo_b"
+    },
+    "image": {
+     "style": {
+      "texture": "textures/alterno/aviso_logo_b"
+     },
+     "size": [
+      128.5,
+      64.5
+     ],
+     "offset": [
+      232.5,
+      16.5
+     ]
+    },
+    "lines": [
+     {
+      "text": "ANTES DE EMPEZAR",
+      "font": {
+       "color": [
+        0.701,
+        0.341,
+        0.286
+       ],
+       "scale": 1.311,
+       "align": "right"
+      },
+      "offset": [
+       0.5,
+       88.5
+      ],
+      "size": [
+       592.5,
+       28.5
+      ]
+     },
+     {
+      "text": "Brillo al 100 % y HUD visible.",
+      "font": {
+       "color": [
+        0.451,
+        0.341,
+        0.286
+       ],
+       "scale": 0.911,
+       "align": "center"
+      },
+      "offset": [
+       24.5,
+       128.5
+      ],
+      "size": [
+       544.5,
+       20.5
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "role": "settings",
+      "buttonIndex": 80,
+      "hit": {
+       "offset": [
+        24.5,
+        280.5
+       ],
+       "size": [
+        260.5,
+        48.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/aviso_ajustar_reposo_b",
+       "hover": "textures/alterno/aviso_ajustar_foco_b",
+       "pressed": "textures/alterno/aviso_ajustar_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null
+     },
+     {
+      "role": "start",
+      "buttonIndex": 81,
+      "hit": {
+       "offset": [
+        304.5,
+        280.5
+       ],
+       "size": [
+        260.5,
+        48.5
+       ]
+      },
+      "textures": {
+       "default": "textures/alterno/aviso_empezar_reposo_b",
+       "hover": "textures/alterno/aviso_empezar_foco_b",
+       "pressed": "textures/alterno/aviso_empezar_pulsado_b"
+      },
+      "label": {
+       "color": [
+        0.356,
+        0.366,
+        0.306
+       ],
+       "scale": 0.931,
+       "inset": 14
+      },
+      "icon": null
+     }
+    ]
+   },
+   {
+    "type": "progressBar",
+    "id": "avance",
+    "size": [
+     208.5,
+     20.5
+    ],
+    "offset": [
+     240.5,
+     320.5
+    ],
+    "anchor": "top_left",
+    "steps": 10,
+    "source": {
+     "from": "button",
+     "buttonIndex": 82
+    },
+    "label": {
+     "from": "text"
+    },
+    "track": {
+     "texture": "textures/alterno/barra_fondo_b",
+     "nineSlice": [
+      13,
+      13,
+      13,
+      13
+     ]
+    },
+    "fill": {
+     "texture": "textures/alterno/barra_relleno_b",
+     "nineSlice": [
+      10,
+      10,
+      10,
+      10
+     ],
+     "color": [
+      0.401,
+      0.651,
+      0.426
+     ]
+    },
+    "fillInset": [
+     4.5,
+     4.5
+    ],
+    "labelFont": {
+     "color": [
+      0.741,
+      0.341,
+      0.286
+     ],
+     "scale": 0.711,
+     "align": "right"
+    },
+    "labelOffset": [
+     0.5,
+     2.5
+    ]
+   },
+   {
+    "type": "achievementBadge",
+    "id": "logro",
+    "size": [
+     80.5,
+     96.5
+    ],
+    "offset": [
+     520.5,
+     240.5
+    ],
+    "anchor": "top_left",
+    "buttonIndex": 83,
+    "states": [
+     "locked",
+     "unlocked",
+     "new"
+    ],
+    "interactive": true,
+    "styles": {
+     "locked": {
+      "texture": "textures/alterno/logro_bloqueado_b"
+     },
+     "unlocked": {
+      "texture": "textures/alterno/logro_abierto_b"
+     },
+     "new": {
+      "texture": "textures/alterno/logro_nuevo_b",
+      "color": [
+       0.751,
+       0.676,
+       0.401
+      ]
+     }
+    },
+    "icon": {
+     "size": [
+      48.5,
+      48.5
+     ],
+     "offset": [
+      16.5,
+      8.5
+     ],
+     "source": "button_icon"
+    },
+    "lockedIcon": {
+     "style": {
+      "texture": "textures/alterno/logro_candado_b"
+     },
+     "size": [
+      32.5,
+      32.5
+     ],
+     "offset": [
+      24.5,
+      16.5
+     ]
+    },
+    "caption": {
+     "font": {
+      "color": [
+       0.351,
+       0.341,
+       0.286
+      ],
+      "scale": 0.661,
+      "align": "right"
+     },
+     "offset": [
+      0.5,
+      64.5
+     ],
+     "size": [
+      80.5,
+      28.5
+     ]
+    },
+    "newMark": {
+     "style": {
+      "texture": "textures/alterno/logro_marca_nuevo_b"
+     },
+     "size": [
+      20.5,
+      20.5
+     ],
+     "offset": [
+      60.5,
+      0.5
+     ]
+    }
+   }
+  ]
+ }
+}

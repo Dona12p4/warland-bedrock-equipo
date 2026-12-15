@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Warland UI · enrutador",
+    "description": "Enrutador de formularios de Warland UI",
+    "uuid": "62e562ea-c04b-4b47-9838-4a56a2208a12",
+    "version": [
+      0,
+      1,
+      2
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "364b494f-8529-4b36-8a34-a3253b0ae7f2",
+      "version": [
+        0,
+        1,
+        2
+      ]
+    }
+  ]
+}

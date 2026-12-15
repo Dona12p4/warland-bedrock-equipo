@@ -1,0 +1,3138 @@
+{
+  "namespace": "prueba_libro",
+  "root": {
+    "anims": [
+      "@prueba_libro.prueba_libro_giro_ida"
+    ],
+    "controls": [
+      {
+        "prueba_libro_hoja_background": {
+          "keep_ratio": false,
+          "nineslice_size": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "texture": "textures/prueba/papel_crema",
+          "type": "image"
+        }
+      },
+      {
+        "prueba_libro_titulo": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text - '[WLUI1|prueba|libro]' - '[pag:1]' - '[pag:2]' - '[tab:lista]' - '[tab:rejilla]')",
+              "target_property_name": "#text"
+            }
+          ],
+          "color": [
+            0.31,
+            0.17,
+            0.09
+          ],
+          "font_scale_factor": 1.15,
+          "localize": false,
+          "offset": [
+            16,
+            11
+          ],
+          "size": [
+            280,
+            13
+          ],
+          "text": "#text",
+          "text_alignment": "center",
+          "type": "label"
+        }
+      },
+      {
+        "prueba_libro_secciones": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "controls": [
+            {
+              "prueba_libro_secciones_bar": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_name": "form_buttons",
+                "controls": [
+                  {
+                    "prueba_libro_secciones_tab_lista": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 0,
+                      "controls": [
+                        {
+                          "prueba_libro_secciones_tab_lista_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_secciones_tab_lista_default": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/pestana_a_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_secciones_tab_lista_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/pestana_a_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_secciones_tab_lista_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/pestana_a_pulsada",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_secciones_tab_lista_default",
+                            "hover_control": "prueba_libro_secciones_tab_lista_hover",
+                            "pressed_control": "prueba_libro_secciones_tab_lista_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_secciones_tab_lista_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.11,
+                              0.21,
+                              0.41
+                            ],
+                            "font_scale_factor": 0.83,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              5,
+                              0
+                            ],
+                            "size": [
+                              "100% - 5px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        71,
+                        17
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_secciones_tab_rejilla": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 1,
+                      "controls": [
+                        {
+                          "prueba_libro_secciones_tab_rejilla_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_secciones_tab_rejilla_default": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/pestana_b_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_secciones_tab_rejilla_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/pestana_b_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_secciones_tab_rejilla_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/pestana_b_pulsada",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_secciones_tab_rejilla_default",
+                            "hover_control": "prueba_libro_secciones_tab_rejilla_hover",
+                            "pressed_control": "prueba_libro_secciones_tab_rejilla_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        71,
+                        0
+                      ],
+                      "size": [
+                        71,
+                        17
+                      ],
+                      "type": "panel"
+                    }
+                  }
+                ],
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  280,
+                  17
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "prueba_libro_indice": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[tab:lista]') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "prueba_libro_indice_port": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "prueba_libro_indice_content": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "collection_name": "form_buttons",
+                            "controls": [
+                              {
+                                "prueba_libro_indice_row_2": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:1]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 2,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_2_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_2_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_2_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_2_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_2_default",
+                                        "hover_control": "prueba_libro_indice_row_2_hover",
+                                        "pressed_control": "prueba_libro_indice_row_2_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_2_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_2_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_3": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:1]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 3,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_3_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_3_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_3_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_3_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_3_default",
+                                        "hover_control": "prueba_libro_indice_row_3_hover",
+                                        "pressed_control": "prueba_libro_indice_row_3_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_3_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_3_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    19
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_4": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:1]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 4,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_4_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_4_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_4_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_4_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_4_default",
+                                        "hover_control": "prueba_libro_indice_row_4_hover",
+                                        "pressed_control": "prueba_libro_indice_row_4_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_4_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_4_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    38
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_5": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:1]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 5,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_5_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_5_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_5_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_5_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_5_default",
+                                        "hover_control": "prueba_libro_indice_row_5_hover",
+                                        "pressed_control": "prueba_libro_indice_row_5_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_5_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_5_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    57
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_6": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:2]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 6,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_6_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_6_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_6_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_6_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_6_default",
+                                        "hover_control": "prueba_libro_indice_row_6_hover",
+                                        "pressed_control": "prueba_libro_indice_row_6_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_6_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_6_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_7": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:2]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 7,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_7_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_7_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_7_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_7_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_7_default",
+                                        "hover_control": "prueba_libro_indice_row_7_hover",
+                                        "pressed_control": "prueba_libro_indice_row_7_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_7_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_7_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    19
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_8": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:2]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 8,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_8_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_8_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_8_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_8_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_8_default",
+                                        "hover_control": "prueba_libro_indice_row_8_hover",
+                                        "pressed_control": "prueba_libro_indice_row_8_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_8_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_8_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    38
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              },
+                              {
+                                "prueba_libro_indice_row_9": {
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#title_text"
+                                    },
+                                    {
+                                      "binding_type": "view",
+                                      "source_property_name": "(not ((#title_text - '[pag:2]') = #title_text))",
+                                      "target_property_name": "#visible"
+                                    }
+                                  ],
+                                  "collection_index": 9,
+                                  "controls": [
+                                    {
+                                      "prueba_libro_indice_row_9_button": {
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_type": "collection_details"
+                                          }
+                                        ],
+                                        "button_mappings": [
+                                          {
+                                            "from_button_id": "button.menu_select",
+                                            "mapping_type": "pressed",
+                                            "to_button_id": "button.form_button_click"
+                                          },
+                                          {
+                                            "from_button_id": "button.menu_ok",
+                                            "mapping_type": "focused",
+                                            "to_button_id": "button.form_button_click"
+                                          }
+                                        ],
+                                        "controls": [
+                                          {
+                                            "prueba_libro_indice_row_9_default": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_reposo",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_9_hover": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_foco",
+                                              "type": "image"
+                                            }
+                                          },
+                                          {
+                                            "prueba_libro_indice_row_9_pressed": {
+                                              "keep_ratio": false,
+                                              "size": [
+                                                "100%",
+                                                "100%"
+                                              ],
+                                              "texture": "textures/prueba/fila_pulsada",
+                                              "type": "image"
+                                            }
+                                          }
+                                        ],
+                                        "default_control": "prueba_libro_indice_row_9_default",
+                                        "hover_control": "prueba_libro_indice_row_9_hover",
+                                        "pressed_control": "prueba_libro_indice_row_9_pressed",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "type": "button"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_9_label": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_text",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(#form_button_text - '[nuevo]')",
+                                            "target_property_name": "#text"
+                                          }
+                                        ],
+                                        "color": [
+                                          0.2,
+                                          0.13,
+                                          0.07
+                                        ],
+                                        "font_scale_factor": 0.87,
+                                        "layer": 1,
+                                        "localize": false,
+                                        "offset": [
+                                          23,
+                                          0
+                                        ],
+                                        "size": [
+                                          "100% - 23px",
+                                          "100%"
+                                        ],
+                                        "text": "#text",
+                                        "type": "label"
+                                      }
+                                    },
+                                    {
+                                      "prueba_libro_indice_row_9_icon": {
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "bindings": [
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture",
+                                            "binding_name_override": "#texture",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_collection_name": "form_buttons",
+                                            "binding_name": "#form_button_texture_file_system",
+                                            "binding_name_override": "#texture_file_system",
+                                            "binding_type": "collection"
+                                          },
+                                          {
+                                            "binding_type": "view",
+                                            "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                            "target_property_name": "#visible"
+                                          }
+                                        ],
+                                        "layer": 2,
+                                        "offset": [
+                                          4,
+                                          3
+                                        ],
+                                        "size": [
+                                          13,
+                                          13
+                                        ],
+                                        "type": "image"
+                                      }
+                                    }
+                                  ],
+                                  "offset": [
+                                    0,
+                                    57
+                                  ],
+                                  "size": [
+                                    "100%",
+                                    19
+                                  ],
+                                  "type": "panel"
+                                }
+                              }
+                            ],
+                            "size": [
+                              "100%",
+                              76
+                            ],
+                            "type": "panel"
+                          }
+                        }
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        "100%"
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_indice_bar": {
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "controls": [
+                        {
+                          "prueba_libro_indice_track": {
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "panel"
+                          }
+                        },
+                        {
+                          "prueba_libro_indice_box": {
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/prueba/barra_lapiz",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "size": [
+                        4,
+                        "100%"
+                      ],
+                      "type": "panel"
+                    }
+                  }
+                ],
+                "offset": [
+                  3,
+                  21
+                ],
+                "scroll_box_and_track_panel": "prueba_libro_indice_bar",
+                "scroll_content": "prueba_libro_indice_content",
+                "scroll_view_port": "prueba_libro_indice_port",
+                "scrollbar_box": "prueba_libro_indice_box",
+                "scrollbar_track": "prueba_libro_indice_track",
+                "size": [
+                  270,
+                  140
+                ],
+                "type": "scroll_view"
+              }
+            },
+            {
+              "prueba_libro_cromos": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[tab:rejilla]') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_name": "form_buttons",
+                "controls": [
+                  {
+                    "prueba_libro_cromos_card_10": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 10,
+                      "controls": [
+                        {
+                          "prueba_libro_cromos_card_10_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_cromos_card_10_default": {
+                                  "keep_ratio": true,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_10_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_10_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_pulsado",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_cromos_card_10_default",
+                            "hover_control": "prueba_libro_cromos_card_10_hover",
+                            "pressed_control": "prueba_libro_cromos_card_10_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_10_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.43,
+                              0.05,
+                              0.12
+                            ],
+                            "font_scale_factor": 0.74,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              3,
+                              0
+                            ],
+                            "size": [
+                              "100% - 3px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_10_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              28,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        86,
+                        64
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_cromos_card_11": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 11,
+                      "controls": [
+                        {
+                          "prueba_libro_cromos_card_11_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_cromos_card_11_default": {
+                                  "keep_ratio": true,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_11_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_11_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_pulsado",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_cromos_card_11_default",
+                            "hover_control": "prueba_libro_cromos_card_11_hover",
+                            "pressed_control": "prueba_libro_cromos_card_11_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_11_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.43,
+                              0.05,
+                              0.12
+                            ],
+                            "font_scale_factor": 0.74,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              3,
+                              0
+                            ],
+                            "size": [
+                              "100% - 3px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_11_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              28,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        91,
+                        0
+                      ],
+                      "size": [
+                        86,
+                        64
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_cromos_card_12": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 12,
+                      "controls": [
+                        {
+                          "prueba_libro_cromos_card_12_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_cromos_card_12_default": {
+                                  "keep_ratio": true,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_12_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_12_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_pulsado",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_cromos_card_12_default",
+                            "hover_control": "prueba_libro_cromos_card_12_hover",
+                            "pressed_control": "prueba_libro_cromos_card_12_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_12_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.43,
+                              0.05,
+                              0.12
+                            ],
+                            "font_scale_factor": 0.74,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              3,
+                              0
+                            ],
+                            "size": [
+                              "100% - 3px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_12_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              28,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        182,
+                        0
+                      ],
+                      "size": [
+                        86,
+                        64
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_cromos_card_13": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 13,
+                      "controls": [
+                        {
+                          "prueba_libro_cromos_card_13_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_cromos_card_13_default": {
+                                  "keep_ratio": true,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_13_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_13_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_pulsado",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_cromos_card_13_default",
+                            "hover_control": "prueba_libro_cromos_card_13_hover",
+                            "pressed_control": "prueba_libro_cromos_card_13_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_13_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.43,
+                              0.05,
+                              0.12
+                            ],
+                            "font_scale_factor": 0.74,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              3,
+                              0
+                            ],
+                            "size": [
+                              "100% - 3px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_13_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              28,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        0,
+                        70
+                      ],
+                      "size": [
+                        86,
+                        64
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_cromos_card_14": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 14,
+                      "controls": [
+                        {
+                          "prueba_libro_cromos_card_14_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_cromos_card_14_default": {
+                                  "keep_ratio": true,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_14_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_14_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_pulsado",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_cromos_card_14_default",
+                            "hover_control": "prueba_libro_cromos_card_14_hover",
+                            "pressed_control": "prueba_libro_cromos_card_14_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_14_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.43,
+                              0.05,
+                              0.12
+                            ],
+                            "font_scale_factor": 0.74,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              3,
+                              0
+                            ],
+                            "size": [
+                              "100% - 3px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_14_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              28,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        91,
+                        70
+                      ],
+                      "size": [
+                        86,
+                        64
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_cromos_card_15": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 15,
+                      "controls": [
+                        {
+                          "prueba_libro_cromos_card_15_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_cromos_card_15_default": {
+                                  "keep_ratio": true,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_15_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_cromos_card_15_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/cromo_pulsado",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_cromos_card_15_default",
+                            "hover_control": "prueba_libro_cromos_card_15_hover",
+                            "pressed_control": "prueba_libro_cromos_card_15_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_15_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.43,
+                              0.05,
+                              0.12
+                            ],
+                            "font_scale_factor": 0.74,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              3,
+                              0
+                            ],
+                            "size": [
+                              "100% - 3px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_cromos_card_15_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              28,
+                              8
+                            ],
+                            "size": [
+                              30,
+                              30
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        182,
+                        70
+                      ],
+                      "size": [
+                        86,
+                        64
+                      ],
+                      "type": "panel"
+                    }
+                  }
+                ],
+                "offset": [
+                  3,
+                  21
+                ],
+                "size": [
+                  270,
+                  140
+                ],
+                "type": "panel"
+              }
+            }
+          ],
+          "offset": [
+            16,
+            28
+          ],
+          "size": [
+            280,
+            170
+          ],
+          "type": "panel"
+        }
+      },
+      {
+        "prueba_libro_sello": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "anims": [
+            "@prueba_libro.prueba_libro_latido_a"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '[sello]') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "keep_ratio": true,
+          "layer": 9,
+          "offset": [
+            -9,
+            9
+          ],
+          "size": [
+            22,
+            22
+          ],
+          "texture": "textures/prueba/sello_lacre",
+          "type": "image"
+        }
+      },
+      {
+        "prueba_libro_retrato": {
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "prueba_libro_retrato_frame": {
+                "keep_ratio": false,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/prueba/marco_retrato",
+                "type": "image"
+              }
+            },
+            {
+              "prueba_libro_retrato_icon": {
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_index": 16,
+                "layer": 1,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "type": "image"
+              }
+            }
+          ],
+          "offset": [
+            12,
+            -12
+          ],
+          "size": [
+            40,
+            40
+          ],
+          "type": "panel"
+        }
+      },
+      {
+        "prueba_libro_pie": {
+          "anchor_from": "bottom_middle",
+          "anchor_to": "bottom_middle",
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - '[sin_pie]') = #title_text)",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "prueba_libro_nota": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "controls": [
+                  {
+                    "prueba_libro_nota_port": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "clips_children": true,
+                      "controls": [
+                        {
+                          "prueba_libro_nota_content": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "controls": [
+                              {
+                                "prueba_libro_nota_text": {
+                                  "bindings": [
+                                    {
+                                      "binding_name": "#form_text"
+                                    }
+                                  ],
+                                  "color": [
+                                    0.25,
+                                    0.25,
+                                    0.27
+                                  ],
+                                  "font_scale_factor": 0.79,
+                                  "localize": false,
+                                  "size": [
+                                    "100%",
+                                    "default"
+                                  ],
+                                  "text": "#form_text",
+                                  "text_alignment": "left",
+                                  "type": "label"
+                                }
+                              }
+                            ],
+                            "orientation": "vertical",
+                            "size": [
+                              "100%",
+                              "100%c"
+                            ],
+                            "type": "stack_panel"
+                          }
+                        }
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        "100%"
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_nota_bar": {
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "controls": [
+                        {
+                          "prueba_libro_nota_track": {
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "panel"
+                          }
+                        },
+                        {
+                          "prueba_libro_nota_box": {
+                            "color": [
+                              0.4,
+                              0.3,
+                              0.2,
+                              0.9
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/prueba/barra_tinta",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "size": [
+                        3,
+                        "100%"
+                      ],
+                      "type": "panel"
+                    }
+                  }
+                ],
+                "offset": [
+                  62,
+                  2
+                ],
+                "scroll_box_and_track_panel": "prueba_libro_nota_bar",
+                "scroll_content": "prueba_libro_nota_content",
+                "scroll_view_port": "prueba_libro_nota_port",
+                "scrollbar_box": "prueba_libro_nota_box",
+                "scrollbar_track": "prueba_libro_nota_track",
+                "size": [
+                  180,
+                  26
+                ],
+                "type": "scroll_view"
+              }
+            },
+            {
+              "prueba_libro_salida": {
+                "collection_name": "form_buttons",
+                "controls": [
+                  {
+                    "prueba_libro_salida_back": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 17,
+                      "controls": [
+                        {
+                          "prueba_libro_salida_back_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_salida_back_default": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/flecha_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_salida_back_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/flecha_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_salida_back_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/flecha_pulsada",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_salida_back_default",
+                            "hover_control": "prueba_libro_salida_back_hover",
+                            "pressed_control": "prueba_libro_salida_back_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        5,
+                        3
+                      ],
+                      "size": [
+                        24,
+                        24
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "prueba_libro_salida_close": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "collection_index": 18,
+                      "controls": [
+                        {
+                          "prueba_libro_salida_close_button": {
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_type": "collection_details"
+                              }
+                            ],
+                            "button_mappings": [
+                              {
+                                "from_button_id": "button.menu_select",
+                                "mapping_type": "pressed",
+                                "to_button_id": "button.form_button_click"
+                              },
+                              {
+                                "from_button_id": "button.menu_ok",
+                                "mapping_type": "focused",
+                                "to_button_id": "button.form_button_click"
+                              }
+                            ],
+                            "controls": [
+                              {
+                                "prueba_libro_salida_close_default": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/aspa_reposo",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_salida_close_hover": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/aspa_foco",
+                                  "type": "image"
+                                }
+                              },
+                              {
+                                "prueba_libro_salida_close_pressed": {
+                                  "keep_ratio": false,
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "texture": "textures/prueba/aspa_pulsada",
+                                  "type": "image"
+                                }
+                              }
+                            ],
+                            "default_control": "prueba_libro_salida_close_default",
+                            "hover_control": "prueba_libro_salida_close_hover",
+                            "pressed_control": "prueba_libro_salida_close_pressed",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "type": "button"
+                          }
+                        },
+                        {
+                          "prueba_libro_salida_close_label": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection"
+                              }
+                            ],
+                            "color": [
+                              0.9,
+                              0.85,
+                              0.8
+                            ],
+                            "font_scale_factor": 0.61,
+                            "layer": 1,
+                            "localize": false,
+                            "offset": [
+                              2,
+                              0
+                            ],
+                            "size": [
+                              "100% - 2px",
+                              "100%"
+                            ],
+                            "text": "#form_button_text",
+                            "type": "label"
+                          }
+                        },
+                        {
+                          "prueba_libro_salida_close_icon": {
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "bindings": [
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture",
+                                "binding_name_override": "#texture",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_collection_name": "form_buttons",
+                                "binding_name": "#form_button_texture_file_system",
+                                "binding_name_override": "#texture_file_system",
+                                "binding_type": "collection"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                                "target_property_name": "#visible"
+                              }
+                            ],
+                            "layer": 2,
+                            "offset": [
+                              7,
+                              7
+                            ],
+                            "size": [
+                              10,
+                              10
+                            ],
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "offset": [
+                        283,
+                        3
+                      ],
+                      "size": [
+                        24,
+                        24
+                      ],
+                      "type": "panel"
+                    }
+                  }
+                ],
+                "size": [
+                  312,
+                  30
+                ],
+                "type": "panel"
+              }
+            }
+          ],
+          "size": [
+            312,
+            30
+          ],
+          "type": "panel"
+        }
+      }
+    ],
+    "layer": 7,
+    "size": [
+      312,
+      214
+    ],
+    "type": "panel"
+  },
+  "prueba_libro_giro_ida": {
+    "anim_type": "size",
+    "duration": 0.18,
+    "easing": "in_quad",
+    "from": [
+      312,
+      214
+    ],
+    "next": "@prueba_libro.prueba_libro_giro_vuelta",
+    "to": [
+      6,
+      214
+    ]
+  },
+  "prueba_libro_giro_vuelta": {
+    "anim_type": "size",
+    "duration": 0.22,
+    "easing": "out_quad",
+    "from": [
+      6,
+      214
+    ],
+    "to": [
+      312,
+      214
+    ]
+  },
+  "prueba_libro_latido_a": {
+    "anim_type": "alpha",
+    "duration": 0.7,
+    "easing": "in_out_sine",
+    "from": 0.35,
+    "next": "@prueba_libro.prueba_libro_latido_b",
+    "to": 0.95
+  },
+  "prueba_libro_latido_b": {
+    "anim_type": "alpha",
+    "duration": 0.7,
+    "easing": "in_out_sine",
+    "from": 0.95,
+    "next": "@prueba_libro.prueba_libro_latido_a",
+    "to": 0.35
+  }
+}

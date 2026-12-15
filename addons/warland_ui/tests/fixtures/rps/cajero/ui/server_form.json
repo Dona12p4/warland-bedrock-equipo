@@ -1,0 +1,25 @@
+{
+  "namespace": "server_form",
+  "main_screen_content": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "server_form_factory": {
+          "type": "factory",
+          "control_ids": {
+            "long_form": "@warland_book.route",
+            "custom_form": "@warland_cash.dispatch"
+          },
+          "size": [
+            "100%",
+            "100%"
+          ]
+        }
+      }
+    ]
+  }
+}

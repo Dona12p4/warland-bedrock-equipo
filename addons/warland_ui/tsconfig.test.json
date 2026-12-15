@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {"rootDir": ".", "outDir": ".test", "allowJs": true},
+  "include": ["sdk/protocol.ts", "sdk/runtime.ts", "sdk/tokens.ts", "src/core/**/*.ts", "tests/*.js"]
+}

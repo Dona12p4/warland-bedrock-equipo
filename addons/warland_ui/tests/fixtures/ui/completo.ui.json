@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "namespace": "prueba_libro",
+  "addonId": "prueba",
+  "interfaceId": "libro",
+  "animations": {
+    "giro_ida": {"anim_type": "size", "duration": 0.18, "from": [312, 214], "to": [6, 214], "easing": "in_quad", "next": "giro_vuelta"},
+    "giro_vuelta": {"anim_type": "size", "duration": 0.22, "from": [6, 214], "to": [312, 214], "easing": "out_quad"},
+    "latido_a": {"anim_type": "alpha", "duration": 0.7, "from": 0.35, "to": 0.95, "easing": "in_out_sine", "next": "latido_b", "cycle": true},
+    "latido_b": {"anim_type": "alpha", "duration": 0.7, "from": 0.95, "to": 0.35, "easing": "in_out_sine", "next": "latido_a"}
+  },
+  "tree": {
+    "type": "page",
+    "id": "hoja",
+    "size": [312, 214],
+    "layer": 7,
+    "anim": "giro_ida",
+    "background": {"texture": "textures/prueba/papel_crema", "nineSlice": [6, 7, 8, 9]},
+    "children": [
+      {
+        "type": "header",
+        "id": "titulo",
+        "size": [280, 13],
+        "offset": [16, 11],
+        "anchor": "top_left",
+        "font": {"color": [0.31, 0.17, 0.09], "scale": 1.15, "align": "center"},
+        "strip": ["[pag:1]", "[pag:2]", "[tab:lista]", "[tab:rejilla]"]
+      },
+      {
+        "type": "tabs",
+        "id": "secciones",
+        "size": [280, 170],
+        "offset": [16, 28],
+        "anchor": "top_left",
+        "bar": {"offset": [0, 0], "size": [280, 17], "tabSize": [71, 17]},
+        "tabs": [
+          {"id": "lista", "token": "[tab:lista]", "buttonIndex": 0,
+           "textures": {"default": "textures/prueba/pestana_a_reposo", "hover": "textures/prueba/pestana_a_foco", "pressed": "textures/prueba/pestana_a_pulsada"},
+           "label": {"color": [0.11, 0.21, 0.41], "scale": 0.83, "inset": 5}},
+          {"id": "rejilla", "token": "[tab:rejilla]", "buttonIndex": 1,
+           "textures": {"default": "textures/prueba/pestana_b_reposo", "hover": "textures/prueba/pestana_b_foco", "pressed": "textures/prueba/pestana_b_pulsada"},
+           "label": null}
+        ],
+        "panels": {
+          "lista": {
+            "type": "buttonList",
+            "id": "indice",
+            "size": [270, 140],
+            "offset": [3, 21],
+            "anchor": "top_left",
+            "firstIndex": 2,
+            "pageSize": 4,
+            "pageTokenTemplate": "[pag:{n}]",
+            "pages": 2,
+            "rowHeight": 19,
+            "row": {
+              "textures": {"default": "textures/prueba/fila_reposo", "hover": "textures/prueba/fila_foco", "pressed": "textures/prueba/fila_pulsada"},
+              "label": {"color": [0.2, 0.13, 0.07], "scale": 0.87, "inset": 23, "strip": ["[nuevo]"]},
+              "icon": {"size": [13, 13], "offset": [4, 3]}
+            },
+            "scroll": {"width": 4, "barTexture": "textures/prueba/barra_lapiz"}
+          },
+          "rejilla": {
+            "type": "cardGrid",
+            "id": "cromos",
+            "size": [270, 140],
+            "offset": [3, 21],
+            "anchor": "top_left",
+            "firstIndex": 10,
+            "columns": 3,
+            "rows": 2,
+            "gap": [5, 6],
+            "card": {
+              "size": [86, 64],
+              "textures": {"default": {"texture": "textures/prueba/cromo_reposo", "keepRatio": true}, "hover": "textures/prueba/cromo_foco", "pressed": "textures/prueba/cromo_pulsado"},
+              "label": {"color": [0.43, 0.05, 0.12], "scale": 0.74, "inset": 3},
+              "icon": {"size": [30, 30], "offset": [28, 8]}
+            }
+          }
+        }
+      },
+      {
+        "type": "imageSlot",
+        "id": "sello",
+        "size": [22, 22],
+        "offset": [-9, 9],
+        "anchor": "top_right",
+        "layer": 9,
+        "anim": ["latido_a"],
+        "texture": "textures/prueba/sello_lacre",
+        "keepRatio": true,
+        "visibleWhenTitleHas": "[sello]"
+      },
+      {
+        "type": "imageSlot",
+        "id": "retrato",
+        "size": [40, 40],
+        "offset": [12, -12],
+        "anchor": "bottom_left",
+        "texture": "textures/prueba/marco_retrato",
+        "source": "button_icon",
+        "buttonIndex": 16
+      },
+      {
+        "type": "group",
+        "id": "pie",
+        "size": [312, 30],
+        "anchor": "bottom_middle",
+        "visibleWhenTitleLacks": "[sin_pie]",
+        "children": [
+          {
+            "type": "textBody",
+            "id": "nota",
+            "size": [180, 26],
+            "offset": [62, 2],
+            "anchor": "top_left",
+            "font": {"color": [0.25, 0.25, 0.27], "scale": 0.79, "align": "left"},
+            "scroll": {"width": 3, "barTexture": "textures/prueba/barra_tinta", "barColor": [0.4, 0.3, 0.2, 0.9]}
+          },
+          {
+            "type": "backBar",
+            "id": "salida",
+            "size": [312, 30],
+            "buttons": [
+              {"role": "back", "buttonIndex": 17, "size": [24, 24], "offset": [5, 3],
+               "textures": {"default": "textures/prueba/flecha_reposo", "hover": "textures/prueba/flecha_foco", "pressed": "textures/prueba/flecha_pulsada"},
+               "label": null, "icon": null},
+              {"role": "close", "buttonIndex": 18, "size": [24, 24], "offset": [283, 3],
+               "textures": {"default": "textures/prueba/aspa_reposo", "hover": "textures/prueba/aspa_foco", "pressed": "textures/prueba/aspa_pulsada"},
+               "label": {"color": [0.9, 0.85, 0.8], "scale": 0.61, "inset": 2},
+               "icon": {"size": [10, 10], "offset": [7, 7]}}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

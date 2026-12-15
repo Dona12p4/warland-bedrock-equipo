@@ -1,0 +1,1658 @@
+{
+ "schemaVersion": 1,
+ "namespace": "prueba_catalogo",
+ "addonId": "prueba",
+ "interfaceId": "catalogo",
+ "tokens": {
+  "flags": {
+   "tab": [
+    "perfil",
+    "misiones",
+    "guia",
+    "equipos",
+    "parcelas",
+    "lobby"
+   ],
+   "capa": [
+    "rejilla",
+    "horno"
+   ],
+   "cat": [
+    "salud",
+    "provisiones",
+    "estilo"
+   ],
+   "av": [
+    "disponible",
+    "agotado"
+   ]
+  }
+ },
+ "tree": {
+  "type": "group",
+  "id": "lienzo",
+  "size": [
+   306,
+   174
+  ],
+  "children": [
+   {
+    "type": "header",
+    "id": "titulo",
+    "size": [
+     200,
+     12
+    ],
+    "offset": [
+     50,
+     4
+    ],
+    "anchor": "top_left",
+    "font": {
+     "color": [
+      0.33,
+      0.18,
+      0.07
+     ],
+     "scale": 1.05,
+     "align": "center"
+    }
+   },
+   {
+    "type": "homeBook",
+    "id": "inicio",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "frame": {
+     "texture": "textures/catalogo/marco",
+     "nineSlice": [
+      5,
+      5,
+      5,
+      5
+     ]
+    },
+    "tabFlag": "tab",
+    "tabs": [
+     {
+      "value": "perfil",
+      "buttonIndex": 0,
+      "hit": {
+       "offset": [
+        8,
+        27
+       ],
+       "size": [
+        99,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/pestana_perfil_reposo",
+       "hover": "textures/catalogo/pestana_perfil_foco",
+       "pressed": "textures/catalogo/pestana_perfil_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/catalogo/pestana_perfil_activa"
+      }
+     },
+     {
+      "value": "misiones",
+      "buttonIndex": 1,
+      "hit": {
+       "offset": [
+        8,
+        50
+       ],
+       "size": [
+        99,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/pestana_misiones_reposo",
+       "hover": "textures/catalogo/pestana_misiones_foco",
+       "pressed": "textures/catalogo/pestana_misiones_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/catalogo/pestana_misiones_activa"
+      }
+     },
+     {
+      "value": "guia",
+      "buttonIndex": 2,
+      "hit": {
+       "offset": [
+        8,
+        73
+       ],
+       "size": [
+        99,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/pestana_guia_reposo",
+       "hover": "textures/catalogo/pestana_guia_foco",
+       "pressed": "textures/catalogo/pestana_guia_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/catalogo/pestana_guia_activa"
+      }
+     },
+     {
+      "value": "equipos",
+      "buttonIndex": 3,
+      "hit": {
+       "offset": [
+        8,
+        96
+       ],
+       "size": [
+        99,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/pestana_equipos_reposo",
+       "hover": "textures/catalogo/pestana_equipos_foco",
+       "pressed": "textures/catalogo/pestana_equipos_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/catalogo/pestana_equipos_activa"
+      }
+     },
+     {
+      "value": "parcelas",
+      "buttonIndex": 4,
+      "hit": {
+       "offset": [
+        8,
+        119
+       ],
+       "size": [
+        99,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/pestana_parcelas_reposo",
+       "hover": "textures/catalogo/pestana_parcelas_foco",
+       "pressed": "textures/catalogo/pestana_parcelas_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/catalogo/pestana_parcelas_activa"
+      }
+     },
+     {
+      "value": "lobby",
+      "buttonIndex": 5,
+      "hit": {
+       "offset": [
+        8,
+        142
+       ],
+       "size": [
+        99,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/pestana_lobby_reposo",
+       "hover": "textures/catalogo/pestana_lobby_foco",
+       "pressed": "textures/catalogo/pestana_lobby_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null,
+      "selectedStyle": {
+       "texture": "textures/catalogo/pestana_lobby_activa"
+      }
+     }
+    ],
+    "actions": [
+     {
+      "role": "primary",
+      "buttonIndex": 6,
+      "hit": {
+       "offset": [
+        120,
+        140
+       ],
+       "size": [
+        80,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/accion_principal_reposo",
+       "hover": "textures/catalogo/accion_principal_foco",
+       "pressed": "textures/catalogo/accion_principal_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        3,
+        3
+       ]
+      }
+     },
+     {
+      "role": "secondary",
+      "buttonIndex": 7,
+      "hit": {
+       "offset": [
+        205,
+        140
+       ],
+       "size": [
+        80,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/accion_secundaria_reposo",
+       "hover": "textures/catalogo/accion_secundaria_foco",
+       "pressed": "textures/catalogo/accion_secundaria_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null
+     },
+     {
+      "role": "admin",
+      "buttonIndex": 8,
+      "hit": {
+       "offset": [
+        257,
+        5
+       ],
+       "size": [
+        18,
+        18
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/accion_admin_reposo",
+       "hover": "textures/catalogo/accion_admin_foco",
+       "pressed": "textures/catalogo/accion_admin_pulsado"
+      },
+      "label": null,
+      "icon": null
+     }
+    ],
+    "tiles": {
+     "channels": "012345",
+     "firstIndex": 9,
+     "columns": 2,
+     "offset": [
+      118,
+      30
+     ],
+     "tileSize": [
+      85,
+      29
+     ],
+     "gap": [
+      4,
+      3
+     ],
+     "background": {
+      "texture": "textures/catalogo/tile_fondo",
+      "color": [
+       0.9,
+       0.86,
+       0.71
+      ]
+     },
+     "captions": [
+      "Tiempo",
+      "Bajas PvP",
+      "Criaturas",
+      "Muertes",
+      "Warcoins",
+      "Corazones"
+     ],
+     "caption": {
+      "font": {
+       "color": [
+        0.61,
+        0.18,
+        0.07
+       ],
+       "scale": 0.7,
+       "align": "left"
+      },
+      "offset": [
+       4,
+       2
+      ],
+      "size": [
+       77,
+       10
+      ]
+     },
+     "value": {
+      "font": {
+       "color": [
+        0.12,
+        0.18,
+        0.07
+       ],
+       "scale": 0.9,
+       "align": "right"
+      },
+      "offset": [
+       4,
+       14
+      ],
+      "size": [
+       77,
+       12
+      ]
+     }
+    }
+   },
+   {
+    "type": "detailCard",
+    "id": "ficha",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "heading": {
+     "font": {
+      "color": [
+       0.29,
+       0.18,
+       0.07
+      ],
+      "scale": 1.1,
+      "align": "left"
+     },
+     "offset": [
+      12,
+      8
+     ],
+     "size": [
+      200,
+      14
+     ]
+    },
+    "description": {
+     "font": {
+      "color": [
+       0.17,
+       0.18,
+       0.07
+      ],
+      "scale": 0.85,
+      "align": "left"
+     },
+     "offset": [
+      120,
+      30
+     ],
+     "size": [
+      170,
+      100
+     ]
+    },
+    "answers": [
+     {
+      "role": "cancel",
+      "buttonIndex": 15,
+      "hit": {
+       "offset": [
+        120,
+        140
+       ],
+       "size": [
+        80,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/respuesta_cancelar_reposo",
+       "hover": "textures/catalogo/respuesta_cancelar_foco",
+       "pressed": "textures/catalogo/respuesta_cancelar_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null
+     },
+     {
+      "role": "confirm",
+      "buttonIndex": 16,
+      "hit": {
+       "offset": [
+        205,
+        140
+       ],
+       "size": [
+        80,
+        22
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/respuesta_confirmar_reposo",
+       "hover": "textures/catalogo/respuesta_confirmar_foco",
+       "pressed": "textures/catalogo/respuesta_confirmar_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": {
+       "size": [
+        14,
+        14
+       ],
+       "offset": [
+        4,
+        4
+       ]
+      }
+     }
+    ],
+    "flipbook": {
+     "texturePrefix": "textures/catalogo/motion_",
+     "source": {
+      "buttonIndex": 16
+     },
+     "frames": 20,
+     "frameStep": 102,
+     "fps": 6,
+     "size": [
+      96,
+      96
+     ],
+     "offset": [
+      12,
+      30
+     ],
+     "uvSize": [
+      102,
+      102
+     ],
+     "loop": true
+    }
+   },
+   {
+    "type": "referenceText",
+    "id": "articulo",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "heading": {
+     "font": {
+      "color": [
+       0.27,
+       0.18,
+       0.07
+      ],
+      "scale": 1.02,
+      "align": "left"
+     },
+     "offset": [
+      12,
+      6
+     ],
+     "size": [
+      180,
+      14
+     ]
+    },
+    "wordRole": "palabra",
+    "xKeys": "01234567",
+    "yKeys": "89abcdefo",
+    "widthKeys": "ghijmnpq",
+    "heightKeys": "012345678",
+    "art": {
+     "size": [
+      90,
+      90
+     ],
+     "offset": [
+      12,
+      36
+     ],
+     "source": {
+      "buttonIndex": 17
+     }
+    },
+    "body": {
+     "offset": [
+      114,
+      27
+     ],
+     "size": [
+      183,
+      135
+     ],
+     "font": {
+      "color": [
+       0.08,
+       0.18,
+       0.07
+      ],
+      "scale": 0.92,
+      "align": "left"
+     },
+     "lineHeight": 11,
+     "scroll": {
+      "width": 5,
+      "barTexture": "textures/catalogo/barra_articulo",
+      "barColor": [
+       0.5,
+       0.41,
+       0.3
+      ]
+     }
+    },
+    "link": {
+     "style": {
+      "texture": "textures/catalogo/subrayado",
+      "color": [
+       0.2,
+       0.3,
+       0.8
+      ]
+     },
+     "height": 1
+    }
+   },
+   {
+    "type": "illustratedCells",
+    "id": "dibujo",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "art": {
+     "style": {
+      "texture": "textures/catalogo/forja",
+      "keepRatio": true
+     },
+     "size": [
+      180,
+      120
+     ],
+     "offset": [
+      10,
+      30
+     ]
+    },
+    "region": {
+     "firstIndex": 18
+    },
+    "cells": [
+     {
+      "role": "input",
+      "offset": [
+       18,
+       82
+      ],
+      "size": [
+       25,
+       25
+      ],
+      "interactive": {
+       "default": "textures/catalogo/celda_input_reposo",
+       "hover": "textures/catalogo/celda_input_foco",
+       "pressed": "textures/catalogo/celda_input_pulsado"
+      },
+      "staticStyle": {
+       "texture": "textures/catalogo/celda_input_fija"
+      },
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        4,
+        4
+       ]
+      }
+     },
+     {
+      "role": "fuel",
+      "offset": [
+       45,
+       82
+      ],
+      "size": [
+       25,
+       25
+      ],
+      "interactive": {
+       "default": "textures/catalogo/celda_fuel_reposo",
+       "hover": "textures/catalogo/celda_fuel_foco",
+       "pressed": "textures/catalogo/celda_fuel_pulsado"
+      },
+      "staticStyle": {
+       "texture": "textures/catalogo/celda_fuel_fija"
+      },
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        4,
+        4
+       ]
+      }
+     },
+     {
+      "role": "station",
+      "offset": [
+       72,
+       82
+      ],
+      "size": [
+       25,
+       25
+      ],
+      "interactive": {
+       "default": "textures/catalogo/celda_station_reposo",
+       "hover": "textures/catalogo/celda_station_foco",
+       "pressed": "textures/catalogo/celda_station_pulsado"
+      },
+      "staticStyle": {
+       "texture": "textures/catalogo/celda_station_fija"
+      },
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        4,
+        4
+       ]
+      }
+     },
+     {
+      "role": "origin",
+      "offset": [
+       99,
+       82
+      ],
+      "size": [
+       25,
+       25
+      ],
+      "interactive": {
+       "default": "textures/catalogo/celda_origin_reposo",
+       "hover": "textures/catalogo/celda_origin_foco",
+       "pressed": "textures/catalogo/celda_origin_pulsado"
+      },
+      "staticStyle": {
+       "texture": "textures/catalogo/celda_origin_fija"
+      },
+      "icon": null
+     }
+    ]
+   },
+   {
+    "type": "recipeDiagram",
+    "id": "receta",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "layerFlag": "capa",
+    "layers": [
+     {
+      "id": "rejilla",
+      "background": {
+       "texture": "textures/catalogo/capa_rejilla"
+      }
+     },
+     {
+      "id": "horno",
+      "background": {
+       "texture": "textures/catalogo/capa_horno",
+       "nineSlice": [
+        2,
+        2,
+        2,
+        2
+       ]
+      }
+     }
+    ],
+    "region": {
+     "firstIndex": 22
+    },
+    "slots": [
+     {
+      "role": "g0",
+      "kind": "ingredient",
+      "offset": [
+       40,
+       60
+      ],
+      "size": [
+       22,
+       22
+      ],
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        3,
+        3
+       ]
+      },
+      "states": {
+       "default": "textures/catalogo/casilla_g0_reposo",
+       "hover": "textures/catalogo/casilla_g0_foco",
+       "pressed": "textures/catalogo/casilla_g0_pulsado"
+      }
+     },
+     {
+      "role": "g1",
+      "kind": "ingredient",
+      "offset": [
+       64,
+       60
+      ],
+      "size": [
+       22,
+       22
+      ],
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        3,
+        3
+       ]
+      }
+     },
+     {
+      "role": "fuel",
+      "kind": "ingredient",
+      "offset": [
+       52,
+       90
+      ],
+      "size": [
+       22,
+       22
+      ],
+      "icon": {
+       "size": [
+        16,
+        16
+       ],
+       "offset": [
+        3,
+        3
+       ]
+      }
+     },
+     {
+      "role": "out",
+      "kind": "result",
+      "offset": [
+       213,
+       62
+      ],
+      "size": [
+       60,
+       60
+      ],
+      "icon": {
+       "size": [
+        48,
+        48
+       ],
+       "offset": [
+        6,
+        6
+       ]
+      },
+      "states": {
+       "default": "textures/catalogo/casilla_resultado_reposo",
+       "hover": "textures/catalogo/casilla_resultado_foco",
+       "pressed": "textures/catalogo/casilla_resultado_pulsado"
+      }
+     }
+    ]
+   },
+   {
+    "type": "shopGrid",
+    "id": "tienda",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "categoryFlag": "cat",
+    "categories": [
+     {
+      "value": "salud",
+      "style": {
+       "texture": "textures/catalogo/categoria_salud"
+      },
+      "icon": {
+       "size": [
+        40,
+        40
+       ],
+       "offset": [
+        38,
+        35
+       ]
+      }
+     },
+     {
+      "value": "provisiones",
+      "style": {
+       "texture": "textures/catalogo/categoria_provisiones"
+      },
+      "icon": {
+       "size": [
+        40,
+        40
+       ],
+       "offset": [
+        38,
+        35
+       ]
+      }
+     },
+     {
+      "value": "estilo",
+      "style": {
+       "texture": "textures/catalogo/categoria_estilo"
+      },
+      "icon": {
+       "size": [
+        40,
+        40
+       ],
+       "offset": [
+        38,
+        35
+       ]
+      }
+     }
+    ],
+    "balance": {
+     "font": {
+      "color": [
+       0.52,
+       0.18,
+       0.07
+      ],
+      "scale": 0.88,
+      "align": "center"
+     },
+     "offset": [
+      20,
+      120
+     ],
+     "size": [
+      90,
+      12
+     ]
+    },
+    "offers": {
+     "firstIndex": 26,
+     "count": 2,
+     "availabilityFlag": "av"
+    },
+    "offersOffset": [
+     119,
+     50
+    ],
+    "rowSize": [
+     171,
+     36
+    ],
+    "rowGap": 3,
+    "item": {
+     "hit": {
+      "offset": [
+       0,
+       0
+      ],
+      "size": [
+       171,
+       36
+      ]
+     },
+     "textures": {
+      "default": "textures/catalogo/oferta_reposo",
+      "hover": "textures/catalogo/oferta_foco",
+      "pressed": "textures/catalogo/oferta_pulsado"
+     },
+     "label": {
+      "color": [
+       0.15,
+       0.23,
+       0.11
+      ],
+      "scale": 0.8,
+      "inset": 22
+     },
+     "icon": {
+      "size": [
+       18,
+       18
+      ],
+      "offset": [
+       2,
+       9
+      ]
+     }
+    },
+    "price": {
+     "font": {
+      "color": [
+       0.71,
+       0.18,
+       0.07
+      ],
+      "scale": 0.78,
+      "align": "right"
+     },
+     "offset": [
+      100,
+      22
+     ],
+     "size": [
+      66,
+      10
+     ]
+    },
+    "availability": {
+     "disponible": {
+      "style": {
+       "texture": "textures/catalogo/oferta_disponible"
+      }
+     },
+     "agotado": {
+      "style": {
+       "texture": "textures/catalogo/oferta_agotada",
+       "color": [
+        0.6,
+        0.6,
+        0.6
+       ]
+      },
+      "text": {
+       "font": {
+        "color": [
+         0.8,
+         0.18,
+         0.07
+        ],
+        "scale": 0.7,
+        "align": "left"
+       },
+       "offset": [
+        24,
+        22
+       ],
+       "size": [
+        70,
+        10
+       ]
+      }
+     }
+    },
+    "exit": {
+     "role": "exit",
+     "hit": {
+      "offset": [
+       119,
+       132
+      ],
+      "size": [
+       171,
+       23
+      ]
+     },
+     "textures": {
+      "default": "textures/catalogo/salida_tienda_reposo",
+      "hover": "textures/catalogo/salida_tienda_foco",
+      "pressed": "textures/catalogo/salida_tienda_pulsado"
+     },
+     "label": {
+      "color": [
+       0.21,
+       0.23,
+       0.11
+      ],
+      "scale": 0.82,
+      "inset": 4
+     },
+     "icon": null
+    }
+   },
+   {
+    "type": "confirmPurchase",
+    "id": "compra",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "heading": {
+     "font": {
+      "color": [
+       0.26,
+       0.18,
+       0.07
+      ],
+      "scale": 1.03,
+      "align": "left"
+     },
+     "offset": [
+      12,
+      8
+     ],
+     "size": [
+      180,
+      14
+     ]
+    },
+    "quote": {
+     "font": {
+      "color": [
+       0.14,
+       0.18,
+       0.07
+      ],
+      "scale": 0.84,
+      "align": "left"
+     },
+     "offset": [
+      120,
+      36
+     ],
+     "size": [
+      169,
+      94
+     ]
+    },
+    "confirm": {
+     "buttonIndex": 33,
+     "hit": {
+      "offset": [
+       120,
+       140
+      ],
+      "size": [
+       80,
+       22
+      ]
+     },
+     "textures": {
+      "default": "textures/catalogo/comprar_si_reposo",
+      "hover": "textures/catalogo/comprar_si_foco",
+      "pressed": "textures/catalogo/comprar_si_pulsado"
+     },
+     "label": {
+      "color": [
+       0.21,
+       0.23,
+       0.11
+      ],
+      "scale": 0.82,
+      "inset": 4
+     },
+     "icon": null
+    },
+    "cancel": {
+     "buttonIndex": 34,
+     "hit": {
+      "offset": [
+       205,
+       140
+      ],
+      "size": [
+       80,
+       22
+      ]
+     },
+     "textures": {
+      "default": "textures/catalogo/comprar_no_reposo",
+      "hover": "textures/catalogo/comprar_no_foco",
+      "pressed": "textures/catalogo/comprar_no_pulsado"
+     },
+     "label": {
+      "color": [
+       0.21,
+       0.23,
+       0.11
+      ],
+      "scale": 0.82,
+      "inset": 4
+     },
+     "icon": null
+    },
+    "price": {
+     "buttonIndex": 35,
+     "font": {
+      "color": [
+       0.66,
+       0.18,
+       0.07
+      ],
+      "scale": 0.95,
+      "align": "right"
+     },
+     "offset": [
+      200,
+      120
+     ],
+     "size": [
+      86,
+      12
+     ]
+    }
+   },
+   {
+    "type": "slotGrid",
+    "id": "mochila",
+    "size": [
+     306,
+     174
+    ],
+    "anchor": "top_left",
+    "firstIndex": 36,
+    "count": 42,
+    "columns": 9,
+    "cell": {
+     "size": [
+      18,
+      18
+     ],
+     "gap": [
+      1,
+      2
+     ],
+     "background": {
+      "texture": "textures/catalogo/casilla"
+     },
+     "icon": {
+      "size": [
+       16,
+       16
+      ],
+      "offset": [
+       1,
+       1
+      ]
+     },
+     "count": {
+      "font": {
+       "color": [
+        0.95,
+        0.18,
+        0.07
+       ],
+       "scale": 0.6,
+       "align": "right"
+      },
+      "offset": [
+       0,
+       9
+      ],
+      "size": [
+       17,
+       8
+      ]
+     }
+    },
+    "actions": [
+     {
+      "role": "back",
+      "buttonIndex": 78,
+      "hit": {
+       "offset": [
+        10,
+        150
+       ],
+       "size": [
+        93,
+        20
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/mochila_volver_reposo",
+       "hover": "textures/catalogo/mochila_volver_foco",
+       "pressed": "textures/catalogo/mochila_volver_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null
+     },
+     {
+      "role": "refresh",
+      "buttonIndex": 79,
+      "hit": {
+       "offset": [
+        106,
+        150
+       ],
+       "size": [
+        93,
+        20
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/mochila_actualizar_reposo",
+       "hover": "textures/catalogo/mochila_actualizar_foco",
+       "pressed": "textures/catalogo/mochila_actualizar_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null
+     }
+    ]
+   },
+   {
+    "type": "welcomeNotice",
+    "id": "aviso",
+    "size": [
+     296,
+     174
+    ],
+    "anchor": "top_left",
+    "background": {
+     "texture": "textures/catalogo/aviso_fondo"
+    },
+    "image": {
+     "style": {
+      "texture": "textures/catalogo/aviso_logo"
+     },
+     "size": [
+      64,
+      32
+     ],
+     "offset": [
+      116,
+      8
+     ]
+    },
+    "lines": [
+     {
+      "text": "ANTES DE EMPEZAR",
+      "font": {
+       "color": [
+        0.9,
+        0.18,
+        0.07
+       ],
+       "scale": 1.2,
+       "align": "center"
+      },
+      "offset": [
+       0,
+       44
+      ],
+      "size": [
+       296,
+       14
+      ]
+     },
+     {
+      "text": "Brillo al 100 % y HUD visible.",
+      "font": {
+       "color": [
+        0.4,
+        0.18,
+        0.07
+       ],
+       "scale": 0.8,
+       "align": "left"
+      },
+      "offset": [
+       12,
+       64
+      ],
+      "size": [
+       272,
+       10
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "role": "settings",
+      "buttonIndex": 80,
+      "hit": {
+       "offset": [
+        12,
+        140
+       ],
+       "size": [
+        130,
+        24
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/aviso_ajustar_reposo",
+       "hover": "textures/catalogo/aviso_ajustar_foco",
+       "pressed": "textures/catalogo/aviso_ajustar_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null
+     },
+     {
+      "role": "start",
+      "buttonIndex": 81,
+      "hit": {
+       "offset": [
+        152,
+        140
+       ],
+       "size": [
+        130,
+        24
+       ]
+      },
+      "textures": {
+       "default": "textures/catalogo/aviso_empezar_reposo",
+       "hover": "textures/catalogo/aviso_empezar_foco",
+       "pressed": "textures/catalogo/aviso_empezar_pulsado"
+      },
+      "label": {
+       "color": [
+        0.21,
+        0.23,
+        0.11
+       ],
+       "scale": 0.82,
+       "inset": 4
+      },
+      "icon": null
+     }
+    ]
+   },
+   {
+    "type": "progressBar",
+    "id": "avance",
+    "size": [
+     104,
+     10
+    ],
+    "offset": [
+     120,
+     160
+    ],
+    "anchor": "top_left",
+    "steps": 10,
+    "source": {
+     "from": "button",
+     "buttonIndex": 82
+    },
+    "label": {
+     "from": "text"
+    },
+    "track": {
+     "texture": "textures/catalogo/barra_fondo",
+     "nineSlice": [
+      2,
+      2,
+      2,
+      2
+     ]
+    },
+    "fill": {
+     "texture": "textures/catalogo/barra_relleno",
+     "nineSlice": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "color": [
+      0.3,
+      0.8,
+      0.35
+     ]
+    },
+    "fillInset": [
+     2,
+     2
+    ],
+    "labelFont": {
+     "color": [
+      0.98,
+      0.18,
+      0.07
+     ],
+     "scale": 0.6,
+     "align": "center"
+    },
+    "labelOffset": [
+     0,
+     1
+    ]
+   },
+   {
+    "type": "achievementBadge",
+    "id": "logro",
+    "size": [
+     40,
+     48
+    ],
+    "offset": [
+     260,
+     120
+    ],
+    "anchor": "top_left",
+    "buttonIndex": 83,
+    "states": [
+     "locked",
+     "unlocked",
+     "new"
+    ],
+    "interactive": true,
+    "styles": {
+     "locked": {
+      "texture": "textures/catalogo/logro_bloqueado"
+     },
+     "unlocked": {
+      "texture": "textures/catalogo/logro_abierto"
+     },
+     "new": {
+      "texture": "textures/catalogo/logro_nuevo",
+      "color": [
+       1,
+       0.85,
+       0.3
+      ]
+     }
+    },
+    "icon": {
+     "size": [
+      24,
+      24
+     ],
+     "offset": [
+      8,
+      4
+     ],
+     "source": "button_icon"
+    },
+    "lockedIcon": {
+     "style": {
+      "texture": "textures/catalogo/logro_candado"
+     },
+     "size": [
+      16,
+      16
+     ],
+     "offset": [
+      12,
+      8
+     ]
+    },
+    "caption": {
+     "font": {
+      "color": [
+       0.2,
+       0.18,
+       0.07
+      ],
+      "scale": 0.55,
+      "align": "center"
+     },
+     "offset": [
+      0,
+      32
+     ],
+     "size": [
+      40,
+      14
+     ]
+    },
+    "newMark": {
+     "style": {
+      "texture": "textures/catalogo/logro_marca_nuevo"
+     },
+     "size": [
+      10,
+      10
+     ],
+     "offset": [
+      30,
+      0
+     ]
+    }
+   }
+  ]
+ }
+}

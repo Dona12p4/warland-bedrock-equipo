@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "WARLAND · Formularios del servidor",
+    "description": "Integración de formularios de Cajero, Venue y Experiencias.",
+    "uuid": "04af48db-cfb4-46fc-9c1d-88cde968b995",
+    "version": [
+      1,
+      0,
+      3
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "13cf5cdb-1fb0-481b-8c30-3087292582ea",
+      "version": [
+        1,
+        0,
+        3
+      ]
+    }
+  ]
+}

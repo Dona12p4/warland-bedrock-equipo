@@ -1,0 +1,593 @@
+{
+  "schemaVersion": 1,
+  "namespace": "warland_ui_diagnostic",
+  "addonId": "warland_ui",
+  "interfaceId": "diagnostic",
+  "tokens": {
+    "flags": {
+      "tab": [
+        "resumen",
+        "consumidores",
+        "sesion"
+      ]
+    }
+  },
+  "tree": {
+    "type": "page",
+    "id": "hoja",
+    "size": [
+      300,
+      180
+    ],
+    "anchor": "center",
+    "background": {
+      "texture": "textures/ui/warland_ui/blanco",
+      "color": [
+        0.05,
+        0.06,
+        0.09,
+        1
+      ]
+    },
+    "children": [
+      {
+        "type": "header",
+        "id": "titulo",
+        "size": [
+          250,
+          12
+        ],
+        "offset": [
+          10,
+          6
+        ],
+        "anchor": "top_left",
+        "font": {
+          "color": [
+            0.92,
+            0.94,
+            0.98
+          ],
+          "scale": 1,
+          "align": "left"
+        }
+      },
+      {
+        "type": "homeBook",
+        "id": "inicio",
+        "size": [
+          300,
+          180
+        ],
+        "anchor": "top_left",
+        "frame": {
+          "texture": "textures/ui/warland_ui/blanco",
+          "color": [
+            0.1,
+            0.12,
+            0.17,
+            1
+          ]
+        },
+        "tabFlag": "tab",
+        "tabs": [
+          {
+            "value": "resumen",
+            "buttonIndex": 0,
+            "hit": {
+              "offset": [
+                10,
+                22
+              ],
+              "size": [
+                90,
+                18
+              ]
+            },
+            "textures": {
+              "default": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.2,
+                  0.24,
+                  0.32,
+                  1
+                ]
+              },
+              "hover": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.3,
+                  0.36,
+                  0.48,
+                  1
+                ]
+              },
+              "pressed": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.12,
+                  0.15,
+                  0.22,
+                  1
+                ]
+              }
+            },
+            "label": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 0.8,
+              "inset": 4
+            },
+            "icon": null,
+            "selectedStyle": {
+              "texture": "textures/ui/warland_ui/blanco",
+              "color": [
+                0.35,
+                0.55,
+                0.85,
+                1
+              ]
+            }
+          },
+          {
+            "value": "consumidores",
+            "buttonIndex": 1,
+            "hit": {
+              "offset": [
+                105,
+                22
+              ],
+              "size": [
+                90,
+                18
+              ]
+            },
+            "textures": {
+              "default": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.2,
+                  0.24,
+                  0.32,
+                  1
+                ]
+              },
+              "hover": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.3,
+                  0.36,
+                  0.48,
+                  1
+                ]
+              },
+              "pressed": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.12,
+                  0.15,
+                  0.22,
+                  1
+                ]
+              }
+            },
+            "label": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 0.8,
+              "inset": 4
+            },
+            "icon": null,
+            "selectedStyle": {
+              "texture": "textures/ui/warland_ui/blanco",
+              "color": [
+                0.35,
+                0.55,
+                0.85,
+                1
+              ]
+            }
+          },
+          {
+            "value": "sesion",
+            "buttonIndex": 2,
+            "hit": {
+              "offset": [
+                200,
+                22
+              ],
+              "size": [
+                90,
+                18
+              ]
+            },
+            "textures": {
+              "default": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.2,
+                  0.24,
+                  0.32,
+                  1
+                ]
+              },
+              "hover": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.3,
+                  0.36,
+                  0.48,
+                  1
+                ]
+              },
+              "pressed": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.12,
+                  0.15,
+                  0.22,
+                  1
+                ]
+              }
+            },
+            "label": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 0.8,
+              "inset": 4
+            },
+            "icon": null,
+            "selectedStyle": {
+              "texture": "textures/ui/warland_ui/blanco",
+              "color": [
+                0.35,
+                0.55,
+                0.85,
+                1
+              ]
+            }
+          }
+        ],
+        "actions": [
+          {
+            "role": "primary",
+            "buttonIndex": 3,
+            "hit": {
+              "offset": [
+                150,
+                154
+              ],
+              "size": [
+                68,
+                20
+              ]
+            },
+            "textures": {
+              "default": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.18,
+                  0.4,
+                  0.3,
+                  1
+                ]
+              },
+              "hover": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.26,
+                  0.55,
+                  0.42,
+                  1
+                ]
+              },
+              "pressed": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.1,
+                  0.26,
+                  0.19,
+                  1
+                ]
+              }
+            },
+            "label": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 0.8,
+              "inset": 4
+            },
+            "icon": null
+          },
+          {
+            "role": "secondary",
+            "buttonIndex": 4,
+            "hit": {
+              "offset": [
+                222,
+                154
+              ],
+              "size": [
+                68,
+                20
+              ]
+            },
+            "textures": {
+              "default": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.18,
+                  0.4,
+                  0.3,
+                  1
+                ]
+              },
+              "hover": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.26,
+                  0.55,
+                  0.42,
+                  1
+                ]
+              },
+              "pressed": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.1,
+                  0.26,
+                  0.19,
+                  1
+                ]
+              }
+            },
+            "label": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 0.8,
+              "inset": 4
+            },
+            "icon": null
+          }
+        ],
+        "tiles": {
+          "channels": "012",
+          "firstIndex": 5,
+          "columns": 3,
+          "offset": [
+            10,
+            46
+          ],
+          "tileSize": [
+            92,
+            26
+          ],
+          "gap": [
+            4,
+            0
+          ],
+          "background": {
+            "texture": "textures/ui/warland_ui/blanco",
+            "color": [
+              0.16,
+              0.19,
+              0.26,
+              1
+            ]
+          },
+          "captions": [
+            "Consumidores",
+            "Sesión activa",
+            "Errores"
+          ],
+          "caption": {
+            "font": {
+              "color": [
+                0.62,
+                0.68,
+                0.8
+              ],
+              "scale": 0.6,
+              "align": "left"
+            },
+            "offset": [
+              4,
+              3
+            ],
+            "size": [
+              84,
+              8
+            ]
+          },
+          "value": {
+            "font": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 1,
+              "align": "right"
+            },
+            "offset": [
+              4,
+              12
+            ],
+            "size": [
+              84,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "type": "textBody",
+        "id": "cuerpo",
+        "size": [
+          280,
+          70
+        ],
+        "offset": [
+          10,
+          78
+        ],
+        "anchor": "top_left",
+        "visibleWhenTitleLacks": "[tab:consumidores]",
+        "font": {
+          "color": [
+            0.92,
+            0.94,
+            0.98
+          ],
+          "scale": 0.8,
+          "align": "left"
+        },
+        "scroll": {
+          "width": 3,
+          "barTexture": "textures/ui/warland_ui/blanco",
+          "barColor": [
+            0.5,
+            0.55,
+            0.65,
+            1
+          ]
+        }
+      },
+      {
+        "type": "slotGrid",
+        "id": "mapa",
+        "size": [
+          280,
+          70
+        ],
+        "offset": [
+          10,
+          78
+        ],
+        "anchor": "top_left",
+        "visibleWhenTitleHas": "[tab:consumidores]",
+        "firstIndex": 8,
+        "count": 16,
+        "columns": 4,
+        "cell": {
+          "size": [
+            67,
+            16
+          ],
+          "gap": [
+            4,
+            2
+          ],
+          "background": {
+            "texture": "textures/ui/warland_ui/blanco",
+            "color": [
+              0.16,
+              0.19,
+              0.26,
+              1
+            ]
+          },
+          "icon": {
+            "size": [
+              12,
+              12
+            ],
+            "offset": [
+              2,
+              2
+            ]
+          },
+          "count": {
+            "font": {
+              "color": [
+                0.92,
+                0.94,
+                0.98
+              ],
+              "scale": 0.6,
+              "align": "left"
+            },
+            "offset": [
+              16,
+              4
+            ],
+            "size": [
+              49,
+              10
+            ]
+          }
+        }
+      },
+      {
+        "type": "backBar",
+        "id": "cierre",
+        "size": [
+          300,
+          180
+        ],
+        "anchor": "top_left",
+        "buttons": [
+          {
+            "role": "close",
+            "buttonIndex": 24,
+            "size": [
+              14,
+              14
+            ],
+            "offset": [
+              282,
+              4
+            ],
+            "textures": {
+              "default": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.5,
+                  0.18,
+                  0.18,
+                  1
+                ]
+              },
+              "hover": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.7,
+                  0.26,
+                  0.26,
+                  1
+                ]
+              },
+              "pressed": {
+                "texture": "textures/ui/warland_ui/blanco",
+                "color": [
+                  0.32,
+                  0.1,
+                  0.1,
+                  1
+                ]
+              }
+            },
+            "label": null,
+            "icon": null
+          }
+        ]
+      }
+    ]
+  }
+}

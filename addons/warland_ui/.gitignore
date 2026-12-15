@@ -1,0 +1,8 @@
+node_modules/
+.test/
+addon/behavior_packs/scripts/
+release_manifest.json
+paquetes/*.mcaddon
+paquetes/*.mcaddon.tmp
+__pycache__/
+paquetes/*.mcaddon.sha256.tmp

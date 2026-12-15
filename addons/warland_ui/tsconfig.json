@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "strict": true, "noUncheckedIndexedAccess": true, "skipLibCheck": true,
+    "rootDir": ".", "outDir": "addon/behavior_packs/scripts", "sourceMap": false,
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src/**/*.ts", "sdk/**/*.ts"]
+}

@@ -1,0 +1,3073 @@
+{
+  "namespace": "warland_ui_diagnostic",
+  "root": {
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "controls": [
+      {
+        "warland_ui_diagnostic_hoja_background": {
+          "color": [
+            0.05,
+            0.06,
+            0.09,
+            1
+          ],
+          "keep_ratio": false,
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "texture": "textures/ui/warland_ui/blanco",
+          "type": "image"
+        }
+      },
+      {
+        "warland_ui_diagnostic_titulo": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#title_text - '[WLUI1|warland_ui|diagnostic]' - '[tab:resumen]' - '[tab:consumidores]' - '[tab:sesion]')",
+              "target_property_name": "#text"
+            }
+          ],
+          "color": [
+            0.92,
+            0.94,
+            0.98
+          ],
+          "font_scale_factor": 1,
+          "localize": false,
+          "offset": [
+            10,
+            6
+          ],
+          "size": [
+            250,
+            12
+          ],
+          "text": "#text",
+          "text_alignment": "left",
+          "type": "label"
+        }
+      },
+      {
+        "warland_ui_diagnostic_inicio": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "warland_ui_diagnostic_inicio_frame": {
+                "color": [
+                  0.1,
+                  0.12,
+                  0.17,
+                  1
+                ],
+                "keep_ratio": false,
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/ui/warland_ui/blanco",
+                "type": "image"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_tab_resumen": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 0,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_tab_resumen_button": {
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_type": "collection_details"
+                        }
+                      ],
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "to_button_id": "button.form_button_click"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "mapping_type": "focused",
+                          "to_button_id": "button.form_button_click"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_inicio_tab_resumen_default": {
+                            "color": [
+                              0.2,
+                              0.24,
+                              0.32,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_tab_resumen_hover": {
+                            "color": [
+                              0.3,
+                              0.36,
+                              0.48,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_tab_resumen_pressed": {
+                            "color": [
+                              0.12,
+                              0.15,
+                              0.22,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "default_control": "warland_ui_diagnostic_inicio_tab_resumen_default",
+                      "hover_control": "warland_ui_diagnostic_inicio_tab_resumen_hover",
+                      "pressed_control": "warland_ui_diagnostic_inicio_tab_resumen_pressed",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "button"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tab_resumen_selected": {
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - '[tab:resumen]') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "color": [
+                        0.35,
+                        0.55,
+                        0.85,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tab_resumen_label": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.8,
+                      "layer": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        0
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        "100%"
+                      ],
+                      "text": "#form_button_text",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  10,
+                  22
+                ],
+                "size": [
+                  90,
+                  18
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_tab_consumidores": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 1,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_tab_consumidores_button": {
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_type": "collection_details"
+                        }
+                      ],
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "to_button_id": "button.form_button_click"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "mapping_type": "focused",
+                          "to_button_id": "button.form_button_click"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_inicio_tab_consumidores_default": {
+                            "color": [
+                              0.2,
+                              0.24,
+                              0.32,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_tab_consumidores_hover": {
+                            "color": [
+                              0.3,
+                              0.36,
+                              0.48,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_tab_consumidores_pressed": {
+                            "color": [
+                              0.12,
+                              0.15,
+                              0.22,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "default_control": "warland_ui_diagnostic_inicio_tab_consumidores_default",
+                      "hover_control": "warland_ui_diagnostic_inicio_tab_consumidores_hover",
+                      "pressed_control": "warland_ui_diagnostic_inicio_tab_consumidores_pressed",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "button"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tab_consumidores_selected": {
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - '[tab:consumidores]') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "color": [
+                        0.35,
+                        0.55,
+                        0.85,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tab_consumidores_label": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.8,
+                      "layer": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        0
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        "100%"
+                      ],
+                      "text": "#form_button_text",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  105,
+                  22
+                ],
+                "size": [
+                  90,
+                  18
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_tab_sesion": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 2,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_tab_sesion_button": {
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_type": "collection_details"
+                        }
+                      ],
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "to_button_id": "button.form_button_click"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "mapping_type": "focused",
+                          "to_button_id": "button.form_button_click"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_inicio_tab_sesion_default": {
+                            "color": [
+                              0.2,
+                              0.24,
+                              0.32,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_tab_sesion_hover": {
+                            "color": [
+                              0.3,
+                              0.36,
+                              0.48,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_tab_sesion_pressed": {
+                            "color": [
+                              0.12,
+                              0.15,
+                              0.22,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "default_control": "warland_ui_diagnostic_inicio_tab_sesion_default",
+                      "hover_control": "warland_ui_diagnostic_inicio_tab_sesion_hover",
+                      "pressed_control": "warland_ui_diagnostic_inicio_tab_sesion_pressed",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "button"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tab_sesion_selected": {
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - '[tab:sesion]') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "color": [
+                        0.35,
+                        0.55,
+                        0.85,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tab_sesion_label": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.8,
+                      "layer": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        0
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        "100%"
+                      ],
+                      "text": "#form_button_text",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  200,
+                  22
+                ],
+                "size": [
+                  90,
+                  18
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_action_primary": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '[wl:primary]') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_index": 3,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_action_primary_button": {
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_type": "collection_details"
+                        }
+                      ],
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "to_button_id": "button.form_button_click"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "mapping_type": "focused",
+                          "to_button_id": "button.form_button_click"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_inicio_action_primary_default": {
+                            "color": [
+                              0.18,
+                              0.4,
+                              0.3,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_action_primary_hover": {
+                            "color": [
+                              0.26,
+                              0.55,
+                              0.42,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_action_primary_pressed": {
+                            "color": [
+                              0.1,
+                              0.26,
+                              0.19,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "default_control": "warland_ui_diagnostic_inicio_action_primary_default",
+                      "hover_control": "warland_ui_diagnostic_inicio_action_primary_hover",
+                      "pressed_control": "warland_ui_diagnostic_inicio_action_primary_pressed",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "button"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_action_primary_label": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - '[wl:primary]')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.8,
+                      "layer": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        0
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        "100%"
+                      ],
+                      "text": "#text",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  150,
+                  154
+                ],
+                "size": [
+                  68,
+                  20
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_action_secondary": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '[wl:secondary]') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_index": 4,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_action_secondary_button": {
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_type": "collection_details"
+                        }
+                      ],
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "to_button_id": "button.form_button_click"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "mapping_type": "focused",
+                          "to_button_id": "button.form_button_click"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_inicio_action_secondary_default": {
+                            "color": [
+                              0.18,
+                              0.4,
+                              0.3,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_action_secondary_hover": {
+                            "color": [
+                              0.26,
+                              0.55,
+                              0.42,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_inicio_action_secondary_pressed": {
+                            "color": [
+                              0.1,
+                              0.26,
+                              0.19,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "default_control": "warland_ui_diagnostic_inicio_action_secondary_default",
+                      "hover_control": "warland_ui_diagnostic_inicio_action_secondary_hover",
+                      "pressed_control": "warland_ui_diagnostic_inicio_action_secondary_pressed",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "button"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_action_secondary_label": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - '[wl:secondary]')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.8,
+                      "layer": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        0
+                      ],
+                      "size": [
+                        "100% - 4px",
+                        "100%"
+                      ],
+                      "text": "#text",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  222,
+                  154
+                ],
+                "size": [
+                  68,
+                  20
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_tile_0": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§0§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_index": 5,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_tile_0_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tile_0_caption": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "color": [
+                        0.62,
+                        0.68,
+                        0.8
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        3
+                      ],
+                      "size": [
+                        84,
+                        8
+                      ],
+                      "text": "Consumidores",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tile_0_value": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - '§0§r')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        12
+                      ],
+                      "size": [
+                        84,
+                        10
+                      ],
+                      "text": "#text",
+                      "text_alignment": "right",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  10,
+                  46
+                ],
+                "size": [
+                  92,
+                  26
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_tile_1": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§1§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_index": 6,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_tile_1_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tile_1_caption": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "color": [
+                        0.62,
+                        0.68,
+                        0.8
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        3
+                      ],
+                      "size": [
+                        84,
+                        8
+                      ],
+                      "text": "Sesión activa",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tile_1_value": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - '§1§r')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        12
+                      ],
+                      "size": [
+                        84,
+                        10
+                      ],
+                      "text": "#text",
+                      "text_alignment": "right",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  106,
+                  46
+                ],
+                "size": [
+                  92,
+                  26
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_inicio_tile_2": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - '§2§r') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "collection_index": 7,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_inicio_tile_2_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tile_2_caption": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "color": [
+                        0.62,
+                        0.68,
+                        0.8
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        3
+                      ],
+                      "size": [
+                        84,
+                        8
+                      ],
+                      "text": "Errores",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_inicio_tile_2_value": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - '§2§r')",
+                          "target_property_name": "#text"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 1,
+                      "localize": false,
+                      "offset": [
+                        4,
+                        12
+                      ],
+                      "size": [
+                        84,
+                        10
+                      ],
+                      "text": "#text",
+                      "text_alignment": "right",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  202,
+                  46
+                ],
+                "size": [
+                  92,
+                  26
+                ],
+                "type": "panel"
+              }
+            }
+          ],
+          "size": [
+            300,
+            180
+          ],
+          "type": "panel"
+        }
+      },
+      {
+        "warland_ui_diagnostic_cuerpo": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - '[tab:consumidores]') = #title_text)",
+              "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "warland_ui_diagnostic_cuerpo_port": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "clips_children": true,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_cuerpo_content": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_cuerpo_text": {
+                            "bindings": [
+                              {
+                                "binding_name": "#form_text"
+                              }
+                            ],
+                            "color": [
+                              0.92,
+                              0.94,
+                              0.98
+                            ],
+                            "font_scale_factor": 0.8,
+                            "localize": false,
+                            "size": [
+                              "100%",
+                              "default"
+                            ],
+                            "text": "#form_text",
+                            "text_alignment": "left",
+                            "type": "label"
+                          }
+                        }
+                      ],
+                      "orientation": "vertical",
+                      "size": [
+                        "100%",
+                        "100%c"
+                      ],
+                      "type": "stack_panel"
+                    }
+                  }
+                ],
+                "size": [
+                  "100% - 3px",
+                  "100%"
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_cuerpo_bar": {
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_cuerpo_track": {
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "panel"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_cuerpo_box": {
+                      "color": [
+                        0.5,
+                        0.55,
+                        0.65,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  }
+                ],
+                "size": [
+                  3,
+                  "100%"
+                ],
+                "type": "panel"
+              }
+            }
+          ],
+          "offset": [
+            10,
+            78
+          ],
+          "scroll_box_and_track_panel": "warland_ui_diagnostic_cuerpo_bar",
+          "scroll_content": "warland_ui_diagnostic_cuerpo_content",
+          "scroll_view_port": "warland_ui_diagnostic_cuerpo_port",
+          "scrollbar_box": "warland_ui_diagnostic_cuerpo_box",
+          "scrollbar_track": "warland_ui_diagnostic_cuerpo_track",
+          "size": [
+            280,
+            70
+          ],
+          "type": "scroll_view"
+        }
+      },
+      {
+        "warland_ui_diagnostic_mapa": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - '[tab:consumidores]') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "warland_ui_diagnostic_mapa_slot_8": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 8,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_8_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_8_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_8_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_9": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 9,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_9_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_9_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_9_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  71,
+                  0
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_10": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 10,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_10_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_10_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_10_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  142,
+                  0
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_11": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 11,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_11_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_11_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_11_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  213,
+                  0
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_12": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 12,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_12_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_12_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_12_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  0,
+                  18
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_13": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 13,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_13_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_13_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_13_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  71,
+                  18
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_14": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 14,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_14_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_14_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_14_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  142,
+                  18
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_15": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 15,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_15_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_15_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_15_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  213,
+                  18
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_16": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 16,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_16_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_16_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_16_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  0,
+                  36
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_17": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 17,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_17_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_17_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_17_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  71,
+                  36
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_18": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 18,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_18_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_18_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_18_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  142,
+                  36
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_19": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 19,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_19_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_19_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_19_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  213,
+                  36
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_20": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 20,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_20_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_20_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_20_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  0,
+                  54
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_21": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 21,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_21_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_21_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_21_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  71,
+                  54
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_22": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 22,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_22_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_22_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_22_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  142,
+                  54
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            },
+            {
+              "warland_ui_diagnostic_mapa_slot_23": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 23,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_mapa_slot_23_background": {
+                      "color": [
+                        0.16,
+                        0.19,
+                        0.26,
+                        1
+                      ],
+                      "keep_ratio": false,
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_ui/blanco",
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_23_icon": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
+                      "layer": 2,
+                      "offset": [
+                        2,
+                        2
+                      ],
+                      "size": [
+                        12,
+                        12
+                      ],
+                      "type": "image"
+                    }
+                  },
+                  {
+                    "warland_ui_diagnostic_mapa_slot_23_count": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        }
+                      ],
+                      "color": [
+                        0.92,
+                        0.94,
+                        0.98
+                      ],
+                      "font_scale_factor": 0.6,
+                      "localize": false,
+                      "offset": [
+                        16,
+                        4
+                      ],
+                      "size": [
+                        49,
+                        10
+                      ],
+                      "text": "#form_button_text",
+                      "text_alignment": "left",
+                      "type": "label"
+                    }
+                  }
+                ],
+                "offset": [
+                  213,
+                  54
+                ],
+                "size": [
+                  67,
+                  16
+                ],
+                "type": "panel"
+              }
+            }
+          ],
+          "offset": [
+            10,
+            78
+          ],
+          "size": [
+            280,
+            70
+          ],
+          "type": "panel"
+        }
+      },
+      {
+        "warland_ui_diagnostic_cierre": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "collection_name": "form_buttons",
+          "controls": [
+            {
+              "warland_ui_diagnostic_cierre_close": {
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "collection_index": 24,
+                "controls": [
+                  {
+                    "warland_ui_diagnostic_cierre_close_button": {
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_type": "collection_details"
+                        }
+                      ],
+                      "button_mappings": [
+                        {
+                          "from_button_id": "button.menu_select",
+                          "mapping_type": "pressed",
+                          "to_button_id": "button.form_button_click"
+                        },
+                        {
+                          "from_button_id": "button.menu_ok",
+                          "mapping_type": "focused",
+                          "to_button_id": "button.form_button_click"
+                        }
+                      ],
+                      "controls": [
+                        {
+                          "warland_ui_diagnostic_cierre_close_default": {
+                            "color": [
+                              0.5,
+                              0.18,
+                              0.18,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_cierre_close_hover": {
+                            "color": [
+                              0.7,
+                              0.26,
+                              0.26,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        },
+                        {
+                          "warland_ui_diagnostic_cierre_close_pressed": {
+                            "color": [
+                              0.32,
+                              0.1,
+                              0.1,
+                              1
+                            ],
+                            "keep_ratio": false,
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "texture": "textures/ui/warland_ui/blanco",
+                            "type": "image"
+                          }
+                        }
+                      ],
+                      "default_control": "warland_ui_diagnostic_cierre_close_default",
+                      "hover_control": "warland_ui_diagnostic_cierre_close_hover",
+                      "pressed_control": "warland_ui_diagnostic_cierre_close_pressed",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "type": "button"
+                    }
+                  }
+                ],
+                "offset": [
+                  282,
+                  4
+                ],
+                "size": [
+                  14,
+                  14
+                ],
+                "type": "panel"
+              }
+            }
+          ],
+          "size": [
+            300,
+            180
+          ],
+          "type": "panel"
+        }
+      }
+    ],
+    "size": [
+      300,
+      180
+    ],
+    "type": "panel"
+  }
+}

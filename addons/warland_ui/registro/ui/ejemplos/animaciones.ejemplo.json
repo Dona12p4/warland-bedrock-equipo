@@ -1,0 +1,8 @@
+{
+  "animations": {
+    "apertura": {"anim_type": "offset", "duration": 0.25, "from": [0, 12], "to": [0, 0], "easing": "out_quad"},
+    "giro_pagina_salida": {"anim_type": "size", "duration": 0.18, "from": ["100%", "100%"], "to": ["0%", "100%"], "easing": "in_quad", "next": "giro_pagina_entrada"},
+    "giro_pagina_entrada": {"anim_type": "size", "duration": 0.22, "from": ["0%", "100%"], "to": ["100%", "100%"], "easing": "out_quad"},
+    "aparicion": {"anim_type": "alpha", "duration": 0.3, "from": 0, "to": 1, "easing": "linear"}
+  }
+}
