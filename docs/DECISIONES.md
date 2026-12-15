@@ -1,3 +1,7 @@
+## Calendario y pendientes · 15 de diciembre de 2026
+
+La [edición compartida](guia/README.md) conserva los filtros de autor en la guía y el calendario. Solo incluye la lista de pendientes de Daniel Bodona. Las marcas de visitas y tareas se guardan en el navegador de cada lector. En la partida, cada bioma requiere diez segundos consecutivos de exploración por jugador. La pestaña «En el juego» describe la beta local 0.8.119 y «Propuesta» permite revisar fechas alternativas sin modificar la temporada.
+
 ## Picos y portales · 0.8.106 · 14 de diciembre de 2026
 
 La [progresión minera y los portales](PICOS-Y-PORTALES.md) se integraron con la Guía, el Observatorio, los deportes y la fauna de la 0.8.105. Se verificaron los 5.810 archivos de la entrega unificada en WARLAND 3 BETA, Shared y el complemento exportado. El cambio desde la 0.8.104 conservó los 46 archivos externos a paquetes y referencias, incluidos los 38 de la base de datos. El servidor independiente conserva su versión anterior.
