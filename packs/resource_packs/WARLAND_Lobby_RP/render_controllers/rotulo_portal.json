@@ -1,0 +1,27 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland.portal_sign": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.signs": [
+            "Texture.side0",
+            "Texture.side1",
+            "Texture.side2",
+            "Texture.side3"
+          ]
+        }
+      },
+      "textures": [
+        "Array.signs[q.property('warland:lado')]"
+      ],
+      "ignore_lighting": true
+    }
+  }
+}

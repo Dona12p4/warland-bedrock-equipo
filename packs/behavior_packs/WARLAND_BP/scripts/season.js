@@ -97,9 +97,9 @@ async function agenda(p){
   }
   const head=page===0?gifts.filter(([id])=>gifted(id)).map(([id,,desc])=>desc+(id==='guard'?' ('+o.first+'/12)':'')+'\n\n').join(''):'';
   const status=days[t-1]?'Día '+t:'Fuera de temporada';
-  const f=new ActionFormData().title('Agenda · '+status).body(head+lines.join('\n\n')+'\n\n§7Solo cuenta el día activo. Recolección, combate y construcción en Supervivencia.').button('Ver eventos del mundo');
-  const pages=[];if(page>0){f.button('Semana anterior');pages.push(page-1)}
-  if(page<4){f.button('Semana siguiente');pages.push(page+1)}
+  const f=new ActionFormData().title('WL / Agenda · '+status).body(head+lines.join('\n\n')+'\n\n§7Solo cuenta el día activo. Recolección, combate y construcción en Supervivencia.').button('Ver eventos del mundo','textures/ui/warland_venue/agenda/book');
+  const pages=[];if(page>0){f.button('Semana anterior','textures/ui/bitacora/back');pages.push(page-1)}
+  if(page<4){f.button('Semana siguiente','textures/ui/bitacora/next');pages.push(page+1)}
   const r=await f.show(p);
   if(r.cancelationReason===FormCancelationReason.UserBusy&&++tries<10){await sleep(4);continue}
   if(r.canceled)return false;

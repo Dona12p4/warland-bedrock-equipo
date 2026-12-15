@@ -123,5 +123,14 @@
   },
   "warland:umbral_sombrilla": {
     "sound": "amethyst_cluster"
+  },
+  "warland:bloque_fulgor_refinado": {
+    "sound": "metal"
+  },
+  "warland:bloque_nacar_refinado": {
+    "sound": "metal"
+  },
+  "warland:bloque_brasa_refinado": {
+    "sound": "metal"
   }
 }

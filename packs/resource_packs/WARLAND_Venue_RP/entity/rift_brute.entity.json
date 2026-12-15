@@ -32,7 +32,11 @@
       "render_controllers": [
         "controller.render.piglin_brute"
       ],
-      "enable_attachables": false
+      "enable_attachables": false,
+      "spawn_egg": {
+        "texture": "wl_egg_rift_brute",
+        "texture_index": 0
+      }
     }
   }
 }

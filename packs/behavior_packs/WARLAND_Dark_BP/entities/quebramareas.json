@@ -1,0 +1,83 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:quebramareas",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "warland:gesto": {
+          "type": "int",
+          "range": [
+            0,
+            8
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "quebramareas",
+          "guardian_gruta",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:collision_box": {
+        "width": 2.8,
+        "height": 1.35
+      },
+      "minecraft:health": {
+        "value": 200,
+        "max": 200
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1.0
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0,
+        "breathes_water": true,
+        "breathes_air": true
+      }
+    },
+    "component_groups": {
+      "warland:alerta": {
+        "minecraft:boss": {
+          "name": "Quebramareas",
+          "hud_range": 24,
+          "should_darken_sky": false
+        }
+      }
+    },
+    "events": {
+      "warland:wake": {
+        "add": {
+          "component_groups": [
+            "warland:alerta"
+          ]
+        }
+      },
+      "warland:rest": {
+        "remove": {
+          "component_groups": [
+            "warland:alerta"
+          ]
+        }
+      }
+    }
+  }
+}

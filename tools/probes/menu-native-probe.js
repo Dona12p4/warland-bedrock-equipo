@@ -45,7 +45,7 @@ system.runTimeout(async()=>{
    check('registered output '+key,new ItemStack('warland:'+key,1).typeId==='warland:'+key);
   }
   p=spawnSimulatedPlayer({dimension:d,x:11000.5,y:100,z:11000.5},'Menu probe',GameMode.Survival);
-  p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);
+  p.setDynamicProperty('warland:welcome_hud_107',true);p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);
   await wait(45);
   // Use the registered game journal with a native simulated player. No real UI client.
   const guide=key=>journal({teams:[],w3:{},records:new Map()},p,{id:p.id},{},key,true,{});
@@ -53,23 +53,23 @@ system.runTimeout(async()=>{
   const items=sections.flatMap(s=>guide(s.page).rows.slice(0,-1));
   check('seven object categories with forge links',sections.length===7&&items.filter(r=>r.page.startsWith('library/preview/5/')).length===31);
   const cards=groups.flatMap((_,i)=>i===2?items.filter(r=>r.page.startsWith('library/preview/2/')):guide('library/preview/'+i).rows.slice(0,-1));
-  check('journal sections',groups.length===7&&cards.length===entries.length);
+  check('journal sections',groups.length===8&&cards.length===190&&entries.every(([id])=>cards.some(r=>r.page.endsWith('/'+id))));
   check('unique guide destinations',new Set(cards.map(x=>x.page)).size===cards.length);
   check('full journal pages',cards.every(row=>{
    const detail=guide(row.page);
    return detail.detail&&detail.title===row.text&&detail.rows[0].page===row.page.slice(0,row.page.lastIndexOf('/'))&&!!detail.rows[0].icon;
   }));
-  check('25 illustrated mobs',cards.filter(r=>guide(r.page).rows[0].icon.includes('bitacora/motion_')).length===25);
+  check('35 illustrated mobs',cards.filter(r=>r.page.startsWith('library/preview/1/')&&/bitacora\/motion_|ui\/grutas\//.test(guide(r.page).rows[0].icon)).length===35);
   const recipes=cards.filter(r=>guide(r.page).recipe);
-  check('26 recipe entries and four intermediate mixes',recipes.length===26,recipes.map(r=>r.text));
+  check('39 recipes including forge and intermediate mixes',recipes.length===39,recipes.map(r=>r.text));
   check('player events and sports',['warland_venue:agenda','warland:soccer_boot','warland:frisbee','warland_meteor:light_ingot'].every(id=>{
    const row=cards.find(r=>r.page.endsWith('/'+id));
    return guide(row.page.replace('preview','open')).title===row.text;
   }));
   const shard=guide('library/open/5/warland_meteor:fragment');
   const routes=shard.rows.filter(r=>r.guideJump);
-  check('core and both ingots',routes.slice(0,3).map(r=>guide(r.page).title).join('|')==='Núcleo del meteorito|Lingote de Luz|Lingote de Oscuridad');
-  check('all seven chapters link to actual pages',cards.every(({page})=>{
+  check('core and both ingots',routes.slice(0,3).map(r=>guide(r.page).title).join('|')==='Núcleo del meteorito|Lingote de Luz Refinado|Lingote de Oscuridad Refinado');
+  check('all eight chapters link to actual pages',cards.every(({page})=>{
    const details=guide(page+'/info');
    return details.rows[0].guideBack&&details.rows.slice(1).every(b=>b.guideJump&&guide(b.page).title===b.text);
   }));

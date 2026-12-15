@@ -19,7 +19,7 @@ function inspectHeld(p) {
 }
 export async function riftTrialMenu(p) {
     requireVenueOperator(p);
-    const form = new ActionFormData().title('Libros de Warland').body('Para aplicar o fusionar un libro, agáchate y toca piedra o tierra. Lleva la pieza en la mochila.')
+    const form = new ActionFormData().title('WL / Libros de Warland').body('Para aplicar o fusionar un libro, agáchate y toca piedra o tierra. Lleva la pieza en la mochila.')
         .button('Recibir muestras de libros y equipo').button('Inspeccionar la pieza en mano')
         .button('Abrir el libro en mano').button('Cambiar modo · ' + bookModeLabel())
         .button('Recibir gancho y libros de muestra').button('Recibir capa y libros de muestra').button('Cerrar');

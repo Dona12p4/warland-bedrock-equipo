@@ -110,6 +110,7 @@
           "title": "Agenda y descubrimientos",
           "items": [
             "Combina un libro y papel o escribe /warland:agenda. Pasa las páginas para consultar los cuatro eventos. Si falta una fecha, espera a que se programe. La estrella marca el rumbo desde 24 bloques. Mírala para leer la distancia. Desaparece a menos de 16 bloques.",
+            "Mira de frente a una criatura a menos de 36 bloques. Al descubrirla verás su retrato y nombre en la esquina superior derecha. Si encuentras varias, los avisos salen uno por uno.",
             "Combina un libro y una pluma. Mira a un coloso en acción a menos de 40 bloques, sin obstáculos. Al registrar su conducta también se revela su ficha en Criaturas."
           ]
         },
@@ -725,7 +726,7 @@
         "faro",
         "cristal"
       ],
-      "status": "WARLAND 3 BETA · 0.8.106",
+      "status": "WARLAND 3 BETA · 0.8.124",
       "sections": [
         {
           "title": "Puertas de La Cuna · 0.8.106",
@@ -1523,7 +1524,7 @@
     },
     "warland:garganta_abierta_prototype": {
       "name": "Aullador",
-      "summary": "Localiza por el sonido. Su grito puede alertar a otras criaturas.",
+      "summary": "Te localiza por el sonido. Mientras te siga el rastro, su grito te alcanza incluso a cubierto y alerta a otras criaturas.",
       "portrait": "textures/ui/bitacora/mob_jaw"
     },
     "warland:coloso_pasivo": {

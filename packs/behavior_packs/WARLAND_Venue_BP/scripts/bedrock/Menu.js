@@ -4,7 +4,7 @@ import { programmingMenu, smithEventMenu } from './EventMenus.js';
 import { eventSearchBusy } from './EventSchedule.js';
 import { UI } from "../config/Interface.js";
 import { ADMIN_FLAGS } from '../config/Settings.js';
-import { ActionFormData, MessageFormData } from "@minecraft/server-ui";
+import { ActionFormData } from "@minecraft/server-ui";
 import { showForm } from "./Forms.js";
 import { MSG } from "../config/Messages.js";
 import { hasOwnedCamera, clearOwnedCamera } from "./Presentation.js";
@@ -50,7 +50,7 @@ export async function menu(p, v) {
 async function meteorDevelopment(p, v) {
     admin(p);
     const labels = { enabled: UI.event, reduced: UI.short, camera: UI.camera, diagnostics: UI.diagnostics };
-    const form = new ActionFormData().title('Meteorito').body(v.menuStatus());
+    const form = new ActionFormData().title('WL / Meteorito').body(v.menuStatus());
     const actions = [];
     const button = (label, action) => { form.button(label); actions.push(action); };
     if (!v.state.event && !v.fault && !v.isSearching()) {
@@ -59,7 +59,7 @@ async function meteorDevelopment(p, v) {
     }
     ADMIN_FLAGS.forEach(flag => button(`${labels[flag]}: ${v.state.settings[flag] ? 'ON' : 'OFF'}`, async () => { v.setFlag(flag, !v.state.settings[flag]); await meteorDevelopment(p, v); }));
     button(UI.siteHere, async () => {
-        const answer = await showForm(p, new MessageFormData().title(UI.siteTitle).body(UI.siteBody).button1(UI.back).button2(UI.siteAuthorize));
+        const answer = await showForm(p, new ActionFormData().title('WL / ' + UI.siteTitle).body(UI.siteBody).button(UI.back).button(UI.siteAuthorize));
         if (answer && !answer.canceled && answer.selection === 1) {
             admin(p);
             v.authorizeSite(p);
@@ -76,7 +76,7 @@ async function meteorDevelopment(p, v) {
 }
 export async function inventoryMenu(p, v) {
     admin(p);
-    const r = await showForm(p, new ActionFormData().title(UI.inventoryTitle).body(UI.inventoryBody)
+    const r = await showForm(p, new ActionFormData().title('WL / ' + UI.inventoryTitle).body(UI.inventoryBody)
         .button(UI.samplesGet).button(UI.samplesReport)
         .button(UI.sampleRelease).button(UI.back));
     if (!r || r.canceled)
@@ -96,7 +96,7 @@ export async function inventoryMenu(p, v) {
 export async function smithPreviewMenu(p, v) {
     admin(p);
     const sampleStatus = getForgeSamplesStatus(p);
-    const r = await showForm(p, new ActionFormData().title(SMITH.title).body(SMITH.body)
+    const r = await showForm(p, new ActionFormData().title('WL / ' + SMITH.title).body(SMITH.body)
         .button(SMITH.open).button(SMITH.close).button(sampleStatus.state === 'delivered' ? UI.forgeRepeat : UI.forgeSamples).button('Visitas y recuperación').button('Previsualizar aquí').button(SMITH.back));
     if (!r || r.canceled)
         return;
@@ -114,7 +114,7 @@ export async function smithPreviewMenu(p, v) {
         if (v.state.event || v.isSearching())
             throw Error(UI.forgeDuringEvent);
         if (sampleStatus.state === 'delivered' && sampleStatus.repeatToken) {
-            const answer = await showForm(p, new MessageFormData().title(FORGE_MSG.samplesRepeatTitle).body(FORGE_MSG.samplesRepeatBody).button1(UI.back).button2(FORGE_MSG.samplesRepeatConfirm));
+            const answer = await showForm(p, new ActionFormData().title('WL / ' + FORGE_MSG.samplesRepeatTitle).body(FORGE_MSG.samplesRepeatBody).button(UI.back).button(FORGE_MSG.samplesRepeatConfirm));
             if (answer && !answer.canceled && answer.selection === 1) {
                 admin(p);
                 if (v.state.event || v.isSearching())
@@ -134,7 +134,7 @@ export async function smithPreviewMenu(p, v) {
 }
 async function recovery(p, v) {
     const eventId = v.state.event?.id;
-    const r = await showForm(p, new ActionFormData().title(UI.recoveryTitle).body(v.status())
+    const r = await showForm(p, new ActionFormData().title('WL / ' + UI.recoveryTitle).body(v.status())
         .button(UI.retry).button(UI.preserve).button(UI.back));
     if (!r || r.canceled)
         return;

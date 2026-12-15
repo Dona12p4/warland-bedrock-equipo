@@ -254,7 +254,7 @@ export function tickRiftWave(s, d, center, id, audience, now = Date.now()) {
     s.coreId = core.id;
     const health = core.getComponent('minecraft:health');
     if (!health)
-        throw Error('El Núcleo Astral carece de componente de salud.');
+        throw Error('El cristal de la grieta carece de componente de salud.');
     if (health.currentValue <= 0) {
         s.phase = 'defeat';
         return 'defeat';
@@ -263,7 +263,7 @@ export function tickRiftWave(s, d, center, id, audience, now = Date.now()) {
         return;
     if (s.phase === 'preparing') {
         if (now < s.nextAt) {
-            tell(audience, `Defensa en ${Math.ceil((s.nextAt - now) / 1000)} s · Toca el núcleo para adelantarla`);
+            tell(audience, `Defensa en ${Math.ceil((s.nextAt - now) / 1000)} s · Toca el cristal para adelantarla`);
             return;
         }
         startRiftWave(s, now);
@@ -287,7 +287,7 @@ export function tickRiftWave(s, d, center, id, audience, now = Date.now()) {
             const restored = health.currentValue - before;
             for (const player of audience)
                 if (player.isValid)
-                    player.sendMessage(`[Grieta] Oleada ${round} completada · Núcleo +${restored} PV (${health.currentValue}/${RIFT_WAVE.maxHealth}).`);
+                    player.sendMessage(`[Grieta] Oleada ${round} completada · Cristal +${restored} PV (${health.currentValue}/${RIFT_WAVE.maxHealth}).`);
         }
         if (round >= (s.lastRound ?? 1)) {
             stopHeraldDuel(id);
@@ -306,7 +306,7 @@ export function tickRiftWave(s, d, center, id, audience, now = Date.now()) {
         previous = 0;
         if (round < 4) {
             const message = round === 2 ? 'Oleada 2 · Tiradores en los flancos e invocadores en la arena.' :
-                'Oleada 3 · Rompedores de Obsidiana. ¡Proteged el núcleo de los devastadores y brutos!';
+                'Oleada 3 · Rompedores de Obsidiana. ¡Proteged el cristal de los devastadores y brutos!';
             for (const p of audience)
                 if (p.isValid)
                     p.sendMessage('[Grieta] ' + message);
@@ -316,7 +316,7 @@ export function tickRiftWave(s, d, center, id, audience, now = Date.now()) {
         enterHerald(d, center, id, members, s);
         for (const p of audience)
             if (p.isValid)
-                p.sendMessage(`[Grieta] Oleada 4 · Heraldo del Eclipse. Derrótalo o protege el núcleo durante ${tuning.fourthSeconds} s.`);
+                p.sendMessage(`[Grieta] Oleada 4 · Heraldo del Eclipse. Derrótalo o protege el cristal durante ${tuning.fourthSeconds} s.`);
     }
     let entering = false;
     if (round === 4) {
@@ -335,5 +335,5 @@ export function tickRiftWave(s, d, center, id, audience, now = Date.now()) {
         castDarkness(members, audience);
     const repair = repairCore(s, health, core.location, audience);
     const label = { 1: 'Acechadores umbríos', 2: 'Oleada 2 · Incursores y tiradores', 3: 'Oleada 3 · Rompedores de Obsidiana', 4: 'Oleada 4 · Heraldo del Eclipse' }[round];
-    tell(audience, `${label} · ${Math.ceil(durations[round] - s.elapsedMs / 1000)} s · Núcleo ${Math.ceil(health.currentValue)}/${RIFT_WAVE.maxHealth}${repair}`);
+    tell(audience, `${label} · ${Math.ceil(durations[round] - s.elapsedMs / 1000)} s · Cristal ${Math.ceil(health.currentValue)}/${RIFT_WAVE.maxHealth}${repair}`);
 }

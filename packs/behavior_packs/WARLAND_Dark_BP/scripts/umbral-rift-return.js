@@ -43,14 +43,16 @@ async function performReturn(player){
  const valid=()=>player.isValid&&player.dimension.id==='minecraft:the_end'&&(player.getComponent('minecraft:health')?.currentValue??1)>0;
  if(!valid())return false;
  let own;try{own=player.getSpawnPoint();}catch{}
- const candidates=[];
+ const candidates=[];let loadFailed=false;
  if(own&&!['the_end','minecraft:the_end'].includes(own.dimension.id))candidates.push({dimension:own.dimension,point:own,global:false});
  candidates.push({dimension:world.getDimension('overworld'),point:world.getDefaultSpawnLocation(),global:true});
  for(const target of candidates){
   if(!valid())return false;const d=target.dimension,area='wl_rift_return_'+(++serial);let added=false;
   try{
    openRiftArea(d,`tickingarea add circle ${Math.floor(target.point.x)} 64 ${Math.floor(target.point.z)} 1 ${area} true`,area);added=true;await wait(30);
-   for(let i=0;i<20&&valid();i++){let loaded=false;try{loaded=!!d.getBlock({x:Math.floor(target.point.x),y:64,z:Math.floor(target.point.z)});}catch{}if(loaded)break;await wait(5);}
+   let loaded=false;
+   for(let i=0;i<20&&valid();i++){try{loaded=!!d.getBlock({x:Math.floor(target.point.x),y:64,z:Math.floor(target.point.z)});}catch{}if(loaded)break;await wait(5);}
+   if(!loaded){loadFailed=true;continue;}
    let destination=nearbySpawn(d,target.point);
    if(!destination&&target.global){
     for(let r=0;r<=12&&!destination;r+=2)for(let dx=-r;dx<=r&&!destination;dx+=2)for(let dz=-r;dz<=r&&!destination;dz+=2){
@@ -60,8 +62,8 @@ async function performReturn(player){
     }
    }
    if(destination&&valid()&&player.tryTeleport(destination,{dimension:d,checkForBlocks:true}))return true;
-  }catch(e){console.warn('[UMBRAL] Regreso seguro: '+String(e));}
+  }catch(e){loadFailed=true;console.warn('[UMBRAL] Regreso seguro: '+String(e));}
   finally{if(added)closeRiftArea(d,area);}
  }
- if(valid())routeNotice(player,'Tu spawn está bloqueado. Despeja un lugar seguro.');return false;
+ if(valid())routeNotice(player,loadFailed?'No se pudo cargar la zona de regreso. Vuelve a intentarlo.':'Tu spawn está bloqueado. Despeja un lugar seguro.');return false;
 }

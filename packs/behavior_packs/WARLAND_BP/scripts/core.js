@@ -52,7 +52,7 @@ export function validateClaim(teams, team, claim) {
     if (team.claims.some(c => sameChunk(c, claim)))
         throw new Error("Esta parcela ya pertenece a tu equipo.");
     if (team.claims.length >= team.members.length * CONFIG.chunksPerMember)
-        throw new Error("Tu equipo agotó su superficie. Cada miembro aporta una zona.");
+        throw new Error("Tu equipo agotó su superficie. Cada miembro aporta hasta " + CONFIG.chunksPerMember + " chunks.");
     validateSeparation(teams, team, claim);
 }
 export function validateSeparation(teams, team, claim) {

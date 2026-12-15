@@ -183,7 +183,7 @@ async function show(p, npc, s, form) {
 }
 async function selectOffer(p, npc, s) {
     while (available(p, npc, s)) {
-        const catalog = new ActionFormData().title(C.title).body(quotaLine(p, smithVisitId(npc)) + C.body);
+        const catalog = new ActionFormData().title('WL / ' + C.title).body(quotaLine(p, smithVisitId(npc)) + C.body);
         for (const id of FORGE_OFFERS)
             catalog.button(`${offerLabel(id)}\n${offerCost(id)}`, FORGE_ICONS[id]);
         catalog.button(C.close);
@@ -208,7 +208,7 @@ async function selectOffer(p, npc, s) {
         // vinculada a su ranura y se revalida antes de cobrar, igual que con varias.
         if (options.length === 1)
             return { id, ...options[0] };
-        const pieces = new ActionFormData().title(C.pieceTitle).body(options.length ? `${offerLabel(id)}\n${C.pieceBody}` : C.noPiece);
+        const pieces = new ActionFormData().title('WL / ' + C.pieceTitle).body(options.length ? `${offerLabel(id)}\n${C.pieceBody}` : C.noPiece);
         for (const item of options)
             pieces.button(item.label, FORGE_ICONS[id]);
         pieces.button(C.back);
@@ -310,7 +310,7 @@ async function interact(p, npc, s = session) {
             if (wear)
                 preview += `\nDesgaste del resultado: ${wear.damage}/${wear.maxDurability}`;
         }
-        const confirmation = new ActionFormData().title(s.camp ? C.title : M.title).body(preview);
+        const confirmation = new ActionFormData().title('WL / ' + (s.camp ? C.title : M.title)).body(preview);
         confirmation.button(s.camp ? `${M.confirm}\nRecibes: ${label}` : M.confirm, s.camp ? FORGE_ICONS[offer] : undefined).button(M.cancel);
         const choice = await show(p, npc, s, confirmation);
         if (!choice || choice.canceled || choice.selection !== 0)
@@ -618,11 +618,14 @@ export function forgeRecoveryReport(p) {
     if (!r)
         return `${p.name}: sin recibo de compra nuevo.`;
     const c = inventory(p);
+    const disputed = r.stage === 'conflict' && r.plan.changes[r.applied] && (!r.cursorState || r.cursorState === 'unknown');
     return `${p.name} · ${r.id} · ${r.stage} · ${r.plan.recipe}\n` + r.plan.changes.map(ch => {
         const now = snapshot(c.getItem(ch.slot));
         const known = sameItem(now, ch.after) ? 'después' : sameItem(now, ch.before) ? 'antes' : 'AJENA';
         return `Ranura ${ch.slot + 1}: ${known}. Actual: ${now?.typeId ?? 'vacía'} ×${now?.amount ?? 0}; antes ${ch.before?.typeId ?? 'vacía'} ×${ch.before?.amount ?? 0}; después ${ch.after?.typeId ?? 'vacía'} ×${ch.after?.amount ?? 0}.`;
-    }).join('\n') + '\nSi hay AJENA, conserva los objetos y devuelve manualmente la pieza/materiales nativos a su ranura original antes de reintentar. No se fabrican devoluciones.';
+    }).join('\n') + (disputed
+        ? '\nNo consta si se cobró la ranura ' + (r.plan.changes[r.applied].slot + 1) + '. Conserva los objetos sin moverlos. Se requiere revisar el recibo antes de continuar.'
+        : '\nSi hay AJENA, conserva los objetos y devuelve manualmente la pieza/materiales nativos a su ranura original antes de reintentar. No se fabrican devoluciones.');
 }
 export function retryForgeRecovery(admin, p) {
     requireVenueOperator(admin);
@@ -643,7 +646,7 @@ export function retryForgeRecovery(admin, p) {
     settleQuota(p, result);
     if (result.stage === 'conflict') {
         blocked.add(p.id);
-        admin.sendMessage(M.conflict);
+        admin.sendMessage(forgeRecoveryReport(p));
         return;
     }
     blocked.delete(p.id);

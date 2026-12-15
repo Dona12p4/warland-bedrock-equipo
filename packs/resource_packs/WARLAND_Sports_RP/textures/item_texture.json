@@ -40,6 +40,15 @@
     },
     "warland_team_jersey_blue": {
       "textures": "textures/items/team_shirt_blue"
+    },
+    "wl_egg_test_dummy": {
+      "textures": "textures/items/warland_eggs/test_dummy"
+    },
+    "wl_egg_test_dummy_blue": {
+      "textures": "textures/items/warland_eggs/test_dummy_blue"
+    },
+    "wl_egg_test_dummy_red": {
+      "textures": "textures/items/warland_eggs/test_dummy_red"
     }
   }
 }

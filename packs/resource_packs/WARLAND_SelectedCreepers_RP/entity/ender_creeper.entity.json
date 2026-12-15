@@ -19,8 +19,8 @@
         "charged": "geometry.eu.nec.charged.ender_creeper"
       },
       "spawn_egg": {
-        "base_color": "#151313",
-        "overlay_color": "#6B137F"
+        "texture": "wl_egg_ender_creeper",
+        "texture_index": 0
       },
       "scripts": {
         "pre_animation": [

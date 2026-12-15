@@ -40,7 +40,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   d.setWeather(WeatherType.Clear,1800);
   d.runCommand(`tickingarea add circle ${spawn.x} ${spawn.y} ${spawn.z} 2 journey_lobby true`);await wait(40);
   p=spawnSimulatedPlayer({dimension:d,...spawn},'Hatsudemiku',GameMode.Survival);
-  p.setDynamicProperty(FIRST_JOURNEY,'complete');
+  p.setDynamicProperty('warland:welcome_hud_107',true);p.setDynamicProperty(FIRST_JOURNEY,'complete');
   p.setDynamicProperty('warland:lobby_arrived_v1',true);
   p.getComponent('inventory').container.setItem(2,new ItemStack('warland:administracion'));
   q=spawnSimulatedPlayer({dimension:d,...spawn},'Journey Second',GameMode.Survival);
@@ -237,7 +237,7 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('direct arrival also clears a pre-existing storm',d.getWeather()===WeatherType.Clear);
   // Stale permission recovery at a guide checkpoint (disconnect during queue).
   r=spawnSimulatedPlayer({dimension:pd,...PAST.spawn},'Journey Recovery',GameMode.Adventure);
-  r.setDynamicProperty(FIRST_JOURNEY,'guide');r.setDynamicProperty('warland:first_journey_wait_v1',JSON.stringify({permissions:[[InputPermissionCategory.Camera,true],[InputPermissionCategory.Movement,true]],hidden:[]}));
+  r.setDynamicProperty('warland:welcome_hud_107',true);r.setDynamicProperty(FIRST_JOURNEY,'guide');r.setDynamicProperty('warland:first_journey_wait_v1',JSON.stringify({permissions:[[InputPermissionCategory.Camera,true],[InputPermissionCategory.Movement,true]],hidden:[]}));
   r.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);r.addTag(PAST.filmTag);
   await wait(60);
   check('queued reconnect releases input lock',r.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement)&&!r.hasTag(PAST.filmTag));

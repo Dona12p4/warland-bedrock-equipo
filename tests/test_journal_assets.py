@@ -75,12 +75,18 @@ class JournalResources(unittest.TestCase):
         for pocket in (False,True):
             for title,want in [('WL_TEAM|Nuevo equipo','team'),('WL_TEAM|Renombrar equipo','team'),
                     ('WL_TEAM|Añadir color','team'),('WL_CASH_WITHDRAW','cash_compact' if pocket else 'cash'),
-                    ('Programación · Meteorito','standard'),('Nuevo equipo','standard'),('Otra ventana','standard')]:
+                    ('WL_VALUE|Intervalo en horas · 1–720','amount'),('Programación · Meteorito','standard'),('Nuevo equipo','standard'),('Otra ventana','standard')]:
                 visible=[]
                 if allows(b['team@warland_book.name_editor'],title):visible.append('team')
                 if allows(other,title):
                     for row in other['controls']:
                         key,definition=next(iter(row.items()))
+                        if key=='input_choice':
+                            if allows(definition,title):
+                                for option in definition['controls']:
+                                    branch,node=next(iter(option.items()))
+                                    if allows(node,title):visible.append(branch.split('@')[0])
+                            continue
                         name,target=key.split('@')
                         if definition.get('ignored')==('$pocket_screen' if pocket else '(not $pocket_screen)'):continue
                         node=definition if name=='standard' else cash[target.split('.')[-1]]
@@ -125,7 +131,15 @@ class JournalResources(unittest.TestCase):
         self.assertEqual(team['bindings'][-1]['source_property_name'],'(not '+match+')')
         self.assertNotIn('server_form.custom_form',str(ui['name_editor']))
         self.assertEqual(str(routes).count('standard@server_form.custom_form'),1)
-        generic=fallback['controls'][0]['standard@server_form.custom_form']
+        generic=fallback['controls'][0]['input_choice']
+        standard=generic['controls'][0]['standard@server_form.custom_form']
+        amount=generic['controls'][1]['amount@warland_book.value_editor']
+        self.assertFalse(standard['visible'])
+        self.assertFalse(amount['visible'])
+        rule=standard['bindings'][-1]['source_property_name']
+        self.assertEqual(rule,"((#title_text - 'WL_VALUE|') = #title_text)")
+        self.assertEqual(amount['bindings'][-1]['source_property_name'],'(not '+rule+')')
+        self.assertEqual(str(ui['value_editor']).count('button.submit_custom_form'),2)
         self.assertFalse(generic['visible'])
         self.assertEqual(generic['bindings'][-1]['source_property_name'],"((#title_text - 'WL_CASH_WITHDRAW') = #title_text)")
         self.assertIn("(#title_text - 'WL_TEAM|')",str(ui['name_editor']))
@@ -171,7 +185,7 @@ class JournalResources(unittest.TestCase):
         art=ART / 'textures/ui/bitacora'
         frames=load(ART/'ui/warland_book.json')['motion']
         strips=list(art.glob('motion_*.png'))
-        self.assertEqual(len(strips),25)
+        self.assertEqual(len(strips),26)
         for strip in strips:
             for prefix in ['mob_', 'locked_mob_']:
                 with Image.open(art / strip.name.replace('motion_',prefix)) as poster:

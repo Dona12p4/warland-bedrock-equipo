@@ -44,8 +44,8 @@
         }
       ],
       "spawn_egg": {
-        "base_color": "#161615",
-        "overlay_color": "#a83123"
+        "texture": "wl_egg_thermal_creeper_prototype",
+        "texture_index": 0
       }
     }
   }

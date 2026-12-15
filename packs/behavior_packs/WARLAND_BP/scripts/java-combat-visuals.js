@@ -1,3 +1,4 @@
+import {inHudFilm,badgeSlot,phaseSlot} from './hud-timing.js';
 import {world,system,GameMode} from '@minecraft/server';
 import {WEAPONS,chargeAt} from './java-combat-rules.js';
 
@@ -12,7 +13,12 @@ export function createCombatVisuals(){
  return {
   update(p,{s,item,weapon},ready){
    let v=views.get(p.id);if(!v){v={last:-1000,visible:false,needsClear:true,count:0,cycles:0};views.set(p.id,v);}
-   if(['warland_past_film','warland_lobby_cinematic','warland_past_arrival','warland_lobby_arrival','warland_lobby_gate'].some(t=>p.hasTag(t))){v.needsClear=v.needsClear||v.visible;v.visible=false;v.last=s.lastReset;return;}
+   if(phaseSlot(p.id,system.currentTick)||p.getDynamicProperty('warland:devour_recovery')){
+    // Only the indicator yields. Do not touch lastReset or damage readiness.
+    v.visible=false;v.needsClear=false;v.last=s.lastReset;v.packet=undefined;return;
+   }
+   if(inHudFilm(p)){v.needsClear=v.needsClear||v.visible;v.visible=false;v.last=s.lastReset;return;}
+   if(badgeSlot(p.id,system.currentTick))return;
    const enabled=ready&&[GameMode.Survival,GameMode.Adventure,GameMode.Creative].includes(p.getGameMode())
     &&(p.getComponent('minecraft:health')?.currentValue??0)>0
     &&(!item||!!WEAPONS[item.typeId])&&!p.isUsingItem;

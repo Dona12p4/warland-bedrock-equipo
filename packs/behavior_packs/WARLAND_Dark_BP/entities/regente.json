@@ -3,7 +3,7 @@
   "minecraft:entity": {
     "description": {
       "identifier": "warland:regente",
-      "is_spawnable": false,
+      "is_spawnable": true,
       "is_summonable": true,
       "is_experimental": false,
       "properties": {
@@ -40,8 +40,8 @@
         "height": 0.9
       },
       "minecraft:health": {
-        "max": 180,
-        "value": 180
+        "max": 300,
+        "value": 300
       },
       "minecraft:knockback_resistance": {
         "value": 1.0
@@ -51,7 +51,7 @@
       "warland:alerta": {
         "minecraft:boss": {
           "name": "Regente de Nácar",
-          "hud_range": 32,
+          "hud_range": 44,
           "should_darken_sky": false
         }
       }

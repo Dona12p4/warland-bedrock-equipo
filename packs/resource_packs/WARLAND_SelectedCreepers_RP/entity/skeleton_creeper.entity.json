@@ -17,8 +17,8 @@
         "charged": "geometry.eu.nec.charged.generic_creeper"
       },
       "spawn_egg": {
-        "base_color": "#CBC4C4",
-        "overlay_color": "#979198"
+        "texture": "wl_egg_skeleton_creeper",
+        "texture_index": 0
       },
       "scripts": {
         "pre_animation": [

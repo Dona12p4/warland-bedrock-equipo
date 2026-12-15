@@ -29,7 +29,7 @@ def diagrams(data,base,ui):
     data['diagram_entry']={**box(0,0,306,1),'controls':cells}
     sheets=[]
     for mode in ('grid','heat','blast','both','source'):
-        kinds=['grid','grid2','grid3','grid4','grid9'] if mode=='grid' else [mode]
+        kinds=['grid','grid2','grid3','grid4','grid6','grid9'] if mode=='grid' else [mode]
         for kind in kinds:
             bg=image('diagram/'+kind,0,0,306,174)
             bg['bindings']=[dict(binding_name='#form_text'),view("(#form_text = '"+kind+"')")]

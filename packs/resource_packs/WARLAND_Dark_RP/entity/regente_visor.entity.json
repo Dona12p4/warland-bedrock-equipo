@@ -1,1 +1,63 @@
-{"format_version":"1.10.0","minecraft:client_entity":{"description":{"identifier":"warland:regente","materials":{"default":"entity_emissive"},"textures":{"default":"textures/entity/regente_visor"},"geometry":{"default":"geometry.warland.regente"},"animations":{"pared":"animation.warland.regente.pared","techo":"animation.warland.regente.techo","sale_pared":"animation.warland.regente.sale_pared","sale_techo":"animation.warland.regente.sale_techo","picado":"animation.warland.regente.picado","escamas":"animation.warland.regente.escamas","onda":"animation.warland.regente.onda","reposo":"animation.warland.regente.reposo"},"scripts":{"scale":"1.28","animate":[{"pared":"query.property('warland:maniobra') == 0"},{"techo":"query.property('warland:maniobra') == 1"},{"sale_pared":"query.property('warland:maniobra') == 2"},{"sale_techo":"query.property('warland:maniobra') == 3"},{"picado":"query.property('warland:maniobra') == 4"},{"escamas":"query.property('warland:maniobra') == 5"},{"onda":"query.property('warland:maniobra') == 6"},{"reposo":"query.property('warland:maniobra') == 7"}]},"render_controllers":["controller.render.warland.regente"]}}}
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:regente",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/regente_visor"
+      },
+      "geometry": {
+        "default": "geometry.warland.regente"
+      },
+      "animations": {
+        "pared": "animation.warland.regente.pared",
+        "techo": "animation.warland.regente.techo",
+        "sale_pared": "animation.warland.regente.sale_pared",
+        "sale_techo": "animation.warland.regente.sale_techo",
+        "picado": "animation.warland.regente.picado",
+        "escamas": "animation.warland.regente.escamas",
+        "onda": "animation.warland.regente.onda",
+        "reposo": "animation.warland.regente.reposo"
+      },
+      "scripts": {
+        "scale": "1.28",
+        "animate": [
+          {
+            "pared": "query.property('warland:maniobra') == 0"
+          },
+          {
+            "techo": "query.property('warland:maniobra') == 1"
+          },
+          {
+            "sale_pared": "query.property('warland:maniobra') == 2"
+          },
+          {
+            "sale_techo": "query.property('warland:maniobra') == 3"
+          },
+          {
+            "picado": "query.property('warland:maniobra') == 4"
+          },
+          {
+            "escamas": "query.property('warland:maniobra') == 5"
+          },
+          {
+            "onda": "query.property('warland:maniobra') == 6"
+          },
+          {
+            "reposo": "query.property('warland:maniobra') == 7"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_regente",
+        "texture_index": 0
+      }
+    }
+  }
+}

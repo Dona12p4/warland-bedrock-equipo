@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:aleacion_corona",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Lingote de Corona nacarada"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "wl_aleacion_corona"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

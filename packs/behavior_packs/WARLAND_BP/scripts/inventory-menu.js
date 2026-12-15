@@ -5,7 +5,10 @@ import { world, system, Player, ItemStack, ItemTypes, ItemLockMode, CommandPermi
 import { ActionFormData, ModalFormData, FormCancelationReason } from '@minecraft/server-ui';
 import { teamFor } from './core.js';
 import { registerAction, performAction } from './actions.js';
+import { heartQuote, heartCount, W3 } from './warland3/domain.js';
 import { freeBetaShop } from './beta-policy.js';
+import {continueFirstJourney} from './first-journey.js';
+import { previewNotice } from './journey-notice.js';
 import { pastAdminPage,journeyPlayers } from './past-admin-menu.js';
 import { registerMenuInput } from './menu-input.js';
 import { journal,paginate } from './bitacora.js';
@@ -38,7 +41,7 @@ export function createInventoryMenu(ctx) {
         // and never replace a real item acquired while following the light.
         const stage=p.getDynamicProperty('warland:first_journey_v1');
         const saved='warland:journal_slot_v1';
-        if ((world.getDynamicProperty('warland:beta_fresh_start_v1')===true && stage!=='complete') ||
+        if ((world.getDynamicProperty('warland:beta_fresh_start_v1')===true && stage!=='complete' && p.getDynamicProperty('warland:journey_paused_v1')!==true) ||
             p.hasTag('warland_lobby_cinematic') && p.getDynamicProperty(saved)!==undefined) {
             if (slot>=0) p.setDynamicProperty(saved,slot);
             for (const i of oldSlots) inv.setItem(i,undefined);
@@ -74,6 +77,25 @@ export function createInventoryMenu(ctx) {
         return new ActionFormData().title('WL * '+title).body(text).button('Volver',art+icon);
     }
     async function info(p,title,text,icon){await card(title,text,icon).show(p);}
+    function buyHeartRow(p,a){
+        const q=heartQuote(a,freeBetaShop());
+        if(!q.points)return {icon:art+'life',text:'Vida completa',run:()=>info(p,'Vida completa','Ya tienes los diez corazones.')};
+        const price=q.cost?q.cost+' WC':'Gratis en beta';
+        const quote={hp:q.hp,cost:q.cost,balance:a.balance};
+        return {icon:art+'life',text:'Recuperar '+q.amount+' · '+price,
+            run:()=>confirm(p,'Recuperar '+q.amount+' de vida máxima. '+price+'.',()=>performAction('corazon',p,quote))};
+    }
+    function buyInsuranceRow(p,a){
+        const free=freeBetaShop(),icon='textures/items/totem';
+        if(a.insurance)return {icon,text:'Seguro activo · 1 muerte',run:()=>info(p,'Seguro activo','Inventario, armadura y mano secundaria. Una muerte. No conserva experiencia ni evita perder corazones.')};
+        const blocked=ctx.w3.insurance.unavailable();
+        if(blocked)return {icon,text:'Seguro · '+blocked.title,run:()=>info(p,'Seguro',blocked.reason)};
+        const price=free?'Gratis en beta':W3.insurancePrice+' WC';
+        return {icon,text:'Seguro · '+price,run:()=>confirm(p,price+'. Conserva tus objetos durante una muerte. No protege experiencia ni corazones.',()=>{
+            if(free!==freeBetaShop())throw Error('El precio cambió. Revisa la compra.');
+            return performAction('seguro',p);
+        })};
+    }
     async function confirm(p,text,fn){
         const response=await new ActionFormData().title('WL * Confirmar').body(text).button('Cancelar',art+'quest').button('Confirmar',art+'quest').show(p);
         if(!response.canceled && response.selection===1)return await fn();
@@ -143,13 +165,10 @@ export function createInventoryMenu(ctx) {
         if (page === 'past') return pastAdminPage(p);
         if (page === 'past-restart') return journeyPlayers(p,(text,fn)=>confirm(p,text,fn));
         if (page === 'health' && admin(p))
-            return { title: 'Corazones', body: `Vida máxima: ${a.maximumHealth / 2} corazones\n${a.balance} Warcoins\nMandato: ${season.firstMandateAt === null ? 'inactivo' : 'activo'}\nCon Mandato: −1 corazón al morir. Mínimo: ½.`, rows: [
-                    ...(beta() ? [{ icon:art+'life', text: freeBetaShop() ? 'Recuperar corazón · Gratis' : 'Comprar 1 corazón · 100 WC', run: () => confirm(p, freeBetaShop() ? 'Recuperar 1 corazón gratis. Límite: 10 corazones.' : 'Recuperar 1 corazón máximo por 100 WC. Límite: 10 corazones.', run('corazon')) }] : []),
-                    ...(ctx.w3.insurance.enabled() ? [
-                        { icon:'textures/items/totem', text: a.insurance ? 'Seguro activo · 1 muerte' : freeBetaShop() ? 'Seguro · Gratis en beta' : 'Seguro · 40 WC', run: () => a.insurance ? info(p, 'Seguro activo', 'Inventario, armadura y mano secundaria. Una muerte. No conserva experiencia ni evita perder corazones.') :
-                                (ctx.w3.insurance.saleAvailable() || freeBetaShop()) ? confirm(p, freeBetaShop() ? 'Seguro gratuito de prueba para una muerte. No protege experiencia ni corazones.' : '40 WC para conservar tus objetos durante una muerte. No protege experiencia ni corazones.', run('seguro')) : info(p, 'Seguro · En prueba', 'Falta comprobar una muerte real antes de cobrar los 40 WC.') },
-                        ...(!ctx.w3.insurance.saleAvailable() && !freeBetaShop() && admin(p) ? [{ text: 'Probar seguro · Gratis', icon: 'textures/items/totem', run: () => confirm(p, 'Activar para tu próxima muerte. Sin coste. Usa objetos de prueba; falta validar el resultado en Minecraft.', run('seguroprueba')) }] : []),
-                    ] : [{ text: 'Seguro · Pendiente', icon: 'textures/ui/bitacora/locked_help', run: () => info(p, 'Seguro pendiente', '40 WC · Una muerte. En validación.') }]),
+            return { title: 'Corazones', body: `Vida máxima: ${heartCount(a.maximumHealth)}\n${a.balance} Warcoins\nMandato: ${season.firstMandateAt === null ? 'inactivo' : 'activo'}\nCon Mandato: −1 corazón al morir. Mínimo: ½.`, rows: [
+                    ...(beta() ? [buyHeartRow(p,a)] : []),
+                    buyInsuranceRow(p,a),
+                    ...(ctx.w3.insurance.enabled() && !a.insurance && !world.gameRules.keepInventory && !ctx.w3.insurance.saleAvailable() && !freeBetaShop() && admin(p) ? [{ text: 'Probar seguro · Gratis', icon: 'textures/items/totem', run: () => confirm(p, 'Activar para tu próxima muerte. Sin coste. Usa objetos de prueba; falta validar el resultado en Minecraft.', run('seguroprueba')) }] : []),
                     ...(beta()?[
                      {text:season.firstMandateAt===null?'Activar pérdida al morir':'Desactivar pérdida al morir',icon:art+'life',run:()=>confirm(p,season.firstMandateAt===null?'Activar el Mandato de prueba y situar el calendario real en el día 7.':'Desactivar la pérdida de corazones.',run('betaprueba',season.firstMandateAt===null?'mandato_on':'mandato_off'))},
                      {text:'Restaurar 10 corazones',icon:'textures/items/apple_golden',run:run('betaprueba','vida20')},
@@ -165,11 +184,12 @@ export function createInventoryMenu(ctx) {
             item('Dimensiones','sanctuary','dimensions'),
             item('Eventos','gift','events'),
             item('Salud y seguro','life','health'),
-            item('Poderes de admin','crown','powers')
+            item('Poderes de admin','crown','powers'),
+            {text:'Ver aviso inicial',icon:art+'guide',close:true,run:()=>previewNotice(p)}
         ]);
         if(page==='dimensions')return section('Dimensiones',[
             item('El Pasado y llegadas','sanctuary','past'),
-            command('El Umbral','textures/items/ender_eye','umbral'),
+            {text:'El Umbral',icon:art+'viaje_umbral',run:run('umbral_menu'),close:true},
             {text:'Biomas',icon:art+'plot',run:run('biomas'),close:true}
         ]);
         if(page==='events')return section('Eventos',[
@@ -199,6 +219,21 @@ export function createInventoryMenu(ctx) {
         try {
             if (!ctx.ready())
                 throw Error('WARLAND está iniciando.');
+            const stage=p.getDynamicProperty('warland:first_journey_v1');
+            const paused=p.getDynamicProperty('warland:journey_paused_v1')===true;
+            if(world.getDynamicProperty('warland:beta_fresh_start_v1')===true&&stage!=='complete'&&!admin(p)){
+                if(!paused){ctx.message(p,'Termina la introducción para abrir la Bitácora.');return}
+                const resume=new ActionFormData().title('El Pasado').button(stage==='guide'?'Continuar el recorrido':'Continuar la introducción','textures/ui/bitacora/guide');
+                let r=await resume.show(p);
+                for(let retry=0;p.isValid&&r.canceled&&r.cancelationReason===FormCancelationReason.UserBusy&&retry<5;retry++){
+                    await new Promise(done=>system.runTimeout(done,2));
+                    if(!p.isValid)return;
+                    r=await resume.show(p);
+                }
+                if(p.isValid&&!r.canceled&&r.selection===0&&p.getDynamicProperty('warland:journey_paused_v1')===true&&
+                   p.getDynamicProperty('warland:first_journey_v1')===stage)continueFirstJourney(p);
+                return;
+            }
             ctx.w3.ensure(p);
             const pages=new Map(),trail=[];
             let opening = true, position = 0;
@@ -260,7 +295,7 @@ export function createInventoryMenu(ctx) {
     world.afterEvents.playerSpawn.subscribe(({ player }) => system.runTimeout(() => { if (ctx.ready() && player.isValid)
         giveItems(player); }, 12));
     system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
-        registerAction('menu', (p,tab) => { void open(p,tab==='main'?'main':'profile'); });
+        registerAction('menu', (p,tab) => { void open(p,tab==='dimensions'&&admin(p)?'dimensions':tab==='main'?'main':'profile'); });
         r.registerCommand({ name: 'warland:menu', description: 'Abrir WARLAND: misiones y asegurar zona', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, origin => {
             if (origin.sourceEntity instanceof Player) {
                 const p = origin.sourceEntity;

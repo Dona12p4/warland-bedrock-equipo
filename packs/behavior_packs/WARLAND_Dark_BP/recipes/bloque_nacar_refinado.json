@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:forjar_bloque_nacar_refinado"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:lingote_nacar"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "BBB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "warland:lingote_nacar"
+      }
+    },
+    "result": {
+      "item": "warland:bloque_nacar_refinado",
+      "count": 1
+    }
+  }
+}

@@ -9,7 +9,16 @@ export function createTerrainQueue(system) {
     running = true;
     system.runJob((function* () {
       try {
-        while (queue.length) yield* queue.shift();
+        while (queue.length) {
+          const current=queue.shift();
+          try { yield* current; }
+          catch (err) {
+            // Chunk jobs reject their own promises. An unexpected exception
+            // in a different generator must not strand the remaining jobs.
+            console.warn('[UMBRAL] Error en tarea de terreno: '+String(err));
+            yield;
+          }
+        }
       } finally {
         running = false;
       }

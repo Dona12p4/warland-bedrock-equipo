@@ -43,13 +43,20 @@ test('El aviso privado del agua usa [!] al rescatar, sin voz de Dios ni spam',()
  const fake={world:{afterEvents:{playerLeave:{subscribe(){}}},getAllPlayers:()=>[p]},system,
   loaded:true,inPast:yes,alive:yes,heart:no,PAST:{spawn:point},pastArrivalActive:no,busy:new Set(),creativeEditor:no,away:no,
   shoreProbe:()=>({water}),dryGround:new Map(),read:no,dryKey:'saved',offsetPoint:q=>q,normalPast:no,
-  safeLanding:yes,lastSafe:new Map(),travel:new Map(),audit:(_,p,e)=>assert.fail(e.error)};
+  safeLanding:yes,inPastBounds:yes,caveLanding:()=>point,lastSafe:new Map(),travel:new Map(),audit:(_,p,e)=>assert.fail(e.error)};
+ const rescue=src.slice(src.indexOf('function escapeLanding('),src.indexOf('function recoverFirstOrigin('));
+ vm.runInNewContext(rescue,fake);
  const start=src.indexOf('const shoreNotices=');
  assert(start>=0);
  vm.runInNewContext(src.slice(start,src.indexOf('},2);',start)+5),fake);
  tick();assert.equal(events.length,0);assert.equal(messages.length,0);
  water=true;tick();system.currentTick+=5;tick();
- assert.deepEqual(events,[point,point]);
+ assert.deepEqual(events.map(q=>({...q})),[point,point]);
  assert.deepEqual(messages.map(m=>m.replace(/§./g,'')),['[!] No toques el agua.']);
  system.currentTick+=155;tick();assert.equal(messages.length,2);
+ // No safe route, stale saved cell and an unsafe fountain. No teleport or
+ // false message claiming the player has been rescued.
+ fake.safeLanding=no;fake.caveLanding=()=>undefined;fake.BRIDGE_ROUTE=[];
+ fake.PAST.entrance=point;system.currentTick+=180;tick();
+ assert.equal(events.length,3);assert.equal(messages.length,2);
 });

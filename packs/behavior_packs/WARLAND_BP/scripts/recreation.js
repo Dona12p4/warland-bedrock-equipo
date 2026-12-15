@@ -1,8 +1,9 @@
 import {world,system,BlockVolume,BlockPermutation,ItemStack,EquipmentSlot} from '@minecraft/server';
+import {games,panel,releasePanel} from './eclipse-hud.js';
 import {operator} from './operators.js';
 import {GameMode} from '@minecraft/server';
 import {FEE} from './warland3/domain.js';
-import {balance,collectPrize,startRound,finishSkill,offer} from './rewards.js';
+import {balance,collectPrize,startRound,finishSkill} from './rewards.js';
 import {ActionFormData} from '@minecraft/server-ui';
 import {PAST,leisureZone} from './past-policy.js';
 import {ticket,allowed,dry} from './market.js';
@@ -26,13 +27,50 @@ const error=e=>console.warn('[EXCURSION] '+e);
 const revision=k=>'warland:taller04_'+k;
 const machineId=t=>'warland:eclipse_'+t.kind;
 const removedKey=t=>'warland:retired_eclipse_'+t.x+'_'+t.z;
-function machines(d,c){
- for(const t of tables){
-  if(world.getDynamicProperty(removedKey(t)))continue;
-  const pos=at(c,t.x+.5,0,t.z+.5),type=machineId(t);
-  if(d.getBlock(at(c,t.x,0,t.z))?.typeId!=='warland:gruta_mando')continue;
-  if(!d.getEntities({location:pos,maxDistance:1,type}).length)d.spawnEntity(type,pos);
+const body='warland:cuerpo_eclipse',shapes=new Map();
+const readyCabinets=new Set();
+function syncCabinet(d,c,t,present){
+ const kind=games.indexOf(t.kind);
+ let complete=true;
+ for(let i=0;i<9;i++){
+  for(let y=0;y<2;y++){
+   if(y===0&&i===4)continue; // keep the controller for reassembly
+   const pt=at(c,t.x+i%3-1,y,t.z+Math.floor(i/3)-1);
+   if(!d.isChunkLoaded(pt)){complete=false;continue}
+   const b=d.getBlock(pt);
+   if(!b){complete=false;continue}
+   if(!present){if(b.typeId===body)b.setType('minecraft:air');continue}
+   if(!b.isAir&&b.typeId!==body)continue;
+   const key=kind*9+i;
+   if(!shapes.has(key))shapes.set(key,BlockPermutation.resolve(body,{'warland:base':kind,'warland:celda':i}));
+   if(!b.matches(body,{'warland:base':kind,'warland:celda':i}))b.setPermutation(shapes.get(key));
+  }
  }
+ if(complete)readyCabinets.add(t);
+ else readyCabinets.delete(t);
+}
+function installMachine(d,c,t){
+ const pt=at(c,t.x,0,t.z);
+ if(!d.isChunkLoaded(pt))return;
+ const base=d.getBlock(pt);
+ if(!base)return;
+ const present=!world.getDynamicProperty(removedKey(t))&&base.typeId==='warland:gruta_mando';
+ const pos=at(c,t.x+.5,0,t.z+.5),type=machineId(t);
+ if(present){
+  // Re-centre any station lifted by the old collision mesh on chunk load.
+  const actors=d.getEntities({location:pos,maxDistance:4,type})
+   .filter(e=>Math.abs(e.location.x-pos.x)<.9&&Math.abs(e.location.z-pos.z)<.9);
+  if(!actors.length)d.spawnEntity(type,pos);
+  else{
+   const [first,...copies]=actors;
+   if(Math.abs(first.location.y-pos.y)>.02)first.teleport(pos);
+   for(const extra of copies)extra.remove();
+  }
+ }
+ syncCabinet(d,c,t,present);
+}
+function machines(d,c){
+ for(const t of tables)installMachine(d,c,t);
 }
 function surface(plan){
  const cells=new Map();
@@ -81,6 +119,24 @@ async function place(d,c,plan){
   d.fillBlocks(new BlockVolume(at(c,x,y,z),at(c,X,Y,Z)),blocks.get(t));
   if(++i%95===0)await sleep(1);
  }
+}
+const casinoGate='warland:umbral_lobby_reserva';
+let nextGateCheck=0;
+export function repairCasinoGate(d){
+ const c=islands.casino;
+ let ready=true,face;
+ for(let dx=-2;dx<=2;dx++)for(let y=0;y<5;y++){
+  const pt=at(c,dx,y,c.h-4);
+  if(!d.isChunkLoaded(pt)){ready=false;continue;}
+  const b=d.getBlock(pt);
+  if(!b){ready=false;continue;}
+  if(b.typeId===casinoGate&&b.permutation.getState('warland:frontal')===true)continue;
+  // Reserve the passage, but never replace an unrelated block placed by a builder.
+  if(!b.isAir&&b.typeId!==casinoGate)continue;
+  face??=BlockPermutation.resolve(casinoGate,{'warland:frontal':true});
+  b.setPermutation(face);
+ }
+ nextGateCheck=system.currentTick+(ready?100:12);
 }
 export function prepareIsland(k){
  const c=islands[k],d=world.getDimension(PAST.dimension),lo=at(c,-c.w,-4,-c.h),hi=at(c,c.w,25,c.h);
@@ -131,9 +187,10 @@ export function prepareIsland(k){
   }
   // Lobby membranes face X. On these islands the same gateways face Z.
   // Correct the plane even for visited islands whose block ID has not changed.
-  if(!world.getDynamicProperty('warland:portal04_'+k)){
+  if(k==='casino')repairCasinoGate(d);
+  else if(!world.getDynamicProperty('warland:portal04_'+k)){
    const arches=k==='paseo'?[[0,c.h-4],[-10,-5],[10,-5]]:[[0,field?34:c.h-4]];
-   const gateId='warland:umbral_lobby_'+(k==='casino'?'reserva':'juegos');
+   const gateId='warland:umbral_lobby_juegos';
    for(const [cx,z] of arches)for(let x=cx-2;x<=cx+2;x++)for(let y=0;y<5;y++){
     const block=d.getBlock(at(c,x,y,z));
     if(!block)throw Error('Arco sin cargar');
@@ -157,7 +214,7 @@ export function prepareIsland(k){
   return d;
  });
 }
-const instructions={paseo:'§cIzquierda · Fútbol    §bDerecha · Disco    §fAtrás · Lobby',casino:'Cada partida cuesta 2 WC. Toca una máquina para ver sus premios. El arco azul te devuelve al lobby.',futbol:'Fútbol · Mando derecho para el equipo. Izquierdo para el partido. Taquillas al fondo.',disco:'Ultimate · Mando derecho para el disco. Izquierdo para el partido. Taquillas al fondo.'};
+const instructions={paseo:'§cIzquierda · Fútbol    §bDerecha · Disco    §fAtrás · Lobby',casino:'Cada partida cuesta 2 WC. Toca para jugar. Hay una ruleta de cada color. El arco azul te devuelve al lobby.',futbol:'Fútbol · Mando derecho para el equipo. Izquierdo para el partido. Taquillas al fondo.',disco:'Ultimate · Mando derecho para el disco. Izquierdo para el partido. Taquillas al fondo.'};
 export async function visit(p,k,leave=()=>{},still=()=>true){
  if(!allowed(p)||players.has(p.id)||system.currentTick<(cool.get(p.id)||0))return false;
  const id=p.id,token={},from=p.dimension.id;players.set(id,token);
@@ -165,7 +222,7 @@ export async function visit(p,k,leave=()=>{},still=()=>true){
   const back=k==='lobby',source=placeOf(p);
   const a=back?gate(source==='casino'?3:1,0,36,80):null;
   const target=back?{x:a.x+.5,y:a.y,z:a.z+.5}:pad(k);
-  const d=back?await ticket('wl_atlas_home_'+source,world.getDimension('overworld'),a,a,async d=>d):await prepareIsland(k);
+  const d=back?await ticket('wl_atlas_home_'+(source==='casino'?'casino':'paseo'),world.getDimension('overworld'),a,a,async d=>d):await prepareIsland(k);
   if(players.get(id)!==token||!allowed(p)||p.dimension.id!==from||!still())return false;
   if(!dry(d,target))throw Error(k+' ocupado');
   leave();
@@ -195,12 +252,17 @@ const accents=['Diamante','Corazón','Estrella','Trébol','Amatista'];
 const ink=['§b','§d','§e','§a','§5'];
 const keys=['Estrella','Joya','Rombo','Equis'];
 const colors=['§b','§c','§e','§d'];
-const occupied=new Map(),results=new Map();
-world.afterEvents.playerLeave.subscribe(({playerId})=>results.delete(playerId));
+const results=new Map(),contacts=new Map();
+// Some touch devices send repeated entity contacts without isFirstEvent.
+function firstTouch(p,table){
+ const previous=contacts.get(p.id),now=system.currentTick;
+ contacts.set(p.id,{table,now});
+ return previous?.table!==table||now-previous.now>8;
+}
+world.afterEvents.playerLeave.subscribe(({playerId})=>{results.delete(playerId);contacts.delete(playerId)});
 const station=t=>t.x+','+t.z;
 function unlock(id,token){
- if(occupied.get(id)!==token)return;
- occupied.delete(id);
+ if(locked.get(token.key)!==token||token.id!==id)return;
  locked.delete(token.key);
  if(token.timer!==undefined)system.clearRun(token.timer);
  try{token.reset?.()}catch(e){error(e)}
@@ -210,50 +272,56 @@ export function stationAt(type,position){
  return tables.find(t=>type===machineId(t)&&Math.abs(position.y-c.y)<1&&
   Math.hypot(position.x-c.x-.5-t.x,position.z-c.z-.5-t.z)<1);
 }
-const prompt=async(p,t,body,opts)=>{
- const f=new ActionFormData().title(t.name).body(body);
- for(const s of opts)f.button(s);
- const r=await f.show(p);return !r.canceled?r.selection:undefined;
-};
-export async function play(p,table,ask=prompt){
+// The three roulette stations advertise their color before the first touch.
+const opts=['Verde','Rojo','Negro'];
+const wheels=tables.filter(t=>t.kind==='ruleta');
+const wheelColor=t=>wheels.indexOf(t);
+export async function play(p,table){
  const c=islands.casino,d=p.dimension,t=table.kind,id=p.id,key=station(table);
  const near=()=>p.isValid&&allowed(p)&&placeOf(p)==='casino'&&Math.abs(p.location.y-c.y)<4&&Math.hypot(p.location.x-c.x-.5-table.x,p.location.z-c.z-.5-table.z)<6;
- if(!near()||occupied.has(id)||!tables.includes(table))return;
- if(locked.has(key)){p.onScreenDisplay.setActionBar('Ocupada · Busca otra máquina');return}
- const token={key};
- const active=()=>occupied.get(id)===token&&near();
+ if(!near()||!tables.includes(table))return;
+ if(results.get(id)?.key===key&&results.get(id).guard>system.currentTick)return;
+ if(locked.has(key)){
+  const current=locked.get(key);
+  panel(p,t,current.id===id?current.line:'§cOcupada §7· Elige otra');return;
+ }
+ const token={key,id,line:'§eEn juego',table};
+ // Only entry requires proximity. Moving away, even to another island, never
+ // interrupts the reel clock or cancels a posted outcome.
+ const active=()=>locked.get(key)===token&&p.isValid;
+ const focused=()=>active()&&near()&&nearest(p)===table;
  const model=d.getEntities({type:machineId(table),location:at(c,table.x+.5,0,table.z+.5),maxDistance:1})[0];
  if(!model?.isValid)return;
  const show=(k,v)=>{if(model.isValid)model.setProperty('warland:'+k,v)};
- const tone=(i=1,sound='tick')=>{if(active())p.playSound('warland.sala.'+sound,{volume:.58,pitch:.93+i*.035})};
- const hud=line=>{if(active())p.onScreenDisplay.setActionBar('§b◆ §f'+table.name+' §8│ §r'+line+' §8│ §e'+FEE+' WC')};
- const choice=async(body,opts)=>{
-  const n=await ask(p,table,body,opts);
-  return active()&&Number.isInteger(n)&&n>=0&&n<opts.length?n:undefined;
- };
- occupied.set(id,token);locked.set(key,id);
+ const tone=(i=1,sound='tick')=>{if(focused())p.playSound('warland.sala.'+sound,{volume:.58,pitch:.93+i*.035})};
+ const hud=line=>{token.line=line;if(focused())panel(p,t,line)};
+ const parallel=[...locked.values()].some(v=>v.id===id);
+ locked.set(key,token);
  let score=0,detail='',pay;
  try{
   token.timer=system.runTimeout(()=>unlock(id,token),1800);
-  if(collectPrize(p))return;
+  if(!parallel&&collectPrize(p))return;
   const coins=balance(p);
-  if(coins<FEE){p.sendMessage('§eNecesitas '+FEE+' WC. Saldo · '+coins+' WC');return}
-  const opts=['Verde','Rojo','Negro'];
-  const pick=t==='ruleta'?await choice('Elige el color. Confirmarás el precio después.',opts):null;
-  if(t==='ruleta'&&pick==null)return;
-  const body=offer(t,coins)+(pick==null?'':'\nColor · '+opts[pick]);
-  if(await choice(body,['Jugar · '+FEE+' WC','Cancelar'])!==0||!model.isValid)return;
+  const cost='§e'+FEE+' WC §7· Saldo §f'+coins+' WC';
+  hud(cost);
+  if(coins<FEE){
+   const text='§cNecesitas '+FEE+' WC §7· §f'+coins+' WC';
+   results.set(id,{until:system.currentTick+55,kind:t,text});hud(text);return
+  }
+  const enter=roll=>startRound(p,t,roll,parallel);
+  const pick=t==='ruleta'?wheelColor(table):null;
+  if(!active()||!model.isValid||(t==='ruleta'&&!opts[pick]))return;
   // Commit chance outcomes with the entry before revealing a single frame.
   // Leaving mid-spin cannot avoid a loss, reroll a result or lose a prize.
   tone(1,'lever');
   if(t==='rodillos'){
    const nums=[dice(5),dice(5),dice(5)];
    score=slot(nums);detail=nums.map(v=>ink[v]+accents[v]).join(' §7· ');
-   pay=startRound(p,t,{score,diamond:nums.every(x=>x===0)});
+   pay=enter({score,diamond:nums.every(x=>x===0)});
    token.reset=()=>show('pull',0);
    show('pull',1);
-   // Always advance one face. Reel two has a one-face offset in the atlas.
-   const stops=nums.map((n,j)=>(n+(j===1?4:0))%5);
+   // All five symbols have the same index on each reel.
+   const stops=nums;
    const origin=nums.map((_,j)=>model.getProperty('warland:roll'+j)??0);
    const turns=stops.map((n,j)=>10+10*j+(n-origin[j]+5)%5);
    for(let i=1;i<=turns[2];i++){
@@ -261,22 +329,25 @@ export async function play(p,table,ask=prompt){
     if(i===3)show('pull',0);
     for(let j=0;j<3;j++)if(i<=turns[j])show('roll'+j,(origin[j]+i)%5);
     if(turns.includes(i))tone(1,'lever');else if(i%2)tone(i%4);
-    hud(nums.map((n,j)=>turns[j]<i?ink[n]+accents[n]:'§7◆').join(' §8| '));
+    const settled=turns.filter(step=>step<=i).length;
+    hud('§eRodillos §f'+settled+'/3  '+nums.map((n,j)=>turns[j]<=i?ink[n]+'◆':'§8◇').join(' '));
     await sleep(i>turns[2]-4?4:2);
    }
   }else if(t==='ruleta'){
-   const n=12+dice(12);
-   detail=roulette(n%12);score=opts[pick]===detail?(pick===0?12:2):0;
-   pay=startRound(p,t,{score});
-   for(let i=0;i<=n;i++){
+   const origin=model.getProperty('warland:stop')??0,stop=dice(12);
+   const n=12+(stop-origin+12)%12;
+   detail=roulette(stop);score=opts[pick]===detail?(pick===0?12:2):0;
+   pay=enter({score});
+   for(let i=1;i<=n;i++){
     if(!active())return;
-    const index=i%12;show('stop',index);tone(index%4);hud(roulette(index)+' · '+index);
+    const index=(origin+i)%12;show('stop',index);tone(index%4);
+    hud('§e'+opts[pick]+' §7· §f'+roulette(index)+' '+index);
     await sleep(i===n?16:i>n-5?6:2);
    }
   }else if(t==='memoria'){
    const hit=dice(4);
    score=hit===0?8:0;
-   pay=startRound(p,t,{score});
+   pay=enter({score});
    token.reset=()=>show('key',4);
    for(let i=0;i<=16+hit;i++){
     if(!active())return;
@@ -288,13 +359,13 @@ export async function play(p,table,ask=prompt){
   }else{
    for(let j=0;j<60&&active()&&p.isSneaking;j++)await sleep(3);
    if(!active()||p.isSneaking)return;
-   pay=startRound(p,t);
-   p.onScreenDisplay.setActionBar('Agáchate cuando la luz llegue al centro');
+   pay=enter();
+   hud('§eAgáchate en el centro');
    await sleep(18);
    for(let i=0;i<25&&active();i++){
     const j=6-Math.abs(6-i%12);
     show('needle',j);tone(j);hud(Array.from({length:7},(_,n)=>n===j?'§a◆':n===3?'§e▣':'§8·').join(' ')+' §fAgáchate');await sleep(4);
-    if(active()&&p.isSneaking){score=[6,2,0,0][Math.abs(3-j)];break}
+    if(focused()&&p.isSneaking){score=[6,2,0,0][Math.abs(3-j)];break}
    }
    detail=score===6?'¡En el centro!':'Pulso';
   }
@@ -303,18 +374,18 @@ export async function play(p,table,ask=prompt){
   const total=(p.getDynamicProperty(points)||0)+score;
   p.setDynamicProperty(points,total);p.setDynamicProperty(turns,(p.getDynamicProperty(turns)||0)+1);
   const net=pay.reward-FEE;
-  p.sendMessage(detail+' §r· '+(net>0?'§a+':net<0?'§c':'§e')+net+' WC §r· Saldo '+balance(p)+' WC §7· +'+score+' pts');
+  p.sendMessage('§6'+table.name+' §r· '+detail+' §r· '+(net>0?'§a+':net<0?'§c':'§e')+net+' WC §r· Saldo '+balance(p)+' WC §7· +'+score+' pts');
   if(pay.prize)collectPrize(p);
-  const final=detail+' §r· '+(net>0?'§a+':net<0?'§c':'§e')+net+' WC §7· §e'+balance(p)+' WC';
-  results.set(id,{until:system.currentTick+55,text:final});
-  p.onScreenDisplay.setActionBar(final);
+  const final=(net>0?'§a+':net<0?'§c':'§e')+net+' WC §7· Saldo §e'+balance(p)+' WC';
+  results.set(id,{until:system.currentTick+62,guard:system.currentTick+10,key,kind:t,text:final});
+  hud(final);
   tone(1,pay.reward?'coins':'lever');
   scoreEvent?.(p,score);
  }catch(e){if(p.isValid)p.sendMessage('§e'+(e.message||'No se pudo completar la partida.'))}
  finally{unlock(id,token)}
 }
 async function choose(p){
- const r=await new ActionFormData().title('Plaza de los Dos Soles').body('Elige tu cancha o usa el arco de su color.').button('§cFútbol · Brasa').button('§bUltimate · Fulgor').button('Lobby').show(p);
+ const r=await new ActionFormData().title('WL > Plaza de los Dos Soles').body('Elige tu cancha\no cruza su arco').button('§cFútbol · Brasa','textures/warland/sports/ui/soccer').button('§bUltimate · Fulgor','textures/warland/sports/ui/ultimate').button('Lobby','textures/ui/bitacora/sanctuary').show(p);
  if(!r.canceled&&placeOf(p)==='paseo')await visit(p,['futbol','disco','lobby'][r.selection]);
 }
 export function kit(p,k){
@@ -334,10 +405,46 @@ export function kit(p,k){
  for(const item of equipment)bag.addItem(item);
  p.playSound('random.pop');p.sendMessage('§6[Dios]§f: Equipo entregado. Usa el otro mando para unirte al partido.');
 }
+function nearest(p){
+
+ const c=islands.casino,v=p.getViewDirection();
+ let target,rank=Infinity;
+ for(const t of tables){
+  const x=c.x+t.x+.5-p.location.x,z=c.z+t.z+.5-p.location.z;
+  const dist=Math.hypot(x,z);
+  if(dist>4.5||world.getDynamicProperty(removedKey(t)))continue;
+  const facing=(x*v.x+z*v.z)/Math.max(.01,dist);
+  if(facing<.45&&dist>2.2)continue;
+  const priority=dist-2.5*facing;
+  if(priority<rank){rank=priority;target=t}
+ }
+ return target;
+}
+function casinoPanel(p){
+ const target=nearest(p),result=results.get(p.id);
+ if(target&&locked.has(station(target))){
+  const current=locked.get(station(target));
+  panel(p,target.kind,current.id===p.id?current.line:'§cOcupada §7· Elige otra');return;
+ }
+ const coins=balance(p);
+ if(result?.until>system.currentTick&&(!target||!result.key||station(target)===result.key)){panel(p,result.kind,result.text);return}
+ if(result)results.delete(p.id);
+ if(target?.kind==='ruleta')panel(p,'ruleta','§e'+FEE+' WC §7· §f'+opts[wheelColor(target)]+' §7· §a+'+(wheelColor(target)===0?16:4)+' WC');
+ else panel(p,target?.kind??'sala','§e'+FEE+' WC §7· Saldo §f'+coins+' WC');
+}
 export function registerRecreation(connect,atGate,build,sports,mode){
  create=build;menu=sports;gate=atGate;enableLocal=mode;
+ // An interrupted save can retain a loading area even though its promise
+ // vanished. Retire only the names reserved by the recreation module.
+ world.afterEvents.worldLoad.subscribe(()=>{
+  try{world.getDimension('overworld').runCommand('tickingarea remove wl_atlas_home_undefined')}catch{}
+  for(const key of Object.keys(islands)){
+   try{world.getDimension(PAST.dimension).runCommand('tickingarea remove wl_atlas_'+key)}catch{}
+   try{world.getDimension('overworld').runCommand('tickingarea remove wl_atlas_home_'+key)}catch{}
+  }
+ });
  connect((p,key,leave,still)=>visit(p,key==='juegos'?'paseo':'casino',leave,still));
- world.afterEvents.playerLeave.subscribe(({playerId:id})=>{players.delete(id);cool.delete(id);const token=occupied.get(id);if(token)unlock(id,token)});
+ world.afterEvents.playerLeave.subscribe(({playerId:id})=>{players.delete(id);cool.delete(id);for(const token of locked.values())if(token.id===id)unlock(id,token)});
  world.beforeEvents.playerBreakBlock.subscribe(e=>{if(here(e.player))e.cancel=true});
  world.beforeEvents.playerPlaceBlock.subscribe(e=>{if(here(e.player))e.cancel=true});
  world.beforeEvents.explosion.subscribe(e=>{if(e.dimension.id===PAST.dimension&&e.getImpactedBlocks().some(b=>leisureZone(b.location)))e.cancel=true});
@@ -353,9 +460,10 @@ export function registerRecreation(connect,atGate,build,sports,mode){
    system.run(()=>{
     if(!actor.isValid||!p.isValid||placeOf(p)!=='casino'||!operator(p)||p.getGameMode()!==GameMode.Creative||locked.has(station(t)))return;
     actor.remove();world.setDynamicProperty(removedKey(t),true);
+    syncCabinet(p.dimension,islands.casino,t,false);
     p.onScreenDisplay.setActionBar('Máquina retirada · agáchate y usa la base para reponerla');
    });
-  }else system.run(()=>play(p,t).catch(error));
+  }else if(firstTouch(p,t))system.run(()=>play(p,t).catch(error));
  });
  world.beforeEvents.playerInteractWithBlock.subscribe(e=>{
   const p=e.player;if(!here(p)||e.block.typeId!=='warland:gruta_mando')return;
@@ -367,8 +475,8 @@ export function registerRecreation(connect,atGate,build,sports,mode){
     if(k==='casino'){
      const table=tables.find(t=>t.x+islands.casino.x===b.x&&t.z+islands.casino.z===b.z);
      if(table&&p.isSneaking&&operator(p)&&p.getGameMode()===GameMode.Creative&&world.getDynamicProperty(removedKey(table))){
-      world.setDynamicProperty(removedKey(table),undefined);machines(p.dimension,islands.casino);
-     }else if(table)await play(p,table);
+      world.setDynamicProperty(removedKey(table),undefined);installMachine(p.dimension,islands.casino,table);
+     }else if(table&&firstTouch(p,table))await play(p,table);
     }else if(k==='paseo')await choose(p);
     else if(b.x>islands[k].x)kit(p,k);
     else await menu(p,k==='futbol'?'soccer':'ultimate');
@@ -377,18 +485,26 @@ export function registerRecreation(connect,atGate,build,sports,mode){
  });
  system.runInterval(()=>{
   for(const p of world.getPlayers()){
-   const k=placeOf(p);if(!k||!allowed(p))continue;
+   const k=placeOf(p);
+   if(!k||!allowed(p)){releasePanel(p);continue}
+   if(k!=='casino')releasePanel(p);
    const next=doorway(k,p.location);
+   if(k==='casino'&&system.currentTick%8<4){
+    // Also repair machines for players who saved inside a pre-update room.
+    if(readyCabinets.size<tables.length&&world.getDynamicProperty('warland:isla_casino')==='ready'){
+     for(const t of tables)if(!readyCabinets.has(t))installMachine(p.dimension,islands.casino,t);
+    }
+    if(system.currentTick>=nextGateCheck)repairCasinoGate(p.dimension);
+    const c=islands.casino;
+    if(system.currentTick%16<4&&Math.hypot(p.location.x-c.x-.5,p.location.z-c.z-c.h+3.5)<26){
+     const x=2*Math.sin(system.currentTick*.08);
+     p.spawnParticle('warland:gate_reserva',at(c,.5+x,1.4,c.h-3.75));
+    }
+    casinoPanel(p);
+   }
    if(system.currentTick%20<4){
     const c=islands[k],x=p.location.x-c.x-.5,z=p.location.z-c.z-.5;
-    if(k==='casino'){
-     const t=tables.find(t=>Math.hypot(t.x-x,t.z-z)<3.65);
-     const result=results.get(p.id);
-     if(!occupied.has(p.id)){
-      if(result?.until>system.currentTick)p.onScreenDisplay.setActionBar(result.text);
-      else if(t&&!world.getDynamicProperty(removedKey(t)))p.onScreenDisplay.setActionBar('§b◆ §f'+t.name+(locked.has(station(t))?' §c· Ocupada':' §8│ §fJugar §e'+FEE+' WC §8│ §7Saldo §e'+balance(p)+' WC'));
-     }
-    }else if(k!=='paseo'&&Math.abs(Math.abs(x)-5)<2.4&&Math.abs(z-31)<2.5)p.onScreenDisplay.setActionBar(x>0?'§eRecoger equipo':'§bVer partidos');
+    if(k!=='casino'&&k!=='paseo'&&Math.abs(Math.abs(x)-5)<2.4&&Math.abs(z-31)<2.5)p.onScreenDisplay.setActionBar(x>0?'§eRecoger equipo':'§bVer partidos');
    }
    if(next)void visit(p,next,undefined,()=>placeOf(p)===k&&doorway(k,p.location)===next);
    else if(p.location.y<islands[k].y-5)void visit(p,k);

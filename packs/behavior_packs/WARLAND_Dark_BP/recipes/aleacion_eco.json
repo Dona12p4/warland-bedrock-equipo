@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:forjar_aleacion_eco"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:espina_marea"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "BCB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "warland:bloque_fulgor_refinado"
+      },
+      "C": {
+        "item": "warland:espina_marea"
+      }
+    },
+    "result": {
+      "item": "warland:aleacion_eco",
+      "count": 6
+    }
+  }
+}

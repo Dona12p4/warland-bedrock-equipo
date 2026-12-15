@@ -171,6 +171,15 @@
     },
     "wl_gruta_sombrilla_luz": {
       "textures": "textures/blocks/gruta/sombrilla_luz"
+    },
+    "wl_bloque_fulgor_refinado": {
+      "textures": "textures/blocks/forja/bloque_fulgor_refinado"
+    },
+    "wl_bloque_nacar_refinado": {
+      "textures": "textures/blocks/forja/bloque_nacar_refinado"
+    },
+    "wl_bloque_brasa_refinado": {
+      "textures": "textures/blocks/forja/bloque_brasa_refinado"
     }
   }
 }

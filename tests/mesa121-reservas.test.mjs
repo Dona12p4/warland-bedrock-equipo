@@ -1,0 +1,74 @@
+import vm from 'node:vm';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const root='packs/behavior_packs/WARLAND_BP/';
+const src=k=>fs.readFileSync(root+'scripts/'+k+'.js','utf8').replaceAll('\r','').replace(/^import .*$/gm,'').replaceAll('export ','');
+const flush=()=>new Promise(resolve=>setImmediate(resolve));
+const mkEvents=()=>new Proxy({}, {get(o,k){return o[k]??={callbacks:[],subscribe:f=>o[k].callbacks.push(f)}}});
+function simulate(failAdd=false){
+ const after=mkEvents(),before=mkEvents(),timers=[],commands=[],intervals=[],messages=[],fades=[],visitors=[],errors=[];
+ const system={currentTick:0,runTimeout(f,t){timers.push({f,t:this.currentTick+t})},run(f){this.runTimeout(f,1)},runInterval(f,n){intervals.push({f,n})}};
+ const d={id:'warland:el_pasado',runCommand(c){commands.push([system.currentTick,c]);return {successCount:failAdd&&c.startsWith('tickingarea add')?0:1}},getBlock(){return {typeId:'minecraft:black_concrete'}},fillBlocks(){}};
+ const world={getDimension:()=>d,getAllPlayers:()=>visitors,getDynamicProperty:k=>k==='warland:beta_fresh_start_v1',afterEvents:after,beforeEvents:before};
+ const c=vm.createContext({world,system,console:{warn:(...s)=>errors.push(s.join(' ').slice(0,96))},BlockPermutation:{resolve:s=>s},BlockVolume:class{},restoreLoading(){},saveOrigin(){},registerPastFilmRecovery(){},openLoading(){throw Error('synthetic post-entry fault')},warmPastIntro(){}});
+ const market=src('market');
+ vm.runInContext('const wait=n=>new Promise(resolve=>system.runTimeout(resolve,n));\n'+market.slice(market.indexOf('function clear(d,key)'),market.indexOf('function dry(')),c);
+ for(const k of ['past-policy','journey-room','first-journey'])vm.runInContext(src(k),c);
+ const user=id=>{
+  const store=new Map();
+  const p={id,name:id,dimension:{id:'minecraft:overworld'},location:{x:100,y:70,z:50},isValid:true,getDynamicProperty:k=>store.get(k),setDynamicProperty:(k,v)=>store.set(k,v),hasTag:()=>false,getComponent:()=>({currentValue:20}),clearVelocity(){},camera:{fade:()=>fades.push(system.currentTick)},teleport(at,{dimension}){this.location={...at};this.dimension=dimension},sendMessage:t=>messages.push(t)};
+  visitors.push(p);return p;
+ };
+ const step=async n=>{
+  for(let t=0;t<n;t++){
+   system.currentTick++;
+   for(const ev of timers.filter(x=>x.t===system.currentTick))ev.f();
+   for(const ev of intervals)if(system.currentTick%ev.n===0)ev.f();
+   await flush();
+  }
+ };
+ return {user,step,d,c,system,commands,errors,messages,fades};
+}
+const place={x:0,y:70,z:0};
+const bad=simulate();
+let attempts=0;
+const ask=()=>bad.c.ticket('private',bad.d,place,place,async()=>{if(!attempts++)throw Error('one failure');return 'success'}).catch(e=>e.message);
+const earlier=ask();await bad.step(5);
+const later=ask();await bad.step(10);
+const preparation={first:await earlier,second:await later,attempts};
+const cold=simulate(true),p=cold.user('p');
+cold.c.requestFirstJourney(p,true);await cold.step(600);
+const occupied={ticks:600,adds:cold.commands.filter(([,k])=>k.startsWith('tickingarea add')).length,warnings:cold.errors.length,feedback:cold.messages,fades:cold.fades.length,lastFade:cold.fades.at(-1),paused:p.getDynamicProperty('warland:journey_paused_v1')===true};
+const crowded=simulate(),a=crowded.user('a'),b=crowded.user('b');
+crowded.c.requestFirstJourney(a,true);await crowded.step(23);
+assert.equal(a.dimension.id,crowded.d.id);assert(crowded.errors.some(x=>x.includes('post-entry fault')),JSON.stringify(crowded.errors));
+crowded.c.requestFirstJourney(b,true);await crowded.step(10);
+assert.equal(b.dimension.id,crowded.d.id);
+const afterError={tick:crowded.system.currentTick,a:a.location,b:b.location,sameCell:JSON.stringify(a.location)===JSON.stringify(b.location)};
+const dim=JSON.parse(fs.readFileSync(root+'dimensions/el_pasado.json','utf8'))['minecraft:dimension'].components['minecraft:dimension_height'];
+const screen=vm.runInContext('cell(127)',crowded.c);
+const capacity={dimension:dim,topCell:screen.high.y,legal:screen.high.y<dim.min_y+dim.height_range};
+assert.equal(preparation.first,'one failure');
+assert.equal(preparation.second,'success');assert.equal(preparation.attempts,2);
+assert.equal(occupied.adds,3);assert.equal(occupied.paused,true);assert(occupied.lastFade<180);assert.match(occupied.feedback.at(-1),/pasado/);
+assert.equal(afterError.sameCell,false);
+assert(capacity.legal);
+const pair=simulate();
+let calls=0;
+const shared=()=>pair.c.ticket('shared',pair.d,place,place,async()=>++calls);
+const first=shared(),second=shared();
+assert.equal(first,second);
+await pair.step(3);assert.equal(await first,1);
+await pair.step(14);assert.equal(await shared(),1);
+await pair.step(50);assert.equal(pair.commands.filter(([,cmd])=>cmd.includes('remove shared')).length,1);
+const next=shared();await pair.step(5);assert.equal(await next,2);
+const warm=simulate();
+warm.user('arrival').dimension=warm.d;
+for(const f of warm.c.world.afterEvents.worldLoad.callbacks)f();
+assert.equal(warm.commands.filter(([,cmd])=>cmd.includes('remove wl_notice_cells')).length,1);
+const r=simulate(true),late=r.user('retry');
+r.c.requestFirstJourney(late,true);await r.step(600);assert(late.getDynamicProperty('warland:journey_paused_v1'));
+assert(r.c.continueFirstJourney(late));assert.equal(late.getDynamicProperty('warland:journey_paused_v1'),undefined);
+await r.step(10);
+assert.equal(r.commands.filter(([,cmd])=>cmd.startsWith('tickingarea add')).length,4);
+console.log('PASS waiting room reservations, retry limits, explicit continuation, cleanup and distinct cells');

@@ -1,4 +1,5 @@
 import { operator } from './operators.js';
+import {notifyPlayer} from './chat-notice.js';
 import {world,system,GameMode} from '@minecraft/server';
 
 // This module is installed ONLY in the optimized world's existing Base pack.
@@ -9,7 +10,7 @@ const ANIMATION=60,WAIT=60,SOUND='warland.player.heart_break';
 // playerSpawn is emitted while the native respawn is still being dispatched.
 // Keep spatial/mode/spawn mutations out of that callback and its native tick.
 const RESPAWN_SETTLE_TICKS=2;
-const jobs=new Map(),queue=[];let active=null,loaded=false;
+const jobs=new Map(),queue=[];let active=null,loaded=false,deathSerial=0;
 const lastView=new Map(),OFF='WL_HEART|OFF|';
 const SPECTATOR_TAG='warland_heart_spectator';
 const audit=(action,p,extra={})=>console.warn('[WARLAND_HEART] '+JSON.stringify({action,name:p?.name,tick:system.currentTick,...extra}));
@@ -18,7 +19,17 @@ const point=p=>({dimension:p.dimension.id,...p.location});
 const validMode=m=>[GameMode.Survival,GameMode.Adventure,GameMode.Creative].includes(m)?m:GameMode.Survival;
 const persist=(p,s)=>p.setDynamicProperty(HEART_STATE,JSON.stringify(s));
 const view=p=>({at:point(p),eye:p.getHeadLocation(),rotation:p.getRotation()});
+// Never replace a running Past or lobby scene with somebody else's death title.
+// A viewer who finishes partway through this heart also skips its tail.
+// The next death has a fresh audience. The victim always sees their own.
+function inScene(p){
+ if(active?.id===p.id)return false;
+ if(active?.excluded.has(p.id))return true;
+ if(!p.hasTag('warland_past_film')&&!p.hasTag('warland_past_arrival')&&!p.hasTag('warland_lobby_cinematic'))return false;
+ active?.excluded.add(p.id);return true;
+}
 function hideOverlay(p){
+ if(inScene(p))return;
  // Empty titles can retain #hud_title_text_string in Bedrock JSON UI.
  // A nonempty OFF marker explicitly invalidates the frame visibility binding.
  p.onScreenDisplay.setTitle(OFF,{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
@@ -39,7 +50,47 @@ function restoreSpawnPoint(p,s){
  s.spawnRestored=true;persist(p,s);
 }
 export function heartOverlayActive(){return active!==null;}
-export function heartDebug(){return {active:active&&{name:active.name,start:active.start},queued:queue.length,jobs:jobs.size};}
+// Keep the health result on the matching broadcast, even for simultaneous
+// deaths. Never infer lost health from the season clock or from insurance.
+const outcomes=new Map(),noticeOwners=new Set(),noticeKey='warland:death_notices_v1';
+export function recordHeartLoss(p,result){
+ const loss=result?.lostHealth;
+ if(![0,1,2].includes(loss))return;
+ // Both subscriptions fire on the death tick in either order. A second
+ // native life can end while the first broadcast still owns the screen.
+ const turn=jobs.get(p.id)?.turn;
+ const job=active?.turn===turn?active:queue.find(v=>v.turn===turn);
+ if(turn!==undefined&&job?.id===p.id&&job.loss===undefined&&job.tick===system.currentTick)job.loss=loss;
+ else outcomes.set(p.id,{tick:system.currentTick,loss});
+}
+function caption(job,frame){
+ if(job.id==='preview')return 'Vista previa';
+ if(job.loss===undefined&&frame===0)return ' ';
+ return job.name+(job.loss===2?' perdió un corazón':job.loss===1?' perdió medio corazón':' ha muerto');
+}
+export function heartDebug(){return {active:active&&{name:active.name,start:active.start,caption:caption(active,1)},queued:queue.length,jobs:jobs.size};}
+// Only two private receipts belong to a death. Keep them through disconnects
+// and let the normal notice channel group their sound on the same tick.
+function receipts(p){
+ try{const v=JSON.parse(p.getDynamicProperty(noticeKey)??'{}');return v&&typeof v==='object'?v:{}}catch{return {}}
+}
+export function queueHeartNotice(p,kind,text){
+ const saved=receipts(p);
+ // Preserve the string field from old saves. Ten consecutive losses
+ // can bring full health to the minimum before receipts are delivered.
+ if(kind==='health'&&typeof saved.health==='string'){
+  const earlier=Array.isArray(saved.earlier)?saved.earlier:[];
+  saved.earlier=[...earlier.slice(-10),saved.health];
+ }
+ saved[kind]=text;p.setDynamicProperty(noticeKey,JSON.stringify(saved));noticeOwners.add(p.id);
+}
+function deliverReceipts(p){
+ if(!noticeOwners.has(p.id)||active||queue.length||jobs.has(p.id)||!alive(p)||p.getDynamicProperty(HEART_STATE)||
+    p.hasTag(SPECTATOR_TAG)||inScene(p))return;
+ const saved=receipts(p);
+ p.setDynamicProperty(noticeKey,undefined);noticeOwners.delete(p.id);
+ for(const msg of [saved.insurance,...(Array.isArray(saved.earlier)?saved.earlier:[]),saved.health])if(typeof msg==='string')notifyPlayer(p,msg);
+}
 function restore(p,s){
  // Keep the destination selected by Bedrock, including a broken bed fallback.
  // Spawn restoration below is only migration for an older persisted sequence.
@@ -74,24 +125,28 @@ function beginSpectator(p,s){
  audit('spectator_ready',p,{spawnEventTick:s.spawnEventTick,settledTicks:system.currentTick-s.spawnEventTick});
  return true;
 }
-function sendFrame(p,frame,name){
+function sendFrame(p,frame,job){
+ if(inScene(p))return false;
  p.onScreenDisplay.setTitle('WL_HEART|F'+String(frame).padStart(2,'0')+'|',{
-  subtitle:name+' perdió un corazón',fadeInDuration:0,stayDuration:3,fadeOutDuration:0
+  subtitle:caption(job,frame),fadeInDuration:0,stayDuration:3,fadeOutDuration:0
  });
+ return true;
 }
 function startNext(){
  if(active||!queue.length)return;
  // Broadcast on death; a slow native respawn must not hold up all viewers.
- const job=queue.shift();active={...job,start:system.currentTick};
+ const job=queue.shift();active={...job,start:system.currentTick,excluded:new Set()};
  world.setDynamicProperty(HEART_OVERLAY,true);
- const s=jobs.get(job.id);if(s){s.release=system.currentTick+ANIMATION+WAIT;s.deadline=Date.now()+6000;
+ const s=jobs.get(job.id);if(s&&s.turn===job.turn){s.release=system.currentTick+ANIMATION+WAIT;s.deadline=Date.now()+6000;
   const p=world.getAllPlayers().find(p=>p.id===job.id);if(p)persist(p,s);}
- for(const p of world.getAllPlayers())try{sendFrame(p,0,job.name);p.playSound(SOUND,{volume:1,pitch:1});}catch(e){audit('display_error',p,{error:String(e)});}
+ for(const p of world.getAllPlayers())try{if(sendFrame(p,0,active))p.playSound(SOUND,{volume:1,pitch:1});}catch(e){audit('display_error',p,{error:String(e)});}
  audit('animation_started',null,{name:job.name,viewers:world.getAllPlayers().length});
 }
 function tick(){
  if(!loaded)return;
+ if(outcomes.size)for(const [id,v] of outcomes)if(v.tick!==system.currentTick)outcomes.delete(id);
  for(const p of world.getAllPlayers()){
+  if(noticeOwners.has(p.id))try{deliverReceipts(p)}catch(e){audit('receipt_error',p,{error:String(e)})}
   const s=jobs.get(p.id);
   if(!s){if(alive(p))try{lastView.set(p.id,view(p));}catch{}continue;}
   if(!alive(p))continue;
@@ -109,13 +164,16 @@ function tick(){
   if(elapsed>=ANIMATION){
    for(const p of world.getAllPlayers())try{hideOverlay(p);}catch{}
    active=null;world.setDynamicProperty(HEART_OVERLAY,false);
-  }else for(const p of world.getAllPlayers())try{sendFrame(p,elapsed,active.name);}catch{}
+  }else for(const p of world.getAllPlayers())try{sendFrame(p,elapsed,active);}catch{}
  }
  startNext();
 }
 export function playerDied(p){
- if(jobs.has(p.id))return;
- const s={mode:validMode(p.getGameMode()),name:p.name,spawned:false,created:Date.now(),deadline:Date.now()+10000};
+ const previous=jobs.get(p.id);
+ // Ignore repeated callbacks only until the next native respawn. Only
+ // the latest death controls restoration of the original playing mode.
+ if(previous&&previous.spawnEventTick===undefined)return;
+ const s={turn:++deathSerial,mode:previous?.mode??validMode(p.getGameMode()),name:p.name,spawned:false,created:Date.now(),deadline:Date.now()+10000};
  try{s.deathView=view(p);}catch{s.deathView=lastView.get(p.id);}
  try{const bed=p.getSpawnPoint();if(bed)s.spawnPoint={dimension:bed.dimension.id,x:bed.x,y:bed.y,z:bed.z};}catch{}
  // Bedrock owns the native spawn point. Do not replace it with the death
@@ -123,13 +181,15 @@ export function playerDied(p){
  // Do not attach a free camera to a dead native player. The overlay still
  // starts immediately, while the engine completes its ordinary respawn.
  p.addTag(SPECTATOR_TAG);
- jobs.set(p.id,s);persist(p,s);queue.push({id:p.id,name:p.name});
+ const result=outcomes.get(p.id);outcomes.delete(p.id);
+ jobs.set(p.id,s);persist(p,s);queue.push({id:p.id,name:p.name,turn:s.turn,tick:system.currentTick,loss:result?.tick===system.currentTick?result.loss:undefined});
  audit('death_registered',p);
  // One shared sequence at a time. Concurrent deaths retain every name/audio;
  // each victim's three-second waiting period starts after their own sequence.
  startNext();
 }
 export function playerRespawned(p,initialSpawn){
+ if(p.getDynamicProperty(noticeKey))noticeOwners.add(p.id);
  if(initialSpawn&&!active)try{hideOverlay(p);}catch{}
  let s=jobs.get(p.id);
  if(!s){
@@ -147,11 +207,11 @@ export function playerRespawned(p,initialSpawn){
  s.spawnEventTick=system.currentTick;s.resumePending=true;persist(p,s);
  // Native respawn may clear titles. Resume the current frame immediately,
  // without restarting the global audio or waiting for the next interval.
- if(active)sendFrame(p,Math.max(0,Math.min(ANIMATION-1,system.currentTick-active.start)),active.name);
+ if(active)sendFrame(p,Math.max(0,Math.min(ANIMATION-1,system.currentTick-active.start)),active);
 }
 world.afterEvents.entityDie.subscribe(({deadEntity:p})=>{if(loaded&&p.typeId==='minecraft:player')try{playerDied(p);}catch(e){audit('death_error',p,{error:String(e)});}});
 world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>{if(loaded)try{playerRespawned(player,initialSpawn);}catch(e){audit('spawn_error',player,{error:String(e)});}});
-world.afterEvents.playerLeave.subscribe(({playerId})=>{jobs.delete(playerId);lastView.delete(playerId);});
+world.afterEvents.playerLeave.subscribe(({playerId})=>{jobs.delete(playerId);lastView.delete(playerId);noticeOwners.delete(playerId);outcomes.delete(playerId);});
 world.afterEvents.worldLoad.subscribe(()=>{
  world.gameRules.doImmediateRespawn=true;world.setDynamicProperty(HEART_OVERLAY,false);loaded=true;
  for(const p of world.getAllPlayers())playerRespawned(p,true);

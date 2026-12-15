@@ -39,8 +39,8 @@
         "controller.render.warland.apagavelas.white"
       ],
       "spawn_egg": {
-        "base_color": "#43464a",
-        "overlay_color": "#d6d1bb"
+        "texture": "wl_egg_apagavelas_prototype",
+        "texture_index": 0
       }
     }
   }

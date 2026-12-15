@@ -1,3 +1,7 @@
+## Integración de la beta 0.8.124 · 15 de diciembre de 2026
+
+Se conserva el [flujo de equipo](FLUJO-EQUIPO.md) y se compara la versión instalada con los módulos de Dark por ruta y contenido. Sports y Venue se cargan una vez desde packs. Se mantienen el instalador para Linux, la caché verificable de estructuras y las sondas en tools/probes. El [inventario de la entrega](BETA-08124.md) identifica los aportes y el alcance de las pruebas.
+
 ## Picos y portales · 0.8.106 · 14 de diciembre de 2026
 
 La [progresión minera y los portales](PICOS-Y-PORTALES.md) se integraron con la Guía, el Observatorio, los deportes y la fauna de la 0.8.105. Se verificaron los 5.810 archivos de la entrega unificada en WARLAND 3 BETA, Shared y el complemento exportado. El cambio desde la 0.8.104 conservó los 46 archivos externos a paquetes y referencias, incluidos los 38 de la base de datos. El servidor independiente conserva su versión anterior.

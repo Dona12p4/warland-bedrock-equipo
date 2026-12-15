@@ -19,8 +19,8 @@
         "charged": "geometry.eu.nec.charged.magma_creeper"
       },
       "spawn_egg": {
-        "base_color": "#1C1717",
-        "overlay_color": "#F18F2C"
+        "texture": "wl_egg_magma_creeper",
+        "texture_index": 0
       },
       "scripts": {
         "pre_animation": [

@@ -14,7 +14,7 @@ export const FORGE_MSG = {
     opened: '[Venue] Laboratorio del Herrero abierto. Solo acepta muestras de forja; puedes cerrarlo desde Desarrollo.',
     closed: '[Venue] Laboratorio del Herrero cerrado.',
     unavailableItem: '[Venue] Esta mejora no está disponible en el paquete actual. No se ha cobrado nada.',
-    holdBase: '[Venue] Sostén una lanza de netherite, un hacha, un arco o palos de muestra para consultar la forja.',
+    holdBase: '[Venue] Sostén una lanza de netherita, un hacha, un arco o palos de muestra para consultar la forja.',
     alreadyOpen: '[Venue] Ya hay un laboratorio del Herrero abierto. Ciérralo antes de moverlo.',
     needSpace: '[Venue] Sitúa al Herrero en suelo firme con dos bloques libres delante.',
     samplesOnly: '[Venue] Este laboratorio solo acepta muestras de forja. El equipo personal no se consume.',

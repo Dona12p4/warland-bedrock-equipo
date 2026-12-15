@@ -2,6 +2,7 @@ import { freeBetaShop } from '../beta-policy.js';
 import { world, system, Player, EquipmentSlot } from '@minecraft/server';
 import { purchase, W3 } from './domain.js';
 const MARK = 'warland:insurance_keep_v1', LORE = '§r§8Seguro WARLAND§r';
+export const INSURANCE_MARK = MARK;
 const equipment = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet, EquipmentSlot.Offhand];
 export const INSURANCE_VALIDATION = 'warland:insurance_validated_v1';
 // Only undo flags owned by this feature. Menus and items with native permanent retention stay untouched.
@@ -95,14 +96,19 @@ export function createInventoryInsurance(ctx) {
         ctx.audit('insurance_error', p.name, JSON.stringify({ error: String(error), dimension: p.dimension.id, location: p.location }));
         ctx.message(p, '§cRevisa el seguro: ' + (error instanceof Error ? error.message : String(error)));
     }
+    function unavailable(trial = freeBetaShop()) {
+        if (world.gameRules.keepInventory)
+            return { title: 'No necesario', reason: 'El mundo ya conserva el inventario. No necesitas seguro.' };
+        if (!enabled())
+            return { title: 'No disponible', reason: 'Seguro aún no disponible en este mundo.' };
+        if (!trial && !saleAvailable())
+            return { title: 'En prueba', reason: 'Falta validar una muerte real antes de vender el seguro.' };
+        return null;
+    }
     function activate(p, trial = false) {
         trial ||= freeBetaShop();
-        if (!enabled())
-            throw Error('Seguro aún no disponible en este mundo.');
-        if (world.gameRules.keepInventory)
-            throw Error('El mundo ya conserva el inventario. No necesitas seguro.');
-        if (!trial && !saleAvailable())
-            throw Error('Falta validar una muerte real antes de vender el seguro.');
+        const blocked = unavailable(trial);
+        if (blocked) throw Error(blocked.reason);
         const id = ctx.ensure(p).id, a = ctx.repo.get(id);
         if (a.insurance)
             throw Error('Ya tienes un seguro activo.');
@@ -279,6 +285,6 @@ export function createInventoryInsurance(ctx) {
                 failure(p, error);
             }
     }, 1);
-    return { activate, died, sync, enabled, saleAvailable, collect };
+    return { activate, died, sync, enabled, saleAvailable, collect, unavailable };
 }
 //# sourceMappingURL=insurance.js.map

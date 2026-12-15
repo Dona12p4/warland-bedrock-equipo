@@ -92,3 +92,16 @@ test('Suerte de nácar se liquida una vez al empezar',()=>{
   assert.throws(()=>skillResult(a,'memoria',8,stamp,'suerte'),/cerrado/);
  }
 });
+
+test('Pulso pendiente conserva el turno al girar otras dos máquinas y se paga una vez',()=>{
+ const a=wallet(40);
+ buyRound(a,'reflejos',stamp,'skillA');
+ buyRound(a,'rodillos',stamp,'A',{score:12,diamond:true},true);
+ buyRound(a,'reflejos',stamp,'skillB',undefined,true);
+ buyRound(a,'ruleta',stamp,'B',{score:2},true);
+ assert.equal(skillResult(a,'reflejos',6,stamp,'skillA').reward,4);
+ assert.throws(()=>skillResult(a,'reflejos',6,stamp,'skillA'),/cerrado/);
+ assert.equal(skillResult(a,'reflejos',6,stamp,'skillB').reward,2);
+ assert.equal(a.eclipseItem.item,'totem_of_undying');assert.equal(a.eclipseQueue[0].item,'golden_apple');
+ assert.equal(a.balance,40-8+10+4+4+2);assert.equal(a.eclipseActive,undefined);
+});

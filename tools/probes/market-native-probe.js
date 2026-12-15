@@ -3,6 +3,7 @@
 import {world,system,GameMode,ItemStack,BlockPermutation} from '@minecraft/server';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {ActionFormData} from '@minecraft/server-ui';
+import {oldBlocks,oldGates} from './components/warland_lobby_bp/gate-survey.js';
 import {atGate} from './components/warland_lobby_bp/lobby-gates.js';
 import {inPast,inMarket,MARKET as c} from './components/warland_bp/past-policy.js';
 import {showStall} from './components/warland_bp/market-sales.js';
@@ -52,18 +53,33 @@ system.runTimeout(async()=>{
   }
   const center=atGate(0,0,37,80);center.x+=.5;center.z+=.5;
   d.runCommand('tickingarea add circle 1240 72 -1368 4 market_test true');await wait(28);
+  // Standalone Bedrock fixtures do not contain the hand-built floor of La Cuna.
+  for(let n=0;n<220&&!d.isChunkLoaded(center);n++)await wait(4);
+  for(let x=1239;x<=1241;x++)for(let z=-1369;z<=-1367;z++){
+   const b=d.getBlock({x,y:71,z});if(b.isAir)b.setType('minecraft:stone_bricks');
+  }
+  // The original golden arch was carved into stairs, not air. Seed those
+  // surveyed cells on this empty laboratory map so buildGates can migrate them.
+  if(!world.getDynamicProperty('warland:gate_v1_0'))for(let u=-3;u<=3;u++)for(let y=80;y<=85;y++){
+   const b=d.getBlock(atGate(0,u,37,y)),prior=oldBlocks[oldGates[0][1][y-79].charCodeAt(u+5)-65];
+   if(b.isAir&&prior!=='minecraft:air')b.setType(prior);
+  }
   const spawn=name=>{
    const t=spawnSimulatedPlayer({dimension:d,x:1240.5,y:72,z:-1367.5},name,GameMode.Survival);
    t.setDynamicProperty('warland:first_journey_v1','complete');t.setDynamicProperty('warland:lobby_arrived_v1',true);
-   return t;
+   t.setDynamicProperty('warland:welcome_hud_107',true);return t;
   };
   p=spawn('MarketBuyer');q=spawn('MarketGuest');
   for(let i=0;i<55&&!world.getDynamicProperty('warland:gate_v1_0');i++)await wait(4);
   await wait(20);
   check('physical golden portal',d.getBlock(center).typeId==='warland:umbral_lobby_tienda',d.getBlock(center).typeId);
+  for(const dx of [-1,0,1])for(const dz of [-1,0,1,2]){
+   const b=d.getBlock({x:Math.floor(center.x)+dx,y:79,z:Math.floor(center.z)+dz});
+   if(b.isAir)b.setType('minecraft:stone_bricks');
+  }
   p.teleport(center);
   await wait(20);
-  check('golden gate charges in La Cuna',p.dimension.id===d.id&&p.hasTag('warland_lobby_gate')&&!!p.getEffect('nausea'));
+  check('golden gate charges in La Cuna',p.dimension.id===d.id&&p.hasTag('warland_lobby_gate')&&!!p.getEffect('nausea'),{location:p.location,center,tags:p.getTags(),dim:p.dimension.id});
   p.teleport({...center,z:center.z+1.5});await wait(30);
   check('walking away cancels departure',p.dimension.id===d.id&&!p.hasTag('warland_lobby_gate')&&!p.getEffect('nausea'));
   p.teleport(center);q.teleport(center);
@@ -154,6 +170,18 @@ system.runTimeout(async()=>{
   const current=account();current.maximumHealth=18;world.setDynamicProperty('warland3:account_'+aid(),JSON.stringify(current));
   await choose(0,1,0);check('beta health capped',account().maximumHealth===20&&account().balance===before-47);
   await choose(0,1,0);check('full health refuses another heart',account().maximumHealth===20&&account().balance===before-47);
+  for(let i=0;i<inv.size;i++)if(inv.getItem(i)?.typeId==='minecraft:stone')inv.setItem(i,undefined);
+  const gold=total('golden_apple'),totems=total('totem_of_undying');
+  await choose(0,3,0);
+  check('ordinary apple free in beta',total('golden_apple')===gold+1&&account().balance===before-47);
+  world.setDynamicProperty('warland:beta_free_shop',false);
+  await choose(0,4,0);await choose(0,2,1);
+  check('exit and cancel do not buy',total('totem_of_undying')===totems&&account().balance===before-47);
+  await choose(0,2,0);
+  check('totem paid once',total('totem_of_undying')===totems+1&&account().balance===before-107,account().balance);
+  await choose(0,3,0);
+  check('golden apple paid once',total('golden_apple')===gold+2&&account().balance===before-115,account().balance);
+  world.setDynamicProperty('warland:beta_free_shop',true);
   check('neighbor retains original balance and inventory',q.getComponent('minecraft:inventory').container.getItem(9)===undefined&&q.getDynamicProperty('warland:player_id')!==aid());
   // A real creative interaction from each player, before and after grant.
   const where={x:c.x+2,y:c.y+1,z:c.z-4};

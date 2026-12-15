@@ -133,6 +133,39 @@
     },
     "warland_venue_primordial_totem": {
       "textures": "textures/items/warland_venue_primordial_totem"
+    },
+    "wl_egg_astral_centipede": {
+      "textures": "textures/items/warland_eggs/astral_centipede"
+    },
+    "wl_egg_geode_colossus": {
+      "textures": "textures/items/warland_eggs/geode_colossus"
+    },
+    "wl_egg_golden_owl": {
+      "textures": "textures/items/warland_eggs/golden_owl"
+    },
+    "wl_egg_gorilla": {
+      "textures": "textures/items/warland_eggs/gorilla"
+    },
+    "wl_egg_coastal_crab": {
+      "textures": "textures/items/warland_eggs/coastal_crab"
+    },
+    "wl_egg_rift_archer": {
+      "textures": "textures/items/warland_eggs/rift_archer"
+    },
+    "wl_egg_rift_brute": {
+      "textures": "textures/items/warland_eggs/rift_brute"
+    },
+    "wl_egg_rift_herald": {
+      "textures": "textures/items/warland_eggs/rift_herald"
+    },
+    "wl_egg_rift_invoker": {
+      "textures": "textures/items/warland_eggs/rift_invoker"
+    },
+    "wl_egg_rift_ravager": {
+      "textures": "textures/items/warland_eggs/rift_ravager"
+    },
+    "wl_egg_rift_stalker": {
+      "textures": "textures/items/warland_eggs/rift_stalker"
     }
   }
 }

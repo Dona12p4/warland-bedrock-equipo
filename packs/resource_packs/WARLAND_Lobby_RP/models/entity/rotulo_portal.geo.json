@@ -4,19 +4,19 @@
     {
       "description": {
         "identifier": "geometry.warland.rotulo_portal",
-        "texture_width": 16,
-        "texture_height": 16,
-        "visible_bounds_width": 7,
-        "visible_bounds_height": 2,
+        "texture_width": 128,
+        "texture_height": 24,
+        "visible_bounds_width": 13,
+        "visible_bounds_height": 4,
         "visible_bounds_offset": [
           0,
-          0.5,
+          1,
           0
         ]
       },
       "bones": [
         {
-          "name": "ancla",
+          "name": "tablero",
           "pivot": [
             0,
             0,
@@ -25,19 +25,77 @@
           "cubes": [
             {
               "origin": [
-                -0.5,
+                -84,
                 0,
-                -0.5
+                -2
               ],
               "size": [
-                1,
-                1,
-                1
+                168,
+                31.5,
+                4
               ],
-              "uv": [
-                0,
-                0
-              ]
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    128,
+                    24
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    128,
+                    24
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    1,
+                    1
+                  ]
+                }
+              }
             }
           ]
         }

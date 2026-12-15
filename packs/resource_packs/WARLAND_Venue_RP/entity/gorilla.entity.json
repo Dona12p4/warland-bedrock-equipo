@@ -94,6 +94,10 @@
         "duel_accent": "warland_venue:duel_gorilla",
         "frenzy_heat": "warland_venue:frenzy_heat_gorilla",
         "frenzy_open": "warland_venue:frenzy_open_gorilla"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_gorilla",
+        "texture_index": 0
       }
     }
   }

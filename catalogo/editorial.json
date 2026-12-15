@@ -32,7 +32,7 @@
     },
     "warland:garganta_abierta_prototype": {
       "name": "Aullador",
-      "summary": "Ecolocalización con branquias, carrera, embestida y alarma. Su grito puede alertar a otras criaturas; el creeper térmico está excluido."
+      "summary": "El grito alcanza a su presa mientras siga su rastro, incluso a cubierto. A los demás solo les hace daño a 14 bloques o menos y con visión directa. Atrae a otras criaturas salvo al creeper térmico."
     },
     "warland:coloso_pasivo": {
       "name": "Titán",

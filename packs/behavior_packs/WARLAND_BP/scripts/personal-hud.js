@@ -1,3 +1,5 @@
+import {inHudFilm,badgeSlot,phaseSlot,endPhase} from './hud-timing.js';
+import {inPanel} from './eclipse-hud.js';
 import {combatVisualActive} from './java-combat-visuals.js';
 import {world,system,DisplaySlotId,           } from '@minecraft/server';
                                                 
@@ -25,8 +27,8 @@ export function registerPersonalHud(account                              ){
     // sidebar display does not delete objectives, mission progress or scores.
     if(world.scoreboard.getObjectiveAtDisplaySlot(DisplaySlotId.Sidebar))world.scoreboard.clearObjectiveAtDisplaySlot(DisplaySlotId.Sidebar);
     for(const p of world.getAllPlayers())try{
-      if(p.hasTag('warland_lobby_gate')||world.getDynamicProperty('warland:heart_overlay_v1')===true||p.hasTag('warland_past_film')||p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_past_arrival')||p.getDynamicProperty('warland:devour_recovery')){suspended.add(p.id);continue;}
-      if(combatVisualActive(p.id))continue;
+      if(phaseSlot(p.id,system.currentTick)||inPanel(p.id)||inHudFilm(p)||world.getDynamicProperty('warland:heart_overlay_v1')===true||p.getDynamicProperty('warland:devour_recovery')){suspended.add(p.id);continue;}
+      if(combatVisualActive(p.id)||badgeSlot(p.id,system.currentTick))continue;
       // A cinematic can end with the same balance it started with. Publish
       // once on return, including interruption/reconnection, then stay idle.
       if(suspended.delete(p.id)&&sent.has(p.id))sent.set(p.id,{...sent.get(p.id),packet:null});
@@ -42,13 +44,13 @@ export function registerPersonalHud(account                              ){
     }catch{ /* Native respawn may briefly make onScreenDisplay unavailable. */ }
   }
   world.afterEvents.playerSpawn.subscribe(({player:p,initialSpawn})=>{
-    sent.delete(p.id);blockedUntil.set(p.id,system.currentTick+(initialSpawn?20:5));retryAt.set(p.id,system.currentTick+80);
+    endPhase(p.id);sent.delete(p.id);blockedUntil.set(p.id,system.currentTick+(initialSpawn?20:5));retryAt.set(p.id,system.currentTick+80);
   });
   world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{
     // Allow the Umbral entrance title to finish; the cached HUD stays visible.
-    sent.delete(p.id);blockedUntil.set(p.id,system.currentTick+100);retryAt.set(p.id,system.currentTick+140);
+    endPhase(p.id);sent.delete(p.id);blockedUntil.set(p.id,system.currentTick+100);retryAt.set(p.id,system.currentTick+140);
   });
-  world.afterEvents.playerLeave.subscribe(({playerId})=>{sent.delete(playerId);blockedUntil.delete(playerId);retryAt.delete(playerId);suspended.delete(playerId);});
+  world.afterEvents.playerLeave.subscribe(({playerId})=>{endPhase(playerId);sent.delete(playerId);blockedUntil.delete(playerId);retryAt.delete(playerId);suspended.delete(playerId);});
   system.runInterval(update,5);
   return {update};
 }

@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:fundidor",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/fundidor"
+      },
+      "geometry": {
+        "default": "geometry.warland.fundidor"
+      },
+      "animations": {
+        "reposo": "animation.warland.fundidor.reposo",
+        "golpe": "animation.warland.fundidor.golpe",
+        "anillo": "animation.warland.fundidor.anillo",
+        "volver": "animation.warland.fundidor.volver"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "reposo": "q.property('warland:martillo') == 0"
+          },
+          {
+            "golpe": "q.property('warland:martillo') == 1"
+          },
+          {
+            "anillo": "q.property('warland:martillo') == 2"
+          },
+          {
+            "volver": "q.property('warland:martillo') == 3"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_fundidor",
+        "texture_index": 0
+      }
+    }
+  }
+}

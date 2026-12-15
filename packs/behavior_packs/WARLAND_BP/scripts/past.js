@@ -9,6 +9,7 @@ import {world,system,Player,GameMode,HudVisibility,InputPermissionCategory,Easin
 import {ActionFormData} from '@minecraft/server-ui';
 import {waitingInPast,PAST,SHOTS,ACTOR_SHOT,ACTOR_START,ACTOR_VANISH,ACTOR_DESPAWN,pastAdmin,inPast,normalPast,offsetPoint,inPastBounds,shotAt,cameraAt,cameraAnchor,validReturn} from './past-policy.js';
 import {createPastMusic,PAST_MUSIC} from './past-music.js';
+import {BRIDGE_ROUTE} from './past-guide-route.js';
 import {escapeProbe,safeLanding} from './past-travel.js';
 import {shoreProbe} from './past-shore.js';
 import {PAST_INTRO,introFrame,introShot,introPreload,lensPose} from './past-intro-policy.js';
@@ -47,6 +48,8 @@ world.afterEvents.entityLoad.subscribe(({entity:e})=>{
  if(e.typeId===PAST.actor)system.run(()=>{if(e.isValid&&!actors.has(e.id))e.remove()});
 });
 const firstKey='warland:first_journey_v1';
+const storyEnabled=()=>world.getDynamicProperty('warland:beta_fresh_start_v1')===true;
+const storyPaused=p=>p.getDynamicProperty('warland:journey_paused_v1')===true&&p.getDynamicProperty(firstKey)!=='complete'&&storyEnabled();
 const dryGround=new Map(),dryPersistAt=new Map(),dryKey='warland:past_dry_ground_v1';
 const canCross=p=>inPast(p)&&!p.hasTag(PAST.filmTag)&&alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id);
 const filmMember=p=>watching.has(p.id);
@@ -85,7 +88,10 @@ export function registerPastLobbyTransfer(handler){lobbyTransfer=handler}
 export const pastMusicDebug=p=>music.debug(p);
 export const pastArrivalMusic={begin:(p,reason)=>reason==='past'&&music.arrival(p),finish:(p,reason)=>music.finish(p,reason)};
 const read=(p,k)=>{try{return JSON.parse(p.getDynamicProperty(k)??'null')}catch{return null}};
-const heart=p=>world.getDynamicProperty('warland:heart_overlay_v1')===true||!!p.getDynamicProperty('warland:heart_death_v1');
+// A public heart can delay a new action. It never owns another
+// viewer's current camera, saved checkpoint or re-entry position.
+const ownDeath=p=>!!p.getDynamicProperty('warland:heart_death_v1')||p.hasTag('warland_heart_spectator');
+const heart=p=>world.getDynamicProperty('warland:heart_overlay_v1')===true||ownDeath(p);
 // Owners and explicit WARLAND appointments only. Display names never grant access.
 const pastOperator=p=>pastAdmin(p?.name)||!!p?.id&&typeof world.getDynamicProperty?.('warland:operator_'+p.id)==='string';
 const explorationMode=(p,mode=p.getGameMode())=>pastOperator(p)&&Object.values(GameMode).includes(mode)?mode:GameMode.Adventure;
@@ -160,16 +166,213 @@ function rearmBridge(p){
  forgetApproach(p.id);
  p.setDynamicProperty(BRIDGE.key,undefined);bridgeLook.forget(p.id);guide.forget(p.id);
 }
+// Only the first few steps underneath the cave roof. Never bypass the
+// encounter, cross the water or overwrite blocks to rescue an introduction.
+function caveLanding(d){
+ for(const [x,y,z] of BRIDGE_ROUTE.slice(0,10)){
+  const at={x:x+.5,y,z:z+.5};
+  if(safeLanding(d,at))return at;
+ }
+}
+// Every automatic rescue checks both empty cells and the floor, including
+// a previously valid coordinate. Avoid crossing into the intact set.
+function escapeLanding(p,manual=false){
+ const d=p.dimension,normal=normalPast(p),entry=offsetPoint(PAST.entrance,normal);
+ const safe=v=>v&&(v.x>900)===normal&&inPastBounds(v)&&safeLanding(d,v);
+ const prev=lastSafe.get(p.id);
+ if(manual&&safe(entry))return entry;
+ if(!manual&&safe(prev))return prev;
+ if(!normal){
+  const at=caveLanding(d);if(at)return at;
+  // If the whole room was filled during playback, keep the viewer on the
+  // near side of the bridge until the route can be restarted.
+  for(const [x,y,z] of BRIDGE_ROUTE.slice(10,20)){
+   const step={x:x+.5,y,z:z+.5};
+   if(safe(step))return step;
+  }
+ }
+ if(safe(entry))return entry;
+ if(manual&&safe(prev))return prev;
+}
+export function recoverFirstOrigin(p){
+ return returnToOrigin(p,true);
+}
+// Publish a lease only for missing columns. Share a loaded chunk, never a
+// destination, a player object or the result of another player's safety check.
+const originJobs=new Map(),originLoads=new Map(),originLocks=new Set(),originAttempts=new Map();
+const originArea=i=>'wl_past_origin_'+i,originOwner=i=>'warland:past_origin_area_'+i;
+function releaseOrigin(i,d,retry=0){
+ // Do not reuse the same name while an earlier removal is retrying.
+ originLocks.add(i);
+ try{
+  d.runCommand('tickingarea remove '+originArea(i));
+  world.setDynamicProperty(originOwner(i),undefined);
+  originLocks.delete(i);
+ }catch(e){
+  if(retry<2){system.runTimeout(()=>releaseOrigin(i,d,retry+1),10);return}
+  // Keep a durable cleanup marker if the engine still cannot remove the
+  // area. A reload retries this name and other slots can still be allocated.
+  audit('origin_release_error',null,{error:String(e),area:originArea(i)});
+ }
+}
+world.afterEvents.worldLoad.subscribe(()=>{
+ for(let i=0;i<3;i++)try{
+  const id=world.getDynamicProperty(originOwner(i));
+  if(typeof id==='string')releaseOrigin(i,world.getDimension(id));
+ }catch{}
+});
+const originColumn=(d,at)=>d.id+':'+(Math.floor(at.x)>>4)+':'+(Math.floor(at.z)>>4);
+function holdOrigin(d,loc){
+ const x=Math.floor(loc.x),y=Math.floor(loc.y),z=Math.floor(loc.z);
+ const key=originColumn(d,loc);
+ let lease=originLoads.get(key);
+ if(!lease){
+  let i;
+  for(const slot of [0,1,2]){
+   if(originLocks.has(slot))continue;
+   try{
+    if(d.runCommand(['tickingarea add',x,y,z,x,y,z,originArea(slot),'true'].join(' ')).successCount===1){i=slot;break}
+   }catch{}
+  }
+  if(i===undefined)return;
+  try{world.setDynamicProperty(originOwner(i),d.id)}
+  catch(e){releaseOrigin(i,d);throw e}
+  lease={i,refs:0};originLoads.set(key,lease);originLocks.add(i);
+ }
+ lease.refs++;
+ return ()=>{
+  if(--lease.refs)return;
+  originLoads.delete(key);
+  releaseOrigin(lease.i,d);
+ };
+}
+function invalidateOrigin(id){
+ if(originJobs.delete(id))busy.delete(id);
+}
+function clearReturnState(id){originAttempts.delete(id);invalidateOrigin(id)}
+world.afterEvents.playerSpawn.subscribe(({player})=>clearReturnState(player.id));
+world.afterEvents.playerLeave.subscribe(({playerId})=>clearReturnState(playerId));
+function autoOriginRescue(p){
+ if(originJobs.has(p.id)||busy.has(p.id)||p.getDynamicProperty(firstKey)!=='film')return;
+ const key=p.getDynamicProperty(PAST.returnKey);
+ if(!key)return;
+ let row=originAttempts.get(p.id);
+ if(!row||row.key!==key){row={key,next:0,count:0};originAttempts.set(p.id,row)}
+ if(system.currentTick<row.next||row.count>=3)return;
+ row.next=system.currentTick+[180,360,720][row.count++];
+ recoverFirstOrigin(p).then(ok=>{
+  if(originAttempts.get(p.id)!==row||!p.isValid)return;
+  if(ok){originAttempts.delete(p.id);return}
+  if(row.count===3){
+   audit('origin_retry_limit',p);
+   notice(p,'No se pudo cargar el origen. Usa /warland:pasado para intentarlo otra vez.');
+  }
+ });
+}
+function originLoaded(d,at){
+ try{return !!d.getBlock({x:Math.floor(at.x),y:Math.floor(at.y),z:Math.floor(at.z)})}
+ catch{return false}
+}
+async function returnToOrigin(p,automatic){
+ if(!p.isValid||busy.has(p.id)||(!inPast(p)&&!waitingInPast(p)))return false;
+ const id=p.id,stage=p.getDynamicProperty(firstKey),raw=p.getDynamicProperty(PAST.returnKey);
+ const s=read(p,PAST.returnKey),at={...p.location},from=p.dimension.id;
+ if(!validReturn(s)||(automatic&&stage!=='film'))return false;
+ const active=()=>p.isValid&&originJobs.get(id)===at&&p.dimension.id===from&&
+   (inPast(p)||waitingInPast(p))&&canStart(p)&&!filmMember(p)&&!p.hasTag(PAST.filmTag)&&
+   !p.getDynamicProperty(PAST.filmKey)&&p.getDynamicProperty(firstKey)===stage&&
+   p.getDynamicProperty(PAST.returnKey)===raw&&
+   Math.hypot(at.x-p.location.x,at.y-p.location.y,at.z-p.location.z)<1;
+ const stopped=(text='No hay un regreso seguro todavía. Tu punto se conserva. Vuelve a intentar con /warland:pasado.')=>{
+  if(!automatic&&p.isValid&&originJobs.get(id)===at&&p.dimension.id===from&&!ownDeath(p))notice(p,text);
+  return false;
+ };
+ const cancelled=()=>stopped('Regreso cancelado. Quédate quieto y vuelve a intentarlo al terminar la escena.');
+ busy.add(id);originJobs.set(id,at);
+ let release;
+ try{
+  if(!active())return cancelled();
+  const d=world.getDimension(s.dimension);
+  if(originLoads.has(originColumn(d,s.location))||!originLoaded(d,s.location)){
+   release=holdOrigin(d,s.location);
+   if(!release)return stopped('Las zonas de viaje están ocupadas. Vuelve a intentarlo en unos segundos.');
+   for(let i=0;i<60;i++){
+    await wait(2);
+    if(!active())return cancelled();
+    if(originLoaded(d,s.location))break;
+   }
+   if(!originLoaded(d,s.location))return stopped('La carga tardó demasiado. Tu origen sigue guardado.');
+  }
+  if(!safeLanding(d,s.location))return stopped();
+  if(!automatic){
+   p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.3,fadeOutTime:.5}});
+   await wait(4);
+  }
+  if(!active())return cancelled();
+  if(!safeLanding(d,s.location)||!p.tryTeleport(s.location,{dimension:d,rotation:s.rotation,checkForBlocks:true}))return stopped();
+  // Keep the region and the visitor lock while the engine acknowledges
+  // cross-dimensional travel. A replacement session owns its own return.
+  for(let i=0;i<120&&p.isValid&&p.dimension.id===from&&p.dimension.id!==d.id&&originJobs.get(id)===at&&alive(p)&&!ownDeath(p);i++)await wait(1);
+  if(!p.isValid||p.dimension.id!==d.id||originJobs.get(id)!==at||!alive(p)||ownDeath(p)||
+     p.getDynamicProperty(PAST.returnKey)!==raw||p.getDynamicProperty(firstKey)!==stage)return cancelled();
+  originAttempts.delete(id);
+  p.clearVelocity();p.setGameMode(s.mode);p.setDynamicProperty(PAST.returnKey,undefined);
+  if(stage==='film'||stage==='guide'||stage===undefined&&world.getDynamicProperty('warland:beta_fresh_start_v1')===true)resumeFirstMovie?.(p,'returned');
+  lastSafe.delete(id);dryGround.delete(id);dryPersistAt.delete(id);
+  p.setDynamicProperty(dryKey,undefined);travel.delete(id);
+  clearLightHint(p);guide.forget(id);wind.stop(p);music.stop(p);fog(p,false);
+  audit(automatic?'first_intro_origin':'returned',p,{route:'origin'});return true;
+ }catch(e){
+  if(p.isValid&&!automatic)notice(p,'No se pudo regresar todavía. Repite /warland:pasado_salir.');
+  audit('first_origin_error',p.isValid?p:null,{error:String(e)});return false;
+ }finally{
+  release?.();
+  if(originJobs.get(id)===at)invalidateOrigin(id);
+  releaseRegions();
+ }
+}
+function rememberCave(p,at){
+ dryGround.set(p.id,{...at});p.setDynamicProperty(dryKey,JSON.stringify(at));
+ lastSafe.set(p.id,{...at});travel.delete(p.id);
+}
+export async function recoverFirstGuide(p,valid){
+ const ready=()=>p.isValid&&valid()&&p.getDynamicProperty(firstKey)==='film'&&
+  !filmMember(p)&&!p.hasTag(PAST.filmTag)&&!p.getDynamicProperty(PAST.filmKey)&&canStart(p);
+ if(busy.has(p.id)||!ready())return 'waiting';
+ busy.add(p.id);
+ try{
+  const d=await region(false);
+  if(!valid())return false;
+  if(!ready())return 'waiting';
+  const at=caveLanding(d);
+  if(!at)return false;
+  saveOrigin(p);
+  p.teleport(at,{dimension:d,rotation:PAST_INTRO.rotation});p.clearVelocity();
+  p.setGameMode(GameMode.Adventure);rememberCave(p,at);
+  rearmBridge(p);p.setDynamicProperty(firstKey,'guide');
+  releaseLens(p);fog(p,false);music.update(p);
+  notice(p,'No se pudo mostrar la introducción. Sigue la luz desde la cueva.');
+  audit('first_intro_recovered',p,{at});
+  return true;
+ }finally{
+  busy.delete(p.id);releaseRegions();
+  if(p.isValid&&p.getDynamicProperty(firstKey)==='guide'){retryLens(p);refreshLightHint(p)}
+ }
+}
 export async function enterPast(p,normal=false,preserveCheckpoint=false,deferMusic=false){
  if(busy.has(p.id)||!canStart(p))return false;
+ if(storyPaused(p)&&!preserveCheckpoint){notice(p,'Usa /warland:pasado para continuar el recorrido.');return false}
  if(normal&&!pastOperator(p)){notice(p,'Ese recuerdo todavía no está disponible.');return false;}
  busy.add(p.id);
  // The spiral descent belongs to the lobby. Past visitors explore on foot.
  try{
   const d=await region(normal);if(!alive(p)||heart(p))return false;
+  if(!normal&&!caveLanding(d)){if(!deferMusic)notice(p,'No hay un paso seco en la cueva.');return false}
   saveOrigin(p);p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.4,fadeOutTime:.6}});
   await wait(4);if(!alive(p)||heart(p))return false;
-  p.teleport(offsetPoint(normal?PAST.entrance:PAST.spawn,normal),{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(explorationMode(p));
+  const target=normal?offsetPoint(PAST.entrance,true):caveLanding(d);
+  if(!target||!safeLanding(d,target))return false;
+  p.teleport(target,{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(explorationMode(p));
   lastSafe.set(p.id,{...p.location});dryGround.delete(p.id);dryPersistAt.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);fog(p,normal);if(!deferMusic)music.update(p);
   wind.update(p,stormActive(p));guide.forget(p.id);
   // Only explicit walks start a new bridge encounter. Internal transfers for
@@ -188,9 +391,10 @@ function releaseLens(p){
  }
  try{p.camera.resetFov()}catch{}
 }
-function walkingView(p){
+function walkingView(p){return !heart(p)&&freeWalkingCamera(p)}
+function freeWalkingCamera(p){
  return alive(p)&&inPast(p)&&!filmMember(p)&&!p.hasTag(PAST.filmTag)&&!p.getDynamicProperty(PAST.filmKey)&&
-  !pastArrivalActive(p)&&!heart(p)&&!busy.has(p.id)&&!p.hasTag('warland_lobby_cinematic')&&
+  !pastArrivalActive(p)&&!ownDeath(p)&&!busy.has(p.id)&&!p.hasTag('warland_lobby_cinematic')&&
   !p.hasTag('warland_lobby_arrival')&&!p.getDynamicProperty('warland:claw_controls_v1')&&
   !p.getDynamicProperty('warland:devour_recovery')&&p.getGameMode()!==GameMode.Spectator;
 }
@@ -201,7 +405,7 @@ function clearLightHint(p){
  if(lightHintAt.delete(p.id))try{p.onScreenDisplay.setActionBar('')}catch{}
 }
 function refreshLightHint(p){
- if(p.getDynamicProperty(firstKey)!=='guide'||!walkingView(p)){
+ if(storyPaused(p)||p.getDynamicProperty(firstKey)!=='guide'||!walkingView(p)){
   clearLightHint(p);return;
  }
  try{
@@ -214,7 +418,7 @@ function retryLens(p,manual=false){
  cameraReleases.set(id,ticket);
  for(const ticks of [4,16,40])system.runTimeout(()=>{
   if(cameraReleases.get(id)!==ticket)return;
-  if(!p.isValid||!walkingView(p)){cameraReleases.delete(id);return}
+  if(!p.isValid||!freeWalkingCamera(p)){cameraReleases.delete(id);return}
   if(ticks===40)cameraReleases.delete(id);
   releaseLens(p);
  },ticks);
@@ -227,22 +431,33 @@ export function recoverPastCamera(p){
  }
  return true;
 }
-function restoreFilm(p,releaseCover=false){
+function restoreFilm(p,releaseCover=false,ownsScene=false){
  const saved=read(p,PAST.filmKey);if(!saved){p.removeTag(PAST.filmTag);return}
  for(const [category,enabled] of saved.permissions??[])if(permissions.includes(category)&&typeof enabled==='boolean')p.inputPermissions.setPermissionCategory(category,enabled);
  p.onScreenDisplay.setHudVisibility(HudVisibility.Reset);
  if(saved.hidden?.length)p.onScreenDisplay.setHudVisibility(HudVisibility.Hide,saved.hidden);
  for(const sound of [PAST.sound,PAST_INTRO.sound,'warland.past.colossus'])try{p.runCommand('stopsound @s '+sound)}catch{}
- if(!heart(p)){
-  if(inPast(p)){p.setGameMode(explorationMode(p,saved.mode??read(p,PAST.returnKey)?.mode));p.teleport(saved.location??PAST.spawn,{rotation:saved.rotation??{x:0,y:-90}});fog(p,normalPast(p));music.update(p)}
+ const canRestore=ownsScene?!ownDeath(p):!heart(p);
+ if(canRestore){
+  if(inPast(p)){
+   const d=p.dimension,intro=saved.firstEntry||saved.replay;
+   let at=saved.location??PAST.spawn;
+   if(intro&&!safeLanding(d,at)){
+    at=caveLanding(d)??escapeLanding(p);
+   }
+   if(at)try{p.teleport(at,{rotation:saved.rotation??{x:0,y:-90}});p.clearVelocity()}catch(e){audit('film_position_error',p,{error:String(e)})}
+   else audit('no_dry_intro_return',p);
+   p.setGameMode(explorationMode(p,saved.mode??read(p,PAST.returnKey)?.mode));fog(p,normalPast(p));music.update(p);
+  }
   p.onScreenDisplay.setTitle('WL_PAST|OFF',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
  }
  // Restore the body before releasing the free camera.
  releaseLens(p);
- if(releaseCover&&!heart(p))p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.3}});
+ if(releaseCover&&canRestore)try{p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:0,fadeOutTime:.3}})}catch{}
  p.removeTag(PAST.filmTag);
- if(!heart(p))p.setDynamicProperty(PAST.filmKey,undefined);
- if((saved.firstEntry||saved.replay)&&walkingView(p))retryLens(p);
+ if(canRestore)p.setDynamicProperty(PAST.filmKey,undefined);
+ if(saved.firstEntry&&canRestore&&inPast(p)&&!inPastBounds(p.location)&&!escapeLanding(p))autoOriginRescue(p);
+ if((saved.firstEntry||saved.replay)&&freeWalkingCamera(p))retryLens(p);
 }
 function removeViewer(id){
  const film=watching.get(id);if(!film)return;
@@ -251,15 +466,22 @@ function removeViewer(id){
  if(!film.viewers.size){reels.delete(film);dropActor(film.actor);if(!reels.size)lighting.clear()}
  else if(film.p.id===id)film.p=film.viewers.values().next().value.p;
 }
+let resumeFirstMovie;
+export function registerPastFilmRecovery(retry){resumeFirstMovie=retry}
 export function stopPastFilm(p,reason='cancelled'){
  const savedFilm=read(p,PAST.filmKey),first=savedFilm?.firstEntry===true;
  if(savedFilm?.bridge)bridgeLook.forget(p.id);
  if(savedFilm?.bridge&&reason==='finished'){p.setDynamicProperty(BRIDGE.key,true);bridgeLook.forget(p.id);audit('bridge_completed',p);}
  const film=sceneFor(p);
- const releaseCover=filmMember(p)&&!film.playing&&!film.opening&&!film.bridge;removeViewer(p.id);restoreFilm(p,releaseCover);
+ const ownsScene=filmMember(p)&&reason!=='heart'&&alive(p);
+ const releaseCover=ownsScene&&!film.playing&&!film.opening&&!film.bridge;
+ removeViewer(p.id);restoreFilm(p,releaseCover,ownsScene);
+ // Cohort members can outlive the original preload job. Notify each
+ // account once, even if it left before the shared clock started.
+ if(first&&ownsScene&&!ownDeath(p))resumeFirstMovie?.(p,reason);
  if(savedFilm?.bridge&&reason==='finished')try{guide.emit(p)}catch(e){audit('guide_return_error',p,{error:String(e)})}
  if((first||savedFilm?.replay)&&reason==='finished'){
-  if(inPast(p)&&!heart(p)&&p.getGameMode()!==GameMode.Adventure)p.setGameMode(GameMode.Adventure);
+  if(inPast(p)&&!ownDeath(p)&&p.getGameMode()!==GameMode.Adventure)p.setGameMode(GameMode.Adventure);
   rearmBridge(p);
   if(savedFilm?.replay)audit('journey_replayed',p);
   p.setDynamicProperty(firstKey,'guide');
@@ -309,23 +531,28 @@ export async function exitPast(p,toLobby=false){
  if(pastArrivalActive(p))stopPastArrival(p,'exit');
  if(!alive(p)||heart(p)){notice(p,'Espera a que termine la reaparición.');return false}
  if(busy.has(p.id))return false;
- if(p.getDynamicProperty(PAST.filmKey))stopPastFilm(p);
+ if(p.getDynamicProperty(PAST.filmKey))stopPastFilm(p,'exit');
  const s=read(p,PAST.returnKey);
  if(!toLobby&&!validReturn(s)){notice(p,'No hay un punto de regreso guardado.');return false}
- if(toLobby&&(!inPast(p)||typeof lobbyTransfer!=='function')){notice(p,'La llegada al lobby todavía no está disponible.');return false}
+ if(!toLobby&&waitingInPast(p)&&!permissions.every(c=>p.inputPermissions.isPermissionCategoryEnabled(c))){
+  notice(p,'Termina el aviso inicial antes de volver al origen.');return false;
+ }
+ if(!toLobby)return returnToOrigin(p,false);
+ if(!inPast(p)||typeof lobbyTransfer!=='function'){notice(p,'La llegada al lobby todavía no está disponible.');return false}
  busy.add(p.id);
  try{
-  if(toLobby){
-   music.hold(p);
-   if(!await lobbyTransfer(p,validReturn(s)?s.mode:explorationMode(p),()=>alive(p)&&!heart(p)&&inPast(p))){music.resume(p);notifyPlayer(p,'La llegada está ocupada o aún está cargando. Vuelve a cruzar la luz.');return false}
-  }else{
-   p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.3,fadeOutTime:.5}});await wait(4);
-   if(!alive(p)||heart(p))return false;
-   p.teleport(s.location,{dimension:world.getDimension(s.dimension),rotation:s.rotation});p.setGameMode(s.mode);
+  music.hold(p);
+  // The guide may survive recovery without its original record. Adventure
+  // is the cave restriction, not the player's mode in the survival beta.
+  const mode=validReturn(s)?s.mode:storyEnabled()&&p.getDynamicProperty(firstKey)==='guide'&&p.getGameMode()===GameMode.Adventure?GameMode.Survival:explorationMode(p);
+  let message='No se pudo completar el traslado. Intenta cruzar de nuevo.';
+  if(!await lobbyTransfer(p,mode,()=>alive(p)&&!heart(p)&&inPast(p),{onHold:reason=>{message=reason}})){
+   if(p.isValid){music.resume(p);if(inPast(p))notifyPlayer(p,message)}
+   return false;
   }
   clearLightHint(p);
-  if(toLobby&&p.getDynamicProperty(firstKey)==='guide')p.setDynamicProperty(firstKey,'complete');
-  p.setDynamicProperty(PAST.returnKey,undefined);lastSafe.delete(p.id);dryGround.delete(p.id);dryPersistAt.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);guide.forget(p.id);wind.stop(p);if(!toLobby)music.stop(p);fog(p,false);audit('returned',p,{dimension:p.dimension.id,route:toLobby?'lobby':'origin'});return true;
+  if(p.getDynamicProperty(firstKey)==='guide'){p.setDynamicProperty(firstKey,'complete');p.setDynamicProperty('warland:journey_paused_v1',undefined)}
+  p.setDynamicProperty(PAST.returnKey,undefined);lastSafe.delete(p.id);dryGround.delete(p.id);dryPersistAt.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);guide.forget(p.id);wind.stop(p);fog(p,false);audit('returned',p,{dimension:p.dimension.id,route:'lobby'});return true;
  }catch(e){music.resume(p);notifyPlayer(p,'No se pudo regresar todavía. Repite /warland:pasado_salir.');audit('return_error',p,{error:String(e)});return false}
  finally{busy.delete(p.id);releaseRegions()}
 }
@@ -363,13 +590,23 @@ export async function startPastFilm(p,firstEntry=false,archive=false,bridge=fals
  if(!loading&&(!inPast(p)||normalPast(p))){if(!await enterPast(p,false,true,!archive))return false}
  const d=await region(false,!bridge);
  if(!p.isValid||filmMember(p)||!(loading?fromNotice():canStart(p)&&inPast(p)))return false;
+ // Never send a new spectator to a sky anchor with no dry way back.
+ if(firstEntry&&!caveLanding(d))return false;
  // Simultaneous arrivals can preload together. Late arrivals always start
  // from frame zero. A bridge never borrows someone else's actor or camera.
  // A new viewer owns a private audio clock. Never join another visitor's
  // half-finished fade or let a later confirmation delay its first frame.
  if(!archive&&!loading){
   const cohort=[...reels].find(r=>r.intro&&!r.playing&&!r.opening&&!r.fromNotice);
-  if(cohort){forgetApproach(p.id);attachViewer(cohort,p,firstEntry);return true}
+  if(cohort){
+   forgetApproach(p.id);
+   try{attachViewer(cohort,p,firstEntry);return true}
+   catch(e){
+    audit('viewer_attach_error',p,{error:String(e)});
+    if(p.isValid&&p.getDynamicProperty(PAST.filmKey))stopPastFilm(p,'error');
+    return false;
+   }
+  }
  }
  const s={p,bridge,fromNotice:!!loading,intro:!archive,start:0,playing:false,opening:false,previewReady:system.currentTick+(archive?PREVIEW_LOAD_TICKS:INTRO_LOAD_TICKS),index:-1,memory:!archive,fading:false,flashes:0,viewers:new Map(),actor:null};reels.add(s);
  try{
@@ -400,13 +637,15 @@ export async function startPastFilm(p,firstEntry=false,archive=false,bridge=fals
     for(const {p:q} of s.viewers.values())if(q.isValid)streamFrame(q,first);
    }else await wait(PREVIEW_LOAD_TICKS);
    if(!reels.has(s))return false;
+   s.checkingChunks=true;
    if(s.intro){
     for(const at of [{x:252,y:318,z:-845},{x:254,y:357,z:-728},{x:250,y:317,z:-783},{x:353,y:63,z:-742}]){
      if(!d.getBlock(at))throw Error('El recuerdo todavía se está cargando.');
     }
    }
    for(const shot of (s.intro?SHOTS:[SHOTS[ACTOR_SHOT]]))for(const a of [shot.a,shot.b,shot.f])if(!d.getBlock(v(a.map((n,i)=>Math.floor(n+(shot.memory&&i===1?256:0))))))throw Error('Falta cargar una toma.');
-   if(s.intro){if(!safeLanding(d,PAST_INTRO.spawn))throw Error('No hay suelo seco para aparecer.');actor=null}
+   s.checkingChunks=false;
+   if(s.intro){if(!caveLanding(d))throw Error('No hay suelo seco para aparecer.');actor=null}
 
    {
     s.opening=true;
@@ -419,7 +658,10 @@ export async function startPastFilm(p,firstEntry=false,archive=false,bridge=fals
     while(loading&&reels.has(s)&&p.isValid&&!loading.ready())await wait(1);
     if(!reels.has(s)||!s.viewers.size)return false;
     if(loading){
-     if(!p.isValid||!inPast(p)||p.getGameMode()!==GameMode.Spectator)throw Error('Carga interrumpida');
+     if(!p.isValid||!inPast(p)||p.getGameMode()!==GameMode.Spectator){
+      s.checkingChunks=true;
+      throw Error('Carga interrumpida');
+     }
      loading.finish(true);
     }
    }
@@ -439,7 +681,7 @@ export async function startPastFilm(p,firstEntry=false,archive=false,bridge=fals
    audit('cinema_started',q,{duration:filmDuration(s),intro:s.intro,native:true,cohort:s.viewers.size});
   }
   return true;
- }catch(e){audit('cinema_error',s.p,{error:String(e)});for(const {p:q}of [...s.viewers.values()])if(q.isValid)stopPastFilm(q,'error');if(reels.has(s)&&!s.viewers.size){reels.delete(s);dropActor(s.actor)}return false}
+ }catch(e){audit('cinema_error',s.p,{error:String(e)});for(const {p:q}of [...s.viewers.values()])if(q.isValid)stopPastFilm(q,s.checkingChunks?'loading':'error');if(reels.has(s)&&!s.viewers.size){reels.delete(s);dropActor(s.actor)}return false}
 }
 export const pastDebug=(p=null)=>{
  const film=(p?sceneFor(p):reels.values().next().value)??null;
@@ -487,7 +729,7 @@ world.afterEvents.worldLoad.subscribe(()=>{loaded=true;try{cleanupRoutes(dimensi
 function tickReel(s,sharedSpace){
    const actor=s.actor;
   for(const {p}of [...s.viewers.values()]){
-   if(!alive(p)||!inPast(p)||heart(p)){if(p.isValid)stopPastFilm(p,'interrupted');else removeViewer(p.id)}
+   if(!alive(p)||!inPast(p)||ownDeath(p)){if(p.isValid)stopPastFilm(p,'interrupted');else removeViewer(p.id)}
   }
   if(!reels.has(s))return;
   if(s.playing){const t=(Date.now()-s.start)/1000,timeline=filmTimeline(s,t);
@@ -513,16 +755,17 @@ function tickReel(s,sharedSpace){
      audit('intro_glitch_sound',p,{time:t});
     }
     if(s.intro&&c.reveal&&!viewer.revealed){
-     if(!safeLanding(p.dimension,PAST_INTRO.spawn))throw Error('La llegada necesita suelo seco.');
-     p.teleport(PAST_INTRO.spawn,{rotation:PAST_INTRO.rotation});p.setGameMode(GameMode.Adventure);p.clearVelocity();
-     const saved=read(p,PAST.filmKey);saved.mode=GameMode.Adventure;saved.location={...PAST_INTRO.spawn};saved.rotation={...PAST_INTRO.rotation};p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));
-     dryGround.set(p.id,{...PAST_INTRO.spawn});p.setDynamicProperty(dryKey,JSON.stringify(PAST_INTRO.spawn));lastSafe.set(p.id,{...PAST_INTRO.spawn});viewer.revealed=true;
+     const at=caveLanding(p.dimension);
+     if(!at)throw Error('La llegada necesita suelo seco.');
+     p.teleport(at,{rotation:PAST_INTRO.rotation});p.setGameMode(GameMode.Adventure);p.clearVelocity();
+     const saved=read(p,PAST.filmKey);saved.mode=GameMode.Adventure;saved.location={...at};saved.rotation={...PAST_INTRO.rotation};p.setDynamicProperty(PAST.filmKey,JSON.stringify(saved));
+     rememberCave(p,at);viewer.revealed=true;
      // This shot already matches the real eyes. End positional packets
      // here, before unlocking movement, even on a frame with a slow network.
      try{p.camera.setCamera('minecraft:first_person')}catch{releaseLens(p)}
      p.playSound('ambient.weather.thunder',{volume:1,pitch:1});
      p.playSound('warland.past.cave_rumble',{volume:1,pitch:1});
-     audit('intro_reveal',p,{at:PAST_INTRO.spawn,time:t});
+     audit('intro_reveal',p,{at,time:t});
     }
     if(flash){fog(p,c.memory,true);wind.update(p,stormActive(p,s))}
     if(viewer.revealed)continue;
@@ -562,23 +805,28 @@ system.runInterval(()=>{
    if(s&&!waitingInPast(p)&&!busy.has(p.id)&&!heart(p)&&alive(p)){if(validReturn(s))p.setGameMode(s.mode);p.setDynamicProperty(PAST.returnKey,undefined)}
    continue;
   }
+  if(originJobs.has(p.id)||busy.has(p.id))continue;
   refreshLightHint(p);
   if(!p.hasTag(PAST.filmTag)&&!pastArrivalActive(p)&&!heart(p)){
    if(p.getDynamicProperty(PAST.filmKey))restoreFilm(p);
    if(!pastOperator(p)&&p.getGameMode()!==GameMode.Adventure)p.setGameMode(GameMode.Adventure);
    if(away(p))continue;
-   if(!creativeEditor(p)&&!inPastBounds(p.location))p.teleport(lastSafe.get(p.id)??offsetPoint(normalPast(p)?PAST.entrance:PAST.spawn,normalPast(p)));
+   if(!creativeEditor(p)&&!inPastBounds(p.location)){
+    const at=escapeLanding(p);
+    if(at){originAttempts.delete(p.id);p.teleport(at);p.clearVelocity()}
+    else autoOriginRescue(p);
+   }
    else if(!creativeEditor(p)&&p.id===probePlayer&&!busy.has(p.id)){
     const at=p.location,prev=travel.get(p.id),moved=!prev||Math.hypot(at.x-prev.x,at.z-prev.z)>1.5||Math.abs(at.y-prev.y)>.8;
     if(moved||!prev.checked){
      const check=escapeProbe(p.dimension,at,160);
      if(check.known&&!check.trapped)lastSafe.set(p.id,{...at});
-     const recovered=check.trapped&&!moved&&prev.since+40<=system.currentTick&&unstuckPast(p,true);
+     const recovered=check.trapped&&!moved&&prev.since+40<=system.currentTick&&unstuckPast(p,true)===true;
      if(!recovered)travel.set(p.id,{...at,since:moved?system.currentTick:prev.since,checked:check.known&&!check.trapped});
     }
    }
   }
-  if(!pastArrivalActive(p))guide.emit(p);
+  if(!pastArrivalActive(p)&&!storyPaused(p))guide.emit(p);
  }catch(e){audit('visitor_error',p,{error:String(e)})}
 
 },20);
@@ -612,14 +860,14 @@ system.runInterval(()=>{
  if(!loaded)return;
  for(const p of world.getAllPlayers())try{
   const route=passageTick(p,canCross);
-  const exploring=!route&&inPast(p)&&!normalPast(p)&&!p.hasTag(PAST.filmTag)&&alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id);
+  const exploring=!route&&inPast(p)&&!storyPaused(p)&&!normalPast(p)&&!p.hasTag(PAST.filmTag)&&alive(p)&&!heart(p)&&!pastArrivalActive(p)&&!busy.has(p.id);
   try{walkingPace(p,exploring&&!creativeEditor(p))}catch(e){audit('pace_error',p,{error:String(e)})}
   if(guide.ready(p,system.currentTick,exploring))
    exitPast(p,true).catch(e=>audit('guide_return_error',p,{error:String(e)}));
  }catch(e){audit('guide_return_error',p,{error:String(e)})}
 },1);
 system.runInterval(()=>{
- if(loaded)guide.updateLighting(world.getAllPlayers(),approaches.size>0||[...reels].some(r=>r.bridge&&r.actor?.isValid));
+ if(loaded)guide.updateLighting(world.getAllPlayers().filter(p=>!storyPaused(p)),approaches.size>0||[...reels].some(r=>r.bridge&&r.actor?.isValid));
 },5);
 const shoreNotices=new Map();
 world.afterEvents.playerLeave.subscribe(({playerId})=>shoreNotices.delete(playerId));
@@ -631,9 +879,9 @@ system.runInterval(()=>{
   if(!inPast(p)||!alive(p)||heart(p)||p.hasTag(PAST.filmTag)||pastArrivalActive(p)||busy.has(p.id)||creativeEditor(p)||away(p))continue;
   const at=p.location,probe=shoreProbe(p.dimension,at);
   if(probe.water){
-   const saved=dryGround.get(p.id)??read(p,dryKey),fallback=offsetPoint(normalPast(p)?PAST.entrance:PAST.spawn,normalPast(p));
-   const target=saved&&inPastBounds(saved)&&Math.abs(saved.x-at.x)<128&&safeLanding(p.dimension,saved)?saved:fallback;
-   if(safeLanding(p.dimension,target)){
+   const saved=dryGround.get(p.id)??read(p,dryKey);
+   const target=saved&&inPastBounds(saved)&&Math.abs(saved.x-at.x)<128&&safeLanding(p.dimension,saved)?saved:escapeLanding(p);
+   if(target){
     p.teleport(target);p.clearVelocity();lastSafe.set(p.id,{...target});travel.delete(p.id);
     if(system.currentTick>=(shoreNotices.get(p.id)??0)){
      p.sendMessage('§6§l[!]§r §fNo toques el agua.');
@@ -665,16 +913,29 @@ system.runInterval(()=>{
 },5);
 export function unstuckPast(p,automatic=false){
  if(!inPast(p)||pastArrivalActive(p)||p.hasTag(PAST.filmTag)||busy.has(p.id)||heart(p)||!alive(p))return false;
- const previous=lastSafe.get(p.id),fallback=offsetPoint(PAST.entrance,normalPast(p)),target=automatic&&previous&&safeLanding(p.dimension,previous)?previous:fallback;
- // Manual recovery always reaches the entrance: a large sealed room may exceed
- // the bounded local search, so its last walking point is not a reliable exit.
- p.teleport(target);travel.delete(p.id);lastSafe.set(p.id,{...target});notice(p,automatic?'Has vuelto al último paso seguro.':'Has vuelto a la entrada del recuerdo.');audit('unstuck',p,{automatic,target});return true;
+ const target=escapeLanding(p,!automatic);
+ if(!target){
+  if(automatic){autoOriginRescue(p);return false}
+  return recoverFirstOrigin(p).then(done=>{
+   if(!done&&!automatic&&p.isValid)notice(p,'No hay un paso seco. Usa /warland:pasado para volver al origen.');
+   return done;
+  });
+ }
+ p.teleport(target);travel.delete(p.id);lastSafe.set(p.id,{...target});notice(p,automatic?'Has vuelto al último paso seguro.':'Has vuelto a un punto seguro del recuerdo.');audit('unstuck',p,{automatic,target});return true;
 }
 async function menu(p){
- const f=new ActionFormData().title('El Pasado').body('Un lugar que permanece en la memoria.');
+ const f=new ActionFormData().title('WL > El Pasado').body('Viajes y recuerdos');
  const actions=[];
+ const stage=p.getDynamicProperty(firstKey),paused=storyPaused(p);
+ if((stage==='film'&&storyEnabled()||paused)&&!filmMember(p)&&!p.hasTag(PAST.filmTag)){
+  f.button(stage==='guide'?'Continuar el recorrido':'Continuar la introducción','textures/ui/bitacora/guide');
+  actions.push(()=>{
+   if(!p.isValid||busy.has(p.id)||stage!==p.getDynamicProperty(firstKey)||paused!==storyPaused(p))return;
+   resumeFirstMovie?.(p,'continue');
+  });
+ }
  if(pastOperator(p)){f.button('Repetir introducción y recorrido','textures/ui/bitacora/guide');actions.push(()=>startPastFilm(p))}
- f.button('Desde la cueva · repetir el puente','textures/ui/bitacora/sanctuary');actions.push(()=>enterPast(p,false));
+ if(!paused){f.button('Desde la cueva · repetir el puente','textures/ui/bitacora/sanctuary');actions.push(()=>enterPast(p,false))}
  if(pastOperator(p)){f.button('Solo cinemática del Titán','textures/ui/bitacora/mob_pasado');actions.push(()=>startPastFilm(p,false,true));f.button('Antes de la ceniza · vista previa','textures/ui/bitacora/plot');actions.push(()=>enterPast(p,true))}
  if(read(p,PAST.returnKey)){f.button('Volver','textures/ui/bitacora/back');actions.push(()=>exitPast(p))}
  if(inPast(p)){f.button('Recuperar cámara','textures/ui/bitacora/face');actions.push(()=>recoverPastCamera(p))}
@@ -705,7 +966,7 @@ system.runInterval(()=>{
 system.runInterval(()=>{
  if(!loaded)return;
  const players=world.getAllPlayers();
- const candidates=players.filter(p=>alive(p)&&needsBridge(p)&&!away(p)&&!heart(p)&&!pastArrivalActive(p)&&
+ const candidates=players.filter(p=>alive(p)&&!storyPaused(p)&&needsBridge(p)&&!away(p)&&!heart(p)&&!pastArrivalActive(p)&&
   !filmMember(p)&&!busy.has(p.id)&&!p.hasTag(PAST.filmTag)&&p.getDynamicProperty(firstKey)!=='film'&&
   Math.hypot(p.location.x-BRIDGE.at.x,p.location.z-BRIDGE.at.z)<112);
  const live=new Set(candidates.map(p=>p.id));

@@ -65,7 +65,7 @@ async function choose(p, slot) {
         const held = readRiftBook(bag?.getItem(slot));
         if (!bag || !held)
             return;
-        const form = new ActionFormData().title(enchantLabel(held.id, held.rank))
+        const form = new ActionFormData().title('WL / ' + enchantLabel(held.id, held.rank))
             .body('Toca la pieza para encantarla o el segundo libro para fusionarlo. Niveles disponibles: ' + p.level);
         const targets = choices.map(c => {
             const item = bag.getItem(c.targetSlot);

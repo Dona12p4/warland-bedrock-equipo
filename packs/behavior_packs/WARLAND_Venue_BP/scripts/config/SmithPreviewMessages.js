@@ -12,7 +12,7 @@ export const SMITH_PREVIEW_MSG = {
     blocked: '[Venue] El terreno cambió o contiene un inventario. Vuelve a previsualizar el claro.',
     recovery: '[Venue/herrero preview] Escena retirada tras recarga.',
     occupied: '[Venue] Hay un jugador en una posición que ocupará el campamento. Deja libre el claro y vuelve a colocarlo.',
-    contents: '[Venue] Retirada pendiente: hay objetos en un contenedor del campamento. Retíralos y pulsa Retirar campamento otra vez.',
+    contents: '[Venue] Retirada pendiente: hay objetos en un contenedor del campamento. Retíralos y el campamento se recogerá automáticamente.',
     pending: '[Venue] El campamento tiene una recuperación pendiente. Usa Retirar campamento para reintentar; no se fuerza el borrado.',
     journal: '[Venue] El registro del campamento necesita revisión. No se modifica el terreno.',
     busy: '[Venue] El campamento está cargando. Espera un momento y vuelve a intentarlo.',

@@ -171,7 +171,10 @@ system.runTimeout(()=>{
         shutil.copy2((PROBES / module),bp/'scripts/lobby-crystal-probe.js')
         with (bp/'scripts/main.js').open('a',encoding='utf-8') as f:f.write("\nimport './lobby-crystal-probe.js';\n")
     if menu_probe:
-        chosen=[name for name in ('pvp','market','fireworks','sports','venue','forge','powers','performance','notices','reset','mining','green','routes','guide','plots','replay','pastcleanup','arrivalcheck','duobridge','caves','arcade','landscapes','welcome','discoveries','atlasloc','biomevisit','darkatlas') if os.getenv('WARLAND_'+name.upper()+'_PROBE')=='1']
+        chosen=[name for name in ('hudforms','pvp','market','fireworks','sports','venue','forge','powers','performance','notices','reset','mining','green','routes','guide','plots','replay','pastcleanup','arrivalcheck','duobridge','caves','fauna','aullador','devour','heartfilm','impostor','eggs','calibrate','grutaforge','insureforge','cashrecovery','healthshop','guardianes','arcade','landscapes','welcome','discoveries','atlasloc','biomevisit','darkatlas','regions','endcity','cityguard') if os.getenv('WARLAND_'+name.upper()+'_PROBE')=='1']
+        if chosen==['cashrecovery']:
+            # Only the disposable lab exposes its live terminal for fault injection.
+            with (bp/'scripts/components/warland_bp/main.js').open('a',encoding='utf-8') as f:f.write('\nexport {cajeroBank as labATM};\n')
         if len(chosen)>1:raise ValueError('Run only one specialized menu probe at a time')
         module=(chosen[0] if chosen else 'menu')+'-native-probe.js'
         if chosen==['powers']:

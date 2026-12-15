@@ -24,12 +24,13 @@ export function broadcastCall(e,clip){
  }catch{}return count;
 }
 export function scheduleCall(e,eventId){
- if(e.typeId!==TYPE||!['warland:scan','warland:alarm'].includes(eventId))return false;
- const alarm=eventId==='warland:alarm',token=++serial;pending.set(e.id,token);
+ // Data-driven callbacks can arrive one tick after despawn.
+ if(!e?.isValid||e.typeId!==TYPE||!['warland:scan','warland:alarm'].includes(eventId))return false;
+ const alarm=eventId==='warland:alarm',id=e.id,token=++serial;pending.set(id,token);
  if(alarm)waves.set(e.id,{e,next:system.currentTick+23,end:system.currentTick+135,left:16});else waves.delete(e.id);
  const clip=alarm?'alarm':'echo_0'+Math.min(3,Math.max(1,Number(e.getProperty('warland:echo'))||1));
  system.runTimeout(()=>{try{
-  if(pending.get(e.id)!==token)return;pending.delete(e.id);
+  if(pending.get(id)!==token)return;pending.delete(id);
   if(e.isValid&&e.getProperty('warland:phase')===(alarm?2:1)&&(e.getComponent('minecraft:health')?.currentValue??0)>0)broadcastCall(e,clip);
  }catch{}},alarm?21:3);
  return true;

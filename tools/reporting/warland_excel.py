@@ -102,7 +102,16 @@ def emit(data,props,stamp):
         account['teamId']=next((t['id'] for t in teams if key in t['members']),None)
         if key in players:players[key]['coins']=account['balance']
     season=props.get('warland:beta_season' if props.get('warland:beta') else 'warland3:season','{}')
-    economy=dict(schema=1,at=stamp,season=json.loads(season),prices=dict(insurance=40,heart=100),
+    # Older worlds have no rate snapshot. Never infer a historical rate
+    # from totals, free beta purchases, or the reader's installation.
+    rates={}
+    try:
+        raw=json.loads(props.get('warland3:shop_prices_v1','{}'))
+        if isinstance(raw,dict):
+            rates={k:raw[k] for k in ('insurance','heart','halfHeart') if type(raw.get(k)) is int and raw[k]>=0}
+    except (TypeError,ValueError):
+        pass
+    economy=dict(schema=1,at=stamp,season=json.loads(season),prices=rates,
                  accounts=accounts,transactions=by_id('warland3:transaction_'))
     audit=data/'audit.jsonl'
     history={}

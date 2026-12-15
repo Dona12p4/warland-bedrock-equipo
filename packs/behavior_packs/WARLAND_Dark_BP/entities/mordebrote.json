@@ -3,7 +3,7 @@
   "minecraft:entity": {
     "description": {
       "identifier": "warland:mordebrote",
-      "is_spawnable": false,
+      "is_spawnable": true,
       "is_summonable": true,
       "properties": {
         "warland:maniobra": {
@@ -12,7 +12,7 @@
             0,
             3
           ],
-          "default": 0,
+          "default": 3,
           "client_sync": true
         }
       }

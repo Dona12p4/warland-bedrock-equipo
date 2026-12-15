@@ -43,7 +43,7 @@ export async function confirmPlacement(p, title, center, edge, exit) {
                     p.spawnParticle('warland_venue:preview_exit', { ...exit, y: exit.y + .25 + i * .45 });
             await new Promise(done => system.runTimeout(done, 16));
         }
-        const answer = await showForm(p, new ActionFormData().title(title).body(details + ' Se volverá a comprobar esta parcela antes de construir.').button('Confirmar aquí').button('Cancelar'));
+        const answer = await showForm(p, new ActionFormData().title('WL / ' + title).body(details + ' Se volverá a comprobar esta parcela antes de construir.').button('Confirmar aquí').button('Cancelar'));
         if (answer?.canceled || answer?.selection !== 0)
             return false;
         checkPreviewPlayer(p, center);

@@ -11,7 +11,7 @@ function setup(){
  const afterEvents={playerSwingStart:event(),playerLeave:event()},beforeEvents={entityHurt:event()};
  const queued=[],system={currentTick:0,run:f=>queued.push(f)};
  const messages=[],hp={currentValue:40,setCurrentValue(h){this.currentValue=h}};
- const target={id:'one',typeId:'minecraft:player',location:{x:0},onScreenDisplay:{setActionBar(s){messages.push(s)}}};
+ const target={id:'one',getBlockFromViewDirection:()=>undefined,typeId:'minecraft:player',location:{x:0},onScreenDisplay:{setActionBar(s){messages.push(s)}}};
  const mob={typeId:'warland:pescador',id:'m',location:{x:0},isValid:true,getComponent:()=>hp};
  const s={target,mob,mode:'grip',hits:0};
  const source={Attack:'hit',None:'air',Mine:'mine',UseItem:'use'};
@@ -45,11 +45,15 @@ test('Pescador solo registra ayuda cercana y directa, suelta al desconectarse y 
  a.hp.currentValue=1;a.hit(friend);a.step();assert.equal(a.s.hits,1);assert.equal(a.hp.currentValue,1);
  a.leave();assert.equal(a.s.mode,'retreat');assert.equal(a.links.size,0);
 });
-test('Mordebrote disimula únicamente ojos y colmillos, dejando corola, pétalos y polen',()=>{
+test('Mordebrote oculta las patas, ojos y colmillos, dejando corola, pétalos y polen',()=>{
  const clips=JSON.parse(load('resource_packs/WARLAND_Dark_RP/animations/mordebrote.animation.json')).animations;
  const b=clips['animation.warland.mordebrote.brote'].bones;
  const tiny=Object.keys(b).filter(k=>b[k].scale?.every?.(a=>a<.01));
- assert.deepEqual(tiny.sort(),['colmillos_altos','colmillos_bajos','ojos']);
+ assert.deepEqual(tiny.filter(n=>!n.startsWith('raicilla_')).sort(),['colmillos_altos','colmillos_bajos','ojos']);
+ assert.equal(tiny.filter(n=>n.startsWith('raicilla_')).length,8);
+ assert.ok(b.ancla.scale[1]<.5&&b.ancla.position[1]<0);
+ const rc=JSON.parse(load('resource_packs/WARLAND_Dark_RP/render_controllers/mordebrote.json')).render_controllers['controller.render.warland.mordebrote'];
+ assert.deepEqual(rc.part_visibility.map(a=>Object.keys(a)[0]),['ojos','colmillos_*','raicilla_*']);
  assert.equal(Object.keys(b).filter(k=>k.startsWith('petalo_')).length,6);
  assert.deepEqual(b.polen.scale,[1,1,1]);
  assert(b.corola&&b.labio);

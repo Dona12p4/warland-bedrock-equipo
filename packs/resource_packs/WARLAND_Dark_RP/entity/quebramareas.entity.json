@@ -1,0 +1,81 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:quebramareas",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guardianes/quebramareas"
+      },
+      "geometry": {
+        "default": "geometry.warland_guardian.quebramareas"
+      },
+      "render_controllers": [
+        "controller.render.warland_guardian"
+      ],
+      "animations": {
+        "sueno": "animation.warland_guardian.quebramareas.sueno",
+        "emerger": "animation.warland_guardian.quebramareas.emerger",
+        "alerta": "animation.warland_guardian.quebramareas.alerta",
+        "vuelo": "animation.warland_guardian.quebramareas.vuelo",
+        "descarga": "animation.warland_guardian.quebramareas.descarga",
+        "rasante": "animation.warland_guardian.quebramareas.rasante",
+        "cruce": "animation.warland_guardian.quebramareas.cruce",
+        "agotamiento": "animation.warland_guardian.quebramareas.agotamiento",
+        "inmersion": "animation.warland_guardian.quebramareas.inmersion"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "sueno": "q.property('warland:gesto') == 0"
+          },
+          {
+            "emerger": "q.property('warland:gesto') == 1"
+          },
+          {
+            "alerta": "q.property('warland:gesto') == 7"
+          },
+          {
+            "vuelo": "q.property('warland:gesto') == 2"
+          },
+          {
+            "descarga": "q.property('warland:gesto') == 3"
+          },
+          {
+            "rasante": "q.property('warland:gesto') == 4"
+          },
+          {
+            "cruce": "q.property('warland:gesto') == 8"
+          },
+          {
+            "agotamiento": "q.property('warland:gesto') == 5"
+          },
+          {
+            "inmersion": "q.property('warland:gesto') == 6"
+          }
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0",
+        "initialize": [
+          "v.wl_guard_gesto = -1; v.wl_guard_t = 0;"
+        ],
+        "pre_animation": [
+          "v.wl_guard_t = v.wl_guard_gesto == q.property('warland:gesto') ? v.wl_guard_t + q.delta_time : 0; v.wl_guard_gesto = q.property('warland:gesto');"
+        ]
+      },
+      "sound_effects": {
+        "emerger": "warland.guardian.quebramareas.emerger",
+        "vuelo": "warland.guardian.quebramareas.vuelo",
+        "descarga": "warland.guardian.quebramareas.descarga",
+        "rasante": "warland.guardian.quebramareas.rasante",
+        "agotamiento": "warland.guardian.quebramareas.agotamiento",
+        "inmersion": "warland.guardian.quebramareas.inmersion"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_quebramareas",
+        "texture_index": 0
+      }
+    }
+  }
+}

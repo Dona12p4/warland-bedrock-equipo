@@ -1,0 +1,134 @@
+{
+  "dawn": {
+    "w": 248,
+    "h": 248,
+    "n": 50,
+    "fps": 12,
+    "start": 0,
+    "cols": 8,
+    "loop": null,
+    "rest": 49,
+    "hold": 0
+  },
+  "word": {
+    "w": 400,
+    "h": 108,
+    "n": 2,
+    "fps": 1,
+    "start": 0.48,
+    "cols": 2,
+    "loop": null,
+    "rest": 0,
+    "hold": 0
+  },
+  "nova": {
+    "w": 228,
+    "h": 122,
+    "n": 36,
+    "fps": 16,
+    "start": 0.37,
+    "cols": 8,
+    "loop": null,
+    "rest": 35,
+    "hold": 0
+  },
+  "rise": {
+    "w": 147,
+    "h": 78,
+    "n": 36,
+    "fps": 16,
+    "start": 3.76,
+    "cols": 13,
+    "loop": null,
+    "rest": 35,
+    "hold": 0
+  },
+  "wave": {
+    "w": 228,
+    "h": 122,
+    "n": 36,
+    "fps": 16,
+    "start": 7.52,
+    "cols": 8,
+    "loop": null,
+    "rest": 35,
+    "hold": 0
+  },
+  "ember": {
+    "w": 132,
+    "h": 72,
+    "n": 36,
+    "fps": 16,
+    "start": 10.47,
+    "cols": 15,
+    "loop": null,
+    "rest": 35,
+    "hold": 0
+  },
+  "video": {
+    "w": 120,
+    "h": 120,
+    "n": 34,
+    "fps": 8,
+    "start": 3.43,
+    "cols": 17,
+    "loop": 0,
+    "rest": 8,
+    "hold": 0
+  },
+  "audio": {
+    "w": 176,
+    "h": 120,
+    "n": 22,
+    "fps": 10,
+    "start": 7.12,
+    "cols": 11,
+    "loop": 0,
+    "rest": 5,
+    "hold": 0
+  },
+  "warning": {
+    "w": 120,
+    "h": 120,
+    "n": 34,
+    "fps": 8,
+    "start": 10.12,
+    "cols": 17,
+    "loop": 0,
+    "rest": 8,
+    "hold": 0
+  },
+  "levels": {
+    "w": 24,
+    "h": 30,
+    "n": 1800,
+    "fps": 30,
+    "start": 0,
+    "cols": 85,
+    "loop": 0,
+    "rest": 480,
+    "hold": 0
+  },
+  "keys": {
+    "w": 366,
+    "h": 62,
+    "n": 48,
+    "fps": 30,
+    "start": 13.133333333333333,
+    "cols": 5,
+    "loop": null,
+    "rest": 47,
+    "hold": 0
+  },
+  "gleam": {
+    "w": 174,
+    "h": 38,
+    "n": 43,
+    "fps": 30,
+    "start": 13.26,
+    "cols": 11,
+    "loop": 0,
+    "rest": 42,
+    "hold": 133
+  }
+}

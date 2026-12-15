@@ -5,7 +5,7 @@ import * as policy from '../packs/behavior_packs/WARLAND_Lobby_BP/scripts/arriva
 import * as audio from '../packs/behavior_packs/WARLAND_Lobby_BP/scripts/arrival-audio-policy.js';
 import {lobbyConfig as cfg} from '../packs/behavior_packs/WARLAND_Lobby_BP/scripts/lobby-config.js';
 const source=fs.readFileSync(new URL('../packs/behavior_packs/WARLAND_Lobby_BP/scripts/arrival-runtime.js',import.meta.url),'utf8').replace(/^import .*;\r?\n/gm,'').replace(/\bexport /g,'');
-for(const parity of [0,1])for(const variant of ['reverse','drama']){
+for(const reason of ['past','preview','respawn'])for(const parity of [0,1])for(const variant of ['reverse','drama']){
  const loops=[],camera=[],effects=[],sounds=[],titles=[],props=new Map(),tags=new Set(),permissions=new Map();
  const system={currentTick:parity,runInterval(fn){loops.push(fn)},runTimeout(){}};
  const p={id:'test',name:'Visitor',isValid:true,location:{...cfg.spawn},dimension:{id:'minecraft:overworld'},
@@ -23,7 +23,7 @@ for(const parity of [0,1])for(const variant of ['reverse','drama']){
   GameMode:{Spectator:'spectator'},InputPermissionCategory:{Camera:'camera',Movement:'movement'},EasingType:{Linear:'linear'},
   MolangVariableMap:class{setFloat(){}},console:{warn(){}}});
  vm.runInContext(source,c);const start=vm.runInContext('startArrival',c),debug=vm.runInContext('arrivalDebug',c);
- assert(start(p,'preview',variant));const begin=parity+audio.ARRIVAL_AUDIO[variant].intro;
+ assert(start(p,reason,variant));const begin=parity+audio.ARRIVAL_AUDIO[variant].intro;
  assert.deepEqual(skies,[['Clear',6000]]);
  for(let tick=parity+1;tick<=begin+64;tick++){system.currentTick=tick;if(tick%2===0)loops.forEach(fn=>fn());}
  assert(debug().active[0].spiralBursts>=5,`${variant} parity ${parity}: sparks cannot depend on global tick alignment`);
@@ -36,7 +36,8 @@ for(const parity of [0,1])for(const variant of ['reverse','drama']){
  assert.equal(endings.length,1,`${variant}: final WARLAND must appear exactly once`);
  assert(endings[0].tick-begin>=policy.ARRIVAL_TITLE.tick&&endings[0].tick-begin<=policy.ARRIVAL_TITLE.tick+1);
  assert.equal(titles.at(-1).text,audio.ARRIVAL_OFF_PACKET);
- assert.equal(titles.filter(x=>x.text===audio.ARRIVAL_INTRO_PACKET).length,variant==='drama'?1:0);
+ assert.equal(titles.filter(x=>x.text===audio.ARRIVAL_INTRO_PACKET).length,variant==='drama'&&reason!=='respawn'?1:0);
+ assert.equal(titles.filter(x=>x.text===audio.ARRIVAL_DEATH_PACKET).length,variant==='drama'&&reason==='respawn'?1:0);
  const reprised=titles.filter(x=>[audio.ARRIVAL_INTRO_PACKET,policy.ARRIVAL_TITLE.packet].includes(x.text));
  for(const logo of reprised){
   const {fadeInDuration:a,stayDuration:b,fadeOutDuration:c}=logo.options;

@@ -8,7 +8,7 @@ import {oreTerrain,prepareCavern,caverns,ensureChunk,biomeAt,surfaceAt} from './
 import {localToWorld} from './components/warland_dark_bp/umbral-caverns.js';
 import {pieces,infuse} from './components/warland_bp/root-forge.js';
 import {ORES} from './components/warland_bp/forge-veins.js';
-import {metals,guideMetals} from './components/warland_bp/forge-metals.js';
+import {metals,armourMetals,guideMetals} from './components/warland_bp/forge-metals.js';
 import {available} from './components/warland_bp/bitacora-guide.js';
 import {currentDay,manualDay,timelineStatus,requestTimelineAdvance} from './components/warland_lobby_bp/lobby-timeline-runtime.js';
 import {crystalReady} from './components/warland_lobby_bp/lobby-crystal.js';
@@ -41,7 +41,7 @@ system.runTimeout(async()=>{
  }
  try{
   await pin(d,625,625,'wl_forja');
-  check('six cards on day 8',guideMetals.length===6&&guideMetals.every(([id])=>available(8).some(a=>a[0]===id)&&!available(7).some(a=>a[0]===id)));
+  check('forge cards on day 8',guideMetals.length>30&&guideMetals.every(([id])=>available(8).some(a=>a[0]===id)&&!available(7).some(a=>a[0]===id)));
   const old=ledger({getDynamicProperty:k=>world.getDynamicProperty(k.replace('warland:raiz','warland:forja')),setDynamicProperty:(k,v)=>world.setDynamicProperty(k.replace('warland:raiz','warland:forja'),v)});
   const legacy={x:10005,y:-40,z:10006};
   old.close(625,625);
@@ -136,7 +136,7 @@ system.runTimeout(async()=>{
   await wait(24);
   const e=player.getComponent('minecraft:equippable'),bag=player.getComponent('minecraft:inventory').container;
   const sel=player.selectedSlotIndex;
-  for(const m of [...metals,{id:'raiz',head:'capucha',material:'ambar_ancestral'}]){
+  for(const m of [...armourMetals,{id:'raiz',head:'capucha',material:'ambar_ancestral'}]){
    const mat='warland:'+m.material;
    bag.setItem(sel,new ItemStack(mat,6));
    for(const part of pieces){

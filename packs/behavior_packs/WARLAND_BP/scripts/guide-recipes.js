@@ -13,6 +13,27 @@ export const guideRecipes={
   "minecraft:sculk_shrieker",
   "minecraft:redstone"
  ],
+ "warland:aleacion_brasa": [
+  "warland:bloque_brasa_refinado",
+  "warland:corazon_fragua"
+ ],
+ "warland:aleacion_corona": [
+  "warland:bloque_nacar_refinado",
+  "warland:ala_nacar"
+ ],
+ "warland:aleacion_eco": [
+  "warland:bloque_fulgor_refinado",
+  "warland:espina_marea"
+ ],
+ "warland:bloque_brasa_refinado": [
+  "warland:lingote_brasa"
+ ],
+ "warland:bloque_fulgor_refinado": [
+  "warland:lingote_fulgor"
+ ],
+ "warland:bloque_nacar_refinado": [
+  "warland:lingote_nacar"
+ ],
  "warland:brujula_umbral_prueba": [
   "minecraft:amethyst_shard",
   "minecraft:ender_pearl",
@@ -36,6 +57,12 @@ export const guideRecipes={
  ],
  "warland:lingote_brasa": [
   "warland:brasa_en_bruto"
+ ],
+ "warland:lingote_fulgor": [
+  "warland:fulgor_crudo"
+ ],
+ "warland:lingote_nacar": [
+  "warland:nacar_cuarzo"
  ],
  "warland:peto_del_osario": [
   "minecraft:phantom_membrane",
@@ -61,6 +88,10 @@ export const guideRecipes={
  "warland:prisma_eco": [
   "warland:geoda_eco",
   "minecraft:amethyst_shard"
+ ],
+ "warland:remache_asta": [
+  "warland:resina_lucida",
+  "warland:asta_dorada"
  ],
  "warland:sello_corona": [
   "warland:opalo_corona",
@@ -155,6 +186,93 @@ export const guidePatterns={
    "minecraft:iron_ingot"
   ]
  ],
+ "warland:aleacion_brasa": [
+  "grid",
+  [
+   "warland:bloque_brasa_refinado",
+   "warland:bloque_brasa_refinado",
+   "warland:bloque_brasa_refinado",
+   "warland:bloque_brasa_refinado",
+   "warland:corazon_fragua",
+   "warland:bloque_brasa_refinado",
+   "warland:bloque_brasa_refinado",
+   "warland:bloque_brasa_refinado",
+   "warland:bloque_brasa_refinado"
+  ],
+  6
+ ],
+ "warland:aleacion_corona": [
+  "grid",
+  [
+   "warland:bloque_nacar_refinado",
+   "warland:bloque_nacar_refinado",
+   "warland:bloque_nacar_refinado",
+   "warland:bloque_nacar_refinado",
+   "warland:ala_nacar",
+   "warland:bloque_nacar_refinado",
+   "warland:bloque_nacar_refinado",
+   "warland:bloque_nacar_refinado",
+   "warland:bloque_nacar_refinado"
+  ],
+  6
+ ],
+ "warland:aleacion_eco": [
+  "grid",
+  [
+   "warland:bloque_fulgor_refinado",
+   "warland:bloque_fulgor_refinado",
+   "warland:bloque_fulgor_refinado",
+   "warland:bloque_fulgor_refinado",
+   "warland:espina_marea",
+   "warland:bloque_fulgor_refinado",
+   "warland:bloque_fulgor_refinado",
+   "warland:bloque_fulgor_refinado",
+   "warland:bloque_fulgor_refinado"
+  ],
+  6
+ ],
+ "warland:bloque_brasa_refinado": [
+  "grid",
+  [
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa",
+   "warland:lingote_brasa"
+  ]
+ ],
+ "warland:bloque_fulgor_refinado": [
+  "grid",
+  [
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor",
+   "warland:lingote_fulgor"
+  ]
+ ],
+ "warland:bloque_nacar_refinado": [
+  "grid",
+  [
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar",
+   "warland:lingote_nacar"
+  ]
+ ],
  "warland:brujula_umbral_prueba": [
   "grid",
   [
@@ -215,6 +333,18 @@ export const guidePatterns={
   "both",
   [
    "warland:brasa_en_bruto"
+  ]
+ ],
+ "warland:lingote_fulgor": [
+  "both",
+  [
+   "warland:fulgor_crudo"
+  ]
+ ],
+ "warland:lingote_nacar": [
+  "both",
+  [
+   "warland:nacar_cuarzo"
   ]
  ],
  "warland:peto_del_osario": [
@@ -293,6 +423,21 @@ export const guidePatterns={
    "warland:geoda_eco",
    "minecraft:amethyst_shard"
   ]
+ ],
+ "warland:remache_asta": [
+  "grid",
+  [
+   null,
+   "warland:resina_lucida",
+   null,
+   "warland:resina_lucida",
+   "warland:asta_dorada",
+   "warland:resina_lucida",
+   null,
+   "warland:resina_lucida",
+   null
+  ],
+  3
  ],
  "warland:sello_corona": [
   "grid",

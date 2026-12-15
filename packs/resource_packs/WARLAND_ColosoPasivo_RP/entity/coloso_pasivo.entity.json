@@ -31,8 +31,8 @@
         "controller.render.warland.coloso_passive"
       ],
       "spawn_egg": {
-        "base_color": "#272825",
-        "overlay_color": "#b8c8c9"
+        "texture": "wl_egg_coloso_pasivo",
+        "texture_index": 0
       }
     }
   }

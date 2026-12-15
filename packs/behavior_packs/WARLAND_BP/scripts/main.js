@@ -75,9 +75,18 @@ export function syncJourneyJournal(p){
 function recordFor(p) {
     let id = p.getDynamicProperty("warland:player_id");
     if (!id) {
-        id = String(++nextId);
+        // Do not rely on the counter alone after restoring an older world.
+        const present=new Set(world.getAllPlayers().map(player=>player.getDynamicProperty("warland:player_id")));
+        do {
+            if (!Number.isSafeInteger(nextId) || nextId<0 || nextId>=Number.MAX_SAFE_INTEGER)
+                throw Error('Revisa el contador de jugadores.');
+            id = String(++nextId);
+        } while(records.has(id) || present.has(id) || world.getDynamicProperty("warland3:account_"+id)!==undefined);
         world.setDynamicProperty("warland:next_id", nextId);
         p.setDynamicProperty("warland:player_id", id);
+    } else if (/^[1-9][0-9]*$/.test(id) && Number.isSafeInteger(+id) && +id>nextId) {
+        nextId=+id;
+        world.setDynamicProperty("warland:next_id",nextId);
     }
     let record = records.get(id);
     if (!record) {
@@ -151,6 +160,8 @@ world.afterEvents.worldLoad.subscribe(() => {
             }
         }
         nextId = Number(world.getDynamicProperty("warland:next_id") ?? 0);
+        for (const id of records.keys())
+            if (/^[1-9][0-9]*$/.test(id) && Number.isSafeInteger(+id)) nextId=Math.max(nextId,+id);
         activatedAt = Number(world.getDynamicProperty("warland:activated_at") ?? Date.now());
         world.setDynamicProperty("warland:activated_at", activatedAt);
         rules();

@@ -16,9 +16,9 @@ assert(!buttons(page('main')).includes('Todas'));
 assert.equal(page('main').rows[2].page,'library/open');
 assert.equal(page('guide').title,'Guía');
 assert.equal(page('library/open').rows.at(-1).page,'profile');
-assert.deepEqual(buttons(page('library/open/0')),['Warcoins','Parcelas','Equipos','Tienda','Volver']);
+assert.deepEqual(buttons(page('library/open/0')),['Warcoins','Parcelas','Equipos','Tienda','Cajero','La Cuna','Primer Mandato','Seguro','Misiones diarias','Delimitador','Volver']);
 const pageIds=id=>Array.from(page('library/open/0/'+id).rows,x=>x.id);
-assert(pageIds('warcoins').includes('warland:cajero')&&!pageIds('warcoins').includes('guide:insurance'));
+assert(pageIds('warcoins').includes('warland:cajero')&&pageIds('warcoins').includes('guide:insurance'));
 assert(pageIds('market').includes('guide:insurance')&&!pageIds('market').includes('warland:cajero'));
 assert(!buttons(page('profile')).includes('Administración'));
 assert(buttons(page('main',true)).includes('Administración'));
@@ -46,7 +46,7 @@ assert(!buttons(page('library/preview')).includes('Vista de administrador'));
 assert(!buttons(page('library/preview/1')).includes('Impostor'));
 assert(buttons(page('library/preview/1',true)).includes('Impostor'));
 const creatureIcons=page('library/preview/1',true).rows.slice(0,-1).map(r=>r.icon);
-assert.equal(creatureIcons.length,32);
+assert.equal(creatureIcons.length,35);
 for(const r of page('library/preview/1',true).rows.slice(0,-1)){
  const art=page(r.page,true).rows[0].icon;
  assert.equal(art,r.icon.replace('/mob_','/motion_'));
@@ -71,7 +71,9 @@ for(const group of [1,2,3]){
   assert(card.recipe && card.body==='grid');
   assert.deepEqual(buttons(card).slice(3,8),['Tinte rojo','Tinte verde','Tinte azul','Papel','Pólvora']);
  }
- const sealed=rows.filter(row=>!confetti.includes(row));
+ const start=new Set(['library/open/2/hog:confetti_gun','library/open/2/warland:alarma','library/open/2/plush','library/open/3/past']);
+ assert.equal(rows.filter(row=>start.has(row.page)).length,[0,0,3,1][group]);
+ const sealed=rows.filter(row=>!start.has(row.page));
  assert(sealed.length>0&&sealed.every(row=>row.text==='???'&&row.icon.includes('/locked_')));
  for(const row of sealed)assert(fs.existsSync('packs/resource_packs/WARLAND_Cajero_RP/'+row.icon+'.png'),row.icon);
 }
@@ -88,6 +90,40 @@ assert(page('library/preview/2/warland:peto_del_osario',true).recipe);
 assert(!page('library/preview/2/warland:peto_del_osario').recipe);
 assert.equal(context.available(7,{umbral:[2,1]}).length,4);
 assert.equal(context.available(8,{umbral:[2,1]}).length,5);
+{
+ const early=['past','warland:alarma','plush'];
+ const later=['umbral','warland:peto_del_osario','warland:espada_espectral_prueba','warland:vision_umbral','warland:brujula_umbral_prueba','warland:claridad_umbral_i','warland:claridad_umbral'];
+ const ids=(day,visits)=>new Set(context.available(day,undefined,new Set(visits)).map(r=>r[0]));
+ for(const id of early)assert.ok(ids(1).has(id),id);
+ for(const id of later){
+  assert(!ids(14,['atlas_bosque_amatista']).has(id),id);
+  assert(ids(15).has(id)&&ids(2,['atlas_pool']).has(id),id);
+ }
+ assert(!ids(30).has('atlas_pool')&&!ids(30).has('warland:astado'));
+ const past=page('library/open/3/past/info').body;
+ assert.match(past,/Resta los 2 WC/);
+ assert.match(past,/horario de Colombia/);
+ for(const key of ['claridad_umbral_i','claridad_umbral']){
+  const entry=page('library/preview/2/warland:'+key+'/info',true);
+  assert.match(entry.body,/ceguera y la oscuridad/);
+ }
+ const arcade=page('library/open/2/guide:arcade/info');
+ assert.equal(arcade.rows[0].icon,'textures/items/claw_machine');
+ assert(page('library/open/2/plush/build').rows.some(r=>r.page?.endsWith('/guide:arcade/info')));
+ for(const id of ['nacar_cuarzo','resina_lucida','fulgor_crudo']){
+  const cells=page('library/preview/2/warland:'+id+'/build',true).rows;
+  assert.equal(cells[2].icon,'textures/ui/bitacora/diagram/hand',id);
+ }
+ const rooms=()=>Array.from(page('library/open/3').rows,x=>x.page);
+ const old=p.getDynamicProperty;
+ p.getDynamicProperty=k=>k==='warland:biomas_1'?'atlas_garden':undefined;
+ assert(rooms().includes('library/open/3/guide:garden'));
+ assert(!rooms().includes('library/open/3/guide:hollow'));
+ assert.equal(page('library/open/3/umbral').title,'El Umbral');
+ p.getDynamicProperty=old;
+ assert(!rooms().includes('library/open/3/guide:garden'));
+ assert.equal(page('library/preview/3',true).rows.length,9);
+}
 for(let i=0;i<=6;i++){
  const data=page('library/preview/'+i,true);
  assert(!buttons(data).some(t=>t.includes('Viajar')));
@@ -104,9 +140,22 @@ for(let i=0;i<=6;i++){
  assert.deepEqual(selected,Array.from(buttons(data).slice(0,-1)));
 
 }
-assert.deepEqual(buttons(page('library/open')),['Fundamentos','Criaturas','Objetos','Mundos','Eventos','Forja astral','Deportes','Volver']);
+assert.deepEqual(buttons(page('library/open')),['Fundamentos','Criaturas','Biomas','Objetos','Mundos','Eventos','Forja astral','Deportes','Volver']);
 const unlocked=()=>buttons(page('library/open/1')).filter(t=>t!=='???'&&t!=='Volver');
 assert.deepEqual(unlocked(),[]);
+const sealedCreatures=page('library/open/1').rows.slice(0,-1);
+const recordsForSeal=[...context.guideIndex().byId.values()].filter(r=>r.chapter===1);
+assert.equal(sealedCreatures.length,35);
+const reasons={};
+for(const [i,row] of sealedCreatures.entries()){
+ const key=recordsForSeal[i].id,route=context.lockedRoute(1,key);
+ assert.ok(row.page.endsWith('/'+route),key);
+ const hint=page(row.page).body;
+ assert.ok(hint&&!hint.includes('avanzar la línea'),key);
+ reasons[route]=(reasons[route]||0)+1;
+}
+assert.deepEqual(reasons,{'locked-week':8,'locked-guardian':2,'locked-beast':5,'locked-rift':6,'locked-sighting':12,'locked-future':2});
+assert.ok(!context.guideIndex().read('warland:thermal_creeper_prototype').runs.some(([msg,id])=>msg==='calor'&&id==='warland:coraza_eco'));
 const props=new Map();
 p.getDynamicProperty=k=>props.get(k);
 context.world.getDynamicProperty=k=>props.get(k);
@@ -119,13 +168,50 @@ for(const phase of ['building','open','reward','closing']){
  assert.equal(unlocked().length,['open','reward'].includes(phase)?7:1);
 }
 props.clear();
+props.set('warland:wildlife_1','warland_venue:rift_stalker');
+assert.equal(unlocked().length,0,'Safari keeps the sighting, but the entry still follows the rift phase');
+props.clear();
 assert.equal(unlocked().length,0);
+for(const [id,title,offering,reward] of [
+ ['astado','El Astado','resina_lucida','corona_resina'],
+ ['quebramareas','Quebramareas','fulgor_crudo','perla_tormenta']
+]){
+ const boss='warland:'+id,prize='warland:'+reward;
+ const path='library/open/1/'+boss,drop='library/open/2/'+prize;
+ assert(!page(path).guide&&!page(drop).guide);
+ props.set('warland:wildlife_1',boss);
+ assert.deepEqual(unlocked(),[title]);
+ assert.equal(page(path).title,title);
+ assert(page(path).rows.some(r=>r.page===drop));
+ assert(page('library/open/2/section-umbral').rows.some(r=>r.page===drop));
+ assert(page(drop).rows.some(r=>r.page===path));
+ assert(page(drop).visual.cells.some(r=>r.slot==='origin'&&r.page===path+'/info'));
+ assert(page('library/preview/1/'+boss,true).rows.some(r=>r.id==='warland:'+offering));
+ assert.equal(page('library/open/2/section-umbral').rows.filter(r=>r.page===drop).length,1);
+ props.clear();
+}
+const eventHelp=['warland_meteor:core',...['chest','crystal','astral_siphon','kinetic_leap','counter_aegis','hook_reach','hook_reel','zephyr_current','zephyr_burst'].map(s=>'guide:'+s)];
+const eventIndex=()=>page('library/open/4').rows.slice(0,-1);
+assert.equal(eventIndex().length,19);
+assert.equal(new Set(eventIndex().map(r=>r.icon)).size,19);
+for(const key of eventHelp)assert(eventIndex().some(row=>row.page==='library/open/4/'+key),key);
+const booksCard=page('library/open/4/event_books');
+for(const key of eventHelp.slice(3)){
+ assert(booksCard.runs.some(([word,target])=>target===key),key+' inline');
+ const current=page('library/open/4/'+key);
+ assert(current.runs.some(([word,target])=>target==='event_books'),key+' back link');
+}
+assert.match(booksCard.body,/agáchate/i);
+assert.match(booksCard.body,/piedra/i);
+assert.doesNotMatch(booksCard.body,/yunque/i);
+assert.match(page('library/open/4/warland_meteor:astral_repair_core').body,/yunque/i);
+assert.match(page('library/open/4/guide:chest').body,/25 PV.*30 s/);
 const ids=new Set();
 const resourceRoot='packs/resource_packs/';
 const book=JSON.parse(fs.readFileSync(resourceRoot+'WARLAND_Cajero_RP/ui/warland_book.json','utf8'));
 const grids=book.diagram_entry.controls.filter(o=>/^g[0-8]$/.test(Object.keys(o)[0]));
 const texture=path=>fs.readdirSync(resourceRoot).some(pack=>fs.existsSync(resourceRoot+pack+'/'+path+'.png'));
-for(let i=0;i<7;i++){
+for(let i=0;i<8;i++){
  let sections=page('library/preview/'+i,true).rows.slice(0,-1);
  if(i===2){
   const all=sections.flatMap(r=>{
@@ -138,10 +224,10 @@ for(let i=0;i<7;i++){
    if(r.text==='Armaduras')assert.equal(group.rows.length,34);
    return group.rows.slice(0,-1);
   });
-  assert.equal(new Set(all.map(r=>r.page)).size,68);
+  assert.equal(new Set(all.map(r=>r.page)).size,84);
   sections=all.filter(r=>r.page.startsWith('library/preview/2/'));
  }
- if(i>3)assert.deepEqual(buttons(page('library/open/'+i)),[...sections.map(row=>row.text),'Volver']);
+ if(i===7){assert.equal(sections.length,18);assert.deepEqual(buttons(page('library/open/7')),[...Array(18).fill('???'),'Volver'])}else if(i>3)assert.deepEqual(buttons(page('library/open/'+i)),[...sections.map(row=>row.text),'Volver']);
  for(const row of sections){
   const id=row.page.split('/').at(-1),data=page(row.page,true);
   assert(!ids.has(id),id);ids.add(id);
@@ -151,9 +237,25 @@ for(let i=0;i<7;i++){
   if(data.recipe)assert(data.rows[1].slot==='out'&&data.rows[1].text===row.text);
  }
 }
-assert.equal(ids.size,vm.runInContext('entries.length',context));
+const forgeHelp=['warland_venue:molt_claw',...['colossus_fragment','centipede_fragment','zephyr_feather','raw_light_ingot','raw_dark_ingot','raw_resonant_geode_alloy','raw_tempered_chitin_alloy'].map(s=>'warland_meteor:'+s)];
+const support=[...forgeHelp,'warland:cajero'];
+for(const [i,count] of [[0,10],[5,40],[6,7]]){
+ const section=page('library/open/'+i).rows.slice(0,-1);
+ assert.equal(section.length,count);
+ assert.equal(new Set(section.map(row=>row.icon)).size,count);
+ if(i===5)for(const locale of ['es_ES','es_MX']){
+  const names=new Map(fs.readFileSync(resourceRoot+'WARLAND_Venue_RP/texts/'+locale+'.lang','utf8').split(/\r?\n/).map(line=>line.split('=')));
+  for(const {page:url,text} of section){
+   const id=url.split('/').at(-1);
+   if(id!=='guide:forge')assert.equal(text,names.get('item.'+id+'.name'),locale+' '+id);
+  }
+ }
+}
+const indexNotes=[...eventHelp,...support,...['lobby','missions','mandate','insurance','claim_tool','locker','forge','ash','garden','hollow','mist','roots','vault'].map(s=>'guide:'+s)];
+assert.deepEqual([...ids].filter(id=>id.startsWith('guide:')||id==='warland_meteor:core'||support.includes(id)).sort(),indexNotes.sort());
+assert.deepEqual(new Set([...ids].filter(id=>!indexNotes.includes(id))),new Set(vm.runInContext('entries.map(r=>r[0])',context)));
 assert.equal(grids.length,9);
-assert.equal(vm.runInContext('entries.filter(row=>row[4]).length',context),23);
+assert.equal(vm.runInContext('entries.filter(row=>row[4]).length',context),38);
 ctx.teams.push({name:'Test',members:['player'],owner:'player',claims:[],invites:{}});
 assert(!buttons(page('team-manage')).some(s=>/parcela|límites/i.test(s)));
 assert(!buttons(page('land')).some(s=>/equipo|invitar/i.test(s)));
@@ -207,11 +309,66 @@ assert.throws(()=>fields.releaseZone(group,'v',other[3],theirs,()=>writes++),/ca
 assert.equal(writes,1);
 const graph=context.guideIndex();
 const sample=page('library/open/5/warland_meteor:fragment');
-assert.deepEqual(buttons(sample).slice(0,4),['Volver','Núcleo del meteorito','Lingote de Luz','Lingote de Oscuridad']);
+assert.deepEqual(buttons(sample).slice(0,4),['Volver','Núcleo del meteorito','Lingote de Luz Refinado','Lingote de Oscuridad Refinado']);
 assert(context.paginate(sample).rows.some(r=>r.token?.endsWith('§l§rnúcleos del meteorito')&&r.page.endsWith('/warland_meteor:core')));
 const decode=(value,keys)=>[...keys].reduce((n,k,i)=>value.includes('§'+k)?n+(1<<i):n,0);
 let maxHeight=0,orphan=[];
 const pages=[...graph.byId.values()];
+assert.equal(new Set(pages.map(row=>row.icon)).size,pages.length);
+const textLink=(id,phrase,dest)=>{
+ const row=graph.byId.get(id),article=page('library/preview/'+row.chapter+'/'+id+'/info',true);
+ assert.ok(context.paginate(article).rows.some(r=>r.text===phrase&&r.guideJump&&r.id===dest),id+' → '+phrase+' → '+dest);
+};
+textLink('warcoins','Observatorio','past');
+textLink('guide:insurance','Primer Mandato','guide:mandate');
+textLink('guide:lobby','Observatorio','past');
+for(const [sport,stadium,day] of [['soccer_ball','Brasa',13],['frisbee','Fulgor',17]]){
+ textLink('warland:'+sport,stadium,'warland:sports_menu');
+ textLink('warland:'+sport,'Reto del día '+day,'warland_venue:agenda');
+}
+for(const prefix of ['light','dark'])textLink('warland_meteor:'+prefix+'_ingot','lingote sin refinar','warland_meteor:raw_'+prefix+'_ingot');
+const encodedY=(row,i)=>i+decode(row.token,'89abcdefo');
+const synthetic=context.inlinePage({rows:[{}],runs:[['A\nB\r\nC\n\nD']]}).rows;
+assert.deepEqual(Array.from(synthetic,(r,i)=>i&&encodedY(r,i)),[0,4,18,32,53]);
+const lobbyRows=context.paginate(page('library/open/0/guide:lobby')).rows;
+for(const [n,color] of ['Dorado','Violeta','Azul','Verde'].entries()){
+ const i=lobbyRows.findIndex(r=>r.text.startsWith(color));
+ assert.ok(i>0,color);assert.equal(encodedY(lobbyRows[i],i),4+14*n);
+}
+assert.match(page('library/open/0/guide:mandate').body,/días 7 y 30.*continúa tras el día 30/);
+assert.match(page('library/open/0/claims').body,/\/warland:reclamar/);
+const leading=context.inlinePage({rows:[{}],runs:[['\nA']]}).rows;
+assert.equal(encodedY(leading[1],1),4);
+assert(!graph.read('warland:brasa_en_bruto').links.includes('warland:sports_menu'));
+
+const forgePortrait=fs.readFileSync('packs/resource_packs/WARLAND_Cajero_RP/textures/ui/bitacora/mob_fundidor.png');
+assert.equal(forgePortrait.readUInt32BE(16),112);
+assert.equal(forgePortrait.readUInt32BE(20),112);
+const crabRuns=graph.read('warland_venue:coastal_crab').runs;
+assert.equal(crabRuns.filter(([,id])=>id==='warland_venue:molt_claw').length,1);
+assert.ok(crabRuns.some(([t,id])=>t==='pinza de muda'&&id==='warland_venue:molt_claw'));
+assert.ok(!crabRuns.some(([t,id])=>t==='pinzas'&&id));
+const biomeCards=pages.filter(r=>r.id.startsWith('atlas_'));
+assert.equal(biomeCards.length,18);
+const linking=vm.runInContext("buildReferences([...entries,['atlas_mentions','Recorrido',entries.filter(([id])=>id.startsWith('atlas_')).map(row=>row[1]).join('. '),'']],category,guideRecipes)",context);
+const targets=linking.read('atlas_mentions').runs.map(x=>x[1]).filter(Boolean);
+assert.deepEqual([...targets],biomeCards.map(r=>r.id));
+for(const [source,expected] of Object.entries({
+ atlas_ash:['thermal_creeper_prototype','magma_creeper'],
+ atlas_sepulcher:['apagavelas_prototype','ghost_creeper'],
+ atlas_silent:['sculk_creeper','palpador_prototype','geoda_eco'],
+ atlas_opal:['opalo_corona','regente'],
+ atlas_garden:['resina_lucida','astado']
+})){
+ const links=graph.read(source).runs.map(x=>x[1]).filter(Boolean);
+ for(const key of expected)assert.ok(links.some(id=>id.split(':').at(-1)===key),source+' expects '+key+' in '+links);
+}
+for(const [place,detail] of Object.entries({silent:'hollow',opal:'vault',garden:'garden',roots:'roots',sepulcher:'mist',ash:'ash'})){
+ const dest='guide:'+detail,id='atlas_'+place;
+ assert.ok(graph.read(id).links.includes(dest));
+ assert.ok(graph.read(dest).runs.some(run=>run[1]===id));
+ assert.notEqual(graph.byId.get(id).title,graph.byId.get(dest).title);
+}
 for(const r of pages){
  const {runs,links}=graph.read(r.id);
  assert.equal(runs.map(k=>k[0]).join(''),r.body);
@@ -249,7 +406,7 @@ for(const r of pages){
 }
 assert.deepEqual(orphan,[]);console.log('Reading height',maxHeight);
 assert(!page('library/preview/2/minecraft:diamond/build',true).recipe);
-assert.equal(pages.length,153);
+assert.equal(pages.length,194);
 assert(!context.paginate(page('library/open/4/event_colossi')).rows.some(r=>r.id==='warland_meteor:geode_colossus'));
 assert(!page('library/open/4/event_colossi').rows.some(r=>r.text==='Coloso de Geoda'));
 props.set('warland_venue:observed_geode_colossus',true);
@@ -272,7 +429,7 @@ while(q.length){
  assert(card.recipe,key);
  assert.equal(card.rows[0].slot,'back');assert.equal(card.rows[1].slot,'out');
  const pattern=patterns[key.split('/')[3]];
- if(pattern)assert.equal(pattern[0],card.body);
+ if(pattern)assert.equal(pattern[0]+(pattern[2]||''),card.body);
  if(key.split('/')[3]==='warland_meteor:raw_light_ingot'){
   const center=card.rows[7];
   assert.equal(center.icon,'textures/items/echo_shard');
@@ -298,8 +455,11 @@ while(q.length){
   if(child.recipe)q.push(row.page);
  }
 }
-assert.equal(Object.keys(patterns).length,30);
-assert.equal(checked.size,69);console.log('PASS diagrams',visited.size,checked.size);
+assert.equal(Object.keys(patterns).length,39);
+assert.equal(checked.size,130);console.log('PASS diagrams',visited.size,checked.size);
+assert.equal(page('library/open/5/warland_meteor:primordial_totem/build').rows[3].slot,'origin_static');
+assert.match(page('library/preview/5/warland_meteor:primordial_totem/build',true).rows[3].page,/warland_meteor:gorilla\/info$/);
+assert.match(page('library/open/5/warland_meteor:fragment/build').rows[2].icon,/meteor_picks$/);
 assert.equal(page('library/open/5/warland_meteor:colossus_fragment/build').rows[3].slot,'origin_static');
 assert.equal(page('library/preview/5/warland_meteor:colossus_fragment/build',true).rows[3].slot,'origin');
 assert(!page('library/open/2/warland:geoda_eco/build').guide);

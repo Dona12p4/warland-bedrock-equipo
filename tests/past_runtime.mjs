@@ -25,7 +25,7 @@ const makeEvents=()=>new Proxy({}, {get(o,k){return o[k]??=( {callbacks:[],subsc
 const before=makeEvents(),after=makeEvents(),startup=makeEvents(),timeouts=[],intervals=[],commands=[],players=[],actors=[];
 const props=new Map(),effects=[],logs=[];let runtimeClock=100000;
 const dims=new Map();
-for(const id of [policy.PAST.dimension,'minecraft:overworld'])dims.set(id,{id,runCommand(c){commands.push(c);return {successCount:1}},getBlock(){return {isAir:false,isLiquid:false,typeId:'minecraft:stone'}},getEntities(){return actors.filter(e=>e.isValid)},spawnParticle(...a){effects.push(a)},spawnEntity(typeId,location){const e={id:'actor-'+actors.length,dimension:this,typeId,location,isValid:true,setRotation(){},animations:[],playAnimation(n,o){this.animations.push({n,o})},props:new Map(),setProperty(k,v){this.props.set(k,v)},getProperty(k){return this.props.get(k)},remove(){this.isValid=false}};actors.push(e);return e;}});
+for(const id of [policy.PAST.dimension,'minecraft:overworld'])dims.set(id,{id,runCommand(c){commands.push(c);return {successCount:1}},getBlock({x,y,z}){if(id==='minecraft:overworld'&&y>=(x===1240&&z===-1368?72:65))return {isAir:true,isLiquid:false,typeId:'minecraft:air'};if(x===353&&z===-742&&(y===63||y===64))return {isAir:true,isLiquid:false,typeId:'minecraft:air'};return {isAir:false,isLiquid:false,typeId:'minecraft:stone'}},getEntities(){return actors.filter(e=>e.isValid)},spawnParticle(...a){effects.push(a)},spawnEntity(typeId,location){const e={id:'actor-'+actors.length,dimension:this,typeId,location,isValid:true,setRotation(){},animations:[],playAnimation(n,o){this.animations.push({n,o})},props:new Map(),setProperty(k,v){this.props.set(k,v)},getProperty(k){return this.props.get(k)},remove(){this.isValid=false}};actors.push(e);return e;}});
 const world={beforeEvents:before,afterEvents:after,getAllPlayers:()=>players,getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),getDimension:id=>dims.get(id)};
 const system={currentTick:100,beforeEvents:startup,run:f=>timeouts.push(f),runTimeout:f=>timeouts.push(f),runInterval:(f,t)=>intervals.push({f,t})};
 class Player{
@@ -42,6 +42,7 @@ class Player{
  getComponent(){return {currentValue:20}} getGameMode(){return this.mode} setGameMode(v){this.mode=v}
  getRotation(){return {x:0,y:20}} sendMessage(t){this.messages.push(t)} runCommand(c){commands.push(c)} playSound(id,options){this.sounds.push({id,...options});return {id:String(this.sounds.length),stop(){},fade(){}}}
  teleport(l,o={}){this.location={...l};if(o.dimension)this.dimension=o.dimension}
+ tryTeleport(l,o){assert.equal(o.checkForBlocks,true);this.teleport(l,o);return true}
  clearVelocity(){}
  spawnParticle(...a){this.particles.push(a)}
 }
@@ -108,7 +109,7 @@ assert.equal(await pump(api.startPastFilm(a,false,true)),true);assert.equal(a.mo
 api.stopPastFilm(a);assert.equal(a.mode,'creative');assert(a.enabled.get('movement'));assert.equal(a.titles.at(-1),'WL_PAST|OFF','Explicit UI reset must replace the cached film packet');assert(!a.hasTag(policy.PAST.filmTag));assert.equal(actors.filter(e=>e.isValid).length,0);
 await pump(api.startPastFilm(a,false,true));props.set('warland:heart_overlay_v1',true);api.stopPastFilm(a,'heart');
 assert(a.getDynamicProperty(policy.PAST.filmKey),'recovery record must survive a higher priority death overlay');
-a.dimension=dims.get('minecraft:overworld');props.set('warland:heart_overlay_v1',false);
+a.dimension=dims.get('minecraft:overworld');a.location={x:10,y:65,z:20};props.set('warland:heart_overlay_v1',false);
 intervals.find(x=>x.t===20).f();assert.equal(a.mode,'creative');assert(!a.getDynamicProperty(policy.PAST.filmKey));assert(!a.getDynamicProperty(policy.PAST.returnKey));
 const explode={dimension:dims.get(policy.PAST.dimension),cancel:false};before.explosion.callbacks.forEach(f=>f(explode));assert(explode.cancel);
 const item={source:b,cancel:false};before.itemUse.callbacks.forEach(f=>f(item));assert(!item.cancel,'normal world item use was blocked');
@@ -201,6 +202,26 @@ const c=policy.cameraAt(policy.ACTOR_START+8),dx=c.position[0]-policy.PAST.actor
 assert(dx>=4&&dx<=4.25&&dz>=3&&dz<=3.4&&c.fov===55,'Keep the approved three-quarter movie, independent of exploration facing');
 api.stopPastFilm(a);await pump(api.exitPast(a));
 console.log('PASS: free exploration, distant white exit, no forced flight and delayed actor clock.');
+// Test the explicit arrival independently of the default walk-in.
+assert(await pump(defaultEntry(a)));
+{
+ const cmd=a.dimension.runCommand,loc={...a.location};
+ a.dimension.runCommand=()=>({successCount:0});
+ try{
+  assert.equal(arrival.startPastArrival(a),false);
+  assert.deepEqual(a.location,loc);assert(!arrival.pastArrivalActive(a));assert(a.enabled.get('movement'));assert(a.enabled.get('camera'));
+ }finally{a.dimension.runCommand=cmd}
+}
+assert(arrival.startPastArrival(a));
+const arrivalTick=arrivalIntervals.find(i=>i.t===2).f;
+const entryTick=system.currentTick;
+props.set('warland:heart_overlay_v1',true);system.currentTick=entryTick+44;arrivalTick();
+assert(arrival.pastArrivalDebug().some(s=>s.id===a.id&&s.emissions>0),'global overlay broke a different viewer arrival');
+assert(!a.enabled.get('camera')&&!a.enabled.get('movement'));
+system.currentTick=entryTick+40+arrival.PAST_ARRIVAL.ticks;arrivalTick();
+assert(!arrival.pastArrivalActive(a));assert(a.enabled.get('camera')&&a.enabled.get('movement'));
+assert.deepEqual(a.location,{...policy.PAST.spawn});
+props.set('warland:heart_overlay_v1',false);await pump(api.exitPast(a));
 
 // A visitor spawns inside the city, outside the gate trigger. Returning through
 // the light triggers immediately and must preserve the original location.
@@ -256,11 +277,25 @@ api.stopPastFilm(a);filmParticles=a.particles.length;visit();assert(a.particles.
 await pump(api.exitPast(a));await pump(api.exitPast(b));
 console.log('PASS: guide is private, hidden in both film acts, and returns while exploring.');
 
+// A failed first shot needs one retry. A voluntary cancellation does not.
+const resumeCalls=[];
+if(typeof ctx.registerPastFilmRecovery==='function')ctx.registerPastFilmRecovery((p,reason)=>resumeCalls.push([p.id,reason]));
 // The default introduction shows the real player and releases control at the
 // same dry position, without entering the archived Colossus shot.
 const introPolicy=vm.runInContext('PAST_INTRO',ctx),introDimension=dims.get(policy.PAST.dimension),previousBlocks=introDimension.getBlock;
 introDimension.getBlock=({y})=>cell(y<63);
 a.setDynamicProperty('warland:first_journey_v1','film');
+assert(await pump(api.startPastFilm(a,true)));
+props.set('warland:heart_overlay_v1',true);
+api.stopPastFilm(a,'error');
+assert(!a.getDynamicProperty(policy.PAST.filmKey),'foreign heart must not delay recovery on a film error');
+assert.notEqual(a.mode,'spectator');assert(a.enabled.get('camera')&&a.enabled.get('movement'));
+assert.deepEqual(resumeCalls,[[a.id,'error']]);
+props.set('warland:heart_overlay_v1',false);
+assert(await pump(api.startPastFilm(a,true)));
+api.stopPastFilm(a);
+assert.deepEqual(resumeCalls,[[a.id,'error'],[a.id,'cancelled']],'explicit stop is distinct from a retry');
+await pump(api.exitPast(a));a.setGameMode('creative');
 const notes=p=>p.sounds.filter(s=>s.id==='note.pling').length;
 const firstMessages=a.messages.length,firstNotes=notes(a),otherNotes=notes(b);
 const thunderCount=()=>commands.filter(cmd=>cmd==='weather thunder').length;
@@ -275,7 +310,13 @@ for(const sound of ['portal.portal','portal.travel','portal.trigger'])assert(arr
 assert(!arrivalStops.some(s=>s==='stopsound @s'||s.includes('@a')),'never clear all sounds or other players');
 assert(introFades[1].holdTime>=2.6 && introFades[1].holdTime+introFades[1].fadeOutTime<5,'black through preload and settle, clear before the gate');
 const firstFrameTime=runtimeClock;
+// A second player's heart must not release the camera in mid-air.
+props.set('warland:heart_overlay_v1',true);
 runtimeClock+=5150;filmTick();
+assert(api.pastDebug().film?.intro,'another death cancelled the first movie');
+assert.equal(a.mode,'spectator');assert(!a.enabled.get('movement')&&!a.enabled.get('camera'));
+assert.equal(a.getDynamicProperty('warland:first_journey_v1'),'film');
+props.set('warland:heart_overlay_v1',false);
 assert.equal(introFades.length,2,'no second blackout at the gate');
 a.camera.fade=nativeFade;
 runtimeClock=firstFrameTime;
@@ -309,7 +350,12 @@ assert.equal(a.mode,'adventure');assert.deepEqual(a.location,{...introPolicy.spa
 assert.equal(a.messages.length,firstMessages,'no hint during cave reveal');
 assert.equal(notes(a),firstNotes,'no note during reveal');
 assert(api.pastDebug().film.revealed.includes(a.name));assert.equal(api.pastDebug().film.presentation,'native');
+// The world overlay can start on the very last frame too.
+props.set('warland:heart_overlay_v1',true);
 runtimeClock=introStart+introPolicy.duration*1000+1;filmTick();
+assert(!a.getDynamicProperty(policy.PAST.filmKey),'a completed story must not leave deferred teleport data');
+assert(!a.hasTag(policy.PAST.filmTag));assert(a.enabled.get('camera'));
+props.set('warland:heart_overlay_v1',false);patrol();
 assert.equal(api.pastDebug().film,null);assert(a.enabled.get('movement'));assert.deepEqual(a.location,{...introPolicy.spawn});
 assert.equal(a.getDynamicProperty('warland:first_journey_v1'),'guide');
 assert.equal(a.getDynamicProperty('warland:past_bridge_seen_v1'),undefined);
@@ -525,3 +571,136 @@ try{
  assert.equal(commands.length,commandCount,'ash must not load chunks or modify the world');
 }finally{players.splice(0,players.length,...savedPlayers);system.currentTick=oldTick;}
 console.log('PASS: 20 private ash fields, no four-viewer limit, moving centers and intact/death/film/dimension exclusions.');
+
+// All safe landings lost while the player is outside. No stale coordinates
+// may be replayed. A verified dry origin can be used without rewarding a skip.
+{
+ const actor=new Player('Escape'),d=dims.get(policy.PAST.dimension),origin=dims.get('minecraft:overworld');
+ const action=vm.runInContext('({recoverFirstOrigin,recoverFirstGuide,escapeLanding,menu,registerPastFilmRecovery})',ctx);
+ const stage='warland:first_journey_v1',savedBlocks=d.getBlock,overBlocks=origin.getBlock;
+ const previousForm=ctx.ActionFormData,choices=[],actions=[];
+ const saved={location:{x:11.5,y:65,z:11.5},dimension:origin.id,mode:'survival',rotation:{x:0,y:42}};
+ actor.setDynamicProperty(stage,'film');actor.setDynamicProperty(policy.PAST.returnKey,JSON.stringify(saved));
+ actor.dimension=d;actor.location={x:352.5,y:340,z:-743.5};actor.setGameMode('adventure');players.push(actor);
+ try{
+  d.getBlock=()=>cell(true);origin.getBlock=()=>cell(true);
+  const air={...actor.location};
+  assert.equal(await pump(api.unstuckPast(actor)),false);assert.deepEqual(actor.location,air);
+  assert.equal(await pump(action.recoverFirstOrigin(actor)),false);assert.deepEqual(actor.location,air);
+  assert.equal(await pump(action.recoverFirstGuide(actor,()=>true)),false);
+  assert.equal(await pump(api.startPastFilm(actor,true)),false);assert.equal(actor.mode,'adventure');
+  assert.equal(actor.getDynamicProperty(policy.PAST.filmKey),undefined);assert.deepEqual(actor.location,air);
+  origin.getBlock=({y})=>cell(y<65);
+  assert.equal(await pump(action.recoverFirstOrigin(actor)),true);assert.deepEqual(actor.location,saved.location);
+  assert.equal(actor.dimension,origin);assert.equal(actor.mode,'survival');
+  assert.equal(actor.getDynamicProperty(stage),'film');assert.equal(actor.getDynamicProperty(policy.PAST.returnKey),undefined);
+  assert.equal(actor.getDynamicProperty(bridge.key),undefined);
+  ctx.ActionFormData=class{title(){return this}body(){return this}button(n){choices.push(n);return this}async show(){return {canceled:false,selection:0}}};
+  action.registerPastFilmRecovery((p,reason)=>actions.push([p.id,reason]));
+  const beta='warland:beta_fresh_start_v1',pause='warland:journey_paused_v1';
+  props.set(beta,true);
+  await action.menu(actor);
+  assert.equal(choices[0],'Continuar la introducción');assert.deepEqual(actions,[[actor.id,'continue']]);
+  // When a beta closes, a paused record must not hide the normal cave menu.
+  choices.length=0;props.delete(beta);actor.setDynamicProperty(pause,true);
+  ctx.ActionFormData.prototype.show=async()=>({canceled:true});
+  await action.menu(actor);
+  assert.equal(choices[0],'Desde la cueva · repetir el puente');
+  assert.equal(actor.getDynamicProperty(pause),true);assert.equal(actor.getDynamicProperty(stage),'film');
+  actor.setDynamicProperty(pause,undefined);
+  d.getBlock=({y})=>cell(y<63);
+  assert.equal(await pump(action.recoverFirstGuide(actor,()=>false)),'waiting');assert.deepEqual(actor.location,saved.location);
+  let reads=0;
+  assert.equal(await pump(action.recoverFirstGuide(actor,()=>++reads===1)),false);assert.deepEqual(actor.location,saved.location);
+  assert.equal(reads,2);
+ }finally{d.getBlock=savedBlocks;origin.getBlock=overBlocks;players.pop();ctx.ActionFormData=previousForm}
+}
+console.log('PASS: blocked cave, unsafe origin, verified refuge, manual continuation and stale ticket.');
+
+// Safety checks must still hold at the instant of travel. Do not rely on
+// the caller's original dimension, an older session or a shared landing.
+{
+ const d=dims.get('minecraft:overworld'),past=dims.get(policy.PAST.dimension);
+ const chunks=new Map();
+ const original=d.getBlock,cmd=d.runCommand,stage='warland:first_journey_v1',key=policy.PAST.returnKey;
+ const {recoverFirstOrigin,invalidateOrigin}=vm.runInContext('({recoverFirstOrigin,invalidateOrigin})',ctx);
+ let locked=false,seen=[],leases=new Set(),reads=true;
+ const actor=(id,x)=>{
+  const p=new Player(id);
+  p.dimension=past;p.location={x:353.5,y:63,z:-742.5};p.mode='adventure';
+  p.setDynamicProperty(stage,'film');
+  p.setDynamicProperty(key,JSON.stringify({dimension:d.id,rotation:{x:0,y:0},mode:'survival',location:{x,y:65,z:45.5}}));
+  return p;
+ };
+ d.runCommand=c=>{
+  const parts=c.split(' ');seen.push(c);
+  if(c.startsWith('tickingarea add ')){leases.add(parts.at(-2));chunks.set(parts.at(-2),Number(parts[2])>>4);}
+  if(c.startsWith('tickingarea remove '))leases.delete(parts.at(-1));
+  return {successCount:1};
+ };
+ d.getBlock=({x,y})=>{
+  if(!reads||![...leases].some(id=>chunks.get(id)===(x>>4)))return undefined;
+  return cell(y<65||x===3021||locked);
+ };
+ try{
+  const p=actor('north',3020.5),q=actor('south',3021.5),r=actor('west',-700.5);
+  const companion=actor('same',3022.5);
+  const work=[recoverFirstOrigin(p),recoverFirstOrigin(q),api.exitPast(r),api.exitPast(companion)];
+  assert.deepEqual(await pump(Promise.all(work)),[true,false,true,true]);
+  assert.equal(p.location.x,3020.5);assert.equal(r.location.x,-700.5);assert.equal(q.dimension,past);
+  assert.ok(q.getDynamicProperty(key));assert.equal(leases.size,0);
+  assert.equal(seen.filter(s=>s.startsWith('tickingarea add ')).length,2);
+  for(const how of ['leave','respawn','moved','dimension','guard','story','saved','timeout','gate','heart','blocks','collision']){
+   const a=actor('return-'+how,501.5);
+   reads=how!=='timeout';locked=false;
+   const trip=api.exitPast(a);
+   assert.equal(leases.size,1);
+   if(how==='leave'||how==='respawn')invalidateOrigin(a.id);
+   if(how==='moved')a.location.x+=3;
+   if(how==='dimension')a.dimension=d;
+   if(how==='guard')a.enabled.set('camera',false);
+   if(how==='story')a.setDynamicProperty(stage,'guide');
+   if(how==='saved')a.setDynamicProperty(key,'{}');
+   if(how==='gate')a.addTag('warland_lobby_cinematic');
+   if(how==='heart')props.set('warland:heart_overlay_v1',true);
+   if(how==='blocks')a.camera.fade=()=>{locked=true};
+   if(how==='collision')a.tryTeleport=()=>false;
+   assert.equal(await pump(trip),false,how);
+   assert.notEqual(a.location.x,501.5,how);assert.ok(a.getDynamicProperty(key),how);assert.equal(leases.size,0,how);
+   props.set('warland:heart_overlay_v1',false);
+  }
+  reads=true;locked=false;
+  const old=actor('replacement',401.5),fresh=actor('replacement',901.5);
+  const prev=api.exitPast(old);invalidateOrigin(old.id);
+  const next=api.exitPast(fresh);
+  assert.deepEqual(await pump(Promise.all([prev,next])),[false,true]);assert.equal(fresh.location.x,901.5);
+  assert.equal(old.dimension,past);assert.equal(leases.size,0);
+  assert.equal(vm.runInContext('originJobs.size+originLocks.size+originLoads.size',ctx),0);
+  const delayed=actor('delayed',412.5);
+  let changed=false,delay=40;
+  delayed.tryTeleport=(at,{dimension})=>{
+   const cross=()=>{
+    assert.equal(leases.size,1);assert.ok(delayed.getDynamicProperty(key));
+    if(--delay>0){system.runTimeout(cross,1);return}
+    delayed.teleport(at,{dimension});changed=true;
+   };
+   system.runTimeout(cross,1);
+   return true;
+  };
+  assert.ok(await pump(api.exitPast(delayed)));assert.equal(changed,true);
+  assert.equal(delayed.dimension,d);assert.equal(delayed.mode,'survival');assert.equal(leases.size,0);
+  const blocked=actor('locked',404.5);blocked.enabled.set('movement',false);
+  assert.equal(await pump(api.exitPast(blocked)),false);assert.match(blocked.messages.at(-1),/cancelado/);
+  console.log('PASS: disjoint destinations, shared origin, no movement after interrupt or reconnect, release on timeout and collision.');
+ }finally{d.getBlock=original;d.runCommand=cmd}
+}
+
+{
+ const beta='warland:beta_fresh_start_v1',stage='warland:first_journey_v1',fallback=new Player('walker-without-home');
+ fallback.dimension=dims.get(policy.PAST.dimension);fallback.location={x:353.5,y:63,z:-742.5};
+ fallback.setGameMode('adventure');fallback.setDynamicProperty(stage,'guide');
+ props.set(beta,true);
+ assert.equal(await pump(api.exitPast(fallback,true)),true);
+ assert.equal(fallback.mode,'survival');assert.equal(fallback.getDynamicProperty(stage),'complete');
+ props.delete(beta);
+}

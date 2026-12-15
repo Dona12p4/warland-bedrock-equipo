@@ -50,6 +50,7 @@ export function riftBlocksCombat(target, source) {
     return target instanceof Player && source instanceof Player && inWorld(target.dimension.id) &&
         (inside(target.location) || inWorld(source.dimension.id) && inside(source.location));
 }
+const closeBackoff = new WeakMap();
 function unload() {
     const m = world.tickingAreaManager;
     if (m.hasTickingArea(C.area))
@@ -296,10 +297,10 @@ function startRewards(r, players) {
     save(r);
     prepareRewardChest(r);
     say((r.wave.heraldKilled ? 'Heraldo derrotado.' : 'Purificación completada.') +
-        ' Cofre Astral Sellado junto al núcleo. Regreso en ' + C.rewardSeconds + ' s.');
+        ' Cofre Astral Sellado junto al cristal. Regreso en ' + C.rewardSeconds + ' s.');
     for (const p of players)
         present(() => p.sendMessage(qualifies(r, p)
-            ? '[Grieta] Toca el cofre junto al núcleo para recoger tu botín personal.'
+            ? '[Grieta] Toca el cofre junto al cristal para recoger tu botín personal.'
             : '[Grieta] Este cofre requiere ' + C.participationMinDamage + ' PV de daño a enemigos de la grieta.'));
 }
 function enter(p, r) {
@@ -314,13 +315,13 @@ function enter(p, r) {
         return;
     }
     if (r.phase === 'reward') {
-        p.sendMessage('[Grieta] El cofre personal está junto al núcleo.');
+        p.sendMessage('[Grieta] El cofre personal está junto al cristal.');
         return;
     }
     enterRiftWave(r.wave);
     save(r);
     present(() => p.playSound('warland_venue.rift_cross', { volume: .75 }));
-    p.sendMessage('[Grieta] Estás en la galería. Para salir, vuelve a esta plataforma y agáchate. Toca el núcleo para adelantar la oleada. Durante la defensa, agáchate junto al cristal para repararlo.');
+    p.sendMessage('[Grieta] Estás en la galería. Para salir, vuelve a esta plataforma y agáchate. Toca el cristal para adelantar la oleada. Durante la defensa, agáchate junto al cristal para repararlo.');
 }
 function finish(r) {
     const d = dim();
@@ -335,17 +336,21 @@ function finish(r) {
         for (const p of d.getPlayers())
             if (inside(p.location) || contains(p.location, surfaceBounds(r.s, r.band), 1))
                 returnPlayer(p, r);
-        clearRiftWave(d, floorCenter(r.s), r.id);
+        // A partial backup must never trigger a partial terrain rewrite.
+        // Evacuation above stays available even when restoration must wait.
         const c = chamberBounds(r.s);
-        for (const e of d.getEntities({ location: c.min, volume: { x: 32, y: 25, z: 37 } }))
-            if (!(e instanceof Player))
-                e.teleport(r.exit);
-        for (const [key, bounds] of [['chamber', c], ['surface', surfaceBounds(r.s, r.band)]]) {
+        const parts = [['chamber', c], ['surface', surfaceBounds(r.s, r.band)]].map(([key, bounds]) => {
             const structure = manager().get(backup(r, key));
             if (!structure)
                 throw Error('Falta el respaldo ' + key);
+            return { structure, bounds };
+        });
+        clearRiftWave(d, floorCenter(r.s), r.id);
+        for (const e of d.getEntities({ location: c.min, volume: { x: 32, y: 25, z: 37 } }))
+            if (!(e instanceof Player))
+                e.teleport(r.exit);
+        for (const { structure, bounds } of parts)
             manager().place(structure, d, bounds.min, { includeEntities: false });
-        }
         r.phase = 'discard';
         save(r);
     }
@@ -518,7 +523,7 @@ async function closeRift(p) {
 }
 export async function riftMenu(p, back) {
     requireVenueOperator(p);
-    const current = active, form = new ActionFormData().title('Grietas del Vacío');
+    const current = active, form = new ActionFormData().title('WL / Grietas del Vacío');
     const actions = [];
     const add = (label, action) => { form.button(label); actions.push(action); };
     const checkSession = () => { if (active !== current)
@@ -532,7 +537,7 @@ export async function riftMenu(p, back) {
         add('Previsualizar aquí', async () => { checkSession(); await previewRiftParcel(p); });
         add('Ensayar oleadas', async () => {
             const modes = [['first', 'Oleada 1'], ['second', 'Oleada 2'], ['third', 'Oleada 3'], ['fourth', 'Heraldo · oleada 4'], ['firstThree', 'Recorrido · oleadas 1–3']];
-            const trial = new ActionFormData().title('Ensayar oleadas');
+            const trial = new ActionFormData().title('WL / Ensayar oleadas');
             for (const [, label] of modes)
                 trial.button(label);
             trial.button('Volver');
@@ -753,8 +758,21 @@ export function registerVoidRift(isAvailable, isExcluded) {
         if (!r || working || fault)
             return;
         if (!visitOpen(r) || Date.now() >= r.ends) {
+            const previous = closeBackoff.get(r);
+            if (previous && system.currentTick < previous.next) return;
             working = true;
-            void load(r.s).then(() => { finish(r); say('La grieta se ha cerrado.'); }).catch(report).finally(() => { working = false; });
+            void load(r.s).then(() => {
+                finish(r);
+                closeBackoff.delete(r);
+                say('La grieta se ha cerrado.');
+            }).catch(error => {
+                const count = (previous?.count ?? 0) + 1;
+                closeBackoff.set(r, {count, next: system.currentTick + Math.min(1200, 40 * 2 ** Math.min(count - 1, 5))});
+                if (count === 1 || count % 10 === 0) report(error);
+                // No backup is deleted on failure. Players keep their return
+                // record and occupied chunks stay loaded by their occupants.
+                try { unload(); } catch (failure) { report(failure); }
+            }).finally(() => { working = false; });
             return;
         }
         try {
@@ -815,7 +833,7 @@ export function registerVoidRift(isAvailable, isExcluded) {
                 else {
                     r.phase = 'closing';
                     save(r);
-                    say(result === 'victory' ? 'Núcleo defendido. Regreso a la superficie.' : 'El núcleo colapsó. Regreso a la superficie.');
+                    say(result === 'victory' ? 'Cristal defendido. Regreso a la superficie.' : 'El cristal colapsó. Regreso a la superficie.');
                 }
             }
         }

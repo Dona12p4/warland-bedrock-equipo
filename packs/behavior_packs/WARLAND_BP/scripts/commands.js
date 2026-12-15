@@ -1,6 +1,7 @@
 import { operator } from './operators.js';
 import { world, system, Player, GameMode, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from "@minecraft/server";
-import { CONFIG, teamFor, plotZones, sameChunk, leaveTeam, releaseZone, acceptInvite } from "./core.js";
+import { W3 } from './warland3/domain.js';
+import { teamFor, plotZones, sameChunk, leaveTeam, releaseZone, acceptInvite } from "./core.js";
 import { registerAction, performAction } from './actions.js';
 import { validateTeamName, teamNameKey } from './team-style.js';
 import { createTerritorySelector } from './territory-selector.js';
@@ -32,7 +33,7 @@ export function registerCommands(ctx) {
         register("ayuda", "Ver comandos de WARLAND", p => message(p, "Menú: /warland:menu\n/warland:stats · /warland:misiones · /warland:temporada\nEquipo: /warland:equipo · /warland:crear Nombre · /warland:invitar Gamertag · /warland:aceptar Equipo\nTerrenos: /warland:reclamar · /warland:liberar · /warland:salir"));
         register("stats", "Ver estadísticas y Warcoins", p => {
             const r = recordFor(p);
-            message(p, `${r.coins} Warcoins · ${Math.floor(r.playMs / 60000)} min · Próxima moneda: ${Math.ceil((CONFIG.coinsEveryMs - r.playMs % CONFIG.coinsEveryMs) / 60000)} min.\nMuertes: ${r.deaths} · Bajas: ${r.kills} · Mobs: ${r.mobs}\nBloques survival: ${r.broken} rotos / ${r.placed} colocados.`);
+            message(p, `${r.coins} Warcoins · ${Math.floor(r.playMs / 60000)} min · Próxima moneda: ${Math.ceil((W3.timeRewardMs - r.playMs % W3.timeRewardMs) / 60000)} min.\nMuertes: ${r.deaths} · Bajas: ${r.kills} · Mobs: ${r.mobs}\nBloques survival: ${r.broken} rotos / ${r.placed} colocados.`);
         });
         register("modo", "Administradores: creativo o survival", (p, mode) => {
             if (!operator(p))

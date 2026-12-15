@@ -3,9 +3,15 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "warland_venue:rift_herald",
-      "materials": {"default": "entity_alphatest"},
-      "textures": {"default": "textures/entity/warland_venue/rift_herald"},
-      "geometry": {"default": "geometry.warland_venue.rift_herald"},
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/rift_herald"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.rift_herald"
+      },
       "animations": {
         "entrada": "animation.warland_venue.heraldo.entrada",
         "tajo": "animation.warland_venue.heraldo.tajo",
@@ -15,10 +21,26 @@
         "estocada": "animation.warland_venue.heraldo.estocada",
         "combat": "controller.animation.warland_venue.rift_herald"
       },
-      "particle_effects": {"esquirlas": "warland_venue:void_sweep_hit", "polvo": "minecraft:basic_smoke_particle"},
-      "sound_effects": {"golpe": "mob.irongolem.throw"},
-      "scripts": {"animate": ["combat"], "should_update_bones_and_effects_offscreen": "1.0"},
-      "render_controllers": ["controller.render.default"]
+      "particle_effects": {
+        "esquirlas": "warland_venue:void_sweep_hit",
+        "polvo": "minecraft:basic_smoke_particle"
+      },
+      "sound_effects": {
+        "golpe": "mob.irongolem.throw"
+      },
+      "scripts": {
+        "animate": [
+          "combat"
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_rift_herald",
+        "texture_index": 0
+      }
     }
   }
 }

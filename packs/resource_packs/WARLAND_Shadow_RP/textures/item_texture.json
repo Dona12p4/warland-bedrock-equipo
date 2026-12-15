@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "warland_shadow_rp",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "wl_egg_shadow_boss_prototype": {
+      "textures": "textures/items/warland_eggs/shadow_boss_prototype"
+    }
+  }
+}

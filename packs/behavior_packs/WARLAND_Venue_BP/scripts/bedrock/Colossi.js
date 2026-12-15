@@ -1600,7 +1600,9 @@ export async function clearColossus() {
     working = true;
     try {
         await load(cells[0].p);
-        for (const c of cells) {
+        // Player block events replace the ownership list while load waits.
+        // Use only the entries still owned at the time of the actual write.
+        for (const c of record.formation ?? []) {
             const b = dim().getBlock(c.p);
             if (!b)
                 throw Error('[Venue] La formación sigue registrada. Reintenta la limpieza.');
@@ -1622,7 +1624,7 @@ export async function colossiMenu(p, back) {
     const body = fault ? 'Registro pendiente de revisión.' : record.trip ? 'Activo · ' + creatures[record.trip.kind].name +
         (record.trip.quick ? ' · Prueba de 1 minuto' : ' · Recorrido completo') + (record.trip.exceptional ? ' · Excepcional' : '') :
         wasSearching ? 'Buscando un recorrido…' : 'Invocación manual en el Overworld. Prueba de 1 min o recorrido completo de ' + C.minDurationMinutes + '–' + C.maxDurationMinutes + ' min.';
-    const form = new ActionFormData().title('Colosos errantes').body(body);
+    const form = new ActionFormData().title('WL / Colosos errantes').body(body);
     const choices = [];
     function option(label, action) { form.button(label); choices.push(action); }
     if (idle)
@@ -1651,7 +1653,7 @@ export async function colossiMenu(p, back) {
             return;
         if (trip.kind === 'gorilla') {
             const names = ['manotazo', 'carga', 'salto'];
-            const choice = await showForm(p, new ActionFormData().title('Ensayar ataque del gorila')
+            const choice = await showForm(p, new ActionFormData().title('WL / Ensayar ataque del gorila')
                 .button('Manotazo lateral').button('Carga de hombro').button('Salto a dos puños'));
             if (!choice || choice.canceled || choice.selection === undefined)
                 return;
@@ -1666,7 +1668,7 @@ export async function colossiMenu(p, back) {
         }
         if (trip.kind === 'coastal_crab') {
             const names = ['sweep', 'charge', 'brine'];
-            const choice = await showForm(p, new ActionFormData().title('Ensayar ataque costero')
+            const choice = await showForm(p, new ActionFormData().title('WL / Ensayar ataque costero')
                 .button('Barrido de pinza').button('Carga de costado').button('Chorro de salmuera'));
             if (!choice || choice.canceled || choice.selection === undefined)
                 return;
@@ -1681,7 +1683,7 @@ export async function colossiMenu(p, back) {
         }
         const cent = trip.kind === 'astral_centipede';
         const options = cent ? ['latigazo', 'emboscada'] : ['desplome', 'mortero'];
-        const choice = await showForm(p, new ActionFormData().title('Ensayar ataque').body('El ataque respeta la pausa de combate. Puedes esquivarlo.').button(cent ? 'Latigazo espiral' : 'Desplome lateral').button(cent ? 'Emboscada de arena' : 'Mortero de geoda'));
+        const choice = await showForm(p, new ActionFormData().title('WL / Ensayar ataque').body('El ataque respeta la pausa de combate. Puedes esquivarlo.').button(cent ? 'Latigazo espiral' : 'Desplome lateral').button(cent ? 'Emboscada de arena' : 'Mortero de geoda'));
         if (!choice || choice.canceled || choice.selection === undefined)
             return;
         requireVenueOperator(p);
@@ -1704,7 +1706,7 @@ export async function colossiMenu(p, back) {
         return;
     }
     const cleanup = action === 'geode_colossus' && !!shownFormation?.length;
-    const lengths = new ActionFormData().title(creatures[action].name);
+    const lengths = new ActionFormData().title('WL / ' + creatures[action].name);
     lengths.body((cleanup ? 'La prueba corta limpiará la formación anterior.\n' : '') + 'Prueba cercana. Recorrido completo en su hábitat, a 256–2048 bloques del jugador más cercano.\nDorado · fase II. Rojo · frenesí. Verde · contraataca.')
         .button('Prueba de 1 minuto').button('Recorrido completo').button('Volver');
     const length = await showForm(p, lengths);
@@ -1864,6 +1866,25 @@ export function registerColossi(v, otherEvent) {
             return;
         const journey = record.trip;
         if (journey) {
+            // During petrification, completed cells have not yet moved into
+            // record.formation. Drop the edited cell and any unwritten cap
+            // above it, without moving the cursor past an unprocessed rock.
+            if (journey.phase === 'forming' && journey.rocks.some(({ p: at }) => at.x === p.x && at.y === p.y && at.z === p.z)) {
+                const cursor = journey.cursor;
+                let released = 0;
+                const rocks = journey.rocks.filter(({ p: at }, index) => {
+                    if (at.x !== p.x || at.z !== p.z || at.y < p.y) return true;
+                    if (index >= cursor) return false;
+                    if (at.y !== p.y) return true;
+                    released++;
+                    return false;
+                });
+                if (rocks.length !== journey.rocks.length) {
+                    journey.rocks = rocks;
+                    journey.cursor -= released;
+                    save();
+                }
+            }
             const owned = ownedCoastStones(journey), keep = owned.filter(cell => cell.x !== p.x || cell.y !== p.y || cell.z !== p.z);
             if (keep.length !== owned.length) {
                 delete journey.coastStone;

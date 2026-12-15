@@ -142,6 +142,10 @@
         "duel_accent": "warland_venue:duel_coastal_crab",
         "frenzy_heat": "warland_venue:frenzy_heat_coastal_crab",
         "frenzy_open": "warland_venue:frenzy_open_coastal_crab"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_coastal_crab",
+        "texture_index": 0
       }
     }
   }
