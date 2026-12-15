@@ -38,7 +38,11 @@ const special={
     'minecraft:recovery_compass':'textures/items/recovery_compass_item'
 };
 export function itemIcon(type) {
-    if (/^warland:(pico_(?:raiz|brasa|eco|corona)|brasa_en_bruto|geoda_eco|opalo_corona|lingote_brasa|prisma_eco|sello_corona|casco_brasa|yelmo_eco|diadema_corona|(?:coraza|grebas|botas)_(?:brasa|eco|corona)|ambar_ancestral|(?:capucha|coraza|grebas|botas)_raiz)$/.test(type)) return 'textures/items/'+type.slice(8);
+    // Pack atlas wins over guessed paths, including animated portal previews.
+    if (type && !type.startsWith('minecraft:') && cashInventoryIcons[type]) return cashInventoryIcons[type];
+    if (/^warland:(aleacion_(?:brasa|eco|corona)|asta_dorada|remache_asta|corazon_fragua|espina_marea|ala_nacar|lingote_(?:fulgor|nacar)|pico_(?:raiz|brasa|eco|corona)|brasa_en_bruto|geoda_eco|opalo_corona|lingote_brasa|prisma_eco|sello_corona|casco_brasa|yelmo_eco|diadema_corona|(?:coraza|grebas|botas)_(?:brasa|eco|corona)|ambar_ancestral|(?:capucha|coraza|grebas|botas)_raiz)$/.test(type)) return 'textures/items/'+type.slice(8);
+    if (/^warland:bloque_(?:brasa|fulgor|nacar)_refinado$/.test(type)) return 'textures/blocks/forja/'+type.slice(8);
+    if (type==='warland:nacar_cuarzo') return 'textures/blocks/nacar/cuarzo';
     if (!type) return cash+'empty';
     if (special[type]) return special[type];
     const name=type.split(':')[1];
@@ -81,7 +85,7 @@ function inspectItem(viewer,{label,item,icon}) {
     for(const ench of enchants) lines.push(ench.type.id+' '+ench.level);
     lines.push(...item.getLore());
     const title=item.nameTag?{text:item.nameTag+'§r'}:item.localizationKey?{translate:item.localizationKey}:{text:label};
-    return new ActionFormData().title(label).body({rawtext:[title,{text:'\n'+lines.join('\n')}]})
+    return new ActionFormData().title('WL / '+label).body({rawtext:[title,{text:'\n'+lines.join('\n')}]})
         .button('Volver al inventario',icon).show(viewer);
 }
 // The server commits the move only after both selections. An open form never

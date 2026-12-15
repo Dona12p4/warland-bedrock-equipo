@@ -4,7 +4,18 @@
     "description": {
       "identifier": "warland:rotulo_portal",
       "is_spawnable": false,
-      "is_summonable": true
+      "is_summonable": true,
+      "properties": {
+        "warland:lado": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
     },
     "components": {
       "minecraft:type_family": {
@@ -26,7 +37,7 @@
         "is_pushable_by_piston": false
       },
       "minecraft:nameable": {
-        "always_show": true,
+        "always_show": false,
         "allow_name_tag_renaming": false
       },
       "minecraft:damage_sensor": {

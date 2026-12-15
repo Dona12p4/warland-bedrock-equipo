@@ -22,7 +22,11 @@
       },
       "render_controllers": [
         "controller.render.peluche"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_peluche_gato",
+        "texture_index": 0
+      }
     }
   }
 }

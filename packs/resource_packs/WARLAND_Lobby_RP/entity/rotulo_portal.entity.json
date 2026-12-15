@@ -7,13 +7,16 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/rotulo_portal"
+        "side0": "textures/entity/puerta_0",
+        "side1": "textures/entity/puerta_1",
+        "side2": "textures/entity/puerta_2",
+        "side3": "textures/entity/puerta_3"
       },
       "geometry": {
         "default": "geometry.warland.rotulo_portal"
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.warland.portal_sign"
       ]
     }
   }

@@ -34,6 +34,10 @@
       },
       "particle_effects": {
         "stun_particles": "minecraft:stunned_emitter"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_rift_ravager",
+        "texture_index": 0
       }
     }
   }

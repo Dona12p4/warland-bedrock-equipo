@@ -3,7 +3,7 @@
   "minecraft:entity": {
     "description": {
       "identifier": "warland_venue:rift_archer",
-      "is_spawnable": false,
+      "is_spawnable": true,
       "is_summonable": true
     },
     "components": {

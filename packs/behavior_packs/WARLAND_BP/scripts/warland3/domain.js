@@ -63,8 +63,14 @@ function post(a, kind, delta, at, operation, extra = {}) {
         a.recentOperations.shift();
     return tx;
 }
+// Cost per lot, then units delivered. The counter and ledger must share this table.
+export const marketLots=Object.freeze({
+    bread:Object.freeze([4,8]), torch:Object.freeze([3,16]),
+    totem_of_undying:Object.freeze([60,1]), golden_apple:Object.freeze([8,1]),
+    trail:Object.freeze([24,1]), badge:Object.freeze([16,1])
+});
 export function marketPurchase(a, product, amount, at, operation, free) {
-    const row = {bread:[4,8],torch:[3,16],trail:[24,1],badge:[16,1]}[product];
+    const row = marketLots[product];
     if (!Array.isArray(row) || amount !== (free ? 0 : row[0])) throw Error('La oferta cambió. Abre el puesto de nuevo.');
     if (a.balance < amount) throw Error('Warcoins insuficientes.');
     const unique = product==='trail'||product==='badge';
@@ -148,23 +154,43 @@ export function rewardCompletedMissions(a, at) {
     }
     return rewards;
 }
+// Health is stored in half-hearts. A player who once reached the minimum
+// can reach 19 points. Quote the actual recovery, never the unused half.
+export function shopPrices() {
+    return { insurance: W3.insurancePrice, heart: W3.heartPrice, halfHeart: W3.heartPrice / W3.heartRecovery };
+}
+export function heartCount(hp, compact = false) {
+    const value = String(hp / 2).replace('.', ',');
+    if (compact) return value;
+    return hp === 1 ? 'medio corazón' : hp === 2 ? 'un corazón' : value + ' corazones';
+}
+export function heartQuote(a, free = false) {
+    const hp = a.maximumHealth;
+    integer(hp, 'Vida máxima', W3.minimumHealth);
+    const points = Math.max(0, Math.min(W3.heartRecovery, W3.maximumHealth - hp));
+    const regular = points * W3.heartPrice / W3.heartRecovery;
+    return { hp, points, regular, cost: free ? 0 : regular, amount: points === 1 ? 'medio corazón' : 'un corazón' };
+}
 export function purchase(a, product, at, operation, price) {
     if (product !== "insurance" && product !== "heart")
         throw new Error("Producto inválido.");
-    const amount = price ?? (product === "insurance" ? W3.insurancePrice : W3.heartPrice);
+    const quote = product === "heart" ? heartQuote(a, price === 0) : undefined;
+    const amount = price ?? (quote?.cost ?? W3.insurancePrice);
     integer(amount, "Precio", 0);
     if (product === "insurance" && a.insurance)
         throw new Error("Ya tienes un seguro. Debes consumirlo antes de comprar otro.");
     if (product === "heart" && a.maximumHealth >= W3.maximumHealth)
         throw new Error("Ya tienes los diez corazones máximos.");
+    if (quote && amount !== quote.cost)
+        throw new Error("La cantidad de vida cambió. Revisa el precio.");
     if (a.balance < amount)
         throw new Error("Warcoins insuficientes.");
-    const tx = post(a, product === "insurance" ? "insurance_purchase" : "heart_purchase", -amount, at, operation, { product, quantity: 1, unitPrice: amount });
+    const tx = post(a, product === "insurance" ? "insurance_purchase" : "heart_purchase", -amount, at, operation, { product, quantity: 1, unitPrice: amount, ...(quote ? { healthPoints: quote.points } : {}) });
     a.spentShop += amount;
     if (product === "insurance")
         a.insurance = true;
     else
-        a.maximumHealth = Math.min(W3.maximumHealth, a.maximumHealth + W3.heartRecovery);
+        a.maximumHealth += quote.points;
     return tx;
 }
 export function death(a, season, at) {
@@ -202,27 +228,38 @@ export function roundQuote(kind,score,diamond,bonus=true){
  const perfect=score===6;
  return {wc:perfect?(bonus?4:2):0,item:perfect&&bonus?'golden_apple':null};
 }
-export function buyRound(a,kind,at,op,roll){
- if(a.eclipseItem)throw Error('Recoge tu premio antes de jugar.');
+function storeGift(a,item,op){
+ if(!a.eclipseItem)a.eclipseItem={item,op};
+ else (a.eclipseQueue??=[]).push({item,op});
+}
+export function buyRound(a,kind,at,op,roll,parallel=false){
+ if(a.eclipseItem&&(!parallel||(a.eclipseQueue?.length??0)>=12))throw Error('Recoge tu premio antes de jugar.');
  if(a.balance<FEE)throw Error('Necesitas 2 WC.');
  const instant=kind==='rodillos'||kind==='ruleta'||kind==='memoria';
  const win=roundQuote(kind,instant?roll.score:0,roll?.diamond);
  if(a.balance-FEE+win.wc>2147483647)throw Error('Saldo fuera de rango.');
  const tx=post(a,'arcade_round',win.wc-FEE,at,op,{product:kind,fee:FEE,reward:win.wc,prize:win.item});
- if(win.item)a.eclipseItem={item:win.item,op};
- a.eclipseActive=instant?undefined:{kind,op};
+ if(win.item)storeGift(a,win.item,op);
+ if(!instant){
+  // At most three physical Pulso cabinets exist. Retain the last three
+  // operation IDs so a stale, interrupted visit cannot block a later one.
+  const prior=Array.isArray(a.eclipseActive)?a.eclipseActive:[];
+  a.eclipseActive=[...prior.slice(-2),{kind,op}];
+ }
  return tx;
 }
 export function skillResult(a,kind,score,at,op){
- if(a.eclipseActive?.op!==op||a.eclipseActive.kind!==kind)throw Error('Turno ya cerrado.');
+ const pending=Array.isArray(a.eclipseActive)?a.eclipseActive:[a.eclipseActive].filter(Boolean);
+ if(!pending.some(t=>t.op===op&&t.kind===kind))throw Error('Turno ya cerrado.');
  const today=localDay(at),win=roundQuote(kind,score,false,!a.bonusDays?.[kind]||a.bonusDays[kind]<today);
  if(a.balance+win.wc>2147483647)throw Error('Saldo fuera de rango.');
  const tx=post(a,'arcade_result',win.wc,at,'win:'+op,{product:kind,reward:win.wc,prize:win.item});
  if(win.item){
   a.bonusDays={...a.bonusDays,[kind]:today};
-  a.eclipseItem={item:win.item,op};
+  storeGift(a,win.item,op);
  }
- delete a.eclipseActive;
+ a.eclipseActive=pending.filter(t=>t.op!==op);
+ if(!a.eclipseActive.length)delete a.eclipseActive;
  return tx;
 }
 export function completeGoal(a,key,amount,at){

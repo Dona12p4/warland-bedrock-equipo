@@ -556,7 +556,7 @@ function queueMeleeScream(s, tick, random = Math.random) {
 }
 function trackBlocked(s, e, p, tick) {
   const dist = Math.hypot(p.location.x - e.location.x, p.location.y - e.location.y, p.location.z - e.location.z);
-  if (dist > C.screamDamageRange || dist < 3) {
+  if (dist < 3) {
     s.blocked = null;
     return false;
   }
@@ -575,9 +575,14 @@ function screamVisible(e, p) {
   }
   return false;
 }
-function screamDamage(e, players, valid) {
+function screamDamage(e, players, valid, tracked) {
   const hits = [];
+  // The pursued player hears the directed pulse even through cover. Nearby
+  // witnesses still need line of sight and never receive the pulse twice.
+  if (tracked && valid(tracked) && tracked.dimension.id === e.dimension.id &&
+      tracked.applyDamage(C.screamDamage, { cause: "entityAttack", damagingEntity: e })) hits.push(tracked.id);
   for (const p of players) {
+    if (p.id === tracked?.id) continue;
     if (!valid(p) || p.dimension.id !== e.dimension.id || Math.hypot(p.location.x - e.location.x, p.location.y - e.location.y, p.location.z - e.location.z) > C.screamDamageRange || !screamVisible(e, p)) continue;
     if (p.applyDamage(C.screamDamage, { cause: "entityAttack", damagingEntity: e })) hits.push(p.id);
   }
@@ -626,6 +631,15 @@ function validPrey(p) {
   } catch {
     return false;
   }
+}
+function trackedPrey(e, s, tick) {
+  const p = s.target && world2.getEntity(s.target);
+  const limit = tick < (s.calledUntil ?? 0) ? C2.alertTargetRange : C2.pursuitRange;
+  if (validPrey(p) && p.dimension.id === e.dimension.id && distance(p.location, e.location) <= limit) return p;
+  s.target = null;
+  s.blocked = null;
+  s.calledUntil = 0;
+  return null;
 }
 function echoVisible(e, p) {
   if (!validPrey(p) || e.dimension.id !== p.dimension.id || distance(e.location, p.location) > (p.getProperty?.('warland:echo_worn') === true ? 6 : C2.echoRange)) return false;
@@ -702,6 +716,7 @@ function beginScream(e, s, p, tick, reason = "blocked") {
   s.phase = "alarm";
   s.start = tick;
   s.reason = reason;
+  s.lastScreamHits = [];
   s.pulseDone = false;
   s.directPending = false;
   s.blocked = null;
@@ -724,14 +739,15 @@ function stepGarganta(e, players, tick, random = Math.random) {
     else acquire(e,s,revenge,tick);
   }
   if (s.phase === "alarm") {
-    const p = s.target && world2.getEntity(s.target);
+    // Check the lock throughout the wind-up, not just on the damage tick.
+    const p = trackedPrey(e, s, tick);
     if (!s.pulseDone && tick - s.start >= C2.screamPulseTick) {
       s.pulseDone = true;
-      s.lastScreamHits = screamDamage(e, players, validPrey);
+      s.lastScreamHits = screamDamage(e, players, validPrey, p);
       if (s.reason !== "called_opening" && validPrey(p) && p.dimension.id === e.dimension.id) alertNearby(e, p, tick);
     }
     if (tick >= s.until) {
-      if (validPrey(p) && p.dimension.id === e.dimension.id && distance(p.location, e.location) <= C2.pursuitRange) acquire(e, s, p, tick);
+      if (p) acquire(e, s, p, tick);
       else {
         e.triggerEvent("warland:calm");
         s.phase = "idle";
@@ -741,8 +757,8 @@ function stepGarganta(e, players, tick, random = Math.random) {
     return s;
   }
   if (e.getProperty("warland:aggressive")) {
-    const p = s.target && world2.getEntity(s.target);
-    if (!validPrey(p) || p.dimension.id !== e.dimension.id || distance(p.location, e.location) > (tick < (s.calledUntil ?? 0) ? C2.alertTargetRange : C2.pursuitRange)) {
+    const p = trackedPrey(e, s, tick);
+    if (!p) {
       e.triggerEvent("warland:calm");
       s.phase = "idle";
       s.next = tick + 80;
@@ -758,6 +774,8 @@ function stepGarganta(e, players, tick, random = Math.random) {
     return s;
   }
   if (s.phase === "hunt") {
+    s.target = null;
+    s.calledUntil = 0;
     s.phase = "idle";
     s.next = tick + 60;
   }
@@ -770,7 +788,7 @@ function stepGarganta(e, players, tick, random = Math.random) {
       }
     }
     if (tick >= s.until) {
-      const p = s.target && world2.getEntity(s.target);
+      const p = trackedPrey(e, s, tick);
       mark(e, "detected", false);
       if (validPrey(p) && p.dimension.id === e.dimension.id) {
         if (!(random() < C2.screamDetectionChance && beginScream(e, s, p, tick, "rare_detection"))) acquire(e, s, p, tick);
@@ -781,6 +799,8 @@ function stepGarganta(e, players, tick, random = Math.random) {
       }
     }
   } else if (s.phase === "acquire" && tick >= s.until) {
+    s.target = null;
+    s.calledUntil = 0;
     e.triggerEvent("warland:calm");
     s.phase = "idle";
     s.next = tick + 80;

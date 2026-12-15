@@ -1,6 +1,33 @@
 import {system, world} from '@minecraft/server';
 
 const movers = new Map();
+const samples = new Map();
+// Half-blocks per second from real displacement. Clients play interpolated
+// keyframes between samples. Do not broadcast positions, clocks or idle ticks.
+export function sampleStride(entity, state, now) {
+  const p=entity.location, last=state.lastSample;
+  state.lastSample={x:p.x,z:p.z,t:now,dim:entity.dimension.id};
+  const ticks=last ? now-last.t : 0;
+  const d=last ? Math.hypot(p.x-last.x,p.z-last.z) : 0;
+  const moving=ticks>0 && ticks<=10 && last.dim===entity.dimension.id && d<=ticks*.65;
+  let speed=moving && d/ticks>.014 ? Math.max(1,Math.min(24,Math.round(d*40/ticks))) : 0;
+  const airborne=!entity.isOnGround && !entity.isInWater && (Math.abs(entity.getVelocity().y)>.035 || !!state.inAir);
+  if(entity.getProperty('warland:inspecting'))speed=0;
+  if(speed && state.stride && Math.abs(speed-state.stride)===1)speed=state.stride;
+  if(speed!==state.stride){entity.setProperty('warland:stride_speed',speed);state.stride=speed;}
+  if(airborne!==state.inAir){entity.setProperty('warland:airborne',airborne);state.inAir=airborne;}
+}
+system.runInterval(()=>{
+  // Round robin, bounded even when many chunks load together.
+  const count=Math.min(16,samples.size);
+  for(let i=0;i<count;i++){
+    const id=samples.keys().next().value, state=samples.get(id);
+    samples.delete(id);
+    if(!state || movers.get(id)!==state || !state.entity.isValid)continue;
+    samples.set(id,state);
+    try{sampleStride(state.entity,state,system.currentTick);}catch{state.lastSample=undefined;}
+  }
+},2);
 const inspectionTurns = new Map();
 const jumpingBursts = new Map();
 const between = (lo, hi, random = Math.random) => lo + Math.floor(random() * (hi - lo + 1));
@@ -28,6 +55,8 @@ export function setPace(entity, mode, tick = system.currentTick, random = Math.r
   if (!['walk', 'run', 'rest', 'search', 'inspect'].includes(mode)) return;
   entity.triggerEvent('warland:' + mode);
   const state = movers.get(entity.id) ?? {entity, nextInterest: tick + between(160, 300, random)};
+  state.entity = entity;
+  samples.set(entity.id,state);
   state.mode = mode;
   state.until = tick + (mode === 'run' ? between(180, 260, random) : mode === 'search' ? 300 : mode === 'inspect' ? 88 : mode === 'rest' ? between(30, 70, random) : between(90, 170, random));
   state.burstRemaining = mode === 'run' ? between(6, 10, random) : 0;
@@ -52,7 +81,7 @@ export function movementDebug(entity) {
 }
 
 export function trackMovement(entity) {
-  if (!movers.has(entity.id)) setPace(entity, 'walk');
+  if (movers.get(entity.id)?.entity !== entity) setPace(entity, 'walk');
 }
 
 export function tryRunningJump(entity, random = Math.random, tick = system.currentTick) {
@@ -133,4 +162,4 @@ system.runInterval(()=>{
     catch{inspectionTurns.delete(id);}
   }
 },1);
-world.afterEvents.entityRemove.subscribe(({removedEntityId}) => {movers.delete(removedEntityId);inspectionTurns.delete(removedEntityId);jumpingBursts.delete(removedEntityId);});
+world.afterEvents.entityRemove.subscribe(({removedEntityId}) => {samples.delete(removedEntityId);movers.delete(removedEntityId);inspectionTurns.delete(removedEntityId);jumpingBursts.delete(removedEntityId);});

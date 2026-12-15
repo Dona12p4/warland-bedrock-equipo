@@ -1,9 +1,8 @@
 import { world, system, Player } from '@minecraft/server';
-import { death } from './domain.js';
+import { death, heartCount } from './domain.js';
 // El máximo se guarda en la cuenta; el componente nativo controla los corazones del HUD.
 export function registerPlayerHealth(ctx) {
     const dead = new Set(), generations = new Map();
-    const losses = new Map();
     function restore(p, initialSpawn, recovery = 0) {
         const generation = (generations.get(p.id) ?? 0) + 1;
         generations.set(p.id, generation);
@@ -48,10 +47,6 @@ export function registerPlayerHealth(ctx) {
                                 ctx.audit('health_apply_failed', p.name, JSON.stringify({ maximumHealth: a.maximumHealth, actualMaximum: h.effectiveMax, initialSpawn }));
                                 return;
                             }
-                            const lost = losses.get(id);
-                            losses.delete(id);
-                            if (lost !== undefined)
-                                ctx.message(p, `§cVida máxima: ${a.maximumHealth / 2} corazones.${lost > 0 ? ' Has perdido ' + lost / 2 + ' corazón.' : ' Has alcanzado el mínimo de medio corazón.'}`, 'important');
                             ctx.audit('health_applied', p.name, JSON.stringify({ maximumHealth: a.maximumHealth, actualMaximum: h.effectiveMax, initialSpawn }));
                         }
                         catch (error) {
@@ -74,10 +69,16 @@ export function registerPlayerHealth(ctx) {
             const result = ctx.repo.mutate(id, a => death(a, ctx.season(), Date.now()));
             dead.add(p.id);
             generations.set(p.id, (generations.get(p.id) ?? 0) + 1);
-            if (result.globalEffect)
-                losses.set(id, result.lostHealth);
-            ctx.onDeath?.(p, result.insured);
-            ctx.audit('health_death', p.name, JSON.stringify({ ...result, maximumHealth: ctx.repo.get(id).maximumHealth }));
+            const maximumHealth = ctx.repo.get(id).maximumHealth;
+            ctx.onDeath?.(p, result.insured, result);
+            ctx.audit('health_death', p.name, JSON.stringify({ ...result, maximumHealth }));
+            // Queue the committed loss now. Delivery still waits for the
+            // player's return, independently of native health retries.
+            if (result.globalEffect) {
+                const lost=result.lostHealth;
+                ctx.message(p, 'Vida máxima de ' + heartCount(maximumHealth) +
+                    (lost === 2 ? '. Has perdido un corazón.' : lost === 1 ? '. Has perdido medio corazón.' : '. Ya estabas en el mínimo.'), 'important');
+            }
         }
         catch (error) {
             console.warn('[WARLAND3] Guardar pérdida de salud: ' + String(error));

@@ -3,7 +3,7 @@ import {PAST,inPast} from './past-policy.js';
 import {PAST_ARRIVAL,pastArrivalFrame,pastArrivalLight} from './past-arrival-policy.js';
 const jobs=new Map(),permissions=[InputPermissionCategory.Camera,InputPermissionCategory.Movement];
 const alive=p=>p.isValid&&(p.getComponent('minecraft:health')?.currentValue??0)>0;
-const deathOwns=p=>world.getDynamicProperty('warland:heart_overlay_v1')===true||!!p.getDynamicProperty('warland:heart_death_v1')||p.hasTag('warland_heart_spectator');
+const deathOwns=p=>!!p.getDynamicProperty('warland:heart_death_v1')||p.hasTag('warland_heart_spectator');
 const audit=(action,p,extra={})=>console.warn('[PAST_ARRIVAL] '+JSON.stringify({action,name:p?.name,...extra}));
 export const pastArrivalActive=p=>jobs.has(p.id)||p.hasTag(PAST_ARRIVAL.tag);
 export const pastArrivalDebug=()=>[...jobs.values()].map(s=>({id:s.p.id,elapsed:system.currentTick-s.start,emissions:s.emissions}));
@@ -29,15 +29,20 @@ export function stopPastArrival(p,reason='cancelled',land=true){
  if(s)audit('finished',p,{reason,emissions:s.emissions});
 }
 export function startPastArrival(p){
- if(!inPast(p)||!alive(p)||deathOwns(p)||p.hasTag(PAST.filmTag)||pastArrivalActive(p)||jobs.size>=PAST_ARRIVAL.maxConcurrent)return false;
+ // Wait for a public notice before starting. Once airborne, only the
+ // viewer's own death may take control of this camera.
+ if(world.getDynamicProperty('warland:heart_overlay_v1')===true||!inPast(p)||!alive(p)||deathOwns(p)||p.hasTag(PAST.filmTag)||pastArrivalActive(p)||jobs.size>=PAST_ARRIVAL.maxConcurrent)return false;
  const enabled=permissions.map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)]);
  if(enabled.some(([,v])=>!v))return false;
  const state={mode:p.getGameMode(),permissions:enabled,hidden:p.onScreenDisplay.getHiddenHudElements()};
- p.setDynamicProperty(PAST_ARRIVAL.key,JSON.stringify(state));p.addTag(PAST_ARRIVAL.tag);
+ if(!jobs.size){
+  try{
+   if(!p.dimension.runCommand('tickingarea add 224 40 -736 351 220 -673 wl_past_arrival_north true').successCount)return false;
+  }catch{return false}
+ }
  const s={p,start:system.currentTick+40,emissions:0};jobs.set(p.id,s);
  try{
-  // The existing central region plus 32 northern chunks cover the arrival.
-  if(jobs.size===1)p.dimension.runCommand('tickingarea add 224 40 -736 351 220 -673 wl_past_arrival_north true');
+  p.setDynamicProperty(PAST_ARRIVAL.key,JSON.stringify(state));p.addTag(PAST_ARRIVAL.tag);
   for(const c of permissions)p.inputPermissions.setPermissionCategory(c,false);
   p.setGameMode(GameMode.Spectator);p.onScreenDisplay.setHudVisibility(HudVisibility.Hide);
   p.onScreenDisplay.setTitle('WL_PAST|ARRIVAL',{subtitle:' ',fadeInDuration:0,stayDuration:PAST_ARRIVAL.ticks+40,fadeOutDuration:0});

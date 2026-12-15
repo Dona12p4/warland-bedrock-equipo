@@ -40,7 +40,11 @@
       },
       "render_controllers": [
         "controller.render.warland.regente"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_cascajo",
+        "texture_index": 0
+      }
     }
   }
 }

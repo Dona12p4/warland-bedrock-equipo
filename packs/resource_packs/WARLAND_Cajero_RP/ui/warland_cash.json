@@ -7008,7 +7008,12 @@
           ],
           "controls": [
             {
-              "standard@server_form.custom_form": {
+              "input_choice": {
+                "type": "panel",
+                "size": [
+                  0,
+                  0
+                ],
                 "visible": false,
                 "bindings": [
                   {
@@ -7018,6 +7023,38 @@
                     "binding_type": "view",
                     "source_property_name": "((#title_text - 'WL_CASH_WITHDRAW') = #title_text)",
                     "target_property_name": "#visible"
+                  }
+                ],
+                "controls": [
+                  {
+                    "standard@server_form.custom_form": {
+                      "visible": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "((#title_text - 'WL_VALUE|') = #title_text)",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "amount@warland_book.value_editor": {
+                      "visible": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'WL_VALUE|') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
                   }
                 ]
               }

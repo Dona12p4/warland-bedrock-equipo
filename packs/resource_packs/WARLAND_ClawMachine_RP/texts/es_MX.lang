@@ -1,0 +1,14 @@
+item.spawn_egg.entity.warland:claw_machine.name=Generar Máquina de peluches
+entity.warland:claw_machine.name=Máquina de peluches
+item.spawn_egg.entity.warland:peluche_caballo.name=Generar Peluche de caballo
+entity.warland:peluche_caballo.name=Peluche de caballo
+item.spawn_egg.entity.warland:peluche_conejo.name=Generar Peluche de conejo
+entity.warland:peluche_conejo.name=Peluche de conejo
+item.spawn_egg.entity.warland:peluche_gato.name=Generar Peluche de gato
+entity.warland:peluche_gato.name=Peluche de gato
+item.spawn_egg.entity.warland:peluche_hamster.name=Generar Peluche de hámster
+entity.warland:peluche_hamster.name=Peluche de hámster
+item.spawn_egg.entity.warland:peluche_perro.name=Generar Peluche de perro
+entity.warland:peluche_perro.name=Peluche de perro
+item.spawn_egg.entity.warland:peluche_rata.name=Generar Peluche de rata
+entity.warland:peluche_rata.name=Peluche de rata

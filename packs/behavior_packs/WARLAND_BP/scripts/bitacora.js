@@ -1,12 +1,12 @@
 import {world} from '@minecraft/server';
-import {localDay,W3,activeMission,seasonDay} from './warland3/domain.js';
+import {localDay,W3,activeMission,seasonDay,heartCount} from './warland3/domain.js';
 import {teamFor,canReleaseClaim,plotZones,zoneKey} from './core.js';
 import {guideMetals} from './forge-metals.js';
 import {eventCategory,eventChapters,eventBadges,eventDiscoveries} from './guide-events.js';
 import {guideDiagram,diagramForm} from './guide-visual.js';
 import {guideRecipes} from './guide-recipes.js';
 import {buildReferences,inlinePage} from './guide-links.js';
-import {available,entries} from './bitacora-guide.js';
+import {available,entries,CALENDAR,regionPages} from './bitacora-guide.js';
 
 const TABS=['Perfil','Misiones','Guía','Equipos','Parcelas','Ir al lobby'];
 const tabs=['profile','main','library/open','roster','plots','visit'];
@@ -21,15 +21,47 @@ const timeLabel=ms=>Math.floor(ms/3600000)+' h '+Math.floor((ms%3600000)/60000)+
 const lines=(heading,...detail)=>['§6'+heading+'§r',...detail].join('\n');
 const link=(text,page,icon)=>({text,page,icon:icon&&ART+icon});
 const countText=(n,one,many=one+'s')=>n+' '+(n===1?one:many);
-export const groups=['Fundamentos','Criaturas','Objetos','Mundos',...eventChapters];
-export const category=id=>eventCategory.has(id)?eventCategory.get(id):['warcoins','claims','teams','market'].includes(id)?0:
+export const groups=['Fundamentos','Criaturas','Objetos','Mundos',...eventChapters,'Biomas'];
+const guardianRewards=new Map([['warland:astado','warland:corona_resina'],['warland:quebramareas','warland:perla_tormenta']]);
+const cavePrizes=new Set(guardianRewards.values());
+export function lockedRoute(chapter,id){
+ if(chapter===7)return 'locked-region';
+ if((chapter===2||chapter===3)&&CALENDAR[id]?.[0]===3)return 'locked-umbral';
+ if(guardianRewards.has(id)||cavePrizes.has(id))return 'locked-guardian';
+ if(chapter!==1)return 'locked';
+ if(id.startsWith('warland_venue:rift_'))return 'locked-rift';
+ if(id.startsWith('warland_venue:')||id.startsWith('warland_meteor:'))return 'locked-beast';
+ if(id==='warland:mummy_creeper'||id==='warland:skeleton_creeper')return 'locked-future';
+ return Array.isArray(CALENDAR[id])?'locked-week':'locked-sighting';
+}
+const lockedDescriptions={
+ 'locked-umbral':'Se abre al registrar un bioma del Umbral o al empezar la tercera semana.',
+ 'locked-sighting':'Mira a la criatura de frente en supervivencia o aventura para registrar el encuentro.',
+ 'locked-week':'Descúbrela al verla en supervivencia o aventura. La ficha también se abrirá en la segunda semana.',
+ 'locked-future':'Esta criatura está reservada para una dificultad futura.',
+ 'locked-guardian':'Busca a un guardián en las grutas del Umbral y míralo de frente para descubrir su ficha y su recompensa.',
+ 'locked-rift':'La ficha se puede consultar durante el asalto de la grieta y el reparto del botín. El encuentro queda en Safari.',
+ 'locked-beast':'Observa a la criatura durante su acción especial a 40 bloques o menos, sin obstáculos. El Bestiario guardará el encuentro.'
+};
+export const category=id=>id.startsWith('atlas_')?7:eventCategory.has(id)?eventCategory.get(id):['warcoins','claims','teams','market'].includes(id)?0:
  ['past','umbral'].includes(id)?3:
+ cavePrizes.has(id)?2:
  ['warland:ambar_ancestral','warland:botas_raiz',...guideMetals.map(([id])=>id)].includes(id)?2:
  ['hog:confetti_gun','warland:peto_del_osario','warland:alarma','plush','warland:espada_espectral_prueba','warland:vision_umbral','warland:brujula_umbral_prueba','warland:claridad_umbral','warland:claridad_umbral_i'].includes(id)?2:1;
 const glyphs=['quest','creature','craft','sanctuary'];
 function visibleCards(day,player,pool=entries){
  if(world.getDynamicProperty?.('warland:guide_all')===true)return pool;
- return available(day,undefined,eventDiscoveries(player,world),pool);
+ const found=eventDiscoveries(player,world);
+ // A personal sighting can reveal the mob early. Event encounters keep
+ // their own observation and rift conditions, including in linked pages.
+ const list=player?.getDynamicProperty?.('warland:wildlife_1');
+ if(typeof list==='string')for(const id of list.split('|')){
+  if(id.startsWith('warland:')&&category(id)===1)found.add(id);
+  if(guardianRewards.has(id))found.add(guardianRewards.get(id));
+ }
+ const regions=player?.getDynamicProperty?.('warland:biomas_1');
+ if(typeof regions==='string')for(const id of regions.split('|'))if(id.startsWith('atlas_'))found.add(id);
+ return available(day,undefined,found,pool);
 }
 let refs;
 export function guideIndex(){return refs??=buildReferences(entries,category,guideRecipes)}
@@ -45,6 +77,7 @@ const itemGroups=[
  ['other','Utilidades y decoración','confetti_gun']
 ];
 function itemSection(id){
+ if(cavePrizes.has(id))return 'umbral';
  const part=id.split(':').at(-1);
  if(id.startsWith('warland:pico_'))return 'picks';
  if(/_(helmet|chestplate|leggings|boots)$|^(capucha|casco|yelmo|diadema|coraza|grebas|botas)_|^peto_del_osario$/.test(part))return 'armor';
@@ -74,7 +107,8 @@ function library(day,page,isAdmin,player){
 
  const root='library/'+(preview?'preview':'open'),note=preview?'Vista previa\nSolo admin':'Semana '+(1+Math.floor((day-1)/7))+'\nDía '+((day-1)%7+1);
  if(folder===undefined){
-  const rows=groups.map((label,i)=>({text:label,page:root+'/'+i,icon:i<4?ART+glyphs[i]:eventBadges[i-4]}));
+  const rows=groups.map((label,i)=>({text:label,page:root+'/'+i,icon:i===7?ART+'atlas_bosque_amatista':i<4?ART+glyphs[i]:eventBadges[i-4]}));
+  rows.splice(2,0,rows.pop()); // Display after creatures, retain old route numbers.
   if(isAdmin&&!preview)rows.unshift(link('Vista de administrador','library/preview','admin'));
   return {title:preview?'Catálogo':'Guía',symbol:'help',body:note,rows:[...rows,link('Volver',preview?'library/open':'profile','back')]};
  }
@@ -114,13 +148,32 @@ function library(day,page,isAdmin,player){
  const rows=chapter(i,group).map(entry=>{
   const [id,label,,icon]=entry;
   if(unlocked.has(entry))return {text:label,page:root+'/'+category(id)+'/'+id,icon:icon||ART+glyphs[i],guideJump:!!group};
-  const lock=id.startsWith('warland_venue:rift_')?'locked-rift':id.startsWith('warland_venue:')||id.startsWith('warland_meteor:')?'locked-beast':'locked';
-  const sprite=icon===ART+'face'?'face':icon?.startsWith(ART+'mob_')?icon.slice(ART.length):i===2||i===5?'craft':'help';
+  const lock=lockedRoute(i,id);
+  const sprite=i===7?id:icon===ART+'face'?'face':icon?.startsWith(ART+'mob_')?icon.slice(ART.length):
+    i===1&&icon?.startsWith('textures/ui/grutas/')?'mob_'+icon.split('/').pop():i===2||i===5?'craft':'help';
   return {text:'???',icon:ART+'locked_'+sprite,page:root+'/'+i+'/'+lock,guideJump:!!group};
  });
- if(item?.startsWith('locked'))return {title:'???',body:item==='locked-rift'?'Consulta esta ficha cuando haya una grieta abierta o se esté repartiendo su botín. Revisa la Agenda.':item==='locked-beast'?'Observa al coloso en acción a menos de 40 bloques con la vista despejada. El Bestiario guardará tu descubrimiento.':'Se revelará al avanzar la línea del tiempo.',detail:true,rows:[{...link('Volver',root+'/'+i,'locked_help'),guideBack:true}]};
+ // Offer the same field notes in Worlds, without leaking undiscovered areas.
+ if(i===3){
+  const known=new Set(visibleCards(day,player,regionPages).map(([key])=>key));
+  for(const note of guideIndex().byId.values()){
+   if(note.extra&&note.chapter===3&&(preview||known.has(note.guard))){
+    rows.push({text:note.title,icon:note.icon,page:root+'/3/'+note.id});
+   }
+  }
+ }
+ // List public support pages with their chapter. Keep guarded notes behind discovery.
+ if([0,4,5,6].includes(i)){
+  for(const note of guideIndex().byId.values()){
+   if(note.extra&&note.chapter===i&&!note.guard)rows.push({text:note.title,icon:note.icon,page:root+'/'+i+'/'+note.id});
+  }
+ }
+ if(item==='locked-region')return {title:'Bioma por descubrir',body:'Pasa 10 segundos seguidos en la misma zona de WARLAND. Si sales, el tiempo vuelve a cero. Para las grutas, baja hasta la sala.',detail:true,rows:[{...link('Volver',root+'/7','back'),guideBack:true}]};
+ if(item?.startsWith('locked'))return {title:'???',body:lockedDescriptions[item]??'Se revelará al avanzar la línea del tiempo.',detail:true,rows:[{...link('Volver',root+'/'+i,'locked_help'),guideBack:true}]};
  if(!rows.length)return {title:groups[i],body:'Las fichas aparecerán al desbloquearse en la línea del tiempo.',detail:true,rows:[link('Volver',root,glyphs[i])]};
- return {guideList:true,title:group?group[1]:groups[i],symbol:glyphs[i]||'help',body:note,rows:[...rows,link('Volver',group?root+'/2':root,'back')]};
+ const count=i===7?new Set((player?.getDynamicProperty?.('warland:biomas_1')||'').split('|')):null;
+ const progress=i===7&&!preview?chapter(i).filter(([id])=>count.has(id)).length+'/'+chapter(i).length+' biomas\n10 s seguidos':note;
+ return {guideList:true,title:group?group[1]:groups[i],symbol:glyphs[i]||'help',body:progress,rows:[...rows,link('Volver',group?root+'/2':root,'back')]};
 }
 // The scrolling panel keeps a single native index for each action.
 export function paginate(data,position=0){
@@ -169,7 +222,7 @@ export function journal(ctx,p,r,a,page,isAdmin,execute){
  if(['members','team-manage'].includes(page))return journal(ctx,p,r,a,'roster',isAdmin,execute);
  if(page==='progress'){
   return {title:'Progreso',symbol:'face',body:p.name,rows:[
-   ['Bloques rotos',r.broken,'plot'],['Colocados',r.placed,'plot'],['Misiones',a.generatedMissions+' WC','quest']
+   ['Bloques rotos',r.broken,'plot'],['Colocados',r.placed,'plot'],['Misiones y logros',a.generatedMissions+' WC','quest']
   ].map(([text,n,icon])=>({text:text+'   §6'+n,icon:ART+icon,page:'profile'})).concat(back('profile'))};
  }
  if(index<0)return;
@@ -200,7 +253,7 @@ export function journal(ctx,p,r,a,page,isAdmin,execute){
   secondary=team?link('Gestionar','team-manage'):{text:'Invitaciones',run:execute.invites};
  }else if(index===3){
   body=(a.market?.badge?'§d✦ §r':'')+p.name;
-  stats=[timeLabel(r.playMs),r.kills,r.mobs,r.deaths,a.balance,a.maximumHealth/2];
+  stats=[timeLabel(r.playMs),r.kills,r.mobs,r.deaths,a.balance,heartCount(a.maximumHealth,true)];
   primary={text:'Progreso',page:'progress'};
  }else{
   if(!isAdmin&&p.dimension?.id==='minecraft:the_end'){

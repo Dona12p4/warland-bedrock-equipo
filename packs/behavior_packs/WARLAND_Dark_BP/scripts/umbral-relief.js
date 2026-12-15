@@ -6,23 +6,48 @@ export function createUmbralRelief(world,cfg,noise,legacyTerrainAt,options){
  function savedRevision(cx,cz){
   const k=`wl_umbral_c3_${cx}_${cz}`;
   if(!revisions.has(k))revisions.set(k,Number(world.getDynamicProperty(k+'_revision'))||(world.getDynamicProperty(k)===true?7:revision));
+  if(revisions.size>4096)revisions.delete(revisions.keys().next().value);
   return revisions.get(k);
  }
- function blendAt(x,z){
+ function lateShell(cx,cz){
+  const n='wl_umbral_c3_'+cx+'_'+cz;
+  return world.getDynamicProperty(n+'_revision')===0&&world.getDynamicProperty(n+'_late')===true;
+ }
+ function useOriginalPlan(x,z){
+  const cx=Math.floor(x/16),cz=Math.floor(z/16);
+  return savedRevision(cx,cz)<revision&&lateShell(cx,cz);
+ }
+ function calculateBlend(x,z,plan){
   const cx=Math.floor(x/16),cz=Math.floor(z/16),k=cx+','+cz;
-  if(savedRevision(cx,cz)<revision)return 0;
+  if(!plan&&savedRevision(cx,cz)<revision)return 0;
   if(!boundaries.has(k)){
    const old=[];
-   for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++)if(savedRevision(cx+dx,cz+dz)<revision)old.push([(cx+dx)*16,(cz+dz)*16]);
+   for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++)if(savedRevision(cx+dx,cz+dz)<revision){
+    if(lateShell(cx+dx,cz+dz))continue;
+    old.push([(cx+dx)*16,(cz+dz)*16]);
+   }
    boundaries.set(k,old);
+   if(boundaries.size>1024)boundaries.delete(boundaries.keys().next().value);
   }
   let distance=options.transitionBlocks;
   for(const [bx,bz]of boundaries.get(k))distance=Math.min(distance,Math.hypot(Math.max(bx-x,0,x-(bx+16)),Math.max(bz-z,0,z-(bz+16))));
   const arrival=Math.hypot(x-cfg.arrival.x,z-cfg.arrival.z);
   return fade(clamp(distance/options.transitionBlocks))*fade(clamp((arrival-options.arrivalQuietRadius)/options.arrivalBlendBlocks));
  }
- function terrainAt(x,z){
-  const old=legacyTerrainAt(x,z),blend=blendAt(x,z);
+ // A landmark is decided for the whole cell, including any sample
+ // in a shell discovered after a neighbouring slice was already drawn.
+ // Only the shape sees the original plan. Ground, spawn and collision
+ // queries always see the historical column. No per-arch save data.
+ function landmarkBlendAt(x,z){return calculateBlend(x,z,useOriginalPlan(x,z))}
+ function landmarkSurfaceAt(x,z){
+  x=Math.floor(x/2)*2+.5;
+  z=Math.floor(z/2)*2+.5;
+  return sample(x,z,useOriginalPlan(x,z));
+ }
+ function blendAt(x,z){return calculateBlend(x,z,false)}
+ function terrainAt(x,z){return sample(x,z,false)}
+ function sample(x,z,plan){
+  const old=legacyTerrainAt(x,z,plan),blend=calculateBlend(x,z,plan);
   if(!blend)return old;
   // Two broad scales create basins/ridges; a local scale creates visible
   // terraces within a player's view. Soft steps keep connecting slopes.
@@ -37,5 +62,9 @@ export function createUmbralRelief(world,cfg,noise,legacyTerrainAt,options){
    solid:old.solid
   };
  }
- return {terrainAt,blendAt};
+ function invalidate(cx,cz){
+  revisions.delete('wl_umbral_c3_'+cx+'_'+cz);
+  for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++)boundaries.delete((cx+dx)+','+(cz+dz));
+ }
+ return {terrainAt,blendAt,invalidate,landmarkBlendAt,landmarkSurfaceAt};
 }

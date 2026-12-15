@@ -28,7 +28,7 @@ export async function openBestiaryProgress(p) {
     try {
         while (p.isValid) {
             const notes = observedSpecies(p), progress = readBestiaryProgress(p), summary = bestiarySummary(progress, notes);
-            const menu = new ActionFormData().title('Mi progreso · Colosos').body([
+            const menu = new ActionFormData().title('WL / Mi progreso · Colosos').body([
                 'Maestría · ' + masteryPages(progress).length + ' láminas al final del libro',
                 'Notas ' + summary.notes + '/' + bestiary.length + ' · Encuentros ' + summary.completed,
                 'Colección ' + Math.floor(100 * summary.completedSpecies / bestiary.length) + ' % · ' + summary.completedSpecies + '/' + bestiary.length + ' especies',
@@ -50,7 +50,7 @@ export async function openBestiaryProgress(p) {
             const entry = speciesProgress(readBestiaryProgress(p), page.kind);
             const observed = p.getDynamicProperty(observationKey(page.kind)) === true;
             const pending = entry.completed > 0 && hasPendingTrophy(p, page.kind);
-            const form = new ActionFormData().title(creatures[page.kind].name + ' · Progreso').body([
+            const form = new ActionFormData().title('WL / ' + creatures[page.kind].name + ' · Progreso').body([
                 'Nota ' + (observed ? 'descubierta.' : 'por descubrir.'),
                 'Observaciones registradas ' + entry.observations + ' · En equipo ' + entry.shared,
                 'Encuentros acumulados · ' + entry.completed,

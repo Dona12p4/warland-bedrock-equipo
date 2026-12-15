@@ -1,6 +1,6 @@
 // Fair, bounded admission into the existing cooperative terrain job.
 // A failing/unloaded edge cannot monopolize the first player's two slots.
-export function createTerrainStreaming({system,dimension,isGenerated,ensureChunk,pendingCount,radius=8,capacity=2}){
+export function createTerrainStreaming({system,dimension,isGenerated,ensureChunk,pendingCount,onReady,radius=8,capacity=2}){
  const roster=new Map(),failures=new Map();let scheduled=false,nextPlayer=0;
  const key=(x,z)=>x+','+z;
  function failed(cx,cz,error){
@@ -14,7 +14,8 @@ export function createTerrainStreaming({system,dimension,isGenerated,ensureChunk
   const d=dimension(),cx=Math.floor(p.location.x/16),cz=Math.floor(p.location.z/16);
   for(let ring=0;ring<=radius;ring++)for(let dx=-ring;dx<=ring;dx++)for(let dz=-ring;dz<=ring;dz++)if(Math.max(Math.abs(dx),Math.abs(dz))===ring){
    const x=cx+dx,z=cz+dz,k=key(x,z),f=failures.get(k);
-   if(isGenerated(x,z)||(f&&f.retry>system.currentTick))continue;
+   if(isGenerated(x,z)){onReady?.(x,z);continue;}
+   if(f&&f.retry>system.currentTick)continue;
    try{
     // getBlock alone can observe a chunk that is no longer fully available.
     if(!d.isChunkLoaded({x:x*16+8,y:80,z:z*16+8}))continue;

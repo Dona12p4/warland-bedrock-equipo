@@ -34,7 +34,11 @@
       },
       "render_controllers": [
         "controller.render.claw_machine"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_claw_machine",
+        "texture_index": 0
+      }
     }
   }
 }

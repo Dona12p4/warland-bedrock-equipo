@@ -43,6 +43,7 @@ class Form{title(value){titles.push(value);return this;}body(){return this;}butt
 Object.assign(c,{ADMIN_NAMES:[],operator:()=>false,owner:()=>false,ActionFormData:Form,ModalFormData:Form,FormCancelationReason:{UserBusy:'busy'},ItemTypes:{get:()=>false},registerMenuInput:fn=>input=fn,registerAction(){},performAction(){},W3:{},seasonDay:()=>1,freeBetaShop(){},teamTag(){},localDay(){},pastAdminPage(){}});
 c.world.getDynamicProperty=()=>false;c.system.runTimeout=f=>{waited+=2;f();};Object.assign(c,{activeMission:()=> 'easy',teamFor(){},localDay:()=>'',W3:{missionRewards:{easy:1,medium:2,hard:3}}});
 for(const file of ['forge-metals','guide-events','bitacora-guide','guide-recipes','guide-visual','guide-links'])vm.runInContext(read(file+'.js'),c);
+c.heartCount=vm.runInNewContext(read('warland3/domain.js')+'\nheartCount');
 vm.runInContext(read('bitacora.js'),c);
 vm.runInContext(read('inventory-menu.js'),c);
 const make=vm.runInContext('createInventoryMenu',c);make({ready:()=>true,recordFor:()=>({id:'a'}),teams:[],w3:{ensure(){},sync(){},repo:{get:()=>({days:{'':{easy:{target:600000,progress:0,paid:false}}},balance:7,maximumHealth:20})},getSeason:()=>({startedAt:null})},message:(p,s)=>messages.push(s)});
@@ -61,7 +62,7 @@ const inlineIndex=text=>c.paginate(entry).rows.findIndex(r=>r.text===text&&r.gui
 const coreIndex=inlineIndex('núcleos del meteorito');
 replies.push(...[coreIndex,0,inlineIndex('lingote de Luz'),0,inlineIndex('lingote de Oscuridad'),0,0].map(selection=>({selection})));
 await input(player,'library/open/5/warland_meteor:fragment');
-assert.deepEqual(titles,['WL ^ Fragmento astral','WL ~ Núcleo del meteorito','WL ^ Fragmento astral','WL ^ Lingote de Luz','WL ^ Fragmento astral','WL ^ Lingote de Oscuridad','WL ^ Fragmento astral','WL > Forja astral']);
+assert.deepEqual(titles,['WL ^ Fragmento astral','WL ~ Núcleo del meteorito','WL ^ Fragmento astral','WL ^ Lingote de Luz Refinado','WL ^ Fragmento astral','WL ^ Lingote de Oscuridad Refinado','WL ^ Fragmento astral','WL > Forja astral']);
 titles.length=0;replies.push({selection:coreIndex});
 await input(player,'library/open/5/warland_meteor:fragment');
 replies.push({selection:0});await input(player,'library/open/4/warland_meteor:core');

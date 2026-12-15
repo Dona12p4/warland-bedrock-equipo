@@ -6,13 +6,13 @@ let sidebar={objective:{id:'missions'}},attack=false;
 const p={id:'one',hasTag:t=>tags.has(t),getDynamicProperty:k=>playerProps.get(k),onScreenDisplay:{setTitle:value=>calls.push(value)}};
 const world={getAllPlayers:()=>[p],getDynamicProperty:k=>props.get(k),scoreboard:{getObjectiveAtDisplaySlot:()=>sidebar,clearObjectiveAtDisplaySlot:()=>{sidebar=undefined}},afterEvents:Object.fromEntries(['playerSpawn','playerLeave','playerDimensionChange'].map(k=>[k,{subscribe:f=>listeners[k]=f}]))};
 const system={currentTick:100,runInterval:()=>{}};
-const context=vm.createContext({world,system,account,DisplaySlotId:{Sidebar:'sidebar'},combatVisualActive:()=>attack,console});
-const source=fs.readFileSync('packs/behavior_packs/WARLAND_BP/scripts/personal-hud.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export /g,'');
+const context=vm.createContext({world,system,account,DisplaySlotId:{Sidebar:'sidebar'},combatVisualActive:()=>attack,inPanel:()=>tags.has('casino'),console});
+const source=(fs.readFileSync('packs/behavior_packs/WARLAND_BP/scripts/hud-timing.js','utf8')+'\n'+fs.readFileSync('packs/behavior_packs/WARLAND_BP/scripts/personal-hud.js','utf8')).replace(/^import .*;\r?\n/gm,'').replace(/export /g,'');
 vm.runInContext(source+'\nglobalThis.controller=registerPersonalHud(()=>account);',context);
 const update=()=>context.controller.update();
 update();assert.equal(sidebar,undefined,'A saved Missions sidebar must disappear');assert.equal(calls.at(-1),'WL_HUD|K1|37');
 for(let i=0;i<30;i++)update();assert.equal(calls.length,1,'No title spam while the balance is unchanged');
-for(const flag of ['warland_past_film','warland_lobby_cinematic','warland_past_arrival','devour','heart']){
+for(const flag of ['warland_past_film','warland_lobby_cinematic','warland_past_arrival','devour','heart','casino']){
  const before=calls.length;
  if(flag==='devour')playerProps.set('warland:devour_recovery','{}');else if(flag==='heart')props.set('warland:heart_overlay_v1',true);else tags.add(flag);
  for(let i=0;i<5;i++)update();assert.equal(calls.length,before,flag+' keeps its title/animation');

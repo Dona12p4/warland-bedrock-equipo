@@ -217,7 +217,7 @@ export function registerRiftEnchantCombat() {
             earlyKills.set(hit.arrowId, hit.player);
     });
     world.afterEvents.entityHurt.subscribe(({ hurtEntity, damageSource, damage }) => {
-        if (damage > 0 && hurtEntity instanceof Player && (hurtEntity.getComponent('minecraft:health')?.currentValue ?? 0) > 0)
+        if (damage > 0 && hurtEntity instanceof Player && hurtEntity.isValid && (hurtEntity.getComponent('minecraft:health')?.currentValue ?? 0) > 0)
             charge(hurtEntity, damageSource);
     });
     world.afterEvents.playerLeave.subscribe(({ playerId }) => { recentAttackers.delete(playerId); releases.delete(playerId); });

@@ -25,6 +25,20 @@
           "type": "bool",
           "default": false,
           "client_sync": true
+        },
+        "warland:stride_speed": {
+          "type": "int",
+          "range": [
+            0,
+            24
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland:airborne": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
         }
       }
     },
@@ -92,7 +106,7 @@
           "speed_multiplier": 1,
           "xz_dist": 12,
           "y_dist": 3,
-          "interval": 20
+          "interval": 3
         }
       },
       "warland:run": {

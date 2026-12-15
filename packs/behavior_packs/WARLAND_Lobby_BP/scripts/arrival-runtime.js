@@ -2,7 +2,7 @@ import {world,system,GameMode,InputPermissionCategory,EasingType,MolangVariableM
 import {lobbyConfig as cfg} from './lobby-config.js';
 import {safeArrival} from './lobby-policy.js';
 import {ARRIVAL,ARRIVAL_TITLE,ARRIVAL_THUNDER,CINEMATIC_TAG,RESPAWN_TAG,HEART_TAG,RECOVERY,arrivalFrame,lobbyRespawn,distance} from './arrival-policy.js';
-import {ARRIVAL_AUDIO_KEY,ARRIVAL_AUDIO,ARRIVAL_IMPACT,ARRIVAL_INTRO_PACKET,ARRIVAL_OFF_PACKET,ARRIVAL_SCENE_PACKET,ARRIVAL_SOUNDS,arrivalVariant} from './arrival-audio-policy.js';
+import {ARRIVAL_AUDIO_KEY,ARRIVAL_AUDIO,ARRIVAL_IMPACT,ARRIVAL_INTRO_PACKET,ARRIVAL_DEATH_PACKET,ARRIVAL_OFF_PACKET,ARRIVAL_SCENE_PACKET,ARRIVAL_SOUNDS,arrivalVariant} from './arrival-audio-policy.js';
 
 const jobs=new Map(),requests=new Map();
 let pastMusic=null,afterLanding=null;
@@ -97,7 +97,7 @@ export function startArrival(p,reason='preview',variant=selectedArrivalVariant()
   if(!audio.intro)p.onScreenDisplay.setTitle(ARRIVAL_SCENE_PACKET,{subtitle:' ',fadeInDuration:0,stayDuration:ARRIVAL.ticks,fadeOutDuration:0});
   p.teleport(s.at,{rotation:{x:0,y:180}});
   const frame=arrivalFrame(0,s.at);p.camera.setCamera('minecraft:free',{location:frame.location,facingLocation:frame.facingLocation});
-  if(audio.intro)p.onScreenDisplay.setTitle(ARRIVAL_INTRO_PACKET,{subtitle:' ',fadeInDuration:16,stayDuration:audio.intro-38,fadeOutDuration:20});
+  if(audio.intro)p.onScreenDisplay.setTitle(reason==='respawn'?ARRIVAL_DEATH_PACKET:ARRIVAL_INTRO_PACKET,{subtitle:' ',fadeInDuration:16,stayDuration:audio.intro-38,fadeOutDuration:20});
   else {emit(s,'vortex',{x:s.at.x,y:ARRIVAL.cloudY+2.1,z:s.at.z});s.scene=true;}
   p.playSound(audio.sound,{volume:audio.volume*(s.continuousMusic ? .35 : 1),pitch:1});
   audit('soundtrack',p,{variant,sound:audio.sound,landingTick:audio.intro+ARRIVAL.impact});

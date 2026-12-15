@@ -3,7 +3,7 @@
   "minecraft:entity": {
     "description": {
       "identifier": "warland_meteor:golden_owl",
-      "is_spawnable": false,
+      "is_spawnable": true,
       "is_summonable": true,
       "properties": {
         "warland_venue:owl_pose": {

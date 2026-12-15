@@ -33,7 +33,11 @@
       },
       "render_controllers": [
         "controller.render.warland_venue.rift_archer"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_rift_archer",
+        "texture_index": 0
+      }
     }
   }
 }

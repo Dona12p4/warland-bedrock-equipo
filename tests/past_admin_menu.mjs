@@ -9,7 +9,7 @@ const core={ADMIN_NAMES:['danielgamersc','hatsudemiku'],inPast:p=>p.past,
  startPastFilm:p=>calls.push(['film']),stopPastFilm:p=>calls.push(['stop']),unstuckPast:p=>calls.push(['unstuck']),
  pastArrivalActive:()=>flight,startPastArrival:()=>{calls.push(['flight']);return true;}};
 const ctx=vm.createContext(core);ctx.world={getDynamicProperty(){}};ctx.CommandPermissionLevel={GameDirectors:1,Admin:2,Any:0};vm.runInContext(read('operators.js'),ctx);vm.runInContext(read('past-admin-menu.js'),ctx);const page=vm.runInContext('pastAdminPage',ctx);
-const player={isValid:true,getDynamicProperty(){},name:'DanielGamerSC',id:'admin',past:false,runCommand:c=>calls.push(['command',c]),getComponent:()=>({currentValue:20})};
+const player={isValid:true,getDynamicProperty(k){return k==='warland:first_journey_v1'?'complete':undefined},name:'DanielGamerSC',id:'admin',past:false,runCommand:c=>calls.push(['command',c]),getComponent:()=>({currentValue:20})};
 assert.throws(()=>page({...player,name:'visitante'}),/administradores/);
 let data=page(player);
 assert.deepEqual(Array.from(data.rows.slice(0,-1),r=>r.id),['past-film','past-archive','past-intact','past-lobby','past-restart']);
@@ -24,14 +24,21 @@ Object.assign(ctx,{pastAdminPage:page,world:{beforeEvents:events,afterEvents:eve
 Object.assign(ctx,{activeMission:()=> 'easy',teamFor(){},localDay:()=>'',W3:{missionRewards:{easy:1,medium:2,hard:3}}});
 vm.runInContext(read('guide-events.js'),ctx);
 vm.runInContext(read('bitacora.js'),ctx);
+Object.assign(ctx,vm.runInNewContext(read('warland3/domain.js')+'\n({heartQuote,heartCount})'));
 vm.runInContext(read('inventory-menu.js'),ctx);const make=vm.runInContext('createInventoryMenu',ctx),messages=[];
-const menu=make({ready:()=>true,recordFor:()=>({id:'a'}),teams:[],w3:{insurance:{enabled:()=>false},ensure(){},sync(){},repo:{get:()=>({days:{'':{easy:{target:600000,progress:0,paid:false}}},balance:0,maximumHealth:20})},getSeason:()=>({startedAt:null,firstMandateAt:null})},message:(p,s)=>messages.push(s)});
+const menu=make({ready:()=>true,recordFor:()=>({id:'a'}),teams:[],w3:{insurance:{enabled:()=>false,unavailable:()=>ctx.world.gameRules.keepInventory?{title:'No necesario',reason:'Ya se conserva el inventario.'}:{title:'No disponible',reason:'Todavía no está activo.'}},ensure(){},sync(){},repo:{get:()=>({days:{'':{easy:{target:600000,progress:0,paid:false}}},balance:0,maximumHealth:20})},getSeason:()=>({startedAt:null,firstMandateAt:null})},message:(p,s)=>messages.push(s)});
 replies.push('Administración','Dimensiones','El Pasado y llegadas','Antes de la ceniza');
 await menu.open(player);
 assert.equal(forms[0].title,'WARLAND | Perfil');
 assert.deepEqual(forms[0].buttons.slice(0,9),['Perfil','Misiones','Guía','Equipos','Parcelas','Ir al lobby','Progreso','§r','Administración']);
 assert.equal(forms[3].title,'WL > El Pasado');assert.deepEqual(calls.at(-1),['enter',true]);assert.equal(forms.length,4);
-forms.length=0;await menu.open(player,'health');assert(forms[0].buttons.includes('Probar muerte'));
+ctx.world.gameRules={keepInventory:true};
+forms.length=0;await menu.open(player,'health');assert(forms[0].buttons.includes('Probar muerte'));assert(forms[0].buttons.includes('Vida completa'));
+assert(forms[0].buttons.includes('Seguro · No necesario'));
+assert(!forms[0].buttons.includes('Probar seguro · Gratis'));
+ctx.world.gameRules.keepInventory=false;
+forms.length=0;await menu.open(player,'health');
+assert(forms[0].buttons.includes('Seguro · No disponible'));
 forms.length=0;await menu.open(player,'events');assert(forms[0].buttons.includes('Lluvia de meteoritos'));
 forms.length=0;await menu.open(player,'main');assert(forms[0].buttons.includes('Globales'));
 forms.length=0;player.name='visitante';await menu.open(player);assert(!forms[0].buttons.includes('Administración'));
@@ -52,7 +59,7 @@ console.log('PASS: Administration/Beta navigation, authorized actions, hidden no
  forms.length=0;replies.push('Administrar OP');await menu.open(player,'powers');
  assert(forms.at(-1).buttons.includes('Dar OP · Prueba'));
  forms.length=0;await menu.open(player,'admin');assert(!forms.at(-1).buttons.includes('Siguiente'));
- assert.deepEqual(forms.at(-1).buttons,['Volver','Línea del tiempo','Dimensiones','Eventos','Salud y seguro','Poderes de admin']);
+ assert.deepEqual(forms.at(-1).buttons,['Volver','Línea del tiempo','Dimensiones','Eventos','Salud y seguro','Poderes de admin','Ver aviso inicial']);
  for(const f of forms)for(let i=2;i<f.buttons.length;i++)assert(f.icons[i]&&f.icons[i]!=='textures/ui/bitacora/admin',f.buttons[i]);
  ctx.world.getDynamicProperty=k=>k==='warland:operator_9'?'Prueba':true;
  forms.length=0;await menu.open({...player,...other},'powers');

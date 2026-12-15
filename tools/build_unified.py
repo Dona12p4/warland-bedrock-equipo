@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, shutil, uuid, zipfile, struct, zlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION=[0,8,106]
+VERSION=[0,8,124]
 BP_ID='0c8a75c4-f955-5e24-bacf-72e9b2cb02ec'
 RP_ID='3493724d-c395-54d4-929c-a229b0398abf'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -128,6 +128,10 @@ def build(out):
             if (dst/'scripts/components/warland_fireworks_bp/main.js').is_file():
                 entry+="import {operator as festivalOperator} from './components/warland_bp/operators.js';\nimport {registerFestivalAccess} from './components/warland_fireworks_bp/main.js';\nregisterFestivalAccess(festivalOperator);\n"
             entry+="import {registerJournal} from './components/warland_bp/bitacora.js';\nimport {visitLobby} from './components/warland_lobby_bp/player-visit.js';\nimport {currentDay as journalDay,manualDay,showTimeline} from './components/warland_lobby_bp/lobby-timeline-runtime.js';\nimport {registerWeekControl} from './components/warland_bp/warland3/runtime.js';\nregisterWeekControl({manualDay,showTimeline});\nimport {operator as journalOperator} from './components/warland_bp/operators.js';\nregisterJournal(p=>visitLobby(p,journalOperator),journalDay);\n"
+            if (dst/'scripts/components/warland_venue_bp/bedrock/TrialSignals.js').is_file():
+                entry+="import {registerPhaseTitle} from './components/warland_venue_bp/bedrock/TrialSignals.js';\nimport {showBossPhase} from './components/warland_bp/hud-timing.js';\nregisterPhaseTitle(showBossPhase);\n"
+            if (dst/'scripts/components/warland_venue_bp/bedrock/ColossusObservation.js').is_file():
+                entry+="import {registerDiscoveryListener} from './components/warland_venue_bp/bedrock/ColossusObservation.js';\nimport {notifyEventDiscovery} from './components/warland_bp/global-goals.js';\nregisterDiscoveryListener(notifyEventDiscovery);\n"
             if (dst/'scripts/components/warland_venue_bp/bedrock/Equipment.js').is_file():
                 entry+="import {setVenueSecondary} from './components/warland_bp/java-combat.js';\nimport {isScytheSecondary} from './components/warland_venue_bp/bedrock/Equipment.js';\nsetVenueSecondary(isScytheSecondary);\n"
             if (dst/'scripts/components/warland_dark_bp/terrain.js').is_file():
@@ -141,10 +145,15 @@ def build(out):
                 entry+="import {registerAction as registerMeteorAction} from './components/warland_bp/actions.js';\nimport {requireAccess as checkMeteorAdmin,operator as meteorAdmin} from './components/warland_bp/operators.js';\nimport {previewShower} from './components/warland_venue_bp/bedrock/Presentation.js';\nregisterMeteorAction('lluvia_astral',p=>{checkMeteorAdmin(p);previewShower(p,meteorAdmin)});\n"
             if (dst/'scripts/components/warland_bp/biome-visits.js').is_file():
                 entry+="""import {registerBiomeVisits} from './components/warland_bp/biome-visits.js';
-import {adminBiomeTrip} from './components/warland_dark_bp/main.js';
+import {adminBiomeTrip,menu as openUmbral} from './components/warland_dark_bp/main.js';
 import {cfg as darkGuideCfg} from './components/warland_dark_bp/void-config.js';
 import {caveHabitats as guideCaves} from './components/warland_dark_bp/umbral-caverns.js';
-registerBiomeVisits(darkGuideCfg.biomes.catalog,guideCaves,adminBiomeTrip);
+registerBiomeVisits(darkGuideCfg.biomes.catalog,guideCaves,adminBiomeTrip,openUmbral);
+import {registerRegionDiscoveries} from './components/warland_bp/region-discovery.js';
+import {isGenerated as regionReady,generatedBiomeAt as regionSaved,biomeAt as regionAt,caverns as regionCaves} from './components/warland_dark_bp/terrain.js';
+import {habitatForSpawn as regionHabitat} from './components/warland_dark_bp/umbral-habitat-population.js';
+registerRegionDiscoveries({ready:regionReady,caves:regionCaves,habitat:(x,z)=>regionHabitat(x,z,regionSaved,regionAt)});
+
 """
             (dst/'scripts/main.js').write_text(entry,encoding='utf-8')
         write(dst/'manifest.json',manifest)
@@ -153,6 +162,8 @@ registerBiomeVisits(darkGuideCfg.biomes.catalog,guideCaves,adminBiomeTrip);
     build_structures(out/'WARLAND_BP')
     from build_discoveries import build_discoveries
     report['discoveries']=build_discoveries(out/'WARLAND_BP',out/'WARLAND_RP')
+    from cash_inventory_icons import icon_map
+    report['cashInventoryIcons']=icon_map(out)
     from prepare_journey_audio import include as include_journey
     include_journey(stages,report)
     report['merged']=sorted(set(report['merged']))

@@ -37,8 +37,8 @@
         "controller.render.warland.palpador.filaments"
       ],
       "spawn_egg": {
-        "base_color": "#222320",
-        "overlay_color": "#a8a196"
+        "texture": "wl_egg_palpador_prototype",
+        "texture_index": 0
       }
     }
   }

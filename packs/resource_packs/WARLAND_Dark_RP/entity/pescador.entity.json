@@ -25,7 +25,8 @@
         "soltar": "animation.warland.pescador.soltar",
         "correr": "animation.warland.pescador.correr",
         "subir": "animation.warland.pescador.subir",
-        "sin_hilo": "animation.warland.pescador.sin_hilo"
+        "sin_hilo": "animation.warland.pescador.sin_hilo",
+        "plegar": "animation.warland.pescador.plegar"
       },
       "scripts": {
         "scale": "query.property('warland:maniobra') >= 9 ? 1.0 : (query.property('warland:maniobra') == 8 ? 0.76 : (query.property('warland:maniobra') == 7 ? 1.08 : 1.55))",
@@ -68,12 +69,19 @@
           },
           {
             "sin_hilo": "query.property('warland:maniobra') != 11"
+          },
+          {
+            "plegar": "query.property('warland:maniobra') != 10"
           }
         ]
       },
       "render_controllers": [
         "controller.render.warland.regente"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_pescador",
+        "texture_index": 0
+      }
     }
   }
 }

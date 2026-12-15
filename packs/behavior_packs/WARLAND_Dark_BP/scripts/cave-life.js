@@ -1,3 +1,5 @@
+import {awardForge} from './forge-drops.js';
+import {caveHit} from './cave-impact.js';
 // One record per den, in the Dark dimension only. The entity's home and
 // respawn deadline survive chunk unloading. No global searches per tick.
 import {world,system,EntitySwingSource,EntityDamageCause} from '@minecraft/server';
@@ -8,7 +10,7 @@ const kind=e=>e.typeId.split(':')[1],prop='warland:maniobra',home='warland:cave_
 const names=['candil','pescador','mordebrote','regente','cascajo','sierpe','voltaica'];
 const add=(p,x=0,y=0,z=0)=>({x:p.x+x,y:p.y+y,z:p.z+z});
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z), range=(a,b)=>Math.hypot(dist(a,b),a.y-b.y);
-const active=p=>p?.isValid&&p.dimension.id===dark&&!p.hasTag('warland_past_film')&&
+const active=p=>p?.isValid&&typeof p.getGameMode==='function'&&p.dimension.id===dark&&!p.hasTag('warland_past_film')&&
  !/creative|spectator/i.test(String(p.getGameMode()))&&p.getComponent('health')?.currentValue>0;
 const yaw=(a,b)=>Math.atan2(a.x-b.x,b.z-a.z)*180/Math.PI;
 function turn(e,angle){e.setRotation({x:0,y:angle})}
@@ -27,7 +29,7 @@ function clear(d,a,b){
 function strike(e,p,power,push=.18,up=.11){
  if(!active(p))return false;
  const a=e.location,b=p.location,l=Math.max(.1,dist(a,b));
- if(!p.applyDamage(power,{cause:EntityDamageCause.entityAttack,damagingEntity:e}))return false;
+ if(!caveHit(e,p,power))return false;
  p.applyKnockback({x:(b.x-a.x)/l*push,z:(b.z-a.z)/l*push},up);
  return true;
 }
@@ -66,7 +68,13 @@ function bind(mob,rec){
 }
 function revive(e){
  if(actors.has(e.id))return;
- const raw=e.getDynamicProperty(home);if(raw)bind(e,JSON.parse(raw));
+ const raw=e.getDynamicProperty(home);
+ if(raw){bind(e,JSON.parse(raw));return}
+ // /summon in the Umbral also gets a controller, but never owns a natural nest.
+ if(!e.typeId.startsWith('warland:')||!names.includes(kind(e))||e.dimension.id!==dark)return;
+ const a=kind(e)==='regente'?add(e.location,0,-1):e.location;
+ const rec={a,up:false,manual:true};
+ e.setDynamicProperty(home,JSON.stringify(rec));e.addTag('wl_cavern');bind(e,rec);
 }
 function issue(d,site,key,a,up,id){
  const pos=key==='regente'?resting(a,up):a;
@@ -78,16 +86,54 @@ function issue(d,site,key,a,up,id){
  if(key==='pescador')turn(mob,90*site.r);
  return bind(mob,rec);
 }
+function provoke(e,p){
+ if(!active(p))return;
+ const expires=system.currentTick+240;
+ const self=actors.get(e.id);
+ const defender=self?.name==='candil'||self?.name==='cascajo';
+ // Direct damage takes precedence over flight, a previous miner and patrol.
+ // Only proximity to a wounded Regente can recruit other defenders.
+ hurt.set(e.id,{p,expires,guard:defender});
+ if(self){
+  self.hide=0;self.flee=0;self.chase=null;
+  if(self.mode==='strike'&&self.target?.id!==p.id){
+   self.mode=null;self.wait=0;
+  }
+  if(self.name==='mordebrote'){self.miner=p;self.alertUntil=expires;}
+  if(!self.mode&&(defender||self.name==='mordebrote'))pose(e,0);
+ }
+ if(e.typeId!=='warland:regente')return;
+ if(self&&!self.manual)(self.contributors??=new Set()).add(p.id);
+ for(const [id,s] of actors){
+  if(!['candil','cascajo'].includes(s.name)||!s.mob.isValid||range(e.location,s.mob.location)>24)continue;
+  // Remember the actual attacker, not whoever happens to be closest.
+  if(!guarding(s)||hurt.get(id).p.id!==p.id){
+   if(s.mode==='strike'&&s.target?.id!==p.id){s.mode=null;pose(s.mob,0)}
+   if(!s.mode)s.wait=0;
+  }
+  hurt.set(id,{p,expires,guard:true});
+  s.hide=0;s.flee=0;s.chase=null;
+ }
+}
 world.afterEvents.entityHurt.subscribe(({hurtEntity:e,damageSource:source})=>{
- if(e.typeId==='minecraft:player'||!e.hasTag('wl_cavern'))return;
- const p=source.damagingEntity;
- if(active(p))hurt.set(e.id,{p,expires:system.currentTick+240});
+ if(!e.isValid||e.dimension.id!==dark||!e.typeId.startsWith('warland:')||!names.includes(kind(e)))return;
+ const p=source.damagingEntity?.typeId==='minecraft:player'?source.damagingEntity:
+  source.damagingProjectile?.getComponent('minecraft:projectile')?.owner;
+ if(!active(p))return;
+ revive(e);provoke(e,p);
 });
-world.afterEvents.entityDie.subscribe(({deadEntity:e})=>{
+world.afterEvents.entityDie.subscribe(({deadEntity:e,damageSource})=>{
  const s=actors.get(e.id);if(!s)return;
  clearGrip(s);actors.delete(e.id);hurt.delete(e.id);
+ if(s.manual)return;
  const until=world.getAbsoluteTime()+(s.name==='regente'?6000:1800);
  world.setDynamicProperty(s.id,until);deaths.set(s.id,until);
+ if(s.name==='regente'){
+  const team=s.contributors??new Set(),killer=damageSource?.damagingEntity;
+  if(active(killer))team.add(killer.id);
+  for(const p of s.dim.getPlayers({location:s.a,maxDistance:32}))
+   if(team.has(p.id)&&active(p))awardForge(p,'regente');
+ }
 });
 // A cap or a stalk cannot hang in air after the support is mined.
 const caps=new Set(['glowcap','ivory_fungus','sombrilla','fern'].map(k=>'warland:umbral_'+k));
@@ -103,17 +149,47 @@ world.afterEvents.playerBreakBlock.subscribe(({block,dimension:d})=>{
 function wake(s,p,ore){
  if(s.mode||!active(p))return;
  s.start=system.currentTick;s.mode='regente';s.target=p;s.ore=ore;s.bolts=[];s.hit=false;
+ s.focus={...s.a};s.frame=0;s.shock=null;
  s.heading=Math.atan2(p.location.x-s.a.x,p.location.z-s.a.z);s.mob.triggerEvent('warland:wake');
  queen(s,0);
 }
+const ores=new Set(['veta_corona','veta_eco','veta_brasa','umbral_resina','umbral_fulgurita','umbral_lagrima',
+ 'nacar_cuarzo','nacar_aguja','nacar_drusa','nacar_pendulo','nacar_manto','ambar_en_raiz','ambar_colgante'].map(k=>'warland:'+k));
+for(const ore of ['warland_meteor:core','minecraft:ancient_debris','minecraft:amethyst_cluster','minecraft:amethyst_block',
+ 'minecraft:budding_amethyst','minecraft:small_amethyst_bud','minecraft:medium_amethyst_bud','minecraft:large_amethyst_bud',
+ 'minecraft:raw_gold_block','minecraft:raw_iron_block','minecraft:raw_copper_block','minecraft:calcite'])ores.add(ore);
+export function caveMineral(ore){
+ return ores.has(ore)||/^minecraft:[a-z_]+_ore$/.test(ore);
+}
+let districts;
+function disturbFlowers(player,ore,point){
+ if(!active(player)||!caveMineral(ore))return;
+ // Only loaded neighbors; never generate or scan a cave from a pick swing.
+ const site=districts?.saved(Math.floor(point.x/16),Math.floor(point.z/16));
+ const room=site&&idOf(site,'mordebrote');
+ for(const s of actors.values()){
+  if(s.name!=='mordebrote'||!s.mob.isValid)continue;
+  const loc=s.mob.location,same=room&&s.id?.startsWith(room);
+  if(Math.abs(loc.y-point.y)>11||range(loc,point)>(same?32:24)||(room&&s.id&&!same))continue;
+  const direct=hurt.get(s.mob.id);
+  if(direct&&direct.expires>=system.currentTick&&active(direct.p))continue;
+  s.miner=player;s.alertUntil=system.currentTick+260;
+  if(!s.mode&&s.mob.getProperty(prop)===3)pose(s.mob,0);
+ }
+}
 world.afterEvents.playerBreakBlock.subscribe(ev=>{
- if(ev.dimension.id!==dark||ev.brokenBlockPermutation.type.id!=='warland:veta_corona')return;
+ if(ev.dimension.id!==dark)return;
  const loc=ev.block.center();
+ const ore=ev.brokenBlockPermutation.type.id;
+ disturbFlowers(ev.player,ore,loc);
+ if(ore!=='warland:veta_corona')return;
  for(const s of actors.values())if(s.name==='regente'&&s.mob.isValid&&range(s.a,loc)<8){
   wake(s,ev.player,loc);break;
  }
 });
 world.afterEvents.entityHitBlock.subscribe(ev=>{
+ if(ev.damagingEntity.typeId==='minecraft:player'&&ev.damagingEntity.dimension.id===dark)
+  disturbFlowers(ev.damagingEntity,ev.hitBlockPermutation?.type?.id??ev.hitBlock.typeId,ev.hitBlock.center());
  if(ev.hitBlockPermutation?.type.id==='warland:veta_corona'&&ev.damagingEntity.dimension.id===dark)
   ev.damagingEntity.dimension.playSound('warland.regente.pico',ev.hitBlock.center(),{volume:.5});
 });
@@ -135,24 +211,52 @@ function dive(s,t,at){
   const chest=add(victim.location,0,1),contact=sweepPoint(from,at,chest);
   if(dist(contact,chest)>2.36||Math.abs(contact.y-chest.y)>1.98||!clear(s.dim,contact,chest))continue;
   if(strike(s.mob,victim,7,.26)){
-   s.diveHits.add(victim.id);dust(s.dim,'regente_choque',chest);
+   s.hit=true;s.diveHits.add(victim.id);dust(s.dim,'regente_choque',chest);
   }
  }
 }
+// Slide the combat origin without changing the saved roost. Commit to the
+// dive and the slam before contact, so a last-second sidestep still works.
+function followFlight(s,t){
+ const a=s.focus,b=s.target.location,h=dist(a,b);
+ if(t<19||t>=62&&t<94||t>=190&&t<233||h<3)return;
+ const u=Math.min(h-3,t<62?.33:.25)/h;
+ const next=add(a,(b.x-a.x)*u,0,(b.z-a.z)*u);
+ if(range(next,s.a)>38)return;
+ const floor=foothold(s.dim,next.x,next.z,a.y+1,1);
+ if(!floor||Math.abs(floor.y-a.y-1)>1.1)return;
+ next.y+=Math.max(-.16,Math.min(.16,floor.y-1-a.y));
+ if(clear(s.dim,add(a,0,1.7),add(next,0,1.7))&&!s.dim.getBlock(add(next,0,2.5))?.isSolid)s.focus=next;
+}
+function shockwave(s,at,t){
+ if(t===203){
+  const floor=foothold(s.dim,at.x,at.z,at.y,2);
+  s.shock={origin:floor??add(at,0,-.42),hit:new Set()};
+ }
+ const {origin,hit}=s.shock;
+ if([203,205,206].includes(t))dust(s.dim,'regente_onda',add(origin,0,.22+.115*(t-203)));
+ // Check the growing ring, including the final tick. Count each player once.
+ const radius=Math.min(10,2+(t-203)*1.6);
+ for(const v of s.dim.getPlayers({location:origin,maxDistance:radius+1})){
+  if(hit.has(v.id)||!active(v)||dist(origin,v.location)>radius||Math.abs(origin.y-v.location.y)>2.4)continue;
+  if(!clear(s.dim,add(origin,0,.75),add(v.location,0,1))||!strike(s.mob,v,7,.24,.21))continue;
+  if(!hit.size)s.dim.playSound('warland.regente.golpe',origin,{volume:.76,pitch:.81});
+  hit.add(v.id);dust(s.dim,'regente_choque',add(v.location,0,1));
+ }
+}
 function queen(s,t){
- const {a,mob:m,target:p,dim:d,up}=s;
- if(!active(p)||range(a,p.location)>29){
-  const other=d.getPlayers({location:a,maxDistance:27}).filter(active).sort((x,y)=>dist(x.location,a)-dist(y.location,a))[0];
+ const {mob:m,target:p,dim:d,up}=s;
+ if(!active(p)||range(s.a,p.location)>43){
+  const other=d.getPlayers({location:s.a,maxDistance:41}).filter(active).sort((x,y)=>dist(x.location,s.a)-dist(y.location,s.a))[0];
   if(other){s.target=other;return queen(s,t)}
   m.triggerEvent('warland:rest');
   s.mode='return';s.start=system.currentTick;s.from=m.location;pose(m,7);s.wait=system.currentTick+75;return;
  }
  // Continue airborne while the intruder is here. Start a new dive, never
  // replay the cut from the sleeping pose while combat is active.
- if(t>=260){
-  s.start=system.currentTick-41;s.bolts=[];s.hit=false;
-  return queen(s,41);
- }
+ if(t===41){s.bolts=[];s.hit=false;s.shock=null}
+ followFlight(s,t);
+ const a=s.focus;
  if(t>40&&(t<62||t>93&&t<161||t>230)){
   const a2=Math.atan2(p.location.x-a.x,p.location.z-a.z)-s.heading;
   s.heading+=Math.max(-.12,Math.min(.12,Math.atan2(Math.sin(a2),Math.cos(a2))));
@@ -162,7 +266,10 @@ function queen(s,t){
  const co=Math.cos(theta),si=Math.sin(theta),offset=([x,y,z])=>add(a,co*x+si*z,y,co*z-si*x);
  const pos=offset(planes.paths[key][i]),w=Math.max(0,1-t/21),correct=w*w*(3-2*w);
  if(up)pos.y+=.52*correct;else pos.z-=.78*correct;
- pose(m,k);m.teleport(pos,{rotation:{x:0,y:-theta*180/Math.PI}});
+ pose(m,k);
+ const block=d.getBlock(pos);
+ if(block&&!block.isSolid&&clear(d,m.location,pos))m.teleport(pos,{rotation:{x:0,y:-theta*180/Math.PI}});
+ else Object.assign(pos,m.location);
  const at=add(pos,0,.45),goal=p.location;
  function hit(origin,h,v,damage,force){
   s.hit=dist(origin,goal)<=h&&Math.abs(origin.y-goal.y)<v&&clear(d,at,add(goal,0,1))&&strike(m,p,damage,force);
@@ -173,7 +280,7 @@ function queen(s,t){
  const j=[118,130,142].indexOf(t);
  if(j>=0){
   const g=add(goal,0,1.28);
-  if(dist(a,g)<=22)for(const [n,w] of planes.emit[j].entries())s.bolts.push({src:offset(w),g,time:t,side:n?1:-1});
+  if(dist(a,g)<=32)for(const [n,w] of planes.emit[j].entries())s.bolts.push({src:offset(w),g,time:t,side:n?1:-1});
  }
  let reached=false;
  for(const b of s.bolts){
@@ -184,18 +291,25 @@ function queen(s,t){
   dust(d,'regente_escama',pt);if(f===1&&!reached){hit(end,1.05,2.1,2,.068);reached=true}
  }
  if([134,146,158].includes(t)&&!reached)s.hit=false;
- if([203,205,206].includes(t))dust(d,'regente_onda',add(a,0,.22+.115*(t-203),.12));
- if(t===223)hit(a,10,1.75,7,.24);
- if(t===182&&m.getComponent('health').currentValue<90){
+ if(t>=203&&t<=210)shockwave(s,pos,t);
+ if(t===182&&m.getComponent('health').currentValue<m.getComponent('health').effectiveMax/2){
   const g=add(goal,0,1);
   for(const side of [-1,1])s.bolts.push({src:add(pos,side*.9,.6,0),g,time:t,side});
   d.playSound('warland.regente.pico',at,{volume:.65,pitch:.7});
  }
  for(const [frame,name,volume,pitch] of planes.events){
-  if(frame!==t)continue;
+  if(frame!==t||frame===223)continue;
   const contact=['golpe','esquirla'].includes(name);
   if(contact&&!s.hit)continue;
   d.playSound('warland.regente.'+name,t===0?s.ore:contact?goal:at,{volume,pitch});
+ }
+}
+// Match the RP clock at 23/20. Do not skip short cues or hit samples.
+function queenTick(s,t){
+ const steps=Math.floor(t*23/20)-Math.floor((t-1)*23/20);
+ for(let i=0;i<steps&&s.mode==='regente';i++){
+  s.frame=s.frame>=247?41:s.frame+1;
+  queen(s,s.frame);
  }
 }
 // One fisher per player. References live only while both actors are together.
@@ -207,7 +321,7 @@ function clearGrip(s){
 }
 function retreat(s){
  clearGrip(s);
- s.target=null;s.land=null;s.wait=system.currentTick+115;s.mode='retreat';s.start=system.currentTick;
+ s.target=null;s.land=null;s.runTo=null;s.wait=system.currentTick+115;s.mode='retreat';s.start=system.currentTick;
  if(!s.mob.isValid)return;
  s.origin=s.mob.location;pose(s.mob,9);
 }
@@ -233,6 +347,13 @@ function struggle(s,player){
 // In first person the crown is above the reticle. A deliberate attack in the
 // air is accepted as a struggle. Another player must strike the actual mob.
 world.afterEvents.playerSwingStart.subscribe(({player,swingSource})=>{
+ if(swingSource===EntitySwingSource.Mine){
+  if(actors.size&&active(player)){
+   const b=player.getBlockFromViewDirection({maxDistance:6})?.block;
+   if(b)disturbFlowers(player,b.typeId,b.center());
+  }
+  return;
+ }
  if(swingSource!==EntitySwingSource.Attack&&swingSource!==EntitySwingSource.None)return;
  const s=clinging.get(player.id);if(s)struggle(s,player);
 });
@@ -273,8 +394,8 @@ function landing(s){
 }
 // Bounded local search only when choosing the next leg. Stops at walls,
 // unloaded chunks and drops larger than one. No chunk tickets.
-function trail(s,l){
- const h=s.a,front=[{pos:l,prev:null,cost:0}],visited=new Set(),score=q=>q.cost+dist(q.pos,h);
+function trail(s,l,h=s.a){
+ const front=[{pos:l,prev:null,cost:0}],visited=new Set(),score=q=>q.cost+dist(q.pos,h);
  let best=front[0];
  for(let i=0;i<48&&front.length;i++){
   front.sort((a,b)=>score(b)-score(a));
@@ -294,6 +415,24 @@ function trail(s,l){
  while(best.prev){path.push(best.pos);best=best.prev}
  return path;
 }
+// If it fell right under its line, first scuttle across a supported stretch
+// of floor. The head otherwise climbed again before completing a single step.
+function runway(s,l){
+ if(dist(l,s.a)>=5)return;
+ const away=Math.atan2(l.z-s.a.z,l.x-s.a.x);
+ let best;
+ for(const offset of [0,1.2,-1.2,2.4,-2.4]){
+  let point=l;
+  for(let i=1;i<=5;i++){
+   const q=foothold(s.dim,l.x+i*Math.cos(away+offset),l.z+i*Math.sin(away+offset),point.y);
+   if(!q||Math.abs(q.y-point.y)>.6||!clear(s.dim,add(point,0,.5),add(q,0,.5)))break;
+   point=q;
+  }
+  if(dist(point,l)>=2&&(!best||dist(point,s.a)>dist(best,s.a)))best=point;
+  if(best&&dist(best,s.a)>=5)break;
+ }
+ return best;
+}
 function returnToBranch(s,t){
  const {mob:m,dim:d,a:h}=s,l=m.location;
  if(s.mode==='retreat'){
@@ -309,7 +448,8 @@ function returnToBranch(s,t){
   m.teleport(to);
   if(u>=1){
    s.mode='floor';s.path=null;s.replan=0;s.start=system.currentTick;
-   turn(m,yaw(to,h));pose(m,10);sfx(d,'pescador_suelo',to,.61);
+   s.runTo=runway(s,to);
+   turn(m,yaw(to,s.runTo??h));pose(m,10);sfx(d,'pescador_suelo',to,.61);
   }
   return;
  }
@@ -320,19 +460,23 @@ function returnToBranch(s,t){
   return;
  }
  if(!d.isChunkLoaded(h))return;
- if(dist(l,h)<.23&&Math.abs(l.y-h.y)<=1&&clear(d,add(l,0,.1),add(h,0,3.25))){
+ if(s.runTo&&(dist(l,s.runTo)<.74||t>42)){s.runTo=null;s.path=null;s.replan=0}
+ if(!s.runTo&&dist(l,h)<.23&&Math.abs(l.y-h.y)<=1&&clear(d,add(l,0,.1),add(h,0,3.25))){
   s.origin=l;s.mode='climb';s.start=system.currentTick;
   pose(m,11);sfx(d,'sedal',l,.48,.78);return;
  }
  if(t<s.replan)return;
  if(!s.path?.length){
-  s.path=trail(s,l);
+  s.path=trail(s,l,s.runTo??h);
   if(!s.path.length){
-   if(dist(l,h)<.7&&Math.abs(l.y-h.y)<=1)s.path.push({...h,y:l.y});
+   if(s.runTo){s.runTo=null;return}
+   // A summoned creature can have a home on the corner of four cells.
+   // From any adjacent centre the last diagonal is sqrt(0.5), not 0.7.
+   if(dist(l,h)<1.05&&Math.abs(l.y-h.y)<=1&&clear(d,add(l,0,.5),add(h,0,.5)))s.path.push({...h,y:l.y});
    else{s.replan=t+20;return}
   }
  }
- const b=s.path.at(-1),u=Math.min(1,.24/Math.max(.001,dist(l,b)));
+ const b=s.path.at(-1),u=Math.min(1,.17/Math.max(.001,dist(l,b)));
  const to=mixPos(l,b,u),step=b.y-l.y;
  // Rise before crossing a ledge and descend after leaving it.
  if(step>0)to.y=Math.min(b.y,l.y+.25);
@@ -358,7 +502,7 @@ function hunt(s,t){
  const {mob:m,target:p,dim:d}=s;
  if(s.mode==='retreat'||s.mode==='floor'||s.mode==='climb'){
   if(t>80&&t%20===1&&(!s.dim.isChunkLoaded(s.a)||!d.getPlayers({location:s.a,maxDistance:52}).length)){
-   if(!m.nameTag)m.remove();
+   if(!s.manual&&!m.nameTag)m.remove();
    actors.delete(m.id);hurt.delete(m.id);return;
   }
   returnToBranch(s,t);return;
@@ -390,7 +534,7 @@ function hunt(s,t){
   if(range(m.location,head)>8){retreat(s);return}
   m.teleport(head,{rotation:{x:0,y:p.getRotation().y}});
   if(t%18===0){
-   p.applyDamage(3,{cause:EntityDamageCause.entityAttack,damagingEntity:m});
+   caveHit(m,p,3);
    sfx(d,'pescador_mordida',head,.52,.92+Math.random()*.11);
   }
   if(t%18===9&&s.hits<20)p.onScreenDisplay.setActionBar('§f'+s.hits+' §7/ §f20');
@@ -404,7 +548,7 @@ const attacks={
 };
 function warning(s,p,n){
  const {name:k,mob:m,dim:d}=s,[poseId,,,reach,sound]=attacks[k];
- s.target=p;s.mode='strike';s.start=n;s.chase=null;s.wait=n+attacks[k][2]+(k==='mordebrote'?10:16);
+ s.target=p;s.mode='strike';s.start=n;s.chase=null;s.wait=n+attacks[k][2]+4;
  s.yaw=yaw(m.location,p.location);s.origin=m.location;
  turn(m,s.yaw);
  if(k==='sierpe')s.step=Math.max(0,Math.min(2.65,dist(m.location,p.location)-1.65));
@@ -433,15 +577,25 @@ function animate(s,t){
  const {mob:m,name:k,dim:d,target:p}=s,[,hit,end,reach]=attacks[k];
  if(t>=end||!active(p)){
   s.mode=null;
-  if(k==='candil'||k==='cascajo'){
+  if((k==='candil'||k==='cascajo')&&!guarding(s)){
    s.hide=system.currentTick+(k==='candil'?68:55);hurt.delete(m.id);pose(m,2);
-  }else pose(m,k==='pescador'?4:0);
+  }else pose(m,k==='pescador'?4:k==='mordebrote'&&system.currentTick>=s.alertUntil?3:0);
   return;
  }
  const v=p.location,l=m.location,head=add(l,0,k==='pescador'?2.2:.8),chest=add(v,0,1);
  // Native stroll used to turn the body away just before impact.
  if(t<hit-(k==='sierpe'?8:4))s.yaw=yaw(l,v);
  turn(m,s.yaw);
+ // A defender may start closing its pincers just as the pollen pushes the
+ // miner away. Plant a short step while aiming, then commit for four ticks.
+ if(k==='cascajo'&&guarding(s)&&(t===3||t===8)){
+  const h=dist(l,v);
+  if(h>2.1&&h<3.6){
+   const x=(v.x-l.x)/h,z=(v.z-l.z)/h,step=Math.min(.15,(h-2.1)*.27);
+   const foot=foothold(d,l.x+x*.85,l.z+z*.85,l.y);
+   if(foot&&Math.abs(foot.y-l.y)<.15&&clear(d,head,chest))m.applyImpulse({x:step*x,y:0,z:step*z});
+  }
+ }
  if(k==='sierpe'&&t>=11&&t<=18){
   const ang=s.yaw*Math.PI/180,f=s.step/8;
   const goal=add(l,-Math.sin(ang)*f,0,Math.cos(ang)*f);
@@ -473,37 +627,84 @@ function animate(s,t){
  if(near>(k==='sierpe'?2.45:reach)||Math.abs(v.y-l.y)>2.9||!clear(d,head,chest))return;
  if(k!=='candil'&&diff>(k==='sierpe'?44:60))return;
  if(k==='candil'){
-  p.addEffect('slowness',30,{amplifier:0,showParticles:false});hurt.delete(m.id);return;
+  p.addEffect('slowness',30,{amplifier:0,showParticles:false});
+  if(guarding(s)&&hurt.get(m.id).p.id===p.id)strike(m,p,3,.1);
+  return;
  }
  if(strike(m,p,{cascajo:5,mordebrote:7,sierpe:7}[k])){
   sfx(d,k+'_hit',chest,.8);
   if(k==='mordebrote')p.addEffect('poison',36,{amplifier:0,showParticles:false});
  }
 }
+// Schedule the defenders' visible attacks separately, not two hits inside
+// the same hurt-immunity window. The normal player invulnerability still applies.
+const guardImpacts=new WeakMap();
+function guardReady(s,p,n){
+ if(!guarding(s))return true;
+ const impact=n+attacks[s.name][1];
+ if(impact<(guardImpacts.get(p)??-100)+12)return false;
+ guardImpacts.set(p,impact);return true;
+}
+function guarding(s){
+ const a=hurt.get(s.mob.id);
+ return a?.guard&&a.expires>=system.currentTick&&active(a.p);
+}
+// Keep sight of a retreating player. When sight is lost the mob can
+// investigate the last seen position, but cannot track through stone.
+function track(s,players,n){
+ const a=s.mob.location,d=s.dim;
+ let p,best=Infinity;
+ for(const q of players){
+  const h=range(a,q.location);
+  if(h>36||range(s.a,q.location)>43||h>=best)continue;
+  if(!clear(d,add(a,0,.8),add(q.location,0,1)))continue;
+  if(q===s.prey){p=q;break}
+  p=q;best=h;
+ }
+ if(p){
+  s.prey=p;s.lastSeen={...p.location};s.until=n+60;
+ }else if(n>=s.until||!active(s.prey)||!players.includes(s.prey)||dist(a,s.lastSeen)<.65){
+  s.prey=null;s.lastSeen=null;
+ }
+ return p;
+}
 // Short strides instead of one large shove every half second.
 function advance(s){
  const {mob:m,name:k,chase:p,dim:d}=s;
  if(!active(p)||s.mode||system.currentTick>s.chaseUntil)return false;
- const a=m.location,b=p.location,h=dist(a,b);
- if(h<attacks[k][3]-.3||h>15||range(s.a,a)>23)return false;
- const x=(b.x-a.x)/h,z=(b.z-a.z)/h;
- const front=add(a,x*.65,0,z*.65);
- if(!d.getBlock(add(front,0,-.25))?.isSolid||d.getBlock(add(front,0,.52))?.isSolid)return false;
- const pace=k==='mordebrote'?.315:k==='sierpe'?.255:.15,v=m.getVelocity();
- const impulse=Math.max(0,Math.min(pace,pace-x*v.x-z*v.z));
- turn(m,yaw(a,b));
- if(impulse>.01)m.applyImpulse({x:x*impulse,y:0,z:z*impulse});
+ const a=m.location,b=s.lastSeen,h=dist(a,b);
  s.stride=system.currentTick+2;
+ if(h<(s.searching ? .65 : attacks[k][3]-.3)||h>38||range(s.a,a)>42)return false;
+ const dir=Math.atan2(b.z-a.z,b.x-a.x);
+ let x,z,step;
+ for(const angle of [dir,dir+.78,dir-.78,dir+1.3,dir-1.3]){
+  x=Math.cos(angle);z=Math.sin(angle);
+  const next=foothold(d,a.x+x*.94,a.z+z*.94,a.y);
+  if(next&&Math.abs(next.y-a.y)<1.05){step=next.y-a.y;break}
+ }
+ if(step===undefined)return false;
+ const pace=k==='mordebrote'?.32:k==='sierpe'?.30:.24,v=m.getVelocity();
+ const impulse=Math.max(0,Math.min(pace,pace-x*v.x-z*v.z));
+ turn(m,yaw(a,add(a,x,0,z)));
+ const lift=step>.65&&m.isOnGround ? .43 : 0;
+ if(impulse>.01||lift)m.applyImpulse({x:x*impulse,y:lift,z:z*impulse});
  return true;
 }
 function think(s,players,n,witnesses=players){
  const {mob:m,dim:d,name:k}=s,l=m.location;
- let p,near=16;
+ let p,near=Infinity;
  if(k==='pescador'&&s.wait>n)return;
  if(s.hide>n&&!hurt.has(m.id)){pose(m,2);return}
  const anger=hurt.get(m.id);
  if(anger&&(!active(anger.p)||anger.expires<n))hurt.delete(m.id);
- if(k==='candil'||k==='cascajo'){
+ if(hurt.has(m.id))players=[anger.p];
+ if(k==='mordebrote'){
+  if(!(s.alertUntil>n)||!active(s.miner)){
+   s.prey=null;s.chase=null;s.lastSeen=null;s.miner=null;
+   pose(m,3);return;
+  }
+  players=[s.miner];
+ }else if(k==='candil'||k==='cascajo'){
   if(hurt.has(m.id)){players=[anger.p];s.hide=0;s.flee=0}
   else{
    const alarm=witnesses.find(q=>range(l,q.location)<7&&clear(d,add(l,0,.6),add(q.location,0,1)));
@@ -522,7 +723,10 @@ function think(s,players,n,witnesses=players){
    s.flee=0;players=[];
   }
  }
- for(const item of players){
+ const mobile=['candil','cascajo','sierpe','mordebrote'].includes(k);
+ if(mobile){
+  p=track(s,players,n);if(p)near=range(l,p.location);
+ }else for(const item of players){
   const delta=range(l,item.location);
   if(delta<near){near=delta;p=item}
  }
@@ -530,11 +734,10 @@ function think(s,players,n,witnesses=players){
   if(hurt.has(m.id)&&s.wait<=n)wake(s,anger.p,l);
   return;
  }
- const mobile=['candil','cascajo','sierpe','mordebrote'].includes(k);
  if(k==='pescador'){
-  // Only a close pass underneath the lure breaks the camouflage.
+  // A blow also breaks camouflage within the actual leap range.
   pose(m,4);
-  const prey=players.filter(q=>!clinging.has(q.id)&&dist(q.location,l)<=3&&Math.abs(q.location.y-l.y)<2.15)
+  const prey=players.filter(q=>!clinging.has(q.id)&&dist(q.location,l)<=(hurt.has(m.id)?5:3)&&Math.abs(q.location.y-l.y)<2.15)
    .sort((a,b)=>dist(a.location,l)-dist(b.location,l)).find(q=>clear(d,add(l,0,2.46),lockPos(q)));
   if(prey)attackHead(s,prey,n);
   return;
@@ -544,37 +747,38 @@ function think(s,players,n,witnesses=players){
   near=p?range(l,p.location):16;
  }
  if(near<attacks[k][3]&&s.wait<=n&&clear(d,add(l,0,.84),add(p.location,0,1))&&
-   (k!=='voltaica'||near<=4.5||water(d,add(p.location,0,.15)))){
+   (k!=='voltaica'||near<=4.5||water(d,add(p.location,0,.15)))&&guardReady(s,p,n)){
   warning(s,p,n);return;
  }
  if(mobile){
-  if(!p&&(k==='candil'||k==='cascajo'||k==='sierpe')&&n>=(s.patrol??0)){
+  if(!s.prey&&(k==='candil'||k==='cascajo'||k==='sierpe')&&n>=(s.patrol??0)){
    const angle=dist(s.a,l)>5?yaw(l,s.a):Math.random()*360-180;
-   s.patrol=n+40+Math.floor(55*Math.random());turn(m,angle);
+   s.patrol=n+13+Math.floor(19*Math.random());turn(m,angle);
    const x=-Math.sin(angle*Math.PI/180),z=Math.cos(angle*Math.PI/180),dest=add(l,x,0,z);
    if(d.getBlock(add(dest,0,-.22))?.isSolid&&d.getBlock(dest)?.isAir&&d.getBlock(add(dest,0,.9))?.isAir){
-    m.applyImpulse({x:x*.165,y:0,z:z*.165});s.movingUntil=n+12;
+    m.applyImpulse({x:x*.235,y:0,z:z*.235});s.movingUntil=n+9;
    }
   }
   const v=m.getVelocity();let move=Math.hypot(v.x,v.z)>.008||n<s.movingUntil;
   s.chase=null;
-  if(p&&near<14&&k!=='candil'&&range(s.a,l)<23){
-   turn(m,yaw(l,p.location));
-   if(near>attacks[k][3]-.3&&clear(d,add(l,0,.55),add(p.location,0,.55))){
-    s.chase=p;s.chaseUntil=n+12;move=advance(s);
+  if(s.prey&&range(s.a,l)<42){
+   turn(m,yaw(l,s.lastSeen));
+   if(near>attacks[k][3]-.3){
+    s.chase=s.prey;s.searching=!p;s.chaseUntil=n+12;move=advance(s)||move;
    }
   }
   if(move&&Math.hypot(v.x,v.z)>.008)s.movingUntil=n+6;
-  if(k==='mordebrote')pose(m,move?2:near>=12?3:0);
-  else pose(m,move?(k==='sierpe'?2:1):k==='cascajo'&&p?2:0);
+  if(k==='mordebrote')pose(m,move?2:0);
+  else pose(m,move?(k==='sierpe'?2:1):k==='cascajo'&&p&&!guarding(s)?2:0);
  }
 }
 export function installUnderground({caverns,isGenerated}){
+ districts=caverns;
  let nextScan=0;
  function scan(players,entities,n){
   if(n<nextScan)return;nextScan=n+20;
   const occupied=new Set(),sites=new Map();
-  for(const m of entities)if(m.isValid&&names.includes(kind(m))&&m.hasTag('wl_cavern')){
+  for(const m of entities)if(m.isValid&&m.typeId.startsWith('warland:')&&names.includes(kind(m))){
    revive(m);const s=actors.get(m.id);if(s)occupied.add(s.id);
   }
   for(const p of players){
@@ -603,7 +807,8 @@ export function installUnderground({caverns,isGenerated}){
    if(!s.mob.isValid){clearGrip(s);actors.delete(id);hurt.delete(id);continue}
    try{
     if(s.chase&&!s.mode&&n>=s.stride&&!advance(s))s.chase=null;
-    if(!s.mode&&['candil','cascajo','sierpe','mordebrote'].includes(s.name)){
+    if(!s.mode&&['candil','cascajo','sierpe','mordebrote'].includes(s.name)&&
+       (s.name!=='mordebrote'||s.alertUntil>n&&active(s.miner))){
      const at=s.mob.location;
      if(s.lastFoot&&dist(s.lastFoot,at)>.012&&!(s.hide>n)){
       s.movingUntil=n+6;pose(s.mob,['candil','cascajo'].includes(s.name)?1:2);
@@ -612,7 +817,7 @@ export function installUnderground({caverns,isGenerated}){
     }
     const t=n-s.start;
     if(s.name==='pescador'&&s.mode)hunt(s,t);
-    else if(s.mode==='regente')queen(s,t);
+    else if(s.mode==='regente')queenTick(s,t);
     else if(s.mode==='return'){
      const b=resting(s.a,s.up),u=Math.min(1,t/34),w=u*u*(3-2*u);
      s.mob.teleport(add(s.from,(b.x-s.from.x)*w,(b.y-s.from.y)*w,(b.z-s.from.z)*w),{rotation:{x:0,y:(1-w)*-s.heading*180/Math.PI}});
@@ -632,7 +837,7 @@ export function installUnderground({caverns,isGenerated}){
     if(!s.mob.isValid)continue;
     if(s.name==='pescador'&&s.mode)continue;
     if(!people.some(p=>range(s.a,p.location)<45)){
-     if(!s.mob.nameTag)s.mob.remove();actors.delete(id);hurt.delete(id);continue;
+     if(!s.manual&&!s.mob.nameTag)s.mob.remove();actors.delete(id);hurt.delete(id);continue;
     }
     if(s.name==='voltaica'&&range(s.a,s.mob.location)>.05)s.mob.teleport(s.a);if(!s.mode)think(s,targets,tick,witnesses);
     if(tick>=s.next&&people.some(p=>range(s.mob.location,p.location)<10)){

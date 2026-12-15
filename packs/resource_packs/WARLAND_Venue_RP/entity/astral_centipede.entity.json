@@ -250,6 +250,10 @@
         "duel_accent": "warland_venue:duel_astral_centipede",
         "frenzy_heat": "warland_venue:frenzy_heat_astral_centipede",
         "frenzy_open": "warland_venue:frenzy_open_astral_centipede"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_astral_centipede",
+        "texture_index": 0
       }
     }
   }

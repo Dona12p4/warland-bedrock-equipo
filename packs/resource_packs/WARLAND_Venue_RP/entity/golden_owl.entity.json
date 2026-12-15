@@ -104,6 +104,10 @@
         "duel_accent": "warland_venue:duel_golden_owl",
         "frenzy_heat": "warland_venue:frenzy_heat_golden_owl",
         "frenzy_open": "warland_venue:frenzy_open_golden_owl"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_golden_owl",
+        "texture_index": 0
       }
     }
   }

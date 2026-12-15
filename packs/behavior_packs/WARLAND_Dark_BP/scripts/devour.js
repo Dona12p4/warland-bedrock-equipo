@@ -22,34 +22,91 @@ function roomForCapture(a){
   return true;
  }catch{return false;}
 }
+const HEART='warland:heart_overlay_v1';
+function living(p){
+ try{return !!p?.isValid&&(p.getComponent('health')?.currentValue??0)>0;}catch{return false;}
+}
+function capturable(p){
+ return living(p)&&(p.typeId!=='minecraft:player'||(!p.getDynamicProperty('warland:heart_death_v1')&&!p.hasTag('warland_heart_spectator')&&String(p.getGameMode()).toLowerCase()!=='spectator'));
+}
+function shroud(s){
+ const p=s.victim;
+ if(p.typeId!=='minecraft:player'||s.transferred)return;
+ if(world.getDynamicProperty(HEART)===true){s.hidden=true;return;}
+ if(s.hidden&&!p.hasTag('warland_past_film')){
+  p.onScreenDisplay.setTitle('WL_DEVOUR|ON',{subtitle:' ',fadeInDuration:0,stayDuration:Math.max(1,200-(system.currentTick-s.started)),fadeOutDuration:0});
+  s.hidden=false;
+ }
+}
+const recoveries=new Map();
+function retryRecovery(p,initialSpawn){
+ const id=p.id,ticket={};
+ recoveries.set(id,ticket);
+ function attempt(delay){
+  if(recoveries.get(id)!==ticket)return;
+  if(!p.isValid||sessions.has(id)){recoveries.delete(id);return}
+  const raw=p.getDynamicProperty(KEY);
+  if(!raw){recoveries.delete(id);return}
+  // Respawn can precede both the native health update and availability
+  // of the health component. Only this player's pending record retries.
+  if(!living(p)){
+   system.runTimeout(()=>attempt(Math.min(60,delay*4)),delay);
+   return;
+  }
+  recoveries.delete(id);
+  try{
+   const state=JSON.parse(raw);
+   restore(p,state,initialSpawn!==false&&!state.noReturn&&capturable(p));
+  }catch{
+   try{p.camera.clear()}catch{}
+   p.setDynamicProperty(KEY,undefined);
+  }
+ }
+ system.run(()=>attempt(4));
+}
 function restore(p,state,returnToStart){
  if(!p?.isValid)return;
  try{p.playAnimation('animation.warland.player.devour_reset',{controller:'wl_devour_player',blendOutTime:0});}catch{}
  if(p.typeId==='minecraft:player'){
-  try{p.camera.clear();p.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,state.movement);p.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,state.camera);}catch{}
+  try{p.camera.clear();}catch{}
+  try{p.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,state.movement);}catch{}
+  try{p.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,state.camera);}catch{}
   if(world.getDynamicProperty('warland:heart_overlay_v1')!==true&&!p.hasTag('warland_past_film'))try{p.onScreenDisplay.setTitle('WL_DEVOUR|OFF',{subtitle:' ',fadeInDuration:0,stayDuration:1,fadeOutDuration:0});}catch{}
  }
- if(returnToStart)try{p.teleport(state.back.location,{dimension:world.getDimension(state.back.dimension),rotation:state.back.rotation});}catch{}
+ if(returnToStart&&state.back?.dimension===p.dimension.id)try{p.teleport(state.back.location,{dimension:world.getDimension(state.back.dimension),rotation:state.back.rotation});}catch{}
  p.setDynamicProperty(KEY,undefined);
 }
-function finish(s,aborted=false){
- sessions.delete(s.victim.id);attackers.delete(s.attacker.id);
- if(s.orb?.isValid)s.orb.remove();
- if(s.visual?.isValid)s.visual.remove();
+function finish(s,aborted=false,death=false){
+ if(sessions.get(s.id)!==s)return;
+ sessions.delete(s.id);attackers.delete(s.actorId);
+ try{if(s.orb?.isValid)s.orb.remove();}catch{}
+ try{if(s.visual?.isValid)s.visual.remove();}catch{}
  if(s.attacker.isValid)try{s.attacker.triggerEvent('warland:devour_end');}catch{}
- restore(s.victim,s,aborted&&!s.transferred);
+ // Once the transfer completed, controls were already restored. A late
+ // callback must never interrupt a subsequent camera or another session.
+ if(s.transferred)return;
+ const p=s.victim;
+ if(death||!living(p)){
+  // Leave the native respawn and its camera alone. The usual recovery
+  // record now releases controls at spawn without returning to the hold.
+  if(p?.isValid&&p.typeId==='minecraft:player'){
+   try{p.setDynamicProperty(KEY,JSON.stringify({movement:s.movement,camera:s.camera,noReturn:true}));}catch{}
+  }
+  return;
+ }
+ restore(p,s,aborted&&capturable(p));
  if(aborted&&s.victim.isValid&&s.victim.typeId==='minecraft:player')s.victim.sendMessage('§7La captura se ha interrumpido.');
 }
 export function captureSnapshot(){return {victims:[...sessions.keys()],attackers:[...attackers.keys()]};}
 export async function startCapture(attacker,victim,travel){
- if(atSanctuary(victim)||atSanctuary(attacker))return false;
+ if(!living(attacker)||!capturable(victim)||atSanctuary(victim)||atSanctuary(attacker))return false;
  if(!attacker.isValid||!victim.isValid||attacker.dimension.id==='minecraft:the_end'||victim.dimension.id==='minecraft:the_end'||attacker.dimension.id!==victim.dimension.id||sessions.has(victim.id)||attackers.has(attacker.id)||!roomForCapture(attacker))return false;
  const player=victim.typeId==='minecraft:player',back={dimension:victim.dimension.id,location:victim.location,rotation:victim.getRotation()};
- const s={attacker,victim,back,base:{...attacker.location},rotation:{x:0,y:attacker.getRotation().y},forward:forwardFromYaw(attacker),started:system.currentTick,transferred:false,transferring:false,
+ const s={attacker,victim,id:victim.id,actorId:attacker.id,hidden:true,back,base:{...attacker.location},rotation:{x:0,y:attacker.getRotation().y},forward:forwardFromYaw(attacker),started:system.currentTick,transferred:false,transferring:false,
   movement:player?victim.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement):true,camera:player?victim.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera):true};
  // getViewDirection can be vertical when the mob looks straight at a player
  // inside its hitbox; flattening that vector collapses all camera offsets.
- sessions.set(victim.id,s);attackers.set(attacker.id,s);cooldowns.set(victim.id,system.currentTick+cfg.devour.cooldownTicks);
+ recoveries.delete(victim.id);sessions.set(victim.id,s);attackers.set(attacker.id,s);cooldowns.set(victim.id,system.currentTick+cfg.devour.cooldownTicks);
  try{
   victim.setDynamicProperty(KEY,JSON.stringify({back,movement:s.movement,camera:s.camera}));
   attacker.triggerEvent('warland:devour_start');
@@ -58,7 +115,7 @@ export async function startCapture(attacker,victim,travel){
   s.visual=attacker.dimension.spawnEntity('warland:shadow_devour_visual',s.base);
   s.visual.teleport(s.base,{rotation:s.rotation});
   victim.playAnimation('animation.warland.player.devour',{controller:'wl_devour_player',blendOutTime:.05});
-  if(player){victim.onScreenDisplay.setTitle('WL_DEVOUR|ON',{subtitle:' ',fadeInDuration:0,stayDuration:200,fadeOutDuration:0});victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,false);victim.camera.setCamera('minecraft:first_person');}
+  if(player){shroud(s);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Movement,false);victim.inputPermissions.setPermissionCategory(InputPermissionCategory.Camera,false);victim.camera.setCamera('minecraft:first_person');}
   attacker.dimension.playSound('warland.shadow.devour',attacker.location,{volume:1,pitch:1});
   s.travel=travel;return true;
  }catch(e){finish(s,true);throw e;}
@@ -88,7 +145,8 @@ export function installDevour({enter,ready}){
   for(const s of [...sessions.values()])try{
    const {attacker:a,victim:p}=s,ticks=system.currentTick-s.started,t=ticks/20;
    if(!a.isValid||!p.isValid||!s.visual?.isValid||(a.getComponent('health')?.currentValue??0)<=0||(!s.transferred&&p.dimension.id!==s.back.dimension)){finish(s,true);continue;}
-   if(ticks>200){finish(s,true);continue;}
+   if(ticks>200||(!s.transferred&&!capturable(p))){finish(s,true);continue;}
+   shroud(s);
    a.teleport(s.base,{rotation:s.rotation});
    const lift=smooth(1.3,2.8,t),mouth=point(s.base,s.forward,3.43,.37),mass=point(s.base,s.forward,1.125+2*lift,.8-.3*lift),swallow=smooth(3.85,4.55,t);
    if(!s.transferred){
@@ -108,13 +166,27 @@ export function installDevour({enter,ready}){
    if(ticks>=cfg.devour.transferTick&&!s.transferring&&!s.transferred){
     s.transferring=true;
     if(p.typeId==='minecraft:player'){p.spawnParticle('warland:devour_shroud',mouth);p.camera.fade({fadeTime:{fadeInTime:.15,holdTime:.5,fadeOutTime:.7},fadeColor:{red:0,green:0,blue:0}});}
-    Promise.resolve(s.travel(p,s.back,()=>sessions.has(p.id)&&a.isValid)).then(ok=>{if(!sessions.has(p.id))return;if(!ok){finish(s,true);return;}s.transferred=true;restore(p,s,false);}).catch(e=>{console.warn('[DEVOUR] '+e);finish(s,true);});
+    // enter() rechecks this exact lease after preparing the destination.
+    const valid=()=>sessions.get(s.id)===s&&living(a)&&capturable(p)&&s.visual?.isValid&&p.dimension.id===s.back.dimension;
+    Promise.resolve(s.travel(p,s.back,valid)).then(ok=>{
+     if(sessions.get(s.id)!==s)return;
+     if(!ok||!living(p)){finish(s,true);return;}
+     s.transferred=true;restore(p,s,false);
+    }).catch(e=>{if(sessions.get(s.id)===s){console.warn('[DEVOUR] '+e);finish(s,true);}});
    }
    if(ticks>=Math.round(cfg.devour.seconds*20)&&s.transferred)finish(s);
   }catch(e){console.warn('[DEVOUR] '+e);finish(s,true);}
  },1);
- world.afterEvents.playerSpawn.subscribe(({player:p})=>system.run(()=>{const raw=p.getDynamicProperty(KEY);if(raw&&!sessions.has(p.id))try{restore(p,JSON.parse(raw),true);}catch{p.camera.clear();p.setDynamicProperty(KEY,undefined);}}));
- world.afterEvents.playerLeave.subscribe(e=>{const s=sessions.get(e.playerId);if(s)finish(s,true);});
+ world.afterEvents.entityDie.subscribe(({deadEntity:p})=>{
+  const s=sessions.get(p.id);if(s)finish(s,true,true);
+ });
+ world.afterEvents.playerSpawn.subscribe(({player:p,initialSpawn})=>{
+  if(initialSpawn===false){
+   const s=sessions.get(p.id);if(s)finish(s,true,true);
+  }
+  retryRecovery(p,initialSpawn);
+ });
+ world.afterEvents.playerLeave.subscribe(e=>{recoveries.delete(e.playerId);const s=sessions.get(e.playerId);if(s)finish(s,true);});
  // The issuer keeps administrator authorization; the selected victim does not
  // need operator privileges. Omitting the selector retains the self-test.
  system.beforeEvents.startup.subscribe(e=>e.customCommandRegistry.registerCommand({

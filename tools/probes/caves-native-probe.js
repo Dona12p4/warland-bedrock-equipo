@@ -12,6 +12,7 @@ system.runTimeout(async()=>{
  try{
   home.runCommand('tickingarea add circle 200 92 200 1 entrant true');await wait(30);
   p=spawnSimulatedPlayer({dimension:home,x:200,y:92,z:200},'DanielGamerSC',GameMode.Creative);
+  p.setDynamicProperty('warland:welcome_hud_107',true);
   p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);
   await wait(10);
   const trail=caveTrails(caverns,isGenerated);
@@ -94,6 +95,17 @@ system.runTimeout(async()=>{
    const loc=k==='pescador'?{...center(k),x:center(k).x-2.75}:k==='regente'?{...center(k),z:center(k).z+3.4}:k==='voltaica'?{...b,y:s.y+.1}:{...b,y:s.y+1.05,z:b.z+1.1};
    p.teleport(loc,{dimension:d});p.setGameMode(GameMode.Survival);p.addEffect('resistance',340,{amplifier:0,showParticles:false});
    p.getComponent('health').resetToMaxValue();
+   if(k==='mordebrote'){
+    await wait(18);
+    check('flower stays disguised until mining',m.getProperty('warland:maniobra')===3,m.getProperty('warland:maniobra'));
+    const pos={x:Math.floor(loc.x+1),y:Math.floor(loc.y),z:Math.floor(loc.z)};
+    const ore=d.getBlock(pos);ore.setType('warland:umbral_resina');
+    p.getComponent('inventory').container.setItem(p.selectedSlotIndex,new ItemStack('minecraft:netherite_pickaxe',1));
+    p.lookAtBlock(pos);await wait(4);p.breakBlock(pos);
+    for(let i=0;i<80&&m.getProperty('warland:maniobra')===3;i++)await wait(1);
+    p.stopBreakingBlock();
+    check('flower wakes to real mining',m.getProperty('warland:maniobra')!==3,{ore:ore.typeId,pos});
+   }
    if(['candil','cascajo','regente'].includes(k))m.applyDamage(1,{damagingEntity:p,cause:EntityDamageCause.entityAttack});
    const poses=new Set();let minimum=20;
    for(let i=0;i<(k==='regente'?292:84);i+=4){minimum=Math.min(minimum,p.getComponent('health').currentValue);if(minimum<11)p.getComponent('health').resetToMaxValue(); poses.add(m.getProperty('warland:maniobra'));await wait(4)}
@@ -117,12 +129,20 @@ system.runTimeout(async()=>{
      if(phase===10&&d.getBlock({...at,y:at.y-.18})?.isSolid)run++;
      prev=at;if(phase===4)break;await wait(1);
     }
-    check('detach, scuttle, climb, hang',[9,10,11,4].every(q=>path.has(q))&&run>3&&delta<.84,{path:[...path],release,home,run,delta,final:m.location});
+    check('detach, scuttle, climb, hang',[9,10,11,4].every(q=>path.has(q))&&run>=20&&delta<.84,{path:[...path],release,home,run,delta,final:m.location});
     check('back on branch',pose()===4,pose());
    }
    if(k==='regente'){
-    check('boss health',m.getComponent('health').effectiveMax>=180);
+    check('boss health',m.getComponent('health').effectiveMax===300);
+    const countWings=()=>{
+     const bag=p.getComponent('inventory').container;
+     let n=0;for(let i=0;i<bag.size;i++){const t=bag.getItem(i);if(t?.typeId==='warland:ala_nacar')n+=t.amount;}return n;
+    };
+    const wings=countWings();
     check('stays airborne',![0,1,2,3].includes(m.getProperty('warland:maniobra')),m.getProperty('warland:maniobra'));
+    p.getComponent('health').resetToMaxValue();
+    m.applyDamage(700,{damagingEntity:p,cause:EntityDamageCause.entityAttack});await wait(8);
+    check('exactly one wing for regente participant',countWings()===wings+1,{wings,now:countWings()});
    }
    p.setGameMode(GameMode.Creative);await wait(10);
    tracking[k]=[...poses];
@@ -133,7 +153,7 @@ system.runTimeout(async()=>{
   }
   check('all spawned',observed.size===7,[...observed]);
   for(const n of ['regente','sierpe','pescador','mordebrote','voltaica','cascajo'])check('damage '+n,strikes['warland:'+n]>0,strikes);
-  check('no lethal pollen',!strikes['warland:candil']);
+  check('Candil deals pollen damage after a direct hit',strikes['warland:candil']>0,strikes);
   console.warn('[MENU_RESULT] '+JSON.stringify({passed:true,checks,visualVerified:false}));
  }catch(e){console.warn('[MENU_RESULT] '+JSON.stringify({passed:false,error:String(e),stack:e.stack,checks}));}
  finally{try{p?.disconnect()}catch{}for(const [dim,name] of [[d,'cave_test'],[home,'entrant']])try{dim.runCommand('tickingarea remove '+name)}catch{}}

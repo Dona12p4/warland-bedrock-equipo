@@ -24,14 +24,30 @@
         "locomotion": "controller.animation.warland.impostor.locomotion"
       },
       "scripts": {
+        "initialize": [
+          "variable.wl_cycle = 0.0;",
+          "variable.wl_weight = 0.0;",
+          "variable.wl_run = 0.0;",
+          "variable.wl_last_time = query.life_time;"
+        ],
+        "pre_animation": [
+          "variable.wl_dt = math.clamp(math.max(query.delta_time, query.life_time - variable.wl_last_time), 0.0, 0.1);",
+          "variable.wl_last_time = query.life_time;",
+          "variable.wl_mps = math.clamp(math.max(query.ground_speed, query.property('warland:stride_speed') * 0.5), 0.0, 12.0);",
+          "variable.wl_air = query.property('warland:airborne') && !query.is_on_ground;",
+          "variable.wl_inspect = query.property('warland:inspecting') && variable.wl_mps < 0.15;",
+          "variable.wl_gait = (!variable.wl_air && !variable.wl_inspect && variable.wl_mps > 0.12) ? 1.0 : 0.0;",
+          "variable.wl_weight = math.lerp(variable.wl_weight, variable.wl_gait, math.min(1.0, variable.wl_dt * 18.0));",
+          "variable.wl_run = math.lerp(variable.wl_run, query.property('warland:running') ? 1.0 : 0.0, math.min(1.0, variable.wl_dt * 14.0));",
+          "variable.wl_cycle = math.mod(variable.wl_cycle + variable.wl_dt * variable.wl_gait * math.clamp(variable.wl_mps / math.lerp(2.15, 2.96, variable.wl_run), 0.48, 2.85), 1.0);"
+        ],
         "animate": [
-          "idle",
           "locomotion",
           {
-            "look": "query.is_on_ground && query.modified_move_speed < 0.01 && !query.property('warland:inspecting')"
+            "walk": "variable.wl_weight * (1.0 - variable.wl_run)"
           },
           {
-            "inspect": "query.property('warland:inspecting')"
+            "run": "variable.wl_weight * variable.wl_run"
           }
         ]
       },
@@ -39,8 +55,8 @@
         "controller.render.warland.impostor"
       ],
       "spawn_egg": {
-        "base_color": "#40A2A7",
-        "overlay_color": "#4D376B"
+        "texture": "wl_egg_impostor",
+        "texture_index": 0
       }
     }
   }

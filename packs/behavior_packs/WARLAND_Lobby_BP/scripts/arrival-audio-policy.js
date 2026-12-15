@@ -7,6 +7,7 @@ export const ARRIVAL_AUDIO=Object.freeze({
 });
 export const ARRIVAL_IMPACT='warland.arrival.impact';
 export const ARRIVAL_INTRO_PACKET='WL_ARRIVAL|INTRO';
+export const ARRIVAL_DEATH_PACKET='WL_ARRIVAL|INTRO_DEATH';
 export const ARRIVAL_OFF_PACKET='WL_ARRIVAL|OFF';
 export const ARRIVAL_SCENE_PACKET='WL_ARRIVAL|SCENE';
 export const ARRIVAL_SOUNDS=Object.freeze(['warland.arrival.wind','warland.arrival.void',ARRIVAL_IMPACT,...Object.values(ARRIVAL_AUDIO).map(v=>v.sound)]);

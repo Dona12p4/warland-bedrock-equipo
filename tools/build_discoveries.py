@@ -62,6 +62,23 @@ def parse(raw):
         return json.loads(re.sub(r"(?m)^\s*//.*$", "", text))
 
 
+def loot_json(path, raw):
+    # Keep original bytes for valid tables. The two pinned source archives also
+    # have JSONC extensions in loot tables. Fix only those exact tokens at build.
+    try:
+        json.loads(raw.decode("utf-8-sig"))
+        return raw
+    except json.JSONDecodeError:
+        if path == "loot_tables/chests/abandoned_mineshaft.json":
+            raw = re.sub(rb'},(?=\s*])', b'}', raw)
+        elif path == "loot_tables/skytown_fletcher.json":
+            raw = raw.replace("/* bỏ set_enchantments */".encode("utf8"), b'')
+        else:
+            raise
+        json.loads(raw.decode("utf-8-sig"))
+        return raw
+
+
 def emit(pack, name, value):
     rel = PurePosixPath(name)
     if rel.is_absolute() or any(":" in x or "\\" in x or x == ".." for x in rel.parts):
@@ -343,7 +360,7 @@ def build_discoveries(bp, rp):
                 emit(bp, path, raw)
                 counts[group] += 1
             elif path.startswith("loot_tables/") and path.endswith(".json"):
-                emit(bp, path, raw)
+                emit(bp, path, loot_json(path, raw))
             elif group in ("sky","villages") and path.startswith("worldgen/") and path.endswith(".json"):
                 doc = parse(raw)
                 if "minecraft:structure_set" in doc:

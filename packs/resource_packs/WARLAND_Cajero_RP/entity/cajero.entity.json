@@ -16,8 +16,8 @@
         "controller.render.warland.cajero"
       ],
       "spawn_egg": {
-        "base_color": "#96999D",
-        "overlay_color": "#3C941F"
+        "texture": "wl_egg_cajero",
+        "texture_index": 0
       }
     }
   }

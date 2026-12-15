@@ -1,3 +1,4 @@
+import { GameMode } from '@minecraft/server';
 import { creatures } from '../core/Colossi.js';
 import { observationKey } from '../core/BestiaryProgress.js';
 import { recordColossusObservation } from './BestiaryProgress.js';
@@ -42,6 +43,10 @@ export function observeColossus(kind, mob, target, tick) {
         const visible = new Map();
         for (const p of players) {
             try {
+                // Spectator cameras may see the performance without
+                // participating. Do not consume the first actual sight.
+                if (p.getGameMode() === GameMode.Spectator)
+                    continue;
                 const id = p.id, track = witnesses.has(id);
                 const noteKnown = visit?.notes.has(id) || p.getDynamicProperty(key) === true;
                 if (noteKnown)
@@ -62,7 +67,7 @@ export function observeColossus(kind, mob, target, tick) {
                 if (!noteKnown) {
                     p.setDynamicProperty(key, true);
                     visit?.notes.add(id);
-                    firstDiscovery(p,creatures[kind].name);
+                    firstDiscovery(p,kind);
                 }
             }
             catch (error) {
@@ -92,8 +97,11 @@ export function observeColossus(kind, mob, target, tick) {
 }
 
 // Only the player who saw it, once per persistent species and account.
-export function firstDiscovery(p,name){
- try{p.onScreenDisplay.setActionBar('§6✦ §eBestiario desbloqueado  §f'+name)}catch{}
+let onDiscovery;
+export function registerDiscoveryListener(listener){onDiscovery=listener;}
+export function firstDiscovery(p,kind){
+ if(onDiscovery)return onDiscovery(p,kind);
+ // Standalone Venue has no WARLAND resource pack.
+ try{p.onScreenDisplay.setActionBar('§6✦ §eBestiario desbloqueado  §f'+creatures[kind].name)}catch{}
  try{p.playSound('random.levelup',{volume:.52,pitch:1.16})}catch{}
- p.sendMessage('§6[Bestiario] §f'+name+' §7· Ficha desbloqueada');
 }

@@ -29,9 +29,8 @@ function clear(d,key){try{d.runCommand('tickingarea remove '+key)}catch{}}
 const tasks=new Map();
 export function ticket(key,d,lo,hi,prepare){
  if(tasks.has(key))return tasks.get(key);
+ let owned=false;
  const run=(async()=>{
-  let owned=false;
-  try{
    const cmd='tickingarea add '+[lo.x,lo.y,lo.z,hi.x,hi.y,hi.z,key,'true'].join(' ');
    if(d.runCommand(cmd).successCount!==1)throw Error('No se pudo cargar la zona.');
    owned=true;
@@ -44,12 +43,17 @@ export function ticket(key,d,lo,hi,prepare){
     if(loaded)return await prepare(d);
    }
    throw Error('La zona tardó demasiado en cargar.');
-  }finally{
-   if(owned)system.runTimeout(()=>{clear(d,key);tasks.delete(key)},50);
-   else system.run(()=>tasks.delete(key));
-  }
  })();
- tasks.set(key,run);return run;
+ tasks.set(key,run);
+ // Only a prepared destination gets a landing grace period. A rejected
+ // promise cannot poison a later visitor or remove a replacement's area.
+ const release=()=>{
+  if(tasks.get(key)!==run)return;
+  if(owned)clear(d,key);
+  tasks.delete(key);
+ };
+ run.then(()=>system.runTimeout(release,50),release);
+ return run;
 }
 export function dry(d,q){
  const at={x:Math.floor(q.x),y:q.y,z:Math.floor(q.z)};

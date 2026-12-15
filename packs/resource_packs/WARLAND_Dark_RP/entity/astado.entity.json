@@ -1,0 +1,85 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:astado",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/guardianes/astado"
+      },
+      "geometry": {
+        "default": "geometry.warland_guardian.astado"
+      },
+      "render_controllers": [
+        "controller.render.warland_guardian"
+      ],
+      "animations": {
+        "sueno": "animation.warland_guardian.astado.sueno",
+        "despertar": "animation.warland_guardian.astado.despertar",
+        "alerta": "animation.warland_guardian.astado.alerta",
+        "marcha": "animation.warland_guardian.astado.marcha",
+        "cornamenta": "animation.warland_guardian.astado.cornamenta",
+        "polen": "animation.warland_guardian.astado.polen",
+        "agotamiento": "animation.warland_guardian.astado.agotamiento",
+        "caida": "animation.warland_guardian.astado.caida",
+        "acecho": "animation.warland_guardian.astado.acecho"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "sueno": "q.property('warland:gesto') == 0"
+          },
+          {
+            "despertar": "q.property('warland:gesto') == 1"
+          },
+          {
+            "alerta": "q.property('warland:gesto') == 7"
+          },
+          {
+            "marcha": "q.property('warland:gesto') == 2"
+          },
+          {
+            "cornamenta": "q.property('warland:gesto') == 3"
+          },
+          {
+            "polen": "q.property('warland:gesto') == 4"
+          },
+          {
+            "agotamiento": "q.property('warland:gesto') == 5"
+          },
+          {
+            "caida": "q.property('warland:gesto') == 6"
+          },
+          {
+            "acecho": "q.property('warland:gesto') == 8"
+          }
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0",
+        "initialize": [
+          "v.wl_guard_gesto = -1; v.wl_guard_t = 0;"
+        ],
+        "pre_animation": [
+          "v.wl_guard_t = v.wl_guard_gesto == q.property('warland:gesto') ? v.wl_guard_t + q.delta_time : 0; v.wl_guard_gesto = q.property('warland:gesto');"
+        ]
+      },
+      "sound_effects": {
+        "despertar": "warland.guardian.astado.despertar",
+        "marcha": "warland.guardian.astado.marcha",
+        "cornamenta": "warland.guardian.astado.cornamenta",
+        "polen": "warland.guardian.astado.polen",
+        "agotamiento": "warland.guardian.astado.agotamiento",
+        "caida": "warland.guardian.astado.caida"
+      },
+      "particle_effects": {
+        "recompensa": "warland_guardian:recompensa_astado",
+        "polen": "warland_guardian:polen"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_astado",
+        "texture_index": 0
+      }
+    }
+  }
+}

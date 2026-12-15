@@ -36,7 +36,11 @@
       },
       "render_controllers": [
         "controller.render.warland.regente"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_sierpe",
+        "texture_index": 0
+      }
     }
   }
 }

@@ -3,8 +3,8 @@
   "main_screen_content": {
     "type": "panel",
     "size": [
-      0,
-      0
+      "100%",
+      "100%"
     ],
     "controls": [
       {
@@ -13,7 +13,11 @@
           "control_ids": {
             "long_form": "@warland_book.route",
             "custom_form": "@warland_cash.dispatch"
-          }
+          },
+          "size": [
+            "100%",
+            "100%"
+          ]
         }
       }
     ]

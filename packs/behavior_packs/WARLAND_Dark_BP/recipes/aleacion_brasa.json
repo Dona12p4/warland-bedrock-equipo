@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:forjar_aleacion_brasa"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:corazon_fragua"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "BCB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "warland:bloque_brasa_refinado"
+      },
+      "C": {
+        "item": "warland:corazon_fragua"
+      }
+    },
+    "result": {
+      "item": "warland:aleacion_brasa",
+      "count": 6
+    }
+  }
+}

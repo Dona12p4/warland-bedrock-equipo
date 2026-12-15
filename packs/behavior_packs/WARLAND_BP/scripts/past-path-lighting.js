@@ -5,7 +5,12 @@ const positionKey=p=>`${p.x},${p.y},${p.z}`;
 const valid=p=>p&&[p.x,p.y,p.z].every(Number.isInteger)&&p.x>=208&&p.x<432&&p.z>=-896&&p.z<-656&&p.y>=54&&p.y<=140;
 const lightType=n=>'minecraft:light_block_'+n;
 export function pathLightLevel(tick,index){return 8+Math.max(0,Math.min(7,Math.floor(((tick%100+100)%100-index*10)/6)));}
-export const BRIDGE_LIGHTS=[{x:279,y:67,z:-780,level:15},{x:279,y:68,z:-785,level:15},{x:280,y:65,z:-782,level:12}];
+// Local fill at the feet, head and back of the rising actor. These use
+// the same ownership, air checks and cleanup as the approach lamps.
+export const BRIDGE_LIGHTS=[
+ {x:275,y:63,z:-782,level:15},{x:274,y:68,z:-782,level:15},
+ {x:277,y:67,z:-780,level:15},{x:277,y:68,z:-785,level:15},{x:279,y:65,z:-782,level:13}
+];
 // Block light sweeps forward every five seconds; no moving particle sprites.
 export function createPathLighting(dimension,store=world){
  let loaded=false,last='';const owned=new Map();
@@ -14,11 +19,11 @@ export function createPathLighting(dimension,store=world){
  function update(entries,tick=0,actorVisible=false){
   load();const wanted=new Map();
   const add=(at,level)=>{const key=positionKey(at);if(valid(at)&&wanted.size<PATH_LIGHT.max&&level>(wanted.get(key)?.level??0))wanted.set(key,{...at,level});};
+  if(actorVisible)for(const p of BRIDGE_LIGHTS)add({x:p.x,y:p.y,z:p.z},p.level);
   for(const {player,route}of entries){
    const motion=guideMotion(route,player.location);if(!motion)continue;
    for(let i=0;i<=motion.steps;i+=3)add(Object.fromEntries(['x','y','z'].map(k=>[k,Math.floor(motion.points[i][k])])),pathLightLevel(tick,i/3));
   }
-  if(actorVisible)for(const p of BRIDGE_LIGHTS)add({x:p.x,y:p.y,z:p.z},p.level);
   if(!wanted.size&&!owned.size){save();return;}
   let d;try{d=dimension();}catch{return;}
   for(const [key,at]of owned)if(!wanted.has(key))try{

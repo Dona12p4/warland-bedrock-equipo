@@ -42,8 +42,8 @@
         "controller.render.warland.shadow_boss"
       ],
       "spawn_egg": {
-        "base_color": "#101114",
-        "overlay_color": "#e9eff0"
+        "texture": "wl_egg_shadow_boss_prototype",
+        "texture_index": 0
       }
     }
   }

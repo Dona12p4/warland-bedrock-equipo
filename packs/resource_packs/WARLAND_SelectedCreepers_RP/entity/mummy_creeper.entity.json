@@ -17,8 +17,8 @@
         "charged": "geometry.eu.nec.charged.mummy_creeper"
       },
       "spawn_egg": {
-        "base_color": "#9C9369",
-        "overlay_color": "#42403B"
+        "texture": "wl_egg_mummy_creeper",
+        "texture_index": 0
       },
       "scripts": {
         "pre_animation": [

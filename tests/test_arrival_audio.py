@@ -25,7 +25,7 @@ class ArrivalAudioTests(unittest.TestCase):
   self.assertEqual(intro['size'],['100%','100%'])
   self.assertEqual(intro['controls'][0]['black']['size'],['100%','100%'])
   visible=intro['bindings'][1]['source_property_name']
-  self.assertEqual(visible,"(#hud_title_text_string = 'WL_ARRIVAL|INTRO')")
+  self.assertEqual(visible,"((#hud_title_text_string = 'WL_ARRIVAL|INTRO') or (#hud_title_text_string = 'WL_ARRIVAL|INTRO_DEATH'))")
   self.assertGreater(intro['layer'],250)
 
  def test_logo_follows_per_title_alpha_only(self):

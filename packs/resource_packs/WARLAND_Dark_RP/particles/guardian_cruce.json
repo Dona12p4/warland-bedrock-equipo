@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "warland_guardian:cruce",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/guardianes"
+      }
+    },
+    "components": {
+      "minecraft:emitter_rate_steady": {
+        "spawn_rate": 94.4,
+        "max_particles": 118
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 1.25
+      },
+      "minecraft:emitter_shape_point": {
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.95
+      },
+      "minecraft:particle_motion_parametric": {
+        "relative_position": [
+          "-(0.18-2.62*v.particle_random_2-0.44*math.sin(180*(v.particle_age/v.particle_lifetime)))",
+          "-0.22+(0.64+1.85*v.particle_random_3)*math.sin(180*(v.particle_age/v.particle_lifetime))",
+          "(-4.8+9.6*math.clamp((v.emitter_age-v.particle_age)/1.25,0,1)*(1.56-0.56*math.clamp((v.emitter_age-v.particle_age)/1.25,0,1)))"
+        ]
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "0.02+0.058*v.particle_random_3",
+          "0.02+0.058*v.particle_random_3"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          0.48,
+          0.94,
+          1,
+          "math.sin(180*(v.particle_age/v.particle_lifetime))"
+        ]
+      }
+    }
+  }
+}

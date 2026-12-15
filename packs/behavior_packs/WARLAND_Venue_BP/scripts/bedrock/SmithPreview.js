@@ -49,7 +49,15 @@ const port = {
         throw Error('Chunk no disponible'); b.setPermutation(BlockPermutation.resolve(v.type, v.states)); },
     occupiedInventory: p => { const b = dim().getBlock(p); if (!b)
         throw Error('Chunk no disponible'); const c = b.getComponent('minecraft:inventory')?.container; return !!c && c.emptySlotsCount < c.size; },
-    save: r => journal.write(r),
+    save: r => {
+        try { journal.write(r); }
+        catch (error) {
+            // Never reissue a write whose journal commit is uncertain.
+            fault = true;
+            if (loaded) unload();
+            throw error;
+        }
+    },
 };
 async function load(anchor) {
     const m = world.tickingAreaManager;
@@ -73,12 +81,16 @@ export function clearSmithPreview() {
         throw Error(M.busy);
     if (record && record.phase !== 'idle') {
         record.phase = 'cleaning';
-        journal.write(record);
+        // Never leave a merchant alive after its visit ends, even if the
+        // journal cannot acknowledge the transition. Do not edit terrain
+        // after a failed commit.
+        try { port.save(record); } finally { removeNpc(); }
         waiting = false;
-        removeNpc();
+        cleanupTick = cleanupFailures = 0;
+        recoveryTick = recoveryFailures = 0;
         if (!loaded && !busy) {
-            busy = true;
-            load(record.anchor).catch(fail).finally(() => busy = false);
+            recoveryTick = 0;
+            restoreVisit();
         }
     }
     else {
@@ -237,8 +249,45 @@ export function smithSanctuaryAnchor() { return record?.visit && record.phase !=
 export function smithBlocksCombat(a, b) { return protectedSmithPair(smithSanctuaryAnchor(), a, b); }
 export async function shortSmithVisit(p, exclusions) { requireVenueOperator(p); if (!eventSettings().visits)
     throw Error('[Venue] Activa Visitas del herrero.'); await placeNearPlayer(p, exclusions, { short: true, minutes: 3 }); p.sendMessage('[Venue] Visita de prueba: 3 minutos, 2 forjas por jugador y aviso al quedar 1 minuto.'); }
+let recoveryTick = 0, recoveryFailures = 0;
+let cleanupTick = 0, cleanupFailures = 0;
+function restoreVisit() {
+    if (!record || record.phase === 'idle' || busy || fault) return;
+    busy = true;
+    const current = record;
+    load(current.anchor).then(() => {
+        // Recheck the visit after waiting for capacity. An expired record
+        // must go through cleanup without spawning a fresh merchant.
+        if (record !== current || current.phase !== 'open') {
+            recoveryTick = recoveryFailures = 0;
+            return;
+        }
+        if ((!current.visit || Date.now() < current.visit.endsAt) &&
+            current.cells.every(c => sameOwnedCamp(value(dim().getBlock(c.p)), c.after))) {
+            spawnNpc();
+        } else {
+            current.phase = 'cleaning';
+            port.save(current);
+        }
+        recoveryTick = recoveryFailures = 0;
+    }).catch(error => {
+        // A loaded area may still have unreadable cells. An entity might
+        // also have spawned just before rotation or token setup failed.
+        if (npc) removeNpc();
+        if (loaded) unload();
+        if (fault) { fail(error); return; }
+        recoveryFailures++;
+        recoveryTick = system.currentTick + Math.min(400, 40 * 2 ** Math.min(recoveryFailures - 1, 4));
+        if (recoveryFailures === 1 || recoveryFailures % 10 === 0) fail(error);
+    }).finally(() => busy = false);
+}
 function tick() {
-    if (fault || busy || !loaded || !record || record.phase === 'idle' || waiting)
+    if (recoveryTick && !busy && !fault && system.currentTick >= recoveryTick) {
+        recoveryTick = 0;
+        restoreVisit();
+        return;
+    }
+    if (fault || busy || !loaded || !record || record.phase === 'idle' || system.currentTick < cleanupTick)
         return;
     try {
         if (record.visit && ['building', 'open'].includes(record.phase) && Date.now() >= record.visit.endsAt) {
@@ -257,8 +306,12 @@ function tick() {
             }
         }
         else if (record.phase === 'open') {
-            if (!npc?.isValid)
-                spawnNpc();
+            if (!npc?.isValid) {
+                // Respawn through the same guarded path as a recovered visit.
+                // Keep the existing deadline and quota when a spawn fails.
+                restoreVisit();
+                return;
+            }
             if (record.visit) {
                 const action = visitAction(record.visit, Date.now());
                 if (action === 'announce') {
@@ -280,12 +333,18 @@ function tick() {
         }
         else if (record.phase === 'cleaning') {
             const result = cleanCampSlice(record, port);
+            cleanupFailures = cleanupTick = 0;
             if (result.done) {
+                waiting = false;
                 unload();
                 notify?.(M.removed);
                 notify = undefined;
             }
             else if (result.waiting && record.next - record.cleaned.length <= 6) {
+                // Keep the original container and allow access until the
+                // owner empties it. Re-read before each possible restoration.
+                cleanupTick = system.currentTick + 100;
+                if (waiting) return;
                 waiting = true;
                 if (notify)
                     notify(M.contents);
@@ -295,19 +354,23 @@ function tick() {
         }
     }
     catch (e) {
+        if (fault) {
+            fail(e);
+            return;
+        }
+        if (record.phase === 'cleaning') {
+            cleanupFailures++;
+            cleanupTick = system.currentTick + Math.min(1200, 40 * 2 ** Math.min(cleanupFailures - 1, 5));
+            if (cleanupFailures === 1 || cleanupFailures % 10 === 0) fail(e);
+            return;
+        }
         fail(e);
         if (record.phase === 'building' || record.phase === 'open') {
             record.phase = 'cleaning';
-            try {
-                journal.write(record);
-                removeNpc();
-            }
-            catch {
-                fault = true;
-            }
+            try { port.save(record); }
+            catch (error) { fail(error); }
+            finally { removeNpc(); }
         }
-        else
-            waiting = true;
     }
 }
 export function registerSmithPreview() {
@@ -321,17 +384,7 @@ export function registerSmithPreview() {
                 record.phase = 'cleaning';
                 journal.write(record);
             }
-            busy = true;
-            load(record.anchor).then(() => {
-                if (resume && record) {
-                    if (record.cells.every(c => sameOwnedCamp(value(dim().getBlock(c.p)), c.after)))
-                        spawnNpc();
-                    else {
-                        record.phase = 'cleaning';
-                        journal.write(record);
-                    }
-                }
-            }).catch(error => { fault = true; fail(error); }).finally(() => busy = false);
+            restoreVisit();
         }
         else
             unload();

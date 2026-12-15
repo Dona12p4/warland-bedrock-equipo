@@ -17,8 +17,8 @@
         "charged": "geometry.eu.nec.charged.sculk_creeper"
       },
       "spawn_egg": {
-        "base_color": "#074857",
-        "overlay_color": "#0d1217"
+        "texture": "wl_egg_sculk_creeper",
+        "texture_index": 0
       },
       "scripts": {
         "pre_animation": [

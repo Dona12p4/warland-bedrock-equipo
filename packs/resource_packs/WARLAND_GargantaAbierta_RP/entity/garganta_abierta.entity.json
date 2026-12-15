@@ -61,8 +61,8 @@
         "alarm": "warland.garganta.alarm"
       },
       "spawn_egg": {
-        "base_color": "#26221e",
-        "overlay_color": "#c2b19a"
+        "texture": "wl_egg_garganta_abierta_prototype",
+        "texture_index": 0
       },
       "particle_effects": {
         "scream_wave": "warland:garganta_scream_white"

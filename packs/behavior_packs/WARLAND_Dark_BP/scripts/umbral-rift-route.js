@@ -1,5 +1,5 @@
 import {world,system} from '@minecraft/server';
-import {surfaceAt,ensureChunk,isGenerated,naturalGround} from './terrain.js';
+import {surfaceAt,ensureChunk,isGenerated,naturalGround,arrivalReady} from './terrain.js';
 import {exitCandidate} from './umbral-rift-policy.js';
 import {openRiftArea,closeRiftArea} from './umbral-rift-return.js';
 const wait=t=>new Promise(r=>system.runTimeout(r,t));
@@ -17,18 +17,19 @@ export function safeColumn(d,x,z,hint,clearance=2){
 let searchSerial=0;
 export async function prepareRiftArrival(base){
  const d=world.getDimension('the_end'),area='wl_rift_search_'+(++searchSerial);
- openRiftArea(d,`tickingarea add circle ${base.x} 80 ${base.z} 3 ${area} true`,area);
+ const added=!arrivalReady(d,base);
+ if(added)openRiftArea(d,`tickingarea add circle ${base.x} 80 ${base.z} 3 ${area} true`,area);
  try{
-  await wait(30);
+  if(added)await wait(30);
   // The old quiet arrival basin has 2–3 block lips. Use its outer edge,
   // without altering a saved block or moving anyone already exploring.
   for(const [dx,dz]of [[32,0],[0,32],[-32,0],[0,-32],[32,16],[-32,-16]]){
-   const x=base.x+dx,z=base.z+dz;await ensureChunk(Math.floor(x/16),Math.floor(z/16));
+   const x=base.x+dx,z=base.z+dz;if(added)await ensureChunk(Math.floor(x/16),Math.floor(z/16));
    const t=surfaceAt(x,z);if(t.solid)continue;
    const p=safeColumn(d,x,z,t.floor+1,4);if(p)return p;
   }
   return base;
- }finally{closeRiftArea(d,area);}
+ }finally{if(added)closeRiftArea(d,area);}
 }
 export async function distantExit(target,cfg,valid=()=>true,budget={remaining:cfg.maximumGeneratedChunksPerSearch}){
  if(!valid())return null;

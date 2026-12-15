@@ -1,6 +1,6 @@
 import { ItemLockMode } from '@minecraft/server';
 import { writeConfirmed } from '../core/Persistence.js';
-import { ENCHANT_COST, acceptsEnchant, rankKey } from '../core/RiftEnchantments.js';
+import { ENCHANT_COST, acceptsEnchant, rankKey, hadShortLore } from '../core/RiftEnchantments.js';
 import { canonical } from '../equipment/ForgePlan.js';
 import { snapshotForgeItem } from './Forge.js';
 import { anvilLore, applyRiftEnchant, makeRiftBook, readRiftBook } from './RiftBooks.js';
@@ -110,6 +110,10 @@ function resume(p, r) {
         }
         if (signature(original) === r.targetSignature) {
             const out = transform(original, r);
+            // A pre-update merge journal expects exactly the old two-line result.
+            // The saved signature must still match before anything is released.
+            if (r.kind === 'combine' && hadShortLore(r.id) && signature(out) !== r.outputSignature)
+                out.setLore(anvilLore(out).slice(0, 2));
             if (signature(out) !== r.outputSignature)
                 throw Error('El resultado cambió.');
             writeSlot(c, r.targetSlot, seal(out, tmark));
@@ -175,7 +179,8 @@ function standardBook(item) {
     if (isBookSample(item))
         markBookSample(expected);
     const lines = expected.getRawLore(), raw = item.getRawLore();
-    if (raw.length !== lines.length || !raw.every((line, i) => canonical(unwrapped(line)) === canonical(unwrapped(lines[i]))))
+    const legacy = hadShortLore(book.id) && raw.length === 2 && lines.length === 3;
+    if ((!legacy && raw.length !== lines.length) || !raw.every((line, i) => canonical(unwrapped(line)) === canonical(unwrapped(lines[i]))))
         return;
     const comparable = item.clone();
     comparable.setLore([]);

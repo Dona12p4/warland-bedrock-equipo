@@ -7,7 +7,7 @@ const source=path=>fs.readFileSync(path,'utf8');
 const json=path=>JSON.parse(source(path));
 const bp='packs/behavior_packs/',rp='packs/resource_packs/';
 const game=bp+'WARLAND_BP/scripts/',art=rp+'WARLAND_UmbralLoading_RP/';
-const cave=source(bp+'WARLAND_Dark_BP/scripts/cave-life.js');
+const cave=source(bp+'WARLAND_Dark_BP/scripts/cave-impact.js')+'\n'+source(bp+'WARLAND_Dark_BP/scripts/cave-life.js');
 function sandbox(){
  const ctx=vm.createContext({world:{beforeEvents:new Proxy({},{get:()=>({subscribe(){}})}),afterEvents:new Proxy({},{get:()=>({subscribe(){}})})},system:{currentTick:100},EntityDamageCause:{entityAttack:'hit'}});
  vm.runInContext(cave.replace(/^import .*$/gm,'').replace(/\bexport /g,''),ctx);
@@ -64,11 +64,11 @@ test('Tres joyas · altura y los cinco símbolos coinciden en los tres rodillos'
  const {scripts}=json(art+'entity/eclipse_rodillos.entity.json')['minecraft:client_entity'].description;
  const all=[];
  for(let i=0;i<3;i++){
-  const bone=model.bones.find(b=>b.name==='rodillo'+i);
+  const bone=model.bones.find(b=>b.name==='cinta'+i+'_0');
   assert(Math.abs(bone.pivot[1]*Number(scripts.scale)/16-1.52)<.03);
   assert(scripts.pre_animation[i].includes('q.delta_time'));
-  const face=n=>bone.cubes.filter(c=>-(c.rotation?.[0]||0)===72*n).map(c=>c.uv.north.uv.join(',')).sort();
-  all.push(Array.from({length:5},(_,n)=>face((n+(i===1?4:0))%5)));
+  const face=n=>model.bones.find(b=>b.name==='cinta'+i+'_'+n).cubes.map(c=>c.uv.north.uv.join(',')).sort();
+  all.push(Array.from({length:5},(_,n)=>face(n)));
  }
  assert.deepEqual(all[0],all[1]);assert.deepEqual(all[1],all[2]);
  assert.equal(new Set(all[0].map(row=>row.join('|'))).size,5);

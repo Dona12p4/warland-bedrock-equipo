@@ -118,6 +118,72 @@
     },
     "wl_fulgor_crudo": {
       "textures": "textures/items/fulgor_crudo"
+    },
+    "wl_corona_resina": {
+      "textures": "textures/items/wl_corona_resina"
+    },
+    "wl_perla_tormenta": {
+      "textures": "textures/items/wl_perla_tormenta"
+    },
+    "wl_asta_dorada": {
+      "textures": "textures/items/asta_dorada"
+    },
+    "wl_aleacion_brasa": {
+      "textures": "textures/items/aleacion_brasa"
+    },
+    "wl_espina_marea": {
+      "textures": "textures/items/espina_marea"
+    },
+    "wl_lingote_fulgor": {
+      "textures": "textures/items/lingote_fulgor"
+    },
+    "wl_aleacion_eco": {
+      "textures": "textures/items/aleacion_eco"
+    },
+    "wl_ala_nacar": {
+      "textures": "textures/items/ala_nacar"
+    },
+    "wl_lingote_nacar": {
+      "textures": "textures/items/lingote_nacar"
+    },
+    "wl_aleacion_corona": {
+      "textures": "textures/items/aleacion_corona"
+    },
+    "wl_remache_asta": {
+      "textures": "textures/items/remache_asta"
+    },
+    "wl_corazon_fragua": {
+      "textures": "textures/items/corazon_fragua"
+    },
+    "wl_egg_astado": {
+      "textures": "textures/items/warland_eggs/astado"
+    },
+    "wl_egg_candil": {
+      "textures": "textures/items/warland_eggs/candil"
+    },
+    "wl_egg_cascajo": {
+      "textures": "textures/items/warland_eggs/cascajo"
+    },
+    "wl_egg_fundidor": {
+      "textures": "textures/items/warland_eggs/fundidor"
+    },
+    "wl_egg_mordebrote": {
+      "textures": "textures/items/warland_eggs/mordebrote"
+    },
+    "wl_egg_pescador": {
+      "textures": "textures/items/warland_eggs/pescador"
+    },
+    "wl_egg_quebramareas": {
+      "textures": "textures/items/warland_eggs/quebramareas"
+    },
+    "wl_egg_regente": {
+      "textures": "textures/items/warland_eggs/regente"
+    },
+    "wl_egg_sierpe": {
+      "textures": "textures/items/warland_eggs/sierpe"
+    },
+    "wl_egg_voltaica": {
+      "textures": "textures/items/warland_eggs/voltaica"
     }
   }
 }
