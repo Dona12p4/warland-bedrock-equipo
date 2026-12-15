@@ -45,7 +45,7 @@ export class ActionBar {
         const player = findPlayer(playerId);
         // Some Bedrock clients retain the previous action bar for an empty
         // payload; a visible-length blank replaces it immediately.
-        if (player?.isValid()) player.onScreenDisplay.setActionBar(" ");
+        if (player?.isValid) player.onScreenDisplay.setActionBar(" ");
         this.controlHints.delete(playerId);
       } catch {
         // The entity may be temporarily unavailable; retry on the next tick.

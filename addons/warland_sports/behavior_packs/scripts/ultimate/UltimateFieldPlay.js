@@ -280,7 +280,7 @@ export function tickFieldReceptions() {
     resetFieldPlayOnModeChange();
     for (const [id, data] of receptions) {
         try {
-            if (!data.player.isValid()) {
+            if (!data.player.isValid) {
                 receptions.delete(id);
                 continue;
             }

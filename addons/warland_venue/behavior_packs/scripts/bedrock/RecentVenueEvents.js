@@ -1,6 +1,6 @@
 import { world } from '@minecraft/server';
 import { creatures } from '../core/Colossi.js';
-import { writeConfirmed } from '../core/Persistence.js';
+import { quarantine, writeConfirmed } from '../core/Persistence.js';
 const property = 'warland_venue:recent_events';
 const labels = { meteor: 'Meteorito astral', smith: 'Herrero Nómada', rift: 'Grietas del Vacío', colossi: 'Colosos errantes' };
 const limit = 6;
@@ -37,7 +37,7 @@ export function recordVenueEventStart(kind, token, species) {
         writeConfirmed(world, property, JSON.stringify({ schema: 1, starts: [entry, ...prior.slice(0, limit - 1)] }));
     }
     catch (error) {
-        console.warn('[Venue/historial] ' + String(error));
+        quarantine('historial', error);
     }
 }
 export function recentVenueEventsText() {
@@ -50,7 +50,8 @@ export function recentVenueEventsText() {
             return stamp + ' UTC · ' + (species ? creatures[species].name : labels[kind]);
         }).join('\n');
     }
-    catch {
+    catch (error) {
+        quarantine('historial', error);
         return 'El historial de eventos no está disponible.';
     }
 }

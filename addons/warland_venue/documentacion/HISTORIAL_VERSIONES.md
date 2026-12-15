@@ -1,5 +1,35 @@
 # Venue · historial de versiones
 
+**0.1.186 · Validada en juego (15/12).** [Emblema estable al acercarse](evidencias/0.1.186/README.md). Comentario del usuario sobre la 0.1.185: al acercarse el marcador se actualizaba raro. Elevación fija de 12° (antes 12° a 30°) y relevo de ancla sin fundido ni doble emblema (la ancla nueva nace visible y la vieja se retira de golpe). Las cifras de distancia no cambian. El usuario confirmó el 15/12 que el localizador funciona correctamente.
+
+**0.1.185 · Por validar.** Instalada en el servidor de pruebas el 15/12 a las 02:49. [Emblema en el cielo](evidencias/0.1.185/README.md). Comentario del usuario sobre la 0.1.184 ([Video](evidencias/prueba%20localizacion.mp4)): el marcador queda fijo pero bajo en el horizonte y aparece de golpe. Vuelve a la ancla por jugador de la estrella de 0.1.181 con dirección al infinito en el cliente, sin recorte al borde (solo se dibuja dentro del cono de visión), alto en el cielo (12° a 30° sobre el horizonte hacia un punto 40 bloques sobre el objetivo), aparición y desaparición con fundido, y el emblema de cada coloso o evento con la distancia real. Retira la guía de partículas de 0.1.183 y 0.1.184 y actualiza el aviso del chat.
+
+**0.1.184 · Por validar.** Instalada en el servidor de pruebas el 15/12 a las 02:16. [Guía anclada](evidencias/0.1.184/README.md). La marca lejana deja de seguir al jugador (comentario del usuario con el coloso a 600 bloques): a 160 bloques o menos queda fija sobre el objetivo real con tamaño proporcional a la distancia, y más lejos usa un ancla intermedia fija por jugador a unos 120 bloques que solo se renueva al llegar a 40 bloques, desviarse más de 25°, moverse el objetivo más de 16 bloques o quedar detrás. Las cifras siguen mostrando la distancia real.
+
+**0.1.183 · Por validar.** Instalada en el servidor de pruebas el 15/12 a las 01:42. [Guía unificada de eventos](evidencias/0.1.183/README.md). Colosos, meteorito, herrero y grieta se guían con un punto con la distancia en bloques y un emblema propio (tres emblemas nuevos diseñados con Neon, Antigravity), visible mirando hacia el objetivo y oculto a unos 30 bloques; la estrella de la 0.1.182 se retira. Corrige además la Capa de Céfiro en vuelo creativo: la capa se pliega y no interfiere al volar ni durante el doble toque de Saltar (error reportado 15/12).
+
+**0.1.182 · Por validar.** [Estrella fija y lluvia densa](evidencias/0.1.182/README.md). Adopta la versión del equipo (WARLAND 0.8.106): la estrella de eventos pasa a partículas de mundo con cono de visión y oclusión, el coloso solo ancla la estrella sobre el cuerpo y la lluvia radiante sube a 270 estelas. Retira la guía de búsqueda de colosos por decisión del usuario 14/12. Instalada en el servidor de pruebas el 14/12 a las 17:44.
+
+**0.1.181 · Por validar.** [Cambios del equipo, lote 2](evidencias/0.1.181/README.md). Cambios del equipo (WARLAND 0.8.104, fork 0.1.173) portados: estrella de eventos, lluvia radiante, avisos, menú, primera ficha del Bestiario y ajustes de armaduras y Dagas. Incluye la 0.1.179 y la 0.1.180. Instalada el 14/12 a las 16:29 en modo autónomo autorizado por el usuario. Venue 0.1.181, Sports 1.10.52 y Experiencias 0.10.1 cargados junto a los 16 BP y 17 RP de WARLAND 0.8.104 del equipo; «Server started» sin errores propios (solo los dos errores de estructuras `warland:atlas_manantial` y `warland:atlas_palma` de WARLAND_BiomesParticles_BP, ajenos). Sin conflictos de alias de comandos. Respaldo `venue/integracion_servidor/respaldos/20261214_162921_39`. SHA `af99ebb12a099c3d8fa4629a4429b17583bc656f9735cf10748875d7636d78d0`.
+
+**0.1.180 · Sin paquete (incluida en la 0.1.181).** [Cambios del equipo, lote 1](evidencias/0.1.180/README.md). Cambios del equipo (WARLAND 0.8.104, fork 0.1.173) portados: balance de Dagas y Báculo, End sin desplazamientos, comandos `warland:venue*`, HUD callado en El Pasado y guardas de rendimiento. Incluye la A3 de la 0.1.179.
+
+**0.1.179 · Sin paquete (incluida en la 0.1.181).** [Recargas tras reconectar (A3)](evidencias/0.1.179/README.md). La barra vanilla se reconstruye con el tiempo restante.
+
+**0.1.178 · Por validar.** [Capa sin remonte](evidencias/0.1.178/README.md). Planeador con ráfaga, picado y frenazo.
+
+**0.1.177 · Rechazo de diseño (remonte retirado).** [Remonte que sube](evidencias/0.1.177/README.md). El remonte anula la caída del picado antes de empujar.
+
+**0.1.176 · Falla parcial [ind].** [Frenazo visual y remonte](evidencias/0.1.176/README.md). El freno de mantenimiento deja de mostrar la pose de frenazo; el remonte usa la energía del picado.
+
+**0.1.175 · Falla [ind].** [Animaciones R5 de la Capa](evidencias/0.1.175/README.md). Picado en flecha calculado en cliente, apertura rápida, frenazo en copa, remonte con batida y ráfaga más corta.
+
+**0.1.174 · Por validar.** [Frenada, picado deliberado y ráfaga en creativo](evidencias/0.1.174/README.md).
+
+**0.1.173 · Por validar.** [Planeo sin temblor y capa en creativo](evidencias/0.1.173/README.md). Sustentación con caída lenta vanilla e impulso solo horizontal; apertura automática en creativo al dejar de volar.
+
+**0.1.172 · Por validar.** [Estabilidad y presentaciones tardías](evidencias/0.1.172/README.md). Permiso de operador reforzado, estado ilegible conservado con un solo aviso, diagnóstico de la Capa apagado por defecto y presentación propia para quien llega tarde sin segunda pausa.
+
 **0.1.171 · Por validar.** [Despedida del Búho](evidencias/0.1.171/README.md). El vuelo R2 se activa en la entidad al concluir el aterrizaje y los pagos. La cámara es individual y el gesto es compartido. Se retiran la estatua y su espera.
 
 **0.1.170 · Por validar.** [Presentaciones de los colosos](evidencias/0.1.170/README.md). Activación privada por propiedad sincronizada, pausa de ruta y giro al descubrirlos y recuperación de la pose de marcha. Se conservan audio, ataques y cajas de la 0.1.169.

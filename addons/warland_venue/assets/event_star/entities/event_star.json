@@ -1,0 +1,37 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_venue:event_star",
+      "is_spawnable": false, "is_summonable": true, "is_experimental": false,
+      "properties": {
+        "warland_venue:star_on": {"type":"int","range":[0,1],"default":0,"client_sync":true},
+        "warland_venue:star_seed": {"type":"int","range":[0,1],"default":0,"client_sync":true},
+        "warland_venue:star_species": {"type":"int","range":[0,7],"default":0,"client_sync":true},
+        "warland_venue:star_x": {"type":"int","range":[-4095,4095],"default":0,"client_sync":true},
+        "warland_venue:star_z": {"type":"int","range":[-4095,4095],"default":0,"client_sync":true},
+        "warland_venue:star_hx": {"type":"int","range":[-7400,7400],"default":0,"client_sync":true},
+        "warland_venue:star_hz": {"type":"int","range":[-7400,7400],"default":0,"client_sync":true},
+        "warland_venue:star_y": {"type":"int","range":[-2048,2048],"default":0,"client_sync":true}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {"family":["warland_event_guide","inanimate"]},
+      "minecraft:transient": {},
+      "minecraft:physics": {"has_gravity":false,"has_collision":false},
+      "minecraft:collision_box": {"width":0,"height":0},
+      "minecraft:pushable": {"is_pushable":false,"is_pushable_by_piston":false},
+      "minecraft:damage_sensor": {"triggers":[{"cause":"all","deals_damage":"no"}]},
+      "minecraft:fire_immune": true
+    },
+    "component_groups": {
+      "warland_venue:lease": {"minecraft:timer":{"time":30,"looping":false,"time_down_event":{"event":"warland_venue:expire","target":"self"}}},
+      "warland_venue:remove": {"minecraft:instant_despawn":{}}
+    },
+    "events": {
+      "minecraft:entity_spawned": {"add":{"component_groups":["warland_venue:lease"]}},
+      "warland_venue:renew": {"sequence":[{"remove":{"component_groups":["warland_venue:lease"]}},{"add":{"component_groups":["warland_venue:lease"]}}]},
+      "warland_venue:expire": {"add":{"component_groups":["warland_venue:remove"]}}
+    }
+  }
+}

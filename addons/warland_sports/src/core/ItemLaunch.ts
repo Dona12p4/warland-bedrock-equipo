@@ -15,7 +15,7 @@ export function launchReservedItem(
   } catch (error) {
     if (spawned) {
       try { onRollback?.(spawned); } catch {}
-      try { if (spawned.isValid()) spawned.remove(); } catch {}
+      try { if (spawned.isValid) spawned.remove(); } catch {}
     }
     try { inventory.setItem(slot, original); }
     catch { player.dimension.spawnItem(original, player.location); }

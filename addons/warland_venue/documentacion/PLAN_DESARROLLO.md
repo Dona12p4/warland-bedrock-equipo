@@ -1,5 +1,35 @@
 # Venue · plan de desarrollo
 
+**Por validar · 0.1.186.** [Emblema estable al acercarse](evidencias/0.1.186/README.md). Elevación fija de 12° y relevo de ancla sin fundido ni doble emblema. Falta validar en cliente.
+
+**Por validar · 0.1.185.** Instalada en el servidor de pruebas el 15/12 a las 02:49. [Emblema en el cielo](evidencias/0.1.185/README.md). Ancla por jugador con dirección al infinito como la estrella de 0.1.181, sin pegarse al borde, alta en el cielo, con aparición suave y emblema por evento; pruebas 1.392/1.392. Falta validar en cliente.
+
+**Por validar · 0.1.184.** Instalada en el servidor de pruebas el 15/12 a las 02:16. [Prueba breve](evidencias/0.1.184/README.md). Guía anclada: marca real fija a 160 bloques o menos y ancla intermedia fija por jugador más lejos, sin seguir al jugador; pruebas 1.393/1.393. Falta validación en cliente.
+
+**Por validar · 0.1.183.** Instalada en el servidor de pruebas el 15/12 a las 01:42. [Prueba breve](evidencias/0.1.183/README.md). Guía unificada para colosos, meteorito, herrero y grieta con emblema propio y distancia en bloques (partículas por jugador, cono de visión, oculta a 30 bloques; emblemas de eventos nuevos de Neon). Incluye la corrección de la Capa de Céfiro en vuelo creativo (sin interferir al volar, ráfaga a 12 ticks, apertura tras 10 ticks de caída).
+
+**Por validar · 0.1.182.** [Prueba breve](evidencias/0.1.182/README.md). Adopta la versión del equipo (WARLAND 0.8.106): estrella fija con cono de visión y oclusión, coloso solo con estrella sobre el cuerpo y lluvia radiante más densa; retira la guía de búsqueda de colosos por decisión del usuario 14/12. Regresión: armas, capa y A3. Instalada en el servidor de pruebas el 14/12 a las 17:44.
+
+**Por validar · 0.1.181.** [Prueba breve](evidencias/0.1.181/README.md). Cambios del equipo (WARLAND 0.8.104, fork 0.1.173) portados, lote 2: estrella de eventos, lluvia radiante, avisos, menú, primera ficha del Bestiario y armaduras. Incluye la 0.1.179 y la 0.1.180. Instalada el 14/12 a las 16:29 en modo autónomo autorizado por el usuario. Venue 0.1.181, Sports 1.10.52 y Experiencias 0.10.1 cargados junto a los 16 BP y 17 RP de WARLAND 0.8.104 del equipo; «Server started» sin errores propios (solo los dos errores de estructuras `warland:atlas_manantial` y `warland:atlas_palma` de WARLAND_BiomesParticles_BP, ajenos). Sin conflictos de alias de comandos. Respaldo `venue/integracion_servidor/respaldos/20261214_162921_39`. SHA `af99ebb12a099c3d8fa4629a4429b17583bc656f9735cf10748875d7636d78d0`.
+
+**Sin paquete · 0.1.180 (incluida en la 0.1.181).** [Prueba breve](evidencias/0.1.180/README.md). Cambios del equipo (WARLAND 0.8.104, fork 0.1.173) portados, lote 1: balance, puerta del End, comandos `warland:venue*`, HUD en El Pasado y guardas. Incluye la A3 de la 0.1.179.
+
+**Sin paquete · 0.1.179 (incluida en la 0.1.181).** [Prueba breve](evidencias/0.1.179/README.md). Recargas conservadas tras reconectar (A3).
+
+**Por validar · 0.1.178.** [Prueba breve](evidencias/0.1.178/README.md). Capa sin remonte.
+
+**Rechazo de diseño (remonte retirado) · 0.1.177.** [Prueba breve](evidencias/0.1.177/README.md). Remonte que sube tras el picado.
+
+**Falla parcial [ind] · 0.1.176.** [Prueba breve](evidencias/0.1.176/README.md). Planeo sin saltos de pose, frenazo real y remonte perceptible.
+
+**Falla [ind] · 0.1.175.** [Prueba breve](evidencias/0.1.175/README.md). Picado y remonte en tercera persona, frenazo y ráfaga.
+
+**Por validar · 0.1.174.** [Prueba breve](evidencias/0.1.174/README.md). Descenso sostenido, frenazo al abrir y ráfaga en creativo.
+
+**Por validar · 0.1.173.** [Prueba breve](evidencias/0.1.173/README.md). Temblor de la Capa en primera persona y controles en creativo.
+
+**Por validar · 0.1.172.** [Prueba breve](evidencias/0.1.172/README.md). Prioridad: temblor de la Capa con `sin pose` y `sin vertical` en primera persona, y presentación de un segundo jugador que llega tarde. Incluye el caso de reconexión A3 para reproducirlo.
+
 **Por validar · 0.1.171.** [Ensayo del Búho](evidencias/0.1.171/README.md). Observar el despegue al agotarse el tiempo, sin estatua ni espera adicional. Con acompañante, contrastar la cámara con la vista libre.
 
 **Por validar · 0.1.170.** [Una ronda en cliente](evidencias/0.1.170/README.md) para comprobar el gesto completo de cada coloso sin marcha superpuesta. Priorizar al Gorila en selva, las mandíbulas del Ciempiés y la recuperación de cámara. Pendiente la separación entre dos observadores.
@@ -220,7 +250,7 @@
 
 **Siguiente paso:** revisión individual 0.1.74 completada con alcance documentado: cancelación, inventario lleno, recuperación de Arco con Player real tras conflicto, Lanza gastada y respaldo manual observados [ind][PC]. No repetir compras básicas. Puede iniciarse el diseño del siguiente evento sin cerrar A2/Hito 0A. Pendientes: santuario entre dos jugadores, simultaneidad/móvil y negativos específicos; la búsqueda solo ha mostrado rechazos conservadores en terreno natural, revisar su selección antes de otra ronda humana. [Informe actualizado](evidencias/0.1.74/revision_prueba_forja_02/README.md).
 
-**Resultados confirmados [ind]:** ataque al aire/primer impacto0.1.52, gasto y espera tras cambiar de arma, transferencia de Irrompibilidad/Filo en Lanza/Guadaña. **Incidencia A3:** reconectar durante habilidad reinició la recarga completa; debe conservar restante, pendiente de resolver. Dispositivo/niveles no especificados en estos reportes. No declarar Hecho.
+**Resultados confirmados [ind]:** ataque al aire/primer impacto0.1.52, gasto y espera tras cambiar de arma, transferencia de Irrompibilidad/Filo en Lanza/Guadaña. **Incidencia A3:** reconectar durante habilidad reinició la recarga completa; corrección en 0.1.179 (barra reaplicada con el restante), pendiente de validar en cliente. Dispositivo/niveles no especificados en estos reportes. No declarar Hecho.
 
 **Incidencia anterior 0.1.49:** `cleanup-target` corregido, servidor recuperado y estado libre verificado. Reintento de meteorito/limpieza en cliente Por validar. [Informe](docs/feedback/incidencia_cleanup_target_0_1_49.md). No se inicia Arco/Dagas con esta corrección.
 
@@ -245,7 +275,7 @@
 | A0 · planificación de armas | Medio | Por validar | Documentación preparada; esta etiqueta no implica código. Revisión de parámetros reales pendientes antes de iniciar las partes dependientes. |
 | A1 · capacidades nativas y filtro común | Alto | Por validar | Golpes nativos sin lista de objetivos; activas respetan protecciones generales. Prueba contra animales/mascotas/jugadores pendiente; Hito 0A regional independiente. |
 | A2 · forja segura y recuperación | Alto | En desarrollo | Laboratorio con muestras implementado; prevalidación y rechazo conservador comprobados técnicamente. Cliente confirma transferencia Irrompibilidad/Filo en ambas armas [ind]. 0.1.73: compras personales abiertas a todos; nombres, encantamientos y blaze aceptados en operador [ind][PC]. Seis parciales nativos recuperados y cuatro SIGKILL con estado anterior completo; 0.1.74: recuperación con Player real y conflicto de Arco resuelto observados [ind][PC]; quedan negativos y concurrencia. Cuatro compras sin OP Pasa [ind][PC]. |
-| A3 · recargas persistentes y costes | Medio | Por validar | DP por jugador/habilidad; Luz paga12 de durabilidad; Guadaña drena4×1HP; abortos, coste y persistencia comprobados técnicamente. Cliente: reconexión reinicia recarga completa; incidencia pendiente. |
+| A3 · recargas persistentes y costes | Medio | Por validar | DP por jugador/habilidad; Luz paga12 de durabilidad; Guadaña drena4×1HP; abortos, coste y persistencia comprobados técnicamente. Cliente: reconexión reiniciaba la recarga completa; corrección en 0.1.179, pendiente de validar en cliente. |
 | A4 · primera pareja | Alto | Por validar | Lanza nativa +1,5 / pulso12s; Guadaña barrido3 / Wither principal / recarga14s. Valores completos en especificación. |
 | A5 · arte y Herrero de laboratorio | Medio | Por validar | Lanza R6 aceptada visualmente [ind]; Guadaña R20: postura aceptada [ind]; fluidez FP0.1.44 Pasa [ind], intacta en0.1.45; TP0.1.45 aceptada [ind]; HUD y cadencia contra objetivos0.1.51 Pasa [ind]; ampliación al aire0.1.52 Pasa [ind]; subcasos específicos no confirmados pendientes. Otras validaciones de cliente permanecen pendientes. |
 | A6 · entrega y lote humano | Medio | Por validar | MVP coherente A1–A5, paquete/compilado iguales, guion único PC/móvil y negativos multijugador. |

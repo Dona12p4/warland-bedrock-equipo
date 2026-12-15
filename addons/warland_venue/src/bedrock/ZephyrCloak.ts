@@ -1,17 +1,20 @@
+import {travelBlocked} from './MobilityPolicy.js';
+import {tickPlayers} from './TickPlayers.js';
 import {cameraLease,usesReducedCameraMotion} from './VenueCamera.js';
 import {actionBar} from './ActionBar.js';
 import {wearMobilityItem} from './MobilityWear.js';
-import {observeGlideVelocity,glideCeiling,glideImpulse} from '../core/ZephyrGlide.js';
+import {observeGlideVelocity,glideCeiling,glideImpulse,glideSupport,brakeImpulse,creativeFlightIntent,creativeBurstDecision,creativeAutoOpen} from '../core/ZephyrGlide.js';
 import {ButtonState,EntityDamageCause,EquipmentSlot,GameMode,InputButton,ItemStack,Player,system,world} from '@minecraft/server';
 import {ZEPHYR as Z,ZEPHYR_MARK} from '../config/Zephyr.js';
 import {isZephyrWing,readRiftRank} from '../core/RiftEnchantments.js';
 import {remainingCooldown,reserveCooldown,restartCooldown} from '../equipment/Cooldowns.js';
+import {zephyrDiagnostic,announceZephyrDiagnostic} from './ZephyrDiagnostic.js';
+import {flightMark} from './FlightTrace.js';
 import {copyEquipmentData} from './EquipmentConversion.js';
 
 const cooldown='warland_venue:zephyr_ready',spent='warland_venue:zephyr_needs_ground',bonus='warland_venue:zephyr_extra_after';
-const creativeGestureTicks=10;
-type Pose='stop'|'glide'|'burst';
-interface Flight {reduced?:boolean;jumpInput:'idle'|'held'|'ready';ceiling?:number;motion?:ReturnType<typeof observeGlideVelocity>;steering?:ReturnType<typeof glideImpulse>;nextWear:number;open:boolean;creative:boolean;sneakAt?:number;sneakHeld?:boolean;visual:Pose;posed:boolean;burstUntil:number;lastGlide:number;hud:string}
+type Pose='stop'|'glide'|'burst'|'brake';
+interface Flight {reduced?:boolean;jumpInput:'idle'|'held'|'ready';ceiling?:number;motion?:ReturnType<typeof observeGlideVelocity>;steering?:ReturnType<typeof glideImpulse>;nextWear:number;open:boolean;creative:boolean;fall:number;slow:boolean;slowAt:number;slowUntil:number;lastBrake:number;pendingBurstAt?:number;visual:Pose;posed:boolean;burstUntil:number;fx?:'brake';fxUntil:number;lastGlide:number;hud:string;lastFlyingTick:number;lastJumpTick:number;graceOpen:boolean}
 const flights=new Map<string,Flight>();
 const conversionErrors=new Set<string>();
 const chest=(p:Player)=>p.getComponent('minecraft:equippable')?.getEquipmentSlot(EquipmentSlot.Chest);
@@ -24,41 +27,49 @@ export function restoreZephyr(item:ItemStack){
 }
 function state(p:Player){
   let f=flights.get(p.id);
-  if(!f){f={jumpInput:'idle',nextWear:0,open:false,creative:false,lastGlide:-100,burstUntil:0,visual:'stop',posed:false,hud:''};flights.set(p.id,f);}
+  if(!f){f={jumpInput:'idle',nextWear:0,open:false,creative:false,fall:0,slow:false,slowAt:0,slowUntil:0,lastBrake:-100,fxUntil:0,lastGlide:-100,burstUntil:0,visual:'stop',posed:false,hud:'',lastFlyingTick:-100,lastJumpTick:-100,graceOpen:false};flights.set(p.id,f);}
   return f;
 }
 function signal(p:Player,f:Flight,name:Pose){
   const changed=f.visual!==name;
   if(changed||(name==='glide'&&system.currentTick%10===0)){
-    p.startItemCooldown('warland_venue:zephyr_motion',name==='burst'?Z.burstTicks+32:name==='glide'?28:1);
+    p.startItemCooldown('warland_venue:zephyr_motion',name==='burst'?Z.burstTicks+32:name==='stop'?1:28);
   }
   if(!changed)return;
-  const stop=name==='stop'?'q.any_animation_finished':"q.is_on_ground || !q.is_item_name_any('slot.armor.chest','warland_meteor:zephyr_cloak')";
+  const held="q.is_on_ground || !q.is_item_name_any('slot.armor.chest','warland_meteor:zephyr_cloak')";
+  // Stop y frenazo son clips de un solo disparo: terminan solos (o al tocar suelo / quitar la capa).
+  const stop=name==='stop'?'q.any_animation_finished':name==='brake'?'q.any_animation_finished || '+held:held;
   p.playAnimation('animation.warland_venue.zephyr_signal_'+name,{controller:'controller.animation.warland_venue.zephyr_signal',
     blendOutTime:.18,stopExpression:stop});
-  if(!f.creative||f.posed){
+  if(zephyrDiagnostic()!=='sin_pose'&&(!f.creative||f.posed)){
     p.playAnimation('animation.warland_venue.zephyr_pose_'+name,{controller:'controller.animation.warland_venue.zephyr_pose',
       blendOutTime:.18,stopExpression:stop});
     f.posed=name!=='stop';
   }
   f.visual=name;
 }
+// Efecto visual de un solo disparo (frenazo): la señal sale ya y vuelve a planeo al terminar el clip.
+function effect(p:Player,f:Flight,name:'brake',tick:number){
+  f.fx=name;f.fxUntil=tick+Z.brakeVisualTicks;
+  if(tick>=f.burstUntil)signal(p,f,name);
+}
 function airborneAllowed(p:Player,mode:GameMode){
-  return !p.isGliding&&!p.isSwimming&&!p.isInWater&&!p.isClimbing&&!p.getComponent('minecraft:riding')&&mode!==GameMode.Spectator;
+  // En el End no se abre, planea ni da ráfaga; el bucle lo cierra con apoyo apagado y señal 'stop'.
+  return !travelBlocked(p.dimension.id)&&!p.isGliding&&!p.isSwimming&&!p.isInWater&&!p.isClimbing&&!p.getComponent('minecraft:riding')&&mode!==GameMode.Spectator;
 }
 function openGlide(p:Player,f:Flight){
   f.ceiling=Math.min(f.ceiling??p.location.y,p.location.y);
-  f.motion=undefined;f.open=true;signal(p,f,'glide');
+  f.motion=undefined;f.open=true;signal(p,f,'glide');announceZephyrDiagnostic(p);
 }
-function tap(p:Player,f:Flight,slot:NonNullable<ReturnType<typeof chest>>){
+function tap(p:Player,f:Flight,slot:NonNullable<ReturnType<typeof chest>>,canFold=true){
   if(!f.open){openGlide(p,f);return;}
   const rank=readRiftRank(slot,'zephyr_burst'),now=Date.now();
   if(p.getDynamicProperty(spent)){
-    if(!rank||typeof p.getDynamicProperty(bonus)!=='number'){fold(p,f);return;}
+    if(!rank||typeof p.getDynamicProperty(bonus)!=='number'){if(canFold)fold(p,f);return;}
     p.setDynamicProperty(bonus);
     restartCooldown(p,cooldown,now,Z.cooldownMs[rank]);
   }else{
-    if(remainingCooldown(p.getDynamicProperty(cooldown),now)>0){fold(p,f);return;}
+    if(remainingCooldown(p.getDynamicProperty(cooldown),now)>0){if(canFold)fold(p,f);return;}
     reserveCooldown(p,cooldown,now,Z.cooldownMs[rank]);
     p.setDynamicProperty(spent,true);
     if(rank)p.setDynamicProperty(bonus,now);
@@ -72,42 +83,56 @@ function tap(p:Player,f:Flight,slot:NonNullable<ReturnType<typeof chest>>){
   }
   p.playSound('mob.phantom.flap',{pitch:1.18,volume:.65});
 }
+// Caída lenta vanilla de corta duración, renovada. Solo es nuestra la que aplicamos nosotros (slowUntil) y
+// cuya duración restante no excede la prevista (+3 de margen); cualquier otra es ajena y jamás se toca.
+function support(p:Player,f:Flight,on:boolean){
+  if(!on&&!f.slow)return; // Solo se retira lo que añadió la capa: sin addEffect/removeEffect inútiles.
+  try{
+    const tick=system.currentTick,current=p.getEffect('slow_falling');
+    const ours=!!current&&f.slow&&current.duration<=f.slowUntil-tick+3;
+    if(on){
+      if(current&&!ours){f.slow=false;return;}
+      if(ours&&tick-f.slowAt<Z.slowRefresh)return;
+      p.addEffect('slow_falling',Z.slowTicks,{amplifier:0,showParticles:false});
+      f.slow=true;f.slowAt=tick;f.slowUntil=tick+Z.slowTicks;flightMark(p.id,{act:['slow+']});
+    }else if(f.slow){
+      f.slow=false;
+      if(ours){p.removeEffect('slow_falling');flightMark(p.id,{act:['slow-']});}
+    }
+  }catch{f.slow=false;}
+}
 function fold(p:Player,f:Flight){
-  f.open=false;f.burstUntil=0;f.lastGlide=-100;signal(p,f,'stop');
+  if(f.open||f.slow)flightMark(p.id,{act:['fold']});
+  support(p,f,false);f.open=false;f.burstUntil=0;f.lastGlide=-100;f.lastBrake=-100;f.pendingBurstAt=undefined;f.fxUntil=0;signal(p,f,'stop');
 }
 function flightMode(p:Player,f:Flight,creative:boolean){
   if(f.creative===creative)return;
-  f.creative=creative;f.jumpInput='idle';f.sneakAt=undefined;f.sneakHeld=false;
+  f.creative=creative;f.jumpInput='idle';f.fall=0;
   f.ceiling=undefined;f.motion=undefined;fold(p,f);
-}
-function creativeInput(p:Player,f:Flight,button:InputButton,edge:ButtonState){
-  if(button===InputButton.Jump){
-    f.sneakAt=undefined;
-    if(edge===ButtonState.Pressed)fold(p,f);
-    return;
-  }
-  if(edge===ButtonState.Released){f.sneakHeld=false;return;}
-  if(f.sneakHeld)return;
-  f.sneakHeld=true;
-  if(p.isFlying||p.isOnGround||(!f.open&&!p.isFalling)||cameraLease(p)||
-    p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Pressed){f.sneakAt=undefined;return;}
-  const now=system.currentTick,previous=f.sneakAt;
-  if(previous!==undefined&&now>previous&&now-previous<=creativeGestureTicks){
-    f.sneakAt=undefined;
-    if(f.open)fold(p,f);
-    else openGlide(p,f);
-  }else f.sneakAt=now;
 }
 export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
   world.afterEvents.playerButtonInput.subscribe(({player:p,button,newButtonState})=>{
-    if(button!==InputButton.Jump&&button!==InputButton.Sneak)return;
+    if(button!==InputButton.Jump)return;
     const mode=p.getGameMode(),creative=mode===GameMode.Creative;
-    if(!creative&&button!==InputButton.Jump)return;
     const slot=chest(p);
     if(!slot?.hasItem()||slot.typeId!==Z.cloak||!airborneAllowed(p,mode))return;
     const f=state(p);
     flightMode(p,f,creative);
-    if(creative){creativeInput(p,f,button,newButtonState);return;}
+    if(creative){
+      const now=system.currentTick;
+      if(p.isFlying)f.lastFlyingTick=now;
+      if(newButtonState===ButtonState.Pressed){
+        const repeated=now-f.lastJumpTick<Z.creativeJumpGraceTicks;
+        f.lastJumpTick=now;
+        // Segundo toque dentro de la ventana (o vuelo): quiere volar; se cancela la ráfaga y se pliega.
+        if(repeated||p.isFlying){f.pendingBurstAt=undefined;f.graceOpen=false;if(!p.isFlying)fold(p,f);return;}
+        f.graceOpen=f.open;
+        if(!f.open||cameraLease(p))return;
+        f.pendingBurstAt=now; // Primer toque con la capa abierta: ráfaga pendiente.
+        return;
+      }
+      return;
+    }
     if(p.isFlying)return;
     if(newButtonState===ButtonState.Released){
       f.jumpInput=p.isOnGround?'idle':'ready';
@@ -123,18 +148,18 @@ export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
   world.beforeEvents.entityHurt.subscribe(e=>{
     if(!(e.hurtEntity instanceof Player)||e.cancel||e.damageSource.cause!==EntityDamageCause.fall)return;
     const p=e.hurtEntity,f=flights.get(p.id),slot=chest(p);
-    if(f&&p.getGameMode()!==GameMode.Creative&&!p.isFlying&&system.currentTick-f.lastGlide<=2&&slot?.hasItem()&&slot.typeId===Z.cloak)e.cancel=true;
+    if(f&&!travelBlocked(p.dimension.id)&&p.getGameMode()!==GameMode.Creative&&!p.isFlying&&system.currentTick-f.lastGlide<=2&&slot?.hasItem()&&slot.typeId===Z.cloak)e.cancel=true;
   });
   const forget=(id:string)=>{flights.delete(id);conversionErrors.delete(id);};
   world.afterEvents.playerLeave.subscribe(e=>forget(e.playerId));
-  world.afterEvents.playerDimensionChange.subscribe(e=>{const f=flights.get(e.player.id);if(f)signal(e.player,f,'stop');forget(e.player.id);});
-  world.afterEvents.entityDie.subscribe(e=>forget(e.deadEntity.id));
+  world.afterEvents.playerDimensionChange.subscribe(e=>{const f=flights.get(e.player.id);if(f){support(e.player,f,false);signal(e.player,f,'stop');}forget(e.player.id);});
+  world.afterEvents.entityDie.subscribe(e=>{const f=flights.get(e.deadEntity.id);if(f&&e.deadEntity instanceof Player)support(e.deadEntity,f,false);forget(e.deadEntity.id);});
   system.runInterval(()=>{
     const tick=system.currentTick;
-    for(const p of world.getAllPlayers()){
+    for(const p of tickPlayers()){
       if(p.isOnGround&&p.getDynamicProperty(spent)){p.setDynamicProperty(bonus);p.setDynamicProperty(spent);}
       const slot=chest(p);
-      if(slot?.hasItem()&&isZephyrWing(slot)&&p.isOnGround){
+      if(slot?.hasItem()&&isZephyrWing(slot)&&(p.isOnGround||travelBlocked(p.dimension.id))){
         if(!conversionErrors.has(p.id)&&canConvert(p)){
           try{slot.setItem(restoreZephyr(slot.getItem()!));}
           catch(error){
@@ -147,19 +172,44 @@ export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
       const mode=p.getGameMode(),creative=mode===GameMode.Creative;
       if(!slot?.hasItem()||slot.typeId!==Z.cloak||!airborneAllowed(p,mode)){
         const f=flights.get(p.id);
-        if(f){signal(p,f,'stop');flights.delete(p.id);}
+        if(f){support(p,f,false);signal(p,f,'stop');flights.delete(p.id);}
         continue;
       }
       const f=state(p);
       flightMode(p,f,creative);
-      if(p.isFlying||(creative&&(p.isOnGround||cameraLease(p)||p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Pressed))){
-        f.jumpInput='idle';f.sneakAt=undefined;f.ceiling=undefined;f.motion=undefined;
+      // Un Saltar soltado en pocos ticks es un toque (ráfaga legítima); mantenido más allá es intención de vuelo.
+      const inTap=f.pendingBurstAt!==undefined&&tick-f.pendingBurstAt<=Z.creativeTapTicks;
+      const jumpHeld=creative&&!inTap&&p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Pressed;
+      if(creative){
+        if(p.isFlying)f.lastFlyingTick=tick;
+        if(jumpHeld)f.lastJumpTick=tick;
+      }
+      const intent=creativeFlightIntent({creative,flying:p.isFlying,jumpHeld,tick,lastFlyingTick:f.lastFlyingTick,lastJumpTick:f.lastJumpTick});
+      flightMark(p.id,{open:f.open,pending:f.pendingBurstAt,intent:intent??(creative&&(p.isOnGround||cameraLease(p))?'suelo':'')});
+      if(p.isFlying||(creative&&(intent==='held'||intent==='flightGrace'||p.isOnGround||cameraLease(p)))){
+        f.jumpInput='idle';f.fall=0;f.ceiling=undefined;f.motion=undefined;
         fold(p,f);continue;
+      }
+      if(intent==='jumpGrace'){
+        f.fall=0;
+        // Con la capa abierta al pulsar y ráfaga armada: pausa y espera. Si no, el jugador intenta volar: plegar todo.
+        if(!(f.graceOpen&&f.pendingBurstAt!==undefined)){f.pendingBurstAt=undefined;fold(p,f);}
+        continue;
+      }
+      // Creativo: abre sola tras caer (sin vuelo creativo) unos ticks seguidos.
+      if(creative&&!f.open){
+        f.fall=p.isFalling?f.fall+1:0;
+        if(creativeAutoOpen(f.fall,intent)){f.fall=0;openGlide(p,f);}
+      }
+      if(f.pendingBurstAt!==undefined){
+        const d=creativeBurstDecision({armedAt:f.pendingBurstAt,tick,flying:p.isFlying,sawFlying:f.lastFlyingTick>=f.pendingBurstAt,secondTap:false,open:f.open});
+        if(d==='cancel')f.pendingBurstAt=undefined;
+        else if(d==='fire'){f.pendingBurstAt=undefined;flightMark(p.id,{act:['tap']});tap(p,f,slot,false);}
       }
       if(p.isOnGround)f.jumpInput='idle';
       // Walking off a ledge has no takeoff press to release.
       else if(!creative&&f.jumpInput==='idle'&&p.isFalling&&p.inputInfo.getButtonState(InputButton.Jump)===ButtonState.Released)f.jumpInput='ready';
-      if(p.isOnGround){f.open=false;f.ceiling=undefined;f.motion=undefined;f.burstUntil=0;}
+      if(p.isOnGround){support(p,f,false);f.open=false;f.ceiling=undefined;f.motion=undefined;f.burstUntil=0;f.lastBrake=-100;f.fxUntil=0;}
       if(f.open){
         if(tick>=f.nextWear&&!creative){
           f.nextWear=tick+20;
@@ -174,12 +224,22 @@ export function registerZephyrCloak(canConvert:(p:Player)=>boolean){
         f.ceiling=launching?ceiling-Z.glideSink[rank]:glideCeiling(ceiling,pos.y,rank);
         const previous=f.motion.before?f.steering:undefined;
         if(!previous||tick%20===0)f.reduced=usesReducedCameraMotion(p);
-        f.steering=glideImpulse(v,p.getViewDirection(),rank,f.ceiling-pos.y,launching,previous,f.reduced);
-        p.applyImpulse(f.steering);
+        const look=p.getViewDirection(),classic=zephyrDiagnostic()==='clasico';
+        f.steering=glideImpulse(v,look,rank,f.ceiling-pos.y,launching,previous,f.reduced,!classic);
+        p.applyImpulse(f.steering);flightMark(p.id,{act:['planeo y='+f.steering.y.toFixed(3)]});
+        if(!classic){
+          const sup=glideSupport({open:true,launching,lookY:look.y,onGround:p.isOnGround});
+          support(p,f,sup==='slow');
+          // Velocidad vertical notificada (la del tick): el promedio de observeGlideVelocity va retrasado y tras un reposo daría y~0 (sin freno, lado seguro).
+          const brake=brakeImpulse({support:sup,vy:velocity.y,tick,lastBrake:f.lastBrake,creative});
+          if(brake>0){flightMark(p.id,{act:['freno y='+brake.toFixed(3)]});p.applyImpulse({x:0,y:brake,z:0});f.lastBrake=tick;
+            // Solo un freno real se ve; los de mantenimiento son silenciosos.
+            if(brake>=Z.brakeVisualMin)effect(p,f,'brake',tick);}
+        }
         f.lastGlide=tick;
         if(tick%8===0)p.dimension.spawnParticle('warland_venue:zephyr_wind',p.location);
       }
-      signal(p,f,tick<f.burstUntil?'burst':f.open?'glide':'stop');
+      signal(p,f,tick<f.burstUntil?'burst':f.open&&f.fx&&tick<f.fxUntil?f.fx:f.open?'glide':'stop');
       if(!creative&&tick%5===0){
         const seconds=Math.ceil(remainingCooldown(p.getDynamicProperty(cooldown),Date.now())/1000);
         const extra=!p.isOnGround&&typeof p.getDynamicProperty(bonus)==='number'&&readRiftRank(slot,'zephyr_burst')>0;

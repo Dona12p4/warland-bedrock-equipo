@@ -1,4 +1,5 @@
 import {system,type Player} from '@minecraft/server';
+import {showEquipmentHint} from './EquipmentHud.js';
 
 // Orden visual compartido. El núcleo se actualiza cada 10 ticks y el regreso cada 20.
 const hold={secondary:0,weapon:5,result:8,defense:12,exit:22} as const;
@@ -21,7 +22,7 @@ function display(p:Player,notice:Notice){
     return true;
   }
   try{
-    p.onScreenDisplay.setActionBar(text);
+    if(!showEquipmentHint(p,text))return false;
     last.set(p,{...notice,sent:now,until});
     if(expiresAt===undefined)expiring.delete(p.id);else expiring.set(p.id,p);
     return true;
@@ -55,7 +56,7 @@ export function registerActionBar(){
       if(expiry===undefined)continue;
       last.delete(player);
       // Send a non-empty blank payload so a client ignoring empty text replaces the prior cue.
-      if(player.isValid)try{player.onScreenDisplay.setActionBar(' ');}catch{/* Left this frame. */}
+      if(player.isValid)try{showEquipmentHint(player,' ');}catch{/* Left this frame. */}
     }
   },1);
 }
@@ -65,5 +66,5 @@ export function clearNotice(p:Player,text:string){
   if(pending.get(p.id)?.notice.text===text)pending.delete(p.id);
   if(last.get(p)?.text!==text)return;
   last.delete(p);expiring.delete(p.id);
-  try{p.onScreenDisplay.setActionBar(' ');}catch{/* disconnected */}
+  try{showEquipmentHint(p,' ');}catch{/* disconnected */}
 }

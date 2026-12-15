@@ -31,7 +31,7 @@ function clearCharge(id, charge) {
     if (state?.chargingPlayerId === id)
         state.chargingPlayerId = null;
     try {
-        if (charge.player.isValid())
+        if (charge.player.isValid)
             ActionBar.show(charge.player, "");
     }
     catch { }
@@ -128,7 +128,7 @@ function finishKeeperThrow(id, charge, ticks) {
 }
 function kick(charge, ticksHeld) {
     const player = charge.player, state = balls.get(charge.ballId);
-    if (!hasBoot(player) || !state?.entity.isValid() || system.currentTick < state.goalPauseUntil ||
+    if (!hasBoot(player) || !state?.entity.isValid || system.currentTick < state.goalPauseUntil ||
         (state.possessorId && state.possessorId !== player.id) || !withinKickRange(player, state, 3.75))
         return false;
     const ticks = Math.min(MAX_CHARGE_TICKS, Math.max(0, ticksHeld));
@@ -307,7 +307,7 @@ export function tickCharges() {
         try {
             const player = charge.player, age = charge.session.clock.elapsed(system.currentTick);
             const item = player.getComponent("minecraft:inventory")?.container?.getItem(charge.slot);
-            if (!player.isValid() || player.selectedSlotIndex !== charge.slot || !hasActiveGloves(player) ||
+            if (!player.isValid || player.selectedSlotIndex !== charge.slot || !hasActiveGloves(player) ||
                 (item && isKeeperBall(item) && !keeperBallInOriginalArea(item, player))) {
                 keeperCharges.delete(id);
                 try {
@@ -337,7 +337,7 @@ export function tickCharges() {
         try {
             const player = charge.player, state = balls.get(charge.ballId);
             const age = charge.session.clock.elapsed(system.currentTick);
-            if (!player.isValid() || player.selectedSlotIndex !== charge.slot || !state?.entity.isValid() || system.currentTick < state.goalPauseUntil ||
+            if (!player.isValid || player.selectedSlotIndex !== charge.slot || !state?.entity.isValid || system.currentTick < state.goalPauseUntil ||
                 (state.possessorId && state.possessorId !== id) || !withinKickRange(player, state, 3.75)) {
                 clearCharge(id, charge);
                 continue;

@@ -31,10 +31,13 @@
         "planeo": {
           "animations": [
             {
-              "planeo": "1.0 - v.zephyr_flap"
+              "planeo": "(1.0 - v.zephyr_flap) * (1.0 - v.zephyr_dive)"
             },
             {
-              "aleteo": "v.zephyr_flap"
+              "aleteo": "v.zephyr_flap * (1.0 - v.zephyr_dive)"
+            },
+            {
+              "picado": "v.zephyr_dive"
             }
           ],
           "blend_transition": 0.32,
@@ -43,11 +46,34 @@
               "repliegue": "v.zephyr_mode == 0"
             },
             {
-              "rafaga": "v.zephyr_mode == 2 && v.zephyr_look < -12"
+              "frenazo": "v.zephyr_mode == 3 && (v.zephyr_seen ?? 0) != 3"
+            },
+            {
+              "rafaga": "v.zephyr_mode == 2 && (v.zephyr_seen ?? 0) != 2 && v.zephyr_look < -12"
+            }
+          ]
+        },
+        "frenazo": {
+          "on_entry": [
+            "v.zephyr_seen = 3;"
+          ],
+          "animations": [
+            "frenazo"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "repliegue": "v.zephyr_mode == 0"
+            },
+            {
+              "planeo": "q.any_animation_finished"
             }
           ]
         },
         "rafaga": {
+          "on_entry": [
+            "v.zephyr_seen = 2;"
+          ],
           "animations": [
             "rafaga"
           ],
@@ -57,7 +83,7 @@
               "repliegue": "v.zephyr_mode == 0"
             },
             {
-              "planeo": "v.zephyr_look > -6 || v.zephyr_mode == 1"
+              "planeo": "q.any_animation_finished"
             }
           ]
         },

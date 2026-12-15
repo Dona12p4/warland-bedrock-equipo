@@ -11,7 +11,7 @@ function refresh(player) {
 }
 function canJump(player) {
     const mode = player.getGameMode();
-    return (mode === GameMode.survival || mode === GameMode.adventure)
+    return (mode === GameMode.Survival || mode === GameMode.Adventure)
         && !player.isFlying && !player.isGliding && !player.isInWater && !player.isSwimming
         && !player.isClimbing && !player.getComponent("minecraft:riding");
 }
@@ -57,7 +57,7 @@ function startRecovery(jumper) {
             system.runTimeout(update, remaining - nextWholeSecond * 20);
         }
         // Discard notifications from a previous player session.
-        if (jumpers.get(id) !== jumper || !jumper.player.isValid())
+        if (jumpers.get(id) !== jumper || !jumper.player.isValid)
             return;
         const seconds = (remaining / 20).toString().replace(".", ",");
         ActionBar.showIfIdle(jumper.player, remaining > 0 ? `Dash · ${seconds} s` : "Dash listo");
@@ -112,7 +112,7 @@ system.runInterval(() => {
     for (const [id, jumper] of jumpers) {
         try {
             const player = jumper.player;
-            if (!player.isValid()) {
+            if (!player.isValid) {
                 jumpers.delete(id);
                 continue;
             }

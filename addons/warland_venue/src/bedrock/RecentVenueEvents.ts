@@ -1,6 +1,6 @@
 import {world} from '@minecraft/server';
 import {creatures,type ColossusKind} from '../core/Colossi.js';
-import {writeConfirmed} from '../core/Persistence.js';
+import {quarantine,writeConfirmed} from '../core/Persistence.js';
 
 const property='warland_venue:recent_events';
 const labels={meteor:'Meteorito astral',smith:'Herrero Nómada',rift:'Grietas del Vacío',colossi:'Colosos errantes'} as const;
@@ -35,7 +35,7 @@ export function recordVenueEventStart(kind:EventKind,token:string,species?:Colos
     const entry:Start={kind,token,at:Date.now()};
     if(kind==='colossi'&&species&&Object.hasOwn(creatures,species))entry.species=species;
     writeConfirmed(world,property,JSON.stringify({schema:1,starts:[entry,...prior.slice(0,limit-1)]}));
-  }catch(error){console.warn('[Venue/historial] '+String(error));}
+  }catch(error){quarantine('historial',error);}
 }
 
 export function recentVenueEventsText():string {
@@ -46,5 +46,5 @@ export function recentVenueEventsText():string {
       const stamp=new Date(at).toISOString().slice(0,16).replace('T',' ');
       return stamp+' UTC · '+(species?creatures[species].name:labels[kind]);
     }).join('\n');
-  }catch{return 'El historial de eventos no está disponible.';}
+  }catch(error){quarantine('historial',error);return 'El historial de eventos no está disponible.';}
 }

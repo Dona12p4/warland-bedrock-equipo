@@ -12,6 +12,7 @@ import { inspectTerrainBlock } from '../events/meteor/TerrainPlan.js';
 import { equipmentCanAffect } from './Equipment.js';
 import { cameraLease, claimVenueCamera, followsCamera, releaseVenueCamera, showCameraExitHint } from './VenueCamera.js';
 import { smithSanctuaryAnchor } from './SmithPreview.js';
+import { tickPlayers } from './TickPlayers.js';
 const clock = new AbilityClock(), now = () => clock.now(Date.now());
 const slots = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet];
 const suit = (p) => {
@@ -489,7 +490,7 @@ export function registerColossusGear(v) {
             }
         if (system.currentTick % 5 !== 0)
             return;
-        for (const p of world.getAllPlayers()) {
+        for (const p of tickPlayers()) {
             const set = suit(p);
             if (set && system.currentTick % 10 === 0 && p.isSprinting && p.isOnGround) {
                 try {

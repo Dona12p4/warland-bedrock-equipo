@@ -1,7 +1,9 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { isStadiumExplosionProtected } from "./StadiumManualProtection.js";
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { FIELD_TILES, isProtectedPitchBlock, pitchExitCandidates } from "../soccer/SoccerField.js";
 const ALLOWED = new Set([
+    "warland:administracion", "warland:menu", "warland:misiones", "warland:territorios", "warland:corazones",
     "warland:soccer_boot", "warland:goalkeeper_gloves", "warland:soccer_ball", "warland:soccer_ball_neon", "warland:soccer_ball_retro",
     "warland:frisbee", "warland:frisbee_red", "warland:frisbee_white", "warland:frisbee_gold",
     "warland:sports_menu", "warland:development_tools", "warland:team_jersey_red", "warland:team_jersey_blue"
@@ -58,7 +60,7 @@ function notify(player, message) {
 }
 export function tickPitchAccess() {
     const seen = new Set();
-    for (const player of world.getAllPlayers()) {
+    for (const player of tickPlayers()) {
         try {
             seen.add(player.id);
             const p = player.location, dim = player.dimension;
@@ -66,6 +68,14 @@ export function tickPitchAccess() {
                 outside.set(player.id, { dimension: dim.id, location: { ...p } });
                 continue;
             }
+            // La resistencia y la entrada comparten la misma decisión de cancha. Un fallo del
+            // efecto no debe saltarse la comprobación del inventario.
+            try {
+                const effect = player.getEffect("resistance");
+                if (!effect || effect.amplifier < 4 || (effect.amplifier === 4 && effect.duration <= 12))
+                    player.addEffect("resistance", 25, { amplifier: 4, showParticles: false });
+            }
+            catch { /* Se vuelve a comprobar en el siguiente tick. */ }
             const forbidden = forbiddenItem(player);
             if (!forbidden)
                 continue;

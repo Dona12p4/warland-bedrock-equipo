@@ -1,5 +1,6 @@
-import {world,EquipmentSlot,ItemLockMode,type Player,type ContainerSlot,type RawMessage} from '@minecraft/server';
+import {world,system,EquipmentSlot,ItemLockMode,type Player,type ContainerSlot,type RawMessage} from '@minecraft/server';
 import {Journal} from '../core/Persistence.js';
+import {tickPlayers} from './TickPlayers.js';
 
 // Custodia de banderas para UN golpe propio. Nunca contiene copias de objetos,
 // nunca repone tótems y no habilita daño regional. El llamador no debe reintentar
@@ -9,9 +10,14 @@ type Entry={address:string;token:string;typeId:string;amount:number;name?:string
 type Ledger={version:1;playerId:string;stage:'prepared'|'armed'|'idle';entries:Entry[]};
 type Place={address:string;slot:ContainerSlot};
 type Outcome={applied:boolean;reason?:string};
-const MARK='WV-IP:',MAX_BYTES=90_000;
+const MARK='WV-IP:',MAX_BYTES=90_000,IDLE_TICKS=100;
 const equipment=[EquipmentSlot.Head,EquipmentSlot.Chest,EquipmentSlot.Legs,EquipmentSlot.Feet,EquipmentSlot.Offhand];
 const active=new Set<string>(),warnings=new Map<string,{text:string;at:number}>();
+// Solo un registro en reposo puede dormir. Cada transacción y reconexión invalida el atajo;
+// los registros preparados, armados o ilegibles conservan la cadencia original de reintento.
+const idleUntil=new Map<string,number>();
+world.afterEvents.playerSpawn.subscribe(({player})=>idleUntil.delete(player.id));
+world.afterEvents.playerLeave.subscribe(({playerId})=>idleUntil.delete(playerId));
 let serial=0;
 const json=(v:unknown):string=>JSON.stringify(v);
 const reason=(e:unknown):string=>e instanceof Error?e.message:String(e);
@@ -127,6 +133,7 @@ function warn(player:Player,text:string):void {
 
 export function withImpactInventory(player:Player,effect:()=>boolean):Outcome {
   if(active.has(player.id))return {applied:false,reason:'Ya hay un impacto de inventario en curso.'};
+  idleUntil.delete(player.id);
   active.add(player.id);
   const j=journal(player);let invoked=false,applied=false;
   try{
@@ -184,12 +191,13 @@ export function withImpactInventory(player:Player,effect:()=>boolean):Outcome {
   }finally{active.delete(player.id);}
 }
 
-export function tickImpactInventory(players:ReadonlyArray<Player>=world.getAllPlayers()):void {
+export function tickImpactInventory(players:ReadonlyArray<Player>=tickPlayers()):void {
   for(const player of players){
-    if(active.has(player.id))continue;
+    if(active.has(player.id)||(idleUntil.get(player.id)??0)>system.currentTick)continue;
     try{
       const j=journal(player),ledger=read(player,j);
-      if(!ledger||ledger.stage==='idle'||!player.isValid||health(player)<=0)continue;
+      if(!ledger||ledger.stage==='idle'){idleUntil.set(player.id,system.currentTick+IDLE_TICKS);continue;}
+      if(!player.isValid||health(player)<=0)continue;
       restore(player,j,ledger);warnings.delete(player.id);
     }catch(error){warn(player,reason(error));}
   }

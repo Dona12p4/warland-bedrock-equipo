@@ -8,7 +8,7 @@ const signal=()=>({listeners:[],subscribe(f){this.listeners.push(f);},emit(e){fo
 export const EntityDamageCause={entityAttack:'entityAttack'},EntitySwingSource={Attack:'Attack',None:'None',Mine:'Mine',UseItem:'UseItem'};
 export const system={currentTick:100,queue:[],run(f){this.queue.push(f);},runInterval(f){this.update=f;}};
 export const dimension={id:'overworld',particles:[],blocks:new Map(),getBlock(p){const key=[p.x,p.y,p.z].join(',');if(this.blocks.has(key))return this.blocks.get(key);return {typeId:'minecraft:air',isAir:true,isLiquid:false};},spawnParticle(id,p){this.particles.push({id,p});}};
-export const world={players:[],beforeEvents:Object.fromEntries(['itemUse','entityHurt'].map(k=>[k,signal()])),afterEvents:Object.fromEntries(['itemStopUse','playerSwingStart','entityHurt','playerLeave','entityDie'].map(k=>[k,signal()])),getAllPlayers(){return this.players;}};
+export const world={players:[],beforeEvents:Object.fromEntries(['itemUse','entityHurt'].map(k=>[k,signal()])),afterEvents:Object.fromEntries(['itemStopUse','playerSwingStart','entityHurt','playerLeave','playerDimensionChange','playerSpawn','entityDie'].map(k=>[k,signal()])),getAllPlayers(){return this.players;}};
 export class ItemStack {typeId='warland_meteor:shadow_daggers';getComponent(id){if(id==='minecraft:cooldown')return {cooldownTicks:7,startCooldown:p=>p.native.push(system.currentTick)};}}
 export class Player {
  constructor(id){this.id=id;this.isValid=true;this.props=new Map();this.effects=[];this.dimension=dimension;this.location={x:.5,y:64,z:.5};this.selectedSlotIndex=0;this.item=new ItemStack();this.health=20;this.native=[];this.bar=[];this.impulses=[];this.velocity={x:0,y:0,z:0};this.pendingImpulse={x:0,y:0,z:0};this.isOnGround=true;this.onScreenDisplay={setActionBar:t=>this.bar.push(t)};}
@@ -145,4 +145,18 @@ test('Dagas: ruta no escribe TP/cámara/rotación ni borra velocidad',()=>{
  const source=readFileSync(new URL('../src/bedrock/ShadowDaggers.js',import.meta.url),'utf8');
  assert.doesNotMatch(source,/\.(?:tryTeleport|teleport|setRotation|clearVelocity|setCamera)\s*\(/);
  assert.doesNotMatch(source,/inputPermissions/);assert.match(source,/\.applyImpulse\(/);
+});
+
+const THE_END={...dimension,id:'minecraft:the_end'};
+test('Dagas: el End bloquea el desplazamiento con aviso, sin consumir recarga ni dañar el ataque normal',()=>{
+ const p=player();p.dimension=THE_END;const e={cancel:false,itemStack:p.item,source:p};
+ world.beforeEvents.itemUse.emit(e);assert.equal(e.cancel,true);advance(2);
+ assert.deepEqual(p.bar.at(-1),'§7El Umbral bloquea el desplazamiento de este objeto.');
+ assert.equal(p.impulses.length,0);assert.equal(p.getDynamicProperty(C.cooldownKey),undefined);
+ assert.equal(hit(p).cancel,false);leave(p);
+});
+test('Dagas: entrar al End corta el desplazamiento en curso sin tocar el reloj de recarga',()=>{
+ const p=player();use(p);advance(3);assert.ok(p.impulses.length>0);const raw=p.getDynamicProperty(C.cooldownKey);assert.ok(raw);
+ p.dimension=THE_END;world.afterEvents.playerDimensionChange.emit({player:p});
+ const count=p.impulses.length;advance(10);assert.equal(p.impulses.length,count);assert.equal(p.getDynamicProperty(C.cooldownKey),raw);leave(p);
 });

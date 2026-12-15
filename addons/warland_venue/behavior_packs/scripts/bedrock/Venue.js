@@ -42,6 +42,7 @@ import { impactTick, presentationOrder, elapsedForEvent } from "../events/meteor
 import { WorkSlice } from '../core/WorkSlice.js';
 import { advancePlan } from '../core/PlanSlice.js';
 import { prepareFracturedSceneSteps, finishFracturedSceneSteps } from '../events/meteor/FracturedScenePlan.js';
+import { eventNotice } from './EventNotice.js';
 export class Venue {
     canStart;
     workSlice = new WorkSlice();
@@ -644,7 +645,7 @@ export class Venue {
         }
         e.visualTick = system.currentTick;
         this.save();
-        world.sendMessage(MSG.warning);
+        eventNotice(MSG.warning);
         const entity = spawnVisual(e, this.state.settings.camera);
         e.visualId = entity.id;
         this.save();
@@ -712,7 +713,7 @@ export class Venue {
         if (e.formationV2 && (elapsedForEvent(e, system.currentTick - (e.visualTick ?? system.currentTick)) >= formationCameraReleaseTick(e) || e.visualComplete) && !e.clueAnnounced) {
             e.clueAnnounced = true;
             this.save();
-            world.sendMessage(impactMessage(e.clue.x, e.clue.z));
+            eventNotice(impactMessage(e.clue.x, e.clue.z));
         }
         if (!e.impactV3 && this.port.occupied(e)) {
             this.notify(MSG.occupied);
@@ -738,7 +739,7 @@ export class Venue {
             if (!e.clueAnnounced) {
                 e.clueAnnounced = true;
                 this.save();
-                world.sendMessage(impactMessage(e.clue.x, e.clue.z));
+                eventNotice(impactMessage(e.clue.x, e.clue.z));
             }
         }
         if (e.cursor === e.cells.length && (!e.formationV2 || e.clueAnnounced) && (e.visualComplete || completeVisual(e, this.state.settings.diagnostics))) {
@@ -753,7 +754,7 @@ export class Venue {
             if (!e.fluidHandoff)
                 clearCameras();
             if (!e.clueAnnounced)
-                world.sendMessage(impactMessage(e.clue.x, e.clue.z));
+                eventNotice(impactMessage(e.clue.x, e.clue.z));
         }
     }
     contactEnd(e, tick) {
@@ -1133,7 +1134,7 @@ export class Venue {
             e.phase = "cleaning";
             e.cleanupCursor = 0;
             this.save();
-            world.sendMessage(MSG.closing);
+            eventNotice(MSG.closing);
             return;
         }
         if (action === "open") {
@@ -1156,12 +1157,12 @@ export class Venue {
             }
             e.phase = "open";
             this.save();
-            world.sendMessage(MSG.opened);
+            eventNotice(MSG.opened);
         }
         if (!e.warned && now >= (e.expiresAt ?? Infinity) - (e.short ? 10_000 : 60_000)) {
             e.warned = true;
             this.save();
-            world.sendMessage(MSG.closing);
+            eventNotice(MSG.closing);
         }
         if (system.currentTick % 160 === 0)
             ambient(e);

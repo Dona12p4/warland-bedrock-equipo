@@ -12,6 +12,8 @@ SPECIES = [
     ('golden_owl', 'Búho Áureo del Páramo', (255, 225, 50)),
     ('gorilla', 'Gorila de la selva', (255, 126, 25)),
 ]
+# Eventos con guia: solo emblema (textura que usa la entidad event_star desde 0.1.185); sin haz. Arte fuente: tools/event_emblems.py.
+EVENTS = ['meteor', 'smith', 'rift']
 WIDTH, HEIGHT, FRAMES = 32, 256, 8
 
 
@@ -205,6 +207,8 @@ def main():
             image.save(textures / (name + '.png'))
             (particles / (name + '.json')).write_text(json.dumps(resource(name, is_badge), indent=2)+'\n', encoding='utf-8')
         plates.append((title, color, atlas, badge))
+    for slug in EVENTS:
+        emblem(slug).save(textures / ('beacon_emblem_' + slug + '.png'))
     if len(sys.argv) > 2:
         study(plates, Path(sys.argv[2]))
 

@@ -190,16 +190,16 @@ El contexto narrativo del servidor incluye la Oscuridad, un Dios que se debilita
 
 ## Lo que ve y puede hacer el administrador
 
-- `/warland_venue:menu`: iniciar, cancelar/limpiar, abrir Desarrollo o Recuperación según el estado.
+- `/warland:venue`: iniciar, cancelar/limpiar, abrir Desarrollo o Recuperación según el estado.
 - `/warland_venue:desarrollo`: interruptores y lanzamiento aleatorio. Acceso de operador; un menú antiguo no ejecuta acciones sobre un evento diferente.
 - `/warland_venue:estado`: fase, progreso, parcela, variante efectiva y conflictos.
-- `/warland_venue:parcela x y z`: fijar el lugar de prueba; también puede autorizarlo desde su posición mediante menú.
+- `/warland:venue_parcela x y z`: fijar el lugar de prueba; también puede autorizarlo desde su posición mediante menú.
 - `/warland_venue:aleatorio`: inicia la búsqueda distante usando los ajustes actuales, sin reemplazar la parcela fija.
 - `/warland_venue:iniciar`, `cancelar`, `recuperar`: ciclo manual y resolución de conflictos.
-- `/warland_venue:camara`: devolver la vista del propio operador si hace falta reintentar.
-- `/warland_venue:ajuste`: Evento, Duración reducida, Cámara y Diagnóstico.
-- `/warland_venue:ensayo`: muestras de investigación de inventario 0A; no es un sistema de recompensas para jugadores.
-- `/warland_venue:excluir`: guarda exclusiones geográficas para el respaldo plano. **La ruta adaptable actual no aplica esas exclusiones como protección general de viviendas, canchas o templo.**
+- `/warland:venue_camara`: devolver la vista del propio operador si hace falta reintentar.
+- `/warland:venue_ajuste`: Evento, Duración reducida, Cámara y Diagnóstico.
+- `/warland:venue_ensayo`: muestras de investigación de inventario 0A; no es un sistema de recompensas para jugadores.
+- `/warland:venue_excluir`: guarda exclusiones geográficas para el respaldo plano. **La ruta adaptable actual no aplica esas exclusiones como protección general de viviendas, canchas o templo.**
 
 La formación 0.1.12 quedó oficial por solicitud expresa: cráter, terreno adaptable, despeje y relevo se aplican automáticamente. Desarrollo conserva cuatro interruptores administrativos; no hay que activar excavación ni elegir versiones. Los eventos guardados anteriores conservan su recuperación; no hay un selector público para iniciar variantes antiguas.
 

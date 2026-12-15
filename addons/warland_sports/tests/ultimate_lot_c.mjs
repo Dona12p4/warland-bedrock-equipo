@@ -60,7 +60,7 @@ const dimensions = Object.fromEntries(Object.keys(centers).map(id => [id, {
       velocity: { x: 0, y: 0, z: 0 }, valid: true,
       triggerEvent() {}, getComponent(name) { return name === "minecraft:inventory" ? { container: stock } : undefined; }, clearVelocity() { this.velocity = { x: 0, y: 0, z: 0 }; },
       applyImpulse(v) { this.velocity = v; }, getVelocity() { return this.velocity; },
-      isValid() { return this.valid; }, remove() {
+      get isValid() { return this.valid; }, remove() {
         if (this.failRemove === "before") { this.failRemove = undefined; throw Error("remove failed before writing"); }
         this.valid = false;
         if (this.failRemove === "after") { this.failRemove = undefined; throw Error("remove failed after writing"); }
@@ -103,7 +103,7 @@ function player(id, x, dimension = A.dimension) {
   const p = {
     id, name: id, typeId: "minecraft:player", dimension: dimensions[dimension], location: { x, y: 1, z: 0.5 }, slots,
     inputPermissions: { isPermissionCategoryEnabled: () => walk, setPermissionCategory: (_category, value) => { walk = value; } },
-    selectedSlotIndex: 0, isValid: () => true, isOnGround: true, playSound(cue) { sounds.push([id, cue]); },
+    selectedSlotIndex: 0, isValid: true, playerPermissionLevel: 2, isOnGround: true, playSound(cue) { sounds.push([id, cue]); },
     hasTag: tag => tag === "warland_blue",
     getRotation: () => ({ x: 0, y: 0 }), getViewDirection: () => ({ x: 1, y: 0, z: 0 }),
     getHeadLocation() { return { ...this.location, y: 1.55 }; },
@@ -135,7 +135,7 @@ class ActionFormData {
 async function boot() {
   const script = signals(), before = signals(), after = signals();
   const intervals = [];
-  const system = { currentTick: 0, afterEvents: script.api, run: fn => fn(), runTimeout() {}, runInterval: (fn, ticks) => intervals.push({ fn, ticks }) };
+  const sysBefore = signals(), system = { currentTick: 0, afterEvents: script.api, beforeEvents: sysBefore.api, run: fn => fn(), runTimeout() {}, runInterval: (fn, ticks) => intervals.push({ fn, ticks }) };
   const world = {
     beforeEvents: before.api, afterEvents: after.api,
     getAllPlayers: () => [...online], getDimension: id => dimensions[id],
@@ -156,7 +156,7 @@ async function boot() {
     }, { context, identifier });
   }
   modules.set("@minecraft/server", shim("@minecraft/server", { system, world, ItemStack,
-    GameMode: { survival: "survival", adventure: "adventure" }, InputButton: { Jump: "Jump" },
+    GameMode: { Survival: "survival", Adventure: "adventure" }, Player: class Player {}, CommandPermissionLevel: { Any: "Any" }, CustomCommandStatus: { Success: "Success", Failure: "Failure" }, InputButton: { Jump: "Jump" },
     ButtonState: { Pressed: "Pressed", Released: "Released" }, ItemLockMode: { slot: "slot" }, InputPermissionCategory: { LateralMovement: 4 }, EquipmentSlot: { Mainhand: "mainhand", Offhand: "offhand", Chest: "chest" }, BlockTypes: {}, LiquidType: { Water: "Water" } }));
   modules.set("@minecraft/server-ui", shim("@minecraft/server-ui", { ActionFormData, FormCancelationReason: {} }));
   function moduleAt(identifier) {

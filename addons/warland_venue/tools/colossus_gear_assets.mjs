@@ -1,3 +1,4 @@
+import {equipmentMenu} from './menu_category.mjs';
 import {astralCoreRepair} from './astral_core_repair.mjs';
 // Export the approved Blockbench meshes; material atlases are the embedded originals.
 import fs from 'node:fs';
@@ -49,6 +50,15 @@ const skeleton=[
   ['head',[0,24,0],'body'],['rightArm',[-5,22,0],'body'],['leftArm',[5,22,0],'body'],
   ['rightLeg',[-1.9,12,0],'root'],['leftLeg',[1.9,12,0],'root']
 ];
+// Ajustes de caja del equipo (WARLAND 0.8.104): origen y tamaño por cubo, sobre la geometría del estudio.
+const teamTweaks=JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'armor_equipo_ajustes.json'),'utf8'));
+function applyTeamTweaks(id,geo){
+  const bones=geo['minecraft:geometry'][0].bones;
+  for(const [bone,cube,origin,size] of teamTweaks[id]??[]){
+    const target=bones[bone]?.cubes?.[cube];assert.ok(target,id+' cubo '+bone+'/'+cube);
+    target.origin=origin;target.size=size;
+  }
+}
 function armorGeometry(id,bb,piece){
   const group=new Map(bb.groups.map(g=>[g.uuid,g])),elements=new Map(bb.elements.map(e=>[e.uuid,e]));
   const bones=new Map(skeleton.map(([name,pivot,parent])=>[name,{name,pivot,...(parent?{parent}:{})}]));
@@ -101,7 +111,7 @@ function continuousEuler(current,previous){
     .sort((a,b)=>a.reduce((d,n,i)=>d+(n-previous[i])**2-(b[i]-previous[i])**2,0))[0];
 }
 function baseItem(id,durability,slot){
-  return {format_version:'1.26.20','minecraft:item':{description:{identifier:ns+id},components:{
+  return {format_version:'1.26.20','minecraft:item':{description:{identifier:ns+id,menu_category:equipmentMenu(ns+id)},components:{
     'minecraft:icon':{textures:{default:'warland_meteor_'+id}},
     'minecraft:display_name':{value:'item.'+ns+id+'.name'},'minecraft:max_stack_size':1,
     'minecraft:durability':{max_durability:durability},'minecraft:enchantable':{slot,value:15},
@@ -203,6 +213,7 @@ export function buildColossusGear(write){
       const it=baseItem(id,wear,enchant),comp=it['minecraft:item'].components;
       comp['minecraft:wearable']={slot:'slot.armor.'+equip,protection};comp['minecraft:fire_resistant']={value:true};
       const geo=armorGeometry(id,armor,piece);
+      applyTeamTweaks(id,geo);
       total+=geo['minecraft:geometry'][0].bones.reduce((n,b)=>n+(b.cubes?.length??0),0);
       const spanish=es+(hammer?(suffix==='boots'?' sísmicas':suffix==='leggings'?' sísmicos':' sísmico')+' de Geoda':' del Ciempiés');
       const light=material==='astral_light';

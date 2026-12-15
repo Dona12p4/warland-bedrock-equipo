@@ -4,6 +4,7 @@ import { IMPACT, impactDamage, impactStrength, impulse } from '../events/meteor/
 import { withImpactInventory } from './InventoryImpact.js';
 import { clearOwnedCamera } from './Presentation.js';
 import { MSG } from '../config/Messages.js';
+import { tickPlayers } from './TickPlayers.js';
 const applying = new Map();
 const FALL = 'warland_venue:impact_fall_started';
 export function ownImpactDamage(event) {
@@ -114,7 +115,7 @@ export function protectImpactFall(event) {
     system.run(() => { if (player.isValid && player.getDynamicProperty(FALL) === stamp)
         player.setDynamicProperty(FALL, undefined); });
 }
-export function tickImpactFalls(players = world.getAllPlayers()) {
+export function tickImpactFalls(players = tickPlayers()) {
     for (const p of players)
         try {
             const stamp = p.getDynamicProperty(FALL);

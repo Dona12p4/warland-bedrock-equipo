@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 const js=code=>'data:text/javascript,'+encodeURIComponent(code);
-const engine=js('export class Player{};export const CommandPermissionLevel={GameDirectors:1},CustomCommandSource={};export const system={runTimeout:f=>queueMicrotask(f)};');
+const engine=js('export class Player{};export const PlayerPermissionLevel={Operator:2},CommandPermissionLevel={GameDirectors:1},CustomCommandSource={};export const system={runTimeout:f=>queueMicrotask(f)};');
 const ui=js('export class ActionFormData{title(){return this;}body(){return this;}button(){return this;}}');
 const forms=js('export const showForm=p=>p.answer()');
 registerHooks({resolve(name,context,next){
@@ -14,7 +14,7 @@ registerHooks({resolve(name,context,next){
 const {confirmPlacement,outline}=await import('../src/bedrock/PlacementPreview.js');
 const {smithSiteIssue}=await import('../src/core/SmithPreviewPlacement.js');
 const center={x:0,y:70,z:0},bounds={x:3,y:70,z:3};
-const player=()=>({id:'op',isValid:true,commandPermissionLevel:1,location:center,dimension:{id:'minecraft:overworld'},marks:[],spawnParticle(id,p){this.marks.push({id,p});},sendMessage(){},answer:()=>({selection:0})});
+const player=()=>({id:'op',isValid:true,commandPermissionLevel:1,playerPermissionLevel:2,location:center,dimension:{id:'minecraft:overworld'},marks:[],spawnParticle(id,p){this.marks.push({id,p});},sendMessage(){},answer:()=>({selection:0})});
 
 test('Parcela: marcas en las cuatro esquinas y en el perímetro exterior de los bloques',()=>{
  const edge=outline(center,bounds,()=>70),corners=new Set(edge.map(p=>p.x+','+p.z));

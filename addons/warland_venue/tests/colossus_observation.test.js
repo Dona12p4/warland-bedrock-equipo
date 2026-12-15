@@ -30,7 +30,7 @@ test('Las notas son personales, requieren ver el gesto y sobreviven al cierre de
   const key=observationKey('coastal_crab'),i=bestiary.findIndex(s=>s.kind==='coastal_crab');
   for(const tick of [10,12,18])observeColossus('coastal_crab',mob,target,tick);
   for(const reader of [watching,inCamera]){
-    assert.deepEqual(reader.messages,['[Bestiario] Nueva nota · Crustáceo costero']);
+    assert.deepEqual(reader.messages,['§6[Bestiario] §fCrustáceo costero §7· Ficha desbloqueada']);
     assert.equal(reader.saved.get(key),true);
     assert.match(beastEntry(i,reader.saved.get(key)).body.rawtext[2].text,/dos hilos/);
     assert.equal(reader.saved.size,1);
@@ -65,5 +65,5 @@ test('Avistamiento cooperativo exige dos testigos vivos elegibles con vista simu
   observeColossus('coastal_crab',mob,target,58);
   assert.deepEqual(counts(first),[2,2]);assert.deepEqual(counts(second),[2,2]);
   assert.equal(first.messages.length,0);
-  assert.deepEqual(second.messages,['[Bestiario] Nueva nota · Crustáceo costero']);
+  assert.deepEqual(second.messages,['§6[Bestiario] §fCrustáceo costero §7· Ficha desbloqueada']);
 });

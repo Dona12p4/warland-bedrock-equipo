@@ -13,9 +13,9 @@ async function boot(){
  const context=vm.createContext({console}),modules=new Map();let handler;
  function shim(id,obj){if(!modules.has(id))modules.set(id,new vm.SyntheticModule(Object.keys(obj),function(){for(const[k,v]of Object.entries(obj))this.setExport(k,v);},{context,identifier:id}));return modules.get(id);}
  function src(id){if(!modules.has(id))modules.set(id,new vm.SourceTextModule(readFileSync(new URL(id,root),'utf8'),{context,identifier:id}));return modules.get(id);}
- const world={getDynamicProperty:k=>props.get(k),beforeEvents:{explosion:{subscribe:fn=>handler=fn}}};
+ const world={getDynamicProperty:k=>props.get(k),getAllPlayers:()=>[],afterEvents:{playerSpawn:{subscribe(){}},playerLeave:{subscribe(){}}},beforeEvents:{explosion:{subscribe:fn=>handler=fn}}};
  await src('bedrock/PitchProtection.js').link((id,parent)=>{
-  if(id==='@minecraft/server')return shim(id,{world,system:{runInterval(){}},EquipmentSlot:{},BlockTypes:{},LiquidType:{Water:'Water'}});
+  if(id==='@minecraft/server')return shim(id,{world,system:{currentTick:0,runInterval(){}},EquipmentSlot:{},BlockTypes:{},LiquidType:{Water:'Water'}});
   const path=new URL(id,new URL(parent.identifier,root)).href.slice(root.href.length);
   if(path==='soccer/SoccerField.js')return shim(path,{FIELD_TILES:new Set(['warland:pitch_block']),isProtectedPitchBlock:(_d,p)=>p.x===999,pitchExitCandidates:()=>[]});
   if(path==='bedrock/WorldStateAdapter.js')return shim(path,{sportsWorldState:{string:(k,f)=>props.get(k)??f}});

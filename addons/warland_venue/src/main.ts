@@ -1,4 +1,5 @@
 import {registerActionBar} from './bedrock/ActionBar.js';
+import {registerCooldownResync} from './bedrock/CooldownResync.js';
 import {registerPrimordialTotem,registerPrimordialTotemComponent} from './bedrock/PrimordialTotem.js';
 import {traceCreativeAscent} from './bedrock/FlightTrace.js';
 import {registerZephyrCloak} from './bedrock/ZephyrCloak.js';
@@ -7,7 +8,7 @@ import {registerJournal} from './bedrock/PlayerJournal.js';
 import {hasPendingRiftAnvil} from './bedrock/RiftAnvilTransaction.js';
 import {registerRiftAnvilRecovery} from './bedrock/RiftAnvil.js';
 import {registerRiftEnchantCombat} from './bedrock/RiftEnchantCombat.js';
-import {registerVoidRift,openRift,openScheduledRift,riftBusy} from './bedrock/VoidRift.js';
+import {registerVoidRift,openRift,openScheduledRift,riftBusy,riftForStar} from './bedrock/VoidRift.js';
 import {registerKineticLeap} from './bedrock/KineticLeap.js';
 import {colossiBusy} from './core/ColossusActivity.js';
 import {startColossus,registerColossi,registerColossusHealth} from './bedrock/Colossi.js';
@@ -27,7 +28,8 @@ import {registerShadowDaggers,registerShadowDaggersComponents} from './bedrock/S
 import {registerEquipment,registerEquipmentComponents} from './bedrock/Equipment.js';
 import {registerForge,isForgeProtected,canDescribeArmor} from './bedrock/Forge.js';
 import {registerArmorLore} from './bedrock/ColossusArmorLore.js';
-import {registerSmithPreview,isSmithPreview,smithBlocksCombat,smithBusy} from './bedrock/SmithPreview.js';
+import {eventStar} from './core/EventStar.js';
+import {registerSmithPreview,isSmithPreview,smithBlocksCombat,smithBusy,smithForStar} from './bedrock/SmithPreview.js';
 let venue:Venue|undefined;
 const player=(origin:CustomCommandOrigin):Player=>{
   if(!(origin.sourceEntity instanceof Player))throw Error(MSG.permissions);return origin.sourceEntity;
@@ -40,13 +42,16 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry:r,itemComponentReg
   registerPrimordialTotemComponent(itemComponentRegistry);
   registerEquipmentComponents(itemComponentRegistry);
   registerShadowDaggersComponents(itemComponentRegistry);
-  r.registerEnum('warland_venue:ajuste',[...ADMIN_FLAGS]);
+  r.registerEnum('warland:venue_ajuste',[...ADMIN_FLAGS]);
   type Params={name:string;type:CustomCommandParamType}[];
   const command=(name:string,description:string,fn:(o:CustomCommandOrigin,v:Venue,...args:any[])=>unknown,params:Params=[])=>{
-    r.registerCommand({name:`warland_venue:${name}`,description,permissionLevel:VENUE_PERMISSION,mandatoryParameters:params},(origin,...args)=>{
+    r.registerCommand({name:name==='menu'?'warland:venue':`warland:venue_${name}`,description,permissionLevel:VENUE_PERMISSION,mandatoryParameters:params},(origin,...args)=>{
       try{requireVenueCommand(origin);}catch(error){return {status:CustomCommandStatus.Failure,message:error instanceof Error?error.message:String(error)};}
       if(!venue)return {status:CustomCommandStatus.Failure,message:UI.loading};
+      const requester=origin.sourceEntity;
       system.run(()=>{
+        // El jugador puede salir entre la aceptación del comando y su ejecución.
+        if(requester instanceof Player&&!requester.isValid)return;
         try{
           requireVenueCommand(origin);
           const result=fn(origin,venue!,...args);
@@ -70,7 +75,7 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry:r,itemComponentReg
   command('cancelar','Cancelar y retirar solo recursos propios',(_o,v)=>v.cancel());
   command('estado','Consultar estado de Venue',(o,v)=>{const p=o.sourceEntity;if(p instanceof Player)p.sendMessage(v.status());else console.warn(v.status());});
   command('ensayo','Ensayo nativo de inventario 0A',(o,v)=>inventoryMenu(player(o),v));
-  command('ajuste','Cambiar un interruptor de laboratorio',(_o,v,key:Parameters<Venue['setFlag']>[0],on:boolean)=>v.setFlag(key,on),[{name:'warland_venue:ajuste',type:CustomCommandParamType.Enum},{name:'activo',type:CustomCommandParamType.Boolean}]);
+  command('ajuste','Cambiar un interruptor de laboratorio',(_o,v,key:Parameters<Venue['setFlag']>[0],on:boolean)=>v.setFlag(key,on),[{name:'warland:venue_ajuste',type:CustomCommandParamType.Enum},{name:'activo',type:CustomCommandParamType.Boolean}]);
   command('parcela','Autorizar parcela de laboratorio (se excavará terreno)',(o,v,x:number,y:number,z:number)=>v.authorizeCoordinates({x,y,z},o.sourceEntity?.id??'server'),['x','y','z'].map(name=>({name,type:CustomCommandParamType.Integer})));
   command('excluir','Añadir exclusión de Overworld, sin borrar las existentes',(_o,v,x1:number,y1:number,z1:number,x2:number,y2:number,z2:number)=>v.exclude({x:x1,y:y1,z:z1},{x:x2,y:y2,z:z2}),['x1','y1','z1','x2','y2','z2'].map(name=>({name,type:CustomCommandParamType.Integer})));
   command('recuperar','Reintentar retirada conservadora',(_o,v)=>v.retry(false));
@@ -82,13 +87,17 @@ function report(origin:CustomCommandOrigin,error:unknown):void {
 world.afterEvents.worldLoad.subscribe(()=>{
   registerActionBar();
   registerColossusHealth();
-  venue=new Venue(()=>!riftBusy()&&!smithBusy()&&!eventSearchBusy()&&!colossiBusy());venue.registerSafety();registerColossusGear(venue);registerPresentation();registerEquipment((p,target)=>venue!.isCombatProtected(target,p)||target.typeId==='warland_venue:ancient_crystal'||isForgeProtected(target)||isSmithPreview(target)||smithBlocksCombat(p,target));registerForge();registerArmorLore(p=>!hasPendingRiftAnvil(p)&&canDescribeArmor(p));registerSmithPreview();registerHorizonBow();registerShadowDaggers();registerEventSchedule(venue,startColossus,openScheduledRift);registerColossi(venue);
+  venue=new Venue(()=>!riftBusy()&&!smithBusy()&&!eventSearchBusy()&&!colossiBusy());venue.registerSafety();registerColossusGear(venue);registerPresentation();registerEquipment((p,target)=>venue!.isCombatProtected(target,p)||target.typeId==='warland_venue:ancient_crystal'||isForgeProtected(target)||isSmithPreview(target)||smithBlocksCombat(p,target));registerForge();registerArmorLore(p=>!hasPendingRiftAnvil(p)&&canDescribeArmor(p));registerSmithPreview();registerHorizonBow();registerShadowDaggers();registerEventSchedule(venue,startColossus,openScheduledRift);// Los cuatro eventos de Venue comparten un turno de aparición de la estrella.
+  registerColossi(venue,now=>
+    eventStar('meteor',venue!.fault?undefined:venue!.state?.event,now)??
+    eventStar('rift',riftForStar(),now)??eventStar('smith',smithForStar(),now));
   registerVoidRift(()=>!venue!.fault&&!venue!.state.event&&!venue!.isSearching()&&!smithBusy()&&!eventSearchBusy()&&!colossiBusy(),
     s=>venue!.state.settings.exclusions.some(a=>['overworld','minecraft:overworld'].includes(a.dimension)&&s.x+15>=a.min.x&&s.x-16<=a.max.x&&s.z+15>=a.min.z&&s.z-21<=a.max.z));
   registerKineticLeap();
   registerZephyrCloak(p=>!hasPendingRiftAnvil(p)&&canDescribeArmor(p));
   registerMoltHook();
   registerPrimordialTotem();
+  registerCooldownResync();
   registerRiftAnvilRecovery();
   registerRiftEnchantCombat();
   system.runInterval(()=>venue?.tick(),1);

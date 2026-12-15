@@ -62,7 +62,7 @@ export function observeColossus(kind, mob, target, tick) {
                 if (!noteKnown) {
                     p.setDynamicProperty(key, true);
                     visit?.notes.add(id);
-                    p.sendMessage('[Bestiario] Nueva nota · ' + creatures[kind].name);
+                    firstDiscovery(p, creatures[kind].name);
                 }
             }
             catch (error) {
@@ -89,4 +89,16 @@ export function observeColossus(kind, mob, target, tick) {
     catch (error) {
         warn(tick, error);
     }
+}
+// Solo para quien lo vio, una vez por especie persistente y cuenta.
+export function firstDiscovery(p, name) {
+    try {
+        p.onScreenDisplay.setActionBar('§6✦ §eBestiario desbloqueado  §f' + name);
+    }
+    catch { /* Salió. */ }
+    try {
+        p.playSound('random.levelup', { volume: .52, pitch: 1.16 });
+    }
+    catch { /* Sin sonido. */ }
+    p.sendMessage('§6[Bestiario] §f' + name + ' §7· Ficha desbloqueada');
 }

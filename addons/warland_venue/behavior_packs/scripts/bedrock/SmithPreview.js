@@ -14,6 +14,8 @@ import { journalTime } from '../core/JournalPages.js';
 import { recordVenueEventStart } from './RecentVenueEvents.js';
 import { buildCampSlice, cleanCampSlice, validateCamp, sameOwnedCamp } from '../core/SmithCamp.js';
 import { requireVenueOperator } from './Permissions.js';
+import { tickPlayers } from './TickPlayers.js';
+import { eventNotice } from './EventNotice.js';
 const journal = new Journal(world, validateCamp, C.journalKey);
 let record, npc, loaded = false, busy = false, fault = false, waiting = false;
 let notify;
@@ -229,6 +231,7 @@ export function smithJournalStatus(now = Date.now()) {
         return 'Visita terminada.';
 }
 export function smithBusy() { return busy || fault || !!record && record.phase !== 'idle'; }
+export const smithForStar = () => fault || !loaded ? undefined : record;
 export function smithCampStatus() { return record && record.phase !== 'idle' ? `${record.phase} · ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}${record.visit ? ` · ${Math.max(0, Math.ceil((record.visit.endsAt - Date.now()) / 60000))} min restantes` : ' · manual anterior'}` : 'Sin campamento'; }
 export function smithSanctuaryAnchor() { return record?.visit && record.phase !== 'idle' ? record.anchor : undefined; }
 export function smithBlocksCombat(a, b) { return protectedSmithPair(smithSanctuaryAnchor(), a, b); }
@@ -239,7 +242,7 @@ function tick() {
         return;
     try {
         if (record.visit && ['building', 'open'].includes(record.phase) && Date.now() >= record.visit.endsAt) {
-            world.sendMessage(T.closing);
+            eventNotice(T.closing);
             clearSmithPreview();
             return;
         }
@@ -261,7 +264,7 @@ function tick() {
                 if (action === 'announce') {
                     record.visit.announced = true;
                     journal.write(record);
-                    world.sendMessage(`[Venue] El Herrero ha llegado a ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}. Estancia: ${Math.round(record.visit.durationMs / 60000)} minutos. Santuario: 15 bloques.`);
+                    world.sendMessage(`§f[Venue] El Herrero ha llegado a ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}. Estancia: ${Math.round(record.visit.durationMs / 60000)} minutos. Santuario: 15 bloques.`);
                     for (const p of world.getAllPlayers())
                         try {
                             p.playSound('random.anvil_land', { volume: .35, pitch: 1 });
@@ -271,7 +274,7 @@ function tick() {
                 else if (action === 'warn') {
                     record.visit.warned = true;
                     journal.write(record);
-                    world.sendMessage(record.visit.short ? T.shortWarning : T.warning);
+                    eventNotice(record.visit.short ? T.shortWarning : T.warning);
                 }
             }
         }
@@ -381,7 +384,7 @@ export function registerSmithPreview() {
             entered.clear();
             return;
         }
-        for (const p of world.getAllPlayers()) {
+        for (const p of tickPlayers()) {
             const inside = inSmithSanctuary(anchor, p);
             if (inside && !entered.has(p.id)) {
                 p.sendMessage(T.sanctuary);

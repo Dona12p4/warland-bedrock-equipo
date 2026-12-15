@@ -1,3 +1,4 @@
+import {equipmentMenu} from './menu_category.mjs';
 import {astralCoreRepair} from './astral_core_repair.mjs';
 import {TP_COMPENSATION} from '../../models_src/items/weapons/revision_20/compensacion_tp.mjs';
 import {scytheRenderClock} from '../../models_src/items/weapons/revision_20/reloj.mjs';
@@ -67,7 +68,7 @@ export const EQUIPMENT_ITEMS=freeze(Object.fromEntries(EQUIPMENT_CATALOG.map(ite
     // con categoría propia y duración única compartida con su animación.
   }
   components['minecraft:repairable'].repair_items.push(astralCoreRepair);
-  return [item.filename,{format_version:EQUIPMENT_FORMAT,'minecraft:item':{description:{identifier:item.id},components}}];
+  return [item.filename,{format_version:EQUIPMENT_FORMAT,'minecraft:item':{description:{identifier:item.id,menu_category:equipmentMenu(item.id)},components}}];
 })));
 
 export const EQUIPMENT_ATLAS_ENTRIES=freeze(Object.fromEntries(EQUIPMENT_CATALOG.map(item=>[item.icon,{textures:item.texture}])));

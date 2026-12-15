@@ -13,7 +13,7 @@ export async function choose<T extends string>(
   const form = new ActionFormData().title(title).body(body);
   for (const [, label, icon] of actions) form.button(label, `textures/warland/sports/ui/${icon}`);
   const result = await form.show(player);
-  if (!player.isValid()) return "close";
+  if (!player.isValid) return "close";
   if (result.canceled) return result.cancelationReason === FormCancelationReason.UserClosed ? "back" : "close";
   return result.selection === undefined ? "close" : actions[result.selection]?.[0] ?? "close";
 }

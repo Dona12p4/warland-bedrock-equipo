@@ -4,7 +4,7 @@ export const COLOSSUS_GEAR_CONFIG = {
     chitinCandidateMargin: 3,
     hammer: { id: 'warland_meteor:telluric_hammer', key: 'warland_venue:telluric_wave', base: 11, maxDurability: 2031,
         cooldownMs: 12000, cost: 10, damage: 5, radius: 5, impact: 23, gestureTicks: 48, slow: 40, push: .76, lift: .36, meleePush: .14 },
-    staff: { id: 'warland_meteor:chitin_staff', key: 'warland_venue:chitin_jaws', base: 10, maxDurability: 1561,
+    staff: { id: 'warland_meteor:chitin_staff', key: 'warland_venue:chitin_jaws', base: 8, maxDurability: 1561,
         cooldownMs: 10000, cost: 8, damage: 6, length: 8, width: 1.05, impact: 27, gestureTicks: 57, interval: 2, weak: 60, push: .12, lift: .42 },
     astral: { halfHealth: .5, lightGuard: .15, darkWound: .20, darknessMax: .30, cycle: 1500, effectTicks: 300,
         effects: ['strength', 'resistance', 'absorption', 'saturation', 'night_vision', 'slow_falling'] },

@@ -1,0 +1,289 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland_venue.star": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.emblems[math.clamp(math.floor(v.sp),0,7)]"
+      ],
+      "uv_anim": {
+        "scale": [
+          1,
+          1
+        ],
+        "offset": [
+          0,
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "star": true
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.emblems": [
+            "Texture.gorilla",
+            "Texture.golden_owl",
+            "Texture.coastal_crab",
+            "Texture.geode_colossus",
+            "Texture.astral_centipede",
+            "Texture.meteor",
+            "Texture.smith",
+            "Texture.rift"
+          ]
+        }
+      }
+    },
+    "controller.render.warland_venue.d0": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/1),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d0": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d1": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/10),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d1": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d2": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/100),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d2": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d3": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/1000),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d3": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d4": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/10000),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d4": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d5": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/100000),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d5": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d6": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/1000000),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d6": true
+        }
+      ]
+    },
+    "controller.render.warland_venue.d7": {
+      "ignore_lighting": true,
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "uv_anim": {
+        "scale": [
+          0.0625,
+          1
+        ],
+        "offset": [
+          "(math.mod(math.floor(v.blocks/10000000),10))/16",
+          0
+        ]
+      },
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "d7": true
+        }
+      ]
+    }
+  }
+}

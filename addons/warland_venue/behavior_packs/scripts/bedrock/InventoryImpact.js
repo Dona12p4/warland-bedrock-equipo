@@ -1,8 +1,14 @@
-import { world, EquipmentSlot, ItemLockMode } from '@minecraft/server';
+import { world, system, EquipmentSlot, ItemLockMode } from '@minecraft/server';
 import { Journal } from '../core/Persistence.js';
-const MARK = 'WV-IP:', MAX_BYTES = 90_000;
+import { tickPlayers } from './TickPlayers.js';
+const MARK = 'WV-IP:', MAX_BYTES = 90_000, IDLE_TICKS = 100;
 const equipment = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet, EquipmentSlot.Offhand];
 const active = new Set(), warnings = new Map();
+// Solo un registro en reposo puede dormir. Cada transacción y reconexión invalida el atajo;
+// los registros preparados, armados o ilegibles conservan la cadencia original de reintento.
+const idleUntil = new Map();
+world.afterEvents.playerSpawn.subscribe(({ player }) => idleUntil.delete(player.id));
+world.afterEvents.playerLeave.subscribe(({ playerId }) => idleUntil.delete(playerId));
 let serial = 0;
 const json = (v) => JSON.stringify(v);
 const reason = (e) => e instanceof Error ? e.message : String(e);
@@ -162,6 +168,7 @@ function warn(player, text) {
 export function withImpactInventory(player, effect) {
     if (active.has(player.id))
         return { applied: false, reason: 'Ya hay un impacto de inventario en curso.' };
+    idleUntil.delete(player.id);
     active.add(player.id);
     const j = journal(player);
     let invoked = false, applied = false;
@@ -244,13 +251,17 @@ export function withImpactInventory(player, effect) {
         active.delete(player.id);
     }
 }
-export function tickImpactInventory(players = world.getAllPlayers()) {
+export function tickImpactInventory(players = tickPlayers()) {
     for (const player of players) {
-        if (active.has(player.id))
+        if (active.has(player.id) || (idleUntil.get(player.id) ?? 0) > system.currentTick)
             continue;
         try {
             const j = journal(player), ledger = read(player, j);
-            if (!ledger || ledger.stage === 'idle' || !player.isValid || health(player) <= 0)
+            if (!ledger || ledger.stage === 'idle') {
+                idleUntil.set(player.id, system.currentTick + IDLE_TICKS);
+                continue;
+            }
+            if (!player.isValid || health(player) <= 0)
                 continue;
             restore(player, j, ledger);
             warnings.delete(player.id);

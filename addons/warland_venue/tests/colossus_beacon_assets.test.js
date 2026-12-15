@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
 import {beamCenters} from '../src/core/ColossusBeacon.js';
 
 const species=['geode_colossus','astral_centipede','coastal_crab','golden_owl','gorilla'];
@@ -105,4 +105,38 @@ for name, digest in zip(sys.argv[1:],digests,strict=True):
         ImageDraw.Draw(background).ellipse((4,4,43,43),(10,18,31,229))
         assert image.tobytes()==Image.alpha_composite(background,icon).tobytes()
 `,...species]);
+});
+
+test('Guía de colosos · la entidad event_star dibuja el emblema de cada especie con las cifras del atlas del equipo',async()=>{
+  const {creatures}=await import('../src/core/Colossi.js');
+  assert.deepEqual([...species].sort(),Object.keys(creatures).sort());
+  const textures=JSON.parse(readFileSync('resource_packs/entity/event_star.entity.json','utf8'))['minecraft:client_entity'].description.textures;
+  for(const kind of species)assert.equal(textures[kind],'textures/particle/beacon_emblem_'+kind,'mismo arte que el emblema anterior');
+  assert.equal(textures.default,'textures/warland_venue/event_star');
+  assert.ok(existsSync('resource_packs/textures/warland_venue/event_star.png'));
+});
+
+test('Emblemas de eventos · meteorito, herrero y grieta: fuente 48x48, textura con disco de la entidad y generador determinista',()=>{
+  const events=['meteor','smith','rift'];
+  for(const slug of events){
+    const textures=JSON.parse(readFileSync('resource_packs/entity/event_star.entity.json','utf8'))['minecraft:client_entity'].description.textures;
+    assert.equal(textures[slug],'textures/particle/beacon_emblem_'+slug);
+    assert.ok(existsSync('resource_packs/textures/particle/beacon_emblem_'+slug+'.png'));
+  }
+  execFileSync('python3',['-c',`
+from pathlib import Path
+from PIL import Image,ImageDraw
+import subprocess,sys
+src=Path('assets/particles/beacon_emblems')
+before={n:(src/('beacon_'+n+'.png')).read_bytes() for n in sys.argv[1:]}
+subprocess.run(['python3','tools/event_emblems.py'],check=True)
+for name in sys.argv[1:]:
+    assert (src/('beacon_'+name+'.png')).read_bytes()==before[name],'generador determinista'
+    with Image.open(src/('beacon_'+name+'.png')) as icon, Image.open(Path('resource_packs/textures/particle')/('beacon_emblem_'+name+'.png')) as image:
+        assert icon.mode=='RGBA' and icon.size==(48,48) and icon.getpixel((0,0))[3]==0
+        background=Image.new('RGBA',(48,48))
+        ImageDraw.Draw(background).ellipse((4,4,43,43),(10,18,31,229))
+        assert image.tobytes()==Image.alpha_composite(background,icon).tobytes()
+        assert len({p[:3] for p in icon.getdata() if p[3]==255})<=5,'rampa de cinco tonos'
+`,...events]);
 });

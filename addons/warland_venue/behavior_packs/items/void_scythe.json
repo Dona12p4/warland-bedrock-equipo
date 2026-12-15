@@ -2,7 +2,11 @@
   "format_version": "1.26.20",
   "minecraft:item": {
     "description": {
-      "identifier": "warland_meteor:void_scythe"
+      "identifier": "warland_meteor:void_scythe",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.axe"
+      }
     },
     "components": {
       "minecraft:icon": {

@@ -217,7 +217,7 @@ export function checkOffside(state: SoccerBallState, player: Player): boolean {
 export function callContactFoul(attacker: Player, victim: Player, ballStates: Map<string, SoccerBallState>): boolean {
   for (const state of ballStates.values()) {
     const ball = state.entity;
-    if (!ball.isValid() || ball.dimension.id !== victim.dimension.id || system.currentTick < (state.goalPauseUntil ?? 0)) continue;
+    if (!ball.isValid || ball.dimension.id !== victim.dimension.id || system.currentTick < (state.goalPauseUntil ?? 0)) continue;
     const p = ball.location, q = victim.location;
     if ((p.x-q.x)**2 + (p.z-q.z)**2 > 5 * 5) continue;
     const attackerTeam = soccerTeamOf(attacker, ball.dimension, p), victimTeam = soccerTeamOf(victim, ball.dimension, p);
@@ -487,7 +487,7 @@ function decideGoalLine(state: SoccerBallState, point: Vector3, crossing: GoalCr
   }
   if (center) system.runTimeout(() => {
     try {
-      if (!ball.isValid() || ball.dimension.getBlock(center)?.typeId !== CENTER) return;
+      if (!ball.isValid || ball.dimension.getBlock(center)?.typeId !== CENTER) return;
       const restart = { x: center.x + 0.5, y: center.y + 1.32, z: center.z + 0.5 };
       ball.teleport(restart);
       ball.clearVelocity();

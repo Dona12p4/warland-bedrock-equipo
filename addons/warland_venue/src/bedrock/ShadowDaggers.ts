@@ -1,4 +1,6 @@
 import {actionBar} from './ActionBar.js';
+import {travelBlocked,blockedTravelHint} from './MobilityPolicy.js';
+import {tickPlayers} from './TickPlayers.js';
 import {world,system,Player,EntityDamageCause,EntitySwingSource,type Entity,type ItemStack,type ItemComponentRegistry} from '@minecraft/server';
 import {SHADOW as C,SHADOW_TEXT as T,shadowHudText,shadowHeading,sweptCells,passableForShadow,shadowMotion,shadowGroundBoost,shadowPhase,type Point} from '../equipment/ShadowStep.js';
 import {AbilityClock,readCooldown,reserveCooldown} from '../equipment/Cooldowns.js';
@@ -14,7 +16,7 @@ const copy=(p:Point):Point=>({x:p.x,y:p.y,z:p.z});
 const held=(p:Player)=>p.getComponent('minecraft:inventory')?.container?.getItem(p.selectedSlotIndex);
 function notice(p:Player,text:string){feedback.set(p.id,{until:system.currentTick+30,text});}
 function available(p:Player,dimension:string,slot:number):boolean {
-  try{return p.isValid&&p.dimension.id===dimension&&p.selectedSlotIndex===slot&&held(p)?.typeId===C.id&&
+  try{return p.isValid&&!travelBlocked(dimension)&&p.dimension.id===dimension&&p.selectedSlotIndex===slot&&held(p)?.typeId===C.id&&
     (p.getComponent('minecraft:health')?.currentValue??0)>0&&!isCameraActive(p)&&!p.getComponent('minecraft:riding');}catch{return false;}
 }
 export function shadowPathClear(p:Pick<Entity,'getAABB'|'dimension'>,delta:Point):boolean {
@@ -82,9 +84,9 @@ function update(){
     console.warn('[Venue/dagas] Movimiento interrumpido: '+String(error));
   }
   if(tick%5!==0)return;
-  for(const p of world.getAllPlayers())try{
+  for(const p of tickPlayers())try{
     const item=held(p);
-    if(item?.typeId!==C.id){pressed.delete(p.id);feedback.delete(p.id);continue;}
+    if(item?.typeId!==C.id||travelBlocked(p.dimension.id)){pressed.delete(p.id);feedback.delete(p.id);continue;}
     if(pressed.has(p.id)&&pressed.get(p.id)!==p.selectedSlotIndex)pressed.delete(p.id);
     if(isCameraActive(p))continue;
     const result=feedback.get(p.id);if(result&&result.until<=tick)feedback.delete(p.id);
@@ -101,7 +103,9 @@ export function registerShadowDaggers():void {
   if(registered)return;registered=true;
   world.beforeEvents.itemUse.subscribe(e=>{
     if(e.cancel||e.itemStack.typeId!==C.id)return;
-    const p=e.source;if(queued.has(p.id)||pressed.has(p.id))return;
+    const p=e.source;
+    if(travelBlocked(p.dimension.id)){e.cancel=true;system.run(()=>blockedTravelHint(p));return;}
+    if(queued.has(p.id)||pressed.has(p.id))return;
     const slot=p.selectedSlotIndex,dimension=p.dimension.id;pressed.set(p.id,slot);queued.add(p.id);
     system.run(()=>{try{if(queued.has(p.id))activate(p,slot,dimension);}catch(error){if(p.isValid)notice(p,T.failed);console.warn('[Venue/dagas] '+String(error));}finally{queued.delete(p.id);}});
   });
@@ -124,6 +128,10 @@ export function registerShadowDaggers():void {
     if(e.damage<=0||!(p instanceof Player)||e.damageSource.cause!==EntityDamageCause.entityAttack)return;
     try{const item=held(p);if(item?.typeId===C.id)startNative(p,item);}catch{}
     // Sin daño añadido ni pasiva de escudo: esta requiere la prueba de bloqueo.
+  });
+  world.afterEvents.playerDimensionChange.subscribe(({player})=>{
+    // Detiene el movimiento sin reiniciar el reloj de ataque ni tocar el inventario.
+    dashes.delete(player.id);queued.delete(player.id);pressed.delete(player.id);feedback.delete(player.id);
   });
   world.afterEvents.playerLeave.subscribe(e=>cancel(e.playerId));
   world.afterEvents.entityDie.subscribe(e=>{if(e.deadEntity instanceof Player)cancel(e.deadEntity.id);});

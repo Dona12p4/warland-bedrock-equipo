@@ -9,14 +9,14 @@ function fixture(previousPreference) {
   const state = { mode: "survival", vy: 0, yaw: -90, pitch: { x: 0, z: 0, halfX: 30.5, halfZ: 18.5 } };
   const player = { id: "p", location: { x: 0, y: 65, z: 0 }, dimension: { id: "overworld" }, isOnGround: true,
     getDynamicProperty: () => previousPreference, getGameMode: () => state.mode, getRotation: () => ({ x: 87, y: state.yaw }), getComponent: () => state.riding,
-    getVelocity: () => ({ x: 0, y: state.vy, z: 0 }), applyImpulse: vector => pushes.push({ ...vector }), isValid: () => true };
+    getVelocity: () => ({ x: 0, y: state.vy, z: 0 }), applyImpulse: vector => pushes.push({ ...vector }), isValid: true };
   const afterEvents = {};
   for (const name of ["playerSpawn", "playerDimensionChange", "playerLeave", "playerButtonInput"])
     afterEvents[name] = { subscribe(fn) { events[name] = fn; } };
   const system = { currentTick: 0, run: fn => fn(), runInterval: fn => { events.tick = fn; },
     runTimeout(fn, ticks) { timers.push({ fn, at: system.currentTick + ticks }); } };
   runInNewContext(source, { world: { afterEvents, getAllPlayers: () => [player] }, system, InputButton: { Jump: "jump" },
-    GameMode: { survival: "survival", adventure: "adventure" }, ButtonState: { Released: "up", Pressed: "down" },
+    GameMode: { Survival: "survival", Adventure: "adventure" }, ButtonState: { Released: "up", Pressed: "down" },
     practiceDashField: () => state.pitch, ActionBar: { forgetPlayer() {}, show: (_, msg) => hints.push(msg), showIfIdle: (_, msg) => hints.push(msg) } });
   function tick(n = 1) {
     for (let i = 0; i < n; i++) {

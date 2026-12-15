@@ -91,3 +91,22 @@ test('Comparar bloques incluye estados, independientemente del orden de claves',
  assert.ok(sameBlock({type:'a',states:{b:1,c:true}},{type:'a',states:{c:true,b:1}}));
  assert.equal(sameBlock(own,foreign),false);
 });
+test('Journal: un puntero corrupto en write/patch lanza un error descriptivo y no escribe',()=>{
+  for(const bad of ['{no json','null','{"bank":7,"count":1,"hash":"x"}','{"bank":0,"count":0,"hash":"x"}']){
+    const s=new Store(),j=new Journal(s,()=>{},"warland_venue:journal",()=>{});
+    s.data.set("warland_venue:journal",bad);
+    assert.throws(()=>j.write({payload:'x'}),e=>e instanceof Error&&!(e instanceof TypeError));
+    assert.throws(()=>j.patch({a:1}),e=>e instanceof Error&&!(e instanceof TypeError));
+    assert.equal(s.calls,0);assert.equal(s.data.get("warland_venue:journal"),bad);assert.equal(s.data.size,1);
+  }
+});
+test('quarantine: registra una sola vez por etiqueta y readGuarded conserva el estado',async()=>{
+  const {quarantine,readGuarded}=await import('../src/core/Persistence.js');
+  const warn=console.warn,logs=[];console.warn=m=>logs.push(m);
+  try{
+    for(let i=0;i<3;i++)assert.deepEqual(readGuarded('prueba/uno',()=>{throw Error('roto');}),{ok:false});
+    quarantine('prueba/dos',Error('x'));quarantine('prueba/dos',Error('x'));
+    assert.equal(logs.length,2);assert.match(logs[0],/^\[Venue\/prueba\/uno\] Estado no legible; se conserva sin cambios: Error: roto/);
+    assert.deepEqual(readGuarded('prueba/tres',()=>5),{ok:true,value:5});
+  }finally{console.warn=warn;}
+});

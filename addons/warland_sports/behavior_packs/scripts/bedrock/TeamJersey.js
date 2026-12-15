@@ -1,3 +1,4 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { EquipmentSlot, ItemLockMode, ItemStack, system, world } from "@minecraft/server";
 import { sameMatchField } from "../core/MatchContracts.js";
 import { teamOf } from "../core/Teams.js";
@@ -69,7 +70,7 @@ export function updateTeamJersey(player) {
     gear.setEquipment(EquipmentSlot.Chest, shirt);
 }
 system.runInterval(() => {
-    for (const player of world.getAllPlayers()) {
+    for (const player of tickPlayers()) {
         try {
             updateTeamJersey(player);
         }

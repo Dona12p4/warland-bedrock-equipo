@@ -7,13 +7,14 @@ import {registerHooks} from 'node:module';
 const url=code=>'data:text/javascript,'+encodeURIComponent(code);
 const engine=url(`
 export const CommandPermissionLevel={Any:0,GameDirectors:1,Admin:2,Host:3,Owner:4};
+export const PlayerPermissionLevel={Visitor:0,Member:1,Operator:2};
 export const CustomCommandSource={Entity:'Entity',Block:'Block',NPCDialogue:'NPCDialogue',Server:'Server'};
 export const CustomCommandStatus={Success:0,Failure:1};
 export const CustomCommandParamType={Enum:0,Boolean:1,Integer:2};
 export const calls=[];
 export class Player {
   isValid=true;messages=[];properties=new Map();
-  constructor(level){this.commandPermissionLevel=level;}
+  constructor(level,perm=2){this.commandPermissionLevel=level;this.playerPermissionLevel=perm;}
   sendMessage(message){this.messages.push(message);}
   getDynamicProperty(k){return this.properties.get(k);}
   setDynamicProperty(k,v){this.properties.set(k,v);}
@@ -44,10 +45,10 @@ registerHooks({resolve(specifier,context,next){
     if(specifier==='./bedrock/RiftAnvilTransaction.js')return {url:url('export function hasPendingRiftAnvil(){return false;}'),shortCircuit:true};
     if(specifier==='./bedrock/RiftAnvil.js')return {url:url('export function registerRiftAnvilRecovery(){}'),shortCircuit:true};
     if(specifier==='./bedrock/RiftEnchantCombat.js')return {url:url('export function registerRiftEnchantCombat(){}'),shortCircuit:true};
-    if(specifier==='./bedrock/SmithPreview.js')return {url:url('export function smithBusy(){return false;} export function registerSmithPreview(){} export function isSmithPreview(){return false;}export function smithBlocksCombat(){return false;}'),shortCircuit:true};
+    if(specifier==='./bedrock/SmithPreview.js')return {url:url('export function smithBusy(){return false;} export function registerSmithPreview(){} export function isSmithPreview(){return false;}export function smithBlocksCombat(){return false;} export function smithForStar(){}'),shortCircuit:true};
     if(specifier==='./bedrock/FlightTrace.js')return {url:url('export function traceCreativeAscent(){}'),shortCircuit:true};
     if(specifier==='./bedrock/ZephyrCloak.js')return {url:url('export function registerZephyrCloak(){}'),shortCircuit:true};
-    const replacement={'./bedrock/MoltHook.js':url('export function registerMoltHookComponent(){} export function registerMoltHook(){}'),'./bedrock/VoidRift.js':url('export function registerVoidRift(){} export function openRift(){} export function openScheduledRift(){} export function riftBusy(){return false;}'),'./bedrock/KineticLeap.js':url('export function registerKineticLeap(){}'),'./bedrock/ColossusArmorLore.js':url('export function registerArmorLore(){}'),'./bedrock/PrimordialTotem.js':url('export function registerPrimordialTotem(){} export function registerPrimordialTotemComponent(){}'),'./bedrock/ColossusGear.js':url('export function registerColossusGear(){} export function registerColossusGearComponents(){}'),'./bedrock/Colossi.js':url('export function registerColossi(){} export function registerColossusHealth(){} export function startColossus(){}'),'./bedrock/EventSchedule.js':url('export function eventSearchBusy(){return false;} export function registerEventSchedule(){}'),'./bedrock/ShadowDaggers.js':url('export function registerShadowDaggers(){} export function registerShadowDaggersComponents(){}'),'./bedrock/HorizonBow.js':url('export function registerHorizonBow(){}'),'./bedrock/Equipment.js':url('export function registerEquipment(){} export function registerEquipmentComponents(){}'),'./bedrock/Forge.js':url('export function registerForge(){} export function canDescribeArmor(){return true;} export function isForgeProtected(){return false;}'),'./bedrock/Venue.js':venue,'./bedrock/Menu.js':menu,'./bedrock/Presentation.js':presentation}[specifier];
+    const replacement={'./bedrock/MoltHook.js':url('export function registerMoltHookComponent(){} export function registerMoltHook(){}'),'./bedrock/VoidRift.js':url('export function registerVoidRift(){} export function openRift(){} export function openScheduledRift(){} export function riftBusy(){return false;} export function riftForStar(){}'),'./bedrock/KineticLeap.js':url('export function registerKineticLeap(){}'),'./bedrock/ColossusArmorLore.js':url('export function registerArmorLore(){}'),'./bedrock/CooldownResync.js':url('export function registerCooldownResync(){}'),'./bedrock/PrimordialTotem.js':url('export function registerPrimordialTotem(){} export function registerPrimordialTotemComponent(){}'),'./bedrock/ColossusGear.js':url('export function registerColossusGear(){} export function registerColossusGearComponents(){}'),'./bedrock/Colossi.js':url('export function registerColossi(){} export function registerColossusHealth(){} export function startColossus(){}'),'./bedrock/EventSchedule.js':url('export function eventSearchBusy(){return false;} export function registerEventSchedule(){}'),'./bedrock/ShadowDaggers.js':url('export function registerShadowDaggers(){} export function registerShadowDaggersComponents(){}'),'./bedrock/HorizonBow.js':url('export function registerHorizonBow(){}'),'./bedrock/Equipment.js':url('export function registerEquipment(){} export function registerEquipmentComponents(){}'),'./bedrock/Forge.js':url('export function registerForge(){} export function canDescribeArmor(){return true;} export function isForgeProtected(){return false;}'),'./bedrock/Venue.js':venue,'./bedrock/Menu.js':menu,'./bedrock/Presentation.js':presentation}[specifier];
     if(replacement)return {url:replacement,shortCircuit:true};
   }
   return next(specifier,context);
@@ -62,7 +63,7 @@ const registered=new Map(),enums=new Map(),itemComponents=new Map();
 system.startup({itemComponentRegistry:{registerCustomComponent(id,hooks){itemComponents.set(id,hooks);}},customCommandRegistry:{registerEnum(name,values){enums.set(name,values);},registerCommand(definition,callback){registered.set(definition.name,{definition,callback});}}});
 world.load();
 const origin=p=>({sourceType:'Entity',sourceEntity:p});
-const execute=registered.get('warland_venue:menu').callback;
+const execute=registered.get('warland:venue').callback;
 
 test('Permisos: operador dedicado nivel 1 admitido; miembro nivel 0 e inválido rechazados',()=>{
   assert.equal(isVenueOperator(new Player(1)),true);
@@ -72,15 +73,15 @@ test('Permisos: operador dedicado nivel 1 admitido; miembro nivel 0 e inválido 
 });
 test('Registro real: la agenda y las opciones de cámara son accesibles al miembro',()=>{
   assert.equal(registered.size,21);
-  assert.ok(registered.has('warland_venue:medir_vuelo'));
-  assert.equal(registered.has('warland_venue:libros_prueba'),false);
-  for(const command of ['spawn_colossus','spawn_centipede','spawn_coastal_crab','spawn_golden_owl','spawn_gorilla','spawn_void_rift'])assert.ok(registered.has('warland_venue:'+command));
-  assert.ok(registered.has('warland_venue:aleatorio'));
-  const personal=new Set(['warland_venue:agenda','warland_venue:camara','warland_venue:vista']);
+  assert.ok(registered.has('warland:venue_medir_vuelo'));
+  assert.equal(registered.has('warland:venue_libros_prueba'),false);
+  for(const command of ['spawn_colossus','spawn_centipede','spawn_coastal_crab','spawn_golden_owl','spawn_gorilla','spawn_void_rift'])assert.ok(registered.has('warland:venue_'+command));
+  assert.ok(registered.has('warland:venue_aleatorio'));
+  const personal=new Set(['warland:agenda','warland:venue_camara','warland:venue_vista']);
   for(const {definition} of registered.values())assert.equal(definition.permissionLevel,personal.has(definition.name)?0:1,definition.name);
 });
 test('Cámara personal: el miembro puede solicitar su retorno y un NPC no puede hacerlo',()=>{
-  const p=new Player(0),command=registered.get('warland_venue:camara');
+  const p=new Player(0),command=registered.get('warland:venue_camara');
   p.ownsCamera=true;
   assert.equal(command.definition.cheatsRequired,false);
   assert.equal(command.callback({sourceType:'NPCDialogue',sourceEntity:p}).status,1);
@@ -98,9 +99,21 @@ test('Agenda agachado abre las opciones de cámara y guarda el ajuste solo en el
   assert.equal(p.getDynamicProperty('warland_venue:reduced_camera_motion'),true);
   assert.equal(other.getDynamicProperty('warland_venue:reduced_camera_motion'),undefined);
   p.turns=[0];
-  assert.equal(registered.get('warland_venue:vista').callback(origin(p)).status,0);
+  assert.equal(registered.get('warland:venue_vista').callback(origin(p)).status,0);
   system.queue.shift()();await new Promise(done=>setImmediate(done));
   assert.equal(p.getDynamicProperty('warland_venue:reduced_camera_motion'),undefined);
+});
+test('Comando de menú: si el jugador sale antes de ejecutar, se descarta sin abrir el formulario',()=>{
+  const p=new Player(1),before=calls.length;
+  assert.equal(execute(origin(p)).status,0);
+  p.isValid=false;system.queue.shift()();
+  assert.equal(calls.length,before);
+});
+test('Nombres del equipo: menú en warland:venue, resto en warland:venue_* y ninguno conserva el prefijo antiguo',()=>{
+  assert.ok(registered.has('warland:venue'));
+  for(const name of ['desarrollo','estado','ajuste','parcela','excluir','recuperar','iniciar','cancelar','ensayo'])assert.ok(registered.has('warland:venue_'+name),name);
+  assert.deepEqual([...registered.keys()].filter(n=>n.startsWith('warland_venue:')),[]);
+  assert.ok(enums.has('warland:venue_ajuste'));assert.equal(enums.has('warland_venue:ajuste'),false);
 });
 test('Comando real de menú: operador nivel 1 llega al formulario',()=>{
   const p=new Player(1),before=calls.length;
@@ -131,11 +144,11 @@ test('La consola conserva las órdenes administrativas sin suplantar jugador',()
 });
 
 test('Registro real: ajuste solo expone los cuatro controles administrativos',()=>{
- assert.deepEqual(enums.get('warland_venue:ajuste'),['enabled','reduced','camera','diagnostics']);
+ assert.deepEqual(enums.get('warland:venue_ajuste'),['enabled','reduced','camera','diagnostics']);
 });
 
 test('Agenda: miembro hojea, vuelve al inicio y cierra; la consola no abre la lectura',async()=>{
- const command=registered.get('warland_venue:agenda'),p=new Player(0);
+ const command=registered.get('warland:agenda'),p=new Player(0);
  assert.equal(command.definition.cheatsRequired,false);
  assert.equal(command.callback({sourceType:'Server'}).status,1);
  p.pages=[];p.turns=[0,2,2,2,1];
@@ -167,7 +180,7 @@ test('Agenda muestrea su plazo solo al abrir y al volver a la página',async()=>
   p.onForm=()=>{if(p.forms.length===2)now+=3_000;};
   Venue.current.state.event={phase:'sealed',sealUntil:19_350};
   try{
-    registered.get('warland_venue:agenda').callback(origin(p));
+    registered.get('warland:agenda').callback(origin(p));
     system.queue.shift()();await new Promise(done=>setImmediate(done));
     assert.equal(p.forms.length,3);
     assert.match(p.forms[0].text,/Abre en 10 s/);
@@ -204,7 +217,7 @@ test('Opciones muestra el historial y abre una ficha de la guía a petición del
   ]){
     const p=new Player(0);
     p.pages=[];p.forms=[];p.turns=[...turns];
-    assert.equal(registered.get('warland_venue:vista').callback(origin(p)).status,0);
+    assert.equal(registered.get('warland:venue_vista').callback(origin(p)).status,0);
     for(let step=0;step<8&&system.queue.length;step++){
       system.queue.shift()();await new Promise(done=>setImmediate(done));
     }
@@ -213,11 +226,18 @@ test('Opciones muestra el historial y abre una ficha de la guía a petición del
   }
 });
 
-test('Vista · Guía de colosos se desactiva sin tocar los demás ajustes de cámara',async()=>{
+test('Vista · Estrellas de eventos y guía de colosos se desactiva sin tocar los demás ajustes de cámara',async()=>{
   const p=new Player(0);p.pages=[];p.forms=[];p.turns=[2,9];
-  assert.equal(registered.get('warland_venue:vista').callback(origin(p)).status,0);
+  assert.equal(registered.get('warland:venue_vista').callback(origin(p)).status,0);
   system.queue.shift()();await new Promise(done=>setImmediate(done));
-  assert.equal(p.forms[0].buttons[2][0],'Guía de colosos · Sí');
-  assert.equal(p.forms[1].buttons[2][0],'Guía de colosos · No');
+  assert.equal(p.forms[0].buttons[2][0],'Estrellas de eventos y guía de colosos · Sí');
+  assert.equal(p.forms[1].buttons[2][0],'Estrellas de eventos y guía de colosos · No');
   assert.equal(p.getDynamicProperty('warland_venue:display_options_v1'),32);
+});
+test('Permisos: nivel de comando GameDirectors sin ser operador de jugador no basta',()=>{
+  assert.equal(isVenueOperator(new Player(1,1)),false);
+  assert.equal(isVenueOperator(new Player(1,0)),false);
+  assert.throws(()=>requireVenueOperator(new Player(1,1)));
+  assert.equal(isVenueOperator(new Player(1,2)),true);
+  assert.equal(isVenueOperator(new Player(0,2)),false);
 });

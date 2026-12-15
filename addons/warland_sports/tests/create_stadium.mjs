@@ -32,7 +32,7 @@ let writes=0, stopAt=Infinity, failRegistry=false, dimId=0;
 const perm=(id,states={})=>({
   type:{id}, getAllStates(){return states;}, matches(other,check={}){return other===id&&Object.entries(check).every(([k,v])=>states[k]===v);}
 });
-const world={beforeEvents:{playerInteractWithBlock:{subscribe(){}},worldInitialize:{subscribe(){}}},
+const world={beforeEvents:{playerInteractWithBlock:{subscribe(){}}},
   getDynamicPropertyIds:()=>[...props.keys()], getDynamicProperty:k=>props.get(k),
   setDynamicProperty(k,v){
     if(failRegistry && k.startsWith("warland:soccer_centers"))throw Error("registro ocupado");
@@ -63,7 +63,7 @@ const dim={
   }
 };
 const server={world,BlockPermutation:{resolve:perm},SignSide:{Back:"back"},
-  system:{runInterval(){},afterEvents:{scriptEventReceive:{subscribe:f=>handlers.push(f)}}}};
+  system:{runInterval(){},beforeEvents:{startup:{subscribe(){}}},afterEvents:{scriptEventReceive:{subscribe:f=>handlers.push(f)}}}};
 const context=vm.createContext({console});
 const bedrock=new vm.SyntheticModule(Object.keys(server),function(){for(const [k,v] of Object.entries(server))this.setExport(k,v);},{context});
 function moduleAt(url){

@@ -237,7 +237,7 @@ export function checkOffside(state, player) {
 export function callContactFoul(attacker, victim, ballStates) {
     for (const state of ballStates.values()) {
         const ball = state.entity;
-        if (!ball.isValid() || ball.dimension.id !== victim.dimension.id || system.currentTick < (state.goalPauseUntil ?? 0))
+        if (!ball.isValid || ball.dimension.id !== victim.dimension.id || system.currentTick < (state.goalPauseUntil ?? 0))
             continue;
         const p = ball.location, q = victim.location;
         if ((p.x - q.x) ** 2 + (p.z - q.z) ** 2 > 5 * 5)
@@ -582,7 +582,7 @@ function decideGoalLine(state, point, crossing, p, strict) {
     if (center)
         system.runTimeout(() => {
             try {
-                if (!ball.isValid() || ball.dimension.getBlock(center)?.typeId !== CENTER)
+                if (!ball.isValid || ball.dimension.getBlock(center)?.typeId !== CENTER)
                     return;
                 const restart = { x: center.x + 0.5, y: center.y + 1.32, z: center.z + 0.5 };
                 ball.teleport(restart);

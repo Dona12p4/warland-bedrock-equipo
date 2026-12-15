@@ -4,10 +4,11 @@ import {registerHooks} from 'node:module';
 const data=code=>'data:text/javascript,'+encodeURIComponent(code);
 const engine=data(`
 export const BlockTypes={get:id=>id};export class BlockVolume{constructor(from,to){this.from=from;this.to=to;}}
-export class Player {isValid=true;commandPermissionLevel=1;messages=[];sendMessage(t){this.messages.push(t);}}
+export const PlayerPermissionLevel={Visitor:0,Member:1,Operator:2};
+export class Player {isValid=true;commandPermissionLevel=1;playerPermissionLevel=2;messages=[];sendMessage(t){this.messages.push(t);}}
 export const CommandPermissionLevel={GameDirectors:1},CustomCommandSource={Entity:'Entity',Server:'Server'};
-const props=new Map();export const world={players:[],getDimension(){return {getPlayers:()=>this.players.filter(p=>p.biome),getBiome:at=>({id:at})};},getAllPlayers(){return this.players;},getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),tickingAreaManager:{hasTickingArea:()=>false}};
-export const system={intervals:[],runInterval(f){this.intervals.push(f);}};
+const props=new Map();export const world={players:[],afterEvents:{playerSpawn:{subscribe(){}},playerLeave:{subscribe(){}}},getDimension(){return {getPlayers:()=>this.players.filter(p=>p.biome),getBiome:at=>({id:at})};},getAllPlayers(){return this.players;},getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v),tickingAreaManager:{hasTickingArea:()=>false}};
+export const system={currentTick:1,intervals:[],runInterval(f){this.intervals.push(f);}};
 `);
 const camp=data('export let busy=false;export const setBusy=v=>busy=v;export const smithBusy=()=>busy;export const smithCampStatus=()=>"test";export const built=[];export function createSmithPreview(d,a){built.push(a);}');
 const forms=data('export const queue=[];export const showForm=async(p,f)=>queue.shift()(f);');
@@ -36,7 +37,7 @@ const {colossiHours,colossiSpecies,colossiAuto,nextColossi,...old}=beforeRifts;
 const legacy={...old,schema:1,meteorAuto:true,meteorHours:71,nextMeteor:643000,seen:['anterior'],completed:4};
 const disk=new Journal(world,()=>{},SMITH_VISIT.scheduleKey);disk.write(legacy);
 let dispatch,dispatchRift;
-registerEventSchedule(v,(...args)=>dispatch(...args),(...args)=>dispatchRift(...args));const tick=system.intervals[0];
+registerEventSchedule(v,(...args)=>dispatch(...args),(...args)=>dispatchRift(...args));const tickInterval=system.intervals[0],tick=()=>{system.currentTick++;return tickInterval();};
 test('Migra el diario 0.1.91 y conserva fechas, ajustes y meteoritos ya contados',()=>{
  const migrated=disk.read();
  assert.deepEqual(migrated,{...legacy,colossiHours:24,colossiSpecies:'biome',colossiAuto:false,nextColossi:migrated.nextColossi,riftAuto:false,riftHours:24,nextRift:migrated.nextRift});

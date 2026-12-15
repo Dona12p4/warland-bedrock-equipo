@@ -6,6 +6,7 @@ import { AbilityClock, canPayLight, remainingCooldown, reserveCooldown } from '.
 import { AttackCooldown } from '../equipment/AttackCooldown.js';
 import { isCameraActive } from './Presentation.js';
 import { pulseCast, targetEffect, chargeEffect, drainEffect, sacrificeReaction } from './EquipmentEffects.js';
+import { tickPlayers } from './TickPlayers.js';
 const clock = new AbilityClock();
 const imbues = new Map();
 const drains = new Map();
@@ -286,6 +287,8 @@ function onScytheHit(p, principal, item) {
         }
     }
 }
+// Consulta de solo lectura para complementos superiores: golpe secundario de la Guadaña en curso.
+export const isScytheSecondary = (player, target) => secondary.has(player.id + ':' + target.id);
 export function registerEquipmentComponents(registry) {
     registry.registerCustomComponent('warland_venue:scythe_use', { onUse: () => { } });
 }
@@ -398,7 +401,7 @@ export function registerEquipment(protection = () => false) {
         for (const [id, result] of feedbacks)
             if (result.until <= time)
                 feedbacks.delete(id);
-        for (const p of world.getAllPlayers())
+        for (const p of tickPlayers())
             try {
                 const item = held(p);
                 if (!item || !weapon(item.typeId) || !ownsHud(p)) {

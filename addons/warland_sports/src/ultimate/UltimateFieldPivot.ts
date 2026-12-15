@@ -1,3 +1,4 @@
+import { tickPlayers } from "../bedrock/TickPlayers.js";
 import { InputPermissionCategory, world, type Player } from "@minecraft/server";
 import { sameMatchField, type MatchMember } from "../core/MatchContracts.js";
 import { discSlot, hasAnyDisc, selectedDiscState } from "./DiscHolder.js";
@@ -117,7 +118,7 @@ export function fieldTravelBlocked(player: Player): boolean {
 export function tickFieldPivots(): void {
   const online = new Set<string>();
   const enabled = ultimateByFieldEnabled();
-  for (const player of world.getAllPlayers()) {
+  for (const player of tickPlayers()) {
     online.add(player.id);
     if (enabled) fieldTravelBlocked(player);
     else if (cache.get(player.id) || player.getDynamicProperty(KEY) !== undefined) clearFieldPivot(player);

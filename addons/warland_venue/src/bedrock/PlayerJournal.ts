@@ -12,6 +12,8 @@ import {openCameraOptions} from './CameraOptions.js';
 import {readBestiaryProgress,readBestiarySummary} from './BestiaryProgress.js';
 import {openBestiaryProgress} from './BestiaryMenu.js';
 
+let calendar:((p:Player)=>boolean|Promise<boolean>)|undefined;
+export function registerAgenda(fn:(p:Player)=>boolean|Promise<boolean>):void{calendar=fn;}
 const reading=new Set<string>();
 const nextTick=(ticks=1)=>new Promise<void>(done=>system.runTimeout(done,ticks));
 function currentEvent(v:Venue,id:ChapterId,now:number):string|undefined {
@@ -38,6 +40,7 @@ export async function openJournal(p:Player,v:Venue,section:JournalPage['section'
   const id=p.id;
   reading.add(id);
   try{
+    if(section==='agenda'&&calendar&&!await calendar(p))return;
     let page:JournalPage={section,index:0},attempts=0;
     let turnMark='';
     let mastery:ReturnType<typeof masteryPages>=[];
@@ -95,7 +98,7 @@ export function registerJournal(commands:CustomCommandRegistry,items:ItemCompone
       });
     });
   }});
-  commands.registerCommand({name:'warland_venue:agenda',description:'Leer la agenda ilustrada de eventos',
+  commands.registerCommand({name:'warland:agenda',description:'Leer la agenda ilustrada de eventos',
     permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},origin=>{
     const p=origin.sourceEntity;
     if(origin.sourceType!==CustomCommandSource.Entity||origin.sourceBlock||!(p instanceof Player))return {status:CustomCommandStatus.Failure,message:'Este comando se usa como jugador.'};

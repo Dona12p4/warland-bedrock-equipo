@@ -1,4 +1,5 @@
-import { InputPermissionCategory, world } from "@minecraft/server";
+import { tickPlayers } from "../bedrock/TickPlayers.js";
+import { InputPermissionCategory } from "@minecraft/server";
 import { sameMatchField } from "../core/MatchContracts.js";
 import { discSlot, hasAnyDisc, selectedDiscState } from "./DiscHolder.js";
 import { inUltimateCourt, readUltimateFieldMatch, ultimateMember } from "./UltimateFieldData.js";
@@ -151,7 +152,7 @@ export function fieldTravelBlocked(player) {
 export function tickFieldPivots() {
     const online = new Set();
     const enabled = ultimateByFieldEnabled();
-    for (const player of world.getAllPlayers()) {
+    for (const player of tickPlayers()) {
         online.add(player.id);
         if (enabled)
             fieldTravelBlocked(player);

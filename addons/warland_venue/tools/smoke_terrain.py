@@ -216,8 +216,8 @@ class Suite:
         # No borrar ni recuperar ciegamente una ejecución anterior fallida.
         s.custom('warland_venue:estado', 'Sin evento activo.', 15)
         for flag in ('enabled', 'crater', 'reduced', 'diagnostics', 'adaptiveTerrain'):
-            s.custom(f'warland_venue:ajuste {flag} true', re.escape(f'Ajuste {flag}: ON.'), 10)
-        s.custom('warland_venue:parcela 0 220 0', 'Parcela de laboratorio fijada: 0, 220, 0', 10)
+            s.custom(f'warland:venue_ajuste {flag} true', re.escape(f'Ajuste {flag}: ON.'), 10)
+        s.custom('warland:venue_parcela 0 220 0', 'Parcela de laboratorio fijada: 0, 220, 0', 10)
         listing = s.native('tickingarea list', r'Ticking|ticking|areas', (r'No ticking areas',))
         require(AREA not in listing, f'Existe {AREA}: revisar ejecución previa antes de reutilizarla')
         s.native(f'tickingarea add -32 0 -32 159 0 31 {AREA} true', r'Added ticking area|added.*ticking', ())

@@ -2,7 +2,10 @@
   "format_version": "1.26.20",
   "minecraft:item": {
     "description": {
-      "identifier": "warland_meteor:horizon_bow"
+      "identifier": "warland_meteor:horizon_bow",
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": {

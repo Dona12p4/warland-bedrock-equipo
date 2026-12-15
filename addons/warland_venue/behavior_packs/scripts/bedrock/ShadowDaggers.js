@@ -1,4 +1,6 @@
 import { actionBar } from './ActionBar.js';
+import { travelBlocked, blockedTravelHint } from './MobilityPolicy.js';
+import { tickPlayers } from './TickPlayers.js';
 import { world, system, Player, EntityDamageCause, EntitySwingSource } from '@minecraft/server';
 import { SHADOW as C, SHADOW_TEXT as T, shadowHudText, shadowHeading, sweptCells, passableForShadow, shadowMotion, shadowGroundBoost, shadowPhase } from '../equipment/ShadowStep.js';
 import { AbilityClock, readCooldown, reserveCooldown } from '../equipment/Cooldowns.js';
@@ -13,7 +15,7 @@ const held = (p) => p.getComponent('minecraft:inventory')?.container?.getItem(p.
 function notice(p, text) { feedback.set(p.id, { until: system.currentTick + 30, text }); }
 function available(p, dimension, slot) {
     try {
-        return p.isValid && p.dimension.id === dimension && p.selectedSlotIndex === slot && held(p)?.typeId === C.id &&
+        return p.isValid && !travelBlocked(dimension) && p.dimension.id === dimension && p.selectedSlotIndex === slot && held(p)?.typeId === C.id &&
             (p.getComponent('minecraft:health')?.currentValue ?? 0) > 0 && !isCameraActive(p) && !p.getComponent('minecraft:riding');
     }
     catch {
@@ -148,10 +150,10 @@ function update() {
         }
     if (tick % 5 !== 0)
         return;
-    for (const p of world.getAllPlayers())
+    for (const p of tickPlayers())
         try {
             const item = held(p);
-            if (item?.typeId !== C.id) {
+            if (item?.typeId !== C.id || travelBlocked(p.dimension.id)) {
                 pressed.delete(p.id);
                 feedback.delete(p.id);
                 continue;
@@ -186,6 +188,11 @@ export function registerShadowDaggers() {
         if (e.cancel || e.itemStack.typeId !== C.id)
             return;
         const p = e.source;
+        if (travelBlocked(p.dimension.id)) {
+            e.cancel = true;
+            system.run(() => blockedTravelHint(p));
+            return;
+        }
         if (queued.has(p.id) || pressed.has(p.id))
             return;
         const slot = p.selectedSlotIndex, dimension = p.dimension.id;
@@ -252,6 +259,13 @@ export function registerShadowDaggers() {
         }
         catch { }
         // Sin daño añadido ni pasiva de escudo: esta requiere la prueba de bloqueo.
+    });
+    world.afterEvents.playerDimensionChange.subscribe(({ player }) => {
+        // Detiene el movimiento sin reiniciar el reloj de ataque ni tocar el inventario.
+        dashes.delete(player.id);
+        queued.delete(player.id);
+        pressed.delete(player.id);
+        feedback.delete(player.id);
     });
     world.afterEvents.playerLeave.subscribe(e => cancel(e.playerId));
     world.afterEvents.entityDie.subscribe(e => { if (e.deadEntity instanceof Player)

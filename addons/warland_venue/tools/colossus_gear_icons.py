@@ -1,6 +1,6 @@
 """Inventory icons rasterized from the actual exported cubes and embedded material, nearest texel."""
 from pathlib import Path
-import json, math
+import json, math, shutil
 from PIL import Image, ImageDraw
 
 RP=Path(__file__).resolve().parents[1]/'resource_packs'
@@ -80,6 +80,10 @@ def jaw_sheet():
     img.save(RP/'textures/particle/chitin_mandibles.png')
 if __name__=='__main__':
     for line in ['geode','chitin','astral_light','astral_dark']:
-        for piece in ['helmet','chestplate','leggings','boots']:icon(line+'_'+piece,line+'_armor',False)
+        for piece in ['helmet','chestplate','leggings','boots']:
+            icon(line+'_'+piece,line+'_armor',False)
+            # Iconos de armadura del equipo (WARLAND 0.8.104, 16x16): sustituyen a la rasterización propia.
+            team=Path(__file__).resolve().parents[1]/'assets/iconos_armadura_equipo'/('warland_meteor_'+line+'_'+piece+'.png')
+            if team.exists():shutil.copyfile(team,RP/'textures/items'/team.name)
     for name in ['telluric_hammer','chitin_staff']:icon(name,name,True)
     jaw_sheet()

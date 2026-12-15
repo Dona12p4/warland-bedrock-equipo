@@ -1,7 +1,7 @@
 {
   "name": "warland-sports",
   "private": true,
-  "version": "1.10.50",
+  "version": "1.10.52",
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build:scripts": "tsc -p tsconfig.json",
@@ -12,8 +12,8 @@
     "check:docs": "python3 tools/check_docs.py"
   },
   "devDependencies": {
-    "@minecraft/server": "1.18.0",
-    "@minecraft/server-ui": "1.3.0",
+    "@minecraft/server": "2.12.0",
+    "@minecraft/server-ui": "2.0.0",
     "typescript": "5.9.3"
   }
 }

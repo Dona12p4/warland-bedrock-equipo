@@ -18,7 +18,7 @@ export function launchReservedItem(player, inventory, slot, held, create, onRoll
             }
             catch { }
             try {
-                if (spawned.isValid())
+                if (spawned.isValid)
                     spawned.remove();
             }
             catch { }

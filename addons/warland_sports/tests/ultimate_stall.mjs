@@ -10,8 +10,8 @@ const sounds=[];
 const attacker=player('atacante','red'), defender=player('defensor','blue');
 attacker.slots[0]=item(); attacker.dimension={getPlayers:()=>[attacker,defender],playSound:id=>sounds.push(id)}; defender.dimension=attacker.dimension;
 const world={getAllPlayers:()=>[attacker,defender]};
-let dummyEnabled=false, dummies=[];
-const ctx={ultimateByFieldEnabled:()=>false,ultimateModeGeneration:()=>0,world,system,teamOf:p=>p.team,inUltimateMatch:p=>p.joined,hasSelectedDisc:p=>p.slots[p.selectedSlotIndex]?.typeId==='warland:frisbee',ultimateTravelBlocked:()=>false,nearbyTestDummies:()=>dummyEnabled?dummies:[],clearUltimatePivot:p=>pivots.push(['clear',p.id]),establishUltimatePivot:p=>pivots.push(['set',p.id]),Map,Set,Math};
+let matchId=1, dummyEnabled=false, dummies=[];
+const ctx={tickPlayers:()=>world.getAllPlayers(),ultimateMatchId:()=>matchId,ultimateByFieldEnabled:()=>false,ultimateModeGeneration:()=>0,world,system,teamOf:p=>p.team,inUltimateMatch:p=>p.joined,hasSelectedDisc:p=>p.slots[p.selectedSlotIndex]?.typeId==='warland:frisbee',ultimateTravelBlocked:()=>false,nearbyTestDummies:()=>dummyEnabled?dummies:[],clearUltimatePivot:p=>pivots.push(['clear',p.id]),establishUltimatePivot:p=>pivots.push(['set',p.id]),Map,Set,Math};
 runInNewContext(script,ctx);
 ctx.tick(); assert(messages.some(([id,m])=>id==='atacante' && m.includes('10 s'))); assert(messages.some(([id,m])=>id==='defensor' && m.includes('10 s')));
 system.currentTick=200; ctx.tick(); assert.equal(attacker.slots[0],undefined); assert.equal(defender.slots[0].typeId,'warland:frisbee'); assert(pivots.some(([x,id])=>x==='set'&&id==='defensor'));
@@ -23,5 +23,10 @@ dummyEnabled=true; system.currentTick=720; ctx.tick(); assert(messages.some(([id
 system.currentTick=920; ctx.tick(); assert(attacker.slots[0], 'dummy expiry must not remove or duplicate the disc'); assert(messages.some(([id,m])=>id==='atacante'&&m.includes('no se simula la transferencia')));
 messages.length=0; ctx.tick(); assert.equal(messages.length,0,'expiry warning is sent once');
 dummyEnabled=false; ctx.tick(); dummyEnabled=true; system.currentTick=930; ctx.tick(); assert(messages.some(([id,m])=>id==='atacante'&&m.includes('10 s')),'re-enabling starts a new count');
+// Sin partido mundial activo se descartan las cuentas; al volver empieza una nueva.
+messages.length=0; matchId=0; system.currentTick=931; ctx.tick(); matchId=1;
+system.currentTick=935; ctx.tick(); system.currentTick=1132; ctx.tick();
+assert(!messages.some(([,m])=>m.includes('no se simula la transferencia')),'the count is cleared when there is no match');
+system.currentTick=1136; ctx.tick(); assert(messages.some(([id,m])=>id==='atacante'&&m.includes('no se simula la transferencia')),'a new count expires from its own start');
 assert.deepEqual(sounds,['warland.preview.foul','warland.preview.foul'],'one whistle per completed transfer, including retry after a full inventory');
 console.log('Ultimate stall checks passed');

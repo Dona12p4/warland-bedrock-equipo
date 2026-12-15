@@ -10,7 +10,8 @@ import { world, system, Player, BlockTypes, BlockVolume, StructureSaveMode, Dire
 import { ActionFormData } from '@minecraft/server-ui';
 import { requireVenueOperator } from './Permissions.js';
 import { showForm } from './Forms.js';
-import { writeConfirmed } from '../core/Persistence.js';
+import { MSG } from '../config/Messages.js';
+import { readGuarded, writeConfirmed } from '../core/Persistence.js';
 import { journalTime } from '../core/JournalPages.js';
 import { recordVenueEventStart } from './RecentVenueEvents.js';
 import { onRiftReturnPad, withinRepairRadius, VOID_RIFT_CONFIG as C, offset, contains, chamberBounds, surfaceBounds, landing, floorCenter, candidates, surveyRiftSurface, findRiftExit } from '../core/RiftLayout.js';
@@ -21,12 +22,13 @@ import { giveKineticTestBoots } from './KineticLeap.js';
 import { qualifies, registerRiftParticipation } from './RiftParticipation.js';
 import { openRiftChest, closeRiftChest, forgetRiftChest } from './RiftChest.js';
 import { recoverPendingRiftLoot } from './RiftLoot.js';
+import { eventNotice } from './EventNotice.js';
 let active, working = false, fault = false;
 const dim = () => world.getDimension('overworld');
 const inWorld = (id) => id === 'minecraft:overworld';
 const manager = () => world.structureManager;
 const backup = (r, part) => 'warland_venue:backup_' + r.id + '_' + part;
-const say = (message) => world.sendMessage('[Grieta] ' + message);
+const say = (message) => eventNotice('[Grieta] ' + message);
 const pause = () => new Promise(res => system.run(res));
 function save(r) { writeConfirmed(world, C.journal, JSON.stringify(r)); }
 export function riftJournalStatus(now = Date.now()) {
@@ -42,6 +44,7 @@ export function riftJournalStatus(now = Date.now()) {
         return 'Buscando una parcela.';
 }
 export const riftBusy = () => working || !!active || fault;
+export const riftForStar = () => fault ? undefined : active;
 const inside = (p) => !!active && contains(p, chamberBounds(active.s));
 function protectedBlock(b) { return inWorld(b.dimension.id) && !!active && (inside(b.location) || contains(b.location, surfaceBounds(active.s, active.band))); }
 export function riftBlocksCombat(target, source) {
@@ -252,8 +255,20 @@ function revealSeal(center) {
     present(() => d.playSound('tile.piston.out', base, { volume: .9, pitch: .72 }));
 }
 function ticket(p) {
-    const t = p.getDynamicProperty(C.returnKey);
-    return typeof t === 'string' ? JSON.parse(t) : undefined;
+    return readGuarded('Grieta/boleto', () => {
+        const t = p.getDynamicProperty(C.returnKey);
+        if (t === undefined)
+            return undefined;
+        if (typeof t !== 'string')
+            throw Error('Boleto incompatible');
+        const v = JSON.parse(t);
+        if (v === null)
+            return undefined;
+        const point = (q) => !!q && typeof q === 'object' && ['x', 'y', 'z'].every(k => Number.isFinite(q[k]));
+        if (!v || typeof v !== 'object' || !point(v.s) || !point(v.exit) || typeof v.id !== 'string')
+            throw Error('Boleto no válido');
+        return v;
+    });
 }
 function returnPlayer(p, site) {
     present(() => closeRiftChest(p));
@@ -713,7 +728,12 @@ export function registerVoidRift(isAvailable, isExcluded) {
             return;
         present(() => releaseEntrance(p));
         recoverLoot(p);
-        const t = ticket(p);
+        const rt = ticket(p);
+        if (!rt.ok) {
+            p.sendMessage(MSG.riftTicketUnreadable);
+            return;
+        }
+        const t = rt.value;
         if (!t)
             return;
         // A death followed by vanilla respawn already put the player outside.

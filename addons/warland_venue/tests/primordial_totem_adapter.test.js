@@ -5,7 +5,7 @@ const url=s=>'data:text/javascript,'+encodeURIComponent(s);
 const api=url(`
 export const EquipmentSlot={Offhand:'off'},GameMode={Spectator:'spectator'};
 export const system={currentTick:0,timers:[],delays:[],runInterval(f){this.timers.push(f);},runTimeout(f){this.delays.push(f);}};
-export const world={players:[],afterEvents:{playerLeave:{subscribe(f){world.leave=f;}}},getAllPlayers(){return this.players;}};
+export const world={players:[],afterEvents:{playerSpawn:{subscribe(){}},playerLeave:{subscribe(f){world.leave=f;}}},getAllPlayers(){return this.players;}};
 export const dimension={id:'overworld',blocked:false,entities:[],sounds:[],blocks:0,particles:0,getPlayers(){return world.players;},getEntities(){return this.entities;},getBlockFromRay(){return this.blocked?{}:undefined;},playSound(id){if(this.soundFailure)throw Error('Sound unavailable');this.sounds.push(id);},spawnParticle(){this.particles++;},getBlock(){this.blocks++;return{typeId:'minecraft:air'};}};
 export class Mob{
  isValid=true;effects=[];location={x:0,y:0,z:3};dimension=dimension;family='monster';
@@ -104,6 +104,13 @@ test('En 20 ticks sin tótem lee mano principal una vez y omite vida; parado con
  assert.equal(dimension.blocks,blocks);
  p.inputInfo.getMovementVector=()=>({x:1,y:0});p.location={x:0,y:10.25,z:0};tick();
  assert.equal(dimension.blocks-blocks,2);
+});
+test('En el End el dosel no se activa aunque el jugador avance sobre el aire',()=>{
+ const p=new Player();p.id='umbral';p.off=true;p.slot='minecraft:stick';world.players=[p];
+ const end=Object.create(dimension,{id:{value:'minecraft:the_end'}});p.dimension=end;
+ p.inputInfo.getMovementVector=()=>({x:1,y:0});p.location={x:0,y:10.25,z:0};
+ const before=dimension.blocks;tick();
+ assert.equal(dimension.blocks,before);assert.equal(Object.hasOwn(end,'blocks'),false);assert.equal(p.impulse,undefined);
 });
 
 test('La Grieta consume el gesto de agacharse sin reservar el Rugido, incluso al dejar el radio',async()=>{

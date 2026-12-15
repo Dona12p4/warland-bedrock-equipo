@@ -2,7 +2,11 @@
   "format_version": "1.26.20",
   "minecraft:item": {
     "description": {
-      "identifier": "warland_meteor:geode_boots"
+      "identifier": "warland_meteor:geode_boots",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.boots"
+      }
     },
     "components": {
       "minecraft:icon": {

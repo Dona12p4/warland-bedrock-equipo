@@ -28,7 +28,7 @@ export async function openCameraOptions(p:Player):Promise<void> {
         form.button(label+' · '+(settings[key]?'Sí':'No'));extra.push(key);
       }
       choice('cinematics','Cinemáticas de eventos');
-      choice('beacon','Guía de colosos');
+      choice('beacon','Estrellas de eventos y guía de colosos');
       choice('ambient','Ambiente de colosos');
       choice('music','Música de combate');
       choice('particles','Partículas decorativas');
@@ -75,8 +75,8 @@ export async function openCameraOptions(p:Player):Promise<void> {
 }
 export function registerCameraOptions(commands:CustomCommandRegistry):void {
   const entries=[
-    {name:'warland_venue:camara',description:'Salir de mi toma de Venue',action:returnOwnCamera},
-    {name:'warland_venue:vista',description:'Opciones, historial y guía de Venue',action:openCameraOptions}
+    {name:'warland:venue_camara',description:'Salir de mi toma de Venue',action:returnOwnCamera},
+    {name:'warland:venue_vista',description:'Opciones, historial y guía de Venue',action:openCameraOptions}
   ];
   for(const {name,description,action} of entries)commands.registerCommand({
     name,description,permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false

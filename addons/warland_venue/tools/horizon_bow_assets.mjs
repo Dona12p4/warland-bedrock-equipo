@@ -1,3 +1,4 @@
+import {equipmentMenu} from './menu_category.mjs';
 import {astralCoreRepair} from './astral_core_repair.mjs';
 import {BOW} from '../src/config/HorizonBow.ts';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ export const HORIZON_ATLAS={warland_meteor_horizon_bow:{textures:'textures/items
 export const HORIZON_TEXTS=Object.fromEntries(['es_ES','es_MX','en_US'].map(lang=>[lang,`item.${HORIZON_ID}.name=${lang==='en_US'?'Horizon Bow':'Arco de Horizonte'}\n`]));
 const drawTicks=16;
 export const HORIZON_ITEM={format_version:'1.26.20','minecraft:item':{
-  description:{identifier:HORIZON_ID},components:{
+  description:{identifier:HORIZON_ID,menu_category:equipmentMenu(HORIZON_ID)},components:{
     'minecraft:icon':{textures:{default:'warland_meteor_horizon_bow'}},
     'minecraft:display_name':{value:`item.${HORIZON_ID}.name`},
     'minecraft:max_stack_size':1,'minecraft:hand_equipped':{value:true},'minecraft:interact_button':false,

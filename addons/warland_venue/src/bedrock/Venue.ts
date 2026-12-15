@@ -43,6 +43,7 @@ import {impactTick,presentationOrder,elapsedForEvent} from "../events/meteor/Pre
 import {WorkSlice} from '../core/WorkSlice.js';
 import {advancePlan} from '../core/PlanSlice.js';
 import {prepareFracturedSceneSteps,finishFracturedSceneSteps,type FracturedPrepared} from '../events/meteor/FracturedScenePlan.js';
+import {eventNotice} from './EventNotice.js';
 
 export class Venue {
   private workSlice=new WorkSlice();
@@ -412,7 +413,7 @@ export class Venue {
       if(e.phase!=='falling'||(e.fluidHandoff?(e.clearCursor??0)<clearEnd(e,0):e.cursor<this.contactEnd(e,0)))return;
     }
     e.visualTick=system.currentTick;this.save();
-    world.sendMessage(MSG.warning);
+    eventNotice(MSG.warning);
     const entity=spawnVisual(e,this.state.settings.camera);e.visualId=entity.id;this.save();
     recordVenueEventStart('meteor',e.id);
   }
@@ -450,7 +451,7 @@ export class Venue {
     if(e.contactDestruction)e.sceneElapsed=(e.sceneElapsed??0)+1;
     tickVisual(e);
     if(e.formationV2&&(elapsedForEvent(e,system.currentTick-(e.visualTick??system.currentTick))>=formationCameraReleaseTick(e)||e.visualComplete)&&!e.clueAnnounced){
-      e.clueAnnounced=true;this.save();world.sendMessage(impactMessage(e.clue.x,e.clue.z));
+      e.clueAnnounced=true;this.save();eventNotice(impactMessage(e.clue.x,e.clue.z));
     }
     if(!e.impactV3&&this.port.occupied(e)){this.notify(MSG.occupied);this.cancel();return;}
     const covered=prepareFormationVisual(e);
@@ -463,13 +464,13 @@ export class Venue {
       // Confirmar el relevo antes de quitar la entidad. La cola del cráter sigue por presupuesto.
       e.visualComplete=true;this.save();this.port.removeVisual(e);
       if(e.fluidHandoff)finishSceneCamera(e);else clearCameras();
-      if(!e.clueAnnounced){e.clueAnnounced=true;this.save();world.sendMessage(impactMessage(e.clue.x,e.clue.z));}
+      if(!e.clueAnnounced){e.clueAnnounced=true;this.save();eventNotice(impactMessage(e.clue.x,e.clue.z));}
     }
     if(e.cursor===e.cells.length&&(!e.formationV2||e.clueAnnounced)&&(e.visualComplete||completeVisual(e,this.state.settings.diagnostics))){
       const now=Date.now(),definition=this.registry.get(e.type);
       e.hadImpact=true;e.impactAt=now;e.sealUntil=now+(e.short?LIMITS.shortSealMs:definition.sealMs);
       e.expiresAt=now+(e.short?LIMITS.shortDurationMs:definition.durationMs);e.phase="sealed";this.save();
-      this.port.removeVisual(e);if(!e.fluidHandoff)clearCameras();if(!e.clueAnnounced)world.sendMessage(impactMessage(e.clue.x,e.clue.z));
+      this.port.removeVisual(e);if(!e.fluidHandoff)clearCameras();if(!e.clueAnnounced)eventNotice(impactMessage(e.clue.x,e.clue.z));
     }
   }
   private contactEnd(e:EventRecord,tick:number):number{
@@ -701,7 +702,7 @@ export class Venue {
   }
   private active(e:EventRecord):void {
     const now=Date.now(),action=lifecycle(e,now);
-    if(action==="expire"){e.phase="cleaning";e.cleanupCursor=0;this.save();world.sendMessage(MSG.closing);return;}
+    if(action==="expire"){e.phase="cleaning";e.cleanupCursor=0;this.save();eventNotice(MSG.closing);return;}
     if(action==="open"){
       for(const cell of e.cells){
         if(cell.after.type!==IDS.core)continue;
@@ -715,10 +716,10 @@ export class Venue {
         this.port.write(e.dimension,cell.p,opened);
         if(!sameBlock(this.port.read(e.dimension,cell.p),opened))throw Error("Apertura no confirmada");
       }
-      e.phase="open";this.save();world.sendMessage(MSG.opened);
+      e.phase="open";this.save();eventNotice(MSG.opened);
     }
     if(!e.warned && now>=(e.expiresAt??Infinity)-(e.short?10_000:60_000)){
-      e.warned=true;this.save();world.sendMessage(MSG.closing);
+      e.warned=true;this.save();eventNotice(MSG.closing);
     }
     if(system.currentTick%160===0)ambient(e);
   }

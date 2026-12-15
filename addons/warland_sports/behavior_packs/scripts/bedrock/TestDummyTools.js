@@ -1,3 +1,4 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { world, system } from "@minecraft/server";
 import { sportsWorldState } from "./WorldStateAdapter.js";
 const KEY = "warland:dummy_test_enabled";
@@ -45,7 +46,7 @@ export function closestDummy(player) {
 }
 function canConfigure(player, dummy) {
     try {
-        return !!dummy && dummy.isValid() && dummy.dimension.id === player.dimension.id && distance(dummy.location, player.location) <= 4;
+        return !!dummy && dummy.isValid && dummy.dimension.id === player.dimension.id && distance(dummy.location, player.location) <= 4;
     }
     catch {
         return false;
@@ -87,7 +88,7 @@ export function tickDummyMovement() {
             showWalking(dummy, false);
         return;
     }
-    const players = world.getAllPlayers(), seen = new Set();
+    const players = tickPlayers(), seen = new Set();
     for (const observer of players)
         for (const dummy of nearbyTestDummies(observer.dimension, observer.location, 24)) {
             if (seen.has(dummy.id))

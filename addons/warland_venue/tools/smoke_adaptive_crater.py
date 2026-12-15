@@ -157,7 +157,7 @@ class AdaptiveCraterSuite(OpenTerrainSuite):
 
     def configure(self):
         super().configure()
-        self.server.custom('warland_venue:ajuste adaptiveCrater true', 'Ajuste adaptiveCrater: ON.', 10)
+        self.server.custom('warland:venue_ajuste adaptiveCrater true', 'Ajuste adaptiveCrater: ON.', 10)
 
     def begin(self):
         start = super().begin()

@@ -16,7 +16,7 @@ import { tickCenterSpot, tickGoalLine, soccerGoalSegmentEnd, tickOutOfBounds, ca
 import "./KeeperStatus.js";
 world.afterEvents.entitySpawn.subscribe(({ entity }) => trackBall(entity));
 system.runTimeout(() => {
-    for (const id of ["overworld", "nether", "the_end"]) {
+    for (const id of ["overworld", "nether", "the_end", "warland:el_pasado"]) {
         try {
             for (const ball of world.getDimension(id).getEntities({ type: BALL }))
                 trackBall(ball);
@@ -26,7 +26,7 @@ system.runTimeout(() => {
 }, 20);
 // Recover entities after a script reload or an isolated transient API error.
 system.runInterval(() => {
-    for (const id of ["overworld", "nether", "the_end"]) {
+    for (const id of ["overworld", "nether", "the_end", "warland:el_pasado"]) {
         try {
             for (const ball of world.getDimension(id).getEntities({ type: BALL }))
                 trackBall(ball);
@@ -71,23 +71,10 @@ world.beforeEvents.playerInteractWithBlock.subscribe(event => {
     if (isProtectedPitchBlock(dim, p) || isProtectedPitchBlock(dim, adjacent))
         event.cancel = true;
 });
-// API 1.18 has no cancellable entity-hurt event; resistance prevents normal PvP damage.
-system.runInterval(() => {
-    for (const player of world.getAllPlayers()) {
-        try {
-            if (isProtectedPitchBlock(player.dimension, player.location)) {
-                const effect = player.getEffect("resistance");
-                if (!effect || effect.amplifier < 4 || (effect.amplifier === 4 && effect.duration <= 12)) {
-                    player.addEffect("resistance", 25, { amplifier: 4, showParticles: false });
-                }
-            }
-        }
-        catch { /* Player or chunk may have unloaded. */ }
-    }
-}, 1);
+// La resistencia que evita el daño normal entre jugadores en la cancha vive ahora en tickPitchAccess (PitchProtection).
 // Use/interact with an empty main hand to collect an eligible ball.
 function recoverBall(player, target) {
-    if (target.typeId !== BALL || !target.isValid())
+    if (target.typeId !== BALL || !target.isValid)
         return;
     const held = player.getComponent("minecraft:equippable")?.getEquipment(EquipmentSlot.Mainhand);
     if (held)
@@ -142,7 +129,7 @@ system.runInterval(() => {
     tickCharges();
     for (const [id, state] of balls) {
         try {
-            if (!state.entity.isValid()) {
+            if (!state.entity.isValid) {
                 balls.delete(id);
                 continue;
             }
@@ -223,7 +210,7 @@ system.runInterval(() => {
         }
         catch (error) {
             // A loaded ball must not permanently lose its physics and controls.
-            if (!state.entity.isValid())
+            if (!state.entity.isValid)
                 balls.delete(id);
             else if (system.currentTick >= (state.nextErrorLog ?? 0)) {
                 state.nextErrorLog = system.currentTick + 200;

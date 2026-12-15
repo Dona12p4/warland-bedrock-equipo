@@ -2,7 +2,11 @@
   "format_version": "1.21.80",
   "minecraft:item": {
     "description": {
-      "identifier": "warland:team_jersey_blue"
+      "identifier": "warland:team_jersey_blue",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.chestplate"
+      }
     },
     "components": {
       "minecraft:wearable": {

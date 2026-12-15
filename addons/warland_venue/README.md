@@ -46,7 +46,7 @@
 
 ## Usar el laboratorio
 
-Abrir `/warland_venue:menu` como administrador. V3 es automática; no requiere autorización personal de cámara. Desarrollo contiene los ajustes y los inicios fijo/aleatorio. En el servidor compartido, al instalar 0.1.13 se comprobó la ruta oficial y meteor_96 continuó abierto; ese registro no sustituye una consulta actual mediante `/warland_venue:estado`.
+Abrir `/warland:venue` como administrador. V3 es automática; no requiere autorización personal de cámara. Desarrollo contiene los ajustes y los inicios fijo/aleatorio. En el servidor compartido, al instalar 0.1.13 se comprobó la ruta oficial y meteor_96 continuó abierto; ese registro no sustituye una consulta actual mediante `/warland_venue:estado`.
 
 | Ajustes de un mundo nuevo | Valor inicial |
 |---|---|

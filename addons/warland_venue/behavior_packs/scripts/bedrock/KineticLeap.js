@@ -1,4 +1,6 @@
 import { EquipmentSlot, GameMode, Player, EntityDamageCause, ItemStack, system, world } from '@minecraft/server';
+import { travelBlocked } from './MobilityPolicy.js';
+import { tickPlayers } from './TickPlayers.js';
 import { AbilityClock, remainingCooldown, reserveCooldown } from '../equipment/Cooldowns.js';
 export const KINETIC = {
     enchantment: 'warland_venue:kinetic_leap', cooldown: 'warland_venue:cd_kinetic_leap',
@@ -42,7 +44,12 @@ export function registerKineticLeap() {
             p.removeEffect(KINETIC.effect);
     }
     world.afterEvents.playerLeave.subscribe(e => forget(e.playerId));
-    world.afterEvents.playerDimensionChange.subscribe(e => forget(e.player.id));
+    world.afterEvents.playerDimensionChange.subscribe(({ player }) => {
+        const lease = armed.get(player.id);
+        if (lease && travelBlocked(player.dimension.id))
+            release(player, lease);
+        forget(player.id);
+    });
     world.afterEvents.entityDie.subscribe(e => { if (e.deadEntity instanceof Player)
         forget(e.deadEntity.id); });
     world.beforeEvents.entityHurt.subscribe(e => {
@@ -62,7 +69,7 @@ export function registerKineticLeap() {
     });
     system.runInterval(() => {
         const tick = system.currentTick;
-        for (const p of world.getAllPlayers())
+        for (const p of tickPlayers())
             try {
                 if (!p.isValid)
                     continue;
@@ -71,7 +78,7 @@ export function registerKineticLeap() {
                 const id = p.id, lease = armed.get(id), flight = flights.get(id);
                 if (!lease && !flight && (!p.isSprinting || p.isSneaking || !p.isOnGround))
                     continue;
-                if (p.isFlying || p.isGliding || p.isClimbing || p.isInWater || p.getComponent('minecraft:riding') ||
+                if (travelBlocked(p.dimension.id) || p.isFlying || p.isGliding || p.isClimbing || p.isInWater || p.getComponent('minecraft:riding') ||
                     p.getGameMode() === GameMode.Spectator) {
                     if (lease)
                         release(p, lease);

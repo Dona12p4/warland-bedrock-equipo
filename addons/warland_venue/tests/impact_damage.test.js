@@ -18,8 +18,8 @@ export class Player {
  getDynamicProperty(key){return this.props.get(key);} setDynamicProperty(key,value){this.props.set(key,value);}
  tryTeleport(){throw Error('El golpe no debe teletransportar');}
 }
-export const world={players:[],getAllPlayers(){return this.players;},getDifficulty(){return 'peaceful';},getEntity(){throw Error('El daño ambiental no requiere entidad visual');}};
-export const system={run(fn){fn();}};
+export const world={players:[],afterEvents:{playerSpawn:{subscribe(){}},playerLeave:{subscribe(){}}},getAllPlayers(){return this.players;},getDifficulty(){return 'peaceful';},getEntity(){throw Error('El daño ambiental no requiere entidad visual');}};
+export const system={currentTick:1,run(fn){fn();}};
 `);
 const inventory=data(`export function withImpactInventory(p,callback){p.inventoryRuns++;if(p.inventoryBlocked)return {applied:false,reason:'cursor ocupado'};const applied=callback();return {applied,...(!applied?{reason:'El jugador no recibió daño; no se repetirá este golpe.'}:{})};}`);
 const presentation=data('export function clearOwnedCamera(p){p.cameraClears++;}');

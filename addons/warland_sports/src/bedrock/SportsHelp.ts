@@ -31,7 +31,7 @@ async function showGuide(player: Player, title: string, steps: readonly Step[]) 
   const buttons: MenuAction<string>[] = steps.map(([label, icon], index) => [
     String(index), label, icon
   ]);
-  while (player.isValid()) {
+  while (player.isValid) {
     const [label, , detail] = steps[selected];
     const selection = await choose(player, title,
       `${selected + 1}. ${label}\n\n${detail}`, [...buttons, back]);
@@ -42,7 +42,7 @@ async function showGuide(player: Player, title: string, steps: readonly Step[]) 
 }
 
 export async function showFirstSteps(player: Player, ultimateByField: () => boolean, soccerTeams: () => boolean) {
-  while (player.isValid()) {
+  while (player.isValid) {
     const topic = await choose(player, "Primeros pasos", "Elige una guía. Dentro, toca una acción para ver cómo se hace.", [
       ["locker", "Usar mi taquilla", "locker_guide"],
       ["jersey", "Elegir mi camiseta de práctica", "global_team"],
@@ -58,7 +58,7 @@ export async function showFirstSteps(player: Player, ultimateByField: () => bool
 }
 
 export async function showSoundSamples(player: Player) {
-  while (player.isValid()) {
+  while (player.isValid) {
     const sample = await choose(player, "Muestras de sonido", "Toca una jugada para escucharla. Solo tú oyes la muestra.", [
       ["warland.sport.disc_throw", "Lanzamiento de frisbee", "ultimate"], ["warland.sport.ball_kick", "Chute de balón", "soccer"],
       ["warland.preview.point", "Punto", "sound_point"], ["warland.preview.catch", "Captura", "sound_catch"],

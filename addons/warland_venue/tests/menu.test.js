@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {registerHooks} from 'node:module';
 const data=code=>'data:text/javascript,'+encodeURIComponent(code);
-const engine=data(`export class Player {isValid=true;commandPermissionLevel=1;}export const CommandPermissionLevel={GameDirectors:1},CustomCommandSource={Entity:'Entity',Server:'Server'};`);
+const engine=data(`export class Player {isValid=true;commandPermissionLevel=1;playerPermissionLevel=2;}export const CommandPermissionLevel={GameDirectors:1},PlayerPermissionLevel={Visitor:0,Member:1,Operator:2},CustomCommandSource={Entity:'Entity',Server:'Server'};`);
 const ui=data(`export class ActionFormData {buttons=[];title(){return this;}body(){return this;}button(text){this.buttons.push(text);return this;}}export class MessageFormData extends ActionFormData {button1(text){return this.button(text);}button2(text){return this.button(text);}}`);
 const forge=data('export const calls=[];export let status={state:"none"};export function setStatus(s){status=s;}export function getForgeSamplesStatus(){return status;}export function giveForgeSamples(p,options){calls.push(options);}export function openForgeLaboratory(){}export function closeForgeLaboratory(){}export function forgeStatus(){return "test";}');
 const schedule=data('let searching=false;export function setSearching(v){searching=v;}export function eventSearchBusy(){return searching;}');
@@ -16,6 +16,7 @@ registerHooks({resolve(specifier,context,next){
       './VoidRift.js':data('export async function riftMenu(){}'),
       './Colossi.js':data('export async function colossiMenu(){}'),
       './Forms.js':forms,
+      './ZephyrDiagnosticMenu.js':data('export async function zephyrDiagnosticMenu(){}'),
       './EventSchedule.js':schedule,
       './EventMenus.js':data('export async function programmingMenu(){}export async function smithEventMenu(){}'),
       './Forge.js':forge,
@@ -83,7 +84,7 @@ test('Desarrollo real: cuatro ajustes y cada botón conserva su acción tras ret
  const v=venue();v.state.settings={enabled:false,reduced:false,camera:true,knockback:true,diagnostics:false};const calls=[];
  v.setFlag=(key,on)=>{calls.push([key,on]);v.state.settings[key]=on;};
  const pending=menu(new Player(),v),hub=queue.shift();
- assert.deepEqual(hub.form.buttons,['Meteorito','Herrero y campamento','Colosos errantes','Grietas del Vacío','Programación de eventos']);
+ assert.deepEqual(hub.form.buttons,['Meteorito','Herrero y campamento','Colosos errantes','Grietas del Vacío','Programación de eventos','Diagnóstico de capa (Céfiro)']);
  hub.resolve({selection:0});
  const first=await nextForm();assert.ok(first.form.buttons.includes('Ensayo de inventario 0A'));
  assert.ok(!first.form.buttons.some(text=>text.includes('Laboratorio del Herrero')));

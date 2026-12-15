@@ -1,3 +1,4 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { system, world } from "@minecraft/server";
 import { ActionBar } from "../core/ActionBar.js";
 import { selectedDiscState } from "../ultimate/DiscHolder.js";
@@ -9,7 +10,7 @@ const soccerItems = new Set(["warland:soccer_ball", "warland:soccer_ball_neon", 
 export function showUltimateFieldScores() {
     if (!ultimateByFieldEnabled())
         return;
-    for (const player of world.getAllPlayers()) {
+    for (const player of tickPlayers()) {
         try {
             const member = ultimateMember(player);
             if (!member || !inUltimateCourt(player.dimension, member.field, player.location, 2))

@@ -1,3 +1,4 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { system, world, type Player } from "@minecraft/server";
 import { SoccerClockStore } from "../core/SoccerClock.js";
 import type { FieldIdentity } from "../core/FieldMatch.js";
@@ -93,7 +94,7 @@ export function soccerScoreText(player: Player): string | undefined {
 
 export function showSoccerScores(): void {
   if (!soccerClockEnabled() || !soccerTeamsEnabled()) return;
-  for (const player of world.getAllPlayers()) {
+  for (const player of tickPlayers()) {
     try {
       const text = soccerScoreText(player);
       if (text !== undefined) ActionBar.showScore(player, text);

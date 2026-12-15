@@ -21,13 +21,13 @@ const key = field => [field.dimension, field.x, field.y, field.z].join(":"), mat
 const store = { read: field => matchData.get(key(field)) ?? null,
   start(field) { const m = { status: "active", serial: 1, red: 0, blue: 0 }; matchData.set(key(field), m); return m; },
   finish(field) { const m = matchData.get(key(field)); const finished = { ...m, status: "finished" }; matchData.set(key(field), finished); return finished; } };
-const dimension = { id: "overworld" }, player = { id: "p", name: "Jugador", dimension, location: { x: 0, y: 1, z: 0 }, isValid: () => true, sendMessage: m => messages.push(m) };
+const dimension = { id: "overworld" }, player = { id: "p", name: "Jugador", dimension, location: { x: 0, y: 1, z: 0 }, isValid: true, playerPermissionLevel: 2, sendMessage: m => messages.push(m) };
 let own = null, revision = 0, teams = true, scoring = true, diagnostics = false, released = false;
 let clockEnabled = false, prepared;
 const players = Array.from({ length: 12 }, (_, i) => ({ id: `p${i}`, name: `Jugador ${String(i).padStart(2, "0")}`, team: i < 6 ? "red" : "blue" }));
 const event = { subscribe() {} };
 const ctx = { ultimateMatchId: () => 0, ultimateModeGeneration: () => 0, ultimateByFieldEnabled: () => false, ActionFormData, FormCancelationReason: { UserClosed: "UserClosed" }, world: { getDimension: () => dimension, getAllPlayers: () => [player], afterEvents: { itemUse: event } },
-  system: { afterEvents: { scriptEventReceive: event } }, console, Set, Math,
+  system: { beforeEvents: { startup: event }, afterEvents: { scriptEventReceive: event } }, Player: class Player {}, CommandPermissionLevel: {}, CustomCommandStatus: {}, console, Set, Math,
   fieldMatches: store, strictSoccerMatches: store, registeredSoccerFields: (_dimension, _location) => [A, B].map(f => ({ center: { x: f.x, y: f.y, z: f.z }, status: "available", distance: 1 })),
   soccerFieldAvailability: () => "available", fieldReference: () => null, sameField: (a, b) => !!a && !!b && a.dimension === b.dimension && a.center.x === b.center.x,
   soccerClockEnabled: () => clockEnabled, setSoccerClockEnabled(v) { clockEnabled = v; }, prepareSoccerClock(field, serial, minutes) { prepared = { field, serial, minutes }; }, soccerClocks: { get() { return undefined; }, remove() {} }, soccerContactMargin: () => 0.6, cycleSoccerContactMargin: () => 0.75, soccerTeamsEnabled: () => teams, soccerScoringSetting: () => scoring, soccerDiagnosticEnabled: () => diagnostics,

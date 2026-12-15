@@ -41,13 +41,13 @@ test('Cámara: reproduce exclusión a 59.414 bloques y distingue sesión, salud 
 
 const data=code=>'data:text/javascript,'+encodeURIComponent(code);
 const engine=data(`
-export const EasingType={Linear:'Linear'};
-export const CommandPermissionLevel={GameDirectors:1};
+export const EasingType={Linear:'Linear'};export class MolangVariableMap{setFloat(){}setVector3(){}}
+export const CommandPermissionLevel={GameDirectors:1},PlayerPermissionLevel={Visitor:0,Member:1,Operator:2};
 export const CustomCommandSource={Entity:'Entity',Server:'Server'};
 export const InputButton={Jump:'jump'},ButtonState={Pressed:'pressed',Released:'released'};
 export const BlockPermutation={resolve:(type,states)=>({type,states})};
 export class Player {
-  constructor(id,x=120){this.id=id;this.isValid=true;this.location={x,y:100,z:100};this.dimension={id:'minecraft:overworld'};this.props=new Map();this.messages=[];this.sounds=[];this.commands=[];this.poses=[];this.cameraCalls=[];this.fades=[];this.commandPermissionLevel=1;this.camera={fade:options=>{this.fades.push({tick:system.currentTick,options});},setCamera:(_id,pose)=>{this.poses.push(pose);this.cameraCalls.push({kind:'set',tick:system.currentTick});},clear:()=>{this.poses.push('clear');this.cameraCalls.push({kind:'clear',tick:system.currentTick});}};}
+  constructor(id,x=120){this.id=id;this.isValid=true;this.location={x,y:100,z:100};this.dimension={id:'minecraft:overworld'};this.props=new Map();this.messages=[];this.sounds=[];this.commands=[];this.poses=[];this.cameraCalls=[];this.fades=[];this.commandPermissionLevel=1;this.playerPermissionLevel=2;this.camera={fade:options=>{this.fades.push({tick:system.currentTick,options});},setCamera:(_id,pose)=>{this.poses.push(pose);this.cameraCalls.push({kind:'set',tick:system.currentTick});},clear:()=>{this.poses.push('clear');this.cameraCalls.push({kind:'clear',tick:system.currentTick});}};}
   getDynamicProperty(k){return this.props.get(k);} setDynamicProperty(k,v){this.props.set(k,v);}
   getComponent(){return {currentValue:20};} sendMessage(m){this.messages.push(m);}
   getHeadLocation(){return {...this.location,y:this.location.y+1.6};}
@@ -112,7 +112,7 @@ test('Cámara: reintentos agotados conservan propiedad, no afectan a otros y per
   p.camera.clear=()=>{failures++;throw Error('cámara temporalmente inválida');};p.runCommand=()=>{failures++;throw Error('comando temporalmente inválido');};
   for(let tick=0;tick<30;tick++){system.currentTick=tick;tickCameras();}
   assert.equal(failures,6);assert.equal(other.cameraCalls.length,0);
-  assert.notEqual(p.getDynamicProperty('warland_venue:camera_until'),undefined);assert.ok(p.messages.at(-1).includes('/warland_venue:camara'));
+  assert.notEqual(p.getDynamicProperty('warland_venue:camera_until'),undefined);assert.ok(p.messages.at(-1).includes('/warland:venue_camara'));
   p.camera.clear=clear;p.runCommand=command;clearOwnedCamera(p,true);
   for(let tick=30;tick<35;tick++){system.currentTick=tick;tickCameras();}
   assert.equal(p.getDynamicProperty('warland_venue:camera_until'),undefined);world.players=[];

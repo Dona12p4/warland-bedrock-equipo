@@ -5,6 +5,7 @@ import {IMPACT,impactDamage,impactStrength,impulse} from '../events/meteor/Impac
 import {withImpactInventory} from './InventoryImpact.js';
 import {clearOwnedCamera} from './Presentation.js';
 import {MSG} from '../config/Messages.js';
+import {tickPlayers} from './TickPlayers.js';
 // Daño ambiental: atribuirlo a un mob puede anularlo en Pacífico. El permiso
 // propio solo existe durante applyDamage y se consume en un único before-event.
 type ImpactCall={observed:boolean;cancelled?:boolean};
@@ -66,7 +67,7 @@ export function protectImpactFall(event:EntityHurtBeforeEvent):void{
  event.cancel=true;
  system.run(()=>{if(player.isValid&&player.getDynamicProperty(FALL)===stamp)player.setDynamicProperty(FALL,undefined);});
 }
-export function tickImpactFalls(players:ReadonlyArray<Player>=world.getAllPlayers()):void{
+export function tickImpactFalls(players:ReadonlyArray<Player>=tickPlayers()):void{
  for(const p of players)try{
   const stamp=p.getDynamicProperty(FALL);
   if(typeof stamp==='number'&&Date.now()-stamp>=750&&p.isOnGround)p.setDynamicProperty(FALL,undefined);

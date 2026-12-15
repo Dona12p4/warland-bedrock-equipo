@@ -269,7 +269,7 @@ export function tickFieldReceptions(): void {
   resetFieldPlayOnModeChange();
   for (const [id, data] of receptions) {
     try {
-      if (!data.player.isValid()) { receptions.delete(id); continue; }
+      if (!data.player.isValid) { receptions.delete(id); continue; }
       if (system.currentTick > data.until) { receptions.delete(id); rejected(data.flight, "no se confirmó el aterrizaje.", data.player); continue; }
       if (data.player.isOnGround === false) continue;
       const held = hasAnyDisc(data.player, data.possession);

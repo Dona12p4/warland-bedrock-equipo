@@ -8,6 +8,7 @@ import {snapshotForgeItem} from './Forge.js';
 import {canonical} from '../equipment/ForgePlan.js';
 import {equipmentCanAffect} from './Equipment.js';
 import {isCameraActive} from './Presentation.js';
+import {tickPlayers} from './TickPlayers.js';
 
 interface Impact {position:Point;dimension:Dimension;target?:Entity}
 interface Candidate {entity:Entity;id:string;owner:string;tick:number;dimension:string;origin:Point;impact?:Impact}
@@ -142,7 +143,7 @@ function update(){
     }
     if(tick%10===0)effect(f.dimension,C.field,f.position);
   }catch{fields.delete(id);}
-  if(tick%10===0)for(const p of world.getAllPlayers())try{
+  if(tick%10===0)for(const p of tickPlayers())try{
     if(held(p)?.typeId!==C.id||isCameraActive(p))continue;
     const seconds=Math.ceil(remainingCooldown(p.getDynamicProperty(C.cooldownKey),now())/1000),message=feedback.get(p.id);
     if(message&&message.until<=tick)feedback.delete(p.id);

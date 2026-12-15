@@ -90,7 +90,7 @@ function stillHasDisc(player, color) {
 function award(catchData) {
     const { player, team, color } = catchData;
     try {
-        if (!player.isValid() || (catchData.airborne && !stillHasDisc(player, color)))
+        if (!player.isValid || (catchData.airborne && !stillHasDisc(player, color)))
             return false;
         const zone = endZoneSide(player, !!team);
         if (!zone.inside)
@@ -204,7 +204,7 @@ export function tickPendingScores() {
         return;
     for (const [id, data] of pending) {
         try {
-            if (!data.player.isValid() || system.currentTick > data.until) {
+            if (!data.player.isValid || system.currentTick > data.until) {
                 pending.delete(id);
                 continue;
             }

@@ -1,7 +1,7 @@
 import { makeRiftBook } from './RiftBooks.js';
 import { EnchantmentTypes, ItemStack, ItemLockMode } from '@minecraft/server';
 import { placeLoot, rollExplorationLoot, rollRiftLoot } from '../core/RiftLoot.js';
-import { writeConfirmed } from '../core/Persistence.js';
+import { quarantine, writeConfirmed } from '../core/Persistence.js';
 const PENDING = 'warland_venue:rift_loot_pending';
 const receipt = (id) => 'warland_venue:rift_loot_paid_' + id;
 const sources = ['altar', 'provisions', 'materials'];
@@ -144,7 +144,7 @@ function complete(p, c, selection = c.selected ?? remaining(c)) {
     return result('delivered', c.source && c.source !== 'altar' ? 'Botín de exploración entregado en tu inventario.' : 'Botín del Cofre Astral entregado en tu inventario.');
 }
 function failed(e) {
-    console.warn('[Venue/Grieta] Cobro pendiente: ' + String(e));
+    quarantine('Grieta/cobro pendiente', e);
     return result('retry', 'El botín está reservado. Vuelve a intentar el cobro.');
 }
 export function recoverPendingRiftLoot(p) {

@@ -1,5 +1,5 @@
 import { showFirstSteps, showSoundSamples } from "./SportsHelp.js";
-import { system, world, type Player } from "@minecraft/server";
+import { system, world, CommandPermissionLevel, CustomCommandStatus, Player } from "@minecraft/server";
 import { teamOf } from "../core/Teams.js";
 import { registeredSoccerFields, soccerFieldAvailability } from "../soccer/FieldRegistry.js";
 import { ultimateByFieldEnabled, ultimateModeGeneration, setUltimateByField } from "../ultimate/UltimateMode.js";
@@ -42,7 +42,7 @@ async function chooseGlobalTeam(player: Player, scope: "world" | "practice"): Pr
 }
 
 async function showPractice(player: Player, sport: Sport): Promise<Return> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const soccer = sport === "soccer";
     const tasks: MenuAction<"player" | "keeper" | "controls">[] = soccer
       ? [["player", "Jugador de campo", "field_player"], ["keeper", "Portero", "keeper"]]
@@ -70,7 +70,7 @@ function fieldStatus(status: string | undefined): string {
 }
 
 async function showFieldReference(player: Player, search: () => Promise<Return>): Promise<Return> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const ref = fieldReference(player);
     if (!ref) {
       const choice = await choose(player, "Cancha guardada", "Aún no tienes una cancha guardada. Puedes guardarla desde su ficha.", [
@@ -110,7 +110,7 @@ async function showWorldOrientation(player: Player): Promise<Return> {
 
 async function showWorldPlayers(player: Player): Promise<Return> {
   let page = 0;
-  while (player.isValid() && !ultimateByFieldEnabled()) {
+  while (player.isValid && !ultimateByFieldEnabled()) {
     const members = world.getAllPlayers().filter(inUltimateMatch).map(p => `${teamLabel(teamOf(p))} · ${p.name}`).sort();
     const pages = Math.max(1, Math.ceil(members.length / 10));
     page = Math.min(page, pages - 1);
@@ -124,7 +124,7 @@ async function showWorldPlayers(player: Player): Promise<Return> {
 
 async function showWorldMatch(player: Player): Promise<Return> {
   const generation = ultimateModeGeneration();
-  while (player.isValid() && !ultimateByFieldEnabled() && generation === ultimateModeGeneration()) {
+  while (player.isValid && !ultimateByFieldEnabled() && generation === ultimateModeGeneration()) {
     const serial = ultimateMatchId(), active = serial !== 0, joined = inUltimateMatch(player);
     const status = ultimateStatus();
     const summary = `Rojo ${status.red} – ${status.blue} Azul`;
@@ -186,9 +186,11 @@ function navigation(page: number, pages: number): MenuAction<"previous" | "next"
 async function showSoccerFields(player: Player, orientation = false): Promise<Return> {
   let page = 0;
   const generation = ultimateModeGeneration();
-  while (player.isValid()) {
+  while (player.isValid) {
     if (orientation && (generation !== ultimateModeGeneration() || ultimateByFieldEnabled())) return "back";
-    const dim = player.dimension, fields = registeredSoccerFields(dim, player.location);
+    // Se ocultan canchas concretas de la dimensión warland:el_pasado (salvo en el modo de orientación para (9544,8200)).
+    const dim = player.dimension, fields = registeredSoccerFields(dim, player.location)
+      .filter(({ center }) => dim.id !== "warland:el_pasado" || center.x !== 9544 || center.z !== 8200 || orientation);
     const pages = Math.max(1, Math.ceil(fields.length / 5));
     page = Math.min(page, pages - 1);
     const visible = fields.slice(page * 5, page * 5 + 5);
@@ -217,7 +219,7 @@ async function showSoccerFields(player: Player, orientation = false): Promise<Re
 
 async function showSoccerPlayers(player: Player, field: FieldIdentity, serial: number): Promise<Return> {
   let page = 0;
-  while (player.isValid()) {
+  while (player.isValid) {
     const members = membersOf(field, serial).sort((a, b) => a.team.localeCompare(b.team) || a.name.localeCompare(b.name));
     const online = new Set(world.getAllPlayers().map(p => p.id));
     const pages = Math.max(1, Math.ceil(members.length / 10));
@@ -268,7 +270,7 @@ async function showFieldDetails(player: Player, dimensionId: string, center: Pic
   const field = { x: center.x, y: center.y, z: center.z, dimension: dimensionId };
   const ref = { dimension: dimensionId, center: { x: center.x, y: center.y, z: center.z } };
   const generation = ultimateModeGeneration();
-  while (player.isValid()) {
+  while (player.isValid) {
     if (orientation && (generation !== ultimateModeGeneration() || ultimateByFieldEnabled())) return "back";
     const mode = soccerTeamsEnabled(), store = soccerStore();
     const entry = dimensionId === player.dimension.id
@@ -363,7 +365,7 @@ async function showFieldDetails(player: Player, dimensionId: string, center: Pic
 }
 
 async function showSport(player: Player, sport: Sport): Promise<Return> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const ultimate = sport === "ultimate", worldMode = ultimate && !ultimateByFieldEnabled();
     const search = () => ultimate && !worldMode ? showUltimateFields(player) : showSoccerFields(player, worldMode);
     const mine = worldMode ? inUltimateMatch(player) : ultimate ? ultimateMember(player) : soccerTeamsEnabled() ? membership(player) : null;
@@ -395,7 +397,7 @@ async function showSport(player: Player, sport: Sport): Promise<Return> {
 }
 
 async function showDummyTools(player: Player): Promise<Return> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const enabled = dummyTestsEnabled();
     const choice = await choose(player, "Dummies", `Dummies de prueba ${enabled ? "activados" : "desactivados"}. Pueden simular jugadas sin unirse a partidos.`, [
       ["create", "Crear dummy", "dummy_add"], ["configure", "Configurar dummy cercano", "dummy_configure"],
@@ -442,7 +444,7 @@ async function showDummyTools(player: Player): Promise<Return> {
 }
 
 async function showDiagnostics(player: Player): Promise<Return> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const soccer = soccerDiagnosticEnabled(player), byField = ultimateByFieldEnabled(), ultimate = byField && ultimateDiagnosticEnabled(player);
     const actions: MenuAction<"soccer" | "ultimate">[] = [["soccer", `Fútbol: ${soccer ? "activado" : "desactivado"}`, soccer ? "diag_soccer_on" : "diag_soccer_off"]];
     if (byField) actions.push(["ultimate", `Ultimate: ${ultimate ? "activado" : "desactivado"}`, ultimate ? "diag_ultimate_on" : "diag_ultimate_off"]);
@@ -457,7 +459,7 @@ async function showDiagnostics(player: Player): Promise<Return> {
 }
 
 async function showUltimateMode(player: Player): Promise<Return> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const active = ultimateByFieldEnabled(), generation = ultimateModeGeneration(), worldSerial = active ? 0 : ultimateMatchId();
     const choice = await choose(player, "Modo de Ultimate", active ? "Modo actual: por cancha." : "Modo actual: mundial.", [
       ["change", active ? "Volver a Ultimate mundial" : "Activar Ultimate por cancha", active ? "mode_world" : "mode_field"], back
@@ -484,7 +486,7 @@ async function showUltimateMode(player: Player): Promise<Return> {
 }
 
 async function showTestTools(player: Player): Promise<void> {
-  while (player.isValid()) {
+  while (player.isValid) {
     const choice = await choose(player, "Herramientas de prueba", "", [
       ["dummy", "Dummies", "dummies"], ["diagnostics", "Diagnósticos", "diagnostics"], ["mode", "Modo de Ultimate", "modes"], ["samples", "Muestras de sonido", "sound_samples"], ["close", "Cerrar", "close"]
     ]);
@@ -504,13 +506,14 @@ async function withMenu(player: Player, open: () => Promise<void>): Promise<void
   try { await open(); }
   catch (error) {
     console.warn(`[Warland Sports] Menú: ${error}`);
-    try { if (player.isValid()) player.sendMessage("§eNo se pudo abrir el menú. Cierra el chat u otra pantalla y vuelve a intentarlo."); } catch {}
+    try { if (player.isValid) player.sendMessage("§eNo se pudo abrir el menú. Cierra el chat u otra pantalla y vuelve a intentarlo."); } catch {}
   } finally { openPlayers.delete(player.id); }
 }
 
-export async function openSportsMenu(player: Player): Promise<void> {
+export async function openSportsMenu(player: Player, sport?: Sport): Promise<void> {
   await withMenu(player, async () => {
-    while (player.isValid()) {
+    if (sport === "soccer" || sport === "ultimate") { await showSport(player, sport); return; }
+    while (player.isValid) {
       const choice = await choose(player, "Warland Sports", "", [
         ["soccer", "Fútbol", "soccer"], ["ultimate", "Ultimate Frisbee", "ultimate"], ["guide", "Primeros pasos", "first_steps"], ["close", "Cerrar", "close"]
       ]);
@@ -524,6 +527,7 @@ export async function openSportsMenu(player: Player): Promise<void> {
 }
 
 export async function openDevelopmentTools(player: Player): Promise<void> {
+  if (!(player.playerPermissionLevel >= 2)) return; // Solo operadores.
   await withMenu(player, () => showTestTools(player));
 }
 
@@ -535,4 +539,17 @@ world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
 system.afterEvents.scriptEventReceive.subscribe(event => {
   if (event.id === "warland:menu" && event.sourceEntity?.typeId === "minecraft:player")
     void openSportsMenu(event.sourceEntity as Player);
+});
+
+// Acceso a deportes sin depender del objeto ni de permisos de operador.
+system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
+  customCommandRegistry.registerCommand({
+    name: "warland:deportes", description: "Abrir Fútbol y Ultimate Frisbee",
+    permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false
+  }, origin => {
+    const player = origin.sourceEntity;
+    if (!(player instanceof Player)) return { status: CustomCommandStatus.Failure };
+    system.run(() => { if (player.isValid) void openSportsMenu(player); });
+    return { status: CustomCommandStatus.Success };
+  });
 });

@@ -1,4 +1,6 @@
 import { riftOwnsSneak } from '../core/RiftActivity.js';
+import { travelBlocked } from './MobilityPolicy.js';
+import { tickPlayers } from './TickPlayers.js';
 import { actionBar } from './ActionBar.js';
 import { EquipmentSlot, GameMode, Player, system, world } from '@minecraft/server';
 import { TOTEM as C, TOTEM_TEXT as T } from '../config/PrimordialTotem.js';
@@ -7,6 +9,7 @@ import { AbilityClock, remainingCooldown, reserveCooldown } from '../equipment/C
 import { inCombatCone } from '../equipment/CombatPolicy.js';
 import { equipmentCanAffect } from './Equipment.js';
 import { isCameraActive } from './Presentation.js';
+import { restoreBar } from './CooldownResync.js';
 const clock = new AbilityClock(), sneaking = new Map();
 const casts = new Map();
 const readyShown = new WeakSet();
@@ -30,13 +33,15 @@ function start(p, secondary = false) {
         return;
     const time = now(), remaining = remainingCooldown(p.getDynamicProperty(C.key), time);
     if (remaining) {
+        // Rechazo por recarga persistida: la barra refleja lo que falta, nunca la duración completa.
+        restoreBar(p, C.cooldown, C.key, time);
         actionBar(p, 'result', T.cooldown(Math.ceil(remaining / 1000)));
         return;
     }
     reserveCooldown(p, C.key, time, C.cooldownMs);
     readyShown.delete(p);
     casts.set(p.id, { player: p, dimension: p.dimension.id, offhand: secondary, slot: p.selectedSlotIndex, impact: system.currentTick + C.impactTicks });
-    optionalVisual(() => p.startItemCooldown(C.cooldown, C.cooldownMs / 50));
+    optionalVisual(() => p.startItemCooldown(C.cooldown, Math.min(1200, Math.ceil(C.cooldownMs / 50))));
     optionalVisual(() => p.playAnimation('animation.warland_venue.totem_arm_' + (secondary ? 'leftArm' : 'rightArm'), { controller: 'warland_venue:totem_arm', stopExpression: 'q.any_animation_finished', blendOutTime: .1 }));
     optionalVisual(() => actionBar(p, 'result', T.casting));
 }
@@ -90,7 +95,7 @@ function roar(p) {
         }, delay);
 }
 function canopy(p) {
-    if (p.isFlying || p.isGliding || p.isSwimming || p.isSneaking || p.getComponent('minecraft:riding'))
+    if (travelBlocked(p.dimension.id) || p.isFlying || p.isGliding || p.isSwimming || p.isSneaking || p.getComponent('minecraft:riding'))
         return;
     const input = p.inputInfo.getMovementVector();
     if (Math.hypot(input.x, input.y) < .05)
@@ -136,7 +141,7 @@ export function registerPrimordialTotem() {
                 console.warn('Totem cast', error);
             }
         const hudTick = tick % 20 === 0;
-        for (const p of world.getAllPlayers())
+        for (const p of tickPlayers())
             try {
                 if (!p.isValid)
                     continue;

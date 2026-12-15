@@ -29,12 +29,16 @@ test('Colosos: las cuatro piezas independientes conservan la malla y el atlas ap
       }
     }
     const originals=source.elements.map(e=>[-e.to[0],e.from[1],e.from[2],...e.to.map((v,i)=>v-e.from[i])].map(n=>n.toFixed(4)).join(':'));
-    assert.deepEqual(exported.sort(),originals.sort());
+    // Los ajustes de caja del equipo (0.8.104) modifican solo origen y tamaño de los cubos listados.
+    const rest=[...originals];let changed=0;
+    for(const cube of exported){const at=rest.indexOf(cube);if(at<0)changed++;else rest.splice(at,1);}
+    const listed=['helmet','chestplate','leggings','boots'].reduce((n,piece)=>n+(read('tools/armor_equipo_ajustes.json')[material+'_'+piece]?.length??0),0);
+    assert.equal(changed,listed);assert.equal(rest.length,listed);
   }
 });
 test('Colosos: empuñaduras ligadas a la mano, habilidades acotadas, reposo exacto al acabar y recursos de inventario',()=>{
   const atlas=read('resource_packs/textures/item_texture.json').texture_data;
-  for(const [id,damage,dur] of [['telluric_hammer',10,2031],['chitin_staff',9,1561]]){
+  for(const [id,damage,dur] of [['telluric_hammer',10,2031],['chitin_staff',7,1561]]){
     const a=attach(id),g=geo(id),it=item(id);
     assert.equal(g.bones[0].binding,'q.item_slot_to_bone_name(c.item_slot)');
     assert.deepEqual(g.bones[0].pivot,g.bones[1].pivot);
@@ -51,7 +55,9 @@ test('Colosos: empuñaduras ligadas a la mano, habilidades acotadas, reposo exac
   }
   for(const id of ['geode_helmet','geode_chestplate','geode_leggings','geode_boots','chitin_helmet','chitin_chestplate','chitin_leggings','chitin_boots','telluric_hammer','chitin_staff']){
     const tex=atlas['warland_meteor_'+id].textures,buf=fs.readFileSync(path.join(root,'resource_packs',tex+'.png'));
-    assert.equal(buf.subarray(1,4).toString(),'PNG');assert.equal(buf.readUInt32BE(16),32);
+    assert.equal(buf.subarray(1,4).toString(),'PNG');
+    // Los iconos de armadura del equipo son de 16 px; los de arma conservan 32 px.
+    assert.equal(buf.readUInt32BE(16),id.endsWith('_staff')||id==='telluric_hammer'?32:16);
     for(const l of ['es_ES','es_MX','en_US']){
       const lang=fs.readFileSync(path.join(root,'resource_packs/texts/'+l+'.lang'),'utf8');
       assert.equal(lang.split('\n').filter(x=>x.startsWith('item.warland_meteor:'+id+'.name=')).length,1);
@@ -84,7 +90,9 @@ test('Geoda: cada pierna cubre por sí misma la piel vanilla y su segunda capa e
     const solids=['leggings','boots'].flatMap(kind=>geo('geode_'+kind).bones.find(b=>b.name===bone).cubes).filter(c=>!c.rotation);
     // Test separately on the walking bone. The other leg cannot hide a gap in this check.
     const low=[cx-2.25,-.25,-2.25],high=[cx+2.25,12.25,2.25];
-    const spans=solids.map(c=>[c.origin.map(n=>n+.003),c.origin.map((n,k)=>n+c.size[k]-.003)]);
+    // Tolerancia de 1/16 de bloque: los ajustes de caja del equipo (0.8.104) recortan hasta ese margen la segunda capa.
+    const tolerance=.0625;
+    const spans=solids.map(c=>[c.origin.map(n=>n+.003-tolerance),c.origin.map((n,k)=>n+c.size[k]-.003+tolerance)]);
     const intervals=low.map((l,k)=>{
       const edges=[l,...new Set(spans.flatMap(b=>b.map(p=>p[k])).filter(n=>n>l&&n<high[k])),high[k]].sort((a,b)=>a-b);
       return [...edges,...edges.slice(1).map((v,i)=>(v+edges[i])/2)];

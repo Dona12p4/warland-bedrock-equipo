@@ -12,7 +12,7 @@ import { fieldDirection, fieldReference, saveFieldReference, sameField } from ".
 import { back, cancel, choose, confirm, coordinates, teamLabel, type MenuAction } from "./SportsForm.js";
 
 function canApply(player: Player, generation: number): boolean {
-  if (!player.isValid()) return false;
+  if (!player.isValid) return false;
   if (ultimateByFieldEnabled() && generation === ultimateModeGeneration()) return true;
   player.sendMessage("§eEl modo cambió. Abre el menú de Ultimate de nuevo.");
   return false;
@@ -148,7 +148,9 @@ export async function showUltimateFields(player: Player): Promise<"back" | "clos
   let page = 0;
   while (canApply(player, generation)) {
     const dim = player.dimension;
-    const fields = registeredSoccerFields(dim, player.location);
+    // Se oculta una cancha concreta de la dimensión warland:el_pasado.
+    const fields = registeredSoccerFields(dim, player.location)
+      .filter(({ center }) => dim.id !== "warland:el_pasado" || center.x !== 9288 || center.z !== 8200);
     const pages = Math.max(1, Math.ceil(fields.length / 5));
     page = Math.min(page, pages - 1);
     const visible = fields.slice(page * 5, page * 5 + 5);

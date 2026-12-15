@@ -5,7 +5,7 @@ const url=code=>'data:text/javascript,'+encodeURIComponent(code);
 const engine=url(`
 const signal=()=>({listeners:[],subscribe(f){this.listeners.push(f);},emit(e){for(const f of this.listeners)f(e);}});
 export const system={currentTick:100,runInterval(f){this.update=f;}};
-export const world={players:[],afterEvents:Object.fromEntries(['entitySpawn','itemReleaseUse','projectileHitBlock','projectileHitEntity','playerLeave','entityDie','entityLoad'].map(k=>[k,signal()])),getAllPlayers(){return this.players;},getDimension(){return dimension;}};
+export const world={players:[],afterEvents:Object.fromEntries(['entitySpawn','itemReleaseUse','projectileHitBlock','projectileHitEntity','playerLeave','playerSpawn','entityDie','entityLoad'].map(k=>[k,signal()])),getAllPlayers(){return this.players;},getDimension(){return dimension;}};
 export const dimension={id:'overworld',targets:[],particles:[],getEntities(){return this.targets;},spawnParticle(id,p){this.particles.push({id,p});}};
 export class ItemStack {
  typeId='warland_meteor:horizon_bow';amount=1;nameTag='bow';wear={damage:1,maxDurability:384,unbreakable:false};

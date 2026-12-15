@@ -1,7 +1,8 @@
 import {cameraLease,claimVenueCamera,extendMeteorCamera,followsCamera,hasVenueCamera,recoverVenueCamera,
   registerVenueCamera,releaseVenueCamera,requestOwnCameraReturn,showCameraExitHint,tickVenueCamera,
   usesReducedCameraMotion,type CameraLease} from './VenueCamera.js';
-import {world,system,Player,EasingType,type Entity} from "@minecraft/server";
+import {world,system,Player,EasingType,MolangVariableMap,type Entity} from "@minecraft/server";
+import {nextStreak,previewStreaks,SHOWER_TICKS,type Streak} from "../events/meteor/RadiantShower.js";
 import {IDS,PRESENTATION} from "../config/Constants.js";
 import {PRESENTATION_V3,PRESENTATION_V3_MSG} from "../config/PresentationV3.js";
 import {MSG,cameraRangeMessage} from "../config/Messages.js";
@@ -9,6 +10,7 @@ import {cameraPose,cameraPoseForEvent,cameraReason,visualPositionForEvent,physic
 import {formationCameraReleaseTick} from '../events/meteor/ImpactFormation.js';
 import {distanceXZ} from "../core/Rules.js";
 import {add,type EventRecord,type Vec} from "../core/Types.js";
+import {tickPlayers} from './TickPlayers.js';
 const SESSION="warland_venue:camera_session";
 const recentDamage=new Map<string,number>();
 type CameraPose=ReturnType<typeof cameraPose>;
@@ -96,7 +98,7 @@ export function finishSceneCamera(e:EventRecord):void{
     returning.set(p.id,{event:e,lease:follow.lease,startTick:system.currentTick,startedAt:Date.now(),damageAtStart:follow.damageAtStart??0});
   }catch{try{clearOwnedCamera(p);}catch{/* Desconectado: recuperar al reaparecer. */}}
 }
-export function tickCameras(players:ReadonlyArray<Player>=world.getAllPlayers()):void {
+export function tickCameras(players:ReadonlyArray<Player>=tickPlayers()):void {
   for(const p of players){
     try{
       const request=returning.get(p.id);
@@ -363,6 +365,54 @@ function tickScene(e:EventRecord,elapsed:number):void{
     scene.sound=true;soundV2(e,PRESENTATION_V3.fallSound,.8);
   }
 }
+function radiantShower(e:EventRecord,falling:number):void{
+  const track=nextStreak(e,falling,cameraTracks.get(e)?.offset);
+  if(!track)return;
+  const d=world.getDimension(e.dimension),at=visualPositionForEvent(e,sceneWarmupTicks(e)+falling);
+  // Cada trazo se emite cinco veces con desplazamientos distintos; el final recorre el 77 %.
+  for(const [x,z] of [[0,0],[-11,4],[10,-8],[6,13],[-5,-14]] as const){
+    const shifted=(p:Vec,f:number):Vec=>({x:p.x+x*f,y:p.y,z:p.z+z*f});
+    emitStreak(d,at,{start:shifted(track.start,1),end:shifted(track.end,.77)});
+  }
+}
+
+const previewUntil=new Map<string,number>();
+export function previewShower(player:Player,isAdmin:(p:Player)=>boolean):void{
+  const dim=player.dimension,eye=player.getHeadLocation(),now=system.currentTick;
+  if((previewUntil.get(dim.id)??0)>now)throw Error('Ya hay una lluvia de prueba en esta dimensión. Espera unos segundos.');
+  const shots=previewStreaks(eye,player.getRotation().y,dim.heightRange.max);
+  if(!shots.length)throw Error('Baja unos bloques para dejar espacio a la lluvia.');
+  const delay=20; // Tiempo para cerrar la Bitácora y mirar hacia arriba.
+  previewUntil.set(dim.id,now+delay+shots.at(-1)!.tick+SHOWER_TICKS);
+  // getWeather no figura en el API estable; sin él se limpia el clima igualmente.
+  const weather=(dim as unknown as {getWeather?:()=>unknown}).getWeather?.();
+  if(dim.id==='minecraft:overworld'&&(weather===undefined||String(weather).toLowerCase()!=='clear'))dim.runCommand('weather clear 120');
+  player.onScreenDisplay.setActionBar('§bMira hacia arriba');
+  for(let i=0;i<shots.length;i+=5){
+    system.runTimeout(()=>{
+      if(!player.isValid||player.dimension.id!==dim.id||!isAdmin(player)||!dim.isChunkLoaded(eye))return;
+      // Emisor acotado a una columna cargada y cercana, incluso con poca distancia de render.
+      for(const shot of shots.slice(i,i+5))emitStreak(dim,{x:eye.x,y:Math.min(eye.y+12,shot.start.y),z:eye.z},shot);
+    },delay+shots[i]!.tick);
+  }
+}
+
+function emitStreak(dim:Entity['dimension'],origin:Vec,{start,end}:Streak):void{
+  try{
+    start.y=Math.min(start.y,dim.heightRange.max-1);
+    if(start.y-end.y<1)return;
+    // El emisor nace en una columna ya cargada. El desplazamiento y la trayectoria
+    // se resuelven en el cliente, sin cargar más terreno.
+    const dx=end.x-start.x,dy=end.y-start.y,dz=end.z-start.z;
+    const length=Math.hypot(dx,dy,dz),vars=new MolangVariableMap();
+    vars.setVector3('variable.wl_origin',{x:start.x-origin.x,y:start.y-origin.y,z:start.z-origin.z});
+    vars.setVector3('variable.wl_dir',{x:dx/length,y:dy/length,z:dz/length});
+    vars.setFloat('variable.wl_speed',length*20/SHOWER_TICKS);
+    vars.setFloat('variable.wl_life',SHOWER_TICKS/20);
+    dim.spawnParticle('warland_meteor:radiante_cabeza',origin,vars);
+    dim.spawnParticle('warland_meteor:radiante_cola',origin,vars);
+  }catch(error){console.warn(`[Venue] Estela de fondo omitida: ${String(error)}`);}
+}
 export function tickVisual(e:EventRecord):void {
   if(e.visualComplete||(!e.presentationV2&&!e.impactV3))return;
   const entity=e.visualId?world.getEntity(e.visualId):undefined;
@@ -382,6 +432,7 @@ export function tickVisual(e:EventRecord):void {
   }else settledVisuals.delete(e);
   markProgress(e,elapsed);tickScene(e,elapsed);
   const falling=fallElapsed(e,elapsed),trailStep=Math.floor(falling/PRESENTATION.trailInterval);
+  radiantShower(e,falling);
   if(falling>=0&&elapsed<impactTick(e)&&trailSteps.get(e)!==trailStep){
     trailSteps.set(e,trailStep);
     const point=add(visualPositionForEvent(e,elapsed),PRESENTATION.trailOffset);

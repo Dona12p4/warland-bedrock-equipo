@@ -1,3 +1,4 @@
+import { tickPlayers } from "../bedrock/TickPlayers.js";
 import { ultimateByFieldEnabled } from "./UltimateMode.js";
 import { clearFieldPivot, establishFieldPivot, fieldTravelBlocked, tickFieldPivots } from "./UltimateFieldPivot.js";
 import { system, world, type Player } from "@minecraft/server";
@@ -78,8 +79,9 @@ export function ultimateTravelBlocked(player: Player): boolean {
 
 export function tickUltimateMovement(): void {
   if (ultimateByFieldEnabled()) return;
+  if (!ultimateMatchId()) { pivots.clear(); return; } // Sin partido no hay pivotes que conservar.
   const online = new Set<string>();
-  for (const player of world.getAllPlayers()) {
+  for (const player of tickPlayers()) {
     try {
       if (!inUltimateMatch(player)) { pivots.delete(player.id); continue; }
       online.add(player.id);

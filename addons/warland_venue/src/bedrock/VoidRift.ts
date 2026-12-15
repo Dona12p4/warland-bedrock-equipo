@@ -10,7 +10,8 @@ import {world,system,Player,BlockTypes,BlockVolume,StructureSaveMode,Direction,G
 import {ActionFormData} from '@minecraft/server-ui';
 import {requireVenueOperator} from './Permissions.js';
 import {showForm} from './Forms.js';
-import {writeConfirmed} from '../core/Persistence.js';
+import {MSG} from '../config/Messages.js';
+import {readGuarded,writeConfirmed} from '../core/Persistence.js';
 import {journalTime} from '../core/JournalPages.js';
 import {recordVenueEventStart} from './RecentVenueEvents.js';
 import {onRiftReturnPad,withinRepairRadius,VOID_RIFT_CONFIG as C,offset,contains,chamberBounds,surfaceBounds,landing,floorCenter,candidates,surveyRiftSurface,findRiftExit,type RiftColumn,type RiftSurfaceBand,type Point} from '../core/RiftLayout.js';
@@ -21,6 +22,7 @@ import {giveKineticTestBoots} from './KineticLeap.js';
 import {qualifies,registerRiftParticipation} from './RiftParticipation.js';
 import {openRiftChest,closeRiftChest,forgetRiftChest} from './RiftChest.js';
 import {recoverPendingRiftLoot} from './RiftLoot.js';
+import {eventNotice} from './EventNotice.js';
 type Session={id:string;s:Point;band?:RiftSurfaceBand;exit:Point;phase:'saving'|'building'|'open'|'reward'|'closing'|'discard';ends:number;wave:RiftWaveState;damage?:Record<string,number>};
 type ReturnTicket={id:string;exit:Point;s:Point};
 let active:Session|undefined,working=false,fault=false;
@@ -28,7 +30,7 @@ const dim=()=>world.getDimension('overworld');
 const inWorld=(id:string)=>id==='minecraft:overworld';
 const manager=()=>world.structureManager;
 const backup=(r:Session,part:string)=>'warland_venue:backup_'+r.id+'_'+part;
-const say=(message:string)=>world.sendMessage('[Grieta] '+message);
+const say=(message:string)=>eventNotice('[Grieta] '+message);
 const pause=()=>new Promise<void>(res=>system.run(res));
 function save(r:Session){writeConfirmed(world,C.journal,JSON.stringify(r));}
 export function riftJournalStatus(now=Date.now()){
@@ -39,6 +41,7 @@ export function riftJournalStatus(now=Date.now()){
   if(working)return 'Buscando una parcela.';
 }
 export const riftBusy=()=>working||!!active||fault;
+export const riftForStar=()=>fault?undefined:active;
 const inside=(p:Point)=>!!active&&contains(p,chamberBounds(active.s));
 function protectedBlock(b:Block){return inWorld(b.dimension.id)&&!!active&&(inside(b.location)||contains(b.location,surfaceBounds(active.s,active.band)));}
 export function riftBlocksCombat(target:Entity,source?:Entity){
@@ -211,8 +214,15 @@ function revealSeal(center:Point){
   lower.setType('minecraft:air');upper.setType('minecraft:air');
   present(()=>d.playSound('tile.piston.out',base,{volume:.9,pitch:.72}));
 }
-function ticket(p:Player):ReturnTicket|undefined{
-  const t=p.getDynamicProperty(C.returnKey);return typeof t==='string'?JSON.parse(t):undefined;
+function ticket(p:Player):{ok:true;value:ReturnTicket|undefined}|{ok:false}{
+  return readGuarded('Grieta/boleto',()=>{
+    const t=p.getDynamicProperty(C.returnKey);if(t===undefined)return undefined;
+    if(typeof t!=='string')throw Error('Boleto incompatible');
+    const v=JSON.parse(t) as ReturnTicket|null;if(v===null)return undefined;
+    const point=(q:unknown)=>!!q&&typeof q==='object'&&['x','y','z'].every(k=>Number.isFinite((q as Record<string,unknown>)[k]));
+    if(!v||typeof v!=='object'||!point(v.s)||!point(v.exit)||typeof v.id!=='string')throw Error('Boleto no válido');
+    return v;
+  });
 }
 function returnPlayer(p:Player,site:Pick<Session,'s'|'exit'>){
   present(()=>closeRiftChest(p));
@@ -510,7 +520,7 @@ export function registerVoidRift(isAvailable:()=>boolean,isExcluded:Excluded){
     e.cancel=true;system.run(()=>{if(active===r&&r.phase==='open'){startRiftWave(r.wave);save(r);}});
   });
   world.afterEvents.playerSpawn.subscribe(({player:p})=>system.run(()=>{
-    if(!p.isValid)return;present(()=>releaseEntrance(p));recoverLoot(p);const t=ticket(p);if(!t)return;
+    if(!p.isValid)return;present(()=>releaseEntrance(p));recoverLoot(p);const rt=ticket(p);if(!rt.ok){p.sendMessage(MSG.riftTicketUnreadable);return;}const t=rt.value;if(!t)return;
     // A death followed by vanilla respawn already put the player outside.
     if(inWorld(p.dimension.id)&&contains(p.location,chamberBounds(t.s),1)){
       if(active?.id!==t.id||!visitOpen(active)||Date.now()>=active.ends)returnPlayer(p,t);

@@ -6,6 +6,7 @@ import {AbilityClock,canPayLight,remainingCooldown,reserveCooldown} from '../equ
 import {AttackCooldown} from '../equipment/AttackCooldown.js';
 import {isCameraActive} from './Presentation.js';
 import {pulseCast,targetEffect,chargeEffect,drainEffect,sacrificeReaction} from './EquipmentEffects.js';
+import {tickPlayers} from './TickPlayers.js';
 
 const clock=new AbilityClock();
 const imbues=new Map<string,{piece:string;expires:number}>();
@@ -180,6 +181,8 @@ function onScytheHit(p:Player,principal:Entity,item:ItemStack):void {
     finally{secondaryAdmissions.delete(key);system.run(()=>secondary.delete(key));}
   }
 }
+// Consulta de solo lectura para complementos superiores: golpe secundario de la Guadaña en curso.
+export const isScytheSecondary=(player:Player,target:{id:string}):boolean=>secondary.has(player.id+':'+target.id);
 export function registerEquipmentComponents(registry:ItemComponentRegistry):void {
   registry.registerCustomComponent('warland_venue:scythe_use',{onUse:()=>{}});
 }
@@ -243,7 +246,7 @@ export function registerEquipment(protection:(attacker:Player,target:Entity)=>bo
     const time=now(),expired=new Map<string,string>();
     for(const [id,charge] of imbues)if(charge.expires<=time){expired.set(id,charge.piece);imbues.delete(id);}
     for(const [id,result] of feedbacks)if(result.until<=time)feedbacks.delete(id);
-    for(const p of world.getAllPlayers())try{
+    for(const p of tickPlayers())try{
       const item=held(p);if(!item||!weapon(item.typeId)||!ownsHud(p)){displays.delete(p.id);hudWrites.delete(p.id);feedbacks.delete(p.id);continue;}
       if(feedbacks.get(p.id)?.type!==item.typeId)feedbacks.delete(p.id);
       const piece=item.getDynamicProperty(C.instance);

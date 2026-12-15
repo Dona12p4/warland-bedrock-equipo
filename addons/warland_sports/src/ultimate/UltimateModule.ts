@@ -85,10 +85,10 @@ function giveDisc(player: Player, color: DiscColor = "blue"): boolean {
 function removeEmptySource(source: Entity): void {
   const id = source.id;
   try {
-    if (source.isValid()) source.remove();
+    if (source.isValid) source.remove();
     emptySources.delete(id);
   } catch {
-    if (source.isValid()) emptySources.set(id, source);
+    if (source.isValid) emptySources.set(id, source);
     else emptySources.delete(id);
   }
 }
@@ -260,12 +260,12 @@ world.afterEvents.itemCompleteUse?.subscribe(({ source, itemStack }) => {
 
 system.runInterval(() => {
   for (const [id, source] of emptySources) {
-    if (source.isValid()) removeEmptySource(source);
+    if (source.isValid) removeEmptySource(source);
     else emptySources.delete(id);
   }
   for (const [id, charge] of charges) {
     try {
-      if (!charge.player.isValid() || charge.generation !== ultimateModeGeneration()) { charges.delete(id); continue; }
+      if (!charge.player.isValid || charge.generation !== ultimateModeGeneration()) { charges.delete(id); continue; }
       if (ultimateTravelBlocked(charge.player)) {
         charges.delete(id);
         ActionBar.show(charge.player, "§cVuelve al pivote para lanzar");
@@ -297,7 +297,7 @@ system.runInterval(() => {
   for (const [id, flight] of flights) {
     const disc = flight.entity;
     try {
-      if (!disc.isValid()) { flights.delete(id); continue; }
+      if (!disc.isValid) { flights.delete(id); continue; }
       if (alreadyTransferred(disc)) { flights.delete(id); continue; }
       if (flight.generation !== ultimateModeGeneration()) {
         delete flight.official;
@@ -412,7 +412,7 @@ system.runInterval(() => {
           dropped.triggerEvent(`warland:set_${flight.color}`);
           disc.remove();
         } catch (error) {
-          if (disc.isValid()) { dropped.remove(); throw error; }
+          if (disc.isValid) { dropped.remove(); throw error; }
         }
         flights.delete(id);
         if (flight.generation !== ultimateModeGeneration() || ultimateByFieldEnabled()) {
@@ -440,7 +440,7 @@ system.runInterval(() => {
     } catch (error) {
       // A transient block/API failure must not leave a valid disc unmanaged.
       try {
-        if (!disc.isValid()) flights.delete(id);
+        if (!disc.isValid) flights.delete(id);
         else if (system.currentTick >= (flight.nextErrorLog ?? 0)) {
           flight.nextErrorLog = system.currentTick + 200;
           console.warn(`[Warland Ultimate] Disc ${id}: ${error}`);
@@ -453,7 +453,7 @@ system.runInterval(() => {
 }, 1);
 
 world.afterEvents.playerInteractWithEntity.subscribe(({ player, target }) => {
-  if (target.typeId !== "warland:frisbee_dropped" || !target.isValid()) return;
+  if (target.typeId !== "warland:frisbee_dropped" || !target.isValid) return;
   const variant = target.getComponent("minecraft:variant")?.value ?? 0;
   const colors: DiscColor[] = ["blue", "red", "white", "gold"];
   const id = target.id, byField = ultimateByFieldEnabled();

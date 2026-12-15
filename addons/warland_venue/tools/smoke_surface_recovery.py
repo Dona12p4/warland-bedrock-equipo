@@ -74,7 +74,7 @@ class RecoverySuite(OpenTerrainSuite):
         finally:
             s.native('tickingarea remove ' + area, r'Removed|removed')
         # Fuera de la región que mantiene el harness, sin Player conectado.
-        s.custom('warland_venue:parcela 8192 80 8192', 'Parcela de laboratorio fijada: 8192, 80, 8192', 10)
+        s.custom('warland:venue_parcela 8192 80 8192', 'Parcela de laboratorio fijada: 8192, 80, 8192', 10)
         start = s.send('warland_venue:iniciar')
         s.wait(': falling', start, 100)
         s.custom('warland_venue:cancelar', 'Terreno previo recuperado', 20)
@@ -84,7 +84,7 @@ class RecoverySuite(OpenTerrainSuite):
         self.current['assertions'] = ['Sonda y entidad en escena fija a más de8.000 bloques de la fixture sin clientes',
                                      'Carga por addon; cancelación anterior a escrituras y sin visual restante']
         self.current['limit'] = 'No prueba elección aleatoria ni recepción/render de un cliente remoto'
-        s.custom('warland_venue:parcela 0 220 0', 'Parcela de laboratorio fijada: 0, 220, 0', 10)
+        s.custom('warland:venue_parcela 0 220 0', 'Parcela de laboratorio fijada: 0, 220, 0', 10)
 
 
 def main():

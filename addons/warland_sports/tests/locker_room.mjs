@@ -20,7 +20,7 @@ const perm = (id, states = {}) => ({
   type: { id }, states, getAllStates: () => states,
   matches(otherId, otherStates) { return id === otherId && JSON.stringify(states) === JSON.stringify(otherStates); }
 });
-const world = { beforeEvents:{playerInteractWithBlock:{subscribe(f){interact=f;}},worldInitialize:{subscribe(f){f({blockComponentRegistry:{registerCustomComponent(id,c){component=c;}}});}}},
+const world = { beforeEvents:{playerInteractWithBlock:{subscribe(f){interact=f;}},},
   getDynamicProperty(k) { return properties.get(k); },
   setDynamicProperty(k, v) { onSetRecord?.(k, v); properties.set(k, v); }
 };
@@ -48,7 +48,7 @@ const dimension = {
 };
 function reset() { properties.clear(); blocks.clear(); writes = 0; onSetRecord = onSetBlock = undefined; occupied = compact = neighbor = failSign = false; }
 function block(x,y,z) { return dimension.getBlock({x,y,z}); }
-const server = { world, SignSide: { Back: "back" }, BlockPermutation: { resolve: perm }, system: { currentTick: 0, run(fn){tasks.push(fn);}, afterEvents: { scriptEventReceive: { subscribe(fn) { handlers.push(fn); } } } } };
+const server = { world, SignSide: { Back: "back" }, BlockPermutation: { resolve: perm }, system: { currentTick: 0, run(fn){tasks.push(fn);}, beforeEvents: { startup: { subscribe(f) { f({ blockComponentRegistry: { registerCustomComponent(id, c) { component = c; } } }); } } }, afterEvents: { scriptEventReceive: { subscribe(fn) { handlers.push(fn); } } } } };
 const registry = { knownCenters() { return neighbor ? [center, { x: 0, y: 0, z: 44 }] : [center]; }, soccerFieldAvailability() { return "available"; } };
 const context = vm.createContext({ console });
 function shim(obj) { return new vm.SyntheticModule(Object.keys(obj), function () { for (const [k,v] of Object.entries(obj)) this.setExport(k,v); }, { context }); }

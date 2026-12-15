@@ -25,7 +25,7 @@ export function kickableBall(player, range) {
     const length = Math.hypot(view.x, view.z) || 1;
     for (const state of balls.values()) {
         const ball = state.entity;
-        if (!ball.isValid() || ball.dimension.id !== player.dimension.id)
+        if (!ball.isValid || ball.dimension.id !== player.dimension.id)
             continue;
         const p = ball.location;
         const d = (p.x - q.x) ** 2 + (p.y - q.y) ** 2 + (p.z - q.z) ** 2;

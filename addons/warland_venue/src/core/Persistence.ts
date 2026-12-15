@@ -12,15 +12,28 @@ export const checksum=(text: string): string=>{
 };
 // Dos bancos: el puntero se confirma después de todas las partes. Nunca se adopta
 // un banco anterior al ver corrupción: podría reponer loot o ignorar cambios del mundo.
+// Estado ilegible: se conserva intacto, se avisa una sola vez por etiqueta y la función afectada se pausa.
+const quarantined=new Set<string>();
+export function quarantine(label: string, error: unknown): void {
+  if(quarantined.has(label))return; quarantined.add(label);
+  console.warn(`[Venue/${label}] Estado no legible; se conserva sin cambios: ${String(error)}`);
+}
+export function readGuarded<T>(label: string, read: ()=>T): {ok:true;value:T}|{ok:false} {
+  try{return {ok:true,value:read()};}catch(error){quarantine(label,error);return {ok:false};}
+}
 export class Journal<T> {
   constructor(private store: PropertyStore, private validate: (data: unknown)=>void, private prefix="warland_venue:journal",
     private applyPatch?: (data:T,patch:unknown)=>void) {}
+  private pointer(raw: unknown): {bank: number; count: number; hash: string; patch?:{bank:number;count:number;hash:string}} {
+    if(typeof raw!=="string")throw Error("Puntero incompatible");
+    const meta=JSON.parse(raw) as {bank: number; count: number; hash: string; patch?:{bank:number;count:number;hash:string}};
+    if(!meta||![0,1].includes(meta.bank)||!Number.isInteger(meta.count)||meta.count<1||meta.count>128||typeof meta.hash!=="string")throw Error("Puntero corrupto");
+    return meta;
+  }
   read(): T|undefined {
     const raw=this.store.getDynamicProperty(this.prefix);
     if(raw===undefined)return undefined;
-    if(typeof raw!=="string")throw Error("Puntero incompatible");
-    const meta=JSON.parse(raw) as {bank: number; count: number; hash: string; patch?:{bank:number;count:number;hash:string}};
-    if(![0,1].includes(meta.bank)||!Number.isInteger(meta.count)||meta.count<1||meta.count>128||typeof meta.hash!=="string")throw Error("Puntero corrupto");
+    const meta=this.pointer(raw);
     let text="";
     for(let i=0;i<meta.count;i++){
       const part=this.store.getDynamicProperty(`${this.prefix}:${meta.bank}:${i}`);
@@ -45,7 +58,7 @@ export class Journal<T> {
   write(value: T): void {
     this.validate(value);
     const old=this.store.getDynamicProperty(this.prefix);
-    const bank=old===undefined?0:1-(JSON.parse(String(old)) as {bank:number}).bank;
+    const bank=old===undefined?0:1-this.pointer(old).bank;
     if(bank!==0&&bank!==1)throw Error("Puntero corrupto");
     const text=JSON.stringify(value);const count=Math.ceil(text.length/8000);
     if(count>128)throw Error("Registro demasiado grande");
@@ -60,8 +73,7 @@ export class Journal<T> {
     if(!this.applyPatch)throw Error("Registro incremental sin lector compatible");
     const raw=this.store.getDynamicProperty(this.prefix);
     if(typeof raw!=='string')throw Error("Falta base incremental");
-    const meta=JSON.parse(raw) as {bank:number;count:number;hash:string;patch?:{bank:number;count:number;hash:string}};
-    if(![0,1].includes(meta.bank)||!Number.isInteger(meta.count)||meta.count<1||meta.count>128||typeof meta.hash!=='string')throw Error("Puntero corrupto");
+    const meta=this.pointer(raw);
     const bank=meta.patch===undefined?0:1-meta.patch.bank;
     if(bank!==0&&bank!==1)throw Error("Puntero incremental corrupto");
     const text=JSON.stringify(value),count=Math.ceil(text.length/8000);

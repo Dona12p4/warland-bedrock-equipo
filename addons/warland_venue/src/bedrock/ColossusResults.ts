@@ -27,7 +27,7 @@ function credit(p:Player,result:Result){
   if(fresh&&firstRare)p.sendMessage('[Bestiario] Geoda excepcional · Consulta tu lámina de maestría.');
   if(hasCompletedBestiary(p)&&!p.getDynamicProperty('warland_venue:trail_notified')){
     p.setDynamicProperty('warland_venue:trail_notified',true);
-    p.sendMessage('[Venue] Estela de armadura desbloqueada · /warland_venue:vista');
+    p.sendMessage('[Venue] Estela de armadura desbloqueada · /warland:venue_vista');
   }
   p.setDynamicProperty(finalist);
 }

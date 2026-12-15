@@ -12,15 +12,15 @@ import {cameraInputAllowed,claimVenueCamera,followsCamera,hasVenueCamera,release
 import {venuePreferences} from './VenuePreferences.js';
 
 const duration=80,lookRange=32,combatWindow=50,step=2;
-const retryTicks=16,entryGap=160;
+const retryTicks=16,holdGrace=40;
 export const maxColossusFarewellMs=(duration+retryTicks)*50;
 const focus:Record<ColossusKind,number>={geode_colossus:2.3,astral_centipede:1.1,coastal_crab:1.1,golden_owl:3.1,gorilla:1.85};
 type Track={shot:Framing;started:number;updated:number;axis:ShotAxis;air:boolean;failed?:boolean};
 type Viewer={player:Player;lease:CameraLease;track:Track;override?:string;sound?:mc.SoundInstance;particles:boolean};
-type Scene={held?:boolean;entry:boolean;token:string;actor:string;mob:Entity;dimension:string;viewers:Map<string,Viewer>};
+type Scene={held?:boolean;hold:boolean;start:number;entry:boolean;token:string;actor:string;mob:Entity;dimension:string;viewers:Map<string,Viewer>};
 let scene:Scene|undefined,attempted:string|undefined;
 let farewell:{token:string;until:number;next:number;shown:Set<string>;waiting:boolean;held:Map<string,{p:Player;mob:Entity;prop:string}>}|undefined;
-let encounter:{token:string;actor:string;dimension:string;center:Vector3;scan:number;seen:Set<string>}|undefined;
+let encounter:{token:string;actor:string;dimension:string;center:Vector3;scan:number;seen:Set<string>;spent?:boolean}|undefined;
 let suspendScore:((p:Player)=>void)|undefined;
 const fightingUntil=new Map<string,number>();
 const range=(a:Vector3,b:Vector3)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -148,7 +148,7 @@ function invite(t:Journey,mob:Entity,entry:boolean){
     track??=openTrack(t,mob,entry,now);
     if(!track)return;
     const prefs=venuePreferences(player);
-    const current=scene??={entry,token:t.token,actor:mob.id,mob,dimension:d.id,viewers:new Map()};
+    const current=scene??={hold:entry&&!active.spent,start:now,entry,token:t.token,actor:mob.id,mob,dimension:d.id,viewers:new Map()};
     const lease=claimVenueCamera(player,entry?'colossusEntry':'colossusExit',t.token,Date.now()+duration*50);
     if(!lease)continue;
     const viewer:Viewer={player,lease,track,particles:prefs.particles};
@@ -158,7 +158,7 @@ function invite(t:Journey,mob:Entity,entry:boolean){
       // releases only this camera and must never rewind the shared flight.
       if(entry||t.kind!=='golden_owl')startGesture(mob,viewer,t.kind,entry);
       player.camera.setCamera('minecraft:free',track.shot);
-      if(entry){active.seen.add(player.id);rememberDiscovery(player,t.token);}
+      if(entry){active.seen.add(player.id);rememberDiscovery(player,t.token);if(current.hold)active.spent=true;}
       else farewell?.shown.add(player.id);
       suspendScore?.(player);
       // The property override is delivered on the next tick. Hold the
@@ -190,9 +190,8 @@ export function discoverColossus(t:Journey,mob:Entity,danger:boolean):void {
   if(!encounter||mc.system.currentTick<encounter.scan)return;
   encounter.scan=mc.system.currentTick+8;
   try{
+    // Late arrivals get their own camera-only presentation; only the first cohort's scene can hold the actor.
     invite(t,mob,true);
-    // Admit only one simultaneous cohort. Late arrivals cannot chain pauses.
-    if(discoveringColossus(t.token))encounter.scan=mc.system.currentTick+duration+entryGap;
   }catch{/* Retry only on the next local sample. */}
 }
 
@@ -227,6 +226,8 @@ export function holdDiscovery(t:Journey,mob:Entity):boolean{
       removeViewer(current,id,v);
   }
   if(!current.viewers.size){closeScene();return false;}
+  // One hold per encounter, capped at the first viewer's start + duration + grace. Late viewers keep their own camera.
+  if(!current.hold||now>=current.start+duration+holdGrace)return false;
   mob.clearVelocity();
   if(!current.held){
     mob.setRotation({x:0,y:Math.atan2(-t.dx,t.dz)*180/Math.PI});
@@ -300,6 +301,11 @@ export function isColossusExitPlaying(token:string):boolean {
 }
 export function discoveringColossus(token:string):boolean {
   return scene?.token===token&&scene.entry&&scene.viewers.size>0;
+}
+
+// True only while the first cohort's scene can still hold the actor (camera-only scenes and the grace cap excluded).
+export function holdingDiscovery(token:string):boolean {
+  return scene?.token===token&&scene.entry&&scene.hold&&scene.viewers.size>0&&mc.system.currentTick<scene.start+duration+holdGrace;
 }
 
 export function holdColossusExit(t:Journey,mob:Entity):boolean {

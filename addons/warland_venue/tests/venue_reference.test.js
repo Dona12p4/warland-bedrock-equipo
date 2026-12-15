@@ -66,3 +66,14 @@ test('La guía cubre habilidades de ambas manos y todos los encantamientos compa
   assert.ok(mobility.entries.some(e=>e.title.includes('Céfiros')&&/Saltar/.test(e.body)));
   assert.deepEqual(enchantments.entries.map(e=>e.title.replace(' I–II','')).sort(),Object.values(RIFT_ENCHANTMENTS).sort());
 });
+
+test('Historial corrupto: se registra una sola vez, no se sobrescribe y la lectura sigue indicando indisponible',()=>{
+  const warn=console.warn,logs=[];console.warn=m=>logs.push(m);
+  try{
+    const corrupt='{"schema":9';world.properties.set(key,corrupt);const writes=world.writes;
+    for(let i=0;i<3;i++){recordVenueEventStart('meteor','meteor_9');recentVenueEventsText();}
+    assert.equal(world.properties.get(key),corrupt);assert.equal(world.writes,writes);
+    // La etiqueta ya se registró en el test anterior (estado de esquema 2): 6 fallos más no vuelven a avisar.
+    assert.equal(logs.length,0);
+  }finally{console.warn=warn;}
+});

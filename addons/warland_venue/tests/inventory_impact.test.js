@@ -5,8 +5,8 @@ const data=code=>'data:text/javascript,'+encodeURIComponent(code);
 const engine=data(`
 export const ItemLockMode={none:'none',slot:'slot',inventory:'inventory'};
 export const EquipmentSlot={Head:'Head',Chest:'Chest',Legs:'Legs',Feet:'Feet',Offhand:'Offhand',Mainhand:'Mainhand'};
-export const properties=new Map();
-export const world={players:[],getAllPlayers(){return this.players;},getDynamicProperty(k){return properties.get(k);},setDynamicProperty(k,v){properties.set(k,v);}};
+export const properties=new Map();export const system={currentTick:1};
+export const world={players:[],afterEvents:{playerSpawn:{subscribe(f){(world.spawnHooks??=[]).push(f);}},playerLeave:{subscribe(f){(world.leaveHooks??=[]).push(f);}}},getAllPlayers(){return this.players;},getDynamicProperty(k){return properties.get(k);},setDynamicProperty(k,v){properties.set(k,v);}};
 export class Slot {
  constructor(item){this.item=item;this.fail=undefined;}
  hasItem(){return !!this.item;}
@@ -28,9 +28,11 @@ registerHooks({resolve(specifier,context,next){
   if(specifier==='@minecraft/server')return {url:engine,shortCircuit:true};
   return next(specifier,context);
 }});
-const {Player,Slot,item,world,properties}=await import('@minecraft/server');
+const {Player,Slot,item,world,properties,system}=await import('@minecraft/server');
 const {withImpactInventory,tickImpactInventory}=await import('../src/bedrock/InventoryImpact.js');
 const {Journal}=await import('../src/core/Persistence.js');
+// Cada llamada simula un tick nuevo: la lista de jugadores y el reposo se renuevan.
+const tick=()=>{system.currentTick+=101;tickImpactInventory();};
 const newPlayer=id=>{const p=new Player(id);world.players=[p];return p;};
 const ledger=p=>new Journal(world,()=>{},`warland_venue:impact_inventory:${p.id}`).read();
 const occupied=p=>[...p.inv,...Object.values(p.gear)].filter(s=>s.hasItem());
@@ -48,9 +50,9 @@ test('Impacto: protege inventario, cuatro armaduras y offhand; restaura flags y 
 test('Impacto: muerte conserva registro; módulo recargado restaura al respawn sin repetir daño',async()=>{
   const p=newPlayer('respawn');p.inv[0]=new Slot(item());const before=snapshots(p);let calls=0;
   assert.equal(withImpactInventory(p,()=>{calls++;p.hp=0;return true;}).applied,true);
-  tickImpactInventory();assert.equal(ledger(p).stage,'armed');assert.equal(p.inv[0].lockMode,'slot');
+  tick();assert.equal(ledger(p).stage,'armed');assert.equal(p.inv[0].lockMode,'slot');
   const reloaded=await import('../src/bedrock/InventoryImpact.js?inventory-reload');
-  p.hp=20;reloaded.tickImpactInventory();assert.deepEqual(snapshots(p),before);assert.equal(calls,1);assert.equal(ledger(p).stage,'idle');
+  p.hp=20;system.currentTick+=101;reloaded.tickImpactInventory();assert.deepEqual(snapshots(p),before);assert.equal(calls,1);assert.equal(ledger(p).stage,'idle');
 });
 
 test('Impacto: cursor, maldición y lore lleno omiten solo efecto, sin alterar objetos',()=>{
@@ -77,7 +79,7 @@ test('Impacto: marcador sigue al objeto, nunca revierte una pila ajena por su an
   const p=newPlayer('moved');p.inv[0]=new Slot(item());
   withImpactInventory(p,()=>{p.hp=0;return true;});
   const original=p.inv[0];p.inv[0]=new Slot(item('minecraft:gold_ingot',{keep:true,lock:'inventory'}));p.inv[8]=original;
-  const foreign=structuredClone(p.inv[0].item);p.hp=20;tickImpactInventory();
+  const foreign=structuredClone(p.inv[0].item);p.hp=20;tick();
   assert.deepEqual(p.inv[0].item,foreign);assert.equal(p.inv[8].keepOnDeath,false);assert.equal(p.inv[8].lockMode,'none');
   assert.equal(p.inv[8].getRawLore().length,0);assert.equal(ledger(p).stage,'idle');
 });
@@ -87,14 +89,14 @@ test('Impacto: un tótem consumido nunca se repone; un objeto ausente deja recup
   assert.equal(withImpactInventory(p,()=>{p.gear.Offhand.item=undefined;p.hp=1;return true;}).applied,true);
   assert.equal(p.gear.Offhand.hasItem(),false);assert.equal(ledger(p).stage,'idle');
   const missing=newPlayer('missing');missing.inv[0]=new Slot(item());withImpactInventory(missing,()=>{missing.hp=0;return true;});
-  missing.inv[0].item=undefined;missing.hp=20;tickImpactInventory();
+  missing.inv[0].item=undefined;missing.hp=20;tick();
   assert.equal(ledger(missing).stage,'armed');assert.ok(missing.messages.some(m=>m.includes('Falta un objeto')));
   assert.equal(withImpactInventory(missing,()=>{throw Error('no debe golpear');}).applied,false);
 });
 
 test('Impacto: duplicación de token conserva registro y no cambia flags de ninguna copia',()=>{
   const p=newPlayer('duplicate');p.inv[0]=new Slot(item());withImpactInventory(p,()=>{p.hp=0;return true;});
-  p.inv[1]=new Slot(structuredClone(p.inv[0].item));p.hp=20;tickImpactInventory();
+  p.inv[1]=new Slot(structuredClone(p.inv[0].item));p.hp=20;tick();
   assert.equal(ledger(p).stage,'armed');assert.equal(p.inv[0].keepOnDeath,true);assert.equal(p.inv[1].keepOnDeath,true);
   assert.ok(p.messages.some(m=>m.includes('duplicado')));
 });
@@ -102,8 +104,8 @@ test('Impacto: duplicación de token conserva registro y no cambia flags de ning
 test('Impacto: corte al retirar marcador conserva fase durable y permite terminar después sin copias',()=>{
   const p=newPlayer('strip-retry');p.inv[0]=new Slot(item());const before=snapshots(p);
   withImpactInventory(p,()=>{p.hp=0;return true;});p.hp=20;p.inv[0].fail={op:'lore',when:'before'};
-  tickImpactInventory();assert.equal(ledger(p).entries[0].releaseReady,true);assert.equal(p.inv[0].keepOnDeath,false);
-  tickImpactInventory();assert.equal(ledger(p).stage,'idle');assert.deepEqual(snapshots(p),before);
+  tick();assert.equal(ledger(p).entries[0].releaseReady,true);assert.equal(p.inv[0].keepOnDeath,false);
+  tick();assert.equal(ledger(p).stage,'idle');assert.deepEqual(snapshots(p),before);
 });
 
 test('Impacto: registro corrupto impide daño y no se sustituye por uno vacío',()=>{
@@ -127,8 +129,29 @@ test('Impacto: corte tras quitar token y antes de confirmar fin nunca revierte u
     if(k===key){const meta=JSON.parse(v);const next=JSON.parse(properties.get(key+':'+meta.bank+':0'));if(next.stage==='idle')throw Error('corte antes de confirmar fin');}
     write.call(world,k,v);
   };
-  try{tickImpactInventory();}finally{world.setDynamicProperty=write;}
+  try{tick();}finally{world.setDynamicProperty=write;}
   assert.equal(ledger(p).entries[0].releaseReady,true);assert.equal(p.inv[0].getRawLore().length,0);
   p.inv[0]=new Slot(item('minecraft:gold_ingot',{keep:true,lock:'inventory'}));const foreign=structuredClone(p.inv[0].item);
-  tickImpactInventory();assert.equal(ledger(p).stage,'idle');assert.deepEqual(p.inv[0].item,foreign);
+  tick();assert.equal(ledger(p).stage,'idle');assert.deepEqual(p.inv[0].item,foreign);
+});
+
+test('Impacto: un registro en reposo duerme 100 ticks; reconexión, salida y transacción lo despiertan; uno armado no duerme',()=>{
+  const p=newPlayer('idle-sleep');p.inv[0]=new Slot(item());
+  let reads=0;const read=world.getDynamicProperty;
+  world.getDynamicProperty=function(k){if(String(k).includes('idle-sleep'))reads++;return read.call(this,k);};
+  try{
+    system.currentTick+=1000;tickImpactInventory();const first=reads;assert.ok(first>0);
+    system.currentTick+=1;tickImpactInventory();system.currentTick+=98;tickImpactInventory();assert.equal(reads,first);
+    system.currentTick+=1;tickImpactInventory();assert.ok(reads>first);
+    const second=reads;system.currentTick+=1;tickImpactInventory();assert.equal(reads,second);
+    for(const f of world.spawnHooks)f({player:p});system.currentTick+=1;tickImpactInventory();assert.ok(reads>second);
+    const third=reads;system.currentTick+=1;tickImpactInventory();assert.equal(reads,third);
+    for(const f of world.leaveHooks)f({playerId:p.id});system.currentTick+=1;tickImpactInventory();assert.ok(reads>third);
+    const fourth=reads;system.currentTick+=1;tickImpactInventory();assert.equal(reads,fourth);
+    // Una transacción que deja el registro armado nunca duerme: se reintenta en el siguiente tick.
+    assert.equal(withImpactInventory(p,()=>{p.hp=0;return true;}).applied,true);
+    system.currentTick+=1;tickImpactInventory();assert.equal(ledger(p).stage,'armed');
+    p.hp=0;const armed=reads;system.currentTick+=1;tickImpactInventory();system.currentTick+=1;tickImpactInventory();assert.ok(reads>armed+1);
+    p.hp=20;system.currentTick+=1;tickImpactInventory();assert.equal(ledger(p).stage,'idle');
+  }finally{world.getDynamicProperty=read;}
 });

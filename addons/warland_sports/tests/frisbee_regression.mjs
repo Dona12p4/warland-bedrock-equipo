@@ -46,7 +46,7 @@ const makeItem = amount => ({ amount, clone() { return makeItem(this.amount); } 
 let reservedItem = makeItem(2), cleanupCalled = false, removed = false;
 const reservationInventory = { setItem(_slot, item) { reservedItem = item; } };
 const reservationPlayer = { location: {}, dimension: { spawnItem() { throw Error("unexpected drop"); } } };
-const unfinishedEntity = { isValid: () => true, remove() { removed = true; } };
+const unfinishedEntity = { isValid: true, remove() { removed = true; } };
 assert.throws(() => launchReservedItem(reservationPlayer, reservationInventory, 0, reservedItem, remember => {
   remember(unfinishedEntity);
   throw Error("entity setup failed");
@@ -83,7 +83,7 @@ const dimension = {
     if (type === "warland:frisbee_dropped") { droppedCount++; lastDropPosition = position; return { triggerEvent() {} }; }
     if (spawnFailures > 0) { spawnFailures--; throw Error("temporary spawn failure"); }
     launches++;
-    lastProjectile = { getDynamicProperty() {}, id: `disc-${launches}`, location: { x: position.x, y: launchHeight, z: 0 }, velocity: { x: 0, y: 0, z: 0 }, dimension, triggerEvent() {}, teleport(position) { this.location = { ...position }; }, clearVelocity() { this.velocity = { x: 0, y: 0, z: 0 }; }, applyImpulse(v) { this.velocity = v; if (!this.launched) { launchImpulses.push(v); this.launched = true; } }, isValid() { return !this.removed; }, remove() { this.removed = true; }, getVelocity() { return this.velocity; } };
+    lastProjectile = { getDynamicProperty() {}, id: `disc-${launches}`, location: { x: position.x, y: launchHeight, z: 0 }, velocity: { x: 0, y: 0, z: 0 }, dimension, triggerEvent() {}, teleport(position) { this.location = { ...position }; }, clearVelocity() { this.velocity = { x: 0, y: 0, z: 0 }; }, applyImpulse(v) { this.velocity = v; if (!this.launched) { launchImpulses.push(v); this.launched = true; } }, get isValid() { return !this.removed; }, remove() { this.removed = true; }, getVelocity() { return this.velocity; } };
     projectiles.push(lastProjectile);
     return lastProjectile;
   },
@@ -104,7 +104,7 @@ const player = {
   },
   getRotation() { return { y: 0 }; }, getViewDirection() { return { x: 1, y: 0, z: 0 }; },
   getHeadLocation() { return { x: spawnX - 0.8, y: launchHeight, z: 0 }; },
-  isValid() { return true; }, playSound() {}, startItemCooldown() { cooldowns++; }
+  get isValid() { return true; }, playSound() {}, startItemCooldown() { cooldowns++; }
 };
 const system = { currentTick: 0, runInterval(callback) { tick = callback; }, runTimeout() {} };
 const world = { getAllPlayers: () => [player], afterEvents: { itemStartUse: event("start"), itemReleaseUse: event("release"), itemStopUse: event("stop"), itemCompleteUse: event("complete"), playerInteractWithEntity: event("interact") }, beforeEvents: { itemUse: event("use") } };
@@ -364,7 +364,7 @@ let catchMessage = "";
 const catcher = {
   id: "receiver", name: "Receptor", dimension: field, location: { x: 11.5, y: 1, z: 0.5 }, isOnGround: true,
   onScreenDisplay: { setActionBar(message) { catchMessage = message; } },
-  isValid() { return true; }, hasTag(tag) { return tag === "warland_red"; },
+  get isValid() { return true; }, hasTag(tag) { return tag === "warland_red"; },
   getComponent(name) {
     assert.equal(name, "minecraft:inventory");
     return { container: { size: 1, getItem() { return { typeId: "warland:frisbee" }; } } };

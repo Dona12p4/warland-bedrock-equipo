@@ -1,5 +1,5 @@
 import { COLOSSUS_TOKEN as OWNER } from '../core/ColossusBeacon.js';
-import { registerColossusBeacon } from './ColossusBeacon.js';
+import { registerEventGuide } from './EventGuide.js';
 import { eligibleSpecies } from '../core/EventSchedule.js';
 import { findRemoteColossus, remoteDistance } from '../core/RemoteColossus.js';
 import { recordPerfectDodge } from './BestiaryProgress.js';
@@ -14,7 +14,7 @@ import { ColossusAudit } from '../core/ColossusAudit.js';
 import { monitorEncounter } from './ColossusAudit.js';
 import { ColossusPursuit, footworkTicks } from '../core/ColossusPursuit.js';
 import { duelProperty } from '../core/DuelPhase.js';
-import { holdDiscovery, watchingColossus, isColossusExitPlaying, maxColossusFarewellMs, discoverColossus, discoveringColossus, trackColossusExitCombat, registerColossusExits, beginColossusExit, holdColossusExit, stopColossusExit, tickColossusExit } from './ColossusExit.js';
+import { holdDiscovery, watchingColossus, isColossusExitPlaying, maxColossusFarewellMs, discoverColossus, discoveringColossus, holdingDiscovery, trackColossusExitCombat, registerColossusExits, beginColossusExit, holdColossusExit, stopColossusExit, tickColossusExit } from './ColossusExit.js';
 import { trialSignals } from './TrialSignals.js';
 import { ColossusScore } from './ColossusScore.js';
 import { journalTime } from '../core/JournalPages.js';
@@ -58,8 +58,10 @@ import { COLOSSI as C } from '../config/Colossi.js';
 import { canAffectTarget } from '../equipment/CombatPolicy.js';
 import { smithBlocksCombat, smithBusy, isSmithPreview } from './SmithPreview.js';
 import { canDescribeArmor, isForgeProtected } from './Forge.js';
+import { tickPlayers } from './TickPlayers.js';
 import { eventSearchBusy } from './EventSchedule.js';
 import { requireVenueOperator } from './Permissions.js';
+import { eventNotice } from './EventNotice.js';
 const score = new ColossusScore(venuePreferences, watchingColossus);
 const dim = () => world.getDimension('overworld');
 const GUARD = 'warland_venue:fragment_guard';
@@ -106,7 +108,7 @@ export function colossusJournalStatus(now = Date.now()) {
 }
 const busy = () => fault || working || !!record.trip;
 const save = () => journal.write(record);
-const announce = (text) => world.sendMessage('[Venue] ' + text);
+const announce = (text) => eventNotice('[Venue] ' + text);
 const wait = () => new Promise(resolve => system.runTimeout(resolve, 1));
 function unload() {
     owl?.cancelGrip();
@@ -1104,7 +1106,7 @@ function advanceEncounter(t, mob, combat, attackers, health, stage) {
     if (t.kind === 'golden_owl') {
         owl ??= new OwlEncounter(excluded, allowed, save);
         const wasWalking = t.phase === 'walk';
-        if (owl.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), combat, attackers, discoveringColossus(t.token)))
+        if (owl.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), combat, attackers, holdingDiscovery(t.token)))
             finish(t, true);
         else if (t.phase === 'ending') {
             if (wasWalking)
@@ -1375,7 +1377,7 @@ async function remoteOrigin(choice, players, current) {
 }
 export async function startColossus(from, choice, trial, mode = 'manual', stillScheduled = () => true, forceExceptional = false) {
     const quick = trial === true && mode === 'manual', duel = true, frenzy = true;
-    const guide = quick ? '' : ' Sigue la flecha hasta ver el haz de luz.';
+    const guide = quick ? '' : ' Busca su emblema en el cielo, en dirección al coloso.';
     if (quick && choice === 'biome')
         throw Error('[Venue] Elige una criatura para la prueba.');
     if (forceExceptional && (!quick || choice !== 'geode_colossus'))
@@ -1731,7 +1733,7 @@ function updateAura() {
     const here = new Set();
     const trip = record.trip, mob = trip && tunnel ? actor(trip) : undefined;
     const aura = trip && mob ? { ...trip, position: mob.location } : trip;
-    for (const p of world.getAllPlayers()) {
+    for (const p of tickPlayers()) {
         if (inColossusAura(aura, p.location, p.dimension.id)) {
             here.add(p.id);
             audience.push(p);
@@ -1758,8 +1760,8 @@ export function registerColossusHealth() {
             previousHealth.capture(e, hp.currentValue, e.damage);
     });
 }
-export function registerColossi(v) {
-    registerColossusBeacon(() => fault ? undefined : record.trip);
+export function registerColossi(v, otherEvent) {
+    registerEventGuide(() => fault ? undefined : record.trip, otherEvent);
     bindTrophyDelivery(p => !v.fault && !v.state.event && !hasPendingRiftAnvil(p) && !hasPendingImpact(p) && !hasRiftLootTransaction(p) && canDescribeArmor(p));
     venue = v;
     bindColossusActivity(busy);

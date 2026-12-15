@@ -91,7 +91,7 @@ const { tickPossession, tickHeaders } = load("SoccerPossession.js", ["tickPosses
 function possessionPlayer(id, x, team = null, vx = 0) {
   const messages = [];
   return {
-    id, isValid: () => true, location: { x, y: 1, z: 0 }, velocity: { x: vx, y: 0, z: 0 },
+    id, isValid: true, location: { x, y: 1, z: 0 }, velocity: { x: vx, y: 0, z: 0 },
     messages, onScreenDisplay: { setActionBar: message => messages.push(message) },
     getVelocity() { return this.velocity; },
     getViewDirection() { return { x: -1, y: 0, z: 0 }; },
@@ -272,7 +272,7 @@ assert.equal(receiveState.possessorId, null, "dummy never becomes ball owner");
 assert.equal(receiveBall.getVelocity().x, 0, "a teammate receiver stops the existing ball");
 
 const kickState = { entity: physicsBall({ x: 0, y: 0, z: 0 }), possessorId: "striker", goalPauseUntil: 0 };
-kickState.entity.isValid = () => true;
+kickState.entity.isValid = true;
 const kickBalls = new Map([["ball", kickState]]);
 const { kick } = load("SoccerKickEngine.js", ["kick"], {
   world: {}, system, BALL: "warland:soccer_ball_entity", BALL_ITEMS: new Map(), balls: kickBalls,
@@ -341,7 +341,7 @@ const chargeState = { entity: physicsBall({ x: 0, y: 0, z: 0 }), freeUntil: 0, g
 const kickSounds = [];
 chargeState.entity.dimension.playSound = (id, location) => kickSounds.push({ id, location });
 chargeState.entity.id = "charge-ball";
-chargeState.entity.isValid = () => true;
+chargeState.entity.isValid = true;
 let kickCount = 0, impulseFailures = 0;
 const applyChargeImpulse = chargeState.entity.applyImpulse;
 chargeState.entity.applyImpulse = function (impulse) { if (impulseFailures > 0) { impulseFailures--; throw Error("temporary impulse failure"); } kickCount++; applyChargeImpulse.call(this, impulse); };
@@ -353,7 +353,7 @@ const chargeEngine = load("SoccerKickEngine.js", ["registerKickEvents", "tickCha
   trackBall() {}, hasBoot: () => bootAvailable, hasActiveGloves: () => false, markOffside() {},
   kickableBall: () => chargeState, withinKickRange: () => true
 });
-const chargingPlayer = { ...striker, isValid: () => true, onScreenDisplay: { setActionBar() {} } };
+const chargingPlayer = { ...striker, isValid: true, onScreenDisplay: { setActionBar() {} } };
 chargeEngine.registerKickEvents();
 system.currentTick = 200;
 chargeHandlers.start({ source: chargingPlayer, itemStack: { typeId: "warland:soccer_boot" } });
@@ -435,14 +435,14 @@ const chargeInventory = {
   setItem(_slot, value) { if (slotLocked) throw Error("slot locked"); this.item = value; }
 };
 const chargeKeeper = {
-  ...throwingKeeper, id: "charge-keeper", isValid: () => true,
+  ...throwingKeeper, id: "charge-keeper", isValid: true,
   getViewDirection: () => ({ x: Math.sqrt(1 - lookY ** 2), y: lookY, z: 0 }),
   onScreenDisplay: { setActionBar(text) { keeperBar = text; } },
   getComponent: () => ({ container: chargeInventory }),
   dimension: { spawnEntity(_type, location) {
     keeperLaunches++;
     return { id: `keeper-shot-${keeperLaunches}`, location, triggerEvent() {}, clearVelocity() {},
-      applyImpulse(v) { this.velocity = v; }, isValid: () => true, remove() {} };
+      applyImpulse(v) { this.velocity = v; }, isValid: true, remove() {} };
   } }
 };
 const keeperEngine = load("SoccerKickEngine.js", ["registerKickEvents", "tickCharges"], {
@@ -659,7 +659,7 @@ tickCenterSpot(kickoff, true, 0.02);
 assert.equal(messages.length, messagesAfterKickoff, "kickoff message appears once");
 const resetBall = {
   location: { x: 16.5, y: 1.32, z: 0.5 }, dimension: fieldDimension,
-  isValid: () => true, clearVelocity() {}, teleport(p) { this.location = p; }
+  isValid: true, clearVelocity() {}, teleport(p) { this.location = p; }
 };
 const fieldGoal = { entity: resetBall, previousPosition: { x: 14.5, y: 1.32, z: 0.5 }, goalArmed: true };
 tickGoalLine(fieldGoal);
@@ -739,7 +739,7 @@ fieldDimension.playSound = (id, position) => whistle.push({ id, position });
 fieldDimension.getPlayers = () => offsidePlayers;
 for (const player of offsidePlayers) player.dimension = fieldDimension;
 const offsideBall = { id: "offside-ball", location: { x: 4.5, y: 1.32, z: 0.5 }, dimension: fieldDimension,
-  clearVelocity() { this.stopped = true; }, teleport(p) { this.location = p; }, isValid: () => true };
+  clearVelocity() { this.stopped = true; }, teleport(p) { this.location = p; }, isValid: true };
 const offsideState = { entity: offsideBall, goalPauseUntil: 0 };
 markOffside(offsideState, offsidePlayers[0]);
 assert.equal(checkOffside(offsideState, offsidePlayers[0]), false, "passer does not trigger offside");
@@ -856,7 +856,7 @@ const recoveringPlayer = {
     return { container: { addItem(item) { recoveredItem = item; } } };
   }
 };
-const stray = { id: "stray", typeId: "warland:soccer_ball_entity", dimension: {}, location: { x: 0.5, y: 1.3, z: 0 }, isValid: () => true,
+const stray = { id: "stray", typeId: "warland:soccer_ball_entity", dimension: {}, location: { x: 0.5, y: 1.3, z: 0 }, isValid: true,
   getComponent: () => ({ value: 2 }), remove() { this.removed = true; } };
 const indexBalls = new Map([[stray.id, { entity: stray }]]);
 let ballInsideField = true;
@@ -903,12 +903,9 @@ protectedPitch = false;
 indexHandlers.place(placeEvent);
 assert.equal(placeEvent.cancel, false, "placing blocks outside the pitch is allowed");
 protectedPitch = true;
-protectionIntervals.find(interval => interval.ticks === 1).fn();
-assert.equal(protectionEffects[0][0], "resistance", "players on the field receive damage protection");
-assert.equal(protectionEffects[0][2].amplifier, 4);
-protectedPitch = false;
-protectionIntervals.find(interval => interval.ticks === 1).fn();
-assert.equal(protectionEffects.length, 1, "damage protection is not renewed outside the field");
+// La resistencia en cancha ahora vive en tickPitchAccess (ver tests/pitch_protection.mjs); el índice ya no la aplica.
+for (const interval of protectionIntervals) interval.fn();
+assert.equal(protectionEffects.length, 0, "the soccer index no longer applies pitch resistance");
 indexHandlers.interact({ player: recoveringPlayer, target: stray });
 assert.equal(stray.removed, undefined, "the goalkeeper cannot recover a ball that is in play");
 assert.ok(recoveryMessage.includes("mano secundaria"), "explain that gloves belong in offhand");
@@ -941,7 +938,7 @@ let visibleHud = "";
 hudPlayer.onScreenDisplay.setActionBar = value => { if (value !== "") visibleHud = value; };
 const hudState = possessionCase();
 hudState.entity.id = "hud-ball";
-hudState.entity.isValid = () => true;
+hudState.entity.isValid = true;
 hudState.entity.dimension.getPlayers = () => [hudPlayer];
 hudState.previousPosition = { ...hudState.entity.location };
 hudState.goalPauseUntil = 0;

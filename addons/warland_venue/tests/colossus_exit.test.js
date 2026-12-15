@@ -142,7 +142,7 @@ test('El encuadre se detiene al terminar el ensayo o cambiar el coloso de dimens
   }
 });
 
-const {discoverColossus,discoveringColossus,colossusCameraView}=await import('../src/bedrock/ColossusExit.js');
+const {discoverColossus,discoveringColossus,holdingDiscovery,colossusCameraView}=await import('../src/bedrock/ColossusExit.js');
 const {rememberDiscovery}=await import('../src/bedrock/ColossusCameraSpace.js');
 
 test('Descubrimiento a 32 bloques de la criatura que ya estaba viva, individual y sin repetirse al reconectar',()=>{
@@ -156,7 +156,7 @@ test('Descubrimiento a 32 bloques de la criatura que ya estaba viva, individual 
     advance(15,scan);assert.ok(discoveringColossus(t.token));assert.ok(colossusCameraView(p,mob));
     assert.ok(p.calls.length>=2);assert.notDeepEqual(p.calls[0].location,p.calls.at(-1).location);
     const q=player('creative-'+kind);q.getGameMode=()=>'creative';q.isOnGround=false;q.isFlying=true;
-    advance(8,scan);assert.equal(q.messages.length,0);
+    advance(16,scan);assert.equal(q.messages.length,1);assert.ok(colossusCameraView(q,mob));
     advance(230,scan);assert.equal(q.messages.length,1);
     advance(90,scan);assert.equal(discoveringColossus(t.token),false);
     assert.ok(!hasVenueCamera(p)&&!hasVenueCamera(q));
@@ -373,18 +373,18 @@ test('R2 · interrupción antes de retirar, cambio de identidad y excepción del
   }
 });
 
-test('Presentación · las cinco marchas se pausan a la vez que la toma, sin sumar pausas por llegadas tardías',()=>{
+const sceneTick=(t,mob,held)=>()=>{
+  discoverColossus(t,mob,false);
+  const h=holdDiscovery(t,mob);held?.push(h);
+  tickColossusExit(t,mob);
+};
+test('Presentación · las cinco marchas se pausan con la primera cohorte; el rezagado se une sin ampliar la pausa y sin encadenar otra',()=>{
   for(const kind of ['geode_colossus','astral_centipede','coastal_crab','golden_owl','gorilla']){
     const {t,mob,player}=fixture('cohort-'+kind,kind);
     Object.assign(t,{phase:'walk',dx:1,dz:0,due:Date.now()+60000});
     const first=player('first'),second=player('second');
     if(kind==='golden_owl')mob.pose=2;
-    const held=[];
-    const tick=()=>{
-      discoverColossus(t,mob,false);
-      held.push(holdDiscovery(t,mob));
-      tickColossusExit(t,mob);
-    };
+    const held=[],tick=sceneTick(t,mob,held);
     tick();advance(8,tick);
     const late=player('late');
     advance(71,tick);
@@ -393,18 +393,76 @@ test('Presentación · las cinco marchas se pausan a la vez que la toma, sin sum
     assert.equal(mob.pose,kind==='golden_owl'?2:0);
     assert.equal(mob.velocity,80);assert.deepEqual(mob.yaw,[{x:0,y:-90}]);
     assert.equal(first.gestures.length,1);assert.equal(second.gestures.length,1);
-    assert.equal(late.gestures.length,0);
-    advance(1,tick);
-    assert.equal(held.at(-1),false);assert.equal(first.gestures.length,2);
-    advance(159,tick);
-    assert.ok(!held.slice(80).some(Boolean));
-    advance(1,tick);assert.ok(held.at(-1));
-    assert.equal(late.gestures.length,1);
-    world.afterEvents.entityHurt.emit({hurtEntity:mob,damageSource:{damagingEntity:first}});
-    assert.equal(holdDiscovery(t,mob),false);
-    assert.equal(late.gestures.length,2);
+    assert.equal(late.gestures.length,1);assert.equal(late.messages.length,1);
+    // The late viewer keeps the shared hold only until the cap (start + 80 + 40).
+    advance(79,tick);
+    assert.equal(held.length,159);
+    assert.equal(held.indexOf(false),held.findIndex(h=>!h));
+    assert.ok(held.lastIndexOf(true)<120,'la pausa nunca supera el tope');
+    const pauses=mob.velocity;
+    advance(300,tick);
+    assert.equal(mob.velocity,pauses);assert.ok(!held.slice(held.lastIndexOf(true)+1).some(Boolean));
+    assert.equal(late.gestures.length,2);assert.equal(hasVenueCamera(late),false);
     stopColossusExit(t.token);
   }
+});
+test('Presentación · el rezagado que llega con la escena viva se une, y la pausa nunca pasa del tope aunque lleguen más',()=>{
+  const {t,mob,player}=fixture('join-cap');
+  Object.assign(t,{phase:'walk',dx:1,dz:0,due:Date.now()+60000});
+  const first=player('first'),held=[],tick=sceneTick(t,mob,held);
+  tick();advance(8,tick);
+  const joiner=player('joiner');
+  advance(40,tick);
+  assert.ok(colossusCameraView(joiner,mob));assert.equal(joiner.gestures.length,1);
+  const last=player('last');
+  advance(80,tick);
+  assert.ok(last.calls.length>0);
+  const total=held.filter(Boolean).length;
+  assert.ok(total<=120,'pausa '+total);
+  assert.equal(held.at(-1),false);
+  assert.equal(mob.yaw.length,1);
+  assert.ok(first.calls.includes('clear'));
+  advance(120,tick);
+  for(const p of [first,joiner,last]){assert.equal(hasVenueCamera(p),false);assert.equal(p.gestures.length,2);}
+  stopColossusExit(t.token);
+});
+test('Presentación · tras terminar la escena, el rezagado recibe cámara y gesto sin pausar al coloso',()=>{
+  const {t,mob,player}=fixture('camera-only');
+  Object.assign(t,{phase:'walk',dx:1,dz:0,due:Date.now()+60000});
+  const first=player('first'),held=[],tick=sceneTick(t,mob,held);
+  tick();advance(200,tick);
+  assert.ok(!hasVenueCamera(first));
+  const yaws=mob.yaw.length,vel=mob.velocity;
+  mob.pose=5;mob.setProperty=()=>assert.fail('no debe tocar la pose');
+  const late=player('late');
+  held.length=0;
+  advance(20,tick);
+  assert.ok(late.calls.length>0);assert.equal(late.gestures.length,1);assert.equal(late.messages.length,1);
+  assert.ok(held.every(h=>h===false));
+  const before=late.calls.at(-1).location;
+  advance(20,()=>{mob.location={...mob.location,z:mob.location.z+.15};tick();});
+  assert.notDeepEqual(late.calls.at(-1).location,before);
+  advance(100,tick);
+  assert.equal(mob.yaw.length,yaws);assert.equal(mob.velocity,vel);assert.equal(mob.pose,5);
+  assert.equal(late.gestures.length,2);assert.equal(hasVenueCamera(late),false);
+  stopColossusExit(t.token);
+});
+test('Presentación · quien ya la vio no se invita de nuevo y solo hay una pausa por encuentro',()=>{
+  const {t,mob,player}=fixture('seen-once');
+  Object.assign(t,{phase:'walk',dx:1,dz:0,due:Date.now()+60000});
+  const first=player('first'),known=player('known'),held=[],tick=sceneTick(t,mob,held);
+  rememberDiscovery(known,t.token);
+  tick();advance(100,tick);
+  const firstCalls=first.calls.length;
+  const late=player('late');
+  advance(300,tick);
+  assert.deepEqual(known.calls,[]);assert.equal(first.gestures.length,2);assert.equal(first.messages.length,1);
+  assert.equal(late.gestures.length,2);
+  assert.equal(held.filter(Boolean).length,Math.max(0,held.lastIndexOf(true)+1));
+  assert.ok(held.lastIndexOf(true)<=120);
+  assert.equal(mob.yaw.length,1);
+  assert.ok(first.calls.length>=firstCalls);
+  stopColossusExit(t.token);
 });
 test('Estado privado · al reconectar y tras fallo de limpieza solo se quita la propiedad de esta criatura',()=>{
   const {t,mob,player}=fixture('recovery','astral_centipede'),p=player('disconnected');
@@ -471,4 +529,27 @@ test('Búho · despedida compartida incluso al omitir la cámara, sin duplicar e
   assert.equal(colossusCameraView(watch,mob),undefined);
   stopColossusExit(t.token);
   for(const p of [watch,skip,disabled,late])assert.deepEqual(p.gestures,[]);
+});
+test('Presentación · holdingDiscovery solo es true con la pausa de la primera cohorte dentro del tope',()=>{
+  const {t,mob,player}=fixture('holding');
+  Object.assign(t,{phase:'walk',dx:1,dz:0,due:Date.now()+60000});
+  const first=player('first'),tick=sceneTick(t,mob);
+  assert.equal(holdingDiscovery(t.token),false);
+  tick();advance(8,tick);
+  const late=player('late');
+  advance(40,tick);
+  assert.equal(holdingDiscovery(t.token),true);
+  advance(20,tick);
+  const last=player('last');
+  advance(20,tick);
+  assert.equal(holdingDiscovery(t.token),true);
+  advance(60,tick);// 'last' still watches, but the cap (start+120) has passed
+  assert.ok(discoveringColossus(t.token));assert.ok(colossusCameraView(last,mob));
+  assert.equal(holdingDiscovery(t.token),false);
+  advance(100,tick);
+  const camera=player('camera');
+  advance(20,tick);
+  assert.ok(discoveringColossus(t.token));assert.equal(holdingDiscovery(t.token),false);
+  assert.ok(camera.calls.length>0);
+  stopColossusExit(t.token);
 });

@@ -2,7 +2,10 @@
   "format_version": "1.26.20",
   "minecraft:item": {
     "description": {
-      "identifier": "warland_meteor:chitin_staff"
+      "identifier": "warland_meteor:chitin_staff",
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": {
@@ -45,7 +48,7 @@
         "value": false
       },
       "minecraft:damage": {
-        "value": 9
+        "value": 7
       },
       "minecraft:use_modifiers": {
         "use_duration": 72000,

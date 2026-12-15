@@ -319,7 +319,7 @@ bedrock.world.beforeEvents.playerInteractWithBlock.subscribe(event => {
     }
 });
 // Gives the inert decorative block a real interaction target, including the empty hand.
-bedrock.world.beforeEvents.worldInitialize.subscribe(event => {
+bedrock.system.beforeEvents.startup.subscribe(event => {
     event.blockComponentRegistry.registerCustomComponent("warland:locker_door", {
         onPlayerInteract(event) {
             if (!event.player || event.player.isSneaking)

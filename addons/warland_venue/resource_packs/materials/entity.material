@@ -1,0 +1,10 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "warland_event_star:entity_alphatest": {
+      "+defines": ["USE_UV_ANIM"],
+      "depthFunc": "Always",
+      "+states": ["Blending", "DisableDepthWrite", "DisableCulling"]
+    }
+  }
+}

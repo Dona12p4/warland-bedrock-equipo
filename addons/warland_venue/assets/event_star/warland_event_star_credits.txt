@@ -1,0 +1,7 @@
+WARLAND · Estrellas de eventos
+Adaptación de la técnica de localización y proyección de Advanced Waypoints v8.2, por Endermen76428.
+https://github.com/Endermen76428/Advanced-Waypoints
+https://mcpedl.com/advanced-waypoints/
+"You can use and study this addon.
+Please give credit if you publish any project containing any part of this addon."
+Arte, glifos, controlador de eventos y ancla de WARLAND propios.

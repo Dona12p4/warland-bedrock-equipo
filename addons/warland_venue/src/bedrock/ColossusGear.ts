@@ -13,6 +13,7 @@ import {equipmentCanAffect} from './Equipment.js';
 import {cameraLease,claimVenueCamera,followsCamera,releaseVenueCamera,showCameraExitHint,type CameraLease} from './VenueCamera.js';
 import {smithSanctuaryAnchor} from './SmithPreview.js';
 import type {Venue} from './Venue.js';
+import {tickPlayers} from './TickPlayers.js';
 
 const clock=new AbilityClock(),now=()=>clock.now(Date.now());
 const slots=[EquipmentSlot.Head,EquipmentSlot.Chest,EquipmentSlot.Legs,EquipmentSlot.Feet];
@@ -355,7 +356,7 @@ export function registerColossusGear(v:Venue){
       console.warn('[Venue/equipo de colosos] Inmersión interrumpida: '+String(error));
     }
     if(system.currentTick%5!==0)return;
-    for(const p of world.getAllPlayers()){
+    for(const p of tickPlayers()){
       const set=suit(p);
       if(set&&system.currentTick%10===0&&p.isSprinting&&p.isOnGround){
         try{

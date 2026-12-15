@@ -26,7 +26,7 @@ export class Player extends Entity {
  applyKnockback(horizontal,vertical){if(this.pushThrows)throw Error('empuje rechazado');this.pushes.push({horizontal,vertical});}
 }
 export const system={currentTick:0,queue:[],run(fn){this.queue.push(fn);},flush(){while(this.queue.length)this.queue.shift()();}};
-export const world={players:[],sources:new Map(),getAllPlayers(){return this.players;},getEntity(id){return this.sources.get(id);}};
+export const world={players:[],afterEvents:{playerSpawn:{subscribe(){}},playerLeave:{subscribe(){}}},sources:new Map(),getAllPlayers(){return this.players;},getEntity(id){return this.sources.get(id);}};
 `);
 const inventory=data(`export function withImpactInventory(p,callback){p.inventoryRuns++;if(p.inventoryBlocked)return {applied:false,reason:'cursor ocupado'};return {applied:callback()};}`);
 const presentation=data('export function clearOwnedCamera(p){p.cameraClears++;}');

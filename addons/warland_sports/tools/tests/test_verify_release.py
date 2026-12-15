@@ -22,7 +22,7 @@ spec.loader.exec_module(verify)
 
 BP = "warland_sports_bp.mcpack"
 RP = "warland_sports_rp.mcpack"
-DEPENDENCIES = {"@minecraft/server": "1.18.0", "@minecraft/server-ui": "1.3.0", "typescript": "5.9.3"}
+DEPENDENCIES = {"@minecraft/server": "2.12.0", "@minecraft/server-ui": "2.0.0", "typescript": "5.9.3"}
 
 
 def write_json(path, value):
@@ -57,8 +57,8 @@ class VerifyReleaseTests(unittest.TestCase):
                  "uuid": "00000000-0000-4000-8000-000000000003", "version": self.version}],
             "dependencies": [
                 {"uuid": "00000000-0000-4000-8000-000000000004", "version": self.version},
-                {"module_name": "@minecraft/server", "version": "1.18.0"},
-                {"module_name": "@minecraft/server-ui", "version": "1.3.0"}],
+                {"module_name": "@minecraft/server", "version": "2.12.0"},
+                {"module_name": "@minecraft/server-ui", "version": "2.0.0"}],
         }
         self.rp = {"format_version": 2,
                    "header": {"uuid": "00000000-0000-4000-8000-000000000004", "version": self.version,

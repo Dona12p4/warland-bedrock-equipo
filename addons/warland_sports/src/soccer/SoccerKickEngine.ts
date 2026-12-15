@@ -43,7 +43,7 @@ function clearCharge(id: string, charge: KickCharge): void {
   charges.delete(id);
   const state = balls.get(charge.ballId);
   if (state?.chargingPlayerId === id) state.chargingPlayerId = null;
-  try { if (charge.player.isValid()) ActionBar.show(charge.player, ""); } catch {}
+  try { if (charge.player.isValid) ActionBar.show(charge.player, ""); } catch {}
 }
 
 function placeBall(player: Player, style: string, throwTicks = MAX_KEEPER_CHARGE_TICKS, throwFromHands = hasActiveGloves(player)): boolean {
@@ -128,7 +128,7 @@ function finishKeeperThrow(id: string, charge: KeeperCharge, ticks: number): voi
 
 function kick(charge: KickCharge, ticksHeld: number): boolean {
   const player = charge.player, state = balls.get(charge.ballId);
-  if (!hasBoot(player) || !state?.entity.isValid() || system.currentTick < state.goalPauseUntil ||
+  if (!hasBoot(player) || !state?.entity.isValid || system.currentTick < state.goalPauseUntil ||
       (state.possessorId && state.possessorId !== player.id) || !withinKickRange(player, state, 3.75)) return false;
   const ticks = Math.min(MAX_CHARGE_TICKS, Math.max(0, ticksHeld));
   const ratio = Math.min(1, Math.max(0.2, ticks / MAX_CHARGE_TICKS));
@@ -261,7 +261,7 @@ export function tickCharges(): void {
     try {
       const player = charge.player, age = charge.session.clock.elapsed(system.currentTick);
       const item = player.getComponent("minecraft:inventory")?.container?.getItem(charge.slot);
-      if (!player.isValid() || player.selectedSlotIndex !== charge.slot || !hasActiveGloves(player) ||
+      if (!player.isValid || player.selectedSlotIndex !== charge.slot || !hasActiveGloves(player) ||
           (item && isKeeperBall(item) && !keeperBallInOriginalArea(item, player))) {
         keeperCharges.delete(id);
         try { ActionBar.show(player, "§cVuelve al área donde recogiste el balón"); } catch {}
@@ -283,7 +283,7 @@ export function tickCharges(): void {
     try {
       const player = charge.player, state = balls.get(charge.ballId);
       const age = charge.session.clock.elapsed(system.currentTick);
-      if (!player.isValid() || player.selectedSlotIndex !== charge.slot || !state?.entity.isValid() || system.currentTick < state.goalPauseUntil ||
+      if (!player.isValid || player.selectedSlotIndex !== charge.slot || !state?.entity.isValid || system.currentTick < state.goalPauseUntil ||
           (state.possessorId && state.possessorId !== id) || !withinKickRange(player, state, 3.75)) {
         clearCharge(id, charge); continue;
       }

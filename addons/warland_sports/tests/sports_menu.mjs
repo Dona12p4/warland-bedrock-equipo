@@ -5,7 +5,8 @@ import { runInNewContext } from "node:vm";
 const path = new URL("../behavior_packs/scripts/bedrock/SportsMenu.js", import.meta.url);
 let script = readFileSync(path, "utf8").replace(/^import .*;\s*$/gm, "").replace(/^export /gm, "");
 script += "\nglobalThis.open = openSportsMenu; globalThis.openDev = openDevelopmentTools;";
-const queue = [], forms = [], handlers = {};
+class Player {}
+const queue = [], forms = [], handlers = {}, commands = [];
 class ActionFormData {
   constructor() { this.buttons = []; }
   title(text) { this.titleText = text; return this; }
@@ -31,7 +32,9 @@ const configured = [];
 let receiverOn = false; const selectedDummy = {};
 const ctx = { ultimateModeGeneration: () => 0, ultimateByFieldEnabled: () => false, ActionFormData, fieldMatches, soccerClockEnabled: () => false, setSoccerClockEnabled() {}, prepareSoccerClock() {}, soccerClocks: { remove() {} }, soccerContactMargin: () => 0.6, cycleSoccerContactMargin: () => 0.75, soccerTeamsEnabled: () => false, soccerScoringSetting: () => true, soccerDiagnosticEnabled: () => false, closestDummy: () => selectedDummy, dummyReceiverEnabled: () => receiverOn, toggleDummyReceiver: (_p, dummy) => { assert.equal(dummy, selectedDummy); return receiverOn = !receiverOn; }, configureNearbyDummy: (_p, mode, dummy) => { assert.equal(dummy, selectedDummy); configured.push(mode); return true; }, createDummy: (_p, team) => { dummyCreated.push(team); return true; }, dummyTestsEnabled: () => dummyEnabled, setDummyTestsEnabled: value => { dummyEnabled = value; }, removeLoadedDummies: () => { dummyRemoved++; return { removed: 2, failed: 0 }; }, FormCancelationReason: { UserClosed: "UserClosed", UserBusy: "UserBusy" }, ultimateMatchId: () => matchId, inUltimateMatch: () => joinedMatch && matchId > 0, startUltimateMatch: () => { matchId = 1; return true; }, endUltimateMatch: () => { matchId = 0; return true; }, setUltimateParticipation: (_p, value) => { joinedMatch = value; return true; }, clearUltimatePivot() {}, establishUltimatePivot() {}, hasSelectedDisc: () => false, hasAnyDisc: () => false, ultimateStallLimit: () => stallLimit, setUltimateStallLimit: n => { stallLimit = n; }, soccerFieldAvailability: () => "available", registeredSoccerFields: () => fieldEntries, ultimateStatus: () => ({ red: redScore, blue: 1, practice: 3, redPositive, pull: "blue" }), sportsWorldState: { number: key => key === "warland:soccer_red_score" ? 3 : 2 }, teamOf: p => p.hasTag("warland_red") ? "red" : p.hasTag("warland_blue") ? "blue" : null,
   world: { getDimension: () => player.dimension, getAllPlayers: () => [player], afterEvents: { itemUse: event("item") } },
-  system: { afterEvents: { scriptEventReceive: event("script") } }, console, Set };
+  system: { run: fn => fn(), beforeEvents: { startup: { subscribe(fn) { fn({ customCommandRegistry: { registerCommand(definition, callback) { commands.push({ definition, callback }); } } }); } } },
+    afterEvents: { scriptEventReceive: event("script") } },
+  Player, CommandPermissionLevel: { Any: "Any" }, CustomCommandStatus: { Success: "Success", Failure: "Failure" }, console, Set };
 const formSource = readFileSync(new URL("../behavior_packs/scripts/bedrock/SportsForm.js", import.meta.url), "utf8").replace(/^import .*;\s*$/gm, "").replace(/^export /gm, "");
 runInNewContext(formSource, ctx);
 runInNewContext(readFileSync(new URL("../behavior_packs/scripts/bedrock/FieldReference.js", import.meta.url), "utf8").replace(/^export /gm, ""), ctx);
@@ -40,10 +43,10 @@ runInNewContext(script, ctx);
 const tags = new Set(["warland_red"]), messages = [];
 const properties = new Map();
 const sounds = [];
-const player = { playSound: id => sounds.push(id), id: "p", name: "Jugador", typeId: "minecraft:player", isValid: () => true, dimension: { id: "minecraft:overworld" }, location: { x: 0, y: 64, z: 0 },
+const player = Object.assign(new Player(), { playerPermissionLevel: 2, playSound: id => sounds.push(id), id: "p", name: "Jugador", typeId: "minecraft:player", isValid: true, dimension: { id: "minecraft:overworld" }, location: { x: 0, y: 64, z: 0 },
   getDynamicProperty: key => properties.get(key), setDynamicProperty(key, value) { if (value === undefined) properties.delete(key); else properties.set(key, value); },
   hasTag: t => tags.has(t), addTag: t => tags.add(t), removeTag: t => tags.delete(t),
-  sendMessage: text => messages.push(text) };
+  sendMessage: text => messages.push(text) });
 const run = async (...steps) => {
   queue.push(...steps);
   const first = forms.length;
@@ -91,6 +94,36 @@ assert(list.some(f => f.buttons.some(b => b.label.includes("A 50 bloques · Cent
 assert(list.some(f => f.titleText === "Cancha guardada" && f.bodyText.includes("X 5, Y 64, Z 2")));
 assert(messages.some(msg => msg.includes("X 5, Y 64, Z 2") && msg.includes("minecraft:overworld")));
 assert(!list.some(f => f.titleText === "Cancha de fútbol" && f.buttons.some(b => b.label === "Crear partido")));
+// Canchas ocultas de la dimensión warland:el_pasado (Fútbol), solo en esa dimensión.
+fieldEntries = [{ center: { x: 9544, y: 64, z: 8200 }, status: "available", distance: 111 }, { center: { x: 5, y: 64, z: 8200 }, status: "available", distance: 22 }];
+player.dimension.id = "warland:el_pasado";
+const hidden = await run("Fútbol", "Buscar partido", "Volver", "Volver", "Cerrar");
+assert(hidden.some(f => f.buttons.some(b => b.label.includes("A 22 bloques"))), "other fields remain visible");
+assert(!hidden.some(f => f.buttons.some(b => b.label.includes("A 111 bloques"))), "field (9544,8200) is hidden in warland:el_pasado");
+player.dimension.id = "minecraft:overworld";
+const shown = await run("Fútbol", "Buscar partido", "Volver", "Volver", "Cerrar");
+assert(shown.some(f => f.buttons.some(b => b.label.includes("A 111 bloques"))), "the same field is visible in other dimensions");
+player.dimension.id = "warland:el_pasado";
+fieldEntries = [{ center: { x: 9288, y: 64, z: 8200 }, status: "available", distance: 77 }];
+const hiddenOther = await run("Fútbol", "Buscar partido", "Volver", "Volver", "Cerrar");
+assert(hiddenOther.some(f => f.buttons.some(b => b.label.includes("A 77 bloques"))), "(9288,8200) is only hidden by the Ultimate field menu");
+player.dimension.id = "minecraft:overworld";
+fieldEntries = [];
+// Comando personalizado y acceso directo a un deporte.
+assert.equal(commands.length, 1); assert.equal(commands[0].definition.name, "warland:deportes");
+assert.equal(commands[0].definition.permissionLevel, "Any"); assert.equal(commands[0].definition.cheatsRequired, false);
+assert.deepEqual({ ...commands[0].callback({ sourceEntity: {} }) }, { status: "Failure" }, "only players can run the command");
+queue.push("Cerrar");
+assert.deepEqual({ ...commands[0].callback({ sourceEntity: player }) }, { status: "Success" });
+await new Promise(resolve => setImmediate(resolve));
+assert.equal(queue.length, 0, "the command opens the sports menu");
+const direct = forms.length; queue.push("Volver"); await ctx.open(player, "soccer");
+assert(forms[direct].buttons.some(b => b.label === "Práctica y controles"), "a sport argument skips the home menu");
+assert.equal(queue.length, 0);
+// Las herramientas de desarrollo exigen permisos de operador.
+player.playerPermissionLevel = 1; const denied = forms.length; await ctx.openDev(player);
+assert.equal(forms.length, denied, "non-operators cannot open development tools");
+player.playerPermissionLevel = 2;
 const oldDimension = player.dimension.id;
 player.dimension.id = "minecraft:nether";
 const outside = await run("Fútbol", "Cancha guardada", "Enviar ruta al chat", "Quitar cancha guardada", "Volver", "Volver", "Cerrar");

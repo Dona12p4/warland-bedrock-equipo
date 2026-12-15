@@ -1,0 +1,33 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland_venue.event_star": {
+      "loop": true,
+      "bones": {
+        "pivot": {
+          "position": [
+            "16*(v.dx*v.inv-v.rx)",
+            "16*(v.dy*v.inv-v.ry)",
+            "-16*(v.dz*v.inv+v.rz)"
+          ],
+          "rotation": [
+            "v.pitch",
+            "v.yaw",
+            0
+          ],
+          "scale": "0.048*v.e"
+        },
+        "digits": {
+          "position": [
+            "3*(v.digits-1)",
+            -2,
+            0
+          ]
+        },
+        "star": {
+          "scale": 1.21
+        }
+      }
+    }
+  }
+}

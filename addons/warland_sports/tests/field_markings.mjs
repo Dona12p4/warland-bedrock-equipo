@@ -44,7 +44,7 @@ function shim(values) {
   }, { context });
 }
 const source = name => new vm.SourceTextModule(readFileSync(new URL("scripts/bedrock/" + name + ".js", bp), "utf8"), { context });
-const api = shim({ world:{beforeEvents:{playerInteractWithBlock:{subscribe(){}},worldInitialize:{subscribe(){}}}}, BlockPermutation: { resolve }, system: { afterEvents: { scriptEventReceive: { subscribe(fn) { callback = fn; } } } } });
+const api = shim({ world:{beforeEvents:{playerInteractWithBlock:{subscribe(){}}}}, BlockPermutation: { resolve }, system: { beforeEvents: { startup: { subscribe() {} } }, afterEvents: { scriptEventReceive: { subscribe(fn) { callback = fn; } } } } });
 const registry = shim({ knownCenters: () => [], soccerFieldAvailability: () => fieldStatus });
 const mod = source("FieldMarkings"), locker = source("LockerRoom"), storage=source("LockerStorage");
 await mod.link(id => {

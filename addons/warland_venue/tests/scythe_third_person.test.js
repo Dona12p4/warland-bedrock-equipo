@@ -54,6 +54,7 @@ test('FP aceptada: clip, reposos, reloj y geometría intactos; BP conserva los a
  const expectedItem=read('behavior_packs/items/void_scythe.json');
  expectedItem['minecraft:item'].components['minecraft:interact_button']=false;
  expectedItem['minecraft:item'].components['minecraft:damage']={value:10};
+ expectedItem['minecraft:item'].description.menu_category={category:'equipment',group:'minecraft:itemGroup.name.axe'};
  expectedItem['minecraft:item'].components['minecraft:repairable'].repair_items.push({items:['warland_meteor:astral_repair_core'],repair_amount:'query.max_durability'});
  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'behavior_packs/items/void_scythe.json'),'utf8')),expectedItem);
 });

@@ -9,10 +9,10 @@ const system = { currentTick: 0, runInterval() {} };
 const world = { getAllPlayers: () => players, sendMessage: text => messages.push(text) };
 const sportsWorldState = { number: key => state.get(key) ?? 0, set: (key, value) => state.set(key, value) };
 function createContext() {
-  const context = { tickFieldPivots() {}, ultimateByFieldEnabled: () => false, ACTIVE: "warland:ultimate_match_active", system, world, sportsWorldState, EquipmentSlot: { Mainhand: "mainhand" }, Set, Map, Math, JSON, Number };
+  const context = { tickPlayers: () => world.getAllPlayers(), tickFieldPivots() {}, ultimateByFieldEnabled: () => false, ACTIVE: "warland:ultimate_match_active", system, world, sportsWorldState, EquipmentSlot: { Mainhand: "mainhand" }, Set, Map, Math, JSON, Number };
   runInNewContext(source("DiscHolder.js"), context);
   runInNewContext(source("UltimateMatch.js"), context);
-  runInNewContext(source("UltimateMovement.js") + "\nglobalThis.api = { ultimateMatchId, inUltimateMatch, startUltimateMatch, endUltimateMatch, setUltimateParticipation, establishUltimatePivot, clearUltimatePivot, ultimateTravelBlocked, tickUltimateMovement };", context);
+  runInNewContext(source("UltimateMovement.js") + "\nglobalThis.api = { ultimateMatchId, inUltimateMatch, startUltimateMatch, endUltimateMatch, setUltimateParticipation, establishUltimatePivot, clearUltimatePivot, ultimateTravelBlocked, tickUltimateMovement, pivots };", context);
   return context.api;
 }
 const sounds = [];
@@ -61,4 +61,9 @@ assert.equal(api.ultimateTravelBlocked(player), false, "closing the match releas
 api.startUltimateMatch();
 assert.equal(api.inUltimateMatch(player), false, "a later match does not silently reuse old participation");
 assert.equal(api.ultimateTravelBlocked(player), false);
+// Sin partido mundial activo no se conservan pivotes en memoria.
+api.startUltimateMatch(); api.setUltimateParticipation(player, true); player.location.x = 0; api.tickUltimateMovement(); api.establishUltimatePivot(player);
+assert.equal(api.pivots.size > 0, true, "an active participant keeps a pivot");
+api.endUltimateMatch(); api.tickUltimateMovement();
+assert.equal(api.pivots.size, 0, "no match clears every pivot counter");
 console.log("Ultimate match and movement checks passed");

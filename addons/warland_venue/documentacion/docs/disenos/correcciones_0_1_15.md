@@ -1,0 +1,18 @@
+# Correcciones autorizadas · 0.1.15
+
+Solicitud del usuario del 02/12: empuje obligatorio, caída sin cancelación por ocupantes, sonido lejano atenuado y optimización de destrucción/relevo. Alcance: corrección del meteorito oficial; no modifica arte, recompensas, 24 núcleos ni distancia aleatoria. [Diagnóstico del feedback](../feedback/revision_feedback_0_1_14.md).
+
+- Empuje integrado: se retira del menú/enum; un ajuste guardado OFF se convierte en ON. Quedan Evento, Duración reducida, Cámara y Diagnóstico. Los planes/eventos persistidos mantienen su variante.
+- Daño existente: máximo 40 puntos, decae cuadráticamente hasta radio 24. Armadura/efectos los resuelve Bedrock; no se fuerza una salud mínima ni muerte. La custodia del inventario sigue siendo condición para aplicar daño. Empuje físico recurrente y acotado, sin TP de jugadores ni golpes de daño repetidos.
+- Ocupación: reintentar impulsos cada diez ticks mientras el volumen sigue ocupado. El apoyo peligroso permanece hasta que salgan; la espera no cancela por plazo. Se devuelve cámara para permitir movimiento. Cancelar/limpiar siguen disponibles.
+- Terreno: conciliar tierra↔césped vanilla sin datos (tierra con `dirt_type=normal`, césped sin estados) antes de escribir, persistiendo la permutación observada. Contenedores/datos ajenos siguen protegidos. No se ignoran todos los conflictos.
+- Audio de caída/impacto: todos los jugadores de la dimensión del evento, con o sin cámara. Ganancia `0.18 + 0.82 / (1 + distancia3D/160)`, a partir del cuerpo físico del jugador; piso audible de diseño, sin corte a 160. Sonido privado junto al oyente. Nether/End siguen recibiendo solo el aviso del impacto Overworld. Volumen percibido depende del mezclador/cliente: Por validar.
+- Formación actual: máximo 160 operaciones lógicas y 16 destinos por tick; guardias de sólidos reservan una consulta y permiten hasta 15 destinos. La tanda base de ocho destinos se conserva; el margen cooperativo de 3 ms, medido después del octavo destino confirmado, permite destinos adicionales hasta el máximo, comprobándolo después de intención/escritura/confirmación. No es un límite duro de CPU; una llamada nativa no se puede interrumpir. Rutas antiguas conservan 96/8; sondeo y limpieza 32. Se conserva orden, reloj pendiente del despeje y diario por celda.
+
+Fallos previstos: inventario no asegurable→omitir daño y avisar; impulso rechazado→esperar/reintentar con control devuelto; contenedor nuevo→conflicto conservador; reinicio→recuperación con los mismos cursores y permutaciones; servidor lento→ceder trabajo entre destinos. No se promete una caída instantánea en copas densas.
+
+Verificación automática incluye migración, menú, golpe/empuje, audio lejano, suelo cambiante, recuperación y límites temporales. BDS aislado medirá los mismos escenarios de la entrega anterior y recuperación/contenedores. Una grabación humana corta pendiente cubrirá audio, caída y empuje; muerte/inventario no se declaran validados.
+
+Fuente de API: [Entity.applyDamage/applyKnockback](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/entity?view=minecraft-bedrock-stable), contrastada con tipos instalados `@minecraft/server` 2.6.0. La API puede rechazar daño o impulso; no se confunde una llamada con el efecto visual confirmado.
+
+Audio contrastado con [PlayerSoundOptions](https://learn.microsoft.com/en-us/minecraft/creator/scriptapi/minecraft/server/playersoundoptions?view=minecraft-bedrock-stable) y [posición del oyente de cámara](https://learn.microsoft.com/en-us/minecraft/creator/documents/camerasystem/cameracommandintroduction?view=minecraft-bedrock-stable). Se utiliza la interfaz instalada2.6: ubicación opcional, volumen y tono; sin campos de versiones posteriores.

@@ -1,0 +1,75 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:event_star",
+      "materials": {
+        "default": "warland_event_star"
+      },
+      "textures": {
+        "default": "textures/warland_venue/event_star",
+        "gorilla": "textures/particle/beacon_emblem_gorilla",
+        "golden_owl": "textures/particle/beacon_emblem_golden_owl",
+        "coastal_crab": "textures/particle/beacon_emblem_coastal_crab",
+        "geode_colossus": "textures/particle/beacon_emblem_geode_colossus",
+        "astral_centipede": "textures/particle/beacon_emblem_astral_centipede",
+        "meteor": "textures/particle/beacon_emblem_meteor",
+        "smith": "textures/particle/beacon_emblem_smith",
+        "rift": "textures/particle/beacon_emblem_rift"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.event_star"
+      },
+      "animations": {
+        "star": "animation.warland_venue.event_star"
+      },
+      "scripts": {
+        "should_update_bones_and_effects_offscreen": true,
+        "pre_animation": [
+          "v.on=q.property('warland_venue:star_on');v.sp=q.property('warland_venue:star_species');",
+          "v.on>0&&(v.init??0)<1?{v.vis=q.property('warland_venue:star_seed');v.init=1;};v.live=v.on>0||(v.vis??0)>0.003;v.show=0;v.digits=1;v.ok=0;v.cosv=-1;v.blocks=0;v.inv=1;",
+          "v.live?{v.flat=q.distance_from_camera*math.cos(q.rotation_to_camera(0));v.rx=v.flat*math.sin(q.rotation_to_camera(1));v.ry=q.distance_from_camera*math.sin(q.rotation_to_camera(0));v.rz=v.flat*math.cos(q.rotation_to_camera(1));};",
+          "v.live?{v.dx=4096*q.property('warland_venue:star_hx')+q.property('warland_venue:star_x')-q.position(0)+v.rx;v.dy=q.property('warland_venue:star_y')-q.position(1)+v.ry;v.dz=4096*q.property('warland_venue:star_hz')+q.property('warland_venue:star_z')-q.position(2)-v.rz;};",
+          "v.live?{v.flat=math.sqrt(v.dx*v.dx+v.dz*v.dz);v.blocks=math.round(math.sqrt(v.flat*v.flat+v.dy*v.dy));v.ok=v.flat>8&&q.distance_from_camera<32;};",
+          "v.ok?{v.yaw=math.atan2(v.dx,-v.dz);v.pitch=12;v.cosv=math.cos(v.pitch)*math.cos(q.camera_rotation(0))*math.cos(v.yaw-180-q.camera_rotation(1))-math.sin(v.pitch)*math.sin(q.camera_rotation(0));};",
+          "v.want=v.on>0&&v.ok&&v.cosv>((v.vis??0)>0.02?0.8:0.829);v.vis=(v.vis??0)+math.clamp(v.want-(v.vis??0),-q.delta_time*2.5,q.delta_time*2.5);v.e=v.vis*v.vis*(3-2*v.vis);v.show=v.ok&&v.vis>0.003;",
+          "v.show?{v.pitch=v.pitch-5*(1-v.e);v.dx=math.sin(v.yaw)*math.cos(v.pitch);v.dz=-math.cos(v.yaw)*math.cos(v.pitch);v.dy=math.sin(v.pitch);v.digits=1+(v.blocks>=10)+(v.blocks>=100)+(v.blocks>=1000)+(v.blocks>=10000)+(v.blocks>=100000)+(v.blocks>=1000000)+(v.blocks>=10000000);};"
+        ],
+        "animate": [
+          {
+            "star": "v.show"
+          }
+        ]
+      },
+      "render_controllers": [
+        {
+          "controller.render.warland_venue.star": "v.show"
+        },
+        {
+          "controller.render.warland_venue.d0": "v.show"
+        },
+        {
+          "controller.render.warland_venue.d1": "v.show && v.digits>1"
+        },
+        {
+          "controller.render.warland_venue.d2": "v.show && v.digits>2"
+        },
+        {
+          "controller.render.warland_venue.d3": "v.show && v.digits>3"
+        },
+        {
+          "controller.render.warland_venue.d4": "v.show && v.digits>4"
+        },
+        {
+          "controller.render.warland_venue.d5": "v.show && v.digits>5"
+        },
+        {
+          "controller.render.warland_venue.d6": "v.show && v.digits>6"
+        },
+        {
+          "controller.render.warland_venue.d7": "v.show && v.digits>7"
+        }
+      ]
+    }
+  }
+}

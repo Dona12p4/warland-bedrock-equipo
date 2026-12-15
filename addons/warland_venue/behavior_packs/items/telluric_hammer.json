@@ -2,7 +2,10 @@
   "format_version": "1.26.20",
   "minecraft:item": {
     "description": {
-      "identifier": "warland_meteor:telluric_hammer"
+      "identifier": "warland_meteor:telluric_hammer",
+      "menu_category": {
+        "category": "equipment"
+      }
     },
     "components": {
       "minecraft:icon": {

@@ -8,6 +8,7 @@ import {smithBusy,createSmithPreview} from './SmithPreview.js';
 import {SMITH_VISIT as C,SMITH_VISIT_TEXT as T} from '../config/SmithVisit.js';
 import {clearPreviewSite,smithMarginTypes,smithOutsideExclusions,smithSurface,type PreviewPoint} from '../core/SmithPreviewPlacement.js';
 import {requireVenueOperator} from './Permissions.js';
+import {tickPlayers} from './TickPlayers.js';
 let searching=false,cancelled=false,lastTry=0;
 const wait=()=>new Promise<void>(resolve=>system.runTimeout(resolve,1));
 export const eventSearchBusy=()=>searching;
@@ -86,7 +87,7 @@ export function registerEventSchedule(v:Venue,startColossus:StartColossus,startR
   try{
    let s=eventSettings();const e=v.state.event;
    if(e?.hadImpact&&['sealed','open'].includes(e.phase)){const next={...s,seen:[...s.seen]};if(countMeteor(next,e.id)){saveEventSettings(next);s=next;}}
-   if(riftBusy()||colossiBusy()||v.fault||v.state.event||v.isSearching()||searching||smithBusy()||!world.getAllPlayers().length||Date.now()-lastTry<10000)return;
+   if(riftBusy()||colossiBusy()||v.fault||v.state.event||v.isSearching()||searching||smithBusy()||!tickPlayers().length||Date.now()-lastTry<10000)return;
    const now=Date.now();
    if(smithDue(s,now)){lastTry=now;void searchSmith(v).catch(error=>{saveEventSettings({...eventSettings(),nextSmith:Date.now()+600000});console.warn('[Venue/herrero] '+String(error));});return;}
    if(s.meteorAuto&&now>=s.nextMeteor&&v.state.settings.enabled){

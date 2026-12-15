@@ -8,6 +8,7 @@ import { snapshotForgeItem } from './Forge.js';
 import { canonical } from '../equipment/ForgePlan.js';
 import { equipmentCanAffect } from './Equipment.js';
 import { isCameraActive } from './Presentation.js';
+import { tickPlayers } from './TickPlayers.js';
 const candidates = new Map(), releases = new Map(), flights = new Map(), fields = new Map();
 const feedback = new Map();
 const clock = new AbilityClock();
@@ -242,7 +243,7 @@ function update() {
                 fields.delete(id);
             }
     if (tick % 10 === 0)
-        for (const p of world.getAllPlayers())
+        for (const p of tickPlayers())
             try {
                 if (held(p)?.typeId !== C.id || isCameraActive(p))
                     continue;

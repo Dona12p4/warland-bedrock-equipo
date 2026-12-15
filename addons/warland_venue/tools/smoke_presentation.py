@@ -47,16 +47,16 @@ try:
     s.command('kill @e[type=cow,x=0,y=220,z=0,r=50]');time.sleep(.15)
     s.command('kill @e[type=item,x=0,y=220,z=0,r=50]');time.sleep(.15)
     s.command('warland_venue:cancelar');time.sleep(.15)
-    s.command('warland_venue:recuperar')
+    s.command('warland:venue_recuperar')
     for _ in range(40):
         s.command('warland_venue:estado');time.sleep(.15)
         if 'Sin evento activo.' in s.path.read_text()[s.offset:]:break
         time.sleep(.35)
     else:raise AssertionError('La recuperación inicial no terminó en el mundo aislado')
-    s.check('warland_venue:ajuste impactV3 false','Ajuste impactV3: OFF.')
+    s.check('warland:venue_ajuste impactV3 false','Ajuste impactV3: OFF.')
     for flag in ['enabled','crater','reduced','diagnostics','presentationV2']:
-        s.check('warland_venue:ajuste '+flag+' true','Ajuste '+flag+': ON.')
-    s.check('warland_venue:parcela 0 220 0','Parcela de laboratorio fijada: 0, 220, 0.')
+        s.check('warland:venue_ajuste '+flag+' true','Ajuste '+flag+': ON.')
+    s.check('warland:venue_parcela 0 220 0','Parcela de laboratorio fijada: 0, 220, 0.')
     if '--v3-only' not in sys.argv and '--restart-only' not in sys.argv:
         s.reset_site()
         s.command('warland_venue:iniciar'); time.sleep(3)
@@ -89,12 +89,12 @@ try:
         s.check('testforblock 0 219 0 chest','Successfully found')
         s.result('Restricciones previas de terreno y contenedores se mantienen')
         s.check('setblock 0 219 0 dirt','Block placed')
-        s.check('warland_venue:ajuste presentationV2 false','Ajuste presentationV2: OFF.')
+        s.check('warland:venue_ajuste presentationV2 false','Ajuste presentationV2: OFF.')
         s.command('warland_venue:iniciar'); s.wait(': falling')
         s.check('testfor @e[type=warland_meteor:falling_meteor,x=-2,y=220,z=-2,dx=4,dy=2,dz=4]','Found')
         s.command('warland_venue:cancelar'); s.wait('Terreno previo recuperado')
         s.result('Interruptor OFF conserva entidad anterior y permite cancelar')
-        s.check('warland_venue:ajuste presentationV2 true','Ajuste presentationV2: ON.')
+        s.check('warland:venue_ajuste presentationV2 true','Ajuste presentationV2: ON.')
         s.command('warland_venue:iniciar'); s.wait(': relevo visual;')
         s.stop(); s=None
         s=Server('bds_recarga_v2.log'); s.wait('Terreno previo recuperado')
@@ -102,7 +102,7 @@ try:
         s.check('testforblock 0 219 0 dirt','Successfully found')
         s.result('Reinicio durante relevo V2 recupera terreno sin repetir caída')
     # Ruta V3 nueva: ocupación no cancela el vuelo. Se conserva la batería V2 anterior arriba.
-    s.check('warland_venue:ajuste impactV3 true','Ajuste impactV3: ON.')
+    s.check('warland:venue_ajuste impactV3 true','Ajuste impactV3: ON.')
     if '--restart-only' not in sys.argv:
         s.reset_site()
         s.command('warland_venue:iniciar'); s.wait(': falling')

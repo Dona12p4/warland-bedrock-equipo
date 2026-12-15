@@ -1,3 +1,4 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { world, system, type Dimension, type Entity, type Player, type Vector3 } from "@minecraft/server";
 import { sportsWorldState } from "./WorldStateAdapter.js";
 
@@ -37,7 +38,7 @@ export function closestDummy(player: Player): Entity | undefined {
 }
 
 function canConfigure(player: Player, dummy: Entity | undefined): dummy is Entity {
-  try { return !!dummy && dummy.isValid() && dummy.dimension.id === player.dimension.id && distance(dummy.location, player.location) <= 4; }
+  try { return !!dummy && dummy.isValid && dummy.dimension.id === player.dimension.id && distance(dummy.location, player.location) <= 4; }
   catch { return false; }
 }
 
@@ -71,7 +72,7 @@ export function tickDummyMovement(): void {
     for (const dummy of moving.values()) showWalking(dummy, false);
     return;
   }
-  const players = world.getAllPlayers(), seen = new Set<string>();
+  const players = tickPlayers(), seen = new Set<string>();
   for (const observer of players) for (const dummy of nearbyTestDummies(observer.dimension, observer.location, 24)) {
     if (seen.has(dummy.id)) continue;
     seen.add(dummy.id);

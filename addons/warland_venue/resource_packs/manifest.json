@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Warland Venue 0.1.171 · recursos",
+    "name": "Warland Venue 0.1.186 · recursos",
     "description": "Meteorito astral · materiales R11 · aspecto en juego por validar",
     "uuid": "7f6687b1-c9cd-48c5-a0bb-4ce89992d6c5",
     "version": [
       0,
       1,
-      171
+      186
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         0,
         1,
-        171
+        186
       ]
     }
   ]

@@ -20,6 +20,7 @@ import {execFileSync} from 'node:child_process';
 import {generateSurfaceAssets,SURFACE_STATES,READABLE_STATE,BLOCK_MATERIAL_LIGHTING} from './meteor_surface.mjs';
 import {writeHorizonBowAssets,HORIZON_ATLAS,HORIZON_TEXTS} from './horizon_bow_assets.mjs';
 import {writeDaggersAssets,DAGGERS_ATLAS,DAGGERS_TEXTS} from './daggers_assets.mjs';
+import {writeEventStarAssets} from './event_star_assets.mjs';
 import {writeEquipmentAssets,EQUIPMENT_ATLAS_ENTRIES,EQUIPMENT_TEXTS} from './equipment_assets.mjs';
 import {ASTRAL_CATALOG,ASTRAL_ITEMS,ASTRAL_RECIPES,ASTRAL_ATLAS_ENTRIES,ASTRAL_TEXTS} from './astral_progression.mjs';
 const root=path.resolve(import.meta.dirname,'..'),source=path.resolve(root,'../models_src/meteorito');
@@ -68,6 +69,7 @@ write('resource_packs/textures/terrain_texture.json',{resource_pack_name:'warlan
 write('resource_packs/textures/item_texture.json',{resource_pack_name:'warland_venue',texture_name:'atlas.items',texture_data:{warland_venue_bestiario:{textures:'textures/items/warland_venue_bestiario'},warland_venue_agenda:{textures:'textures/ui/warland_venue/agenda/book'},warland_meteor_astral_repair_core:{textures:'textures/items/warland_meteor_astral_repair_core'},warland_meteor_fragment:{textures:'textures/items/warland_meteor_fragment'},...ASTRAL_ATLAS_ENTRIES,...EQUIPMENT_ATLAS_ENTRIES,...HORIZON_ATLAS,...DAGGERS_ATLAS}});
 writeHorizonBowAssets({write,copy});
 writeDaggersAssets({write,copy});
+writeEventStarAssets();
 writeSmithPreviewAssets({write});
 writeEquipmentAssets({write,copy,remove:p=>fs.rmSync(path.join(root,p),{force:true})});
 for(const item of ASTRAL_CATALOG)copy(`../items/astral/${item.name}.png`,`resource_packs/${item.texture}.png`);

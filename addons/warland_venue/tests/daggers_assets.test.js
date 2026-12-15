@@ -12,7 +12,7 @@ test('Dagas: ataque rápido usa una duración nativa coherente y no introduce es
   assert.equal(DAGGERS_ATTACK_SECONDS,.35);
   assert.deepEqual(c['minecraft:cooldown'],{category:'warland_venue:shadow_daggers_attack',duration:DAGGERS_ATTACK_SECONDS,type:'attack'});
   assert.equal(c['minecraft:swing_duration'].value,c['minecraft:cooldown'].duration);
-  assert.equal(c['minecraft:damage'].value,9);assert.equal(c['minecraft:durability'].max_durability,1561);
+  assert.equal(c['minecraft:damage'].value,5);assert.equal(c['minecraft:durability'].max_durability,1561);
   assert.equal(c['minecraft:enchantable'].slot,'sword');
   assert.equal(c['minecraft:interact_button'],false);assert.equal(c['minecraft:can_destroy_in_creative'].value,false);
   assert.deepEqual(c['warland_venue:shadow_daggers'],{});
@@ -135,10 +135,12 @@ test('Dagas R10: FP → TP → FP y ocupar/vaciar offhand recuperan cada rama si
 test('Dagas R10: geometría y controlador intactos; conserva todos los reposos y mango TP fijo durante el corte',()=>{
   for(const file of ['shadow_daggers.geo.json','shadow_daggers.render_controllers.json'])assert.deepEqual(fs.readFileSync(path.join(src,file)),fs.readFileSync(path.join(src,'../revision_09',file)));
   const old=JSON.parse(fs.readFileSync(path.join(src,'../revision_09/shadow_daggers.animation.json'),'utf8')).animations[attachable.animations.hold];
+  // La pose de sujeción del equipo (0.8.104) redondea los fotogramas a 5 decimales; la comparación es numérica.
+  const near=(x,y,label)=>{assert.equal(x.length,y.length,label);x.forEach((v,i)=>assert.ok(Math.abs(Number(v)-Number(y[i]))<2e-5,label+' '+v+' '+y[i]));};
   for(const [bone,pose] of Object.entries(poses)){
-    assert.deepEqual(pose.rotation['0.0'],old.bones[bone].rotation['0.0']);
-    assert.deepEqual(pose.rotation['1.0'],old.bones[bone].rotation['0.0']);
-    assert.deepEqual(pose.position['0.0'],old.bones[bone].position['0.0']);
+    near(pose.rotation['0.0'],old.bones[bone].rotation['0.0'],bone);
+    near(pose.rotation['1.0'],old.bones[bone].rotation['0.0'],bone);
+    near(pose.position['0.0'],old.bones[bone].position['0.0'],bone);
     assert.deepEqual(pose.scale,old.bones[bone].scale);
     if(bone.startsWith('dagger_tp_'))assert.deepEqual(pose.position,old.bones[bone].position);
   }
@@ -200,7 +202,10 @@ test('Dagas R10: exportación MCP mantiene rig, clips y todas las UV; validació
   assert.deepEqual(geometry,rawGeo['minecraft:geometry'][0]);
   const expected=structuredClone(rawAnimation.animations);
   for(const animation of model.animations)expected[animation.name].anim_time_update=animation.anim_time_update;
-  assert.deepEqual(clips,expected);
+  // La pose de sujeción es la del equipo (0.8.104): todo lo demás de la exportación se conserva.
+  const teamHold='animation.warland_venue.shadow_daggers.hold';
+  assert.deepEqual(clips[teamHold],JSON.parse(fs.readFileSync(path.resolve(root,'assets/shadow_daggers_hold_equipo.json'),'utf8')));
+  assert.deepEqual({...clips,[teamHold]:0},{...expected,[teamHold]:0});
   assert.ok(model.groups.filter(g=>g.bedrock_binding).every(g=>g.origin.join(',')==='0,24,0'));
   const validation=read('validacion_mcp.json')[0];
   assert.deepEqual(validation.summary,{errors:0,warnings:0,passed:true});

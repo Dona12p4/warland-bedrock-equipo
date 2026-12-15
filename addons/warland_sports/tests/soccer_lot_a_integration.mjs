@@ -52,7 +52,7 @@ const makeBall = (id, offset = 0) => {
   const props = new Map();
   const entity = { id, typeId: "warland:soccer_ball_entity", dimension, location: { x: 14.5 + offset, y: 1.2, z: 0.5 },
     getDynamicProperty: key => props.get(key), setDynamicProperty: (key, value) => props.set(key, value), clearVelocity() {},
-    teleport(p) { this.location = p; }, isValid: () => true };
+    teleport(p) { this.location = p; }, isValid: true };
   return { entity, previousPosition: { x: 15.4 + offset, y: 1.2, z: 0.5 }, goalArmed: true, goalPauseUntil: 0 };
 };
 function cross(state) { state.entity.location = { x: state.previousPosition.x + 1.1, y: 1.2, z: 0.5 }; ctx.tickGoalLine(state); system.currentTick++; }

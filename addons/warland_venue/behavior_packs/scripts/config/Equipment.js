@@ -1,5 +1,5 @@
 /** Primera pareja: valores aprobados y geometría de laboratorio del plan. */
-export const ASTRAL_MELEE_DAMAGE = { spear: 9, scythe: 11, daggers: 10 };
+export const ASTRAL_MELEE_DAMAGE = { spear: 9, scythe: 11, daggers: 6 };
 export const EQUIPMENT = {
     spear: 'warland_meteor:astral_spear', scythe: 'warland_meteor:void_scythe',
     instance: 'warland_venue:weapon_instance',

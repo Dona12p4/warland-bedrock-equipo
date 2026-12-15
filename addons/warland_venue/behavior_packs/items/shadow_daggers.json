@@ -2,7 +2,11 @@
   "format_version": "1.26.20",
   "minecraft:item": {
     "description": {
-      "identifier": "warland_meteor:shadow_daggers"
+      "identifier": "warland_meteor:shadow_daggers",
+      "menu_category": {
+        "category": "equipment",
+        "group": "minecraft:itemGroup.name.sword"
+      }
     },
     "components": {
       "minecraft:icon": {
@@ -19,7 +23,7 @@
       },
       "minecraft:interact_button": false,
       "minecraft:damage": {
-        "value": 9
+        "value": 5
       },
       "minecraft:durability": {
         "max_durability": 1561

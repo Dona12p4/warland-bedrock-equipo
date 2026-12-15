@@ -1,17 +1,17 @@
 # Addons de Dark
 
-Importación de los proyectos locales del 12 de diciembre de 2026. Fuentes y paquetes BP/RP copiados byte por byte. Las dependencias instalables y los archivos temporales de pruebas quedan fuera del repositorio.
+Importación de los proyectos locales, actualizada el 15 de diciembre de 2026 (Warland Venue 0.1.186 y Warland Sports 1.10.52). Warland UI, la API común de formularios, se añadirá en `addons/warland_ui`. Fuentes y paquetes BP/RP copiados byte por byte. Las dependencias instalables y los archivos temporales de pruebas quedan fuera del repositorio.
 
-## Warland Sports 1.10.50
+## Warland Sports 1.10.52
 
 Addon independiente para Minecraft Bedrock con Ultimate Frisbee y fútbol. Incluye canchas, equipos, partidos, marcador, temporizadores, menús administrativos y herramientas de prueba. La descripción literal del manifiesto es «Ultimate Frisbee y Futbol para Minecraft Bedrock».
 
 El proyecto está en `warland_sports/`, con fuentes TypeScript, JavaScript compilado en el BP, RP, modelos, pruebas y herramientas de construcción originales. La documentación de método, decisiones, versiones y pruebas está en `warland_sports/documentacion/`. Consultar sus manifiestos y documentación para los requisitos exactos y las validaciones pendientes.
 
-## Warland Venue 0.1.171
+## Warland Venue 0.1.186
 
-Addon independiente de eventos y equipamiento para Warland 3. Contiene meteoritos, progresión del mineral astral, forja del herrero, armas y armaduras, colosos errantes, Grietas del Vacío con oleadas, botín y encantamientos propios, agenda y bestiario. La actualización de Venue del 14 de diciembre de 2026 incluye el combate de Colosos 2.0, el frenesí y la ruptura, la búsqueda sin coordenadas y las cinemáticas de encuentro y despedida. El búho se retira volando. La descripción literal del manifiesto es «Impacto Astral · paquete independiente · pendiente de pruebas».
+Addon independiente de eventos y equipamiento para Warland 3. Contiene meteoritos, progresión del mineral astral, forja del herrero, armas y armaduras, colosos errantes, Grietas del Vacío con oleadas, botín y encantamientos propios, agenda y bestiario. La actualización de Venue del 15 de diciembre de 2026 (0.1.186) conserva lo incorporado desde 0.1.171, que incluye el combate de Colosos 2.0, el frenesí y la ruptura, la búsqueda sin coordenadas y las cinemáticas de encuentro y despedida. El búho se retira volando. La descripción literal del manifiesto es «Impacto Astral · paquete independiente · pendiente de pruebas».
 
-El proyecto está en `warland_venue/`, con fuentes TypeScript, BP/RP compilados, pruebas y generadores originales. Las fuentes de modelos se conservan en `fuentes_modelos_venue/`; para reproducir los generadores que usan rutas relativas, colocar ese directorio como `models_src/` junto al directorio del proyecto. La documentación original está en `warland_venue/documentacion/`. Sus manifiestos requieren motor mínimo 1.26.70 y API estable @minecraft/server 2.12.0. Algunas pruebas de recursos requieren las previews locales de Venue en `../previews/`, que no se distribuyen en esta rama. La revisión en cliente de la última entrega permanece pendiente.
+El proyecto está en `warland_venue/`, con fuentes TypeScript, BP/RP compilados, pruebas y generadores originales. Las fuentes de modelos se conservan en `fuentes_modelos_venue/`; para reproducir los generadores que usan rutas relativas, colocar ese directorio como `models_src/` junto al directorio del proyecto. La documentación original está en `warland_venue/documentacion/` (con la carpeta `docs/`). Sus manifiestos requieren motor mínimo 1.26.70 y API estable @minecraft/server 2.12.0. Algunas pruebas de recursos requieren las previews locales de Venue en `../previews/`, que no se distribuyen en esta rama. La revisión en cliente de la última entrega permanece pendiente.
 
 Esta rama conserva los dos proyectos para revisión. La activación conjunta con los paquetes del mundo compartido requiere revisar sus dependencias, versiones y reglas de compatibilidad.

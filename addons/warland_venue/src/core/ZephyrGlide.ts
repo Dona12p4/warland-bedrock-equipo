@@ -23,7 +23,46 @@ export function observeGlideVelocity(prior:MotionSample|undefined,pos:Vector,rep
 export function glideCeiling(previous:number,altitude:number,rank:0|1|2){
   return Math.min(previous-ZEPHYR.glideSink[rank],altitude+3);
 }
-export function glideImpulse(v:Vector,look:Vector,rank:0|1|2,headroom:number,launching=false,previous?:Vector,reduced=false):Vector{
+// Diagnóstico de operador (apagado por defecto): cualquier valor desconocido equivale a 'normal'.
+// 'clasico' conserva el planeo anterior (impulso vertical por tick, sin caída lenta) para comparar.
+export const ZEPHYR_DIAGNOSTICS=['normal','clasico','sin_pose'] as const;
+export type ZephyrDiagnostic=typeof ZEPHYR_DIAGNOSTICS[number];
+export const parseZephyrDiagnostic=(raw:unknown):ZephyrDiagnostic=>
+  typeof raw==='string'&&(ZEPHYR_DIAGNOSTICS as readonly string[]).includes(raw)?raw as ZephyrDiagnostic:'normal';
+// Sustentación vertical: la caída lenta vanilla sustituye al impulso vertical por tick (que hacía temblar la cámara).
+// Sin apoyo durante el impulso pagado (la gravedad actúa) ni en picado pronunciado.
+export function glideSupport(s:{open:boolean;launching:boolean;lookY:number;onGround:boolean}):'slow'|'none'{
+  return s.open&&!s.launching&&!s.onGround&&s.lookY>=ZEPHYR.diveLook?'slow':'none';
+}
+// Freno único: la caída lenta rebaja la gravedad pero no frena la velocidad vertical ya acumulada (apertura, fin de picado o de ráfaga).
+// Un solo impulso vertical discreto hasta brakeTarget, con enfriamiento (nunca por tick). Devuelve la velocidad a añadir; 0 = sin freno.
+export function brakeImpulse(s:{support:'slow'|'none';vy:number;tick:number;lastBrake:number;creative?:boolean}):number{
+  // En creativo nunca hay impulso vertical: choca con el vuelo creativo del cliente; la caída lenta basta.
+  if(s.creative||s.support!=='slow'||s.vy>=ZEPHYR.brakeBelow||s.tick-s.lastBrake<ZEPHYR.brakeCooldownTicks)return 0;
+  return Math.min(ZEPHYR.brakeMax,ZEPHYR.brakeTarget-s.vy);
+}
+// Intención de vuelo creativo: mientras exista, la capa no actúa (sin impulsos, freno, ráfaga, caída lenta ni apertura).
+// 'flying'/'held'/'flightGrace' pliegan la capa; 'jumpGrace' solo la pausa (deja armada la ráfaga pendiente).
+export type CreativeIntent='flying'|'held'|'flightGrace'|'jumpGrace'|null;
+export function creativeFlightIntent(s:{creative:boolean;flying:boolean;jumpHeld:boolean;tick:number;lastFlyingTick:number;lastJumpTick:number}):CreativeIntent{
+  if(!s.creative)return null;
+  if(s.flying)return 'flying';
+  if(s.jumpHeld)return 'held';
+  if(s.tick-s.lastFlyingTick<ZEPHYR.creativeFlightGraceTicks)return 'flightGrace';
+  if(s.tick-s.lastJumpTick<ZEPHYR.creativeJumpGraceTicks)return 'jumpGrace';
+  return null;
+}
+// Ráfaga creativa pendiente: espera el retraso; se cancela si hubo vuelo o un segundo toque; dispara solo si sigue sin volar y con la capa abierta.
+export function creativeBurstDecision(s:{armedAt:number;tick:number;flying:boolean;sawFlying:boolean;secondTap:boolean;open:boolean}):'wait'|'cancel'|'fire'{
+  if(s.flying||s.sawFlying||s.secondTap)return 'cancel';
+  if(s.tick-s.armedAt<ZEPHYR.creativeBurstDelayTicks)return 'wait';
+  return s.open?'fire':'cancel';
+}
+// Apertura automática creativa: solo tras caer creativeFallTicks ticks seguidos sin intención de vuelo.
+export function creativeAutoOpen(fallTicks:number,intent:CreativeIntent):boolean{
+  return intent===null&&fallTicks>=ZEPHYR.creativeFallTicks;
+}
+export function glideImpulse(v:Vector,look:Vector,rank:0|1|2,headroom:number,launching=false,previous?:Vector,reduced=false,horizontalOnly=false):Vector{
   const speed=Math.hypot(v.x,v.z),flat=Math.hypot(look.x,look.z);
   const up=Math.max(0,look.y),down=Math.max(0,-look.y);
   const cruise=ZEPHYR.cruise[rank];
@@ -43,7 +82,7 @@ export function glideImpulse(v:Vector,look:Vector,rank:0|1|2,headroom:number,lau
   const support=.065*clamp(Math.max(headroom/.35,(targetY-v.y)/.06),0,1);
   const vertical=launching&&headroom>0&&v.y>0?0:clamp(support+.38*(targetY-v.y),-.24,.23);
   const x=next*Math.cos(yaw)-v.x,z=next*Math.sin(yaw)-v.z;
-  if(!previous)return {x,y:vertical,z};
+  if(!previous)return {x,y:horizontalOnly?0:vertical,z};
   // Ease changes to steering over a few ticks. Keep vanilla collisions and the paid launch immediate.
   // Keep the correction for sudden turns, collisions and launch. Filter small fluctuations only.
   const weight=reduced&&!launching&&Math.hypot(x-previous.x,z-previous.z)<.055 ? .26 : .45;
@@ -52,5 +91,5 @@ export function glideImpulse(v:Vector,look:Vector,rank:0|1|2,headroom:number,lau
   const scale=Math.min(1,speedLimit/Math.max(.001,Math.hypot(vx,vz)));
   const liftWeight=reduced&&Math.abs(vertical-previous.y)<.045 ? .23 : .45;
   const vy=liftWeight*vertical+(1-liftWeight)*previous.y;
-  return {x:vx*scale-v.x,y:launching?vertical:headroom<=0?Math.min(vy,vertical):vy,z:vz*scale-v.z};
+  return {x:vx*scale-v.x,y:horizontalOnly?0:launching?vertical:headroom<=0?Math.min(vy,vertical):vy,z:vz*scale-v.z};
 }

@@ -40,7 +40,7 @@
 
 **0.1.151.** El Gorila puede acertar con la roca durante el vuelo. El Crustáceo responde mejor al retroceso del arquero y se ajusta su daño contra Protección IV. [Cambios y prueba](docs/pruebas/combate_0_1_151.md).
 
-**0.1.150.** Respuesta en la costa, avisos del Gorila, cámaras personales y prioridad de avisos. Sal de una toma manteniendo Saltar. Abre las opciones con la Agenda al agacharte o con `/warland_venue:vista`. [Cambios y prueba](docs/pruebas/experiencia_0_1_150.md).
+**0.1.150.** Respuesta en la costa, avisos del Gorila, cámaras personales y prioridad de avisos. Sal de una toma manteniendo Saltar. Abre las opciones con la Agenda al agacharte o con `/warland:venue_vista`. [Cambios y prueba](docs/pruebas/experiencia_0_1_150.md).
 
 **0.1.149.** Revisión de alcance, persecución y respuesta de los colosos a distancia y desde terrazas. [Cambios y prueba](docs/pruebas/respuesta_por_alcance_0_1_149.md).
 
@@ -108,7 +108,7 @@
 
 **0.1.116 · Agenda.** Libro en 3D en la mano, cambio de hoja animado y botones de lectura sin el marco exterior. [Captura, modelo, animación y prueba](docs/pruebas/agenda_0_1_116.md).
 
-**0.1.115 · Agenda ilustrada.** Como miembro, usa `/warland_venue:agenda` o fabrica el libro con un libro y papel. [Hojas y prueba](docs/pruebas/agenda_0_1_115.md).
+**0.1.115 · Agenda ilustrada.** Como miembro, usa `/warland:agenda` o fabrica el libro con un libro y papel. [Hojas y prueba](docs/pruebas/agenda_0_1_115.md).
 
 **0.1.114 · Colocación del herrero y la grieta.** Ambos buscan ubicaciones alternativas. La grieta admite relieve suave y explica por qué descarta una zona. [Guía y prueba en cliente](docs/pruebas/colocacion_y_rendimiento_0_1_114.md).
 
@@ -194,7 +194,7 @@
 
 **0.1.73 · Forja con materiales propios para todos.** Apertura autorizada por el usuario tras probar nombres, encantamientos y blaze con operador [ind][PC]. Cada receta mantiene 2 polvos de blaze y una confirmación. Muestras gratuitas y administración siguen reservadas a operadores. Cuatro compras como miembro Pasa [ind][PC]; A2 sigue En desarrollo por recuperación de Player pendiente. [Resultado y prueba breve](docs/feedback/forja_publica_0_1_73.md).
 
-Muestras: `/warland_venue:menu` → Desarrollo → Herrero y campamento · Pruebas → «Repetir muestras» si hace falta (8 ranuras, incluye combustible). Primera pareja aceptada en los casos reportados; recarga completa al reconectar pendiente. En el campamento, habla con el herrero con la mano vacía y elige la oferta; incluye Dagas sin sostener palos. Forja personal abierta a todos por autorización expresa; cuatro compras como miembro Pasa [ind][PC]. Recuperación de Player, PvP regional y pasiva de escudo siguen pendientes.
+Muestras: `/warland:venue` → Desarrollo → Herrero y campamento · Pruebas → «Repetir muestras» si hace falta (8 ranuras, incluye combustible). Primera pareja aceptada en los casos reportados; recarga completa al reconectar pendiente. En el campamento, habla con el herrero con la mano vacía y elige la oferta; incluye Dagas sin sostener palos. Forja personal abierta a todos por autorización expresa; cuatro compras como miembro Pasa [ind][PC]. Recuperación de Player, PvP regional y pasiva de escudo siguen pendientes.
 
 **Resultados anteriores:** los materiales de 0.1.27 conservan crafteo/refinado/aspecto y reconexión aceptados [ind]. [Resultados de lingotes](PRUEBA_LINGOTES_0_1_27.md). Esa aceptación no valida armas ni Hito 0A.
 

@@ -1,3 +1,4 @@
+import { travelBlocked, blockedTravelHint } from './MobilityPolicy.js';
 import { actionBar } from './ActionBar.js';
 import { wearMobilityItem } from './MobilityWear.js';
 import { Direction, EntityDamageCause, GameMode, Player, system, world } from '@minecraft/server';
@@ -145,6 +146,10 @@ function start(p) {
     const item = slot?.getItem();
     if (!slot || item?.typeId !== C.item)
         return;
+    if (travelBlocked(p.dimension.id)) {
+        blockedTravelHint(p);
+        return;
+    }
     const now = clock.now(Date.now());
     if (remainingCooldown(p.getDynamicProperty(C.reuseKey), now) > 0)
         return;

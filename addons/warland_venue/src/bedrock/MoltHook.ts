@@ -1,3 +1,4 @@
+import {travelBlocked,blockedTravelHint} from './MobilityPolicy.js';
 import {actionBar} from './ActionBar.js';
 import {wearMobilityItem} from './MobilityWear.js';
 import {Direction,EntityDamageCause,GameMode,Player,system,world,type BlockRaycastHit,type Dimension,type Entity,type ItemComponentRegistry,type Vector3} from '@minecraft/server';
@@ -129,6 +130,7 @@ function start(p:Player){
   if(!p.isValid||casts.has(p.id)||p.getGameMode()===GameMode.Spectator||p.getComponent('minecraft:riding')||isCameraActive(p))return;
   const slot=p.getComponent('minecraft:inventory')?.container?.getSlot(p.selectedSlotIndex);
   const item=slot?.getItem();if(!slot||item?.typeId!==C.item)return;
+  if(travelBlocked(p.dimension.id)){blockedTravelHint(p);return;}
   const now=clock.now(Date.now());
   if(remainingCooldown(p.getDynamicProperty(C.reuseKey),now)>0)return;
   if(casts.size>=C.maxActive){actionBar(p,'result',notes.busy);return;}

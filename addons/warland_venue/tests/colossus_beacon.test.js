@@ -1,38 +1,47 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import {registerHooks} from 'node:module';
 import {beaconDirection,beaconPosition,beaconEmblem,beamCenters,beamVisible} from '../src/core/ColossusBeacon.js';
+// 0.1.185: coloso, meteorito, herrero y grieta se guían con una ancla invisible por jugador (entidad de 0.1.181) cuyo cliente dibuja
+// el emblema y la distancia en la dirección del objetivo, con fundidos; el servidor solo envía propiedades privadas. El haz queda solo en el núcleo.
 const mock='data:text/javascript,'+encodeURIComponent(`
- export class MolangVariableMap{setFloat(k,v){this[k]=v;}}
  export const GameMode={Spectator:'Spectator'};
- export const world={players:[],getEntity(id){this.lookups++;if(this.fail)throw Error();return this.mob?.id===id?this.mob:undefined;},getAllPlayers(){return this.players;}};
+ export class MolangVariableMap{constructor(){this.v={};}setFloat(k,x){this.v[k]=x;}}
+ export const world={players:[],afterEvents:{playerLeave:{subscribe(f){world.leave=f;}}},getDynamicProperty(){},getEntity(id){this.lookups++;if(this.fail)throw Error();return this.mob?.id===id?this.mob:undefined;},getAllPlayers(){return this.players;}};
  export const system={currentTick:0,runInterval(f,period){this.run=f;this.period=period;}};
  export const hasOwnedCamera=p=>p.camera;
 `);
 registerHooks({resolve(id,ctx,next){return id==='@minecraft/server'||id==='./Presentation.js'?{url:mock,shortCircuit:true}:next(id,ctx);}});
 const {system,world}=await import('@minecraft/server');
-const {registerColossusBeacon}=await import('../src/bedrock/ColossusBeacon.js');
-const {actionBar}=await import('../src/bedrock/ActionBar.js');
+const {COAST}=await import('../src/core/CoastalCrab.js');
+const {registerEventGuide}=await import('../src/bedrock/EventGuide.js');
 const start=()=>({token:'trip',entityId:'actor',kind:'gorilla',phase:'walk',due:Date.now()+10000,position:{x:0,y:70,z:0}});
-function player(id,x){
-  const hud=[],fx=[];
-  return {id,hud,fx,isValid:true,head:{x,y:72,z:0},yaw:0,dimension:{id:'minecraft:overworld',heightRange:{min:-64,max:320},
-      reads:0,isChunkLoaded:()=>true,getBlockFromRay:()=>undefined,
-      getTopmostBlock(){this.reads++;return {y:63};}},
-    getHeadLocation(){return this.head;},getViewDirection(){return this.view??{x:0,y:0,z:1};},getRotation(){return {y:this.yaw};},spawnParticle:(name,at,vars)=>fx.push({name,at,vars}),
-    getGameMode(){return this.mode;},getComponent(){return {currentValue:this.hp??20};},getDynamicProperty(){return this.flags;},onScreenDisplay:{setActionBar:t=>hud.push(t)}};
+function player(id){
+  const hud=[];
+  const p={id,hud,head:{x:0,y:72,z:-40},view:{x:0,y:0,z:1},rays:[],loaded:true,blocked:false,isValid:true,
+    anchors:[],overrides:[],
+    dimension:{id:'minecraft:overworld',heightRange:{min:-64,max:320},spawnEntity:(type,at)=>{
+      const e={type,location:at,isValid:true,props:{},events:[],setRotation(){},setProperty(k,v){e.props[k]=v;},triggerEvent(n){e.events.push(n);},remove(){e.isValid=false;}};
+      p.anchors.push(e);return e;}},
+    setPropertyOverrideForEntity:(e,k,v)=>p.overrides.push({e,k,v}),removePropertyOverrideForEntity:(e,k)=>p.overrides.push({e,k,v:'removed'}),
+    getHeadLocation:()=>p.head,getViewDirection:()=>p.view,getRotation:()=>({y:0}),
+    getGameMode:()=>'Survival',getComponent:()=>({currentValue:20}),
+    hasTag:()=>false,getDynamicProperty(){},onScreenDisplay:{setActionBar:t=>hud.push(t)}};
+  return p;
 }
-function setup(...players){
+function setup(kind,yaw,...players){
   world.players=players;
-  const t=start();
+  const t={...start(),kind};
   world.lookups=0;world.fail=false;
-  world.mob={isValid:true,id:t.entityId,location:t.position,dimension:{id:'minecraft:overworld'},typeId:'warland_meteor:gorilla',
-    getComponent(key){if(key==='minecraft:health')return {currentValue:this.hp??30};},
-    getDynamicProperty(key){if(key==='warland_venue:colossus_token')return this.token??t.token;}};
-  registerColossusBeacon(()=>t);
-  assert.equal(system.period,10);
+  world.mob={isValid:true,id:t.entityId,location:{...t.position},dimension:{id:'minecraft:overworld'},typeId:kind==='coastal_crab'?COAST.id:'warland_meteor:'+kind,
+    getRotation:()=>({y:yaw}),getComponent(key){if(key==='minecraft:health')return {currentValue:30};},
+    getDynamicProperty(key){if(key==='warland_venue:colossus_token')return t.token;}};
+  registerEventGuide(()=>t);
+  assert.equal(system.period,4,'muestreo cada 4 ticks');
   return {t,step:now=>{system.currentTick=now;system.run();}};
 }
+
 test('Ocho sectores relativos alineados con yaw de Bedrock, sin cifras. El límite de llegada es inclusivo',()=>{
   const t=start(),head={x:0,y:74,z:-80};
   for(const [i,arrow] of [...'↑↗→↘↓↙←↖'].entries()){
@@ -44,136 +53,6 @@ test('Ocho sectores relativos alineados con yaw de Bedrock, sin cifras. El lími
   assert.deepEqual(beaconPosition(head,ray),{x:0,y:75.3,z:-73});
   assert.equal(beaconPosition(head,ray,1),undefined);
 });
-test('Guías privadas opuestas. Rastro equivalente a la especie y aviso con renovación acotada',()=>{
-  const a=player('A',80),b=player('B',-80);
-  const {step,t}=setup(a,b);
-  step(30);
-  assert.match(a.hud[0],/→/);assert.match(b.hud[0],/←/);
-  assert.equal(a.fx[0].at.x,0);assert.equal(b.fx[0].at.x,0);assert.equal(world.lookups,1);
-  assert.deepEqual([...new Set(a.fx.map(x=>x.name))],['warland_venue:beacon_gorilla','warland_venue:gorilla_carga']);
-  assert.deepEqual(a.fx.at(-1).at,{x:73,y:71.4,z:0});
-  step(40);assert.equal(a.hud.length,1);
-  step(50);assert.equal(a.hud.length,2);
-  t.position.x=62;step(60);assert.equal(a.hud.at(-1),' ');assert.notEqual(b.hud.at(-1),' ');
-  actionBar(b,'exit','salida');t.closing=true;step(70);assert.equal(b.hud.at(-1),'salida');
-});
-test('Pared, fallo de raycast y partículas, cámara, ajustes, dimensión y caducidad',()=>{
-  const a=player('A',80),b=player('B',-80),c=player('C',-120);
-  a.dimension.getBlockFromRay=()=>({block:{x:76,y:72,z:0},faceLocation:{x:0,y:.55,z:0}});
-  b.dimension.getBlockFromRay=()=>{throw Error();};
-  c.flags=8;
-  const {step,t}=setup(a,b,c);step(30);
-  assert.ok(a.fx.length>0&&a.fx.every(f=>f.name==='warland_venue:beacon_gorilla'&&f.at.x===0));
-  assert.ok(b.fx.length>0&&b.fx.every(f=>f.name==='warland_venue:beacon_gorilla'));assert.match(b.hud[0],/←/);
-  assert.ok(c.fx.length>0&&c.fx.every(f=>f.name==='warland_venue:beacon_gorilla'));
-  a.camera=true;b.flags=32;c.dimension.id='minecraft:the_end';
-  step(40);for(const p of [a,b,c])assert.equal(p.hud.at(-1),' ');
-  a.camera=false;a.spawnParticle=()=>{throw Error();};
-  step(50);assert.match(a.hud.at(-1),/→/);
-  t.due=0;step(60);assert.equal(a.hud.at(-1),' ');
-});
-test('A 57 señala la posición real, incluso tras pared. Al alcanzar 19 se retira',()=>{
-  const a=player('A',57),b=player('B',-31);
-  const {step,t}=setup(a,b);step(10);
-  assert.deepEqual(a.fx[0].at,{x:0,y:88,z:0});
-  assert.equal(a.dimension.reads,0);
-  a.dimension.getBlockFromRay=()=>({block:{x:12,y:72,z:0},faceLocation:{x:0,y:0,z:0}});
-  b.dimension.getBlockFromRay=()=>({block:{x:-28,y:72,z:0},faceLocation:{x:0,y:0,z:0}});
-  t.position.x=3;step(30);assert.equal(a.fx[4].at.x,3);
-  b.head.x=-16;const count=b.fx.length;step(40);assert.equal(b.fx.length,count);
-  assert.equal(b.hud.at(-1),' ');
-  a.mode='Spectator';b.hp=0;step(50);
-  assert.equal(a.hud.at(-1),' ');assert.equal(b.hud.at(-1),' ');
-  a.mode='Survival';step(60);world.players=[];step(70);assert.equal(a.hud.at(-1),' ');
-});
-test('Suelo Y64, vuelo Y139, carrera y giro mantienen la columna; cada tramo conserva XYZ',()=>{
-  const p=player('P',300),{step}=setup(p);
-  p.head.y=64;step(10);
-  const original=p.fx.splice(0).map(f=>f.at);
-  assert.deepEqual(original.map(a=>a.y),[88,112,136]);
-  p.head={x:280,y:139,z:8};p.yaw=180;
-  step(20);const moved=p.fx.splice(0).map(f=>f.at);
-  assert.deepEqual(moved.slice(0,original.length),original);
-  assert.ok(moved.some(a=>Math.abs(a.y-139)<=12));assert.equal(p.dimension.reads,0);
-  assert.match(p.hud.at(-1),/←/);
-  p.head={x:266,y:139,z:0};step(30);
-  assert.equal(p.dimension.reads,0);assert.equal(p.fx[0].at.x,0);
-});
-test('El haz y el rumbo siguen la posición viva, sin columnas de suelo ni ruta sustituta',()=>{
-  const a=player('A',300),b=player('B',-90),{step,t}=setup(a,b);
-  t.position={x:900,y:130,z:0};a.view=towards(90);
-  world.mob.location={x:2.25,y:70,z:-1.5};step(10);
-  assert.match(a.hud[0],/→/);assert.equal(world.lookups,1);
-  assert.equal(emblems(a).length,1);
-  const mark=emblems(a)[0];
-  rightOfBeam(a.head,world.mob.location,mark.at,mark.vars['variable.icon_radius']);
-  for(const p of [a,b]){
-    assert.deepEqual(p.fx[0].at,{x:2.25,y:88,z:-1.5});
-    assert.equal(p.dimension.reads,0);p.fx.length=0;
-  }
-  actionBar(a,'exit','salida');world.mob.location={x:-7,y:35,z:44};step(20);
-  assert.equal(world.lookups,2);
-  assert.deepEqual(b.fx.at(-1).at,{x:-7,y:149,z:44});
-  assert.equal(a.hud.at(-1),'salida');
-});
-test('Desaparece en toda la banda muy cerca, a 48 inclusive y reaparece solo pasando 56',()=>{
-  const p=player('P',90),{step}=setup(p);p.view=towards(90);
-  let now=0;
-  for(const [distance,active] of [[90,true],[56,true],[49,true],[48,false],[43,false],[20,false],[19,false],[40,false],[48,false],[56,false],[56.1,true]]){
-    p.head.x=distance;p.fx.length=0;step(now+=10);
-    assert.equal(p.fx.some(f=>f.name==='warland_venue:beacon_gorilla'),active);
-    assert.equal(emblems(p).length,Number(active));
-    if(distance>19&&distance<48)assert.match(p.hud.at(-1),/muy cerca/);
-  }
-  for(let n=0;n<=48;n++)assert.equal(beamVisible(n,true),false);
-  p.head={x:25,y:195,z:0};p.fx.length=0;step(now+=10);
-  assert.equal(p.fx.filter(f=>f.name.includes('beacon')).length,0);
-});
-test('Sin entidad viva del encuentro no hay marcador, ni siquiera si el registro tiene una posición',()=>{
-  const p=player('P',300),{step,t}=setup(p);p.view=towards(90);
-  const valid=world.mob;
-  let now=0;
-  for(const change of [{isValid:false},{id:'otra'},{token:'otra'},{typeId:'minecraft:pig'},
-      {dimension:{id:'minecraft:the_end'}},{hp:0},{location:{x:NaN,y:100,z:1}}]){
-    world.mob={...valid,...change};step(now+=10);
-  }
-  world.mob=undefined;step(now+=10);world.fail=true;step(now+=10);
-  assert.equal(p.fx.length,0);assert.match(p.hud.at(-1),/→/);
-  world.fail=false;world.mob=valid;
-  for(const [kind,h] of Object.entries({gorilla:6,coastal_crab:4.5,golden_owl:5,geode_colossus:6,astral_centipede:3.5})){
-    t.kind=kind;world.mob.typeId=(kind==='coastal_crab'?'warland_venue:':'warland_meteor:')+kind;
-    p.fx.length=0;step(now+=10);
-    assert.equal(p.fx[0].name,'warland_venue:beacon_'+kind);
-    assert.deepEqual(p.fx[0].at,{x:0,y:70+h+12,z:0});
-  }
-});
-test('Límite por dispositivo y chunk descargado conservan la brújula sin desplazar el haz',()=>{
-  const p=player('P',300),{step}=setup(p);
-  p.clientSystemInfo={maxRenderDistance:17};step(10);
-  assert.equal(p.fx.length,0);assert.match(p.hud.at(-1),/→/);
-  p.clientSystemInfo.maxRenderDistance=18;step(20);assert.equal(p.fx[0].at.x,0);
-  p.fx.length=0;p.dimension.isChunkLoaded=at=>at.x>=260;
-  step(30);assert.equal(p.fx.length,0);assert.match(p.hud.at(-1),/→/);
-  assert.equal(p.dimension.reads,0);
-  p.dimension.isChunkLoaded=()=>true;
-  p.clientSystemInfo.maxRenderDistance=0;step(40);assert.equal(p.fx[0].at.x,0);
-  p.fx.length=0;
-  Object.defineProperty(p,'clientSystemInfo',{get(){throw Error();}});
-  step(50);assert.equal(p.fx[0].at.x,0);
-  for(const y of [-64,0,139,239,280,319]){
-    const points=[...beamCenters({x:0,y:-64,z:0},y,320)];
-    assert.ok(points.length<=8&&points.length>0);
-    assert.ok(points.every(a=>a.y<320&&a.y>=-64&&Math.abs(a.y-y)<=96));
-  }
-});
-test('El rastro a 150 mantiene filtros anteriores y no condiciona al haz',()=>{
-  const a=player('A',150),b=player('B',151),c=player('C',32);
-  const {step}=setup(a,b,c);step(30);
-  const trail=p=>p.fx.filter(f=>f.name==='warland_venue:gorilla_carga');
-  assert.equal(trail(a).length,1);assert.equal(trail(b).length,0);assert.equal(trail(c).length,0);
-  step(40);assert.equal(trail(a).length,1);
-});
-
 const towards=(yaw,pitch=0,multiplier=1)=>{
   const a=yaw*Math.PI/180,b=pitch*Math.PI/180;
   return {x:-Math.sin(a)*Math.cos(b)*multiplier,y:Math.sin(b)*multiplier,z:Math.cos(a)*Math.cos(b)*multiplier};
@@ -230,20 +109,148 @@ test('Emblema · anclaje vertical estable desde tierra, salto, altura de vuelo y
   assert.equal(beaconEmblem(base,head,towards(0),320).at.y,82);
   assert.equal(beaconEmblem({...base,z:20},head,towards(0),320).at.y,76);
 });
-test('Emblema · una emisión privada por jugador alineado, retirada al girar sin afectar haz, rastro ni brújula',()=>{
-  const a=player('A',300),b=player('B',-300),{step,t}=setup(a,b);
-  a.view=towards(90);b.view=towards(90);step(10);
-  assert.equal(emblems(a).length,1);assert.equal(emblems(b).length,0);
-  const mark=emblems(a)[0];assert.equal(mark.name,'warland_venue:beacon_emblem_gorilla');
-  assert.ok(mark.vars['variable.icon_radius']>1.5);
-  rightOfBeam(a.head,t.position,mark.at,mark.vars['variable.icon_radius']);
-  a.view=towards(-90);b.view=towards(-90);b.head.y=139;step(20);
-  assert.equal(emblems(a).length,1);assert.equal(emblems(b).length,1);
-  rightOfBeam(b.head,t.position,emblems(b)[0].at,emblems(b)[0].vars['variable.icon_radius']);
-  assert.equal(emblems(b)[0].at.y,178);assert.equal(a.hud.length,1);assert.equal(b.hud.length,1);
-  assert.equal(a.fx.filter(f=>f.name==='warland_venue:beacon_gorilla').length,8);
-  b.view=towards(-80);step(30);assert.equal(emblems(b).length,2);
-  t.token='fresh';step(40);assert.equal(emblems(b).length,2);
-  b.flags=32;step(50);assert.equal(emblems(b).length,2);
-  b.flags=0;b.view=towards(-90);b.camera=true;step(60);assert.equal(emblems(b).length,2);
+
+
+const ON='warland_venue:star_on',SPECIES='warland_venue:star_species';
+const live=p=>p.anchors.filter(a=>a.isValid);
+const last=(p,k)=>p.overrides.filter(o=>o.k===k&&o.v!=='removed').at(-1)?.v;
+const SLUGS=['gorilla','golden_owl','coastal_crab','geode_colossus','astral_centipede','meteor','smith','rift'];
+test('Coloso · una ancla invisible por jugador a head+5 con la especie, el encendido y el destino por sobrescritura privada',()=>{
+  for(const kind of ['gorilla','golden_owl','coastal_crab','geode_colossus','astral_centipede']){
+    const p=player('P'),{step}=setup(kind,90,p);
+    p.head={x:-40.3,y:72,z:0.7};
+    step(4);
+    assert.equal(live(p).length,1,kind);const a=live(p)[0];
+    assert.equal(a.type,'warland_venue:event_star');assert.deepEqual(a.location,{x:-41+.5,y:77,z:.5});
+    assert.equal(last(p,SPECIES),SLUGS.indexOf(kind),kind);assert.equal(last(p,ON),1);
+    assert.deepEqual(a.props,{'warland_venue:star_seed':0,'warland_venue:star_x':0,'warland_venue:star_hx':0,'warland_venue:star_y':70,'warland_venue:star_z':0,'warland_venue:star_hz':0});
+    assert.equal(a.events.length,0);assert.equal(p.hud.length,0,'sin texto en la barra');
+    assert.equal(p.rays.length,0,'sin rayo de oclusión: el cliente decide qué dibuja');
+  }
+});
+test('Coloso · el destino viaja en dos enteros por eje y se actualiza solo si cambia',()=>{
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  world.mob.location={x:-12345.4,y:70,z:9000.6};
+  step(4);const a=live(p)[0];
+  assert.equal(a.props['warland_venue:star_hx']*4096+a.props['warland_venue:star_x'],-12345);
+  assert.equal(a.props['warland_venue:star_hz']*4096+a.props['warland_venue:star_z'],9001);
+  const before=Object.keys(a.props).length;a.props['warland_venue:star_x']='marca';
+  step(8);assert.equal(a.props['warland_venue:star_x'],'marca','sin cambio de valor no se reescribe');assert.equal(Object.keys(a.props).length,before);
+  world.mob.location={x:-12340,y:70,z:9001};step(12);assert.equal(a.props['warland_venue:star_x'],-12340%4096);
+});
+test('Coloso · histéresis 34/30: se enciende a más de 34, se apaga a 30 y la ancla vive para el fundido',()=>{
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  let tick=0;const go=x=>{p.head={x:0,y:70,z:-x};step(tick+=4);return last(p,ON);};
+  assert.equal(go(34),undefined,'a 34 aún no');assert.equal(live(p).length,0);
+  assert.equal(go(35),1,'a más de 34 aparece');
+  assert.equal(go(32),1,'entre 30 y 34 se conserva');
+  assert.equal(go(30),0,'a 30 se apaga');assert.equal(live(p).length,1,'la ancla sigue viva para que el cliente haga el fundido');
+  step(tick+=20);assert.equal(live(p).length,1);
+  step(tick+=24);assert.equal(live(p).length,0,'se retira tras el fundido');
+  assert.equal(go(32),0,'tras apagarse no vuelve hasta superar 34');assert.equal(live(p).length,0);
+  assert.equal(go(36),1);assert.equal(live(p).length,1);
+});
+test('Coloso · si vuelve a alejarse durante el fundido se reutiliza la ancla',()=>{
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  p.head={x:0,y:70,z:-40};step(4);p.head={x:0,y:70,z:-30};step(8);assert.equal(last(p,ON),0);
+  p.head={x:0,y:70,z:-40};step(12);assert.equal(last(p,ON),1);assert.equal(p.anchors.length,1);
+});
+test('Coloso · con la ancla a más de 13 bloques se crea otra y la anterior se retira tras el relevo, sin apagar el marcador',()=>{
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  p.head={x:0,y:70,z:-100};step(4);const first=p.anchors[0];
+  p.head={x:0,y:70,z:-90};step(8);assert.equal(p.anchors.length,1,'a 10 bloques sigue la misma');
+  p.head={x:0,y:70,z:-80};step(12);assert.equal(p.anchors.length,2);const second=p.anchors[1];
+  assert.ok(first.isValid&&second.isValid,'la anterior sigue durante el relevo');
+  assert.equal(p.overrides.filter(o=>o.e===second&&o.k===ON&&o.v===1).length>0,true);
+  assert.equal(p.overrides.some(o=>o.e===first&&o.k===ON&&o.v===0),false,'la anterior no se apaga: la nueva se funde sobre ella');
+  assert.equal(first.props['warland_venue:star_seed'],0,'la primera ancla es una aparición genuina');
+  assert.equal(second.props['warland_venue:star_seed'],1,'el relevo nace ya visible (sin fundido de entrada)');
+  step(16);assert.equal(first.isValid,true,'sigue solapada idéntica unos ticks');step(20);assert.equal(first.isValid,false,'la anterior se retira de golpe a los 8 ticks');assert.equal(second.isValid,true);
+  assert.ok(p.overrides.some(o=>o.e===first&&o.v==='removed'),'se retiran sus sobrescrituras');
+});
+test('Coloso · las propiedades privadas se reenvían a los 8 ticks y cada 80, y la ancla renueva su arrendamiento cada 200',()=>{
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  step(4);const n=()=>p.overrides.filter(o=>o.k===ON).length;
+  assert.equal(n(),1);step(8);assert.equal(n(),1);step(12);assert.equal(n(),2,'reenvío a los 8 ticks');
+  step(60);assert.equal(n(),2);step(92);assert.equal(n(),3);
+  step(200);assert.equal(live(p)[0].events.length,0);step(204);assert.deepEqual(live(p)[0].events,['warland_venue:renew']);
+});
+test('Coloso · reglas de ocultación: preferencia, cámara, espectador, muerte, etiquetas, recuperación, Nether y corazón',()=>{
+  const cases={
+    cámara:p=>{p.camera=true;},espectador:p=>{p.getGameMode=()=>'Spectator';},muerto:p=>{p.getComponent=()=>({currentValue:0});},
+    etiqueta:p=>{p.hasTag=t=>t==='warland_past_film';},recuperación:p=>{p.getDynamicProperty=k=>k==='warland:devour_recovery'?true:undefined;},
+    nether:p=>{p.dimension.id='minecraft:nether';},guía:p=>{p.getDynamicProperty=k=>k==='warland_venue:display_options_v1'?32:undefined;}
+  };
+  for(const [name,mutate] of Object.entries(cases)){
+    const p=player('P'),{step}=setup('gorilla',0,p);mutate(p);step(4);
+    assert.equal(p.anchors.length,0,name);
+  }
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  world.getDynamicProperty=k=>k==='warland:heart_overlay_v1'?true:undefined;
+  try{step(4);assert.equal(p.anchors.length,0,'corazón');}finally{world.getDynamicProperty=()=>undefined;}
+  // La preferencia de partículas ya no afecta: la guía no usa partículas.
+  const q=player('Q'),s2=setup('gorilla',0,q);q.getDynamicProperty=k=>k==='warland_venue:display_options_v1'?8:undefined;s2.step(4);
+  assert.equal(live(q).length,1);
+});
+test('Coloso · si el jugador se oculta con la guía encendida se apaga con fundido',()=>{
+  const p=player('P'),{step}=setup('gorilla',0,p);
+  step(4);assert.equal(last(p,ON),1);p.camera=true;step(8);assert.equal(last(p,ON),0);assert.equal(live(p).length,1);step(52);assert.equal(live(p).length,0);
+});
+test('Coloso · cada jugador tiene su ancla y al salir se retira todo lo suyo',()=>{
+  const a=player('A'),b=player('B');b.head={x:0,y:72,z:-10};
+  const {step}=setup('gorilla',0,a,b);
+  step(4);assert.equal(live(a).length,1);assert.equal(live(b).length,0,'B está cerca y no ve nada');
+  b.head={x:0,y:72,z:-80};step(8);assert.equal(live(b).length,1);assert.notEqual(live(a)[0],live(b)[0]);
+  world.leave({playerId:'A'});assert.equal(live(a).length,0);assert.equal(live(b).length,1);
+  assert.ok(a.overrides.some(o=>o.v==='removed'));
+});
+test('Coloso · sin entidad viva o fuera de caminata no hay guía nueva; las fases ajenas guían el otro evento y al terminar se apaga',()=>{
+  const p=player('P'),{t,step}=setup('gorilla',0,p);
+  world.mob=undefined;step(4);assert.equal(p.anchors.length,0);
+  world.fail=true;step(8);assert.equal(p.anchors.length,0);
+  const q=player('Q');q.head={x:0,y:70,z:-40};world.players=[q];world.fail=false;
+  registerEventGuide(()=>({...t,closing:true}),()=>({style:2,token:'rift/r',at:{x:0,y:70,z:0}}));
+  system.currentTick=4;system.run();assert.equal(last(q,SPECIES),7);assert.equal(last(q,ON),1);
+});
+const EVENTS={1:'meteor',2:'rift',3:'smith'};
+function eventSetup(style,id,...players){
+  world.players=players;world.mob=undefined;
+  registerEventGuide(()=>undefined,()=>({style,token:'ev/'+id,at:{x:0,y:70,z:0}}));
+  return {step:now=>{system.currentTick=now;system.run();}};
+}
+test('Eventos · meteorito, grieta y herrero usan su propio emblema (índice 5, 7 y 6) hacia el punto real',()=>{
+  for(const [style,slug] of Object.entries(EVENTS)){
+    const p=player('P'),{step}=eventSetup(Number(style),slug,p);
+    p.head={x:0,y:72,z:-40};step(4);
+    assert.equal(live(p).length,1,slug);assert.equal(last(p,SPECIES),SLUGS.indexOf(slug),slug);assert.equal(last(p,ON),1);
+    assert.equal(live(p)[0].props['warland_venue:star_y'],70);
+  }
+});
+test('Eventos · umbrales 30/34 y reglas de ocultación como en los colosos',()=>{
+  const q=player('Q'),s2=eventSetup(3,'u',q);let tick=0;
+  const go=x=>{q.head={x:0,y:70,z:-x};s2.step(tick+=4);return last(q,ON);};
+  assert.equal(go(34),undefined);assert.equal(go(35),1);assert.equal(go(32),1);assert.equal(go(30),0);assert.equal(go(32),0);assert.equal(go(36),1);
+  const hide={cámara:x=>{x.camera=true;},espectador:x=>{x.getGameMode=()=>'Spectator';},muerto:x=>{x.getComponent=()=>({currentValue:0});},
+    etiqueta:x=>{x.hasTag=t=>t==='warland_past_film';},recuperación:x=>{x.getDynamicProperty=k=>k==='warland:devour_recovery'?true:undefined;},
+    nether:x=>{x.dimension.id='minecraft:nether';},guía:x=>{x.getDynamicProperty=k=>k==='warland_venue:display_options_v1'?32:undefined;}};
+  for(const [name,m] of Object.entries(hide)){const h=player('H'),s4=eventSetup(2,'h'+name,h);m(h);s4.step(4);assert.equal(h.anchors.length,0,name);}
+});
+test('Eventos · prioridad: el coloso en caminata desplaza al otro evento y cada jugador ve solo su guía',()=>{
+  const a=player('A'),b=player('B');b.head={x:0,y:72,z:-10};
+  const {t}=setup('golden_owl',0,a,b);
+  registerEventGuide(()=>t,()=>({style:1,token:'meteor/m',at:{x:0,y:70,z:-39}}));
+  system.currentTick=4;system.run();
+  assert.equal(last(a,SPECIES),1,'búho');assert.equal(b.anchors.length,0);
+  // Sin coloso activo pasa el evento, con su propio token: se enciende de nuevo el mismo ancla con el emblema del meteorito.
+  registerEventGuide(()=>undefined,()=>({style:1,token:'meteor/m',at:{x:0,y:70,z:0}}));
+  system.currentTick=8;system.run();assert.equal(last(a,SPECIES),5);assert.ok(live(a).at(-1));
+});
+test('Coloso · la fuente del puente no usa texto, teletransporte, partículas ni el haz',()=>{
+  const src=fs.readFileSync('src/bedrock/EventGuide.ts','utf8');
+  assert.doesNotMatch(src,/teleport|setActionBar|actionBar|beamCenters|beaconEmblem|overhead|spawnParticle|getBlockFromRay/);
+});
+test('Mensajes · el aviso del coloso ya no habla de la estrella ni de la guía local',()=>{
+  const src=fs.readFileSync('src/bedrock/Colossi.ts','utf8');
+  assert.doesNotMatch(src,/estrella en el horizonte|guía local/i);
+  assert.match(src,/Busca su emblema en el cielo, en dirección al coloso\./);
 });

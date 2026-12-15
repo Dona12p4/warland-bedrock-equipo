@@ -14,15 +14,18 @@ import {giveSamples,sampleReport,releaseHeldSample} from "./InventoryLab.js";
 import {requireVenueOperator as admin} from "./Permissions.js";
 import {giveForgeSamples,getForgeSamplesStatus} from './Forge.js';
 import {FORGE_MSG} from '../config/ForgeMessages.js';
+import {zephyrDiagnosticMenu} from './ZephyrDiagnosticMenu.js';
 import {openSmithPreview,previewSmithParcel,closeSmithPreview} from './SmithPreview.js';
 import {SMITH_PREVIEW_MSG as SMITH} from '../config/SmithPreviewMessages.js';
 function sameEvent(v:Venue,id:string|undefined):void{if(v.state.event?.id!==id)throw Error(MSG.menuChanged);}
 export async function menu(p:Player,v:Venue):Promise<void>{
   admin(p);
   const eventId=v.state.event?.id;
-  const form=new ActionFormData().title(UI.title);
+  const form=new ActionFormData().title('WL > Activar eventos').body('Eventos del mundo');
   const actions:(()=>void|Promise<void>)[]=[];
-  const button=(label:string,action:()=>void|Promise<void>)=>{form.button(label);actions.push(action);};
+  // Iconos de la Bitácora por entrada; las demás usan el de misión.
+  const icons:Record<string,string>={'Meteorito':'craft','Grietas del Vacío':'sanctuary','Colosos errantes':'mob_sculk','Herrero y campamento':'plot'};
+  const button=(label:string,action:()=>void|Promise<void>)=>{form.button(label,'textures/ui/bitacora/'+(icons[label]??'quest'));actions.push(action);};
   if(hasOwnedCamera(p))button(UI.returnCamera,()=>{if(!hasOwnedCamera(p))return;clearOwnedCamera(p,true);p.sendMessage(MSG.cameraReturning);});
   if(v.isSearching()){
     const token=v.searchToken();
@@ -36,6 +39,7 @@ export async function menu(p:Player,v:Venue):Promise<void>{
   button('Colosos errantes',()=>colossiMenu(p,back));
   button('Grietas del Vacío',()=>riftMenu(p,back));
   button('Programación de eventos',()=>programmingMenu(p,back));
+  button('Diagnóstico de capa (Céfiro)',()=>zephyrDiagnosticMenu(p,back));
   const r=await showForm(p,form);
   if(!r||r.canceled)return;admin(p);
   if(r.selection!==undefined)await actions[r.selection]?.();

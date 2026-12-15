@@ -7,7 +7,7 @@ const url=code=>'data:text/javascript,'+encodeURIComponent(code);
 const engine=url(`
 const signal=()=>({listeners:[],subscribe(fn){this.listeners.push(fn);},emit(e){for(const f of this.listeners)f(e);}});
 export const system={currentTick:100,queue:[],timers:[],delayed:[],run(fn){this.queue.push(fn);},runTimeout(fn,ticks){this.delayed.push({fn,due:this.currentTick+ticks});},runInterval(fn){this.timers.push(fn);}};
-export const world={gameRules:{pvp:true},beforeEvents:{itemUse:signal(),entityHurt:signal()},afterEvents:{itemStopUse:signal(),entityHurt:signal(),playerLeave:signal(),entityDie:signal(),playerSwingStart:signal()},players:[],getAllPlayers(){return this.players;}};
+export const world={gameRules:{pvp:true},beforeEvents:{itemUse:signal(),entityHurt:signal()},afterEvents:{playerSpawn:signal(),itemStopUse:signal(),entityHurt:signal(),playerLeave:signal(),entityDie:signal(),playerSwingStart:signal()},players:[],getAllPlayers(){return this.players;}};
 export const GameMode={Creative:'Creative',Survival:'Survival',Spectator:'Spectator'};
 export const EntityDamageCause={entityAttack:'entityAttack',override:'override'};
 export const EntitySwingSource={Attack:'Attack',None:'None',Mine:'Mine',UseItem:'UseItem',Interact:'Interact',Build:'Build',DropItem:'DropItem',ThrowItem:'ThrowItem',Event:'Event'};

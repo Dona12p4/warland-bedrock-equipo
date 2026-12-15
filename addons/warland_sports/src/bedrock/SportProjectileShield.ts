@@ -1,10 +1,11 @@
+import { tickPlayers } from "./TickPlayers.js";
 import { system, world, type Entity, type Vector3 } from "@minecraft/server";
 
 const targets = new Set(["warland:soccer_ball_entity", "warland:frisbee_projectile", "warland:frisbee_dropped"]);
 const velocity = new Map<string, { value: Vector3; tick: number }>();
 
 export function rememberSportVelocity(entity: Entity): void {
-  try { if (entity.isValid()) velocity.set(entity.id, { value: { ...entity.getVelocity() }, tick: system.currentTick }); } catch {}
+  try { if (entity.isValid) velocity.set(entity.id, { value: { ...entity.getVelocity() }, tick: system.currentTick }); } catch {}
 }
 
 function restoreVelocity(entity: Entity): void {
@@ -35,17 +36,47 @@ world.afterEvents.projectileHitEntity.subscribe(event => {
     restoreVelocity(target);
   } catch { /* Bedrock may invalidate a projectile immediately after impact. */ }
 });
-world.afterEvents.entityRemove.subscribe(({ removedEntityId }) => { velocity.delete(removedEntityId); });
-
-// Ground discs are not part of the flight loop. Inspect only loaded discs near players.
-system.runInterval(() => {
-  const seen = new Set<string>();
-  for (const player of world.getAllPlayers()) {
+// Los discos en el suelo se siguen por ciclo de vida de la entidad; no se consulta el entorno de cada jugador en cada tick.
+const drops = new Map<string, Entity>();
+const dropped = "warland:frisbee_dropped";
+function track({ entity }: { entity: Entity }): void {
+  if (entity.isValid && entity.typeId === dropped) drops.set(entity.id, entity);
+}
+world.afterEvents.entitySpawn.subscribe(track);
+world.afterEvents.entityLoad.subscribe(track);
+world.afterEvents.entityRemove.subscribe(({ removedEntityId }) => {
+  velocity.delete(removedEntityId);
+  drops.delete(removedEntityId);
+});
+function recoverDrops(): void {
+  // Una recarga de scripts puede dejar entidades ya cargadas sin aviso de aparición.
+  const visited = new Set<string>();
+  for (const player of tickPlayers()) {
+    const d = player.dimension;
+    if (visited.has(d.id)) continue;
+    visited.add(d.id);
     try {
-      for (const disc of player.dimension.getEntities({ type: "warland:frisbee_dropped", location: player.location, maxDistance: 48 })) {
-        if (seen.has(disc.id)) continue;
-        seen.add(disc.id); detachNearbyHooks(disc); rememberSportVelocity(disc);
+      for (const entity of d.getEntities({ type: dropped })) track({ entity });
+    } catch { /* Se reintenta en la siguiente conciliación. */ }
+  }
+}
+system.run(recoverDrops);
+system.runInterval(recoverDrops, 100);
+system.runInterval(() => {
+  if (!drops.size) return;
+  const players = tickPlayers();
+  for (const [id, disc] of drops) {
+    if (!disc.isValid) { drops.delete(id); velocity.delete(id); continue; }
+    try {
+      const p = disc.location, dim = disc.dimension.id;
+      for (const player of players) {
+        if (!player.isValid || player.dimension.id !== dim) continue;
+        const q = player.location;
+        if ((p.x - q.x) ** 2 + (p.y - q.y) ** 2 + (p.z - q.z) ** 2 > 48 * 48) continue;
+        detachNearbyHooks(disc);
+        rememberSportVelocity(disc);
+        break;
       }
-    } catch { /* Retry when the dimension becomes available. */ }
+    } catch { /* La descarga de la entidad se gestiona arriba. */ }
   }
 }, 1);

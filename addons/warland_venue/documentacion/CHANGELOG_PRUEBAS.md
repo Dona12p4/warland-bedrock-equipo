@@ -1,5 +1,95 @@
 # Venue · registro de desarrollo y pruebas
 
+## 0.1.186 · 15 de diciembre de 2026 · Validada en juego (15/12)
+
+Comentario del usuario sobre la 0.1.185 (prueba en juego): casi perfecto, pero al empezar a acercarse el emblema se actualiza raro. Causas: la elevación subía de 12° a 30° con la cercanía y cada relevo de ancla (cada 13 bloques) nacía con fundido de entrada mientras la anterior se fundía, con dos emblemas y parpadeo. Ahora la elevación es fija a 12°, el relevo nace ya visible (`star_seed`) y la ancla vieja se retira de golpe; el fundido queda solo para mostrar u ocultar de verdad. Las cifras siguen mostrando la distancia. Detalle: [evidencias/0.1.186](evidencias/0.1.186/README.md). Validada por el usuario el 15/12: «ya probé el localizador y funciona correctamente, está hermoso». No empaquetada.
+
+## 0.1.185 · 15 de diciembre de 2026 · Por validar
+
+Instalada en el servidor de pruebas el 15/12 a las 02:49.
+
+Comentario del usuario sobre la 0.1.184 ([Video](evidencias/prueba%20localizacion.mp4)): marcador fijo (bien) pero bajo en el horizonte y de aparición brusca. Se reutiliza la ancla por jugador y el dibujo en dirección al infinito de la estrella de 0.1.181 para los cuatro eventos, sin recorte al borde, con cono de visión (0,829 / 0,8), elevación de 12° a 30° hacia un punto 40 bloques sobre el objetivo, fundido por fotograma en el cliente (`star_on` por sobrescritura privada, retirada tras el fundido), emblema por especie (`star_species` 0 a 7) y relevo de ancla sin parpadeo. Detalle: [evidencias/0.1.185](evidencias/0.1.185/README.md). Pruebas: 1.392/1.392.
+
+## 0.1.184 · 15 de diciembre de 2026 · Por validar
+
+Comentario del usuario sobre la 0.1.183 (video con el coloso a 600 bloques): la guía solo aparece al mirar (bien) pero el punto lejano sigue al jugador. Ancla real a 160 bloques o menos (emblema y cifras escalan con la distancia, máximo 5,2) y ancla intermedia fija por jugador a unos 120 bloques más allá, renovada solo por proximidad (40), rumbo (25°), movimiento del objetivo (16) o quedar detrás; distancia de visión del servidor de 12 chunks. Detalle: [evidencias/0.1.184](evidencias/0.1.184/README.md). Pruebas: 1.393/1.393. Instalada en el servidor de pruebas el 15/12 a las 02:16.
+
+## 0.1.183 · 15 de diciembre de 2026 · Por validar · Instalada en el servidor de pruebas el 15/12 a las 01:42
+
+Decisión del usuario con el jefe (15/12): guía unificada de colosos y eventos con punto guía, distancia en bloques y emblema de cada criatura en lugar de la estrella. Partículas por jugador (emblema `beacon_guide_<especie>` y cifras `beacon_guide_digit` del atlas del equipo), marca sobre el cuerpo hasta 64 bloques y punto de referencia a 56 más lejos, solo en el cono de visión, oculta a 30 y de vuelta a más de 34. Ampliada a Meteorito, Herrero y Grieta (misma guía, emblemas `beacon_guide_meteor/smith/rift` nuevos de Neon generados con `tools/event_emblems.py`); la estrella `fixed_event_N` se retira. Detalle: [evidencias/0.1.183](evidencias/0.1.183/README.md).
+
+Capa de Céfiro en vuelo creativo (error del usuario 15/12, con segunda opinión de Hydrogen): la capa se pliega y queda inactiva al volar, mantener Saltar o durante 12 ticks tras un toque; la ráfaga 0.1.174 pasa a 12 ticks y se cancela con un segundo toque o el inicio del vuelo; apertura automática tras 10 ticks de caída; sin freno vertical en creativo; `/warland:venue_medir_vuelo` registra el detalle tick a tick. Supervivencia y aventura sin cambios. Pruebas: 1.388/1.388.
+
+## 0.1.182 · 14 de diciembre de 2026 · Por validar
+
+Origen: cambio del equipo `e96ff95` (WARLAND 0.8.106) portado a nuestro código. Estrella de eventos como partículas `fixed_event_1..4` (0,6–96 bloques, cono de visión, oclusión), coloso con estrella anclada sobre el cuerpo cada 4 ticks y lluvia radiante de 270 estelas. Decisión: adopta la versión del equipo (WARLAND 0.8.106); retira la guía de búsqueda de colosos por decisión del usuario 14/12. Instalada en el servidor de pruebas el 14/12 a las 17:44. [Guion](evidencias/0.1.182/README.md).
+
+## 0.1.181 · 14 de diciembre de 2026 · Por validar
+
+Origen: cambios del equipo (WARLAND 0.8.104, fork 0.1.173) portados a nuestro código, lote 2. Estrella privada de eventos, lluvia radiante, avisos globales con `§f`, menú «WL > Activar eventos» con iconos, primera ficha del Bestiario, `registerAgenda`, ajustes de caja e iconos de 16 armaduras y pose de sujeción de las Dagas. Incluye la 0.1.179 y la 0.1.180, sin paquete. 1.373 pruebas automáticas correctas. [Guion](evidencias/0.1.181/README.md).
+
+Resultado parcial 14/12 ([prueba general](evidencias/test%20general.mp4)): Pasa [ind] armas y equipo (Dagas, Martillo, Báculo, Tótem, Gancho), invocación de coloso y método de búsqueda, y sin textos superpuestos con la pesca de Experiencias. Faltan capa, End, A3 (reconexión), comandos individuales y lluvia radiante. Sigue Por validar.
+
+Instalada el 14/12 a las 16:29 en modo autónomo autorizado por el usuario. Venue 0.1.181, Sports 1.10.52 y Experiencias 0.10.1 cargados junto a los 16 BP y 17 RP de WARLAND 0.8.104 del equipo; «Server started» sin errores propios (solo los dos errores de estructuras `warland:atlas_manantial` y `warland:atlas_palma` de WARLAND_BiomesParticles_BP, ajenos). Sin conflictos de alias de comandos. Respaldo `venue/integracion_servidor/respaldos/20261214_162921_39`. SHA `af99ebb12a099c3d8fa4629a4429b17583bc656f9735cf10748875d7636d78d0`.
+
+## 0.1.180 · 14 de diciembre de 2026 · Sin paquete (incluida en la 0.1.181)
+
+Origen: cambios del equipo (WARLAND 0.8.104, fork 0.1.173) portados a nuestro código, lote 1. Dagas 9 → 5 y Báculo 9 → 7 de daño; puerta del End para Dagas, Gancho, Impulso Cinético, Capa y dosel del Tótem; comandos renombrados a `warland:venue*`; HUD de equipo callado en El Pasado; guardas (solicitante inválido, limpieza al cambiar de dimensión), caché de jugadores por tick y reposo de 100 ticks del inventario de impacto; categoría de creativo del equipo. Incluye la A3 de la 0.1.179. 1.364 pruebas automáticas correctas; sin paquete. [Guion](evidencias/0.1.180/README.md).
+
+## 0.1.179 · 14 de diciembre de 2026 · Sin paquete (incluida en la 0.1.181)
+
+A3: la barra vanilla se reaplica con el tiempo restante al reconectar y cambiar de dimensión; el rechazo de la puerta nunca inicia la duración completa. 1.351 pruebas automáticas correctas; sin paquete. [Guion](evidencias/0.1.179/README.md).
+
+## 0.1.178 · 14 de diciembre de 2026 · Por validar
+
+Remonte retirado por decisión del usuario; resto de la capa sin cambios. Servidor de pruebas con `default-player-permission-level=member`. [Guion](evidencias/0.1.178/README.md).
+
+Instalada el 14/12 a las 14:34 por orden del usuario. Venue 0.1.178, Sports 1.10.50 y Experiencias 0.8.0 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_143407_794513685`. SHA `b6cfca10e800422ffc52db3f481be7c71598752082dbb091ce066985c954da80`.
+
+## 0.1.177 · 14 de diciembre de 2026 · Rechazo de diseño
+
+El usuario decide retirar el remonte: la capa queda como planeador con ráfaga y encantamientos. Se retira en la 0.1.178.
+
+El remonte anula la caída del picado (hasta 1,2) y luego suma el empuje. 1.345 pruebas automáticas correctas. [Guion](evidencias/0.1.177/README.md).
+
+Instalada el 14/12 a las 14:26 por orden del usuario. Venue 0.1.177, Sports 1.10.50 y Experiencias 0.8.0 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_142633_52`. SHA `a6e2c583fc3445599382a42e3013fe8231da0d98b516b1de16ab70447d8b5476`.
+
+## 0.1.176 · 14 de diciembre de 2026 · Falla parcial [ind]
+
+Resultado del jugador: planeo sin saltos de pose y temblor en primera persona «muchísimo mejor» (**Pasa [ind]**). Remonte: **Falla [ind]**, cae más rápido en vez de subir; el impulso no anulaba la caída del picado. Corrección en la 0.1.177.
+
+Corrige los fallos de la 0.1.175: frenazo visual solo con freno ≥ 0,3; remonte con energía total del picado (0,3–0,7) y aviso «Remonte». 1.344 pruebas automáticas correctas. [Guion](evidencias/0.1.176/README.md).
+
+Instalada el 14/12 a las 14:14 por orden del usuario. Venue 0.1.176, Sports 1.10.50 y Experiencias 0.7.2 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_141438_67`. SHA `b481c3b80fab664fea2517a8203874702606df3d1ca454b4e52749c28b51d7a2`.
+
+## 0.1.175 · 14 de diciembre de 2026 · Falla [ind]
+
+Resultado del jugador ([cefiros.mp4](evidencias/cefiros.mp4)): animaciones con saltos (el freno de mantenimiento mostraba la pose de frenazo cada ~0,5 s) y remonte imperceptible (solo medía velocidad horizontal). Ambas causas se corrigen en la 0.1.176.
+
+Animaciones R5 de la Capa según la propuesta de Neon (prioridades 1 y 2), aprobadas por el usuario tras ver las [poses renderizadas](previews/capa_cefiros/revision_05/hoja_poses_R5.png). Señales nuevas `brake` y `pullup`; picado calculado en el adjunto. 1.342 pruebas automáticas correctas. [Guion](evidencias/0.1.175/README.md).
+
+Instalada el 14/12 a las 13:57 por orden del usuario. Venue 0.1.175, Sports 1.10.50 y Experiencias 0.7.1 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_135702_667970403`. SHA `17b155dfb7b38719b2fa3d59a00d31e70d0a54129bbc9a7a40c28d75b3c9131a`.
+
+## 0.1.174 · 14 de diciembre de 2026 · Por validar
+
+Resultado comunicado por el jugador (14/12, [cefiro.mp4](evidencias/cefiro.mp4)): temblor en primera persona casi desaparecido, frenazo natural y ráfaga en creativo con Saltar: **Pasa [ind]**. Picado y remonte: No probado. Ningún hito Hecho.
+
+Resultado de la 0.1.173: sin parpadeo del icono y mejor vuelo en creativo, **Pasa [ind]**; en `normal` cae casi en caída libre (y 106→78 en ~2 s, [cefiro.mp4](evidencias/cefiro.mp4)). La 0.1.174 añade una frenada puntual, sube el umbral de picado a −0,70 y permite la ráfaga en creativo con Saltar (con retraso de 6 ticks para no confundirla con el doble salto). 1.340 pruebas automáticas correctas. [Guion](evidencias/0.1.174/README.md).
+
+Instalada el 14/12 a las 13:40 por orden del usuario. Venue 0.1.174, Sports 1.10.50 y Experiencias 0.7.1 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_134049_197396785`. SHA `270f0e45eba7334afe43aa8e4567ebde637cdd1c339a28f15a088636178ccecc`.
+
+## 0.1.173 · 14 de diciembre de 2026 · Por validar
+
+Resultado de la 0.1.172 en cliente: `sin pose` sigue temblando; `sin vertical` mejora pero cae en picado ([cefiro.mp4](evidencias/cefiro.mp4)). Causa: corrección vertical del servidor por tick. La 0.1.173 sostiene el planeo con caída lenta vanilla, deja el impulso solo en horizontal y sustituye el gesto de Agacharse en creativo por apertura automática al dejar de volar. Tras revisión de Hydrogen se añade un remonte puntual tras picado y se refuerza la detección de caída lenta ajena. 1.337 pruebas automáticas correctas. [Guion](evidencias/0.1.173/README.md).
+
+Instalada el 14/12 a las 13:28 por orden del usuario. Venue 0.1.173, Sports 1.10.50 y Experiencias 0.7.0 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_132807_324012690`. SHA `08225ef525800ea9adeba16edf7f776091cc370e25f87e12e537d5b8407d0b3f`.
+
+## 0.1.172 · 14 de diciembre de 2026 · Por validar
+
+Lote de estabilidad preparado por Claude con subagentes. `isVenueOperator` exige rol Operator; lecturas ilegibles de boleto de Grieta, botín pendiente, historial y puntero del registro se conservan sin escribir y avisan una vez; modo de diagnóstico de la Capa (`sin pose`, `sin vertical`) para aislar el temblor en primera persona; presentaciones de colosos para quien llega tarde, con una sola pausa por encuentro y tope de 120 ticks. 1.334 pruebas automáticas correctas. Sin BDS aislado ni cliente todavía. [Guion y evidencia](evidencias/0.1.172/README.md).
+
+Instalada el 14/12 a las 12:51 por orden del usuario. Venue 0.1.172, Sports 1.10.50 y Experiencias 0.6.1 cargados; «Server started» sin errores. Respaldo `venue/integracion_servidor/respaldos/20261214_125153_545342439`. SHA `99e3468f131096bf6bc69504d89283b70f8745d957e9a32b01ff5fce189086bc`.
+
 ## 0.1.171 · 14 de diciembre de 2026 · Por validar
 
 Entre 4:44 y 4:48 de «Colosos cinematcas.mp4» aparece el Búho de piedra. La 0.1.171 retira la estatua y activa el despegue R2 en la entidad. [BDS aislado](evidencias/0.1.171/bds_buho.log) registró 81 ticks de señal compartida con un observador simulado y sin observadores. 1.322 pruebas automáticas correctas. El servidor cargó Venue a las 01:30:08 de Bogotá con [826 archivos coincidentes](evidencias/0.1.171/entrega_verificada.json) y Sports intacto. [Prueba visual pendiente](evidencias/0.1.171/README.md).

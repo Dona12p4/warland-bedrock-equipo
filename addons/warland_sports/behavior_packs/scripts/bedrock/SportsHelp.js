@@ -24,7 +24,7 @@ async function showGuide(player, title, steps) {
     const buttons = steps.map(([label, icon], index) => [
         String(index), label, icon
     ]);
-    while (player.isValid()) {
+    while (player.isValid) {
         const [label, , detail] = steps[selected];
         const selection = await choose(player, title, `${selected + 1}. ${label}\n\n${detail}`, [...buttons, back]);
         if (selection === "back" || selection === "close")
@@ -34,7 +34,7 @@ async function showGuide(player, title, steps) {
     return "close";
 }
 export async function showFirstSteps(player, ultimateByField, soccerTeams) {
-    while (player.isValid()) {
+    while (player.isValid) {
         const topic = await choose(player, "Primeros pasos", "Elige una guía. Dentro, toca una acción para ver cómo se hace.", [
             ["locker", "Usar mi taquilla", "locker_guide"],
             ["jersey", "Elegir mi camiseta de práctica", "global_team"],
@@ -51,7 +51,7 @@ export async function showFirstSteps(player, ultimateByField, soccerTeams) {
     return "close";
 }
 export async function showSoundSamples(player) {
-    while (player.isValid()) {
+    while (player.isValid) {
         const sample = await choose(player, "Muestras de sonido", "Toca una jugada para escucharla. Solo tú oyes la muestra.", [
             ["warland.sport.disc_throw", "Lanzamiento de frisbee", "ultimate"], ["warland.sport.ball_kick", "Chute de balón", "soccer"],
             ["warland.preview.point", "Punto", "sound_point"], ["warland.preview.catch", "Captura", "sound_catch"],

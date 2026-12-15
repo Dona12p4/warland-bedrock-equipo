@@ -309,6 +309,7 @@ test('Guadaña impide destruir en creativo con componente nativo, sin cambiar es
  // R20 permanece inmutable; se aplican los cambios posteriores de interfaz y balance.
  proposed['minecraft:item'].components['minecraft:interact_button']=false;
  proposed['minecraft:item'].components['minecraft:damage']={value:10};
+ proposed['minecraft:item'].description.menu_category={category:'equipment',group:'minecraft:itemGroup.name.axe'};
  proposed['minecraft:item'].components['minecraft:repairable'].repair_items.push({items:['warland_meteor:astral_repair_core'],repair_amount:'query.max_durability'});
  assert.deepEqual(EQUIPMENT_ITEMS['void_scythe.json'],proposed,'R20 conserva mecánicas y estadísticas');
  assert.equal(c['minecraft:damage'].value,10);assert.equal(c['minecraft:durability'].max_durability,2031);

@@ -9,12 +9,12 @@ const props = new Map(), entityProperties = new Map(), entities = [], player = {
 const dimension = { id: "overworld", getEntities: ({ type }) => entities.filter(e => e.typeId === type), getBlock: () => ({ isAir: !floor, isLiquid: false }) };
 player.dimension = dimension;
 const dummy = { id: "d", typeId: "warland:test_dummy_red", location: { x: 1, y: 2, z: 0 }, dimension,
-  isValid: () => true,
+  isValid: true,
   getDynamicProperty: key => props.get(key), setDynamicProperty: (key, value) => props.set(key, value),
   getProperty: key => entityProperties.get(key) ?? false, setProperty: (key, value) => entityProperties.set(key, value),
   tryTeleport(to, options) { assert.equal(options.checkForBlocks, true); if (blocked) return false; this.location = to; return true; } };
 entities.push(dummy);
-const ctx = { world: { getAllPlayers: () => [player], afterEvents: { entityLoad: { subscribe() {} } } }, system: { runInterval() {} }, sportsWorldState: { number: () => enabled ? 1 : 0 }, Math, Object, Set, Map };
+const ctx = { tickPlayers: () => [player], world: { getAllPlayers: () => [player], afterEvents: { entityLoad: { subscribe() {} } } }, system: { runInterval() {} }, sportsWorldState: { number: () => enabled ? 1 : 0 }, Math, Object, Set, Map };
 runInNewContext(code, ctx);
 const a = ctx.api;
 assert.equal(a.closestDummy(player), dummy);

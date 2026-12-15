@@ -76,12 +76,12 @@ function giveDisc(player, color = "blue") {
 function removeEmptySource(source) {
     const id = source.id;
     try {
-        if (source.isValid())
+        if (source.isValid)
             source.remove();
         emptySources.delete(id);
     }
     catch {
-        if (source.isValid())
+        if (source.isValid)
             emptySources.set(id, source);
         else
             emptySources.delete(id);
@@ -299,14 +299,14 @@ world.afterEvents.itemCompleteUse?.subscribe(({ source, itemStack }) => {
 });
 system.runInterval(() => {
     for (const [id, source] of emptySources) {
-        if (source.isValid())
+        if (source.isValid)
             removeEmptySource(source);
         else
             emptySources.delete(id);
     }
     for (const [id, charge] of charges) {
         try {
-            if (!charge.player.isValid() || charge.generation !== ultimateModeGeneration()) {
+            if (!charge.player.isValid || charge.generation !== ultimateModeGeneration()) {
                 charges.delete(id);
                 continue;
             }
@@ -344,7 +344,7 @@ system.runInterval(() => {
     for (const [id, flight] of flights) {
         const disc = flight.entity;
         try {
-            if (!disc.isValid()) {
+            if (!disc.isValid) {
                 flights.delete(id);
                 continue;
             }
@@ -494,7 +494,7 @@ system.runInterval(() => {
                     disc.remove();
                 }
                 catch (error) {
-                    if (disc.isValid()) {
+                    if (disc.isValid) {
                         dropped.remove();
                         throw error;
                     }
@@ -532,7 +532,7 @@ system.runInterval(() => {
         catch (error) {
             // A transient block/API failure must not leave a valid disc unmanaged.
             try {
-                if (!disc.isValid())
+                if (!disc.isValid)
                     flights.delete(id);
                 else if (system.currentTick >= (flight.nextErrorLog ?? 0)) {
                     flight.nextErrorLog = system.currentTick + 200;
@@ -552,7 +552,7 @@ system.runInterval(() => {
         tickFieldReceptions();
 }, 1);
 world.afterEvents.playerInteractWithEntity.subscribe(({ player, target }) => {
-    if (target.typeId !== "warland:frisbee_dropped" || !target.isValid())
+    if (target.typeId !== "warland:frisbee_dropped" || !target.isValid)
         return;
     const variant = target.getComponent("minecraft:variant")?.value ?? 0;
     const colors = ["blue", "red", "white", "gold"];

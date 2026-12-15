@@ -148,7 +148,7 @@ class ImpactFormationSuite(AdaptiveCraterSuite):
 
     def configure(self):
         super().configure()
-        self.server.custom('warland_venue:ajuste formationV2 true', 'Ajuste formationV2: ON.', 10)
+        self.server.custom('warland:venue_ajuste formationV2 true', 'Ajuste formationV2: ON.', 10)
 
     def fixture(self, material='slope'):
         OpenTerrainSuite.fixture(self, material if material in ('water', 'lava') else 'stone')

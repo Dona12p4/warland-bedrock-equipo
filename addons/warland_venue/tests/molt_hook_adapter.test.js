@@ -169,3 +169,10 @@ test('Sólo la caída sobre el suelo anclado se amortigua, una vez por lanzamien
   }finally{block.typeId='minecraft:stone';world.afterEvents.playerLeave.fire({playerId:p.id});}
  }
 });
+
+test('Gancho: en el End no dispara, avisa y no gasta recarga, desgaste ni animación',()=>{
+  const p=new Player();p.dimension={...dim,id:'minecraft:the_end'};
+  component.onUse({source:p});component.onUseOn({source:p});
+  assert.equal(p.text,'§7El Umbral bloquea el desplazamiento de este objeto.');
+  assert.equal(p.props.size,0);assert.equal(p.wear.damage,0);assert.equal(p.animations,0);assert.deepEqual(p.cooldowns,[]);
+});

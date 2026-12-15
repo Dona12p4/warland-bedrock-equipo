@@ -16,7 +16,7 @@ const system = { currentTick: 0, runInterval(fn, period) { assert.equal(period, 
 function step(ms, ticks) { now += ms; system.currentTick += ticks; interval(); }
 const key = f => `${f.dimension}:${f.x}:${f.y}:${f.z}`;
 const strictSoccerMatches = { read: f => matches.get(key(f)), finish(f) { const m = matches.get(key(f)); if (!m || m.status !== "active") return null; m.status = "finished"; return { ...m }; } };
-const context = { world, system, soccerTeamsEnabled: () => true, ActionBar: { showScore: (_p, value) => scores.push(value) }, hasSelectedDisc: p => !!p.disc, membership: p => p.member ?? null, strictSoccerMatches, soccerMembers: { releaseFinished(f, serial) {
+const context = { tickPlayers: () => world.getAllPlayers(), world, system, soccerTeamsEnabled: () => true, ActionBar: { showScore: (_p, value) => scores.push(value) }, hasSelectedDisc: p => !!p.disc, membership: p => p.member ?? null, strictSoccerMatches, soccerMembers: { releaseFinished(f, serial) {
   releases.push([key(f), serial]);
   if (failRelease) throw Error("release unavailable");
 } }, soccerDiagnostic() {}, Date: { now: () => now }, JSON, Number, Error, Math, console: { warn: m => warnings.push(m) } };

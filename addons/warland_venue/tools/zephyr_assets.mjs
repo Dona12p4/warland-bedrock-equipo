@@ -1,3 +1,4 @@
+import {equipmentMenu} from './menu_category.mjs';
 import {owlBoxes} from '../src/core/ColossusBody.ts';
 import {compactConstantTracks} from './constant_tracks.mjs';
 import fs from 'node:fs';
@@ -10,7 +11,7 @@ export function buildZephyr(root,write){
  const rp='resource_packs/',bp='behavior_packs/',ns='warland_meteor:';
  const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
  const owl='golden_owl',cape='zephyr_cloak',panel='zephyr_panel',feather='zephyr_feather';
- for(const [id,src] of [[owl,'colosos/buho_aureo/revision_03/buho_aureo'],[cape,'items/capa_cefiros/revision_04/capa_cefiros']]){
+ for(const [id,src] of [[owl,'colosos/buho_aureo/revision_03/buho_aureo'],[cape,'items/capa_cefiros/revision_05/capa_cefiros']]){
    const bb=read('../models_src/'+src+'.bbmodel'),bird=id===owl;
    const geo=riftGeometry(bb,id,bird?{boundsWidth:23,boundsHeight:16,boundsOffset:[0,4,0]}:{boundsWidth:5,boundsHeight:4,boundsOffset:[0,1,0]});
    const bones=geo['minecraft:geometry'][0].bones, safe=name=>name.replace(/-(\d+)/g,'_neg_$1');
@@ -28,6 +29,12 @@ export function buildZephyr(root,write){
      clip.bones=Object.fromEntries(Object.entries(clip.bones).map(([n,b])=>[safe(n),b]));
      if(bird&&clip.bones.raiz)delete clip.bones.raiz.position; // The server moves the hitbox along with the bird.
      clips[c.name]=clip;aliases[key]=c.name;
+   }
+   if(!bird){
+     // Aleteo del viento en las puntas del picado: cada pluma suma un temblor suave a su clave de flecha.
+     for(const track of Object.entries(clips[aliases.picado].bones).filter(([n])=>n.startsWith('pluma')).map(([,t])=>t)){
+       for(const [time,v] of Object.entries(track.rotation))track.rotation[time]=[v[0],v[1],v[2]+' + math.sin(q.anim_time * 900) * 1.8'];
+     }
    }
    let states;
    if(bird){
@@ -73,34 +80,46 @@ export function buildZephyr(root,write){
        geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}});
    }else{
      const open='v.zephyr_mode > 0',close='v.zephyr_mode == 0';
-     const up='v.zephyr_look < -12',level='v.zephyr_look > -6',burstUp='v.zephyr_mode == 2 && '+up;
+     // Modos: 0 reposo, 1 planeo, 2 ráfaga, 3 frenazo. Cada efecto suena una sola vez por señal:
+     // v.zephyr_seen recuerda el modo ya reproducido hasta que el modo cambie.
+     const up='v.zephyr_look < -12',fresh=m=>'v.zephyr_mode == '+m+' && (v.zephyr_seen ?? 0) != '+m;
+     const seen=m=>({on_entry:['v.zephyr_seen = '+m+';']});
      states={
        reposo:{animations:['reposo'],transitions:[{despliegue:open}]},
        despliegue:{animations:['despliegue'],blend_transition:.18,transitions:[{repliegue:close},{planeo:'q.any_animation_finished'}]},
-       planeo:{animations:[{planeo:'1.0 - v.zephyr_flap'},{aleteo:'v.zephyr_flap'}],blend_transition:.32,transitions:[{repliegue:close},{rafaga:burstUp}]},
-       rafaga:{animations:['rafaga'],blend_transition:.24,transitions:[{repliegue:close},{planeo:level+" || v.zephyr_mode == 1"}]},
+       // El picado (v.zephyr_dive, 0..1) mezcla la pose de flecha y atenúa planeo y aleteo en la misma proporción.
+       planeo:{animations:[{planeo:'(1.0 - v.zephyr_flap) * (1.0 - v.zephyr_dive)'},{aleteo:'v.zephyr_flap * (1.0 - v.zephyr_dive)'},{picado:'v.zephyr_dive'}],blend_transition:.32,
+         transitions:[{repliegue:close},{frenazo:fresh(3)},{rafaga:fresh(2)+' && '+up}]},
+       frenazo:{...seen(3),animations:['frenazo'],blend_transition:.1,transitions:[{repliegue:close},{planeo:'q.any_animation_finished'}]},
+       rafaga:{...seen(2),animations:['rafaga'],blend_transition:.24,transitions:[{repliegue:close},{planeo:'q.any_animation_finished'}]},
        repliegue:{animations:['repliegue'],blend_transition:.22,transitions:[{despliegue:open},{reposo:'q.any_animation_finished'}]}
      };
-     for(const [n,name] of ['stop','glide','burst'].entries()){
-       const timing={animation_length:n?1:.32,...(n?{loop:true}:{})};
+     // Postura del jugador: 3 es un efecto de un solo disparo; el resto repite su señal.
+     const dive='math.hermite_blend(math.clamp((q.head_x_rotation(0) - 18) / 30, 0, 1))';
+     for(const [n,name] of ['stop','glide','burst','brake'].entries()){
+       const timing=n>2?{animation_length:.55}:{animation_length:n?1:.32,...(n?{loop:true}:{})};
        // The signal also runs on the local first-person pass. It never touches a bone.
        clips['animation.warland_venue.zephyr_signal_'+name]={...timing,
          timeline:{'0.0':['v.zephyr_state = '+n+';','v.zephyr_update = q.life_time;']}};
        const angle='v.zephyr_tilt',lag='v.zephyr_lag_yaw',bank='v.zephyr_bank';
        const tilt='('+angle+' ?? 0)',lean='('+bank+' ?? 0)';
-       const target=n?(n===1?'78':'62')+' + 0.52 * math.clamp(q.head_x_rotation(0), -65, 65)':'0';
+       const pitch='0.52 * math.clamp(q.head_x_rotation(0), -65, 65)';
+       const target=['0','78 + '+pitch+' + 4 * '+dive,'62 + '+pitch,'35'][n];
        const smooth=angle+' = math.lerp('+tilt+', '+target+', math.clamp(7 * q.delta_time, 0, 1)); return '+angle+';';
        const yaw='q.body_y_rotation';
        const bankTarget=n?'math.clamp(0.74 * math.min_angle('+yaw+' - '+lag+'), -18, 18)':'0';
        const roll=lag+' = math.lerprotate(('+lag+' ?? '+yaw+'), '+yaw+', math.clamp(q.delta_time * 4, 0, 1)); '+
          bank+' = math.lerp('+lean+', '+bankTarget+', math.clamp(q.delta_time * 8, 0, 1)); return '+bank+';';
        const raised='math.clamp((78 - '+tilt+') / 32, 0, 1)';
-       const arm=(side)=>({rotation:[n?'-176 - this':0,n?'-this':0,n?(side*4)+' - this':0]});
+       const arm=(side)=>({rotation:[n?'-176 - this':0,n?'-this':0,n?(side*([4,4,4,35][n]))+' - this':0]});
        const head={rotation:['-'+tilt+' - this','-this','-'+lean+' - this'],
          position:[0,'4 * (1 - math.cos('+tilt+'))','-4 * math.sin('+tilt+')']};
        // The vanilla leg pivots are siblings of the waist, 1.9 px either side of it.
        // Banking displaces those pivots by (R - I) * offset from the waist centre.
-       const leg=(side)=>({rotation:[tilt+' + 3 + 8 * '+raised+' + '+side+' * 0.16 * '+lean+' - this',0,lean],
+       const legLift=n===3?' - 52':' + 3 + 8 * '+raised;
+       // En picado las piernas se juntan: cierre en Z proporcional al factor de picado.
+       const legZ=side=>n===1?lean+' + '+side+' * 3 * '+dive:lean;
+       const leg=(side)=>({rotation:[tilt+legLift+' + '+side+' * 0.16 * '+lean+' - this',0,legZ(side)],
          position:[(-side*1.9)+' * (math.cos('+lean+') - 1)',(-side*1.9)+' * math.sin('+lean+')',0]});
        clips['animation.warland_venue.zephyr_pose_'+name]={...timing,blend_weight:'1.0 - (v.is_first_person ?? 1.0)',
          bones:{waist:{rotation:[smooth,0,roll]},...(n?{head,leftLeg:leg(-1),rightLeg:leg(1)}:{}),
@@ -111,7 +130,7 @@ export function buildZephyr(root,write){
        textures:{default:tex,enchanted:'textures/misc/enchanted_actor_glint'},
        animations:{...aliases,offset:'animation.armor.chestplate.offset',movement:controller},
        scripts:{parent_setup:'v.chest_layer_visible = 0.0;',pre_animation:[
-         "v.zephyr_look = math.lerp((v.zephyr_look ?? 0.0), (c.owning_entity->q.head_x_rotation(0)), math.clamp(q.delta_time * 7.0, 0.0, 1.0)); v.zephyr_flap = math.hermite_blend(math.clamp((-v.zephyr_look - 6.0) / 24.0, 0.0, 1.0)); t.age = (c.owning_entity->q.life_time) - ((c.owning_entity->v.zephyr_update) ?? -100.0); t.local = (c.owning_entity->q.cooldown_time_remaining('slot.armor.chest')); v.zephyr_mode = (c.owning_entity->q.is_on_ground) ? 0.0 : t.age < 2.0 ? ((c.owning_entity->v.zephyr_state) ?? 0.0) : (t.local > 1.6 ? 2.0 : (t.local > 0.05 ? 1.0 : 0.0));"],animate:[{offset:'!c.is_first_person'},{movement:'!c.is_first_person'}]},render_controllers:[{'controller.render.armor':'!c.is_first_person'}]}}});
+         "v.zephyr_look = math.lerp((v.zephyr_look ?? 0.0), (c.owning_entity->q.head_x_rotation(0)), math.clamp(q.delta_time * 7.0, 0.0, 1.0)); v.zephyr_flap = math.hermite_blend(math.clamp((-v.zephyr_look - 6.0) / 24.0, 0.0, 1.0)); v.zephyr_dive = math.hermite_blend(math.clamp((v.zephyr_look - 18.0) / 30.0, 0.0, 1.0)); t.age = (c.owning_entity->q.life_time) - ((c.owning_entity->v.zephyr_update) ?? -100.0); t.local = (c.owning_entity->q.cooldown_time_remaining('slot.armor.chest')); v.zephyr_mode = (c.owning_entity->q.is_on_ground) ? 0.0 : t.age < 2.0 ? ((c.owning_entity->v.zephyr_state) ?? 0.0) : (t.local > 1.6 ? 2.0 : (t.local > 0.05 ? 1.0 : 0.0)); v.zephyr_seen = (v.zephyr_mode == (v.zephyr_seen ?? 0.0)) ? v.zephyr_seen : 0.0;"],animate:[{offset:'!c.is_first_person'},{movement:'!c.is_first_person'}]},render_controllers:[{'controller.render.armor':'!c.is_first_person'}]}}});
    }
    if(id==='zephyr_cloak')compactConstantTracks(clips);
    write(rp+'animations/'+id+'.animation.json',{format_version:'1.8.0',animations:clips});
@@ -143,7 +162,7 @@ export function buildZephyr(root,write){
  const catalog=read(rp+'textures/item_texture.json');
  for(const id of [cape,panel,feather]){
    const icon='warland_venue_'+id;catalog.texture_data[icon]={textures:'textures/items/'+icon};
-   write(bp+'items/'+id+'.json',{format_version:'1.26.20','minecraft:item':{description:{identifier:ns+id,menu_category:{category:id===cape?'equipment':'items'}},
+   write(bp+'items/'+id+'.json',{format_version:'1.26.20','minecraft:item':{description:{identifier:ns+id,menu_category:id===cape?equipmentMenu(ns+id):{category:'items'}},
      components:{'minecraft:icon':icon,'minecraft:display_name':{value:'item.'+ns+id+'.name'},...(id===cape?{
        'minecraft:cooldown':{category:'warland_venue:zephyr_motion',duration:.05},'minecraft:wearable':{slot:'slot.armor.chest',protection:6},'minecraft:max_stack_size':1,
        'minecraft:durability':{max_durability:592},'minecraft:enchantable':{slot:'elytra',value:9},
