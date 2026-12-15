@@ -1,3 +1,7 @@
+## Guía de la partida 0.8.118 · 15 de diciembre de 2026
+
+La [guía del equipo](guia/README.md) reúne las 1.103 fichas, los 15 pendientes de Daniel Bodona y el calendario. La referencia es la partida local. El código y el mapa publicados conservan sus versiones.
+
 ## Picos y portales · 0.8.106 · 14 de diciembre de 2026
 
 La [progresión minera y los portales](PICOS-Y-PORTALES.md) se integraron con la Guía, el Observatorio, los deportes y la fauna de la 0.8.105. Se verificaron los 5.810 archivos de la entrega unificada en WARLAND 3 BETA, Shared y el complemento exportado. El cambio desde la 0.8.104 conservó los 46 archivos externos a paquetes y referencias, incluidos los 38 de la base de datos. El servidor independiente conserva su versión anterior.
