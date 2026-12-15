@@ -1,6 +1,6 @@
-## Guía de la partida 0.8.118 · 15 de diciembre de 2026
+## Guía de la partida 0.8.119 · 15 de diciembre de 2026
 
-La [guía del equipo](guia/README.md) reúne las 1.103 fichas, los 15 pendientes de Daniel Bodona y el calendario. La referencia es la partida local. El código y el mapa publicados conservan sus versiones.
+La [guía del equipo](guia/README.md) reúne las 1.103 fichas, incluidos los 18 biomas completables, los 13 pendientes de Daniel Bodona y el calendario. La referencia es la partida local. El código y el mapa publicados conservan sus versiones.
 
 ## Picos y portales · 0.8.106 · 14 de diciembre de 2026
 

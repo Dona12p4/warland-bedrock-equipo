@@ -1,16 +1,30 @@
-# WARLAND 3 · Guía de la beta 0.8.118
+# WARLAND 3 · Guía de la beta 0.8.119
 
-**[Abrir el archivo de la guía](WARLAND-0.8.118.html)** · [Pendientes de Daniel Bodona](#pendientes-de-daniel-bodona) · [Calendario de 30 días](#calendario-de-30-días)
+**[Abrir el archivo de la guía](WARLAND-0.8.119.html)** · [Pendientes de Daniel Bodona](#pendientes-de-daniel-bodona) · [Calendario de 30 días](#calendario-de-30-días)
 
 Para usar el buscador, los diagramas de fabricación y los filtros, abre el archivo de arriba y pulsa **Download raw file** (↓). Abre el HTML descargado en tu navegador. Funciona sin conexión y guarda tus marcas de revisión en ese navegador.
 
 | Pestaña | Contenido |
 | --- | --- |
 | Guía | 1.103 fichas, con filtros para Daniel Bodona (956) y Dark (147). Incluye 95 diagramas. |
-| Pendientes | 15 tareas de Daniel Bodona con evidencia, acciones y pruebas. |
+| Pendientes | 13 tareas de Daniel Bodona con evidencia, acciones y pruebas. |
 | Calendario | Retos y premios actuales, misiones de Warcoins y 93 actividades propuestas. Filtra por semana, autor o tipo. |
 
-La guía describe la partida local **WARLAND 3 BETA 0.8.118**. La [versión del repositorio](../../README.md) y el mapa descargable llevan su propio historial. Esta entrega solo actualiza la documentación.
+La guía describe la partida local **WARLAND 3 BETA 0.8.119**. La [versión del repositorio](../../README.md) y el mapa descargable llevan su propio historial. Esta entrega solo actualiza la documentación.
+
+## Biomas
+
+Abre **Bitácora → Guía → Biomas** para consultar tus visitas. Para descubrir una zona, permanece dentro de ella **10 segundos seguidos**. Puedes caminar dentro de la zona. Si sales antes, la cuenta vuelve a cero. Cada jugador lleva su propio registro.
+
+| Zona | Lugares que cuentan |
+| --- | --- |
+| Mundo normal · 10 | Bosque de amatista, Bosque de zafiros, Bosque de otoño, Caverna pálida, Costa tropical, Océano de musgo, Oasis de desierto, Playa de palmeras, Orilla de los cerezos y Selva de manglares. |
+| Umbral · 5 | Raicero Resonante, Cuenca de Ceniza, Hondonada Silente, Bosque de las Miradas y Sepulcro de Niebla. |
+| Grutas · 3 | Jardín de Esporas, Pozas de Fulgor y Bóveda de Nácar. Baja a la sala para que empiece la cuenta. |
+
+Minecraft registra la visita automáticamente. En la guía descargada puedes marcar cada visita a mano. Las marcas se guardan en el navegador y son independientes de la partida.
+
+**Impostor.** Si recibiste una tarjeta vacía, al volver a encontrarlo podrás ver el aviso con su nombre y retrato una vez más. Esto conserva tu progreso en Safari.
 
 ## Pendientes de Daniel Bodona
 
@@ -21,13 +35,11 @@ La guía describe la partida local **WARLAND 3 BETA 0.8.118**. La [versión del 
 - **Las misiones de gruta no dicen qué bajas cuentan.** Nombrar las cinco especies válidas en el objetivo o revisar la lista de bajas. Usar una sola lista para la interfaz y el contador.
 - **El objetivo de las Pozas solo verifica el bloque.** Si la exploración es obligatoria, comprobar la región y el origen. Si vale cualquier ubicación, aclarar el objetivo.
 
-### Decisiones de diseño (7)
+### Decisiones de diseño (5)
 
 - **Resina y fulgurita devuelven una de cuatro.** Decidir si debe ser irreversible. Si se recupera el coste, distinguir los bloques colocados de los depósitos naturales.
 - **Los tres bloques refinados no se descomponen.** Decidir si el compromiso de material es intencionado. Si se permite volver atrás, entregar nueve lingotes por bloque y comprobar que no se duplica material.
 - **Falta explicar dónde encontrar la máquina de garra.** Verificar que el jugador puede encontrar y usar al menos una. Añadir la ruta al punto de acceso.
-- **Dos regiones carecen de ficha propia.** Añadir las dos fichas y enlazar el acceso, las criaturas y los materiales de cada una.
-- **Diez paisajes sin páginas individuales de jugador.** Añadir una entrada por descubrimiento, con su imagen y entorno, sin revelar coordenadas.
 - **Dos creepers se reservan para más adelante.** Mantener el aviso de reserva. Al habilitarlas, revisar aparición, avistamiento, logro y botín en la misma entrega.
 - **Once piezas sin referencia directa en las plantillas.** Buscar colocación dinámica, cambios de estado y uso en el mapa guardado antes de considerar una retirada. No borrar por este resultado.
 
