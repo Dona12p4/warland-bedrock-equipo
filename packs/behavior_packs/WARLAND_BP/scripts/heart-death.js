@@ -1,3 +1,4 @@
+import { operator } from './operators.js';
 import {world,system,GameMode} from '@minecraft/server';
 
 // This module is installed ONLY in the optimized world's existing Base pack.
@@ -160,7 +161,7 @@ system.runInterval(tick,1);
 system.afterEvents.scriptEventReceive.subscribe(e=>{
  if(e.id!=='warland:heart_preview')return;
  const p=e.sourceEntity;
- if(p?.typeId!=='minecraft:player'||!['danielgamersc','hatsudemiku'].includes(p.name.toLowerCase()))return;
+ if(p?.typeId!=='minecraft:player'||!operator(p))return;
  if(active||queue.length){p.sendMessage('§7Espera a que termine la animación actual.');return;}
  queue.push({id:'preview',name:p.name});startNext();
 });

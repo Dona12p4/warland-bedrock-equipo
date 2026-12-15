@@ -1,0 +1,45 @@
+{
+  "resource_pack_name": "warland_sports",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "warland_frisbee_blue": {
+      "textures": "textures/items/frisbee_blue"
+    },
+    "warland_frisbee_red": {
+      "textures": "textures/items/frisbee_red"
+    },
+    "warland_frisbee_white": {
+      "textures": "textures/items/frisbee_white"
+    },
+    "warland_frisbee_gold": {
+      "textures": "textures/items/frisbee_gold"
+    },
+    "warland_soccer_ball_classic": {
+      "textures": "textures/items/soccer_ball_classic"
+    },
+    "warland_soccer_ball_neon": {
+      "textures": "textures/items/soccer_ball_neon"
+    },
+    "warland_soccer_ball_retro": {
+      "textures": "textures/items/soccer_ball_retro"
+    },
+    "warland_soccer_boot": {
+      "textures": "textures/items/soccer_boot"
+    },
+    "warland_sports_menu": {
+      "textures": "textures/items/sports_menu"
+    },
+    "warland_goalkeeper_gloves": {
+      "textures": "textures/items/goalkeeper_gloves"
+    },
+    "warland_development_tools": {
+      "textures": "textures/items/menu_movement"
+    },
+    "warland_team_jersey_red": {
+      "textures": "textures/items/team_shirt_red"
+    },
+    "warland_team_jersey_blue": {
+      "textures": "textures/items/team_shirt_blue"
+    }
+  }
+}

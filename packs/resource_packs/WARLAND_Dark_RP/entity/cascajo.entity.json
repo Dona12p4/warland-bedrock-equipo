@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:cascajo",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/cascajo"
+      },
+      "geometry": {
+        "default": "geometry.warland.cascajo"
+      },
+      "animations": {
+        "reposo": "animation.warland.cascajo.reposo",
+        "lateral": "animation.warland.cascajo.lateral",
+        "pinzas": "animation.warland.cascajo.pinzas",
+        "chasquido": "animation.warland.cascajo.chasquido"
+      },
+      "scripts": {
+        "scale": "1.0",
+        "animate": [
+          {
+            "reposo": "(query.property('warland:maniobra') == 0) && !v.wl_moving"
+          },
+          {
+            "lateral": "v.wl_moving"
+          },
+          {
+            "pinzas": "query.property('warland:maniobra') == 2"
+          },
+          {
+            "chasquido": "query.property('warland:maniobra') == 3"
+          }
+        ],
+        "pre_animation": [
+          "v.wl_moving = query.property('warland:maniobra') == 1 || ((query.property('warland:maniobra') == 0) && q.ground_speed > 0.06);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ]
+    }
+  }
+}

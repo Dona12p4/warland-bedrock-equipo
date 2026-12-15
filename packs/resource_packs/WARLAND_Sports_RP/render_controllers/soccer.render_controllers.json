@@ -1,0 +1,46 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.soccer_ball": {
+      "arrays": {
+        "textures": {
+          "Array.styles": [
+            "Texture.classic",
+            "Texture.neon",
+            "Texture.retro"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.styles[query.variant]"
+      ]
+    },
+    "controller.render.goalkeeper_gloves": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ]
+    },
+    "controller.render.soccer_boot": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    },
+    "controller.render.soccer_ball_held": {
+      "geometry": "Geometry.default",
+      "materials": [{ "*": "Material.default" }],
+      "textures": ["Texture.default"]
+    }
+  }
+}

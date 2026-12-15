@@ -1,3 +1,4 @@
+import {createCaverns,localToWorld} from './umbral-caverns.js';
 import {createTerrainStreaming,verifyChunkShell} from './umbral-streaming.js';
 import {createChunkIntegrity,preservingDimension,shellPresent} from './umbral-chunk-integrity.js';
 import {safeArrivalBiome} from './umbral-warden-policy.js';
@@ -56,6 +57,13 @@ function legacyTerrainAt(x,z){
 }
 const key=(x,z)=>`wl_umbral_c3_${x}_${z}`;
 export const hasGeneratedRecord=(x,z)=>world.getDynamicProperty(key(x,z))===true;
+export const caverns=createCaverns({store:world,recorded:hasGeneratedRecord,surfaceAt,hash,arrival:cfg.arrival});
+export const oreTerrain={isReady:(cx,cz)=>isGenerated(cx,cz),surfaceAt,
+ silent(x,z){
+  const s=generatedBiomeAt(x,z);
+  return s.revision>=7&&biomeAt(Math.floor(x/2)*2+.5,Math.floor(z/2)*2+.5).id==='silent'&&biomeAt(x+.5,z+.5).id==='silent'&&biomeAt(x,z).id==='silent';
+ },
+ pockets:(x,z)=>caverns.pockets(x,z)};
 const integrity=createChunkIntegrity({system,dimension:()=>world.getDimension(DIM),recorded:hasGeneratedRecord});
 export const isGenerated=integrity.ready;
 export function generatedBiomeAt(x,z){
@@ -85,12 +93,15 @@ export function ensureChunk(cx,cz){
   const repair=yield* preservingDimension(real,cx,cz,{recorded:hasGeneratedRecord(cx,cz)});
   if(repair.adopt){integrity.accept(cx,cz);resolve(true);return;}
   const d=repair.dimension;
+  const site=caverns.admit(cx,cz);
   if(hasGeneratedRecord(cx,cz))console.warn('[UMBRAL] Reparando chunk End marcado como completo '+cx+','+cz+'; celdas conservadas '+repair.preserved);
 
   // Clear only a newly generated cavity; keep vanilla Nether generation.
+  // Seal the bottom before any slice of the new chunk can be opened.
+  fill(d,x0,0,z0,x0+15,0,z0+15,'minecraft:bedrock');
   fill(d,x0,32,z0,x0+15,111,z0+15,'minecraft:air');yield;
   fill(d,x0,112,z0,x0+15,191,z0+15,'minecraft:air');yield;
-  fill(d,x0,0,z0,x0+15,31,z0+15,'warland:umbral_stone');yield;
+  fill(d,x0,1,z0,x0+15,31,z0+15,'warland:umbral_stone');yield;
   fill(d,x0,192,z0,x0+15,255,z0+15,'warland:umbral_stone');yield;
   for(let x=x0;x<x0+16;x+=2)for(let z=z0;z<z0+16;z+=2){
    const t=terrainAt(x+.5,z+.5),stone=hash(x,z,24)>.84?'warland:umbral_tile':'warland:umbral_stone',biome=biomeAt(x+.5,z+.5);
@@ -102,6 +113,7 @@ export function ensureChunk(cx,cz){
   }
   yield* decorate(d,x0,z0,{surfaceAt,biomeAt,noise,hash});
   yield* decorateUmbralLandmarks(d,x0,z0,{surfaceAt,biomeAt,hash,blendAt:reliefBlendAt,BlockPermutation});
+  if(site)yield* caverns.draw(site,cx,cz,(x,low,z,high,id)=>fill(d,x,low,z,x,high,z,id));
   // Roof/floor bedrock protect the outer boundary without a visible End sky.
   fill(d,x0,0,z0,x0+15,0,z0+15,'minecraft:bedrock');fill(d,x0,255,z0,x0+15,255,z0+15,'minecraft:bedrock');
   verifyChunkShell(d,cx,cz);
@@ -150,6 +162,77 @@ const originalTerrain=createOriginalTerrain({world,system,isGenerated,reconstruc
  return yield* reconstructOriginalLayout(cx,cz,{surfaceAt,decorateChunk:function*(d,x0,z0){
   yield* decorate(d,x0,z0,{surfaceAt,biomeAt,noise,hash});
   yield* decorateUmbralLandmarks(d,x0,z0,{surfaceAt,biomeAt,hash,blendAt:reliefBlendAt,BlockPermutation});
+  // Reproduce carved air and decorations in the virtual occupancy snapshot.
+  const site=caverns.saved(cx,cz);
+  if(site)yield* caverns.draw(site,cx,cz,(x,low,z,high,id)=>{
+   for(let y=low;y<=high;y++)d.getBlock({x,y,z}).setPermutation({type:{id}});
+  });
  }});
 }});
 export const originallyOccupied=originalTerrain.occupied;
+
+// The admin travels to the mouth. The descent and both chambers remain playable.
+// The admin preview owns one temporary area. Serialize overlapping requests
+// so one visitor cannot remove another visitor's active ticket.
+let previewQueue=Promise.resolve();
+export function prepareCavern(origin,wanted){
+ const visit=previewQueue.then(()=>prepareRegion(origin,wanted));
+ previewQueue=visit.catch(()=>{});
+ return visit;
+}
+async function prepareRegion(origin,wanted){
+ const gx=Math.floor(origin.x/144),gz=Math.floor(origin.z/144);
+ let site;
+ outer:for(let ring=1;ring<=20;ring++){
+  for(let i=-ring;i<=ring;i++)for(let j=-ring;j<=ring;j++){
+   if(Math.max(Math.abs(i),Math.abs(j))!==ring)continue;
+   site=caverns.plan(gx+i,gz+j,wanted);if(site)break outer;
+  }
+  await new Promise(resolve=>system.run(resolve));
+ }
+ if(!site)throw Error('No se encontró otra entrada cercana.');
+ const dim=world.getDimension(DIM),area='wl_cavern_preview';
+ const baseX=site.x/16,baseZ=site.z/16;
+ const command='tickingarea add '+site.x+' 64 '+site.z+' '+(site.x+143)+' 64 '+(site.z+143)+' '+area+' true';
+ const release=()=>{try{dim.runCommand('tickingarea remove '+area)}catch{}};
+ try{
+  // A fixed delay did not guarantee that the 81 columns had finished streaming.
+  // Wait outside the shared terrain job so other players can keep exploring.
+  const pause=()=>new Promise(resolve=>system.runTimeout(resolve,4));
+  const loaded=(i,j)=>dim.isChunkLoaded({x:site.x+16*i+8,y:80,z:site.z+16*j+8});
+  // On consecutive diagonal provinces a newly added area can inherit
+  // the previous area's pending unload. Allow the removal to settle, then
+  // check the complete footprint and renew a stalled ticket, at most twice.
+  const firstMissing=()=>{
+   for(let i=0;i<9;i++)for(let j=0;j<9;j++)if(!loaded(i,j))return [i,j];
+  };
+  for(let attempt=0;attempt<3;attempt++){
+   release();await pause();await pause();
+   const ok=dim.runCommand(command).successCount>0;
+   for(let poll=0;ok&&poll<24;poll++){
+    await pause();if(!firstMissing())break;
+   }
+   const missing=firstMissing();
+   if(ok&&!missing)break;
+   console.warn('[GRUTAS_CARGA] '+[site.x,site.z,attempt,ok,missing].join(' '));
+   if(attempt===2)throw Error('La región aún se está cargando. Vuelve a intentar.');
+  }
+  let budget=20;
+  for(let i=0;i<9;i++)for(let j=0;j<9;j++){
+   for(;;){
+    try{await ensureChunk(baseX+i,baseZ+j);break}
+    catch(e){
+     // Retry only a missed preflight, never a failed terrain write.
+     if(e?.message!=='Chunk no cargado'||--budget<0)throw e;
+     await pause();
+    }
+   }
+  }
+  const active=caverns.saved(baseX,baseZ);
+  if(!active)throw Error('Esta región ya estaba explorada.');
+  const {x,z}=localToWorld(active,5,7),y=active.top+1;
+  if(!naturalGround(dim.getBlock({x,y:y-1,z})?.typeId)||![0,1,2].every(dy=>dim.getBlock({x,y:y+dy,z})?.isAir))throw Error('La entrada está ocupada.');
+  const target=localToWorld(active,11,7);
+  return {location:{x:x+.5,y,z:z+.5},facingLocation:{x:target.x+.5,y:y-1,z:target.z+.5}};
+ }finally{release()}
+}

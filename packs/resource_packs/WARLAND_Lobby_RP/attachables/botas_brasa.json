@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "warland:botas_brasa",
+      "materials": {
+        "default": "armor",
+        "enchanted": "armor_enchanted"
+      },
+      "textures": {
+        "default": "textures/models/armor/brasa",
+        "enchanted": "textures/misc/enchanted_actor_glint",
+        "heat1": "textures/models/armor/brasa_heat1",
+        "heat2": "textures/models/armor/brasa_heat2",
+        "heat3": "textures/models/armor/brasa_heat3",
+        "heat4": "textures/models/armor/brasa_heat4",
+        "heat5": "textures/models/armor/brasa_heat5"
+      },
+      "geometry": {
+        "default": "geometry.warland.botas_brasa"
+      },
+      "scripts": {
+        "parent_setup": "variable.boots_layer_visible = 0.0;",
+        "pre_animation": [
+          "v.wl_heat = math.clamp((c.owning_entity->q.property('warland:brasa_heat')) ?? 0, 0, 5);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.brasa"
+      ]
+    }
+  }
+}

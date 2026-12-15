@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:bosque_zafiro"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#425DB2"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#738EC0"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#405FAA"
+      }
+    }
+  }
+}

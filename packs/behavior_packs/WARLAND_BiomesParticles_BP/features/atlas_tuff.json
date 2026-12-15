@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:ore_feature": {
+    "description": {
+      "identifier": "warland:atlas_tuff"
+    },
+    "count": 17,
+    "replace_rules": [
+      {
+        "places_block": "minecraft:tuff",
+        "may_replace": [
+          "minecraft:stone",
+          "minecraft:deepslate",
+          "minecraft:granite",
+          "minecraft:andesite"
+        ]
+      }
+    ]
+  }
+}

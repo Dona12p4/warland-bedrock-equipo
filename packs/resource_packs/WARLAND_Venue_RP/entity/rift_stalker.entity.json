@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:rift_stalker",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/rift_stalker"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.rift_stalker"
+      },
+      "animations": {
+        "rest": "animation.warland_venue.rift_stalker.rest",
+        "walk": "animation.warland_venue.rift_stalker.walk",
+        "strike": "animation.warland_venue.rift_stalker.strike",
+        "actions": "controller.animation.warland_venue.rift_claw",
+        "look": "animation.common.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "look",
+          "rest",
+          {
+            "walk": "q.ground_speed > 0.05"
+          },
+          "actions"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

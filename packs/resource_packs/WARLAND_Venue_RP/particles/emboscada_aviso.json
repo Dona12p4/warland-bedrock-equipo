@@ -1,0 +1,72 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "warland_venue:emboscada_aviso",
+      "basic_render_parameters": {
+        "material": "particles_blend",
+        "texture": "textures/particle/coast_grit"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.05
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 3
+      },
+      "minecraft:emitter_shape_sphere": {
+        "radius": 0.1,
+        "direction": [
+          0,
+          1,
+          0
+        ]
+      },
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.43
+      },
+      "minecraft:particle_initial_speed": [
+        "math.random(-0.6,0.6)",
+        "math.random(0.7,2)",
+        "math.random(-0.6,0.6)"
+      ],
+      "minecraft:particle_motion_dynamic": {
+        "linear_acceleration": [
+          0,
+          -6,
+          0
+        ],
+        "linear_drag_coefficient": 0
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          0.095,
+          0.095
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 16,
+          "texture_height": 16,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            16,
+            16
+          ]
+        }
+      },
+      "minecraft:particle_appearance_tinting": {
+        "color": [
+          "v.particle_random_1 < 0.25 ? 0.505882 : (v.particle_random_1 < 0.5 ? 0.678431 : (v.particle_random_1 < 0.75 ? 0.780392 : (0.882353)))",
+          "v.particle_random_1 < 0.25 ? 0.243137 : (v.particle_random_1 < 0.5 ? 0.333333 : (v.particle_random_1 < 0.75 ? 0.470588 : (0.603922)))",
+          "v.particle_random_1 < 0.25 ? 0.176471 : (v.particle_random_1 < 0.5 ? 0.188235 : (v.particle_random_1 < 0.75 ? 0.235294 : (0.321569)))",
+          "1 * math.clamp((1-(v.particle_age/v.particle_lifetime))*3,0,1)"
+        ]
+      },
+      "minecraft:particle_appearance_lighting": {}
+    }
+  }
+}

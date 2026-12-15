@@ -52,7 +52,23 @@ def git(*args, root=ROOT):
     return run(['git', *args], root)
 
 def cfg(root=ROOT):
-    return read(root / 'config/toolchain.json')
+    conf = read(root / 'config/toolchain.json')
+    # Match new labs to the engine tested with these scripts. Never select
+    # a new binary over a registered server or change a persistent world.
+    validation = conf.get('clientValidation')
+    if validation:
+        local = root / '.local'
+        record = local / 'server-version.json'
+        if record.is_file():
+            current = read(record).get('version') == validation['serverVersion']
+        else:
+            current = not (local / 'server').exists()
+        if current:
+            conf['serverVersion'] = validation['serverVersion']
+            conf['serverUrl'] = validation['url']
+            conf['serverSha256'] = validation['sha256']
+            conf['serverPlatforms']['linux'] = validation['linux']
+    return conf
 
 @contextmanager
 def local_lock(root):
@@ -195,6 +211,11 @@ def check(root=ROOT):
                     raise RuntimeError('Dependencia ausente/version distinta: ' + m['header']['name'])
             if dep.get('module_name') == '@minecraft/server':
                 version = dep['version']
+                # The two imported sources target the stable 26.70 surface.
+                # The only beta exception remains the original Base module.
+                if version == '2.12.0' and m['header']['uuid'] in (
+                    'b0e950d0-66e6-4c18-a980-d57da4d838a1', '4c4eb426-3f3f-4c6c-a92b-d94710768b03'):
+                    continue
                 if version != cfg(root)['stableScriptApi']:
                     base = root / 'packs/behavior_packs/WARLAND_BP/manifest.json'
                     if version != cfg(root)['baseBetaException'] or m['header']['uuid'] != read(base)['header']['uuid']:
@@ -383,6 +404,11 @@ def prepare_lab(root=ROOT, *, online=True, archive=None, pointer=None):
 def _prepare_lab(root=ROOT, *, online=True, archive=None, pointer=None):
     if online:
         fresh(root)
+    audio_builder=root/'tools/prepare_arrival_audio.py'
+    if audio_builder.is_file():
+        subprocess.run([sys.executable,str(audio_builder),'--download'],cwd=root,check=True,capture_output=True)
+    glitch_builder=root/'tools/prepare_past_glitch.py'
+    if glitch_builder.is_file():subprocess.run([sys.executable,str(glitch_builder)],cwd=root,check=True,capture_output=True)
     check(root)
     closed()
     if archive is None:

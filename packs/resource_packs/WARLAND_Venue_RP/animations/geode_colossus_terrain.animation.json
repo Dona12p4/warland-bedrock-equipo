@@ -1,0 +1,79 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland_venue.geode_colossus.terrain": {
+      "loop": true,
+      "blend_weight": "q.property('warland_venue:pose') < 5",
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "16 * v.lag_y",
+            "16 * (v.lag_x * math.sin(q.body_y_rotation) - v.lag_z * math.cos(q.body_y_rotation))"
+          ],
+          "rotation": [
+            "-math.atan(v.front_grade / 100.0)",
+            0,
+            0
+          ]
+        },
+        "front_left": {
+          "scale": [
+            1,
+            "v.leg_scale_0",
+            1
+          ]
+        },
+        "front_left_foot": {
+          "scale": [
+            1,
+            "1 / v.leg_scale_0",
+            1
+          ]
+        },
+        "front_right": {
+          "scale": [
+            1,
+            "v.leg_scale_1",
+            1
+          ]
+        },
+        "front_right_foot": {
+          "scale": [
+            1,
+            "1 / v.leg_scale_1",
+            1
+          ]
+        },
+        "back_left": {
+          "scale": [
+            1,
+            "v.leg_scale_2",
+            1
+          ]
+        },
+        "back_left_foot": {
+          "scale": [
+            1,
+            "1 / v.leg_scale_2",
+            1
+          ]
+        },
+        "back_right": {
+          "scale": [
+            1,
+            "v.leg_scale_3",
+            1
+          ]
+        },
+        "back_right_foot": {
+          "scale": [
+            1,
+            "1 / v.leg_scale_3",
+            1
+          ]
+        }
+      }
+    }
+  }
+}

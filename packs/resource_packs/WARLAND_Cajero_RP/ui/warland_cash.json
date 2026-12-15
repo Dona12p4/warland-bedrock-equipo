@@ -6989,27 +6989,65 @@
     ],
     "controls": [
       {
-        "standard@server_form.custom_form": {
+        "other": {
+          "type": "panel",
+          "size": [
+            0,
+            0
+          ],
+          "visible": false,
           "bindings": [
             {
               "binding_name": "#title_text"
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not (not ((#title_text - 'WL_CASH_WITHDRAW') = #title_text)))",
+              "source_property_name": "((#title_text - 'WL_TEAM|') = #title_text)",
               "target_property_name": "#visible"
+            }
+          ],
+          "controls": [
+            {
+              "standard@server_form.custom_form": {
+                "visible": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - 'WL_CASH_WITHDRAW') = #title_text)",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "cash@warland_cash.withdraw": {
+                "ignored": "$pocket_screen"
+              }
+            },
+            {
+              "cash_compact@warland_cash.withdraw_compact": {
+                "ignored": "(not $pocket_screen)"
+              }
             }
           ]
         }
       },
       {
-        "cash@warland_cash.withdraw": {
-          "ignored": "$pocket_screen"
-        }
-      },
-      {
-        "cash_compact@warland_cash.withdraw_compact": {
-          "ignored": "(not $pocket_screen)"
+        "team@warland_book.name_editor": {
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - 'WL_TEAM|') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
         }
       }
     ]

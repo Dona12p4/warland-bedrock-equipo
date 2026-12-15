@@ -7,6 +7,12 @@
     },
     "warland_cajero_control": {
       "textures": "textures/ui/warland_cajero/empty"
+    },
+    "warland_bitacora": {
+      "textures": "textures/ui/bitacora/stick"
+    },
+    "warland_delimitador": {
+      "textures": "textures/ui/bitacora/delimitador"
     }
   }
 }

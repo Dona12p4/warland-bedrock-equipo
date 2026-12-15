@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:sierpe",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/sierpe"
+      },
+      "geometry": {
+        "default": "geometry.warland.sierpe"
+      },
+      "animations": {
+        "reposo": "animation.warland.sierpe.reposo",
+        "embestida": "animation.warland.sierpe.embestida",
+        "reptar": "animation.warland.sierpe.reptar"
+      },
+      "scripts": {
+        "scale": "1.52",
+        "animate": [
+          {
+            "reposo": "(query.property('warland:maniobra') == 0) && !v.wl_moving"
+          },
+          {
+            "embestida": "query.property('warland:maniobra') == 1"
+          },
+          {
+            "reptar": "v.wl_moving"
+          }
+        ],
+        "pre_animation": [
+          "v.wl_moving = query.property('warland:maniobra') == 2 || ((query.property('warland:maniobra') == 0) && q.ground_speed > 0.06);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ]
+    }
+  }
+}

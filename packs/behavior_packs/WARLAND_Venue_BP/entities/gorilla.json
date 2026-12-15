@@ -1,0 +1,168 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_meteor:gorilla",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland_venue:gorilla_pose": {
+          "type": "int",
+          "range": [
+            0,
+            4
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:duel_phase": {
+          "type": "int",
+          "range": [
+            0,
+            239
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:reveal": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 3000,
+        "max": 3000
+      },
+      "minecraft:type_family": {
+        "family": [
+          "warland_colossus",
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:boss": {
+        "name": "entity.warland_meteor:gorilla.name",
+        "hud_range": 100,
+        "should_darken_sky": false
+      },
+      "minecraft:collision_box": {
+        "width": 3.2,
+        "height": 3.5
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "warland_venue:short_health": {
+        "minecraft:health": {
+          "value": 500,
+          "max": 500
+        }
+      },
+      "warland_venue:duel_body": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                2.05,
+                0
+              ],
+              "width": 2.3,
+              "height": 2.15
+            },
+            {
+              "pivot": [
+                0,
+                3.08,
+                1
+              ],
+              "width": 1.4,
+              "height": 1.22
+            },
+            {
+              "pivot": [
+                -1.28,
+                1.48,
+                0.58
+              ],
+              "width": 0.9,
+              "height": 2.85
+            },
+            {
+              "pivot": [
+                1.28,
+                1.48,
+                0.58
+              ],
+              "width": 0.9,
+              "height": 2.85
+            },
+            {
+              "pivot": [
+                -0.64,
+                0.8,
+                -0.55
+              ],
+              "width": 0.88,
+              "height": 1.6
+            },
+            {
+              "pivot": [
+                0.64,
+                0.8,
+                -0.55
+              ],
+              "width": 0.88,
+              "height": 1.6
+            }
+          ]
+        }
+      }
+    },
+    "events": {
+      "warland_venue:short": {
+        "add": {
+          "component_groups": [
+            "warland_venue:short_health"
+          ]
+        }
+      },
+      "warland_venue:duel_body": {
+        "add": {
+          "component_groups": [
+            "warland_venue:duel_body"
+          ]
+        }
+      }
+    }
+  }
+}

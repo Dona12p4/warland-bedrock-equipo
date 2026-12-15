@@ -1,0 +1,258 @@
+{
+  "resource_pack_name": "warland_sports",
+  "texture_name": "atlas.terrain",
+  "texture_data": {
+    "warland_pitch": {
+      "textures": "textures/blocks/pitch_block"
+    },
+    "warland_touchline": {
+      "textures": "textures/blocks/touchline_block"
+    },
+    "warland_end_line": {
+      "textures": "textures/blocks/end_line_block"
+    },
+    "warland_halfway_line": {
+      "textures": "textures/blocks/halfway_line_block"
+    },
+    "warland_center_circle": {
+      "textures": "textures/blocks/center_circle_block"
+    },
+    "warland_center_spot": {
+      "textures": "textures/blocks/center_spot_block"
+    },
+    "warland_penalty_line": {
+      "textures": "textures/blocks/penalty_line_block"
+    },
+    "warland_penalty_side_line": {
+      "textures": "textures/blocks/penalty_side_line_block"
+    },
+    "warland_penalty_spot": {
+      "textures": "textures/blocks/penalty_spot_block"
+    },
+    "warland_penalty_area": {
+      "textures": "textures/blocks/penalty_area_block"
+    },
+    "warland_goal_area": {
+      "textures": "textures/blocks/goal_area_block"
+    },
+    "warland_corner_mark": {
+      "textures": "textures/blocks/corner_mark_block"
+    },
+    "warland_goal_line": {
+      "textures": "textures/blocks/goal_line_block"
+    },
+    "warland_locker_panel": {
+      "textures": "textures/blocks/locker_panel"
+    },
+    "warland_corner_mark_sw": {
+      "textures": "textures/blocks/corner_mark_sw"
+    },
+    "warland_corner_mark_ne": {
+      "textures": "textures/blocks/corner_mark_ne"
+    },
+    "warland_corner_mark_nw": {
+      "textures": "textures/blocks/corner_mark_nw"
+    },
+    "warland_penalty_line_se": {
+      "textures": "textures/blocks/penalty_line_se"
+    },
+    "warland_penalty_line_sw": {
+      "textures": "textures/blocks/penalty_line_sw"
+    },
+    "warland_penalty_line_ne": {
+      "textures": "textures/blocks/penalty_line_ne"
+    },
+    "warland_penalty_line_nw": {
+      "textures": "textures/blocks/penalty_line_nw"
+    },
+    "warland_touchline_n": {
+      "textures": "textures/blocks/touchline_n"
+    },
+    "warland_touchline_s": {
+      "textures": "textures/blocks/touchline_s"
+    },
+    "warland_end_line_w": {
+      "textures": "textures/blocks/end_line_w"
+    },
+    "warland_end_line_e": {
+      "textures": "textures/blocks/end_line_e"
+    },
+    "warland_goal_area_se": {
+      "textures": "textures/blocks/goal_area_se"
+    },
+    "warland_goal_area_sw": {
+      "textures": "textures/blocks/goal_area_sw"
+    },
+    "warland_goal_area_ne": {
+      "textures": "textures/blocks/goal_area_ne"
+    },
+    "warland_goal_area_nw": {
+      "textures": "textures/blocks/goal_area_nw"
+    },
+    "warland_goal_area_ns": {
+      "textures": "textures/blocks/goal_area_ns"
+    },
+    "warland_goal_area_ew": {
+      "textures": "textures/blocks/goal_area_ew"
+    },
+    "warland_circle_0_m6": {
+      "textures": "textures/blocks/circle_0_m6"
+    },
+    "warland_circle_0_6": {
+      "textures": "textures/blocks/circle_0_6"
+    },
+    "warland_circle_m6_0": {
+      "textures": "textures/blocks/circle_m6_0"
+    },
+    "warland_circle_m6_m2": {
+      "textures": "textures/blocks/circle_m6_m2"
+    },
+    "warland_circle_m6_m1": {
+      "textures": "textures/blocks/circle_m6_m1"
+    },
+    "warland_circle_m6_1": {
+      "textures": "textures/blocks/circle_m6_1"
+    },
+    "warland_circle_m6_2": {
+      "textures": "textures/blocks/circle_m6_2"
+    },
+    "warland_circle_m5_m4": {
+      "textures": "textures/blocks/circle_m5_m4"
+    },
+    "warland_circle_m5_m3": {
+      "textures": "textures/blocks/circle_m5_m3"
+    },
+    "warland_circle_m5_m2": {
+      "textures": "textures/blocks/circle_m5_m2"
+    },
+    "warland_circle_m5_2": {
+      "textures": "textures/blocks/circle_m5_2"
+    },
+    "warland_circle_m5_3": {
+      "textures": "textures/blocks/circle_m5_3"
+    },
+    "warland_circle_m5_4": {
+      "textures": "textures/blocks/circle_m5_4"
+    },
+    "warland_circle_m4_m5": {
+      "textures": "textures/blocks/circle_m4_m5"
+    },
+    "warland_circle_m4_m4": {
+      "textures": "textures/blocks/circle_m4_m4"
+    },
+    "warland_circle_m4_4": {
+      "textures": "textures/blocks/circle_m4_4"
+    },
+    "warland_circle_m4_5": {
+      "textures": "textures/blocks/circle_m4_5"
+    },
+    "warland_circle_m3_m5": {
+      "textures": "textures/blocks/circle_m3_m5"
+    },
+    "warland_circle_m3_5": {
+      "textures": "textures/blocks/circle_m3_5"
+    },
+    "warland_circle_m2_m6": {
+      "textures": "textures/blocks/circle_m2_m6"
+    },
+    "warland_circle_m2_m5": {
+      "textures": "textures/blocks/circle_m2_m5"
+    },
+    "warland_circle_m2_5": {
+      "textures": "textures/blocks/circle_m2_5"
+    },
+    "warland_circle_m2_6": {
+      "textures": "textures/blocks/circle_m2_6"
+    },
+    "warland_circle_m1_m6": {
+      "textures": "textures/blocks/circle_m1_m6"
+    },
+    "warland_circle_m1_6": {
+      "textures": "textures/blocks/circle_m1_6"
+    },
+    "warland_circle_1_m6": {
+      "textures": "textures/blocks/circle_1_m6"
+    },
+    "warland_circle_1_6": {
+      "textures": "textures/blocks/circle_1_6"
+    },
+    "warland_circle_2_m6": {
+      "textures": "textures/blocks/circle_2_m6"
+    },
+    "warland_circle_2_m5": {
+      "textures": "textures/blocks/circle_2_m5"
+    },
+    "warland_circle_2_5": {
+      "textures": "textures/blocks/circle_2_5"
+    },
+    "warland_circle_2_6": {
+      "textures": "textures/blocks/circle_2_6"
+    },
+    "warland_circle_3_m5": {
+      "textures": "textures/blocks/circle_3_m5"
+    },
+    "warland_circle_3_5": {
+      "textures": "textures/blocks/circle_3_5"
+    },
+    "warland_circle_4_m5": {
+      "textures": "textures/blocks/circle_4_m5"
+    },
+    "warland_circle_4_m4": {
+      "textures": "textures/blocks/circle_4_m4"
+    },
+    "warland_circle_4_4": {
+      "textures": "textures/blocks/circle_4_4"
+    },
+    "warland_circle_4_5": {
+      "textures": "textures/blocks/circle_4_5"
+    },
+    "warland_circle_5_m4": {
+      "textures": "textures/blocks/circle_5_m4"
+    },
+    "warland_circle_5_m3": {
+      "textures": "textures/blocks/circle_5_m3"
+    },
+    "warland_circle_5_m2": {
+      "textures": "textures/blocks/circle_5_m2"
+    },
+    "warland_circle_5_2": {
+      "textures": "textures/blocks/circle_5_2"
+    },
+    "warland_circle_5_3": {
+      "textures": "textures/blocks/circle_5_3"
+    },
+    "warland_circle_5_4": {
+      "textures": "textures/blocks/circle_5_4"
+    },
+    "warland_circle_6_0": {
+      "textures": "textures/blocks/circle_6_0"
+    },
+    "warland_circle_6_m2": {
+      "textures": "textures/blocks/circle_6_m2"
+    },
+    "warland_circle_6_m1": {
+      "textures": "textures/blocks/circle_6_m1"
+    },
+    "warland_circle_6_1": {
+      "textures": "textures/blocks/circle_6_1"
+    },
+    "warland_circle_6_2": {
+      "textures": "textures/blocks/circle_6_2"
+    },
+    "warland_locker_plain": {
+      "textures": "textures/blocks/locker_plain"
+    },
+    "warland_locker_lower": {
+      "textures": "textures/blocks/locker_lower"
+    },
+    "warland_locker_upper": {
+      "textures": "textures/blocks/locker_upper"
+    },
+    "warland_locker_interior": {
+      "textures": "textures/blocks/locker_interior"
+    },
+    "warland_locker_bench": {
+      "textures": "textures/blocks/locker_bench"
+    }
+  }
+}

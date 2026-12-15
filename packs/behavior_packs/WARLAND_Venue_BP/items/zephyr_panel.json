@@ -1,0 +1,17 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:zephyr_panel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "warland_venue_zephyr_panel",
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:zephyr_panel.name"
+      }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:weighted_random_feature": {
+    "description": {
+      "identifier": "warland:atlas_flores"
+    },
+    "features": [
+      [
+        "warland:atlas_pink_petals",
+        1
+      ],
+      [
+        "warland:atlas_pink_tulip",
+        1
+      ],
+      [
+        "warland:atlas_white_tulip",
+        1
+      ]
+    ]
+  }
+}

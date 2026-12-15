@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland_venue.sacrifice_reaction": {
+      "loop": false,
+      "animation_length": 0.16,
+      "override_previous_animation": false,
+      "bones": {
+        "body": {
+          "rotation": {
+            "0.0": [
+              0,
+              0,
+              0
+            ],
+            "0.04": [
+              -3,
+              0,
+              6
+            ],
+            "0.10": [
+              1,
+              0,
+              -2
+            ],
+            "0.16": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  }
+}

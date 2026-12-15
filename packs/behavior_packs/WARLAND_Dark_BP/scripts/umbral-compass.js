@@ -1,3 +1,4 @@
+import {routeNotice} from './route-notice.js';
 import {world,system,ItemStack} from '@minecraft/server';
 import {survivalConfig as cfg} from './umbral-survival-config.js';
 import {COMPASS,isCompass,compassFrame,compassType} from './umbral-compass-policy.js';
@@ -15,11 +16,12 @@ export function installCompass({getVisit,canJoin=()=>true}){
   if(!manual&&p.getDynamicProperty(DELIVERED)===visit.serial)return false;
   const item=new ItemStack(COMPASS);item.setDynamicProperty(STAMP,visit.serial);
   if(c.addItem(item)){
-   if(manual||fullNotice.get(p.id)!==visit.serial){p.sendMessage('§7Libera un hueco para la brújula.');fullNotice.set(p.id,visit.serial);}return false;
+   if(manual||fullNotice.get(p.id)!==visit.serial){routeNotice(p,'Libera un hueco para la brújula.');fullNotice.set(p.id,visit.serial);}return false;
   }
   p.setDynamicProperty(DELIVERED,visit.serial);fullNotice.delete(p.id);return true;
  }
  function update(p,visit){
+  if(p.hasTag('warland_past_film'))return;
   const c=inventory(p);if(!c)return;
   const slot=p.selectedSlotIndex,item=c.getItem(slot);if(!isCompass(item?.typeId))return;
   const here=inRiftDimension(p)&&canJoin(p),active=here&&visit.phase==='active';

@@ -2,3 +2,5 @@ entity.warland:cajero.name=Cajero de Warcoins
 item.spawn_egg.entity.warland:cajero.name=Colocar cajero de Warcoins
 item.warland:warcoins_fisicos.name=Warcoins físicos
 item.warland:warcoin.name=Warcoin
+entity.warland:rastreador_prototype.name=Cucaracha Umbral
+item.spawn_egg.entity.warland:rastreador_prototype.name=Spawn Cucaracha Umbral

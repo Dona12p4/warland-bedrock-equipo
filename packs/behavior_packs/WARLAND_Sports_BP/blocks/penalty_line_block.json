@@ -1,0 +1,96 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:penalty_line_block",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "warland:mark": [
+          "ns",
+          "se",
+          "sw",
+          "ne",
+          "nw"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_pitch",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "warland_penalty_line",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:mark') == 'se'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_penalty_line_se",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'sw'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_penalty_line_sw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'ne'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_penalty_line_ne",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'nw'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_penalty_line_nw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.frisbee.spin": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {
+        "disc": {
+          "rotation": [
+            0,
+            "query.life_time * 1800",
+            0
+          ]
+        }
+      }
+    },
+    "animation.frisbee.firstperson_rh": {
+      "loop": true,
+      "bones": {
+        "disc": {
+          "rotation": [
+            25,
+            0,
+            28
+          ],
+          "scale": [
+            0.65,
+            0.65,
+            0.65
+          ]
+        }
+      }
+    }
+  }
+}

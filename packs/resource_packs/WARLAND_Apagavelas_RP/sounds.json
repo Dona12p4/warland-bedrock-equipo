@@ -1,0 +1,15 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "warland:apagavelas_prototype": {
+        "events": {
+          "hurt": {
+            "sound": "mob.phantom.hurt",
+            "volume": 0.92,
+            "pitch": 0.88
+          }
+        }
+      }
+    }
+  }
+}

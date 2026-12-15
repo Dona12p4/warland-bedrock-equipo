@@ -36,6 +36,10 @@ def build(root=ROOT):
     # Sort portable strings so both systems publish the same inventory hash.
     paths=sorted((p for p in packs.rglob('*') if p.is_file()),key=lambda p:rel(p,root))
     docs={rel(p,root):read(p) for p in paths if p.suffix=='.json'}
+    licensed={}
+    for path,doc in docs.items():
+        if path.endswith('/asset-sources.json'):
+            for name,info in doc.get('licensedSounds',{}).items():licensed[rel((root/path).parent/name,root)]=info
     names={};textures={};terrain={};geometries={};animations={};clients={};images={};models={}
     files=[];entries=[];groups=[]
     def image(p,embed=False):
@@ -58,7 +62,7 @@ def build(root=ROOT):
         return None
     for p in paths:
         path=rel(p,root);a=p.relative_to(packs).parts
-        files.append({'path':path,'pack':a[1],'kind':a[2] if len(a)>3 else 'raíz','bytes':p.stat().st_size,'sha256':digest(p)})
+        files.append({'path':path,'pack':a[1],'kind':a[2] if len(a)>3 else 'raíz','bytes':p.stat().st_size,'sha256':digest(p),**({'externalSource':licensed[path]['page']} if path in licensed else {})})
         if p.suffix=='.lang' and p.name in ('es_ES.lang','es_MX.lang','en_US.lang'):
             for line in p.read_text(encoding='utf-8-sig').splitlines():
                 if '=' in line and not line.startswith('#'):
@@ -125,13 +129,14 @@ def build(root=ROOT):
             info={k:v for k,v in node.items() if k!='bones'};info['bones']=list(node.get('bones',{}))
             entry('animations',id,label(id.split('.')[-1]),path,details=info,summary=f"Clip nativo · {node.get('animation_length','duración por expresión')} s",facts={'Huesos':len(node.get('bones',{})),'Bucle':node.get('loop',False)})
         for id,node in j.get('sound_definitions',{}).items():
-            sounds=[]
+            sounds=[];external=None
             sound_root=root.joinpath(*Path(path).parts[:3])
             for s in node.get('sounds',[]):
                 name=s if isinstance(s,str) else s.get('name');a=sound_root/(str(name)+'.ogg')
+                if rel(a,root) in licensed:external=licensed[rel(a,root)];continue
                 if not a.exists():a=sound_root/str(name)
                 if a.is_file():sounds.append(rel(a,root))
-            entry('sounds',id,label(id),path,details=node,audio=sounds,summary='Categoría de audio: '+node.get('category','sin categoría explícita'))
+            entry('sounds',id,external['title'] if external else label(id),path,details=node,audio=sounds,sourceUrl=external['page'] if external else None,summary='Categoría de audio: '+node.get('category','sin categoría explícita')+(' · Mixkit: incorporado al juego; escuchar el original en su página.' if external else ''))
         pe=j.get('particle_effect',{});id=pe.get('description',{}).get('identifier')
         if id:entry('effects',id,label(id),path,details=pe,summary='Partícula nativa Bedrock; configuración actual del emisor.')
         if '/fogs/' in path or '/lighting/' in path or '/atmospherics/' in path:
@@ -177,7 +182,13 @@ def build(root=ROOT):
     for target in entries:
         if target['category']=='mobs':
             target.update(guides.get('entities',{}).get(target['id'],{}))
-    # Read the seven prepared lobby stages from the installed policy, not a second calendar.
+            portrait=target.pop('portrait',None)
+            if portrait:
+                target['image']=image(texture(packs/'resource_packs'/'WARLAND_Cajero_RP',portrait))
+        if target['category'] in ('items','recipes') and target['pack'] in ('WARLAND_Venue_BP','WARLAND_Sports_BP'):
+            topic='venue' if target['pack']=='WARLAND_Venue_BP' else 'sports'
+            target.setdefault('topics',[]).append(topic)
+    # Read the original stages and subsequent weekly variants from the installed policy, not a second calendar.
     policy=root/'packs/behavior_packs/WARLAND_Lobby_BP/scripts/lobby-timeline-policy.js'
     if policy.exists():
         text=policy.read_text(encoding='utf-8-sig')
@@ -186,8 +197,15 @@ def build(root=ROOT):
         total=re.search(r'\bdays\s*:\s*(\d+)',text)
         if not (titles and prepared and total): raise ValueError('Revisar el lector de cronologia: cambio el formato de la politica instalada.')
         names=re.findall(r"'([^']*)'",titles[1])
-        for day,name in enumerate(names,1):
-            entry('timeline',f'lobby-day-{day}',f'Día {day} · {name}',rel(policy,root),topics=['calendar','lobby'],status='Etapa visual preparada',summary='Estado del lobby. Avance manual por administradores; no inicia ni cambia el reloj de la temporada.',facts={'Semana':(day-1)//7+1,'Día':day},sections=[{'title':'Cómo se activa','items':['Desde la Línea del tiempo administrativa, avanzando a un día posterior. El cambio se guarda por etapas y no ofrece retroceso.','Esta ficha describe el lobby preparado, no una misión, bendición o evento diario confirmado.']}])
+        weekly=re.search(r'export const WEEK_NAMES\s*=\s*\[([^\]]*)\]',text)
+        info=re.search(r'export const WEEK_INFO\s*=\s*\[([^\]]*)\]',text)
+        weeks=re.findall(r"'([^']*)'",weekly[1]) if weekly else []
+        details=re.findall(r"'([^']*)'",info[1]) if info else []
+        for day in range(1,int(prepared[1])+1):
+            week=(day-1)//7
+            name=names[day-1] if day<=len(names) else weeks[week]
+            detail=details[week] if week<len(details) else name
+            entry('timeline',f'lobby-day-{day}',f'Día {day} · {name}',rel(policy,root),topics=['calendar','lobby'],status='Etapa visual preparada',summary=detail,facts={'Semana':week+1,'Día':day},sections=[{'title':'Cómo se activa','items':['Administración → Línea del tiempo → Semana → Día. Confirma el cambio global.','La fecha seleccionada permanece fija. Volver al calendario real restaura la fecha original del lobby y los desbloqueos de temporada. Se mantienen las grutas generadas, los objetos y las ediciones del mapa.']}])
         if int(prepared[1])<int(total[1]):
             entry('timeline','lobby-pending',f'Días {int(prepared[1])+1}–{total[1]} · Por diseñar',rel(policy,root),topics=['calendar','lobby'],status='Pendiente · bloqueado',summary='Estos estados visuales del lobby todavía no están preparados. No confundir las fases de temporada del código con escenarios diarios terminados.')
     # Textures and sprites are individually accessible; unknown file formats are never omitted.
@@ -203,6 +221,26 @@ def build(root=ROOT):
 def generate(root=ROOT):
     root=Path(root);data=build(root);out=root/'catalogo';out.mkdir(exist_ok=True)
     model_dir=out/'models';model_dir.mkdir(exist_ok=True)
+    # Reuse the decoded, full resolution artwork across cards and the viewer.
+    # Large TGA previews otherwise keep megabytes of base64 on the home page.
+    for key,uri in data['images'].items():
+        if uri and uri.startswith('data:image/png;base64,') and len(uri)>16_384:
+            png=base64.b64decode(uri.split(',',1)[1],validate=True)
+            name=hashlib.sha256(png).hexdigest()[:24]+'.png'
+            (model_dir/name).write_bytes(png)
+            data['images'][key]='models/'+name
+    # Load large technical trees on demand, even from a local file:// catalog.
+    for entry in data['entries']:
+        if entry['category'] not in ('mobs','blocks','settings','interface') or 'details' not in entry:
+            continue
+        details=json.dumps(entry['details'],ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
+        if len(details.encode()) <= 65536:
+            continue
+        stamp=hashlib.sha256(details.encode()).hexdigest()[:24]
+        script='window.WARLAND_DETAILS=window.WARLAND_DETAILS||{};window.WARLAND_DETAILS["'+stamp+'"]='+details+';'
+        (model_dir/('detail-'+stamp+'.js')).write_text(script,encoding='utf-8',newline='\n')
+        entry['detailKey']=stamp
+        del entry['details']
     # Geometry and clips are loaded only when opening a 3D card.
     for key,model in list(data['models'].items()):
         model_json=json.dumps(model,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')

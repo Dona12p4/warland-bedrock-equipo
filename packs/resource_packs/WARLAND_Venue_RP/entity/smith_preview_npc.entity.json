@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:smith_preview_npc",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/herrero_atlas"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.nomad_blacksmith"
+      },
+      "animations": {
+        "forge": "animation.warland_venue.smith_preview_npc"
+      },
+      "scripts": {
+        "animate": [
+          "forge"
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.smith_preview"
+      ],
+      "particle_effects": {
+        "chispas_luz": "warland_venue:smith_sparks_luz",
+        "chispas_sombra": "warland_venue:smith_sparks_sombra"
+      }
+    }
+  }
+}

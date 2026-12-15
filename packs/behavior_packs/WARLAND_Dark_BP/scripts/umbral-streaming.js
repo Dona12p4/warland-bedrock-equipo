@@ -42,6 +42,19 @@ export function createTerrainStreaming({system,dimension,isGenerated,ensureChunk
 export function verifyChunkShell(d,cx,cz){
  if(!d.isChunkLoaded({x:cx*16+8,y:80,z:cz*16+8}))throw Error('Chunk se descargo antes de completar');
  for(const x of [0,7,15])for(const z of [0,7,15])for(const y of [0,255]){
-  if(d.getBlock({x:cx*16+x,y,z:cz*16+z})?.typeId!=='minecraft:bedrock')throw Error('Limite de chunk incompleto');
+  const at={x:cx*16+x,y,z:cz*16+z},id=d.getBlock(at)?.typeId;
+  if(id==='minecraft:bedrock')continue;
+  // Native End pillars reach y=0. The preserving writer deliberately
+  // retains them under the cave. Only accept a continuous, solid footing
+  // in the original ring, never a single obsidian block or a missing cell.
+  if(y===0&&id==='minecraft:obsidian'){
+   const r=Math.hypot(at.x+.5,at.z+.5);
+   if(r>=36&&r<=51){
+    let solid=true;
+    for(let h=1;h<32;h++)if(d.getBlock({...at,y:h})?.typeId!=='minecraft:obsidian'){solid=false;break}
+    if(solid)continue;
+   }
+  }
+  throw Error('Limite de chunk incompleto en '+at.x+','+y+','+at.z+' ('+(id??'descargado')+')');
  }
 }

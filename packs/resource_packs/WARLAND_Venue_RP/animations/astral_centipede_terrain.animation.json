@@ -1,0 +1,732 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland_venue.astral_centipede.terrain": {
+      "loop": true,
+      "blend_weight": "q.property('warland_venue:pose') < 6",
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "16 * v.lag_y",
+            "16 * (v.lag_x * math.sin(q.body_y_rotation) - v.lag_z * math.cos(q.body_y_rotation))"
+          ]
+        },
+        "seg_00": {
+          "position": [
+            0,
+            "v.surface_y_0",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_0",
+            0,
+            0
+          ]
+        },
+        "pata_00_der": {
+          "position": [
+            0,
+            "((v.foot_y_0 - v.surface_y_0 - -2.900 * math.sin(v.surface_pitch_0) - 9.700 * (1 - math.cos(v.surface_pitch_0))) / math.cos(v.surface_pitch_0)) * 0.35",
+            0
+          ]
+        },
+        "pata_00_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_0 - v.surface_y_0 - -2.900 * math.sin(v.surface_pitch_0) - 9.700 * (1 - math.cos(v.surface_pitch_0))) / math.cos(v.surface_pitch_0)) * 0.7",
+            0
+          ]
+        },
+        "pata_00_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_0 - v.surface_y_0 - -2.900 * math.sin(v.surface_pitch_0) - 9.700 * (1 - math.cos(v.surface_pitch_0))) / math.cos(v.surface_pitch_0)) * 1",
+            0
+          ]
+        },
+        "pata_00_izq": {
+          "position": [
+            0,
+            "((v.foot_y_1 - v.surface_y_0 - -2.900 * math.sin(v.surface_pitch_0) - 9.700 * (1 - math.cos(v.surface_pitch_0))) / math.cos(v.surface_pitch_0)) * 0.35",
+            0
+          ]
+        },
+        "pata_00_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_1 - v.surface_y_0 - -2.900 * math.sin(v.surface_pitch_0) - 9.700 * (1 - math.cos(v.surface_pitch_0))) / math.cos(v.surface_pitch_0)) * 0.7",
+            0
+          ]
+        },
+        "pata_00_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_1 - v.surface_y_0 - -2.900 * math.sin(v.surface_pitch_0) - 9.700 * (1 - math.cos(v.surface_pitch_0))) / math.cos(v.surface_pitch_0)) * 1",
+            0
+          ]
+        },
+        "seg_01": {
+          "position": [
+            0,
+            "v.surface_y_1",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_1",
+            0,
+            0
+          ]
+        },
+        "pata_01_der": {
+          "position": [
+            0,
+            "((v.foot_y_2 - v.surface_y_1 - -2.900 * math.sin(v.surface_pitch_1) - 9.700 * (1 - math.cos(v.surface_pitch_1))) / math.cos(v.surface_pitch_1)) * 0.35",
+            0
+          ]
+        },
+        "pata_01_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_2 - v.surface_y_1 - -2.900 * math.sin(v.surface_pitch_1) - 9.700 * (1 - math.cos(v.surface_pitch_1))) / math.cos(v.surface_pitch_1)) * 0.7",
+            0
+          ]
+        },
+        "pata_01_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_2 - v.surface_y_1 - -2.900 * math.sin(v.surface_pitch_1) - 9.700 * (1 - math.cos(v.surface_pitch_1))) / math.cos(v.surface_pitch_1)) * 1",
+            0
+          ]
+        },
+        "pata_01_izq": {
+          "position": [
+            0,
+            "((v.foot_y_3 - v.surface_y_1 - -2.900 * math.sin(v.surface_pitch_1) - 9.700 * (1 - math.cos(v.surface_pitch_1))) / math.cos(v.surface_pitch_1)) * 0.35",
+            0
+          ]
+        },
+        "pata_01_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_3 - v.surface_y_1 - -2.900 * math.sin(v.surface_pitch_1) - 9.700 * (1 - math.cos(v.surface_pitch_1))) / math.cos(v.surface_pitch_1)) * 0.7",
+            0
+          ]
+        },
+        "pata_01_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_3 - v.surface_y_1 - -2.900 * math.sin(v.surface_pitch_1) - 9.700 * (1 - math.cos(v.surface_pitch_1))) / math.cos(v.surface_pitch_1)) * 1",
+            0
+          ]
+        },
+        "seg_02": {
+          "position": [
+            0,
+            "v.surface_y_2",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_2",
+            0,
+            0
+          ]
+        },
+        "pata_02_der": {
+          "position": [
+            0,
+            "((v.foot_y_4 - v.surface_y_2 - -2.900 * math.sin(v.surface_pitch_2) - 9.700 * (1 - math.cos(v.surface_pitch_2))) / math.cos(v.surface_pitch_2)) * 0.35",
+            0
+          ]
+        },
+        "pata_02_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_4 - v.surface_y_2 - -2.900 * math.sin(v.surface_pitch_2) - 9.700 * (1 - math.cos(v.surface_pitch_2))) / math.cos(v.surface_pitch_2)) * 0.7",
+            0
+          ]
+        },
+        "pata_02_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_4 - v.surface_y_2 - -2.900 * math.sin(v.surface_pitch_2) - 9.700 * (1 - math.cos(v.surface_pitch_2))) / math.cos(v.surface_pitch_2)) * 1",
+            0
+          ]
+        },
+        "pata_02_izq": {
+          "position": [
+            0,
+            "((v.foot_y_5 - v.surface_y_2 - -2.900 * math.sin(v.surface_pitch_2) - 9.700 * (1 - math.cos(v.surface_pitch_2))) / math.cos(v.surface_pitch_2)) * 0.35",
+            0
+          ]
+        },
+        "pata_02_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_5 - v.surface_y_2 - -2.900 * math.sin(v.surface_pitch_2) - 9.700 * (1 - math.cos(v.surface_pitch_2))) / math.cos(v.surface_pitch_2)) * 0.7",
+            0
+          ]
+        },
+        "pata_02_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_5 - v.surface_y_2 - -2.900 * math.sin(v.surface_pitch_2) - 9.700 * (1 - math.cos(v.surface_pitch_2))) / math.cos(v.surface_pitch_2)) * 1",
+            0
+          ]
+        },
+        "seg_03": {
+          "position": [
+            0,
+            "v.surface_y_3",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_3",
+            0,
+            0
+          ]
+        },
+        "pata_03_der": {
+          "position": [
+            0,
+            "((v.foot_y_6 - v.surface_y_3 - -2.900 * math.sin(v.surface_pitch_3) - 9.700 * (1 - math.cos(v.surface_pitch_3))) / math.cos(v.surface_pitch_3)) * 0.35",
+            0
+          ]
+        },
+        "pata_03_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_6 - v.surface_y_3 - -2.900 * math.sin(v.surface_pitch_3) - 9.700 * (1 - math.cos(v.surface_pitch_3))) / math.cos(v.surface_pitch_3)) * 0.7",
+            0
+          ]
+        },
+        "pata_03_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_6 - v.surface_y_3 - -2.900 * math.sin(v.surface_pitch_3) - 9.700 * (1 - math.cos(v.surface_pitch_3))) / math.cos(v.surface_pitch_3)) * 1",
+            0
+          ]
+        },
+        "pata_03_izq": {
+          "position": [
+            0,
+            "((v.foot_y_7 - v.surface_y_3 - -2.900 * math.sin(v.surface_pitch_3) - 9.700 * (1 - math.cos(v.surface_pitch_3))) / math.cos(v.surface_pitch_3)) * 0.35",
+            0
+          ]
+        },
+        "pata_03_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_7 - v.surface_y_3 - -2.900 * math.sin(v.surface_pitch_3) - 9.700 * (1 - math.cos(v.surface_pitch_3))) / math.cos(v.surface_pitch_3)) * 0.7",
+            0
+          ]
+        },
+        "pata_03_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_7 - v.surface_y_3 - -2.900 * math.sin(v.surface_pitch_3) - 9.700 * (1 - math.cos(v.surface_pitch_3))) / math.cos(v.surface_pitch_3)) * 1",
+            0
+          ]
+        },
+        "seg_04": {
+          "position": [
+            0,
+            "v.surface_y_4",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_4",
+            0,
+            0
+          ]
+        },
+        "pata_04_der": {
+          "position": [
+            0,
+            "((v.foot_y_8 - v.surface_y_4 - -2.900 * math.sin(v.surface_pitch_4) - 9.700 * (1 - math.cos(v.surface_pitch_4))) / math.cos(v.surface_pitch_4)) * 0.35",
+            0
+          ]
+        },
+        "pata_04_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_8 - v.surface_y_4 - -2.900 * math.sin(v.surface_pitch_4) - 9.700 * (1 - math.cos(v.surface_pitch_4))) / math.cos(v.surface_pitch_4)) * 0.7",
+            0
+          ]
+        },
+        "pata_04_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_8 - v.surface_y_4 - -2.900 * math.sin(v.surface_pitch_4) - 9.700 * (1 - math.cos(v.surface_pitch_4))) / math.cos(v.surface_pitch_4)) * 1",
+            0
+          ]
+        },
+        "pata_04_izq": {
+          "position": [
+            0,
+            "((v.foot_y_9 - v.surface_y_4 - -2.900 * math.sin(v.surface_pitch_4) - 9.700 * (1 - math.cos(v.surface_pitch_4))) / math.cos(v.surface_pitch_4)) * 0.35",
+            0
+          ]
+        },
+        "pata_04_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_9 - v.surface_y_4 - -2.900 * math.sin(v.surface_pitch_4) - 9.700 * (1 - math.cos(v.surface_pitch_4))) / math.cos(v.surface_pitch_4)) * 0.7",
+            0
+          ]
+        },
+        "pata_04_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_9 - v.surface_y_4 - -2.900 * math.sin(v.surface_pitch_4) - 9.700 * (1 - math.cos(v.surface_pitch_4))) / math.cos(v.surface_pitch_4)) * 1",
+            0
+          ]
+        },
+        "seg_05": {
+          "position": [
+            0,
+            "v.surface_y_5",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_5",
+            0,
+            0
+          ]
+        },
+        "pata_05_der": {
+          "position": [
+            0,
+            "((v.foot_y_10 - v.surface_y_5 - -2.900 * math.sin(v.surface_pitch_5) - 9.700 * (1 - math.cos(v.surface_pitch_5))) / math.cos(v.surface_pitch_5)) * 0.35",
+            0
+          ]
+        },
+        "pata_05_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_10 - v.surface_y_5 - -2.900 * math.sin(v.surface_pitch_5) - 9.700 * (1 - math.cos(v.surface_pitch_5))) / math.cos(v.surface_pitch_5)) * 0.7",
+            0
+          ]
+        },
+        "pata_05_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_10 - v.surface_y_5 - -2.900 * math.sin(v.surface_pitch_5) - 9.700 * (1 - math.cos(v.surface_pitch_5))) / math.cos(v.surface_pitch_5)) * 1",
+            0
+          ]
+        },
+        "pata_05_izq": {
+          "position": [
+            0,
+            "((v.foot_y_11 - v.surface_y_5 - -2.900 * math.sin(v.surface_pitch_5) - 9.700 * (1 - math.cos(v.surface_pitch_5))) / math.cos(v.surface_pitch_5)) * 0.35",
+            0
+          ]
+        },
+        "pata_05_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_11 - v.surface_y_5 - -2.900 * math.sin(v.surface_pitch_5) - 9.700 * (1 - math.cos(v.surface_pitch_5))) / math.cos(v.surface_pitch_5)) * 0.7",
+            0
+          ]
+        },
+        "pata_05_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_11 - v.surface_y_5 - -2.900 * math.sin(v.surface_pitch_5) - 9.700 * (1 - math.cos(v.surface_pitch_5))) / math.cos(v.surface_pitch_5)) * 1",
+            0
+          ]
+        },
+        "seg_06": {
+          "position": [
+            0,
+            "v.surface_y_6",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_6",
+            0,
+            0
+          ]
+        },
+        "pata_06_der": {
+          "position": [
+            0,
+            "((v.foot_y_12 - v.surface_y_6 - -2.900 * math.sin(v.surface_pitch_6) - 9.700 * (1 - math.cos(v.surface_pitch_6))) / math.cos(v.surface_pitch_6)) * 0.35",
+            0
+          ]
+        },
+        "pata_06_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_12 - v.surface_y_6 - -2.900 * math.sin(v.surface_pitch_6) - 9.700 * (1 - math.cos(v.surface_pitch_6))) / math.cos(v.surface_pitch_6)) * 0.7",
+            0
+          ]
+        },
+        "pata_06_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_12 - v.surface_y_6 - -2.900 * math.sin(v.surface_pitch_6) - 9.700 * (1 - math.cos(v.surface_pitch_6))) / math.cos(v.surface_pitch_6)) * 1",
+            0
+          ]
+        },
+        "pata_06_izq": {
+          "position": [
+            0,
+            "((v.foot_y_13 - v.surface_y_6 - -2.900 * math.sin(v.surface_pitch_6) - 9.700 * (1 - math.cos(v.surface_pitch_6))) / math.cos(v.surface_pitch_6)) * 0.35",
+            0
+          ]
+        },
+        "pata_06_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_13 - v.surface_y_6 - -2.900 * math.sin(v.surface_pitch_6) - 9.700 * (1 - math.cos(v.surface_pitch_6))) / math.cos(v.surface_pitch_6)) * 0.7",
+            0
+          ]
+        },
+        "pata_06_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_13 - v.surface_y_6 - -2.900 * math.sin(v.surface_pitch_6) - 9.700 * (1 - math.cos(v.surface_pitch_6))) / math.cos(v.surface_pitch_6)) * 1",
+            0
+          ]
+        },
+        "seg_07": {
+          "position": [
+            0,
+            "v.surface_y_7",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_7",
+            0,
+            0
+          ]
+        },
+        "pata_07_der": {
+          "position": [
+            0,
+            "((v.foot_y_14 - v.surface_y_7 - -2.900 * math.sin(v.surface_pitch_7) - 9.700 * (1 - math.cos(v.surface_pitch_7))) / math.cos(v.surface_pitch_7)) * 0.35",
+            0
+          ]
+        },
+        "pata_07_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_14 - v.surface_y_7 - -2.900 * math.sin(v.surface_pitch_7) - 9.700 * (1 - math.cos(v.surface_pitch_7))) / math.cos(v.surface_pitch_7)) * 0.7",
+            0
+          ]
+        },
+        "pata_07_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_14 - v.surface_y_7 - -2.900 * math.sin(v.surface_pitch_7) - 9.700 * (1 - math.cos(v.surface_pitch_7))) / math.cos(v.surface_pitch_7)) * 1",
+            0
+          ]
+        },
+        "pata_07_izq": {
+          "position": [
+            0,
+            "((v.foot_y_15 - v.surface_y_7 - -2.900 * math.sin(v.surface_pitch_7) - 9.700 * (1 - math.cos(v.surface_pitch_7))) / math.cos(v.surface_pitch_7)) * 0.35",
+            0
+          ]
+        },
+        "pata_07_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_15 - v.surface_y_7 - -2.900 * math.sin(v.surface_pitch_7) - 9.700 * (1 - math.cos(v.surface_pitch_7))) / math.cos(v.surface_pitch_7)) * 0.7",
+            0
+          ]
+        },
+        "pata_07_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_15 - v.surface_y_7 - -2.900 * math.sin(v.surface_pitch_7) - 9.700 * (1 - math.cos(v.surface_pitch_7))) / math.cos(v.surface_pitch_7)) * 1",
+            0
+          ]
+        },
+        "seg_08": {
+          "position": [
+            0,
+            "v.surface_y_8",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_8",
+            0,
+            0
+          ]
+        },
+        "pata_08_der": {
+          "position": [
+            0,
+            "((v.foot_y_16 - v.surface_y_8 - -2.900 * math.sin(v.surface_pitch_8) - 9.700 * (1 - math.cos(v.surface_pitch_8))) / math.cos(v.surface_pitch_8)) * 0.35",
+            0
+          ]
+        },
+        "pata_08_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_16 - v.surface_y_8 - -2.900 * math.sin(v.surface_pitch_8) - 9.700 * (1 - math.cos(v.surface_pitch_8))) / math.cos(v.surface_pitch_8)) * 0.7",
+            0
+          ]
+        },
+        "pata_08_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_16 - v.surface_y_8 - -2.900 * math.sin(v.surface_pitch_8) - 9.700 * (1 - math.cos(v.surface_pitch_8))) / math.cos(v.surface_pitch_8)) * 1",
+            0
+          ]
+        },
+        "pata_08_izq": {
+          "position": [
+            0,
+            "((v.foot_y_17 - v.surface_y_8 - -2.900 * math.sin(v.surface_pitch_8) - 9.700 * (1 - math.cos(v.surface_pitch_8))) / math.cos(v.surface_pitch_8)) * 0.35",
+            0
+          ]
+        },
+        "pata_08_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_17 - v.surface_y_8 - -2.900 * math.sin(v.surface_pitch_8) - 9.700 * (1 - math.cos(v.surface_pitch_8))) / math.cos(v.surface_pitch_8)) * 0.7",
+            0
+          ]
+        },
+        "pata_08_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_17 - v.surface_y_8 - -2.900 * math.sin(v.surface_pitch_8) - 9.700 * (1 - math.cos(v.surface_pitch_8))) / math.cos(v.surface_pitch_8)) * 1",
+            0
+          ]
+        },
+        "seg_09": {
+          "position": [
+            0,
+            "v.surface_y_9",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_9",
+            0,
+            0
+          ]
+        },
+        "pata_09_der": {
+          "position": [
+            0,
+            "((v.foot_y_18 - v.surface_y_9 - -2.900 * math.sin(v.surface_pitch_9) - 9.700 * (1 - math.cos(v.surface_pitch_9))) / math.cos(v.surface_pitch_9)) * 0.35",
+            0
+          ]
+        },
+        "pata_09_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_18 - v.surface_y_9 - -2.900 * math.sin(v.surface_pitch_9) - 9.700 * (1 - math.cos(v.surface_pitch_9))) / math.cos(v.surface_pitch_9)) * 0.7",
+            0
+          ]
+        },
+        "pata_09_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_18 - v.surface_y_9 - -2.900 * math.sin(v.surface_pitch_9) - 9.700 * (1 - math.cos(v.surface_pitch_9))) / math.cos(v.surface_pitch_9)) * 1",
+            0
+          ]
+        },
+        "pata_09_izq": {
+          "position": [
+            0,
+            "((v.foot_y_19 - v.surface_y_9 - -2.900 * math.sin(v.surface_pitch_9) - 9.700 * (1 - math.cos(v.surface_pitch_9))) / math.cos(v.surface_pitch_9)) * 0.35",
+            0
+          ]
+        },
+        "pata_09_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_19 - v.surface_y_9 - -2.900 * math.sin(v.surface_pitch_9) - 9.700 * (1 - math.cos(v.surface_pitch_9))) / math.cos(v.surface_pitch_9)) * 0.7",
+            0
+          ]
+        },
+        "pata_09_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_19 - v.surface_y_9 - -2.900 * math.sin(v.surface_pitch_9) - 9.700 * (1 - math.cos(v.surface_pitch_9))) / math.cos(v.surface_pitch_9)) * 1",
+            0
+          ]
+        },
+        "seg_10": {
+          "position": [
+            0,
+            "v.surface_y_10",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_10",
+            0,
+            0
+          ]
+        },
+        "pata_10_der": {
+          "position": [
+            0,
+            "((v.foot_y_20 - v.surface_y_10 - -2.900 * math.sin(v.surface_pitch_10) - 9.700 * (1 - math.cos(v.surface_pitch_10))) / math.cos(v.surface_pitch_10)) * 0.35",
+            0
+          ]
+        },
+        "pata_10_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_20 - v.surface_y_10 - -2.900 * math.sin(v.surface_pitch_10) - 9.700 * (1 - math.cos(v.surface_pitch_10))) / math.cos(v.surface_pitch_10)) * 0.7",
+            0
+          ]
+        },
+        "pata_10_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_20 - v.surface_y_10 - -2.900 * math.sin(v.surface_pitch_10) - 9.700 * (1 - math.cos(v.surface_pitch_10))) / math.cos(v.surface_pitch_10)) * 1",
+            0
+          ]
+        },
+        "pata_10_izq": {
+          "position": [
+            0,
+            "((v.foot_y_21 - v.surface_y_10 - -2.900 * math.sin(v.surface_pitch_10) - 9.700 * (1 - math.cos(v.surface_pitch_10))) / math.cos(v.surface_pitch_10)) * 0.35",
+            0
+          ]
+        },
+        "pata_10_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_21 - v.surface_y_10 - -2.900 * math.sin(v.surface_pitch_10) - 9.700 * (1 - math.cos(v.surface_pitch_10))) / math.cos(v.surface_pitch_10)) * 0.7",
+            0
+          ]
+        },
+        "pata_10_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_21 - v.surface_y_10 - -2.900 * math.sin(v.surface_pitch_10) - 9.700 * (1 - math.cos(v.surface_pitch_10))) / math.cos(v.surface_pitch_10)) * 1",
+            0
+          ]
+        },
+        "seg_11": {
+          "position": [
+            0,
+            "v.surface_y_11",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_11",
+            0,
+            0
+          ]
+        },
+        "pata_11_der": {
+          "position": [
+            0,
+            "((v.foot_y_22 - v.surface_y_11 - -2.900 * math.sin(v.surface_pitch_11) - 9.700 * (1 - math.cos(v.surface_pitch_11))) / math.cos(v.surface_pitch_11)) * 0.35",
+            0
+          ]
+        },
+        "pata_11_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_22 - v.surface_y_11 - -2.900 * math.sin(v.surface_pitch_11) - 9.700 * (1 - math.cos(v.surface_pitch_11))) / math.cos(v.surface_pitch_11)) * 0.7",
+            0
+          ]
+        },
+        "pata_11_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_22 - v.surface_y_11 - -2.900 * math.sin(v.surface_pitch_11) - 9.700 * (1 - math.cos(v.surface_pitch_11))) / math.cos(v.surface_pitch_11)) * 1",
+            0
+          ]
+        },
+        "pata_11_izq": {
+          "position": [
+            0,
+            "((v.foot_y_23 - v.surface_y_11 - -2.900 * math.sin(v.surface_pitch_11) - 9.700 * (1 - math.cos(v.surface_pitch_11))) / math.cos(v.surface_pitch_11)) * 0.35",
+            0
+          ]
+        },
+        "pata_11_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_23 - v.surface_y_11 - -2.900 * math.sin(v.surface_pitch_11) - 9.700 * (1 - math.cos(v.surface_pitch_11))) / math.cos(v.surface_pitch_11)) * 0.7",
+            0
+          ]
+        },
+        "pata_11_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_23 - v.surface_y_11 - -2.900 * math.sin(v.surface_pitch_11) - 9.700 * (1 - math.cos(v.surface_pitch_11))) / math.cos(v.surface_pitch_11)) * 1",
+            0
+          ]
+        },
+        "seg_12": {
+          "position": [
+            0,
+            "v.surface_y_12",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_12",
+            0,
+            0
+          ]
+        },
+        "pata_12_der": {
+          "position": [
+            0,
+            "((v.foot_y_24 - v.surface_y_12 - -2.900 * math.sin(v.surface_pitch_12) - 9.700 * (1 - math.cos(v.surface_pitch_12))) / math.cos(v.surface_pitch_12)) * 0.35",
+            0
+          ]
+        },
+        "pata_12_der_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_24 - v.surface_y_12 - -2.900 * math.sin(v.surface_pitch_12) - 9.700 * (1 - math.cos(v.surface_pitch_12))) / math.cos(v.surface_pitch_12)) * 0.7",
+            0
+          ]
+        },
+        "pata_12_der_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_24 - v.surface_y_12 - -2.900 * math.sin(v.surface_pitch_12) - 9.700 * (1 - math.cos(v.surface_pitch_12))) / math.cos(v.surface_pitch_12)) * 1",
+            0
+          ]
+        },
+        "pata_12_izq": {
+          "position": [
+            0,
+            "((v.foot_y_25 - v.surface_y_12 - -2.900 * math.sin(v.surface_pitch_12) - 9.700 * (1 - math.cos(v.surface_pitch_12))) / math.cos(v.surface_pitch_12)) * 0.35",
+            0
+          ]
+        },
+        "pata_12_izq_rodilla": {
+          "position": [
+            0,
+            "((v.foot_y_25 - v.surface_y_12 - -2.900 * math.sin(v.surface_pitch_12) - 9.700 * (1 - math.cos(v.surface_pitch_12))) / math.cos(v.surface_pitch_12)) * 0.7",
+            0
+          ]
+        },
+        "pata_12_izq_tarso": {
+          "position": [
+            0,
+            "((v.foot_y_25 - v.surface_y_12 - -2.900 * math.sin(v.surface_pitch_12) - 9.700 * (1 - math.cos(v.surface_pitch_12))) / math.cos(v.surface_pitch_12)) * 1",
+            0
+          ]
+        },
+        "cabeza": {
+          "position": [
+            0,
+            "v.surface_y_13",
+            0
+          ],
+          "rotation": [
+            "-v.surface_pitch_13",
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

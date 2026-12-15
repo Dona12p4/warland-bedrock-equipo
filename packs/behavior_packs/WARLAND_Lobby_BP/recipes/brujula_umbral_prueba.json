@@ -1,0 +1,36 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:brujula_umbral_prueba"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " A ",
+      "ECE",
+      " A "
+    ],
+    "key": {
+      "C": {
+        "item": "minecraft:compass"
+      },
+      "E": {
+        "item": "minecraft:ender_pearl"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "unlock": [
+      {
+        "item": "minecraft:compass"
+      }
+    ],
+    "result": {
+      "item": "warland:brujula_umbral_prueba",
+      "count": 1
+    }
+  }
+}

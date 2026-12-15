@@ -1,0 +1,80 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:corner_mark_block",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "warland:mark": [
+          "se",
+          "sw",
+          "ne",
+          "nw"
+        ]
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "warland_pitch",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "warland_corner_mark",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_explosion": false
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland:mark') == 'sw'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_corner_mark_sw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'ne'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_corner_mark_ne",
+              "render_method": "opaque"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland:mark') == 'nw'",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "warland_pitch",
+              "render_method": "opaque"
+            },
+            "up": {
+              "texture": "warland_corner_mark_nw",
+              "render_method": "opaque"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

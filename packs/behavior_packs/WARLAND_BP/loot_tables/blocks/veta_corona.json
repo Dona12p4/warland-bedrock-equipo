@@ -1,0 +1,35 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "warland:opalo_corona",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_eco"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:opalo_corona",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_corona"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

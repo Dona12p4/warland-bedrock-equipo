@@ -1,0 +1,86 @@
+{
+	"format_version": "1.10.0",
+	"particle_effect": {
+		"description": {
+			"identifier": "warland_meteor:humo_caida",
+			"basic_render_parameters": {
+				"material": "particles_blend",
+				"texture": "textures/particle/humo_caida"
+			}
+		},
+		"components": {
+			"minecraft:emitter_lifetime_once": {
+				"active_time": 1.6
+			},
+			"minecraft:emitter_rate_steady": {
+				"spawn_rate": 72,
+				"max_particles": 180
+			},
+			"minecraft:emitter_shape_sphere": {
+				"radius": 1.2,
+				"surface_only": false,
+				"direction": [
+					-0.35,
+					0.93,
+					-0.14
+				]
+			},
+			"minecraft:particle_lifetime_expression": {
+				"max_lifetime": 2.4
+			},
+			"minecraft:particle_initial_speed": 1.2,
+			"minecraft:particle_motion_dynamic": {
+				"linear_acceleration": [
+					0,
+					0.2,
+					0
+				],
+				"linear_drag_coefficient": 0.3
+			},
+			"minecraft:particle_appearance_billboard": {
+				"size": [
+					"math.lerp(0.7,1.5,variable.particle_age/variable.particle_lifetime)",
+					"math.lerp(0.7,1.5,variable.particle_age/variable.particle_lifetime)"
+				],
+				"facing_camera_mode": "lookat_xyz",
+				"uv": {
+					"texture_width": 16,
+					"texture_height": 16,
+					"uv": [
+						0,
+						0
+					],
+					"uv_size": [
+						16,
+						16
+					]
+				}
+			},
+			"minecraft:particle_appearance_tinting": {
+				"color": {
+					"gradient": {
+						"0.0": [
+							0.18,
+							0.16,
+							0.22,
+							0.95
+						],
+						"0.6": [
+							0.12,
+							0.1,
+							0.16,
+							0.6
+						],
+						"1.0": [
+							0.12,
+							0.1,
+							0.16,
+							0
+						]
+					},
+					"interpolant": "variable.particle_age / variable.particle_lifetime"
+				}
+			}
+		}
+	}
+}

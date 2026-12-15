@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.warland_venue.rift_herald": {
+      "initial_state": "inicio",
+      "states": {
+        "inicio": {"transitions": [{"guardia": "q.property('warland_venue:combat_ready')"}, {"entrada": "1.0"}]},
+        "entrada": {"animations": ["entrada"], "transitions": [{"guardia": "q.property('warland_venue:combat_ready')"}]},
+        "guardia": {
+          "animations": ["guardia"],
+          "transitions": [
+            {"tajo": "q.property('warland_venue:duel_attack') == 1"},
+            {"barrido": "q.property('warland_venue:duel_attack') == 2"},
+            {"estocada": "q.property('warland_venue:duel_attack') == 3"},
+            {"marcha": "q.ground_speed > 0.15"}
+          ],
+          "blend_transition": 0.08,
+          "blend_via_shortest_path": true
+        },
+        "marcha": {
+          "animations": ["marcha"],
+          "transitions": [
+            {"tajo": "q.property('warland_venue:duel_attack') == 1"},
+            {"barrido": "q.property('warland_venue:duel_attack') == 2"},
+            {"estocada": "q.property('warland_venue:duel_attack') == 3"},
+            {"guardia": "q.ground_speed < 0.05"}
+          ],
+          "blend_transition": 0.08,
+          "blend_via_shortest_path": true
+        },
+        "tajo": {"animations": ["tajo"], "transitions": [{"guardia": "q.property('warland_venue:duel_attack') != 1"}]},
+        "barrido": {"animations": ["barrido"], "transitions": [{"guardia": "q.property('warland_venue:duel_attack') != 2"}]},
+        "estocada": {"animations": ["estocada"], "transitions": [{"guardia": "q.property('warland_venue:duel_attack') != 3"}]}
+      }
+    }
+  }
+}

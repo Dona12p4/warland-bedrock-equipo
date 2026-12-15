@@ -1,0 +1,90 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:pescador",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland:maniobra": {
+          "type": "int",
+          "range": [
+            0,
+            11
+          ],
+          "default": 4,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "pescador",
+          "cave_fauna",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:collision_box": {
+        "width": 1.28,
+        "height": 3.5
+      },
+      "minecraft:health": {
+        "max": 40,
+        "value": 40
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    },
+    "component_groups": {
+      "warland:head_box": {
+        "minecraft:collision_box": {
+          "width": 0.98,
+          "height": 0.71
+        }
+      },
+      "warland:root_box": {
+        "minecraft:collision_box": {
+          "width": 1.28,
+          "height": 3.5
+        }
+      }
+    },
+    "events": {
+      "warland:head": {
+        "remove": {
+          "component_groups": [
+            "warland:root_box"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland:head_box"
+          ]
+        }
+      },
+      "warland:hang": {
+        "remove": {
+          "component_groups": [
+            "warland:head_box"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland:root_box"
+          ]
+        }
+      }
+    }
+  }
+}

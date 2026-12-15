@@ -1,0 +1,117 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_venue:rift_archer",
+      "is_spawnable": false,
+      "is_summonable": true
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "warland_rift_attacker",
+          "undead",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:movement": {
+        "value": 0.31
+      },
+      "minecraft:attack": {
+        "damage": 4
+      },
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.85
+      },
+      "minecraft:physics": {},
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "avoid_damage_blocks": true,
+        "can_path_over_water": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": false,
+        "reselect_targets": true,
+        "within_radius": 28,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "warland_rift_core"
+            },
+            "max_dist": 28
+          },
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 4
+          }
+        ]
+      },
+      "minecraft:shooter": {
+        "def": "minecraft:arrow"
+      },
+      "minecraft:behavior.ranged_attack": {
+        "priority": 2,
+        "attack_interval_min": 2.1,
+        "attack_interval_max": 2.8,
+        "attack_radius": 12,
+        "swing": true
+      },
+      "minecraft:equipment": {
+        "table": "loot_tables/entities/skeleton_gear.json",
+        "slot_drop_chance": [
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0.0
+          }
+        ]
+      },
+      "minecraft:variant": {
+        "value": 0
+      }
+    },
+    "component_groups": {
+      "warland_venue:perched": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:behavior.ranged_attack": {
+          "priority": 2,
+          "attack_interval_min": 3.2,
+          "attack_interval_max": 4,
+          "attack_radius": 22,
+          "swing": true
+        },
+        "minecraft:variant": {
+          "value": 1
+        }
+      }
+    },
+    "events": {
+      "warland_venue:hold_perch": {
+        "add": {
+          "component_groups": [
+            "warland_venue:perched"
+          ]
+        }
+      }
+    }
+  }
+}

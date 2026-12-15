@@ -4,7 +4,7 @@ import { formatTeamChat } from './team-style.js';
 // Adaptador opcional: no activa experimentos ni altera el chat si la API no existe.
 export function registerTeamChat(teams, ready) {
     // Native prefixes preserve normal chat routing and filtering on authorized APIs.
-    if ('chatNamePrefix' in Player.prototype)
+    if ('chatMessagePrefix' in Player.prototype || 'chatNamePrefix' in Player.prototype)
         return true;
     const event = world.beforeEvents.chatSend;
     if (!event)

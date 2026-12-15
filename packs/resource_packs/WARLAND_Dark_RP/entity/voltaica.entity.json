@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:voltaica",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/voltaica"
+      },
+      "geometry": {
+        "default": "geometry.warland.voltaica"
+      },
+      "animations": {
+        "reposo": "animation.warland.voltaica.reposo",
+        "pulso": "animation.warland.voltaica.pulso"
+      },
+      "scripts": {
+        "scale": "1.62",
+        "animate": [
+          {
+            "reposo": "query.property('warland:maniobra') == 0"
+          },
+          {
+            "pulso": "query.property('warland:maniobra') == 1"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ]
+    }
+  }
+}

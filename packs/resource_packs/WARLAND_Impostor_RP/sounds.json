@@ -1,0 +1,15 @@
+{
+  "entity_sounds": {
+    "entities": {
+      "warland:impostor": {
+        "events": {
+          "hurt": {
+            "sound": "game.player.hurt",
+            "volume": 0.92,
+            "pitch": 1.0
+          }
+        }
+      }
+    }
+  }
+}

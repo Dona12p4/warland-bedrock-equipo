@@ -1,0 +1,24 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:structure_template_feature": {
+    "description": {
+      "identifier": "warland:atlas_manantial"
+    },
+    "structure_name": "warland:atlas_manantial",
+    "adjustment_radius": 1,
+    "facing_direction": "random",
+    "constraints": {
+      "grounded": {},
+      "block_intersection": {
+        "block_allowlist": [
+          "minecraft:air",
+          "minecraft:short_grass",
+          "minecraft:sand",
+          "minecraft:sandstone",
+          "minecraft:dirt",
+          "minecraft:grass_block"
+        ]
+      }
+    }
+  }
+}

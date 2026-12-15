@@ -1,0 +1,49 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "warland_meteor:zephyr_panel"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland_meteor:zephyr_feather"
+      }
+    ],
+    "ingredients": [
+      {
+        "item": "warland_meteor:zephyr_feather"
+      },
+      {
+        "item": "warland_meteor:zephyr_feather"
+      },
+      {
+        "item": "warland_meteor:zephyr_feather"
+      },
+      {
+        "item": "warland_meteor:zephyr_feather"
+      },
+      {
+        "item": "warland_meteor:zephyr_feather"
+      },
+      {
+        "item": "warland_meteor:zephyr_feather"
+      },
+      {
+        "item": "minecraft:phantom_membrane"
+      },
+      {
+        "item": "minecraft:gold_ingot"
+      },
+      {
+        "item": "minecraft:amethyst_shard"
+      }
+    ],
+    "result": {
+      "item": "warland_meteor:zephyr_panel",
+      "count": 1
+    }
+  }
+}

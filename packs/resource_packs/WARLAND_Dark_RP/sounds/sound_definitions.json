@@ -11,6 +11,390 @@
           "volume": 1.0
         }
       ]
+    },
+    "warland.regente.aleteo": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/aleteo",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.carga": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/carga",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.crujido": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/crujido",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.despliegue": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/despliegue",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.escama1": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/escama1",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.escama2": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/escama2",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.escama3": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/escama3",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.esquirla": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/esquirla",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.golpe": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/golpe",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.onda": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/onda",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.picado": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/picado",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.pico": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/pico",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.regente.veta": {
+      "category": "hostile",
+      "max_distance": 32,
+      "sounds": [
+        {
+          "name": "sounds/warland/regente/veta",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.arco": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/arco",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.boca": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/boca",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.candil_idle": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/candil_idle",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.cascajo_hit": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/cascajo_hit",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.cascajo_idle": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/cascajo_idle",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.fauces": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/fauces",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.mordebrote_hit": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/mordebrote_hit",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.mordebrote_idle": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/mordebrote_idle",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_hit": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_hit",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_idle": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_idle",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pinza": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pinza",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.polen": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/polen",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.sedal": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/sedal",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.sierpe_hit": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/sierpe_hit",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.sierpe_idle": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/sierpe_idle",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.voltaica_idle": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/voltaica_idle",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_rugido": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_rugido",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_suelo": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_suelo",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
+    },
+    "warland.gruta.pescador_mordida": {
+      "category": "hostile",
+      "max_distance": 16,
+      "sounds": [
+        {
+          "name": "sounds/warland/gruta/pescador_mordida",
+          "volume": 1,
+          "stream": false,
+          "is3D": true
+        }
+      ]
     }
   }
 }

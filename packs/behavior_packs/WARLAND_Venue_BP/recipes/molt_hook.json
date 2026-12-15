@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "warland_venue:molt_hook"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "warland_venue:molt_claw"
+      },
+      {
+        "item": "minecraft:string"
+      },
+      {
+        "item": "minecraft:string"
+      }
+    ],
+    "unlock": [
+      {
+        "item": "warland_venue:molt_claw"
+      }
+    ],
+    "result": {
+      "item": "warland_venue:molt_hook",
+      "count": 1
+    }
+  }
+}

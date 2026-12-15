@@ -1,0 +1,62 @@
+{
+  "format_version": "1.16.100",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "hog:new_years_firework",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "hog:despawn": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "firework",
+          "inanimate"
+        ]
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:damage_sensor": {
+        "triggers": {
+          "cause": "all",
+          "deals_damage": false
+        }
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:collision_box": {
+        "width": 0.01,
+        "height": 0.01
+      },
+      "minecraft:timer": {
+        "time": 4.0,
+        "looping": false,
+        "time_down_event": {
+          "event": "hog:despawn",
+          "target": "self"
+        }
+      }
+    },
+    "events": {
+      "hog:despawn": {
+        "add": {
+          "component_groups": [
+            "hog:despawn"
+          ]
+        }
+      }
+    }
+  }
+}

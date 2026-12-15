@@ -1,0 +1,665 @@
+{
+  "namespace": "server_form",
+  "long_form": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": [
+          {
+            "binding_name": "#title_text"
+          },
+          {
+            "binding_type": "view",
+            "source_property_name": "((#title_text - 'Agenda de Warland · ' - 'Bestiario de Warland · ' - 'Maestría de Warland · ') = #title_text)",
+            "target_property_name": "#visible"
+          }
+        ]
+      }
+    ]
+  },
+  "main_screen_content": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "warland_venue_agenda_factory": {
+              "type": "panel",
+              "factory": {
+                "name": "server_form_factory",
+                "control_ids": {
+                  "long_form": "@server_form.warland_venue_agenda"
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "warland_venue_agenda": {
+    "type": "panel",
+    "size": [
+      300,
+      174
+    ],
+    "layer": 4,
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#title_text - 'Agenda de Warland · ' - 'Bestiario de Warland · ' - 'Maestría de Warland · ') = #title_text))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "mastery_geode_colossus_rare": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_geode_colossus_rare",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Geoda excepcional')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_gorilla": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_gorilla",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Gorila de la selva')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_golden_owl": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_golden_owl",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Búho Áureo del Páramo')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_coastal_crab": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_coastal_crab",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Crustáceo costero')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_astral_centipede": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_astral_centipede",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Ciempiés Astral')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "mastery_geode_colossus": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/mastery_geode_colossus",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Maestría de Warland · Coloso de Geoda')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "gorilla_observed": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/gorilla_observed",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Gorila de la selva ✎')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "gorilla": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/gorilla",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Gorila de la selva')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "meteor": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/meteor",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Agenda de Warland · Meteorito')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "smith": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/smith",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Agenda de Warland · Herrero Nómada')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "colossi": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/colossi",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Agenda de Warland · Colosos errantes')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "rift": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/rift",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Agenda de Warland · Grietas del Vacío')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "geode_colossus": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/geode_colossus",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Coloso de Geoda')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "geode_colossus_observed": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/geode_colossus_observed",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Coloso de Geoda ✎')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "astral_centipede": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/astral_centipede",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Ciempiés Astral')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "astral_centipede_observed": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/astral_centipede_observed",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Ciempiés Astral ✎')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "coastal_crab": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/coastal_crab",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Crustáceo costero')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "coastal_crab_observed": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/coastal_crab_observed",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Crustáceo costero ✎')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "golden_owl": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/golden_owl",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Búho Áureo del Páramo')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "golden_owl_observed": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/golden_owl_observed",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#title_text - ' ‹' - ' ›') = 'Bestiario de Warland · Búho Áureo del Páramo ✎')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "entry": {
+          "type": "label",
+          "text": "#form_text",
+          "bindings": [
+            {
+              "binding_name": "#form_text"
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": "@server_form.warland_venue_ink_settle",
+          "size": [
+            111,
+            79
+          ],
+          "font_scale_factor": 0.92,
+          "color": [
+            0.18,
+            0.15,
+            0.16
+          ],
+          "shadow": false,
+          "layer": 2
+        }
+      },
+      {
+        "leaves": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            216,
+            22
+          ],
+          "offset": [
+            0,
+            60
+          ],
+          "collection_name": "form_buttons",
+          "bindings": [
+            {
+              "binding_name": "#form_button_contents",
+              "binding_name_override": "#collection_length"
+            }
+          ],
+          "factory": {
+            "name": "buttons",
+            "control_ids": {
+              "button": "@server_form.warland_venue_leaf_button"
+            }
+          },
+          "layer": 4
+        }
+      },
+      {
+        "warland_venue_leaf_forward": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/fold_forward",
+          "size": "@server_form.warland_venue_fold_size",
+          "offset": "@server_form.warland_venue_leaf_forward_motion",
+          "alpha": "@server_form.warland_venue_fold_alpha",
+          "layer": 3,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - ' ›') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "warland_venue_leaf_back": {
+          "type": "image",
+          "texture": "textures/ui/warland_venue/agenda/fold_back",
+          "size": "@server_form.warland_venue_fold_size",
+          "offset": "@server_form.warland_venue_leaf_back_motion",
+          "alpha": "@server_form.warland_venue_fold_alpha",
+          "layer": 3,
+          "bindings": [
+            {
+              "binding_name": "#title_text"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#title_text - ' ‹') = #title_text))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "warland_venue_leaf_button": {
+    "type": "panel",
+    "size": [
+      72,
+      22
+    ],
+    "controls": [
+      {
+        "turn@common_buttons.light_text_button": {
+          "size": [
+            69,
+            21
+          ],
+          "$pressed_button_name": "button.form_button_click",
+          "$button_text": "#form_button_text",
+          "$button_text_binding_type": "collection",
+          "$button_text_grid_collection_name": "form_buttons",
+          "$button_text_max_size": [
+            "100%",
+            18
+          ],
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "$default_button_texture": "textures/ui/warland_venue/agenda/tab_default",
+          "$default_text_color": [
+            1,
+            0.96,
+            0.84
+          ],
+          "$hover_button_texture": "textures/ui/warland_venue/agenda/tab_hover",
+          "$hover_text_color": [
+            1,
+            0.96,
+            0.84
+          ],
+          "$pressed_button_texture": "textures/ui/warland_venue/agenda/tab_pressed",
+          "$pressed_text_color": [
+            1,
+            0.96,
+            0.84
+          ],
+          "$border_visible": false
+        }
+      }
+    ]
+  },
+  "warland_venue_leaf_forward_motion": {
+    "anim_type": "offset",
+    "easing": "out_quad",
+    "duration": 0.22,
+    "from": [
+      84,
+      -8
+    ],
+    "to": [
+      -72,
+      -8
+    ]
+  },
+  "warland_venue_leaf_back_motion": {
+    "anim_type": "offset",
+    "easing": "out_quad",
+    "duration": 0.22,
+    "from": [
+      -84,
+      -8
+    ],
+    "to": [
+      72,
+      -8
+    ]
+  },
+  "warland_venue_fold_alpha": {
+    "anim_type": "alpha",
+    "easing": "out_quad",
+    "duration": 0.22,
+    "from": 0.9,
+    "to": 0
+  },
+  "warland_venue_ink_settle": {
+    "anim_type": "offset",
+    "easing": "out_quad",
+    "duration": 0.16,
+    "from": [
+      166,
+      58
+    ],
+    "to": [
+      166,
+      55
+    ]
+  },
+  "warland_venue_fold_size": {
+    "anim_type": "size",
+    "easing": "in_out_quad",
+    "duration": 0.22,
+    "from": [
+      81,
+      107
+    ],
+    "to": [
+      20,
+      107
+    ]
+  }
+}

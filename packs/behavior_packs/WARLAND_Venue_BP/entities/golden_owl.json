@@ -1,0 +1,305 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland_meteor:golden_owl",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "properties": {
+        "warland_venue:owl_pose": {
+          "type": "int",
+          "range": [
+            0,
+            8
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:duel_phase": {
+          "type": "int",
+          "range": [
+            0,
+            239
+          ],
+          "default": 0,
+          "client_sync": true
+        },
+        "warland_venue:reveal": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 2200,
+        "max": 2200
+      },
+      "minecraft:type_family": {
+        "family": [
+          "warland_colossus",
+          "mob"
+        ]
+      },
+      "minecraft:persistent": {},
+      "minecraft:boss": {
+        "name": "entity.warland_meteor:golden_owl.name",
+        "hud_range": 100,
+        "should_darken_sky": false
+      },
+      "minecraft:collision_box": {
+        "width": 3.6,
+        "height": 6.8
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/empty.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": false
+          },
+          {
+            "cause": "freezing",
+            "deals_damage": false
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "warland_venue:owl_perched": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                3.06,
+                0
+              ],
+              "width": 2.35,
+              "height": 3.18
+            },
+            {
+              "pivot": [
+                0,
+                5.8,
+                0.24
+              ],
+              "width": 3.18,
+              "height": 2.75
+            },
+            {
+              "pivot": [
+                -0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            }
+          ]
+        }
+      },
+      "warland_venue:owl_air": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                3.06,
+                0
+              ],
+              "width": 2.35,
+              "height": 3.18
+            },
+            {
+              "pivot": [
+                0,
+                5.2,
+                1.45
+              ],
+              "width": 3.18,
+              "height": 2.75
+            },
+            {
+              "pivot": [
+                -0.56,
+                1.72,
+                -1.28
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                -1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            },
+            {
+              "pivot": [
+                0.56,
+                1.72,
+                -1.28
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            }
+          ]
+        }
+      },
+      "warland_venue:owl_talons": {
+        "minecraft:custom_hit_test": {
+          "hitboxes": [
+            {
+              "pivot": [
+                0,
+                3.06,
+                0
+              ],
+              "width": 2.35,
+              "height": 3.18
+            },
+            {
+              "pivot": [
+                0,
+                5.8,
+                0.24
+              ],
+              "width": 3.18,
+              "height": 2.75
+            },
+            {
+              "pivot": [
+                -0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                -1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            },
+            {
+              "pivot": [
+                0.56,
+                0.99,
+                0
+              ],
+              "width": 0.94,
+              "height": 1.93
+            },
+            {
+              "pivot": [
+                1.61,
+                4.4,
+                0
+              ],
+              "width": 1.45,
+              "height": 1.36
+            }
+          ]
+        }
+      },
+      "warland_venue:short_health": {
+        "minecraft:health": {
+          "value": 500,
+          "max": 500
+        }
+      }
+    },
+    "events": {
+      "warland_venue:owl_perched": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:owl_air",
+            "warland_venue:owl_talons"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland_venue:owl_perched"
+          ]
+        }
+      },
+      "warland_venue:owl_air": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:owl_perched",
+            "warland_venue:owl_talons"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland_venue:owl_air"
+          ]
+        }
+      },
+      "warland_venue:owl_talons": {
+        "remove": {
+          "component_groups": [
+            "warland_venue:owl_perched",
+            "warland_venue:owl_air"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "warland_venue:owl_talons"
+          ]
+        }
+      },
+      "warland_venue:short": {
+        "add": {
+          "component_groups": [
+            "warland_venue:short_health"
+          ]
+        }
+      }
+    }
+  }
+}

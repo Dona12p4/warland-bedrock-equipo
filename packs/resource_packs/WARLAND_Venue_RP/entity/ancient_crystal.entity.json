@@ -1,0 +1,28 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland_venue:ancient_crystal",
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "textures": {
+        "default": "textures/entity/warland_venue/ancient_crystal"
+      },
+      "geometry": {
+        "default": "geometry.warland_venue.ancient_crystal"
+      },
+      "animations": {
+        "float": "animation.warland_venue.ancient_crystal"
+      },
+      "scripts": {
+        "animate": [
+          "float"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland_venue.ancient_crystal"
+      ]
+    }
+  }
+}

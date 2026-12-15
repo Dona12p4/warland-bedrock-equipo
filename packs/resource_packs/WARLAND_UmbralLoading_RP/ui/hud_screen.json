@@ -7,6 +7,436 @@
         "operation": "insert_back",
         "value": [
           {
+            "warland_personal_data": {
+              "type": "panel",
+              "size": [
+                1,
+                1
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_name": "#hud_title_text_string",
+                  "binding_name_override": "#wl_saved",
+                  "binding_condition": "visibility_changed"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "((not (#hud_title_text_string = #wl_saved)) and (not ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string)))",
+                  "target_property_name": "#visible"
+                }
+              ],
+              "property_bag": {
+                "#wl_saved": "WL_HUD|K0|0"
+              }
+            }
+          },
+          {
+            "warland_personal_hud": {
+              "type": "panel",
+              "size": [
+                "100%cm",
+                15
+              ],
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "offset": [
+                -6,
+                6
+              ],
+              "layer": 44,
+              "controls": [
+                {
+                  "fill": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      "100%sm - 4px",
+                      15
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.035,
+                      0.04,
+                      0.05
+                    ],
+                    "alpha": 0.76,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "fill_mid": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      "100%sm - 2px",
+                      13
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.035,
+                      0.04,
+                      0.05
+                    ],
+                    "alpha": 0.76,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "fill_core": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      "100%sm",
+                      11
+                    ],
+                    "anchor_from": "center",
+                    "anchor_to": "center",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.035,
+                      0.04,
+                      0.05
+                    ],
+                    "alpha": 0.76,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "top": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      "100%sm - 4px",
+                      1
+                    ],
+                    "anchor_from": "top_middle",
+                    "anchor_to": "top_middle",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.67,
+                      0.69,
+                      0.72
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "bottom": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      "100%sm - 4px",
+                      1
+                    ],
+                    "anchor_from": "bottom_middle",
+                    "anchor_to": "bottom_middle",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.34,
+                      0.36,
+                      0.4
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "left": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      1,
+                      11
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.55,
+                      0.57,
+                      0.6
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "right": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      1,
+                      11
+                    ],
+                    "anchor_from": "right_middle",
+                    "anchor_to": "right_middle",
+                    "offset": [
+                      0,
+                      0
+                    ],
+                    "color": [
+                      0.42,
+                      0.44,
+                      0.48
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "corner_top_left": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      1,
+                      1
+                    ],
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left",
+                    "offset": [
+                      1,
+                      1
+                    ],
+                    "color": [
+                      0.57,
+                      0.59,
+                      0.62
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "corner_top_right": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      1,
+                      1
+                    ],
+                    "anchor_from": "top_right",
+                    "anchor_to": "top_right",
+                    "offset": [
+                      -1,
+                      1
+                    ],
+                    "color": [
+                      0.57,
+                      0.59,
+                      0.62
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "corner_bottom_left": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      1,
+                      1
+                    ],
+                    "anchor_from": "bottom_left",
+                    "anchor_to": "bottom_left",
+                    "offset": [
+                      1,
+                      -1
+                    ],
+                    "color": [
+                      0.57,
+                      0.59,
+                      0.62
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "corner_bottom_right": {
+                    "type": "image",
+                    "texture": "textures/ui/warland_personal/pixel",
+                    "size": [
+                      1,
+                      1
+                    ],
+                    "anchor_from": "bottom_right",
+                    "anchor_to": "bottom_right",
+                    "offset": [
+                      -1,
+                      -1
+                    ],
+                    "color": [
+                      0.57,
+                      0.59,
+                      0.62
+                    ],
+                    "alpha": 1,
+                    "layer": 41,
+                    "bilinear": false,
+                    "keep_ratio": false
+                  }
+                },
+                {
+                  "row": {
+                    "type": "stack_panel",
+                    "orientation": "horizontal",
+                    "size": [
+                      "100%c",
+                      15
+                    ],
+                    "controls": [
+                      {
+                        "warcoins": {
+                          "type": "panel",
+                          "size": [
+                            "100%cm",
+                            15
+                          ],
+                          "controls": [
+                            {
+                              "row": {
+                                "type": "stack_panel",
+                                "orientation": "horizontal",
+                                "size": [
+                                  "100%c",
+                                  9
+                                ],
+                                "controls": [
+                                  {
+                                    "pad_l": {
+                                      "type": "panel",
+                                      "size": [
+                                        5,
+                                        1
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "balance": {
+                                      "type": "label",
+                                      "text": "#text",
+                                      "localize": false,
+                                      "shadow": true,
+                                      "font_size": "normal",
+                                      "font_scale_factor": 0.8,
+                                      "color": [
+                                        0.95,
+                                        0.96,
+                                        0.98
+                                      ],
+                                      "layer": 43,
+                                      "bindings": [
+                                        {
+                                          "binding_type": "view",
+                                          "source_control_name": "warland_personal_data",
+                                          "source_property_name": "('§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
+                                          "target_property_name": "#text"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "gap": {
+                                      "type": "panel",
+                                      "size": [
+                                        3,
+                                        1
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "icon": {
+                                      "type": "image",
+                                      "texture": "textures/ui/warland_personal/coin",
+                                      "size": [
+                                        9,
+                                        9
+                                      ],
+                                      "bilinear": false,
+                                      "layer": 43
+                                    }
+                                  },
+                                  {
+                                    "pad_r": {
+                                      "type": "panel",
+                                      "size": [
+                                        5,
+                                        1
+                                      ]
+                                    }
+                                  }
+                                ],
+                                "anchor_from": "left_middle",
+                                "anchor_to": "left_middle"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "((((((((((#hud_title_text_string - 'WL_GATE|') - 'WL_PAST|FILM') - 'WL_PAST|VIDEO') - 'WL_PAST|ARRIVAL') - 'WL_ARRIVAL|INTRO') - 'WL_ARRIVAL|SCENE') - 'WL_ARRIVAL|BETA') - 'WL_DEVOUR|ON') - 'WL_HEART|F') = #hud_title_text_string)",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
             "warland_heart_death": {
               "type": "panel",
               "size": [
@@ -1321,557 +1751,52 @@
                 }
               ]
             }
-          }
-        ]
-      },
-      {
-        "array_name": "controls",
-        "operation": "insert_back",
-        "value": [
+          },
           {
-            "warland_personal_data": {
+            "warland_past_frame": {
               "type": "panel",
               "size": [
-                0,
-                0
+                "100%",
+                "100%"
               ],
+              "layer": 250,
               "bindings": [
                 {
                   "binding_name": "#hud_title_text_string"
                 },
                 {
-                  "binding_name": "#hud_title_text_string",
-                  "binding_name_override": "#wl_saved",
-                  "binding_condition": "visibility_changed"
-                },
-                {
                   "binding_type": "view",
-                  "source_property_name": "(not (#hud_title_text_string = #wl_saved) and not ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string))",
+                  "source_property_name": "((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO'))",
                   "target_property_name": "#visible"
                 }
-              ]
-            }
-          },
-          {
-            "warland_personal_hud": {
-              "type": "panel",
-              "size": [
-                "100%cm",
-                15
               ],
-              "anchor_from": "top_right",
-              "anchor_to": "top_right",
-              "offset": [
-                -6,
-                6
-              ],
-              "layer": 40,
               "controls": [
-                {
-                  "fill": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      "100%sm - 4px",
-                      15
-                    ],
-                    "anchor_from": "center",
-                    "anchor_to": "center",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.035,
-                      0.04,
-                      0.05
-                    ],
-                    "alpha": 0.76,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "fill_mid": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      "100%sm - 2px",
-                      13
-                    ],
-                    "anchor_from": "center",
-                    "anchor_to": "center",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.035,
-                      0.04,
-                      0.05
-                    ],
-                    "alpha": 0.76,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "fill_core": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      "100%sm",
-                      11
-                    ],
-                    "anchor_from": "center",
-                    "anchor_to": "center",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.035,
-                      0.04,
-                      0.05
-                    ],
-                    "alpha": 0.76,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
                 {
                   "top": {
                     "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
+                    "texture": "textures/ui/past_black",
                     "size": [
-                      "100%sm - 4px",
-                      1
+                      "100%",
+                      "12.222222%"
                     ],
                     "anchor_from": "top_middle",
                     "anchor_to": "top_middle",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.67,
-                      0.69,
-                      0.72
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
+                    "layer": 250,
                     "keep_ratio": false
                   }
                 },
                 {
                   "bottom": {
                     "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
+                    "texture": "textures/ui/past_black",
                     "size": [
-                      "100%sm - 4px",
-                      1
+                      "100%",
+                      "12.222222%"
                     ],
                     "anchor_from": "bottom_middle",
                     "anchor_to": "bottom_middle",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.34,
-                      0.36,
-                      0.4
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
+                    "layer": 250,
                     "keep_ratio": false
-                  }
-                },
-                {
-                  "left": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      1,
-                      11
-                    ],
-                    "anchor_from": "left_middle",
-                    "anchor_to": "left_middle",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.55,
-                      0.57,
-                      0.6
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "right": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      1,
-                      11
-                    ],
-                    "anchor_from": "right_middle",
-                    "anchor_to": "right_middle",
-                    "offset": [
-                      0,
-                      0
-                    ],
-                    "color": [
-                      0.42,
-                      0.44,
-                      0.48
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "corner_top_left": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      1,
-                      1
-                    ],
-                    "anchor_from": "top_left",
-                    "anchor_to": "top_left",
-                    "offset": [
-                      1,
-                      1
-                    ],
-                    "color": [
-                      0.57,
-                      0.59,
-                      0.62
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "corner_top_right": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      1,
-                      1
-                    ],
-                    "anchor_from": "top_right",
-                    "anchor_to": "top_right",
-                    "offset": [
-                      -1,
-                      1
-                    ],
-                    "color": [
-                      0.57,
-                      0.59,
-                      0.62
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "corner_bottom_left": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      1,
-                      1
-                    ],
-                    "anchor_from": "bottom_left",
-                    "anchor_to": "bottom_left",
-                    "offset": [
-                      1,
-                      -1
-                    ],
-                    "color": [
-                      0.57,
-                      0.59,
-                      0.62
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "corner_bottom_right": {
-                    "type": "image",
-                    "texture": "textures/ui/warland_personal/pixel",
-                    "size": [
-                      1,
-                      1
-                    ],
-                    "anchor_from": "bottom_right",
-                    "anchor_to": "bottom_right",
-                    "offset": [
-                      -1,
-                      -1
-                    ],
-                    "color": [
-                      0.57,
-                      0.59,
-                      0.62
-                    ],
-                    "alpha": 1,
-                    "layer": 41,
-                    "bilinear": false,
-                    "keep_ratio": false
-                  }
-                },
-                {
-                  "row": {
-                    "type": "stack_panel",
-                    "orientation": "horizontal",
-                    "size": [
-                      "100%c",
-                      15
-                    ],
-                    "controls": [
-                      {
-                        "keep": {
-                          "type": "panel",
-                          "size": [
-                            "100%cm",
-                            15
-                          ],
-                          "controls": [
-                            {
-                              "row": {
-                                "type": "stack_panel",
-                                "orientation": "horizontal",
-                                "size": [
-                                  "100%c",
-                                  9
-                                ],
-                                "controls": [
-                                  {
-                                    "pad_l": {
-                                      "type": "panel",
-                                      "size": [
-                                        5,
-                                        1
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "icon": {
-                                      "type": "image",
-                                      "texture": "textures/ui/warland_personal/keep",
-                                      "size": [
-                                        9,
-                                        9
-                                      ],
-                                      "bilinear": false,
-                                      "layer": 43
-                                    }
-                                  },
-                                  {
-                                    "gap": {
-                                      "type": "panel",
-                                      "size": [
-                                        2,
-                                        1
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "count": {
-                                      "type": "label",
-                                      "text": "1",
-                                      "localize": false,
-                                      "shadow": true,
-                                      "font_size": "normal",
-                                      "font_scale_factor": 0.8,
-                                      "color": [
-                                        0.95,
-                                        0.96,
-                                        0.98
-                                      ],
-                                      "layer": 43
-                                    }
-                                  },
-                                  {
-                                    "pad_r": {
-                                      "type": "panel",
-                                      "size": [
-                                        5,
-                                        1
-                                      ]
-                                    }
-                                  }
-                                ],
-                                "anchor_from": "left_middle",
-                                "anchor_to": "left_middle"
-                              }
-                            }
-                          ],
-                          "bindings": [
-                            {
-                              "binding_type": "view",
-                              "source_control_name": "warland_personal_data",
-                              "source_property_name": "(not ((#wl_saved - 'WL_HUD|K1|') = #wl_saved))",
-                              "target_property_name": "#visible"
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "divider": {
-                          "type": "panel",
-                          "size": [
-                            1,
-                            15
-                          ],
-                          "bindings": [
-                            {
-                              "binding_type": "view",
-                              "source_control_name": "warland_personal_data",
-                              "source_property_name": "(not ((#wl_saved - 'WL_HUD|K1|') = #wl_saved))",
-                              "target_property_name": "#visible"
-                            }
-                          ],
-                          "controls": [
-                            {
-                              "line": {
-                                "type": "image",
-                                "texture": "textures/ui/warland_personal/pixel",
-                                "size": [
-                                  1,
-                                  9
-                                ],
-                                "anchor_from": "center",
-                                "anchor_to": "center",
-                                "offset": [
-                                  0,
-                                  0
-                                ],
-                                "color": [
-                                  0.32,
-                                  0.34,
-                                  0.38
-                                ],
-                                "alpha": 1,
-                                "layer": 41,
-                                "bilinear": false,
-                                "keep_ratio": false
-                              }
-                            }
-                          ]
-                        }
-                      },
-                      {
-                        "warcoins": {
-                          "type": "panel",
-                          "size": [
-                            "100%cm",
-                            15
-                          ],
-                          "controls": [
-                            {
-                              "row": {
-                                "type": "stack_panel",
-                                "orientation": "horizontal",
-                                "size": [
-                                  "100%c",
-                                  9
-                                ],
-                                "controls": [
-                                  {
-                                    "pad_l": {
-                                      "type": "panel",
-                                      "size": [
-                                        5,
-                                        1
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "balance": {
-                                      "type": "label",
-                                      "text": "#text",
-                                      "localize": false,
-                                      "shadow": true,
-                                      "font_size": "normal",
-                                      "font_scale_factor": 0.8,
-                                      "color": [
-                                        0.95,
-                                        0.96,
-                                        0.98
-                                      ],
-                                      "layer": 43,
-                                      "bindings": [
-                                        {
-                                          "binding_type": "view",
-                                          "source_control_name": "warland_personal_data",
-                                          "source_property_name": "('§f' + ((#wl_saved - 'WL_HUD|K0|') - 'WL_HUD|K1|'))",
-                                          "target_property_name": "#text"
-                                        }
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "gap": {
-                                      "type": "panel",
-                                      "size": [
-                                        3,
-                                        1
-                                      ]
-                                    }
-                                  },
-                                  {
-                                    "icon": {
-                                      "type": "image",
-                                      "texture": "textures/ui/warland_personal/coin",
-                                      "size": [
-                                        9,
-                                        9
-                                      ],
-                                      "bilinear": false,
-                                      "layer": 43
-                                    }
-                                  },
-                                  {
-                                    "pad_r": {
-                                      "type": "panel",
-                                      "size": [
-                                        5,
-                                        1
-                                      ]
-                                    }
-                                  }
-                                ],
-                                "anchor_from": "left_middle",
-                                "anchor_to": "left_middle"
-                              }
-                            }
-                          ]
-                        }
-                      }
-                    ]
                   }
                 }
               ]
@@ -1886,16 +1811,16 @@
               ],
               "offset": [
                 0,
-                12
+                10
               ],
-              "layer": 50,
+              "layer": 55,
               "bindings": [
                 {
                   "binding_name": "#hud_title_text_string"
                 },
                 {
                   "binding_type": "view",
-                  "source_property_name": "(not ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string) and not (#hud_title_text_string = 'WL_ATK|OFF'))",
+                  "source_property_name": "((not ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string)) and (not (#hud_title_text_string = 'WL_ATK|OFF')))",
                   "target_property_name": "#visible"
                 }
               ],
@@ -1907,25 +1832,22 @@
                       "100%",
                       "100%"
                     ],
-                    "layer": 50,
+                    "layer": 1,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_empty",
-                    "alpha": 0.7
+                    "alpha": 1.0
                   }
                 },
                 {
                   "charge_0": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      1.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 1.0,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -1935,22 +1857,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|0')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      2,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_5": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      1.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.95,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -1960,22 +1889,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|5')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      2,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_10": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      2.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.9,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -1985,22 +1921,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|10')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      4,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_15": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      2.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.85,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2010,22 +1953,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|15')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      4,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_20": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      3.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.8,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2035,22 +1985,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|20')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      6,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_25": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      4.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.75,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2060,22 +2017,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|25')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      8,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_30": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      5.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.7,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2085,22 +2049,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|30')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      10,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_35": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      6.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.65,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2110,22 +2081,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|35')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      12,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_40": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      6.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.6,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2135,22 +2113,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|40')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      12,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_45": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      7.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.55,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2160,22 +2145,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|45')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      14,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_50": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      8.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.5,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2185,22 +2177,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|50')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      16,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_55": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      9.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.44999999999999996,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2210,22 +2209,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|55')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      18,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_60": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      10.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.4,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2235,22 +2241,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|60')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      20,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_65": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      10.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.35,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2260,22 +2273,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|65')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      20,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_70": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      11.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.30000000000000004,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2285,22 +2305,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|70')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      22,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_75": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      12.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.25,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2310,22 +2337,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|75')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      24,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_80": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      13.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.19999999999999996,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2335,22 +2369,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|80')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      26,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_85": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      14.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.15000000000000002,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2360,22 +2401,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|85')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      28,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_90": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      14.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.09999999999999998,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2385,22 +2433,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|90')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      28,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_95": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      15.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.050000000000000044,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2410,22 +2465,29 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|95')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      30,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
                 },
                 {
                   "charge_100": {
                     "type": "image",
                     "size": [
-                      "100%",
-                      "100%"
+                      16.0,
+                      4
                     ],
-                    "layer": 51,
+                    "layer": 2,
                     "bilinear": false,
                     "texture": "textures/ui/warland_combat/sword_full",
-                    "clip_direction": "left",
-                    "clip_pixelperfect": true,
-                    "clip_ratio": 0.0,
                     "bindings": [
                       {
                         "binding_name": "#hud_title_text_string"
@@ -2435,8 +2497,402 @@
                         "source_property_name": "(#hud_title_text_string = 'WL_ATK|100')",
                         "target_property_name": "#visible"
                       }
-                    ]
+                    ],
+                    "uv": [
+                      0,
+                      0
+                    ],
+                    "uv_size": [
+                      32,
+                      8
+                    ],
+                    "anchor_from": "left_middle",
+                    "anchor_to": "left_middle"
                   }
+                }
+              ],
+              "anchor_from": "center",
+              "anchor_to": "center"
+            }
+          },
+          {
+            "warland_arrival_intro": {
+              "type": "panel",
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "layer": 300,
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_ARRIVAL|INTRO')",
+                  "target_property_name": "#visible"
+                }
+              ],
+              "controls": [
+                {
+                  "black": {
+                    "type": "image",
+                    "texture": "textures/ui/past_black",
+                    "size": [
+                      "100%",
+                      "100%"
+                    ],
+                    "keep_ratio": false,
+                    "layer": 1
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_tienda0": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_tienda_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.48,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|tienda0')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_tienda1": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_tienda_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.76,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|tienda1')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_tienda2": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_tienda_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 1.0,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|tienda2')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_juegos0": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_juegos_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.48,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|juegos0')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_juegos1": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_juegos_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.76,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|juegos1')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_juegos2": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_juegos_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 1.0,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|juegos2')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_mundo0": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_mundo_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.48,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|mundo0')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_mundo1": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_mundo_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.76,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|mundo1')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_mundo2": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_mundo_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 1.0,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|mundo2')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_reserva0": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_reserva_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.48,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|reserva0')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_reserva1": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_reserva_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 0.76,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|reserva1')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_gate_reserva2": {
+              "type": "image",
+              "texture": "textures/blocks/wl_gate_reserva_veil",
+              "layer": 1,
+              "size": [
+                "100%",
+                "100%"
+              ],
+              "keep_ratio": false,
+              "alpha": 1.0,
+              "bilinear": false,
+              "uv": "@hud.wl_gate_frames",
+              "uv_size": [
+                48,
+                32
+              ],
+              "bindings": [
+                {
+                  "binding_name": "#hud_title_text_string"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(#hud_title_text_string = 'WL_GATE|reserva2')",
+                  "target_property_name": "#visible"
                 }
               ]
             }
@@ -2446,165 +2902,361 @@
     ]
   },
   "hud_title_text": {
-    "type": "stack_panel",
-    "orientation": "vertical",
-    "offset": [
-      0,
-      -19
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
     ],
-    "layer": 1,
     "alpha": "@hud.anim_title_text_alpha_in",
     "propagate_alpha": true,
     "controls": [
       {
-        "title_frame": {
-          "type": "panel",
-          "size": [
-            "100%",
-            "100%cm"
+        "standard_titles": {
+          "type": "stack_panel",
+          "orientation": "vertical",
+          "offset": [
+            0,
+            -19
           ],
+          "layer": 1,
           "controls": [
             {
-              "title_background": {
-                "type": "image",
+              "title_frame": {
+                "type": "panel",
                 "size": [
-                  "100%sm + 30px",
-                  "100%sm + 6px"
+                  "100%",
+                  "100%cm"
                 ],
-                "texture": "textures/ui/hud_tip_text_background",
-                "alpha": "@hud.anim_title_background_alpha_in"
-              }
-            },
-            {
-              "title": {
-                "type": "label",
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
-                "color": "$title_command_text_color",
-                "enable_profanity_filter": true,
-                "text": "#text",
-                "layer": 31,
-                "localize": false,
-                "font_size": "extra_large",
-                "variables": [
+                "controls": [
                   {
-                    "requires": "(not $title_shadow)",
-                    "$show_shadow": false
+                    "title_background": {
+                      "type": "image",
+                      "size": [
+                        "100%sm + 30px",
+                        "100%sm + 6px"
+                      ],
+                      "texture": "textures/ui/hud_tip_text_background",
+                      "alpha": "@hud.anim_title_background_alpha_in"
+                    }
                   },
                   {
-                    "requires": "$title_shadow",
-                    "$show_shadow": true
+                    "title": {
+                      "type": "label",
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "color": "$title_command_text_color",
+                      "enable_profanity_filter": true,
+                      "text": "#text",
+                      "layer": 31,
+                      "localize": false,
+                      "font_size": "extra_large",
+                      "variables": [
+                        {
+                          "requires": "(not $title_shadow)",
+                          "$show_shadow": false
+                        },
+                        {
+                          "requires": "$title_shadow",
+                          "$show_shadow": true
+                        }
+                      ],
+                      "shadow": "$show_shadow",
+                      "text_alignment": "center",
+                      "offset": [
+                        0,
+                        6
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_title_text_string",
+                          "binding_name_override": "#text",
+                          "binding_type": "global"
+                        }
+                      ]
+                    }
                   }
-                ],
-                "shadow": "$show_shadow",
-                "text_alignment": "center",
-                "offset": [
-                  0,
-                  6
                 ],
                 "bindings": [
                   {
-                    "binding_name": "#hud_title_text_string",
-                    "binding_name_override": "#text",
-                    "binding_type": "global"
+                    "binding_name": "#hud_title_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((((#hud_title_text_string - 'WL_') = #hud_title_text_string) and (not (#hud_title_text_string = ' '))) and (not (#hud_title_text_string = '')))",
+                    "target_property_name": "#visible"
                   }
                 ]
               }
+            },
+            {
+              "subtitle_frame": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%cm"
+                ],
+                "controls": [
+                  {
+                    "subtitle_background": {
+                      "type": "image",
+                      "size": [
+                        "100%sm + 20px",
+                        "100%sm + 5px"
+                      ],
+                      "offset": [
+                        0,
+                        16
+                      ],
+                      "texture": "textures/ui/hud_tip_text_background",
+                      "variables": [
+                        {
+                          "requires": "$subtitle_initially_visible",
+                          "$subtitle_bg": "@hud.anim_title_background_alpha_in"
+                        },
+                        {
+                          "requires": "(not $subtitle_initially_visible)",
+                          "$subtitle_bg": "@hud.anim_subtitle_background_alpha_in"
+                        }
+                      ],
+                      "alpha": "$subtitle_bg"
+                    }
+                  },
+                  {
+                    "subtitle": {
+                      "type": "label",
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "color": "$title_command_text_color",
+                      "enable_profanity_filter": true,
+                      "text": "#text",
+                      "layer": 31,
+                      "localize": false,
+                      "font_size": "large",
+                      "variables": [
+                        {
+                          "requires": "$subtitle_initially_visible",
+                          "$anim_type": 1.0
+                        },
+                        {
+                          "requires": "(not $subtitle_initially_visible)",
+                          "$anim_type": "@hud.anim_subtitle_text_alpha_in"
+                        },
+                        {
+                          "requires": "(not $title_shadow)",
+                          "$show_shadow": false
+                        },
+                        {
+                          "requires": "$title_shadow",
+                          "$show_shadow": true
+                        }
+                      ],
+                      "shadow": "$show_shadow",
+                      "alpha": "$anim_type",
+                      "text_alignment": "center",
+                      "offset": [
+                        1,
+                        19
+                      ],
+                      "bindings": [
+                        {
+                          "binding_name": "#hud_subtitle_text_string",
+                          "binding_name_override": "#text",
+                          "binding_type": "global"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#hud_title_text_string"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((((#hud_title_text_string - 'WL_') = #hud_title_text_string) and (not (#hud_title_text_string = ' '))) and (not (#hud_title_text_string = '')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((((#hud_title_text_string - 'WL_') = #hud_title_text_string) and (not (#hud_title_text_string = ' '))) and (not (#hud_title_text_string = '')))",
+              "target_property_name": "#visible"
+            }
+          ],
+          "propagate_alpha": true
+        }
+      },
+      {
+        "warland_arrival_intro_logo": {
+          "type": "image",
+          "texture": "textures/ui/warland/arrival-beta-emblem",
+          "size": [
+            "42%",
+            "20.667%x"
+          ],
+          "max_size": [
+            300,
+            62
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 601,
+          "keep_ratio": true,
+          "uv": [
+            0,
+            0
+          ],
+          "uv_size": [
+            2172,
+            449
+          ],
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string = 'WL_ARRIVAL|INTRO')",
+              "target_property_name": "#visible"
             }
           ]
         }
       },
       {
-        "subtitle_frame": {
+        "warland_arrival_emblem": {
           "type": "panel",
           "size": [
-            "100%",
-            "100%cm"
+            "38%",
+            "33.333%x"
+          ],
+          "max_size": [
+            260,
+            86.6667
+          ],
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "layer": 100,
+          "bindings": [
+            {
+              "binding_name": "#hud_title_text_string"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#hud_title_text_string = 'WL_ARRIVAL|BETA')",
+              "target_property_name": "#visible"
+            }
           ],
           "controls": [
             {
-              "subtitle_background": {
+              "logo": {
                 "type": "image",
+                "texture": "textures/ui/warland/arrival-beta-emblem",
                 "size": [
-                  "100%sm + 20px",
-                  "100%sm + 5px"
+                  "100%",
+                  "20.667%x"
                 ],
-                "offset": [
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "layer": 101,
+                "keep_ratio": true,
+                "uv": [
                   0,
-                  16
+                  0
                 ],
-                "texture": "textures/ui/hud_tip_text_background",
-                "variables": [
-                  {
-                    "requires": "$subtitle_initially_visible",
-                    "$subtitle_bg": "@hud.anim_title_background_alpha_in"
-                  },
-                  {
-                    "requires": "(not $subtitle_initially_visible)",
-                    "$subtitle_bg": "@hud.anim_subtitle_background_alpha_in"
-                  }
-                ],
-                "alpha": "$subtitle_bg"
-              }
-            },
-            {
-              "subtitle": {
-                "type": "label",
-                "anchor_from": "top_middle",
-                "anchor_to": "top_middle",
-                "color": "$title_command_text_color",
-                "enable_profanity_filter": true,
-                "text": "#text",
-                "layer": 31,
-                "localize": false,
-                "font_size": "large",
-                "variables": [
-                  {
-                    "requires": "$subtitle_initially_visible",
-                    "$anim_type": 1.0
-                  },
-                  {
-                    "requires": "(not $subtitle_initially_visible)",
-                    "$anim_type": "@hud.anim_subtitle_text_alpha_in"
-                  },
-                  {
-                    "requires": "(not $title_shadow)",
-                    "$show_shadow": false
-                  },
-                  {
-                    "requires": "$title_shadow",
-                    "$show_shadow": true
-                  }
-                ],
-                "shadow": "$show_shadow",
-                "alpha": "$anim_type",
-                "text_alignment": "center",
-                "offset": [
-                  1,
-                  19
-                ],
-                "bindings": [
-                  {
-                    "binding_name": "#hud_subtitle_text_string",
-                    "binding_name_override": "#text",
-                    "binding_type": "global"
-                  }
+                "uv_size": [
+                  2172,
+                  449
                 ]
               }
             }
-          ]
+          ],
+          "propagate_alpha": true
         }
       }
-    ],
+    ]
+  },
+  "player_position": {
     "bindings": [
+      {
+        "binding_name": "#player_position_visible"
+      },
       {
         "binding_name": "#hud_title_text_string"
       },
       {
+        "binding_name": "#hud_text_background_alpha",
+        "binding_name_override": "#alpha"
+      },
+      {
         "binding_type": "view",
-        "source_property_name": "((((#hud_title_text_string - 'WL_HEART|') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_HUD|') = #hud_title_text_string)) and ((#hud_title_text_string - 'WL_ATK|') = #hud_title_text_string))",
+        "source_property_name": "(#player_position_visible and not ((#hud_title_text_string = 'WL_PAST|FILM') or (#hud_title_text_string = 'WL_PAST|VIDEO')))",
         "target_property_name": "#visible"
       }
     ]
+  },
+  "item_name_text_root/item_text_aligner/item_text_control/item_text_label": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": [
+          {
+            "binding_type": "view",
+            "source_property_name": "((#text - '§0§r§6WARLAND') = #text)",
+            "target_property_name": "#visible"
+          }
+        ]
+      }
+    ]
+  },
+  "item_name_text_root/item_text_aligner/item_text_control": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "wl_menu_name": {
+              "type": "label",
+              "text": "§6WARLAND",
+              "localize": false,
+              "text_alignment": "center",
+              "layer": 31,
+              "alpha": "@hud.anim_item_name_text_alpha_in",
+              "shadow": true,
+              "bindings": [
+                {
+                  "binding_name": "$text_binding",
+                  "binding_name_override": "#wl_held_text"
+                },
+                {
+                  "binding_type": "view",
+                  "source_property_name": "(not ((#wl_held_text - '§0§r§6WARLAND') = #wl_held_text))",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "wl_gate_frames": {
+    "anim_type": "flip_book",
+    "initial_uv": [
+      0,
+      0
+    ],
+    "frame_count": 32,
+    "frame_step": 48,
+    "fps": 16,
+    "next": "@hud.wl_gate_frames"
   }
 }

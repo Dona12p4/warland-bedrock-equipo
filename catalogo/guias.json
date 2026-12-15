@@ -1,48 +1,1535 @@
 {
   "systems": [
-    {"id":"combate-java","match":"Combate con recarga","name":"Combate tipo Java · Bedrock","topics":["combat"],"keywords":["java","Raiyon","recarga","cooldown","espada","hacha","critico","barrido","escudo"],"status":"Implementado en los paquetes","sections":[
-      {"title":"Cómo funciona","items":["Se puede atacar antes de completar la recarga, pero el golpe causa menos daño. La velocidad depende del arma y cambiar de objeto reinicia la carga.","El indicador aparece debajo de la mira y comparte el reloj del daño. Tiene 21 pasos y convive con Warcoins y Keep; cede la pantalla a la animación global de muerte.","Ejemplo de la tabla instalada: espada de diamante, 7 de daño base y 1,6 ataques por segundo; hacha de diamante, 9 y 1. La armadura y los efectos modifican el resultado real."]},
-      {"title":"Críticos, barrido y escudo","items":["Un golpe casi cargado durante una caída puede ser crítico si se cumplen las condiciones de movimiento. Correr impide ese crítico.","La espada cargada permite barrido contra objetivos próximos y visibles, respetando aliados y protección de terrenos.","El hacha cargada puede desactivar temporalmente un escudo frontal. La mitigación, desgaste y daño principal permanecen integrados con el motor Bedrock."]},
-      {"title":"Alcance de esta adaptación","items":["Basado en las tablas del addon Bedrock Raiyon JavaCombat 2.6.5 aportado por el propietario. No es Java Edition ni una reproducción completa de todas sus mecánicas.","Se conserva el golpe nativo de primera persona: el descenso y recuperación extra del arma no se portaron de forma funcional. La barra de recarga sí está incluida.","Creativo y espectador quedan fuera del ajuste de daño. Para comprobar la recarga se debe probar en supervivencia."]}
-    ]},
-    {"id":"seguridad","name":"Seguridad y antigrief","topics":["security"],"keywords":["cofres","TNT","explosiones","grifeo","grief","tolva","dispensador","soltador","sospechosos"],"summary":"Protección de parcelas y lobby, defensa contra hostiles y auditoría de acciones peligrosas.","patterns":["*security.js","*container-audit.js","*suspects.js","*hostile-defense.js","*lobby-protection.js","*safety-bridge.js","*sanctuary.js"],"status":"Implementado en los paquetes","sections":[
-      {"title":"Terrenos y contenedores","items":["El acceso depende de los miembros del equipo y de su terreno. Se controlan rotura, colocación e interacción con bloques protegidos.","Los administradores autorizados tienen una excepción para editar. Su identidad se comprueba por gamertag, no por el color o el nombre visible.","Un jugador puede defenderse de mobs hostiles en una parcela ajena sin obtener por eso permiso para abrir sus cofres o romper su construcción."]},
-      {"title":"Explosiones y minería","items":["TNT, camas y anclas no se desactivan globalmente. La minería explosiva puede continuar fuera de parcelas y su franja de protección.","Si el origen o los bloques alcanzados tocan una zona protegida, se cancela la explosión; también hay controles para el daño a entidades y los ataques especiales de los mobs.","El lobby tiene protección propia, además de las parcelas de los equipos."]},
-      {"title":"Qué queda registrado","items":["Gamertag, nombre visible, fecha, dimensión, coordenadas, objeto y resultado: intento bloqueado o hecho confirmado.","TNT en cofres mecánicos, tolvas, dispensadores y soltadores: se registran cambios y evidencias. Abrir un contenedor no demuestra haberlo cargado.","Los posibles sospechosos se presentan aparte de los responsables confirmados. La cercanía o llevar un objeto peligroso no justifican una sanción automática.","La auditoría del pack emite registros. El almacenamiento JSONL y la exportación Excel requieren el recolector del servidor: esta página no es un panel de registros en vivo."]}
-    ]},
-    {"id":"creepers","name":"Los siete creepers de WARLAND","topics":["creepers"],"summary":"Creeper térmico y seis variantes instaladas: Ender, fantasma, magma, momia, sculk y esqueleto.","patterns":["*SelectedCreepers*","*Thermal*","*selected-creeper-effects.js"],"status":"Siete tipos incluidos","sections":[
-      {"title":"Dos familias de comportamiento","items":["El térmico utiliza la percepción y la secuencia propia de WARLAND: detección, grito, carrera, succión y explosión.","Las seis variantes seleccionadas proceden de los diseños de Euforia / Drecxi y tienen sus propios componentes. No se debe atribuir la detección térmica a todas ellas.","Las fichas individuales muestran el modelo 3D, animaciones, vida base, archivos, huevo y comando de invocación."]},
-      {"title":"Integración con WARLAND","items":["Las explosiones y efectos se someten a la protección de zonas; el magma y la expansión de sculk también comprueban mobGriefing.","Si un jugador sobrevive al daño de explosión de una variante seleccionada dentro del Umbral, recibe 6 segundos de ceguera y el pitido.","El creeper térmico queda excluido de la llamada sonora de Garganta Abierta: su percepción es por calor."]}
-    ]},
-    {"id":"lobby","match":"Lobby, regalos y cronología","name":"Lobby · La Cuna del Último Dios","topics":["lobby"],"keywords":["spawn","inicio","regalos","bendiciones","santuario"],"status":"Lobby y cronología instalados; regalos pendientes","sections":[
-      {"title":"Entrada y protección","items":["La llegada al lobby se aplica a la primera entrada prevista por la configuración. Reconectar no debe trasladar de nuevo a quienes ya estaban jugando.","Se comprueba que la llegada sea segura. Los administradores pueden visitar el lobby con /warland:lobby.","El santuario conserva su protección; DanielGamerSC y Hatsudemiku pueden editarlo."]},
-      {"title":"Luz y regalos","items":["La Cuna tiene una zona de luz para consultar los Regalos de Dios. /warland:regalos solo abre la consulta cuando el jugador está dentro de esa luz.","El catálogo instalado de regalos está vacío. El formulario indica que todavía no hay regalos disponibles: no entrega las bendiciones discutidas como propuesta."]},
-      {"title":"Deterioro por días","items":["Hay siete estados visuales preparados, desde Refugio intacto hasta La Cuna corrompida. Su avance es global y manual, reservado a los administradores.","La actualización del lobby se guarda por etapas y registra el autor. La cronología rechaza retroceder y bloquea días que todavía no están diseñados.","Cambiar el día del lobby no inicia ni adelanta automáticamente el reloj de la temporada. Consulta Días y semanas para ver ambas cosas separadas."]}
-    ]},
-    {"id":"temporada","match":"Misiones y temporada","name":"Días, semanas y misiones","topics":["calendar"],"keywords":["calendario","dia","día","semana 1","primer mandato","misiones diarias"],"status":"Base de temporada implementada; calendario final pendiente","sections":[
-      {"title":"Temporada y lobby son relojes diferentes","items":["La temporada dura 30 días y calcula el día con fecha UTC−5. Solo tiene un día activo después de iniciarla; un paquete instalado no demuestra que la partida haya empezado.","El código distingue preparación, días 1–7 (caída), 8–14 (dificultad), 15–21 (invasión) y 22–30 (contraataque). Esos nombres no garantizan que estén desarrollados todos los eventos de cada fase.","El Primer Mandato se activa expresamente desde el día 7. El lobby tiene, por separado, siete etapas visuales de avance manual."]},
-      {"title":"Misiones que sí contiene esta base","items":["Fácil: acumular 10 minutos de supervivencia. Media: eliminar 8 hostiles en la primera semana, aumentando 4 por semana. Difícil: explorar 16 chunks, aumentando 8 por semana. El cálculo limita la dificultad a cuatro semanas.","Las tres recompensas son 1, 2 y 3 Warcoins: hasta 6 diarios. Se pagan automáticamente una sola vez al completar la misión; se suman al pago por tiempo conectado.","La propuesta de siete días con objetivos más difíciles y vinculados a cada jornada no está aplicada en este adaptador instalado. No presentar esa propuesta como calendario jugable terminado."]},
-      {"title":"Cómo revisarlo","items":["/warland:misiones muestra las misiones y /warland:temporada el estado que tenga la partida.","Las herramientas administrativas de beta permiten probar reglas sin asumir que la temporada oficial comenzó. No cambiar el calendario oficial solo por consultar este atlas."]}
-    ]},
-    {"id":"economia","match":"Warcoins y banco","keywords":["monedas","dinero","economia","cajero"],"sections":[{"title":"Saldo y recompensas","items":["Un Warcoin cada 30 minutos conectado; las misiones aportan hasta 6 adicionales al día. Los dos conceptos se registran por separado.","El saldo individual se muestra en el HUD. Hay monedas físicas y un cajero para las operaciones del banco; consultar las fichas de objetos y del Cajero.","Los ajustes de scoreboard en beta se importan al saldo y quedan auditados como pruebas, no como tiempo jugado ni misiones."]}]},
-    {"id":"equipos","match":"Equipos y terrenos","topics":["security"],"sections":[{"title":"Compartir y reclamar","items":["Un equipo puede tener un único integrante. Sus miembros comparten acceso a las parcelas, estén juntas o separadas.","El sistema verifica cupos y solapamientos. Salir del equipo no debe dejar sus terrenos sin el cupo necesario.","El líder puede disolver su equipo y los administradores elegir cualquiera. Disolver libera parcelas y elimina la pertenencia; conserva las construcciones y deja auditoría.","El nombre y el formato del equipo se editan mediante las acciones y formularios autorizados."]}]},
-    {"id":"corazones","match":"Corazones, muerte y seguro","sections":[{"title":"Vida y seguro individual","items":["Con el Primer Mandato activo, la pérdida por muerte es de un corazón. El mínimo es medio corazón y el máximo normal, diez corazones.","Seguro de prueba: 40 Warcoins; corazón: 100. Solo se acumula un seguro por jugador. La política de tienda gratuita puede anular el coste mientras esté activada la beta.","El seguro individual no se sustituye por keepInventory global. La muerte muestra la animación del corazón y el nombre del jugador; se conserva el período de espectador antes de volver a la cama o punto de reaparición."]}]},
-    {"id":"hud","match":"HUD y menús","sections":[{"title":"Lo que ve cada jugador","items":["Warcoins individuales a la derecha y Keep a su lado. El indicador de combate va bajo la mira y la animación de muerte coordina el uso de la pantalla.","Los objetos de menú abren formularios nativos al usarlos. Las acciones comprueban los mismos permisos que sus comandos.","El pack incluye la pantalla de carga de WARLAND. La apariencia y escala necesitan revisión en el cliente y en móvil; el catálogo solo muestra los recursos instalados."]}]},
-    {"id":"umbral","match":"El Umbral","sections":[{"title":"Dimensión oscura","items":["Se aprovecha el identificador del End para generar cavernas oscuras y hábitats de WARLAND. No es una dimensión nueva con identificador independiente.","La generación, vegetación, limpieza de contenido vanilla y población tienen módulos separados. Los biomas cuentan con fichas y criaturas residentes.","El catálogo muestra la configuración de la base publicada, no los chunks ni el estado de generación en vivo de cada partida."]}]},
-    {"id":"vision","match":"Visión y barrido","sections":[{"title":"Ver en el Umbral","items":["Hay recursos y lógica propios de visión, niebla, pociones y ecolocalización. No se debe equiparar la Visión Umbral a una simple textura de visión nocturna.","El barrido recorre progresivamente el suelo desde cerca hacia lejos, en la dirección de la mirada. El alcance efectivo depende de bloques cargados y límites de trabajo.","Los efectos emisivos, la niebla y el rendimiento necesitan revisión en Minecraft; el visor del atlas no reproduce la iluminación completa del juego."]}]},
-    {"id":"salida","match":"Portal y brújula","sections":[{"title":"Encontrar la salida","items":["La Grieta de regreso y la brújula tienen lógica propia de búsqueda, construcción y orientación. Sus configuraciones y las 32 variantes gráficas de la brújula se incluyen en el inventario.","Consultar los valores actuales del módulo umbral-rift-config; el atlas no conoce el portal generado de una partida ni muestra su posición en vivo."]}]},
-    {"id":"construccion","match":"Construcción temporal","sections":[{"title":"Qué queda y qué desaparece","items":["Se permite colocar bloques: los materiales de la lista del Umbral permanecen; los ajenos duran 15 segundos.","La regla se basa en el material, no en demostrar de dónde provino el objeto. Los temporizadores se conservan al descargar chunks o reiniciar.","El agua se evapora. Se conservan las excepciones instaladas de lava y las medidas para contenedores, drops y movimientos de bloques."]}]},
-    {"id":"poblacion","match":"Población y represalia","sections":[{"title":"Aparición y reacción","items":["Los hábitats y reglas distribuyen las criaturas de la dimensión. Los actores auxiliares de muerte o pruebas no equivalen a mobs naturales adicionales.","Un golpe confirmado provoca represalia en los mobs hostiles, aunque todavía no hayan detectado al jugador por su sentido especial.","El Coloso pasivo mantiene su excepción. La versión instalada no debe confundirse con otros prototipos visuales del Coloso."]}]},
-    {"id":"auditoria","match":"Auditoría y estadísticas","topics":["security"],"sections":[{"title":"Trazabilidad","items":["Se registran tiempo, muertes, bajas, bloques y operaciones económicas. Los administradores conservan auditoría aunque se excluyan de indicadores económicos.","Las acciones de seguridad distinguen evidencia confirmada e indicios. No se acusa por cercanía ni se sanciona por llevar TNT.","Los packs emiten datos para exportación; no se incluye aquí información privada de jugadores ni un Excel actualizado en vivo. El recolector y la tarea de exportación deben estar configurados en el servidor."]}]}
+    {
+      "id": "forja-semana-dos",
+      "match": "Forja de Brasa, Eco y Corona",
+      "name": "Forja de Brasa, Eco y Corona",
+      "topics": [
+        "calendar",
+        "items"
+      ],
+      "status": "Semana 2 · Día 1",
+      "sections": [
+        {
+          "title": "Dónde encontrar cada veta",
+          "items": [
+            "Desde la semana 2, extrae ámbar ancestral con netherita. Fabrica cada pico con tres unidades de su material y dos palos.",
+            "Raíz abre Brasa, Brasa abre Eco y Eco abre Corona. Un pico superior duplica el mineral anterior. Corona duplica los cuatro.",
+            "Busca Eco en el suelo de la Hondonada Silente, el bioma del Warden en el Umbral. Combina la geoda con un fragmento de amatista para hacer el prisma.",
+            "Busca Brasa entre Y 15 y 96 en la netherrack del Nether. Funde la Brasa en bruto en el horno o alto horno para hacer el lingote.",
+            "Explora cuevas nuevas del Vacío. Cruza el Jardín de Esporas para llegar a las vetas de Corona en el suelo de la Bóveda de Nácar. Combina el ópalo con dos lingotes de oro en la mesa de trabajo para hacer el sello."
+          ]
+        },
+        {
+          "title": "Poderes con las cuatro piezas",
+          "items": [
+            "Brasa reduce el daño de fuego un 60 % y el de lava un 30 %. Tras cinco golpes completos, el sexto empuja e incendia durante tres segundos sin romper bloques. Recarga de 25 s.",
+            "Eco despeja el Umbral, amortigua vibraciones y protege al pisar un chillador. El Warden que invoquen otros jugadores todavía puede atacarte. El calor y el aire te delatan.",
+            "Corona reduce un 10 % el daño de criaturas contra tus compañeros a ocho bloques. Agáchate dos veces en medio segundo para repeler monstruos y darles Velocidad I a tus compañeros durante cinco segundos. Recarga de 60 s."
+          ]
+        },
+        {
+          "title": "Usa la mesa de herrería",
+          "items": [
+            "Equipa la pieza de netherita. Sostén el material refinado, agáchate y usa la mesa en el mundo normal. Elige la pieza y confirma.",
+            "El casco y las botas cuestan una unidad cada uno. La coraza y las grebas cuestan dos cada una. Reúne seis unidades para el conjunto.",
+            "La pieza conserva nombre, desgaste y encantamientos compatibles. Pierde el adorno y las propiedades especiales de la netherita."
+          ]
+        }
+      ],
+      "keywords": [
+        "pico",
+        "picos",
+        "Raíz",
+        "Brasa",
+        "Eco",
+        "Corona",
+        "ámbar",
+        "netherita"
+      ]
+    },
+    {
+      "id": "sports",
+      "match": "Sports · Fútbol y Ultimate",
+      "name": "Sports · Fútbol y Ultimate",
+      "topics": [
+        "sports"
+      ],
+      "status": "Menú de deportes",
+      "sections": [
+        {
+          "title": "Fútbol",
+          "items": [
+            "Coloca el balón para practicar. Selecciona la bota y camina hacia él para conducirlo. Acércate al rival para disputar la posesión.",
+            "Con la bota seleccionada, mira el balón de cerca. Mantén pulsado Usar y suelta para chutar. Gira la cámara mientras cargas para dar efecto.",
+            "Equipa los guantes en la mano secundaria. Dentro de tu área mira al suelo para colocar el balón o al frente para sacar. Un saque directo con la mano no marca gol."
+          ]
+        },
+        {
+          "title": "Ultimate",
+          "items": [
+            "Recibe el pase de un compañero dentro de la zona de ataque para sumar un punto. Comprueba hacia dónde ataca tu equipo después de anotar.",
+            "Mantén pulsado Usar y suelta para lanzar. Gira la cámara al cargar para darle efecto. Agáchate si quieres enviar el disco por arriba."
+          ]
+        },
+        {
+          "title": "Empezar",
+          "items": [
+            "Escribe /warland:deportes o usa el objeto warland:sports_menu. Elige Fútbol o Ultimate Frisbee.",
+            "Los equipos de práctica son independientes de los equipos de WARLAND."
+          ]
+        },
+        {
+          "title": "Jugar",
+          "items": [
+            "Coloca el balón warland:soccer_ball. Con la bota warland:soccer_boot en la mano, mira el balón de cerca, mantén pulsado usar y suelta para chutar.",
+            "Mantén pulsado usar con warland:frisbee y suelta para lanzar. Gira al soltar para curvar el vuelo."
+          ]
+        },
+        {
+          "title": "Estadio",
+          "items": [
+            "Para construir el estadio como operador, busca terreno natural, llano, despejado y sin construcciones. Párate en el centro y ejecuta /function warland_sports/crear_estadio.",
+            "Consulta los controles y las taquillas con /function warland_sports/help."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "venue",
+      "match": "Venue · Agenda y eventos",
+      "name": "Venue · Agenda y eventos",
+      "topics": [
+        "calendar",
+        "combat",
+        "venue"
+      ],
+      "status": "Eventos programables",
+      "sections": [
+        {
+          "title": "Agenda y descubrimientos",
+          "items": [
+            "Combina un libro y papel o escribe /warland:agenda. Pasa las páginas para consultar los cuatro eventos. Si falta una fecha, espera a que se programe. La estrella marca el rumbo desde 24 bloques. Mírala para leer la distancia. Desaparece a menos de 16 bloques.",
+            "Combina un libro y una pluma. Mira a un coloso en acción a menos de 40 bloques, sin obstáculos. Al registrar su conducta también se revela su ficha en Criaturas."
+          ]
+        },
+        {
+          "title": "Meteorito y visitantes",
+          "items": [
+            "Busca la zona del impacto en el mundo normal. Cuando se abra el núcleo, pica las vetas lilas con diamante o netherita. Cada núcleo entrega un fragmento.",
+            "Visita el campamento con el equipo en el inventario. Cada trabajo cuesta además 2 polvos de blaze. Tienes dos trabajos por visita. Consulta Forja astral.",
+            "Sigue la Agenda. Hay cinco encuentros en sabana, desierto, playa, picos escarpados y selva. Lleva el Bestiario para consultar tus notas."
+          ]
+        },
+        {
+          "title": "Encuentros con los cinco colosos",
+          "items": [
+            "Activa la guía de colosos y sigue el haz hasta reconocer la criatura. Al acercarte, el indicador se apaga para dejarte ver el terreno.",
+            "Observa las señales de frenesí y ruptura en el combate. El Bestiario guarda tus notas y las láminas de maestría que desbloquees.",
+            "Usa /warland:venue_vista o agáchate al usar la Agenda para ajustar las cinemáticas, la guía, las partículas y el sonido. Con /warland:venue_camara sales de tu propia toma. En Administración puedes probar las estelas altas de la lluvia de meteoritos."
+          ]
+        },
+        {
+          "title": "Defensa de la grieta",
+          "items": [
+            "Defiende el cristal de 500 PV. La defensa completa tiene cuatro oleadas de 75, 90, 90 y 105 s. Durante la apertura, consulta a los atacantes en Criaturas.",
+            "Agáchate a menos de 3,5 bloques del cristal dañado durante 4 s. Un pulso recupera 20 PV. Si recibe daño, empieza de nuevo. Máximo de 100 PV por oleada.",
+            "El cofre astral de la grieta puede contener este núcleo, materiales de forja y libros. Para curar el cristal durante la defensa basta con agacharte junto a él.",
+            "Busca libros en el cofre astral. Alcance de fibra y Carrete veloz mejoran el gancho. Corriente sostenida y Segunda ráfaga mejoran la capa."
+          ]
+        },
+        {
+          "title": "Para operadores",
+          "items": [
+            "Abre /warland:venue para gestionar el meteorito, el herrero, las grietas y los colosos. /warland:venue_estado muestra el estado del evento.",
+            "Los eventos automáticos vienen desactivados. Antes de autorizar una excavación, revisa la zona y añade las exclusiones necesarias."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forja-astral",
+      "name": "Forja astral y equipo de los colosos",
+      "patterns": [
+        "*/WARLAND_Venue_BP/scripts/equipment/*",
+        "*/WARLAND_Venue_BP/recipes/*"
+      ],
+      "status": "Herrero Nómada",
+      "summary": "Costes de las mejoras, aleaciones, armaduras y accesorios de movilidad.",
+      "topics": [
+        "venue"
+      ],
+      "sections": [
+        {
+          "title": "Materiales",
+          "items": [
+            "Fragmento astral · Extrae los núcleos del meteorito. Reúne 8 fragmentos para preparar un lingote de Luz o de Oscuridad.",
+            "Lingote de Luz · Coloca un fragmento de eco en el centro y rodéalo con 8 fragmentos astrales. Refina la mezcla en el alto horno.",
+            "Lingote de Oscuridad · Coloca una rosa de Wither en el centro y rodéalo con 8 fragmentos astrales. Refina la mezcla en el alto horno.",
+            "Lingote de Geoda Resonante · Coloca un fragmento de amatista en el centro y rodéalo con 8 fragmentos líticos. Refina la mezcla en el alto horno.",
+            "Lingote de Quitina Templada · Coloca polvo de blaze en el centro y rodéalo con 8 fragmentos quitinosos. Refina la mezcla en el alto horno."
+          ]
+        },
+        {
+          "title": "Mejoras del herrero",
+          "items": [
+            "Lanza Astral · Golpe base 9, recarga 1,15 s. Lanza de netherita y 1 lingote de Luz. Añade 2 polvos de blaze en el campamento del herrero. Su pulso empuja y levanta a los enemigos frente a ti.",
+            "Arco de Horizonte · Arco y 1 lingote de Luz. Añade 2 polvos de blaze en el campamento del herrero. Sus flechas caen menos durante los primeros 40 bloques.",
+            "Guadaña del Vacío · Golpe base 11, recarga 0,70 s. Hacha de netherita y 3 lingotes de Oscuridad. Añade 2 polvos de blaze en el campamento del herrero. Su barrido puede alcanzar a dos objetivos adicionales.",
+            "Dagas de Sombra · Golpe base 6, recarga 0,35 s. 2 palos y 2 lingotes de Oscuridad. Añade 2 polvos de blaze en el campamento del herrero. Usa el Paso Umbrío para desplazarte. Deja una ranura libre para las dagas.",
+            "Martillo Telúrico · Golpe base 11, recarga 1,05 s. Hacha de netherita y 3 lingotes de Geoda Resonante. Añade 2 polvos de blaze en el campamento del herrero. Su onda empuja a los enemigos cercanos.",
+            "Báculo de Quitina · Golpe base 8, recarga 0,70 s. 2 varas de blaze y 2 lingotes de Quitina Templada. Añade 2 polvos de blaze en el campamento del herrero. Sus mandíbulas avanzan en línea y debilitan al enemigo."
+          ]
+        },
+        {
+          "title": "Conjuntos completos",
+          "items": [
+            "Armadura de Luz · Netherita + 2 polvos de blaze por pieza. Lingotes por casco, peto, grebas y botas · 2, 3, 2 y 1. Con las cuatro, con media vida o menos recibes un 15 % menos de daño de golpes y proyectiles.",
+            "Armadura de Oscuridad · Netherita + 2 polvos de blaze por pieza. Lingotes por casco, peto, grebas y botas · 2, 3, 2 y 1. Con las cuatro, ganas daño en la oscuridad y pegas más fuerte con media vida o menos.",
+            "Armadura de Geoda · Netherita + 2 polvos de blaze por pieza. Lingotes por casco, peto, grebas y botas · 2, 3, 2 y 1. Con las cuatro, resiste el empuje y la lentitud. El tercer puñetazo golpea en cono.",
+            "Armadura de Quitina · Netherita + 2 polvos de blaze por pieza. Lingotes por casco, peto, grebas y botas · 2, 3, 2 y 1. Con las cuatro, reduce el daño por caída, fuego y proyectiles de otros jugadores."
+          ]
+        },
+        {
+          "title": "Accesorios y botín",
+          "items": [
+            "En el Umbral se desactivan el gancho, el vuelo de la capa, Paso Umbrío, Impulso Cinético y el impulso del tótem en terreno difícil. Conservas tus objetos, la protección de la capa, el ataque de las dagas y el rugido.",
+            "Gancho de muda · Combina 1 pinza del Crustáceo costero con 2 hilos. Apunta a la roca para engancharte. Si apuntas al suelo durante la caída, puedes amortiguar el impacto.",
+            "Paño del Céfiro · Combina 6 plumas del Búho Áureo, 1 membrana de fantasma, 1 lingote de oro y 1 fragmento de amatista. Necesitas dos paños para la capa.",
+            "Capa de los Céfiros · Combina 2 paños del Céfiro y 1 hilo. Equipa la capa. Salta y vuelve a pulsar salto en el aire para abrirla. Gana velocidad en picado y remonta.",
+            "Tótem del Rugido Primordial · Lo entrega el Gorila de la selva. El rugido ayuda al grupo y frena a los hostiles. Espera 18 s entre usos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mercado-suspendido",
+      "match": "Mercado Suspendido",
+      "name": "Mercado Suspendido",
+      "topics": [
+        "lobby",
+        "economy"
+      ],
+      "status": "WARLAND 3 BETA · Bedrock 0.8.45",
+      "sections": [
+        {
+          "title": "Ir y volver",
+          "items": [
+            "Quédate dos segundos dentro de la puerta dorada del norte de La Cuna. Alejarte cancela el viaje. Las otras tres puertas conservan sus efectos sin transporte.",
+            "Para volver a La Cuna, espera dos segundos en la espiral dorada del arco a la derecha de la estrella."
+          ]
+        },
+        {
+          "title": "Comprar con Warcoins",
+          "items": [
+            "Interactúa con el comerciante o agáchate frente al puesto. Revisa el coste antes de confirmar. Si la tienda gratuita de la beta está activa, verás un importe de cero.",
+            "El corazón ofrece seguro de inventario y recuperación de vida máxima. La moneda vende pan y antorchas. La estrella ofrece estela de ámbar e insignia violeta."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fireworks-confeti",
+      "match": "Fuegos artificiales y confeti",
+      "name": "Fuegos artificiales y confeti",
+      "topics": [
+        "lobby",
+        "calendar"
+      ],
+      "status": "WARLAND 3 · Fireworks",
+      "sections": [
+        {
+          "title": "Lanzador de confeti",
+          "items": [
+            "En la mesa, pon tinte rojo, verde y azul de izquierda a derecha en una fila. En la de abajo, coloca papel bajo el rojo y pólvora bajo el verde. Deja libre el tercer espacio.",
+            "Apunta al aire y úsalo. Puedes apilar hasta 64 lanzadores. En Supervivencia se gasta uno por uso. En Creativo se conserva la pila. La receta aparece en Bitácora > Guía > Objetos desde el primer día."
+          ]
+        },
+        {
+          "title": "Fiesta",
+          "items": [
+            "Mira al cielo en el mundo normal durante la medianoche del día 365. Se repite cada 365 días de Minecraft. En la última noche hay que esperar a medianoche para dormir.",
+            "Los jugadores cercanos comparten la celebración. No hay daño, fuego ni rotura de bloques. Un administrador puede iniciar la fiesta con /warland:fiesta en el mundo normal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equilibrio-combate",
+      "match": "Equilibrio de combate",
+      "name": "Equilibrio de combate",
+      "topics": [
+        "combat",
+        "security"
+      ],
+      "status": "WARLAND 3 BETA · Bedrock 0.8.44",
+      "sections": [
+        {
+          "title": "Registrar combates",
+          "items": [
+            "El mundo guarda los impactos, el equipo, los efectos, la vida perdida y las bajas confirmadas. La captura empieza al cargar la versión 0.8.44 y no muestra avisos en el chat.",
+            "Un combate termina con una baja o tras 15 segundos sin daño entre los dos participantes. Cada objetivo cuenta por separado."
+          ]
+        },
+        {
+          "title": "Revisar el equilibrio",
+          "items": [
+            "Después de guardar y cerrar Minecraft, ejecuta Actualizar Excel de WARLAND en el PC. La hoja Comparar muestra cuánto varía el daño frente a otros equipos o criaturas.",
+            "Con al menos diez combates por grupo, una diferencia del 25 % o más invita a revisar el arma o la criatura. El informe también compara la armadura con el mismo ataque sin protección. Ningún valor del juego cambia automáticamente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sirena-redstone",
+      "match": "Sirena de redstone",
+      "name": "Sirena de redstone",
+      "topics": [
+        "lobby"
+      ],
+      "status": "WARLAND 3 BETA · Bedrock 0.8.36",
+      "sections": [
+        {
+          "title": "Fabricar la alarma",
+          "items": [
+            "Fila superior de la mesa de trabajo · tres lingotes de hierro.",
+            "Fila central · un chillador de sculk entre dos lingotes de cobre.",
+            "Fila inferior · polvo de redstone entre dos lingotes de hierro."
+          ]
+        },
+        {
+          "title": "Encendido y alcance",
+          "items": [
+            "Conecta una palanca o un circuito de redstone. La sirena repite su ciclo mientras reciba señal. Al romper el bloque o apagarlo, el sonido se desvanece.",
+            "El motor mantiene el volumen máximo hasta 8 bloques. Después baja gradualmente hasta quedar en silencio a 192 bloques, unos 12 chunks. Ajusta el volumen de bloques para oírlo.",
+            "Si el circuito sale de la zona de simulación, se conserva su último estado hasta que Minecraft vuelva a cargarlo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "raiz-ambar",
+      "match": "Raíces de La Cuna",
+      "name": "Ámbar ancestral y armadura de Raíz",
+      "topics": [
+        "cuevas",
+        "raíces",
+        "pizarra profunda",
+        "netherita",
+        "semana 2"
+      ],
+      "status": "WARLAND 3 BETA · 0.8.45 · Desde el día 8",
+      "sections": [
+        {
+          "title": "El despertar",
+          "items": [
+            "A partir del día 8 de temporada o al activar manualmente la semana 2 o posterior, busca raíces de roble oscuro bajo techos de pizarra profunda del mundo normal entre Y −52 y −8.",
+            "El ámbar colgante entrega un ámbar con netherita y dos con cualquiera de los cuatro picos de la forja. Los troncos son madera normal. Las raíces finas dejan pasar."
+          ]
+        },
+        {
+          "title": "Herrería",
+          "items": [
+            "Equipa la pieza de netherita. Agáchate con ámbar en la mano y usa una mesa de herrería en el mundo normal.",
+            "Capucha y botas consumen un ámbar cada una. Coraza y grebas consumen dos cada una. La transformación es permanente. Se pierden los adornos y las propiedades especiales de la netherita.",
+            "Con las cuatro piezas de Raíz recibes un 25 % menos de daño por caída. Tras tres impactos en menos de cinco segundos, las raíces atrapan durante dos segundos a los enemigos a cuatro bloques. Recarga de 45 s."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "menu-no-consumible",
+      "match": "WARLAND - Base",
+      "name": "Palito WARLAND y menu",
+      "topics": [
+        "lobby",
+        "economia"
+      ],
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.19, Minecraft 26.70; servidor 19152 sin actualizar",
+      "sections": [
+        {
+          "title": "Abrir WARLAND",
+          "items": [
+            "Usa el palito WARLAND con clic derecho o el boton tactil Abrir menu. No es comida y no se consume. Tambien funciona /warland:menu.",
+            "Conserva Misiones, Asegurar zona, Corazones y las opciones correspondientes al jugador. Los accesos antiguos siguen reconocidos.",
+            "Una pulsacion solicita un solo menu. Un cierre voluntario se respeta y no se reemplaza la pila en la mano al abrir."
+          ]
+        },
+        {
+          "title": "Entrega conjunta",
+          "items": [
+            "Integra el cristal de vidrio y HUD de Warcoins, el encuentro de espaldas con camara aprobada, la repeticion del trayecto, logo compacto y ceniza hasta cuatro chunks.",
+            "No reinicia inventarios, saldos, misiones, parcelas, equipos o temporada. Servidor 19152 sin modificar."
+          ]
+        }
+      ],
+      "patterns": [
+        "packs/behavior_packs/WARLAND_BP/scripts/menu-input.js",
+        "packs/behavior_packs/WARLAND_BP/scripts/inventory-menu.js",
+        "packs/behavior_packs/WARLAND_BP/items/administracion.json"
+      ]
+    },
+    {
+      "id": "admin-inventarios",
+      "match": "Administración e inventarios",
+      "name": "Administración e inventarios",
+      "topics": [
+        "security",
+        "menu"
+      ],
+      "status": "WARLAND 3 BETA · Bedrock 0.8.35",
+      "sections": [
+        {
+          "title": "Dar o retirar OP de WARLAND",
+          "items": [
+            "Abre Bitácora → Administración → Administrar OP. Solo DanielGamerSC y Hatsudemiku ven esta opción. Ambos son dueños permanentes.",
+            "Para dar OP, elige a un jugador conectado y confirma. Para quitarlo, selecciona su nombre en la misma lista. También aparece si está desconectado.",
+            "El nombramiento habilita los menús y las órdenes de juego. No permite nombrar a otros administradores. Los permisos de anfitrión y los OP nativos externos se gestionan aparte."
+          ]
+        },
+        {
+          "title": "Consultar los objetos",
+          "items": [
+            "En Administración → Inventarios elige a alguien conectado. Las tres primeras filas son la mochila. La cuarta es la barra rápida.",
+            "En la última fila se ven casco, pecho, piernas, pies, mano secundaria y el objeto del cursor. Los controles de la izquierda permiten volver, actualizar o cambiar al cofre de Ender.",
+            "Pulsa un objeto para ver su cantidad, durabilidad y encantamientos. Los saldos, los objetos y las ranuras se conservan. Los iconos representan el tipo de objeto. Si falta una textura, abre el detalle para leer el identificador.",
+            "Se muestran las 27 ranuras del cofre de Ender. Las cajas de shulker y los sacos aparecen como objetos cerrados. El visor no abre sus contenidos."
+          ]
+        },
+        {
+          "title": "Qué más incluye esta versión",
+          "items": [
+            "Desplaza las listas de la Bitácora para ver más opciones. Escribe el nombre del equipo dentro del libro y elige los colores.",
+            "Al asegurar una zona, verás el borde cinco segundos más. La separación entre vecinos se respeta aunque ya no tenga un segundo contorno.",
+            "La Guía muestra las criaturas desbloqueadas en movimiento. Señala un ingrediente para ver su nombre.",
+            "El recorrido por El Pasado conserva las tomas y la llegada de esta entrega. También se incluye la alarma de redstone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "llegada-audio",
+      "match": "Llegada al lobby · dos sonidos",
+      "name": "Llegada al lobby: dos versiones",
+      "topics": [
+        "lobby"
+      ],
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.17; servidor 19152 sin actualizar",
+      "sections": [
+        {
+          "title": "Sonidos y tiempos",
+          "items": [
+            "Reverse Cinematic Impact Trailer acompaña la llegada de 11,1 segundos. Movie Logo Intro Impact suena al tocar el suelo, a los 8 segundos.",
+            "Alternativa: PNG WARLAND 3 BETA compacto (42% del ancho, máximo 300 unidades de UI) sobre negro durante 6,2 segundos, seguido del mismo descenso completo. Drama alcanza su clímax al aterrizar, a los 14,2 segundos. Total: 17,3 segundos; volumen reforzado con limitador.",
+            "Deep Cinematic Wind Hum queda guardado localmente para uso futuro. Los nuevos efectos usan la categoría UI, independiente de Música."
+          ]
+        },
+        {
+          "title": "Probar y elegir",
+          "items": [
+            "Desde cualquier lugar: /warland:llegada_reverse o /warland:llegada_drama. Trasladan al lobby e inician la prueba sin exigir entrar en la luz. También están en Administración > El Pasado y llegadas.",
+            "/warland:llegada_usar_reverse y /warland:llegada_usar_drama eligen la versión para las llegadas siguientes del mundo; no cambian una secuencia que ya comenzó. Solo administradores.",
+            "Se conserva la entrada por el centro de la espiral y la toma distante a mitad del descenso. No modifica inventarios, camas, modo de juego ni terreno."
+          ]
+        },
+        {
+          "title": "Fuente y comprobación",
+          "items": [
+            "Efectos Mixkit Free Sound Effects License: los audios se incorporan al videojuego. El repositorio y el atlas enlazan a la fuente, sin redistribuir las pistas sueltas.",
+            "Preparar audios locales: python tools/prepare_arrival_audio.py --download. Requiere FFmpeg. El constructor completo y el preparador del laboratorio los obtienen automáticamente si faltan.",
+            "La prueba nativa comprueba sincronización, cierre y concurrencia; no equivale a revisión visual o escucha dentro del cliente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cristal-lobby",
+      "match": "Corazón de Cristal · cinco semanas",
+      "name": "Corazón de Cristal del lobby",
+      "topics": [
+        "lobby",
+        "calendar"
+      ],
+      "status": "WARLAND 3 BETA · 0.8.45 · Cinco semanas seleccionables",
+      "sections": [
+        {
+          "title": "Construcción",
+          "items": [
+            "Vidrio blanco vanilla en bloques escalonados para formar ángulos; no añade un mineral ni una escalera de vidrio nueva. Interior hueco e iluminado.",
+            "Mantiene el patio de 7 × 7, los cuatro accesos y la luz central incluso en la séptima fase.",
+            "El vidrio justo encima del faro cambia cada día de la primera semana y luego por semana. En la versión 0.8.106 vuelve a sincronizarse en partidas antiguas."
+          ]
+        },
+        {
+          "title": "Los siete días",
+          "items": [
+            "Días 1–2: blanco luminoso y primeras manchas. Días 3–4: fisuras y desgaste. Día 5: base oscurecida. Días 6–7: bordes rotos y huecos, con la luz todavía encendida.",
+            "/warland:linea_del_tiempo permite elegir cualquier semana. El cristal pasa a ámbar, violeta, naranja y blanco en las semanas 2 a 5."
+          ]
+        },
+        {
+          "title": "Instalación y protección",
+          "items": [
+            "Al cargarse el lobby, sustituye solo el pabellón central, por lotes pequeños y con reanudación. Espera a que termine antes de avanzar de día.",
+            "Conserva contenedores, bloques modificados y ediciones registradas de jugadores. No se copia una base de datos de laboratorio al mundo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "el-pasado",
+      "match": "El Pasado",
+      "name": "El Pasado",
+      "keywords": [
+        "pasado",
+        "cinematica",
+        "ceniza",
+        "WARLAND I",
+        "ruinas",
+        "atascado",
+        "luz",
+        "viento",
+        "tormenta",
+        "Titán",
+        "puente",
+        "arrodillado",
+        "Sigue la luz",
+        "Busca la luz",
+        "brillo",
+        "audio ambiental",
+        "Antes de empezar"
+      ],
+      "status": "Recorrido previo y recintos del Taller preparados en 0.8.100. Pendiente de revisión visual en el cliente.",
+      "sections": [
+        {
+          "title": "Antes de empezar",
+          "items": [
+            "Esperas en modo espectador en El Pasado mientras se carga el terreno. Pulsa Empezar. La pantalla seguirá negra hasta que termine el fundido de la música y esté lista la primera toma. Durante los cuatro segundos en negro recorres las tomas en espectador. Si tocas el agua al caminar, vuelves a la orilla y aparece «[!] No toques el agua». Si pulsas Ajustar primero o cierras el aviso, abre Pausa > Ajustes. El aviso volverá solo.",
+            "En Video, sube el brillo al 100 % y deja visible el HUD. En Audio, activa Audio ambiental, Efectos de sonido, Clima y Jugadores. Se recomiendan audífonos a un volumen cómodo. La introducción incluye destellos y truenos."
+          ]
+        },
+        {
+          "title": "Repetir la llegada o recuperar la vista",
+          "items": [
+            "Administración → El Pasado y llegadas → Reiniciar ciclo. Elige un jugador conectado y confirma. Solo esa persona repite la llegada, sin perder sus objetos, monedas o misiones.",
+            "Al aparecer en la cueva, la vista queda vinculada al personaje. Si después de la introducción la imagen sigue fija, usa /warland:camara o elige Recuperar cámara en /warland:pasado. Funciona sin OP y conserva tu posición."
+          ]
+        },
+        {
+          "title": "Música, cortes y Titán",
+          "items": [
+            "Una reproducción privada de la misma música enlaza introducción, recorrido, encuentro y llegada. Al terminar la llegada al lobby baja gradualmente durante nueve segundos.",
+            "Al repetir «Introducción y recorrido» desde El Pasado, la música vuelve a empezar cuando aparece la primera toma. Si reapareces en las ruinas se recupera tu pista sin interrumpir la de tus compañeros. El volumen se controla con Sonidos ambientales.",
+            "El trueno de la cueva da paso al paseo. Oirás el primer trueno lejano de Minecraft entre 8 y 11 segundos después de recuperar el control, y luego cada 12 a 21 segundos. Cada visitante tiene su propio ritmo. No caen rayos. La llegada al lobby despeja el mundo normal durante un minuto.",
+            "Cuatro golpes cortos acompañan el glitch intencionado y un trueno suena al aparecer dentro de la cueva. La mano, el TP y los efectos de llegada se conservan.",
+            "El negro de la introducción se disipa antes de avanzar hacia la puerta. La primera imagen se mantiene quieta 0,6 segundos. La cámara corta entre tomas y devuelve el control en la cueva.",
+            "El Titán espera arrodillado de espaldas en el puente. Cuando el primer visitante con el encuentro pendiente se acerca a 35 bloques, se levanta durante ocho segundos y enlaza con el reposo en 1,2 segundos. Puedes moverte y girar la cámara. Los demás visitantes ven la misma incorporación."
+          ]
+        },
+        {
+          "title": "Primera entrada",
+          "items": [
+            "Último plano intacto y glitch al mismo encuadre destruido; corte a la cueva del bloque 353/63/-742 a los 28 segundos y control a los 28,9. No repite tomas destruidas ni muestra al Titán automáticamente.",
+            "Al recuperar el control, recibes «[Dios]: Sigue la luz» una sola vez en el chat. «Busca la luz» permanece abajo durante el recorrido y se quita al salir de El Pasado. Si vuelves a conectarte, recuperas el aviso sin repetir el mensaje. La luz de salida aparece después de la desaparición del Titán.",
+            "La búsqueda se conserva al reconectar. Iluminación real de nivel 8 a 15 cada cinco segundos sobre el camino y el parkour original, sin bolita flotante ni desvío por la orilla. El Titán desbloquea la salida; al tocar su núcleo se inicia inmediatamente el TP y la llegada al lobby si el destino está cargado."
+          ]
+        },
+        {
+          "title": "Ver el Titán",
+          "items": [
+            "En Administración > El Pasado y llegadas, elige «Entrar a El Pasado · introducción y recorrido» para ver la introducción y volver a la cueva.",
+            "Para repetir el encuentro sin ver la introducción, elige «Desde la cueva · repetir el puente» o usa /warland:pasado_cenizas. Solo se vuelve a activar tu encuentro. Reconectarte conserva tu progreso.",
+            "El Titán está en 275/62/-782. Míralo desde 26 bloques o menos mientras se levanta para ver la escena de la mano en cuanto quede de pie. Si ya está en reposo, míralo durante 1,5 segundos. Al desaparecer suena un solo impacto grave y la nube dura de 9 a 11 segundos.",
+            "«Solo cinemática del Titán» o /warland:cinematica muestra únicamente la película de 18,93 segundos. Para interrumpirla usa /warland:cinematica_salir.",
+            "En el puente, la cámara se acerca durante dos segundos mientras el Titán gira la cabeza y afloja los puños. Primero mira a ambos lados con la mano abajo durante cuatro segundos. Después la levanta y las primeras partículas moradas aparecen a los 7,5 segundos de la actuación."
+          ]
+        },
+        {
+          "title": "Ambiente y ruinas",
+          "items": [
+            "Ceniza gris, semianchos de 24 y 8 bloques, cuatro zonas compartidas y hasta 6.912 partículas vivas; FPS Android sin medir. Se conserva la inclinación según caída y viento.",
+            "La salida usa un núcleo blanco con tres capas. Casa 212/75/-850: 229 bloques retirados, 42 bordes deteriorados y nueve escombros apoyados. Cierre negro exterior limitado a El Pasado; reloj global conservado.",
+            "Se mantiene el ambiente oscuro y neutro, sin alterar el reloj global. Se suspende visión nocturna durante El Pasado y se restaura al salir. Música y viento reforzados; iluminación del camino temporal, sin modificar agua ni plataformas."
+          ]
+        },
+        {
+          "title": "Progreso y administradores",
+          "items": [
+            "DanielGamerSC y Hatsudemiku conservan el modo elegido; en creativo pueden construir y volar. Visitantes protegidos en Aventura. La película restaura modo, cámara y permisos.",
+            "La entrada desde la cueva conserva el inventario, la cama y la etapa de la primera aventura. Cancelar la introducción conserva el encuentro previo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "combate-java",
+      "match": "Combate con recarga",
+      "name": "Combate tipo Java · Bedrock",
+      "topics": [
+        "combat"
+      ],
+      "keywords": [
+        "java",
+        "Raiyon",
+        "recarga",
+        "cooldown",
+        "espada",
+        "hacha",
+        "critico",
+        "barrido",
+        "escudo"
+      ],
+      "status": "Implementado en los paquetes",
+      "sections": [
+        {
+          "title": "Cómo funciona",
+          "items": [
+            "Se puede atacar antes de completar la recarga, pero el golpe causa menos daño. La velocidad depende del arma y cambiar de objeto reinicia la carga.",
+            "La espadita bajo la mira tiene 21 niveles. Cambiar de arma durante una recarga reinicia el indicador con el nuevo tiempo. Cambiar de ranura en reposo lo deja oculto. La animación de muerte tiene prioridad.",
+            "Ejemplo de la tabla instalada: espada de diamante, 7 de daño base y 1,6 ataques por segundo; hacha de diamante, 9 y 1. La armadura y los efectos modifican el resultado real."
+          ]
+        },
+        {
+          "title": "Críticos, barrido y escudo",
+          "items": [
+            "Un golpe casi cargado durante una caída puede ser crítico si se cumplen las condiciones de movimiento. Correr impide ese crítico.",
+            "La espada cargada permite barrido contra objetivos próximos y visibles, respetando aliados y protección de terrenos.",
+            "El hacha cargada puede desactivar temporalmente un escudo frontal. La mitigación, desgaste y daño principal permanecen integrados con el motor Bedrock."
+          ]
+        },
+        {
+          "title": "Alcance de esta adaptación",
+          "items": [
+            "Basado en las tablas del addon Bedrock Raiyon JavaCombat 2.6.5 aportado por el propietario. No es Java Edition ni una reproducción completa de todas sus mecánicas.",
+            "Se conserva el golpe nativo de primera persona: el descenso y recuperación extra del arma no se portaron de forma funcional. La barra de recarga sí está incluida.",
+            "Creativo y espectador quedan fuera del ajuste de daño. Para comprobar la recarga se debe probar en supervivencia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seguridad",
+      "name": "Seguridad y antigrief",
+      "topics": [
+        "security"
+      ],
+      "keywords": [
+        "cofres",
+        "TNT",
+        "explosiones",
+        "grifeo",
+        "grief",
+        "tolva",
+        "dispensador",
+        "soltador",
+        "sospechosos"
+      ],
+      "summary": "Protección de parcelas y lobby, defensa contra hostiles y auditoría de acciones peligrosas.",
+      "patterns": [
+        "*security.js",
+        "*container-audit.js",
+        "*suspects.js",
+        "*hostile-defense.js",
+        "*lobby-protection.js",
+        "*safety-bridge.js",
+        "*sanctuary.js"
+      ],
+      "status": "Implementado en los paquetes",
+      "sections": [
+        {
+          "title": "Terrenos y contenedores",
+          "items": [
+            "El acceso depende de los miembros del equipo y de su terreno. Se controlan rotura, colocación e interacción con bloques protegidos.",
+            "Los administradores autorizados tienen una excepción para editar. Su identidad se comprueba por gamertag, no por el color o el nombre visible.",
+            "Un jugador puede defenderse de mobs hostiles en una parcela ajena sin obtener por eso permiso para abrir sus cofres o romper su construcción."
+          ]
+        },
+        {
+          "title": "Explosiones y minería",
+          "items": [
+            "TNT, camas y anclas no se desactivan globalmente. La minería explosiva puede continuar fuera de parcelas y su franja de protección.",
+            "Si el origen o los bloques alcanzados tocan una zona protegida, se cancela la explosión; también hay controles para el daño a entidades y los ataques especiales de los mobs.",
+            "El lobby tiene protección propia, además de las parcelas de los equipos."
+          ]
+        },
+        {
+          "title": "Qué queda registrado",
+          "items": [
+            "Gamertag, nombre visible, fecha, dimensión, coordenadas, objeto y resultado: intento bloqueado o hecho confirmado.",
+            "TNT en cofres mecánicos, tolvas, dispensadores y soltadores: se registran cambios y evidencias. Abrir un contenedor no demuestra haberlo cargado.",
+            "Los posibles sospechosos se presentan aparte de los responsables confirmados. La cercanía o llevar un objeto peligroso no justifican una sanción automática.",
+            "La auditoría del pack emite registros. El almacenamiento JSONL y la exportación Excel requieren el recolector del servidor: esta página no es un panel de registros en vivo."
+          ]
+        },
+        {
+          "title": "Portales del End — cambio instalado en el mundo normal 0.8.1",
+          "items": [
+            "Limpieza de portales, marcos y gateways vanilla del End en terreno guardado mediante una delta con respaldo cerrado. Durante la partida se retiran los nuevos cerca de los jugadores con trabajo acotado.",
+            "Se conservan las grietas WARLAND, portales del Nether y las estructuras alrededor. Los mundos mantienen inventarios y progreso propios."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "creepers",
+      "name": "Los siete creepers de WARLAND",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Creeper térmico y seis variantes instaladas: Ender, fantasma, magma, momia, sculk y esqueleto.",
+      "patterns": [
+        "*SelectedCreepers*",
+        "*Thermal*",
+        "*selected-creeper-effects.js"
+      ],
+      "status": "Siete tipos incluidos",
+      "sections": [
+        {
+          "title": "Dos familias de comportamiento",
+          "items": [
+            "El térmico utiliza la percepción y la secuencia propia de WARLAND: detección, grito, carrera, succión y explosión.",
+            "Las seis variantes seleccionadas proceden de los diseños de Euforia / Drecxi y tienen sus propios componentes. No se debe atribuir la detección térmica a todas ellas.",
+            "Las fichas individuales muestran el modelo 3D, animaciones, vida base, archivos, huevo y comando de invocación."
+          ]
+        },
+        {
+          "title": "Integración con WARLAND",
+          "items": [
+            "Las parcelas protegen las construcciones. Los jugadores pueden recibir daño de criaturas y explosiones hostiles. El magma y el sculk siguen respetando las parcelas y mobGriefing.",
+            "Si un jugador sobrevive al daño de explosión de una variante seleccionada dentro del Umbral, recibe 6 segundos de ceguera y el pitido.",
+            "El creeper térmico queda excluido de la llamada sonora de Aullador: su percepción es por calor.",
+            "En el Umbral aparecen el térmico y tres variantes de creeper, Fantasma, Magma y Sculk."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lobby",
+      "match": "Lobby, regalos y cronología",
+      "name": "Lobby · La Cuna del Último Dios",
+      "topics": [
+        "lobby"
+      ],
+      "keywords": [
+        "spawn",
+        "inicio",
+        "regalos",
+        "bendiciones",
+        "santuario",
+        "cinemática",
+        "luz",
+        "reaparición",
+        "portal verde",
+        "destino aleatorio",
+        "arcos",
+        "faro",
+        "cristal"
+      ],
+      "status": "WARLAND 3 BETA · 0.8.106",
+      "sections": [
+        {
+          "title": "Puertas de La Cuna · 0.8.106",
+          "items": [
+            "Desde el faro, al norte está la Tienda (dorado), al este Deportes (violeta), al sur el Mundo normal (verde) y al oeste el Observatorio y su casino (azul).",
+            "Permanece dos segundos dentro del portal verde para viajar a tierra firme. El destino queda entre 160 y 1.000 bloques del centro del lobby, fuera de las parcelas. Si sales antes, el viaje se cancela.",
+            "La piedra, los bordes de cuarzo y las lámparas de los cuatro arcos se deterioran con el calendario. La abertura conserva su tamaño."
+          ]
+        },
+        {
+          "title": "Llegada de WARLAND 3 BETA",
+          "items": [
+            "La espiral de luz se abre sobre las nubes. Se escucha un trueno original de Minecraft mientras se prepara el descenso, sin relámpagos.",
+            "El emblema WARLAND 3 BETA es una imagen transparente con aparición y desvanecimiento, no texto vanilla.",
+            "Pruebas automáticas y nativas aprobadas. No se ha verificado la imagen renderizada ni los FPS Android. El servidor local se mantiene sin cambios."
+          ]
+        },
+        {
+          "title": "Entrada y protección",
+          "items": [
+            "La llegada al lobby se aplica a la primera entrada prevista por la configuración. Reconectar no debe trasladar de nuevo a quienes ya estaban jugando.",
+            "Se comprueba que la llegada sea segura. Los administradores pueden visitar el lobby con /warland:lobby.",
+            "El santuario conserva su protección; DanielGamerSC y Hatsudemiku pueden editarlo."
+          ]
+        },
+        {
+          "title": "Llegada de luz · instalada",
+          "items": [
+            "La cámara parte de la espiral blanca y dorada a Y194. Se corta el sonido del portal antes de iniciar la escena. El trueno suena en su tono natural. El cielo se despeja para la llegada.",
+            "La cámara entra por el centro de la espiral, acompaña la luz y abre una vista distante a mitad del descenso. Después vuelve al eje para atravesar la abertura del techo. El jugador permanece oculto hasta el revelado a los 9,4 segundos y recupera el control a los 11,1 segundos.",
+            "Se reproduce en la primera entrada y al cruzar la guía de El Pasado. Al morir, espera a que termine la secuencia del corazón y se activa únicamente si el jugador reaparece en el lobby, sin otro punto personal válido.",
+            "Conserva la apariencia, equipo y reglas de inventario. No crea una copia del jugador, no altera su cama y no añade otro período de espectador.",
+            "Los administradores pueden probarla con /warland:llegada desde cualquier lugar. La revisión visual del cliente y la instalación oficial se registran por separado."
+          ]
+        },
+        {
+          "title": "Luz y regalos",
+          "items": [
+            "La Cuna tiene una zona de luz para consultar los Regalos de Dios. /warland:regalos solo abre la consulta cuando el jugador está dentro de esa luz.",
+            "El catálogo instalado de regalos está vacío. El formulario indica que todavía no hay regalos disponibles: no entrega las bendiciones discutidas como propuesta."
+          ]
+        },
+        {
+          "title": "Deterioro por días",
+          "items": [
+            "Desde Administración, elige una de cinco semanas y un día, del 1 al 30. La semana 5 abarca los días 29 y 30.",
+            "El lobby cambia por etapas y conserva las ediciones de los jugadores. Desde el día 8 se activan las grutas con ámbar y la forja. Retroceder detiene la generación sin borrar las grutas ni el equipo.",
+            "El día elegido permanece fijo para todos. Volver al calendario real recupera el lobby anterior y los desbloqueos según la temporada. El reloj original y el Primer Mandato se mantienen."
+          ]
+        },
+        {
+          "title": "Título de beta instalado en el mundo normal 0.8.1",
+          "items": [
+            "WARLAND 3 BETA aparece al llegar la luz; el HUD y el indicador de combate respetan ese momento. La cámara y los efectos de la llegada instalada se conservan.",
+            "No modifica el inicio de temporada ni añade regalos al catálogo. Instalado solo en el mundo normal; servidor conservado en 0.7.8."
+          ]
+        },
+        {
+          "title": "Estreno del mundo normal — 0.8.1",
+          "items": [
+            "WARLAND 3 BETA conserva el mapa y comienza sin progreso de jugadores, saldos ni parcelas de las pruebas.",
+            "La primera llegada también se reproduce para quienes probaron versiones anteriores. Después no se repite al reconectar. Administradores comienzan en supervivencia.",
+            "El calendario de temporada está en preparación; no se inicia automáticamente. El catálogo de regalos continúa pendiente."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "temporada",
+      "match": "Misiones y temporada",
+      "name": "Días, semanas y misiones",
+      "topics": [
+        "calendar"
+      ],
+      "keywords": [
+        "calendario",
+        "dia",
+        "día",
+        "semana 1",
+        "primer mandato",
+        "misiones diarias"
+      ],
+      "status": "Base de temporada implementada; calendario final pendiente",
+      "sections": [
+        {
+          "title": "Temporada y selección de semana",
+          "items": [
+            "La temporada dura 30 días en UTC−5. La fecha manual permite probar el contenido antes de iniciarla. La semana 5 incluye los dos últimos días.",
+            "El código distingue preparación, días 1–7 (caída), 8–14 (dificultad), 15–21 (invasión) y 22–30 (contraataque). Esos nombres no garantizan que estén desarrollados todos los eventos de cada fase.",
+            "El Primer Mandato se gestiona aparte. La selección manual cambia las nuevas misiones, la dificultad, la Guía, el lobby y las raíces sin alterar la regla de muerte."
+          ]
+        },
+        {
+          "title": "Misiones que sí contiene esta base",
+          "items": [
+            "Fácil: acumular 10 minutos de supervivencia. Media: eliminar 8 hostiles en la primera semana, aumentando 4 por semana. Difícil: explorar 16 chunks, aumentando 8 por semana. El cálculo limita la dificultad a cuatro semanas.",
+            "Las tres recompensas son 1, 2 y 3 Warcoins: hasta 6 diarios. Se pagan automáticamente una sola vez al completar la misión; se suman al pago por tiempo conectado.",
+            "La propuesta de siete días con objetivos más difíciles y vinculados a cada jornada no está aplicada en este adaptador instalado. No presentar esa propuesta como calendario jugable terminado."
+          ]
+        },
+        {
+          "title": "Cómo revisarlo",
+          "items": [
+            "/warland:misiones muestra las misiones y /warland:temporada el estado que tenga la partida.",
+            "Las herramientas administrativas de beta permiten probar reglas sin asumir que la temporada oficial comenzó. No cambiar el calendario oficial solo por consultar este atlas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "match": "Warcoins y banco",
+      "keywords": [
+        "monedas",
+        "dinero",
+        "economia",
+        "cajero"
+      ],
+      "sections": [
+        {
+          "title": "Saldo y recompensas",
+          "items": [
+            "Un Warcoin cada 30 minutos conectado; las misiones aportan hasta 6 adicionales al día. Los dos conceptos se registran por separado.",
+            "El saldo individual se muestra en el HUD. Hay monedas físicas y un cajero para las operaciones del banco; consultar las fichas de objetos y del Cajero.",
+            "Los ajustes de scoreboard en beta se importan al saldo y quedan auditados como pruebas, no como tiempo jugado ni misiones."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "equipos",
+      "match": "Equipos y terrenos",
+      "topics": [
+        "security"
+      ],
+      "sections": [
+        {
+          "title": "Compartir y reclamar",
+          "items": [
+            "Un equipo puede tener un único integrante. Sus miembros comparten acceso a las parcelas, estén juntas o separadas.",
+            "El sistema verifica cupos y solapamientos. Salir del equipo no debe dejar sus terrenos sin el cupo necesario.",
+            "El líder puede disolver su equipo y los administradores elegir cualquiera. Disolver libera parcelas y elimina la pertenencia; conserva las construcciones y deja auditoría.",
+            "El nombre y el formato del equipo se editan mediante las acciones y formularios autorizados."
+          ]
+        },
+        {
+          "title": "Acceso simplificado instalado en la beta del mundo normal",
+          "items": [
+            "WARLAND > Asegurar zona abre el equipo, la selección de terreno y Liberar parcelas. Se mantienen confirmación por el propietario, cupo por superficie y comprobación de solapamientos.",
+            "El objeto de menú se conserva por elección del usuario; no se añade un gesto de doble agachado."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corazones",
+      "match": "Corazones, muerte y seguro",
+      "sections": [
+        {
+          "title": "Vida y seguro individual",
+          "items": [
+            "Con el Primer Mandato activo, la pérdida por muerte es de un corazón. El mínimo es medio corazón y el máximo normal, diez corazones.",
+            "Seguro de prueba: 40 Warcoins; corazón: 100. Solo se acumula un seguro por jugador. La política de tienda gratuita puede anular el coste mientras esté activada la beta.",
+            "El seguro individual no se sustituye por keepInventory global. La muerte muestra la animación del corazón y el nombre del jugador; se conserva el período de espectador antes de volver a la cama o punto de reaparición."
+          ]
+        },
+        {
+          "title": "Sonido del corazón",
+          "items": [
+            "Intensidad medida a 0,1 LU del tótem vanilla de Minecraft Windows 26.70, con limitador para evitar saturación. Conserva los graves y la duración de tres segundos.",
+            "Usa el control de audio Jugadores, como el tótem, y no pierde volumen al moverse durante la animación. La muestra vanilla solo se usó como referencia local."
+          ]
+        }
+      ],
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.19. Servidor 19152 conserva 0.7.8; sin revisión visual/escucha en cliente ni Android en esta ronda."
+    },
+    {
+      "id": "hud",
+      "match": "HUD y menús",
+      "sections": [
+        {
+          "title": "Panel personal",
+          "items": [
+            "Solo Warcoins arriba a la derecha. Misiones y Keep no aparecen en el panel; siguen disponibles en sus menús.",
+            "El borde y el saldo desaparecen durante llegadas, El Pasado, devorar y muerte. Al terminar vuelve el saldo, incluso si no cambió durante la escena.",
+            "El indicador de combate conserva su activación después de atacar."
+          ]
+        }
+      ],
+      "status": "Instalado en WARLAND 3 BETA y Shared 0.8.17; servidor 19152 sin actualizar"
+    },
+    {
+      "id": "umbral",
+      "match": "El Umbral",
+      "sections": [
+        {
+          "title": "Música del Umbral",
+          "items": [
+            "Al entrar, la pista espera unos segundos a que se prepare la zona. Cada visitante tiene su propia reproducción.",
+            "Si no escuchas música, revisa el volumen general y los sonidos de ambiente. Usa /warland:umbral → Reanudar música desde el dispositivo afectado. Funciona sin OP y solo reinicia tu pista."
+          ]
+        },
+        {
+          "title": "Dimensión oscura",
+          "items": [
+            "Se aprovecha el identificador del End para generar cavernas oscuras y hábitats de WARLAND. No es una dimensión nueva con identificador independiente.",
+            "La generación, vegetación, limpieza de contenido vanilla y población tienen módulos separados. Los biomas cuentan con fichas y criaturas residentes.",
+            "El catálogo muestra la configuración de la base publicada, no los chunks ni el estado de generación en vivo de cada partida."
+          ]
+        },
+        {
+          "title": "Cómo salir del Umbral",
+          "items": [
+            "Busca la grieta con la brújula. Aquí la Bitácora no permite volver directamente al lobby.",
+            "El gancho, el planeo y las ráfagas de la capa, el salto cinético y el Paso Umbrío quedan bloqueados. El tótem conserva el rugido, pero pierde el impulso sobre barro, telarañas, nieve en polvo y arbustos de bayas.",
+            "Al correr puedes encontrar criaturas por delante de tu ruta."
+          ]
+        },
+        {
+          "title": "Población inicial y cuevas",
+          "items": [
+            "En una zona cargada sin criaturas, el juego intenta añadir una por segundo. Si estás solo, el grupo puede llegar a cuatro. Al reunirse más jugadores, el límite sube hasta seis.",
+            "El juego busca suelo entre 16 y 32 bloques de distancia. Los grupos de las cuevas se cuentan por separado de los que están muy por encima.",
+            "Cuando se completa el grupo, el ritmo vuelve al intervalo del hábitat. Si corres, los intentos pueden adelantarse."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "match": "Visión y barrido",
+      "sections": [
+        {
+          "title": "Ver en el Umbral",
+          "items": [
+            "Hay recursos y lógica propios de visión, niebla, pociones y ecolocalización. No se debe equiparar la Visión Umbral a una simple textura de visión nocturna.",
+            "El barrido recorre progresivamente el suelo desde cerca hacia lejos, en la dirección de la mirada. El alcance efectivo depende de bloques cargados y límites de trabajo.",
+            "Los efectos emisivos, la niebla y el rendimiento necesitan revisión en Minecraft; el visor del atlas no reproduce la iluminación completa del juego."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salida",
+      "match": "Portal y brújula",
+      "sections": [
+        {
+          "title": "Encontrar la salida",
+          "items": [
+            "La Grieta de regreso y la brújula tienen lógica propia de búsqueda, construcción y orientación. Sus configuraciones y las 32 variantes gráficas de la brújula se incluyen en el inventario.",
+            "Consultar los valores actuales del módulo umbral-rift-config; el atlas no conoce el portal generado de una partida ni muestra su posición en vivo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construccion",
+      "match": "Construcción temporal",
+      "sections": [
+        {
+          "title": "Qué queda y qué desaparece",
+          "items": [
+            "Se permite colocar bloques: los materiales de la lista del Umbral permanecen; los ajenos duran 15 segundos.",
+            "La regla se basa en el material, no en demostrar de dónde provino el objeto. Los temporizadores se conservan al descargar chunks o reiniciar.",
+            "El agua se evapora. Se conservan las excepciones instaladas de lava y las medidas para contenedores, drops y movimientos de bloques."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "poblacion",
+      "match": "Población y represalia",
+      "sections": [
+        {
+          "title": "Aparición y reacción",
+          "items": [
+            "Los hábitats y reglas distribuyen las criaturas de la dimensión. Los actores auxiliares de muerte o pruebas no equivalen a mobs naturales adicionales.",
+            "Un golpe confirmado provoca represalia en los mobs hostiles, aunque todavía no hayan detectado al jugador por su sentido especial.",
+            "El Titán mantiene su excepción. La versión instalada no debe confundirse con otros prototipos visuales del Titán."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auditoria",
+      "match": "Auditoría y estadísticas",
+      "topics": [
+        "security"
+      ],
+      "sections": [
+        {
+          "title": "Trazabilidad",
+          "items": [
+            "Se registran tiempo, muertes, bajas, bloques y operaciones económicas. Los administradores conservan auditoría aunque se excluyan de indicadores económicos.",
+            "Las acciones de seguridad distinguen evidencia confirmada e indicios. No se acusa por cercanía ni se sanciona por llevar TNT.",
+            "Los packs emiten datos para exportación; no se incluye aquí información privada de jugadores ni un Excel actualizado en vivo. El recolector y la tarea de exportación deben estar configurados en el servidor."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "particulas-biomas",
+      "match": "Paisajes del mundo normal y partículas ambientales",
+      "name": "Paisajes del mundo normal y partículas ambientales",
+      "topics": [
+        "biomas"
+      ],
+      "keywords": [
+        "particulas",
+        "biomes",
+        "lluvia",
+        "nieve",
+        "hojas",
+        "luciérnagas",
+        "auroras",
+        "paisajes",
+        "oasis",
+        "cerezos",
+        "manglares",
+        "palmeras",
+        "amatista",
+        "zafiros",
+        "musgo",
+        "otoño",
+        "caverna pálida",
+        "optimización"
+      ],
+      "status": "Paisajes integrados en el complemento 0.8.92. Revisión visual y FPS de Android pendientes.",
+      "sections": [
+        {
+          "title": "Diez paisajes en terreno nuevo",
+          "items": [
+            "Busca los bosques de amatista y zafiros por el tono de sus hojas. En los bosques de otoño y las orillas de los cerezos encontrarás claros, flores y copas densas.",
+            "El oasis del desierto tiene palmeras y pequeños manantiales. También hay palmeras en la costa tropical y la playa. Busca barro y árboles altos en la selva de manglares.",
+            "Explora la caverna pálida para encontrar calcita y toba. Sumérgete en el océano de musgo para ver su fondo verde.",
+            "La generación se limita al mundo normal y conserva la fauna existente. Los operadores pueden buscar un bioma con /locate biome warland:bosque_amatista."
+          ]
+        },
+        {
+          "title": "Ambiente",
+          "items": [
+            "85 efectos del addon Biomes Particles de MrsTrader adaptados a WARLAND. Selección según bioma, horario, clima y agua. Se conservan las texturas originales.",
+            "Se aplican al Overworld y Nether. El Umbral conserva sus propios efectos y oscuridad. No añaden criaturas, bloques ni generación de terreno."
+          ]
+        },
+        {
+          "title": "Límites para móvil y servidor",
+          "items": [
+            "Cada jugador recibe sus propios emisores: reunir varios jugadores no multiplica las partículas que ve cada uno.",
+            "Máximo seis emisores recientes por jugador, como mucho una nueva emisión por segundo y un máximo de 24 partículas por emisor. Las auroras tienen enfriamiento de un minuto.",
+            "No se fuerzan chunks. Muestreo escalonado y caché de bioma/techo; lluvia ambiental solo al aire libre y partículas submarinas solo en agua.",
+            "Se eliminan emisores infinitos, llamadas recursivas a efectos ausentes y dos fragmentos cuya textura no venía en el archivo. Los FPS de Android todavía no están medidos."
+          ]
+        }
+      ]
+    }
   ],
   "entities": {
-    "warland:impostor":{"name":"El Impostor","keywords":["clon","clona jugadores","Steve","Alex","nombre","saltos"],"summary":"Imita el nombre de un jugador conectado, con apariencia Steve o Alex. Es pasivo y se invoca mediante huevo o comando.","sections":[{"title":"Identidad y comportamiento","items":["Al aparecer elige un jugador conectado, dando prioridad a su dimensión y excluyendo espectadores. Conserva su nombre aunque el jugador salga o se reinicie la partida.","Pasea, descansa, corre en tandas de 6–10 saltos e inspecciona cofres. No modifica inventarios, no ataca y no aparece naturalmente.","Usa Steve o Alex: no copia skins personalizadas ni se añade a la lista de jugadores, equipos o Warcoins."]},{"title":"Invocación y selección","items":["Huevo: /give @s warland:impostor_spawn_egg","Invocación directa: /summon warland:impostor","DanielGamerSC y Hatsudemiku pueden seleccionar un nombre conectado con /scriptevent warland:impostor Nombre Exacto Del Jugador. Cambia el impostor más cercano, hasta 16 bloques."]}]},
-    "warland:thermal_creeper_prototype":{"topics":["creepers"],"keywords":["creeper termico","calor","succion"],"sections":[{"title":"Secuencia de caza","items":["Detecta movimiento y fuentes cálidas; al reconocer una presa grita y corre. Cerca del objetivo realiza succión a 360 grados antes de detonar.","La explosión tiene partículas negras, sonido propio y efectos posteriores sobre supervivientes. Sus módulos se integran con la protección de terrenos."]}]},
-    "warland:ender_creeper":{"name":"Creeper Ender","topics":["creepers"],"summary":"Variante con teletransporte y 25 puntos de vida base. Puede buscar jugadores y endermites.","sections":[{"title":"Rasgo instalado","items":["El componente nativo permite teletransportes aleatorios y en relación con su objetivo. Su detonación conserva sensores de proximidad y visión.","Es una variante seleccionada, distinta del creeper térmico. Modelo y componentes exactos disponibles en esta ficha."]}]},
-    "warland:ghost_creeper":{"name":"Creeper fantasma","topics":["creepers"],"summary":"Variante fantasmal con movimiento flotante. Es distinta de El Apagavelas.","sections":[{"title":"Rasgo instalado","items":["Usa movimiento hover en sus componentes y detonación por proximidad. No atribuirle la inmunidad o la espada especial de El Apagavelas."]}]},
-    "warland:magma_creeper":{"name":"Creeper de magma","topics":["creepers"],"summary":"Puede dejar lava al morir si el terreno, mobGriefing y las protecciones lo permiten.","sections":[{"title":"Rasgo instalado","items":["El efecto de muerte comprueba un bloque de aire sobre suelo válido y permisos de zona antes de colocar lava. No se ejecuta indiscriminadamente dentro de parcelas o del lobby."]}]},
-    "warland:mummy_creeper":{"name":"Creeper momia","topics":["creepers"],"summary":"Sus daños confirmados pueden aplicar hambre durante 15 segundos, con comprobación de zona.","sections":[{"title":"Rasgo instalado","items":["El efecto se aplica desde el módulo compartido de variantes seleccionadas cuando el daño fue positivo y el lugar lo permite."]}]},
-    "warland:sculk_creeper":{"name":"Creeper de sculk","topics":["creepers"],"summary":"Una explosión confirmada puede transformar suelo natural en sculk de forma acotada.","sections":[{"title":"Rasgo instalado","items":["La transformación requiere mobGriefing y una zona permitida. Revisa como máximo 49 columnas cargadas y permite un sensor.","No agrega catalizadores: se evita la propagación autónoma fuera del área revisada. Una explosión cancelada no transforma el terreno."]}]},
-    "warland:skeleton_creeper":{"name":"Creeper esqueleto","topics":["creepers"],"summary":"Variante ósea con modelo y botín propios; forma parte del grupo de creepers seleccionados.","sections":[{"title":"Rasgo instalado","items":["Dispone de geometría, textura, componentes de detonación y tabla de botín propios. No se le atribuye un ataque a distancia que no figura como parte de esta integración."]}]}
+    "warland:impostor": {
+      "name": "El Impostor",
+      "keywords": [
+        "clon",
+        "clona jugadores",
+        "Steve",
+        "Alex",
+        "nombre",
+        "saltos"
+      ],
+      "summary": "Imita el nombre de un jugador conectado, con apariencia Steve o Alex. Es pasivo y se invoca mediante huevo o comando.",
+      "sections": [
+        {
+          "title": "Identidad y comportamiento",
+          "items": [
+            "Al aparecer elige un jugador conectado, dando prioridad a su dimensión y excluyendo espectadores. Conserva su nombre aunque el jugador salga o se reinicie la partida.",
+            "Pasea, descansa, corre en tandas de 6–10 saltos e inspecciona cofres. No modifica inventarios, no ataca y no aparece naturalmente.",
+            "Usa Steve o Alex: no copia skins personalizadas ni se añade a la lista de jugadores, equipos o Warcoins."
+          ]
+        },
+        {
+          "title": "Invocación y selección",
+          "items": [
+            "Huevo: /give @s warland:impostor_spawn_egg",
+            "Invocación directa: /summon warland:impostor",
+            "DanielGamerSC y Hatsudemiku pueden seleccionar un nombre conectado con /scriptevent warland:impostor Nombre Exacto Del Jugador. Cambia el impostor más cercano, hasta 16 bloques."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_impostor"
+    },
+    "warland:thermal_creeper_prototype": {
+      "topics": [
+        "creepers"
+      ],
+      "keywords": [
+        "creeper termico",
+        "calor",
+        "succion"
+      ],
+      "sections": [
+        {
+          "title": "Secuencia de caza",
+          "items": [
+            "Detecta movimiento y fuentes cálidas; al reconocer una presa grita y corre. Cerca del objetivo realiza succión a 360 grados antes de detonar.",
+            "La explosión tiene partículas negras, sonido propio y efectos posteriores sobre supervivientes. Sus módulos se integran con la protección de terrenos."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_thermal"
+    },
+    "warland:ender_creeper": {
+      "name": "Creeper Ender",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Variante con teletransporte y 25 puntos de vida base. Puede buscar jugadores y endermites.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "El componente nativo permite teletransportes aleatorios y en relación con su objetivo. Su detonación conserva sensores de proximidad y visión.",
+            "Es una variante seleccionada, distinta del creeper térmico. Modelo y componentes exactos disponibles en esta ficha.",
+            "Aparece en el bosque distorsionado del Nether."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_ender"
+    },
+    "warland:ghost_creeper": {
+      "name": "Creeper fantasma",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Variante flotante del Sepulcro de Niebla. Solo admite daño de la espada espectral.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "Se detona por proximidad. La espada espectral también daña al Espectro y a los phantoms. No daña a las demás criaturas."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_ghost"
+    },
+    "warland:magma_creeper": {
+      "name": "Creeper de magma",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Puede dejar lava al morir si el terreno, mobGriefing y las protecciones lo permiten.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "El efecto de muerte comprueba un bloque de aire sobre suelo válido y permisos de zona antes de colocar lava. No se ejecuta indiscriminadamente dentro de parcelas o del lobby.",
+            "Aparece también en los páramos del Nether."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_magma"
+    },
+    "warland:mummy_creeper": {
+      "name": "Creeper momia",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Sus daños confirmados pueden aplicar hambre durante 15 segundos, con comprobación de zona.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "El efecto se aplica desde el módulo compartido de variantes seleccionadas cuando el daño fue positivo y el lugar lo permite.",
+            "Su aparición natural queda reservada para desiertos en una dificultad futura."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_mummy"
+    },
+    "warland:sculk_creeper": {
+      "name": "Creeper de sculk",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Una explosión confirmada puede transformar suelo natural en sculk de forma acotada.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "La transformación requiere mobGriefing y una zona permitida. Revisa como máximo 49 columnas cargadas y permite un sensor.",
+            "No agrega catalizadores: se evita la propagación autónoma fuera del área revisada. Una explosión cancelada no transforma el terreno."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_sculk"
+    },
+    "warland:skeleton_creeper": {
+      "name": "Creeper esqueleto",
+      "topics": [
+        "creepers"
+      ],
+      "summary": "Variante ósea con modelo y botín propios; forma parte del grupo de creepers seleccionados.",
+      "sections": [
+        {
+          "title": "Rasgo instalado",
+          "items": [
+            "Dispone de geometría, textura, componentes de detonación y tabla de botín propios. No se le atribuye un ataque a distancia que no figura como parte de esta integración.",
+            "Su aparición natural queda reservada para las noches del mundo normal en una dificultad futura."
+          ]
+        }
+      ],
+      "portrait": "textures/ui/bitacora/mob_skeleton"
+    },
+    "warland_meteor:geode_colossus": {
+      "name": "Coloso de Geoda",
+      "summary": "En la sabana, busca un rinoceronte con cristales verdes. Cuando se petrifica, observa su lomo. Sus fragmentos líticos se combinan con amatista.",
+      "portrait": "textures/ui/bitacora/mob_geode_colossus",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Colosos errantes",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Fabrica el Bestiario con un libro y una pluma. Cuando registres su comportamiento también verás su ficha animada en Criaturas."
+          ]
+        }
+      ]
+    },
+    "warland_meteor:astral_centipede": {
+      "name": "Ciempiés Astral",
+      "summary": "En el desierto se entierra bajo la arena. Vigila el suelo cuando se pierda de vista. Sus fragmentos quitinosos sirven para la aleación de quitina.",
+      "portrait": "textures/ui/bitacora/mob_astral_centipede",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Colosos errantes",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Fabrica el Bestiario con un libro y una pluma. Cuando registres su comportamiento también verás su ficha animada en Criaturas."
+          ]
+        }
+      ]
+    },
+    "warland_venue:coastal_crab": {
+      "name": "Crustáceo costero",
+      "summary": "Reconócelo en la playa por su caparazón turquesa y sus pinzas desiguales. Con una pinza de muda y dos hilos puedes fabricar un gancho.",
+      "portrait": "textures/ui/bitacora/mob_coastal_crab",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Colosos errantes",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Fabrica el Bestiario con un libro y una pluma. Cuando registres su comportamiento también verás su ficha animada en Criaturas."
+          ]
+        }
+      ]
+    },
+    "warland_meteor:golden_owl": {
+      "name": "Búho Áureo del Páramo",
+      "summary": "Busca sus runas en los picos escarpados. Míralo al despegar. Sus plumas permiten tejer el paño que necesitas para la Capa de los Céfiros.",
+      "portrait": "textures/ui/bitacora/mob_golden_owl",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Colosos errantes",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Fabrica el Bestiario con un libro y una pluma. Cuando registres su comportamiento también verás su ficha animada en Criaturas."
+          ]
+        }
+      ]
+    },
+    "warland_meteor:gorilla": {
+      "name": "Gorila de la selva",
+      "summary": "Se desplaza sobre los nudillos en los claros de la selva. Al bajar al 20 % de vida puede entregar el Tótem del Rugido Primordial.",
+      "portrait": "textures/ui/bitacora/mob_gorilla",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Colosos errantes",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda. Obsérvalo en acción, a menos de 40 bloques y sin obstáculos. El Bestiario guarda la nota de cada jugador. Las recetas aparecen bajo cada objeto de la Guía."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Fabrica el Bestiario con un libro y una pluma. Cuando registres su comportamiento también verás su ficha animada en Criaturas."
+          ]
+        }
+      ]
+    },
+    "warland_venue:rift_stalker": {
+      "name": "Acechador umbrío",
+      "summary": "Abre el asalto de la grieta. Se acerca a pie mientras los tiradores atacan a distancia. Intercéptalo antes de que alcance el cristal.",
+      "portrait": "textures/ui/bitacora/mob_rift_stalker",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Grietas del Vacío",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda y entra en la fisura cuando se abra. Durante la defensa, revisa el estado del cristal antes de alejarte."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Su ficha aparece durante la apertura de la grieta y el reparto del botín."
+          ]
+        }
+      ]
+    },
+    "warland_venue:rift_archer": {
+      "name": "Tirador umbrío",
+      "summary": "Dispara desde lejos. En la segunda oleada también hay tiradores en los dos puestos elevados. Revisa ambos flancos antes de reparar.",
+      "portrait": "textures/ui/bitacora/mob_rift_archer",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Grietas del Vacío",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda y entra en la fisura cuando se abra. Durante la defensa, revisa el estado del cristal antes de alejarte."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Su ficha aparece durante la apertura de la grieta y el reparto del botín."
+          ]
+        }
+      ]
+    },
+    "warland_venue:rift_invoker": {
+      "name": "Invocador menor",
+      "summary": "En la segunda oleada lanza pulsos de oscuridad cada 12 s. Aléjate más de 8 bloques para salir de su alcance.",
+      "portrait": "textures/ui/bitacora/mob_rift_invoker",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Grietas del Vacío",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda y entra en la fisura cuando se abra. Durante la defensa, revisa el estado del cristal antes de alejarte."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Su ficha aparece durante la apertura de la grieta y el reparto del botín."
+          ]
+        }
+      ]
+    },
+    "warland_venue:rift_brute": {
+      "name": "Bruto de obsidiana",
+      "summary": "Entra por los pasillos durante la tercera oleada. Cada golpe al cristal le quita 11 puntos de vida. Evita que varios lleguen juntos.",
+      "portrait": "textures/ui/bitacora/mob_rift_brute",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Grietas del Vacío",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda y entra en la fisura cuando se abra. Durante la defensa, revisa el estado del cristal antes de alejarte."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Su ficha aparece durante la apertura de la grieta y el reparto del botín."
+          ]
+        }
+      ]
+    },
+    "warland_venue:rift_ravager": {
+      "name": "Devastador de obsidiana",
+      "summary": "En la tercera oleada avanza junto a los brutos. Cada impacto resta 15 puntos al núcleo. Mantén libre el espacio junto al cristal.",
+      "portrait": "textures/ui/bitacora/mob_rift_ravager",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Grietas del Vacío",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda y entra en la fisura cuando se abra. Durante la defensa, revisa el estado del cristal antes de alejarte."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Su ficha aparece durante la apertura de la grieta y el reparto del botín."
+          ]
+        }
+      ]
+    },
+    "warland_venue:rift_herald": {
+      "name": "Heraldo del Eclipse",
+      "summary": "Jefe de la cuarta oleada. Puedes vencerlo o mantener el cristal en pie durante los 105 s del asalto. Los acechadores siguen llegando.",
+      "portrait": "textures/ui/bitacora/mob_rift_herald",
+      "auxiliary": false,
+      "topics": [
+        "venue"
+      ],
+      "status": "Grietas del Vacío",
+      "sections": [
+        {
+          "title": "Cómo encontrarlo",
+          "items": [
+            "Consulta /warland:agenda y entra en la fisura cuando se abra. Durante la defensa, revisa el estado del cristal antes de alejarte."
+          ]
+        },
+        {
+          "title": "En la Bitácora",
+          "items": [
+            "Su ficha aparece durante la apertura de la grieta y el reparto del botín."
+          ]
+        }
+      ]
+    },
+    "warland:rastreador_prototype": {
+      "name": "Cucaracha Umbral",
+      "summary": "Sus antenas captan el ruido. En el Raicero Resonante puede morder, barrer el terreno y embestir.",
+      "portrait": "textures/ui/bitacora/mob_beetle"
+    },
+    "warland:palpador_prototype": {
+      "name": "Palpador",
+      "summary": "En la Hondonada Silente, sus filamentos buscan movimiento. Quédate quieto durante el tanteo.",
+      "portrait": "textures/ui/bitacora/mob_tendrils"
+    },
+    "warland:shadow_boss_prototype": {
+      "name": "Sombra",
+      "summary": "Mirarla inicia la caza. Puede atraparte y llevarte al Umbral. Evita sostenerle la mirada.",
+      "portrait": "textures/ui/bitacora/mob_shadow"
+    },
+    "warland:apagavelas_prototype": {
+      "name": "Espectro",
+      "summary": "Atraviesa paredes y dispara oscuridad. El daño común lo atraviesa. Habita en el Sepulcro de Niebla.",
+      "portrait": "textures/ui/bitacora/mob_ghostskull"
+    },
+    "warland:garganta_abierta_prototype": {
+      "name": "Aullador",
+      "summary": "Localiza por el sonido. Su grito puede alertar a otras criaturas.",
+      "portrait": "textures/ui/bitacora/mob_jaw"
+    },
+    "warland:coloso_pasivo": {
+      "name": "Titán",
+      "summary": "En El Pasado se incorpora al acercarte al puente. Míralo sin obstáculos para iniciar el encuentro. Fuera de la escena camina y escucha.",
+      "portrait": "textures/ui/bitacora/mob_coloso"
+    }
   }
 }

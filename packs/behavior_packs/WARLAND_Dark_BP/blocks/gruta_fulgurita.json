@@ -1,0 +1,32 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:umbral_fulgurita"
+    },
+    "components": {
+      "minecraft:display_name": "Fulgurita azul",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.25
+      },
+      "minecraft:loot": "loot_tables/blocks/gruta_fulgurita.json",
+      "minecraft:geometry": "geometry.warland.cueva_fulgurita",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_gruta_fulgurita",
+          "render_method": "opaque",
+          "face_dimming": true,
+          "ambient_occlusion": true
+        },
+        "gema": {
+          "texture": "wl_gruta_fulgurita_luz",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:light_emission": 13,
+      "minecraft:light_dampening": 15
+    }
+  }
+}

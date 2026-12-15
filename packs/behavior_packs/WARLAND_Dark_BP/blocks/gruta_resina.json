@@ -1,0 +1,32 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:umbral_resina"
+    },
+    "components": {
+      "minecraft:display_name": "Resina solar",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.25
+      },
+      "minecraft:loot": "loot_tables/blocks/gruta_resina.json",
+      "minecraft:geometry": "geometry.warland.cueva_resina",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_gruta_resina",
+          "render_method": "opaque",
+          "face_dimming": true,
+          "ambient_occlusion": true
+        },
+        "gema": {
+          "texture": "wl_gruta_resina_luz",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:light_emission": 12,
+      "minecraft:light_dampening": 15
+    }
+  }
+}

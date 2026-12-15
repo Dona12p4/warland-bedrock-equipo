@@ -1,0 +1,3386 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland_venue:rift_tile",
+      "states": {
+        "warland_venue:tile": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "warland_venue:bank": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    "components": {
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "deepslate",
+          "render_method": "opaque"
+        },
+        "bank": {
+          "texture": "deepslate",
+          "render_method": "opaque",
+          "face_dimming": true,
+          "ambient_occlusion": 1
+        },
+        "lip": {
+          "texture": "crying_obsidian",
+          "render_method": "opaque",
+          "face_dimming": true,
+          "ambient_occlusion": 1
+        },
+        "bed": {
+          "texture": "warland_venue_rift_current",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        },
+        "vein": {
+          "texture": "amethyst_block",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": 0
+        }
+      },
+      "minecraft:geometry": "geometry.warland_venue.rift_tile_0",
+      "minecraft:light_dampening": 0,
+      "minecraft:light_emission": 3,
+      "minecraft:destructible_by_mining": false,
+      "minecraft:destructible_by_explosion": false,
+      "minecraft:movable": {
+        "movement_type": "immovable"
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_0",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_1",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_2",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_3",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_4",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_5",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_6",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_7",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_8",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_9",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_10",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_11",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_12",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_13",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_14",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_15",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_16",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_17",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_18",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_19",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_20",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_21",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_22",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_23",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_24",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_25",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_26",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_27",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_28",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_29",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_30",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_31",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_32",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_33",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_34",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_35",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_36",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_37",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_38",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_39",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_40",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_41",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_42",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_43",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_44",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_45",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_46",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_47",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_48",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_49",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_50",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_51",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_52",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_53",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_54",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_55",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_56",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_57",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_58",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_59",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_60",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_61",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_62",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_63",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_64",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_65",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_66",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_67",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              7,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_68",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_69",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_70",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_71",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_72",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_73",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_74",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_75",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_76",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_77",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_78",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_79",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_80",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_81",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_82",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              11,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_83",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_84",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_85",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_86",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_87",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_88",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_89",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_90",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_91",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_92",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_93",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_94",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_95",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_96",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_97",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_98",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              15,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_99",
+          "minecraft:collision_box": false,
+          "minecraft:selection_box": false
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_100",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_101",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_102",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 7 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_103",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 8 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_104",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              12,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 9 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_105",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 10 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_106",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              3,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 11 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_107",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 12 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_108",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 13 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_109",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 14 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_110",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 15 && q.block_state('warland_venue:bank') == 6",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_111",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 0 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_112",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 1 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_113",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 2 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_114",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              10,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 3 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_115",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 4 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_116",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 5 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_117",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              14,
+              16
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('warland_venue:tile') == 6 && q.block_state('warland_venue:bank') == 7",
+        "components": {
+          "minecraft:geometry": "geometry.warland_venue.rift_tile_118",
+          "minecraft:collision_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          },
+          "minecraft:selection_box": {
+            "origin": [
+              -8,
+              0,
+              -8
+            ],
+            "size": [
+              16,
+              16,
+              16
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

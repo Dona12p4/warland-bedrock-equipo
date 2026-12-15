@@ -1,0 +1,93 @@
+{
+  "format_version": "1.21.60",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "equipment",
+        "groups": [
+          {
+            "group_identifier": {
+              "name": "minecraft:itemGroup.name.axe"
+            },
+            "items": [
+              "warland_meteor:void_scythe"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "minecraft:itemGroup.name.boots"
+            },
+            "items": [
+              "warland:botas_brasa",
+              "warland:botas_corona",
+              "warland:botas_eco",
+              "warland:botas_raiz",
+              "warland_meteor:astral_dark_boots",
+              "warland_meteor:astral_light_boots",
+              "warland_meteor:chitin_boots",
+              "warland_meteor:geode_boots"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "minecraft:itemGroup.name.chestplate"
+            },
+            "items": [
+              "warland:coraza_brasa",
+              "warland:coraza_corona",
+              "warland:coraza_eco",
+              "warland:coraza_raiz",
+              "warland:peto_del_osario",
+              "warland:team_jersey_blue",
+              "warland:team_jersey_red",
+              "warland_meteor:astral_dark_chestplate",
+              "warland_meteor:astral_light_chestplate",
+              "warland_meteor:chitin_chestplate",
+              "warland_meteor:geode_chestplate",
+              "warland_meteor:zephyr_cloak"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "minecraft:itemGroup.name.helmet"
+            },
+            "items": [
+              "warland:capucha_raiz",
+              "warland:casco_brasa",
+              "warland:diadema_corona",
+              "warland:yelmo_eco",
+              "warland_meteor:astral_dark_helmet",
+              "warland_meteor:astral_light_helmet",
+              "warland_meteor:chitin_helmet",
+              "warland_meteor:geode_helmet"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "minecraft:itemGroup.name.leggings"
+            },
+            "items": [
+              "warland:grebas_brasa",
+              "warland:grebas_corona",
+              "warland:grebas_eco",
+              "warland:grebas_raiz",
+              "warland_meteor:astral_dark_leggings",
+              "warland_meteor:astral_light_leggings",
+              "warland_meteor:chitin_leggings",
+              "warland_meteor:geode_leggings"
+            ]
+          },
+          {
+            "group_identifier": {
+              "name": "minecraft:itemGroup.name.sword"
+            },
+            "items": [
+              "warland:espada_espectral_prueba",
+              "warland_meteor:shadow_daggers"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

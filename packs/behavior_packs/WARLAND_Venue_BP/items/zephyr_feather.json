@@ -1,0 +1,17 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland_meteor:zephyr_feather",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "warland_venue_zephyr_feather",
+      "minecraft:display_name": {
+        "value": "item.warland_meteor:zephyr_feather.name"
+      }
+    }
+  }
+}

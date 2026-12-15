@@ -1,8 +1,18 @@
+import {notifyPlayer} from './chat-notice.js';
+import { operator, applyOperator } from './operators.js';
+import './past.js';
+import './beta-end-portals.js';
 import {registerPersonalHud} from './personal-hud.js';
+import {registerGoals} from './global-goals.js';
+import {configureRewards} from './rewards.js';
+import {configureMarket} from './market-sales.js';
 import {createCajeroBank} from './cajero-bank.js';
 import './mob-hit-guard.js';
+import {observeCombat} from './combat-report.js';
+import {registerForgePowers} from './forge-powers.js';
 import {registerJavaCombat} from './java-combat.js';
-import {canAccess,teamFor} from './core.js';
+import {canAccess,teamFor,zoneAt} from './core.js';
+import {registerWildGate} from './wild-portal.js';
 import {inSanctuary} from './sanctuary.js';
 import './heart-death.js';
 import './spawn-polish-bootstrap.js';
@@ -10,12 +20,14 @@ import './beta-feedback-bootstrap.js';
 import './insurance-preview.js';
 import {registerApagavelasSafety} from './apagavelas-safety-bridge.js';
 import {registerThermalSafety} from './thermal-safety-bridge.js';
-import { world, system, Player, GameMode, CommandPermissionLevel } from "@minecraft/server";
+import { world, system, Player, GameMode } from "@minecraft/server";
 import { initializeWarcoinSidebar, updateWarcoinSidebar, pendingWarcoinChange, forgetWarcoinSidebar, pruneWarcoinSidebar } from './warcoins-sidebar.js';
-import { CONFIG, ADMIN_NAMES, newPlayer, count, creditTime } from "./core.js";
+import { CONFIG, newPlayer, count, creditTime } from "./core.js";
 import { registerCommands } from "./commands.js";
 import { registerSecurity } from "./security.js";
 import { createWarland3 } from "./warland3/runtime.js";
+import { registerRoots } from './root-runtime.js';
+import { registerForge } from './root-forge.js';
 import { createInventoryMenu } from './inventory-menu.js';
 import { registerTeamChat } from './team-chat.js';
 import { registerLobbyProtection } from './lobby-protection.js';
@@ -26,26 +38,40 @@ const records = new Map();
 const teams = [];
 const sessions = new Map();
 let ready = false;
+registerWildGate((x,z)=>!ready||!!zoneAt(teams,'minecraft:overworld',x,z,CONFIG.bufferBlocks));
 let activatedAt = 0;
 let nextId = 0;
 const teamChatAvailable = registerTeamChat(teams, () => ready);
 registerLobbyProtection();
-registerPlayerPresentation(teams, () => ready);
+const presentation=registerPlayerPresentation(teams, () => ready);
 registerTotemAnnouncements();
 registerPolishItems();
-const isAdmin = (p) => ADMIN_NAMES.includes(p.name.toLowerCase());
+const isAdmin = (p) => operator(p);
 const persistPlayer = (p) => world.setDynamicProperty(`warland:p_${p.id}`, JSON.stringify(p));
-const persistTeam = (t) => world.setDynamicProperty(`warland:t_${t.id}`, JSON.stringify(t));
+const persistTeam = t => {
+    world.setDynamicProperty(`warland:t_${t.id}`, JSON.stringify(t));
+    presentation.schedule();
+};
 const warn = (message) => console.warn(`[WARLAND] ${message}`);
 function audit(action, player, detail) { console.warn(`[WARLAND_AUDIT] ${JSON.stringify({ at: Date.now(), action, player, detail })}`); }
-function message(p, text) { try {
+function message(p, text, priority) { try {
+    if (priority === 'important') return notifyPlayer(p, text);
     p.sendMessage(`§6WARLAND §r${text}`);
 }
 catch { } }
 const warland3 = createWarland3({ ready: () => ready, recordFor, records, teams, persistPlayer, message, audit });
+export const rootDay = () => ready ? warland3.getPlayDay() : 0;
+registerRoots(teams,rootDay);
+registerForge(teams,rootDay);
 registerPersonalHud(p=>{if(!ready)return;const id=p.getDynamicProperty('warland:player_id');return typeof id==='string'?warland3.repo.get(id):undefined;});
+registerGoals();
+configureRewards({ready:()=>ready,w3:warland3,persistPlayer});
+configureMarket({ready:()=>ready,w3:warland3,persistPlayer,message});
 const cajeroBank=createCajeroBank({ready:()=>ready,recordFor,persistPlayer,message,w3:warland3});
 const inventoryMenu = createInventoryMenu({ ready: () => ready, recordFor, records, teams, w3: warland3, message, teamChatAvailable });
+export function syncJourneyJournal(p){
+    if (ready && p.isValid) inventoryMenu.giveItems(p);
+}
 function recordFor(p) {
     let id = p.getDynamicProperty("warland:player_id");
     if (!id) {
@@ -68,7 +94,7 @@ function account(p, now = Date.now()) {
     // Un PC suspendido no genera saldo. Los intervalos normales conservan milisegundos.
     const start = Math.max(session.last, now - 10000), survival = p.getGameMode() === GameMode.Survival;
     creditTime(session.record, start, now, survival, false);
-    const earned = warland3.sync(p, survival ? Math.max(0, now - start) : 0, now);
+    const earned = warland3.sync(p, Math.max(0, now - start), now);
     session.last = now;
     if (earned)
         message(p, `§e+${earned} WC por tiempo · Saldo: ${session.record.coins}.`);
@@ -77,6 +103,7 @@ function account(p, now = Date.now()) {
 function join(p) {
     if (sessions.has(p.id))
         return;
+    applyOperator(p);
     const r = recordFor(p);
     count(r, "joins", 1, Date.now());
     r.lastSeen = Date.now();
@@ -87,15 +114,13 @@ function join(p) {
     p.onScreenDisplay.setActionBar('');
     sessions.set(p.id, { record: r, last: Date.now() });
     if (isAdmin(p)) {
-        p.commandPermissionLevel = CommandPermissionLevel.Admin;
         if (!r.adminInitialized) {
-            p.setGameMode(GameMode.Creative);
+            if(world.getDynamicProperty('warland:beta_fresh_start_v1')!==true)p.setGameMode(GameMode.Creative);
             r.adminInitialized = true;
-            message(p, "Primera entrada: creativo. Después se guarda tu modo.");
+            if(world.getDynamicProperty('warland:beta_fresh_start_v1')!==true)message(p, "Primera entrada: creativo. Después se guarda tu modo.");
         }
     }
     persistPlayer(r);
-    message(p, "§aBienvenido. §rAdministración: /warland:menu · 1 WC/30 min.");
     audit("join", p.name, isAdmin(p) ? "admin" : "player");
 }
 function exportData() {
@@ -155,7 +180,7 @@ world.beforeEvents.playerLeave.subscribe(({ player }) => {
     const externalDelta = pendingWarcoinChange(session.record);
     sessions.delete(player.id);
     // La identidad, la ubicación y el modo ya no son accesibles tras abandonar.
-    system.run(() => { warland3.importScoreboard(session.record, externalDelta); warland3.finishSession(session.record, now, survival ? Math.max(0, now - start) : 0); persistPlayer(session.record); forgetWarcoinSidebar(session.record.id); exportData(); });
+    system.run(() => { warland3.importScoreboard(session.record, externalDelta); warland3.finishSession(session.record, now, Math.max(0, now - start)); persistPlayer(session.record); forgetWarcoinSidebar(session.record.id); exportData(); });
 });
 system.runInterval(() => {
     if (!ready)
@@ -165,6 +190,13 @@ system.runInterval(() => {
         try {
             if (!sessions.has(p.id))
                 join(p);
+            // El Pasado uses Adventure for its guided visit. The lobby already
+            // protects its blocks separately. Never demote creative or spectators.
+            if (p.getGameMode()===GameMode.Adventure &&
+                (p.dimension.id==='minecraft:the_end'||inSanctuary(p.dimension.id,p.location)) &&
+                !p.hasTag('warland_heart_spectator') && !p.hasTag('warland_lobby_cinematic') &&
+                !p.hasTag('warland_past_film') && !p.getDynamicProperty('warland:heart_death_v1'))
+                p.setGameMode(GameMode.Survival);
             account(p);
             const r = sessions.get(p.id).record;
             updateWarcoinSidebar(r);
@@ -179,7 +211,10 @@ system.runInterval(() => { if (ready) {
     exportData();
 } }, 1200);
 registerSecurity({ teams, ready: () => ready, isAdmin });
-registerJavaCombat({ready:()=>ready,sameTeam:(a,b)=>{const t=teamFor(teams,a.getDynamicProperty('warland:player_id'));return !!t&&t.members.includes(b.getDynamicProperty('warland:player_id'));},canAttack:(a,b)=>!inSanctuary(b.dimension.id,b.location)&&canAccess(teams,a.getDynamicProperty('warland:player_id'),b.dimension.id,b.location.x,b.location.z,0)});
+const combatOptions={ready:()=>ready,sameTeam:(a,b)=>{const t=teamFor(teams,a.getDynamicProperty('warland:player_id'));return !!t&&t.members.includes(b.getDynamicProperty('warland:player_id'));},canAttack:(a,b)=>!inSanctuary(b.dimension.id,b.location)&&canAccess(teams,a.getDynamicProperty('warland:player_id'),b.dimension.id,b.location.x,b.location.z,0)};
+export const forgePowers=registerForgePowers(combatOptions);
+const observedJava=registerJavaCombat({...combatOptions,onHit:forgePowers.landed});
+observeCombat({ready:()=>ready,day:rootDay,java:observedJava});
 world.afterEvents.playerBreakBlock.subscribe(e => {
     if (ready && e.player.getGameMode() === GameMode.Survival) {
         const r = recordFor(e.player);

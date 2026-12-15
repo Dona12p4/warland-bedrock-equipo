@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:bosque_amatista"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#9553C3"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#9870B6"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#6767CE"
+      }
+    }
+  }
+}

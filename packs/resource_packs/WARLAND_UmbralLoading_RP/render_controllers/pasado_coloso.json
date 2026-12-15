@@ -1,0 +1,21 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland.pasado_coloso": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "*": "query.property('warland:visible') && (!query.property('warland:performance') || query.property('warland:performance_time') < 14.533333333)"
+        }
+      ]
+    }
+  }
+}

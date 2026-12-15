@@ -1,0 +1,272 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.warland.pasado.handoff": {
+      "loop": true,
+      "animation_length": 1.0,
+      "blend_weight": "variable.warland_mix",
+      "override_previous_animation": false,
+      "bones": {
+        "torso": {
+          "rotation": [
+            0,
+            -2.72,
+            0
+          ]
+        },
+        "head": {
+          "rotation": [
+            0,
+            -17,
+            0
+          ]
+        },
+        "neck_cowl": {
+          "rotation": [
+            0,
+            -0.68,
+            0
+          ]
+        },
+        "right_upper_arm": {
+          "rotation": [
+            -3,
+            0,
+            6
+          ]
+        },
+        "right_shoulder": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "right_forearm": {
+          "rotation": [
+            -8,
+            0,
+            -18
+          ]
+        },
+        "right_hand": {
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        "left_upper_arm": {
+          "rotation": [
+            -3,
+            0,
+            -6
+          ]
+        },
+        "left_forearm": {
+          "rotation": [
+            -9,
+            0,
+            18
+          ]
+        },
+        "right_finger0": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger0_mid": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger0_tip": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger1": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger1_mid": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger1_tip": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger2": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger2_mid": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger2_tip": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger3": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger3_mid": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_finger3_tip": {
+          "rotation": [
+            0,
+            0,
+            -4
+          ]
+        },
+        "right_thumb": {
+          "rotation": [
+            -14.82938,
+            -3.39619,
+            -25.66648
+          ]
+        },
+        "right_thumb_tip": {
+          "rotation": [
+            -0.49803,
+            -2.50929,
+            18.61159
+          ]
+        },
+        "left_finger0": {
+          "rotation": [
+            0,
+            0,
+            11.1
+          ]
+        },
+        "left_finger0_mid": {
+          "rotation": [
+            0,
+            0,
+            13.6
+          ]
+        },
+        "left_finger0_tip": {
+          "rotation": [
+            0,
+            0,
+            9.1
+          ]
+        },
+        "left_finger1": {
+          "rotation": [
+            0,
+            0,
+            11.1
+          ]
+        },
+        "left_finger1_mid": {
+          "rotation": [
+            0,
+            0,
+            13.6
+          ]
+        },
+        "left_finger1_tip": {
+          "rotation": [
+            0,
+            0,
+            9.1
+          ]
+        },
+        "left_finger2": {
+          "rotation": [
+            0,
+            0,
+            11.1
+          ]
+        },
+        "left_finger2_mid": {
+          "rotation": [
+            0,
+            0,
+            13.6
+          ]
+        },
+        "left_finger2_tip": {
+          "rotation": [
+            0,
+            0,
+            9.1
+          ]
+        },
+        "left_finger3": {
+          "rotation": [
+            0,
+            0,
+            11.1
+          ]
+        },
+        "left_finger3_mid": {
+          "rotation": [
+            0,
+            0,
+            13.6
+          ]
+        },
+        "left_finger3_tip": {
+          "rotation": [
+            0,
+            0,
+            9.1
+          ]
+        },
+        "left_thumb": {
+          "rotation": [
+            -12.30838,
+            3.05997,
+            27.82545
+          ]
+        },
+        "left_thumb_tip": {
+          "rotation": [
+            3.16269,
+            0.90882,
+            -19.65628
+          ]
+        }
+      }
+    }
+  }
+}

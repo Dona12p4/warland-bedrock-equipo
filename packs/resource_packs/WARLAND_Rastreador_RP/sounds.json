@@ -7,6 +7,11 @@
             "sound": "step.gravel",
             "volume": 0.7,
             "pitch": 1.2
+          },
+          "hurt": {
+            "sound": "mob.spider.say",
+            "volume": 0.92,
+            "pitch": 1.22
           }
         }
       }

@@ -1,0 +1,13 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "warland_meteor:tempered_chitin_ingot_from_blasting"
+    },
+    "tags": [
+      "blast_furnace"
+    ],
+    "input": "warland_meteor:raw_tempered_chitin_alloy",
+    "output": "warland_meteor:tempered_chitin_ingot"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.warland_venue.molt_hook": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Texture.default"
+      ],
+      "part_visibility": [
+        {
+          "linea": "0.0"
+        },
+        {
+          "cabezal": "v.hook_phase < 1.03 || v.hook_phase >= 3.61"
+        }
+      ]
+    }
+  }
+}

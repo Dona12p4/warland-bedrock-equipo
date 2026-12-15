@@ -314,11 +314,25 @@ function suck(entity, emitParticles = true) {
   }
   return count;
 }
+// Send the original sample directly to each listener. Within the suction
+// radius keep it centred and at full gain, even if the entity is removed.
+export function playThermalBlast(dimension,at) {
+  const radius=thermal_combat_default.blastRadiusBlocks;
+  const reach=48;
+  for (const p of dimension.getPlayers({location:at,maxDistance:reach})) {
+    try {
+      const v=p.location;
+      const d=Math.hypot(v.x-at.x,v.y-at.y,v.z-at.z);
+      const volume=thermal_combat_default.explosionVolume*Math.min(1,Math.max(0,(reach-d)/(reach-radius)));
+      if (volume>0) p.playSound("warland.thermal.explosion",{volume,pitch:1});
+    } catch {} // Disconnecting listeners must not stop the blast.
+  }
+}
 function detonate(entity) {
   const allowed = canAffectArea(entity), at = { ...entity.location }, dimension = entity.dimension;
   const hits = [];
   if (allowed) {
-    dimension.playSound("warland.thermal.explosion", at, { volume: thermal_combat_default.explosionVolume, pitch: 1 });
+    playThermalBlast(dimension,at);
     try {
       dimension.spawnParticle("warland:thermal_black_blast", { ...at, y: at.y + 1 });
     } catch {

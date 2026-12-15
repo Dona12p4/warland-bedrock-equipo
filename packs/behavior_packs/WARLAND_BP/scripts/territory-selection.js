@@ -1,4 +1,4 @@
-import { CONFIG, teamFor, validateClaim } from './core.js';
+import { CONFIG, teamFor, validateClaim, validateSeparation } from './core.js';
 export const claimKey = (c) => `${c.dimension}:${c.x}:${c.z}`;
 const plain = (c) => ({ dimension: c.dimension, x: c.x, z: c.z });
 export function claimBounds(c, buffer = 0) { return { minX: c.x * 16 - buffer, maxX: c.x * 16 + 16 + buffer, minZ: c.z * 16 - buffer, maxZ: c.z * 16 + 16 + buffer }; }
@@ -89,6 +89,9 @@ export function prepareSelection(teams, owner, anchor, y, expires, view = false)
         s.area = base.length ? base : [plain(anchor)];
         return s;
     }
+    // Do not silently shift a blocked target to the free side of friendly land.
+    try { validateSeparation(teams, t, anchor); }
+    catch (e) { s.error=e.message; s.area=[plain(anchor)]; return s; }
     if (base.length) {
         s.additions = grow(teams, t, base, anchor, count);
         if (s.additions.length < count)
@@ -115,6 +118,18 @@ export function selectionStatus(teams, s, owner) {
         return selectedArea(teams, s).length ? { kind: 'owned', message: 'Ya protegido por tu equipo' } : { kind: 'blocked', message: 'Este terreno ya no pertenece a tu equipo.' };
     if (s.error)
         return { kind: 'blocked', message: s.error };
+    try {
+        validateSeparation(teams, t, s.claim);
+        for (const c of s.additions) validateSeparation(teams, t, c);
+    } catch(e) { return {kind:'blocked',message:e.message}; }
+    // Two teammates can aim before either confirms. Recompute from the same
+    // anchor against the first committed contribution, never over another team.
+    if (availableContribution(t,owner) && s.additions.some(c=>t.claims.some(old=>claimKey(c)===claimKey(old)))) {
+        const next=prepareSelection(teams,owner,s.claim,s.y,s.expires);
+        if(next.action!=='expand'||next.error)
+            return {kind:'blocked',message:next.error||'Los límites cambiaron. Vuelve a elegir el terreno.'};
+        Object.assign(s,next);
+    }
     if (!s.additions.length || s.additions.length > availableContribution(t, owner))
         return { kind: 'blocked', message: 'Cambió la superficie disponible. Golpea para actualizar la selección.' };
     try {
@@ -145,12 +160,16 @@ export function confirmSelection(teams, s, owner, dimension, position, now, pers
     if (status.kind !== 'available')
         throw Error(status.message);
     const t = teamFor(teams, owner), before = t.claims.length;
-    t.claims.push(...s.additions.map(c => ({ ...plain(c), contributor: owner })));
+    const grant=(t.lastGrant??0)+1;
+    const previous=t.lastGrant;
+    t.lastGrant=grant;
+    t.claims.push(...s.additions.map(c => ({ ...plain(c), contributor: owner, grant })));
     try {
         persist(t);
     }
     catch (e) {
         t.claims.splice(before);
+        if(previous===undefined)delete t.lastGrant;else t.lastGrant=previous;
         throw e;
     }
     s.confirmed = true;
@@ -188,7 +207,7 @@ function edges(cells) {
     }
     return out;
 }
-export function outlineSegments(cells, y) {
+export function outlineSegments(cells, y, showBuffer = true) {
     const area = Array.isArray(cells) ? cells : [cells], boundary = edges(area), corners = new Map(), out = [];
     function line(e, height, buffer) { const mid = (e.start + e.end) / 2; out.push({ effect: e.effect, x: e.effect === 'x' ? mid : e.fixed, y: height, z: e.effect === 'x' ? e.fixed : mid, half: (e.end - e.start) / 2, buffer }); }
     for (const e of boundary) {
@@ -199,13 +218,15 @@ export function outlineSegments(cells, y) {
             corners.set(x + ':' + z, { x, z });
         }
     }
-    const expanded = [], margin = CONFIG.bufferBlocks / 16;
-    for (const c of area)
-        for (let dx = -margin; dx <= margin; dx++)
-            for (let dz = -margin; dz <= margin; dz++)
-                expanded.push({ dimension: c.dimension, x: c.x + dx, z: c.z + dz });
-    for (const e of edges(expanded))
-        line(e, y + .05, true);
+    if (showBuffer) {
+        const expanded = [], margin = CONFIG.bufferBlocks / 16;
+        for (const c of area)
+            for (let dx = -margin; dx <= margin; dx++)
+                for (let dz = -margin; dz <= margin; dz++)
+                    expanded.push({ dimension: c.dimension, x: c.x + dx, z: c.z + dz });
+        for (const e of edges(expanded))
+            line(e, y + .05, true);
+    }
     for (const c of corners.values())
         out.push({ effect: 'post', x: c.x, y: y + 1.5, z: c.z, half: 1.5, buffer: false });
     return out;

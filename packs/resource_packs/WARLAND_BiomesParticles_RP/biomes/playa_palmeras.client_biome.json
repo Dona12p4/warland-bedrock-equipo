@@ -1,0 +1,19 @@
+{
+  "format_version": "1.21.120",
+  "minecraft:client_biome": {
+    "description": {
+      "identifier": "warland:playa_palmeras"
+    },
+    "components": {
+      "minecraft:foliage_appearance": {
+        "color": "#5BA943"
+      },
+      "minecraft:grass_appearance": {
+        "color": "#91C654"
+      },
+      "minecraft:water_appearance": {
+        "surface_color": "#29B8C6"
+      }
+    }
+  }
+}

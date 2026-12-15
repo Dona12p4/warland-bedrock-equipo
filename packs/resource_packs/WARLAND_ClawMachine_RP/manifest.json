@@ -1,0 +1,31 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "WARLAND - Maquina de garra RP",
+    "description": "Funnies Machines - Modelos 3D y texturas estilo Actions & Stuff",
+    "uuid": "6258de5e-2fe4-51d3-9073-916f9a5f1ff9",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "description": "Resource Pack Models and Textures",
+      "type": "resources",
+      "uuid": "e80a3928-e216-5199-8e5f-7977ecebfd6c",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": []
+}

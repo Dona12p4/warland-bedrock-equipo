@@ -1,0 +1,44 @@
+{
+  "format_version": "1.26.0",
+  "minecraft:block": {
+    "description": {
+      "identifier": "warland:umbral_lagrima"
+    },
+    "components": {
+      "minecraft:display_name": "Lágrima de fulgor",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.75
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          4,
+          -6
+        ],
+        "size": [
+          12,
+          12,
+          12
+        ]
+      },
+      "minecraft:collision_box": false,
+      "minecraft:geometry": "geometry.warland.cueva_lagrima",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "wl_gruta_lagrima",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        },
+        "gema": {
+          "texture": "wl_gruta_lagrima_luz",
+          "render_method": "opaque",
+          "face_dimming": false,
+          "ambient_occlusion": false
+        }
+      },
+      "minecraft:light_emission": 13,
+      "minecraft:light_dampening": 0
+    }
+  }
+}

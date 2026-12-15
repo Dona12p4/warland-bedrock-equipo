@@ -1,0 +1,83 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "item",
+          "name": "warland:ambar_ancestral",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "minecraft:netherite_pickaxe"
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:ambar_ancestral",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_raiz"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:ambar_ancestral",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_brasa"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:ambar_ancestral",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_eco"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "name": "warland:ambar_ancestral",
+          "conditions": [
+            {
+              "condition": "match_tool",
+              "item": "warland:pico_corona"
+            }
+          ],
+          "functions": [
+            {
+              "function": "set_count",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

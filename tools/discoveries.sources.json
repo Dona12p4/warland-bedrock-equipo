@@ -1,0 +1,22 @@
+{
+  "furniture": {
+    "url": "https://edge.mcpedl.com/files/10124/365/Feudal-Furniture-WE-9.1.mcaddon",
+    "sha256": "2b0ac948119f605eda0ed661bb88dcd56facedce719349fa8e44d4e9d6636554"
+  },
+  "medieval": {
+    "url": "https://edge.mcpedl.com/files/9814/954/Medieval-Structures-1.4-BP.mcpack",
+    "sha256": "253f1a285d7130cd069bfac6a98c67b9f23ef3022b1f47cb58cdb7a40c467074"
+  },
+  "rpg": {
+    "url": "https://edge.mcpedl.com/files/10153/811/RPG_World_Ambience_BP_v1.mcpack",
+    "sha256": "b8b41346bc7688937730194aac87d45c80f74d5d019360e4746ccc01cf43bc06"
+  },
+  "sky": {
+    "url": "https://edge.mcpedl.com/files/9011/147/Dan%27s%20Sky%20Town%20-%20V1.6.mcaddon",
+    "sha256": "e964851a8376b7b61f7c0b0d389179ee0d42b930cab03ac953467f845e77cb0e"
+  },
+  "villages": {
+    "url": "https://edge.mcpedl.com/files/9296/124/Villages_Reimagined.mcpack",
+    "sha256": "284154919534ecd229069a8261a6578b669e6a403cef2712ed636e8fd56a55a0"
+  }
+}

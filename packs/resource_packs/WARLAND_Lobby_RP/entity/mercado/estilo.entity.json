@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:mercado_estilo",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mercado_estilo"
+      },
+      "geometry": {
+        "default": "geometry.warland.mercado_estilo"
+      },
+      "render_controllers": [
+        "controller.render.wl_mercado"
+      ]
+    }
+  }
+}

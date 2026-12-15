@@ -1,0 +1,14 @@
+{
+  "format_version": "1.17.0",
+  "sound_definitions": {
+    "random.party": {
+      "category": "block",
+      "sounds": [
+        "sounds/random/party_1",
+        "sounds/random/party_2",
+        "sounds/random/party_3",
+        "sounds/random/party_4"
+      ]
+    }
+  }
+}
