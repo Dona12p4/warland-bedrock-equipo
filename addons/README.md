@@ -2,6 +2,8 @@
 
 Importación de los proyectos locales, actualizada el 15 de diciembre de 2026 (Warland Venue 0.1.186 y Warland Sports 1.10.52). Incluye Warland UI 0.2.1 (`addons/warland_ui`), la API común de formularios: enrutador único de `server_form.json`, coordinador de sesiones, SDK copiable, generador de piezas JSON UI, banco de pruebas en juego y guía para creadores (`addons/warland_ui/docs/GUIA_CREADORES.md`). Validada en juego el 15 de diciembre de 2026 con Experiencias 0.13.7 (cuaderno migrado a la SDK). Fuentes y paquetes BP/RP copiados byte por byte. Las dependencias instalables y los archivos temporales de pruebas quedan fuera del repositorio.
 
+Antes de tocar menús, formularios o `ui/server_form.json` de cualquier addon, los asistentes deben leer `addons/warland_ui/AGENTS.md` (Warland UI es el único dueño de ese archivo).
+
 ## Warland Sports 1.10.52
 
 Addon independiente para Minecraft Bedrock con Ultimate Frisbee y fútbol. Incluye canchas, equipos, partidos, marcador, temporizadores, menús administrativos y herramientas de prueba. La descripción literal del manifiesto es «Ultimate Frisbee y Futbol para Minecraft Bedrock».
