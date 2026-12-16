@@ -17,12 +17,12 @@ const FOREIGN = [
   '7f6687b1-c9cd-48c5-a0bb-4ce89992d6c5', '2c3c886a-a6d4-4b9e-9e01-c130572e2d4b', // Venue RP
 ];
 
-test('version 0.2.1 y motor minimo 1.26.70 en ambos packs', () => {
+test('version 0.2.2 y motor minimo 1.26.70 en ambos packs', () => {
   for (const m of [bp, rp]) {
     assert.deepEqual(m.format_version, 2);
-    assert.deepEqual(m.header.version, [0, 2, 1]);
+    assert.deepEqual(m.header.version, [0, 2, 2]);
     assert.deepEqual(m.header.min_engine_version, [1, 26, 70]);
-    for (const mod of m.modules) assert.deepEqual(mod.version, [0, 2, 1]);
+    for (const mod of m.modules) assert.deepEqual(mod.version, [0, 2, 2]);
   }
 });
 

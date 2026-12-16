@@ -8,7 +8,7 @@
 
 **Tech Stack:** TypeScript 5.9.3, `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.0.0, Node `node --test`, JS plano (`.mjs`) para herramientas, Python 3 solo para `tools/package.py` (espejo de `venue/addon/tools/package.py`).
 
-**Spec:** `/var/home/TheDarkness6859/Documentos/warland_3/warland_ui/docs/superpowers/specs/2026-12-15-warland-ui-design.md`
+**Spec:** `<raíz externa>/warland_ui/docs/superpowers/specs/2026-12-15-warland-ui-design.md`
 
 ## Global Constraints
 

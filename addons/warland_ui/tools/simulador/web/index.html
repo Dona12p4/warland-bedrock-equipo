@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Simulador de menús Warland</title>
+<!--IMPORTMAP-->
+<style>
+body { font-family: sans-serif; margin: 0; display: flex; }
+main { flex: 1; min-width: 0; padding: 1rem; }
+aside { width: 24rem; padding: 1rem; background: #f3f3f3; overflow: auto; height: 100vh; box-sizing: border-box; }
+button { margin: .2rem; }
+pre { white-space: pre-wrap; }
+h3 { margin-bottom: .2rem; }
+#barra { display: flex; gap: .8rem; align-items: center; flex-wrap: wrap; margin-bottom: .5rem; }
+#marco { position: relative; overflow: hidden; background: #202020; }
+#lienzo { position: relative; transform-origin: 0 0; overflow: hidden; background: #3a3a3a; }
+textarea { width: 100%; box-sizing: border-box; font-family: monospace; }
+</style>
+</head>
+<body>
+<main id="simulador">
+<div id="banner" hidden style="background:#fdd;border:1px solid #c00;padding:.5rem"></div>
+<h1 id="titulo">Simulador de menús Warland</h1>
+<div id="barra">
+<label>Modo: <select id="modo"><option value="json">JSON UI</option><option value="texto">texto</option></select></label>
+<label>Pantalla: <select id="preset"></select></label>
+<label>Escala GUI: <select id="escala"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<span id="ruta"></span>
+</div>
+<div id="marco"><div id="lienzo"></div></div>
+<div id="formulario"></div>
+<h3>scriptevent</h3>
+<input id="se_id" placeholder="id (p. ej. warland_ui:test)"> <input id="se_msg" placeholder="mensaje"> <button id="disparar">Disparar</button>
+<p><button id="reiniciar">Reiniciar</button></p>
+</main>
+<aside>
+<h3>Enrutador</h3><div id="router">cargando…</div>
+<h3>Dibujo</h3><div id="dibujo_ruta">(sin dibujo)</div>
+<h3>No soportado (JSON UI)</h3><ul id="dibujo_nosoportado"></ul>
+<h3>Texturas ausentes</h3><ul id="dibujo_texturas"></ul>
+<h3>Avisos del motor</h3><ul id="dibujo_avisos"></ul>
+<h3>Jugador</h3><pre id="jugador"></pre>
+<textarea id="jugador_props" rows="3" placeholder='{"clave": 1, "otra": null}'></textarea> <button id="jugador_aplicar">Aplicar</button> <span id="jugador_msg"></span>
+<h3>Mundo</h3><pre id="mundo"></pre>
+<textarea id="mundo_props" rows="3" placeholder='{"clave": "valor"}'></textarea> <button id="mundo_aplicar">Aplicar</button> <span id="mundo_msg"></span>
+<h3>Chat</h3><ul id="chat"></ul>
+<h3>Actionbar</h3><ul id="actionbar"></ul>
+<h3>Sonidos</h3><ul id="sonidos"></ul>
+<h3>No simulado</h3><ul id="nosimulado"></ul>
+<h3>Eventos del coordinador</h3><ul id="eventos"></ul>
+<h3>Errores</h3><ul id="errores"></ul>
+<h3>Avisos</h3><ul id="avisos"></ul>
+<h3>Consola (warn/error del addon y del SDK)</h3><ul id="consola"></ul>
+</aside>
+<script type="module" src="/sim/web/app.js"></script>
+</body>
+</html>

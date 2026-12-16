@@ -8,7 +8,7 @@
       "interfaces": [
         {
           "interfaceId": "journal",
-          "design": {"kind": "inline", "prefix": "warland_experiencias_cuaderno", "panel": "warland_experiencias_cuaderno"},
+          "design": {"kind": "namespace", "control": "warland_experiencias_cuaderno.warland_experiencias_cuaderno"},
           "legacyTitlePrefixes": ["Cuaderno de pesca · "]
         }
       ]

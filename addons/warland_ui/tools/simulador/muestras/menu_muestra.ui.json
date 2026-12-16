@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "namespace": "muestra_menu",
+  "addonId": "muestra",
+  "interfaceId": "menu",
+  "tree": {
+    "type": "page",
+    "id": "hoja",
+    "size": [240, 180],
+    "background": {"texture": "textures/muestra/fondo", "nineSlice": [4, 4, 4, 4]},
+    "children": [
+      {
+        "type": "header",
+        "id": "titulo",
+        "size": [220, 14],
+        "offset": [10, 8],
+        "anchor": "top_left",
+        "font": {"color": [0.2, 0.2, 0.2], "scale": 1, "align": "center"}
+      },
+      {
+        "type": "buttonList",
+        "id": "indice",
+        "size": [220, 20],
+        "offset": [10, 28],
+        "anchor": "top_left",
+        "firstIndex": 0,
+        "pageSize": 1,
+        "rowHeight": 20,
+        "row": {
+          "textures": {"default": "textures/muestra/fila_reposo", "hover": "textures/muestra/fila_foco", "pressed": "textures/muestra/fila_pulsada"},
+          "label": {"color": [0.1, 0.1, 0.1], "scale": 0.9, "inset": 6},
+          "icon": null
+        }
+      },
+      {
+        "type": "backBar",
+        "id": "salida",
+        "size": [240, 30],
+        "anchor": "bottom_middle",
+        "buttons": [
+          {"role": "back", "buttonIndex": 1, "size": [60, 24], "offset": [5, 3],
+           "textures": {"default": "textures/muestra/volver_reposo", "hover": "textures/muestra/volver_foco", "pressed": "textures/muestra/volver_pulsado"},
+           "label": {"color": [0.1, 0.1, 0.1], "scale": 0.9, "inset": 6}, "icon": null}
+        ]
+      }
+    ]
+  }
+}

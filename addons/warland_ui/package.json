@@ -1,6 +1,6 @@
 {
   "name": "warland-ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,12 +8,15 @@
     "router": "node tools/router/cli.mjs",
     "ui": "node tools/ui/cli.mjs",
     "build": "tsc && node tools/ui/cli.mjs --check --check-textures && node tools/router/cli.mjs --check && node tools/verify.mjs --write",
-    "test": "tsc -p tsconfig.test.json && node --test .test/tests/*.test.js",
+    "test": "tsc && tsc -p tsconfig.test.json && node --test .test/tests/*.test.js",
     "package": "tsc && node tools/ui/cli.mjs --check --check-textures && node tools/router/cli.mjs --check && node tools/verify.mjs && node tools/drift.mjs && npm test && npm run test:package && python tools/package.py",
     "router:fixtures": "node tools/router/cli.mjs --rp exp=tests/fixtures/rps/experiencias --rp venue=tests/fixtures/rps/venue --rp cajero=tests/fixtures/rps/cajero --allow-fixtures",
     "router:check": "node tools/router/cli.mjs --rp exp=tests/fixtures/rps/experiencias --rp venue=tests/fixtures/rps/venue --rp cajero=tests/fixtures/rps/cajero --check",
     "drift": "node tools/drift.mjs",
-    "test:package": "python tools/test_package.py"
+    "extraer": "node tools/extraer_diseno.mjs",
+    "test:package": "python tools/test_package.py",
+    "simular": "tsc && node tools/simulador/cli.mjs",
+    "simular:rapido": "node tools/simulador/cli.mjs"
   },
   "devDependencies": {
     "@minecraft/server": "2.12.0",

@@ -6,3 +6,5 @@ paquetes/*.mcaddon
 paquetes/*.mcaddon.tmp
 __pycache__/
 paquetes/*.mcaddon.sha256.tmp
+tools/simulador/nuevos/
+tools/simulador/comparacion/capturas/*_juego.png

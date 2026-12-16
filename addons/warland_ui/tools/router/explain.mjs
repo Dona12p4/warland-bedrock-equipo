@@ -30,7 +30,7 @@ export function explainTitle(registry, title) {
     target: describe(f.route),
     value: evalCond(f.cond, title),
     expression: renderCond(f.cond),
-    branches: f.route?.design.kind === 'inline'
+    branches: f.route !== undefined && rc.branches.some((b) => b.route === f.route && b.kind === 'heredada')
       ? rc.branches.filter((b) => b.route === f.route).map((b) => ({kind: b.kind, value: evalCond(b.cond, title)}))
       : [],
   }));

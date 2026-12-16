@@ -85,7 +85,7 @@ interfaz + heredado → la marcada; marca desconocida → Cajero; vanilla → Ca
 sobre la batería con tres modelos de cliente (todo casa / las marcas completas no casan / nada con corchetes casa);
 respaldo = complemento exacto de la unión; filtro exacto del cuaderno; título del diagnóstico → Cajero con el registro
 real; forma y condiciones de la sonda. `npm test` (394 pasan), `typecheck`, `build`, `drift`, `test:package`,
-`npm run package` con `WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3`.
+`npm run package` con `WARLAND_EXTERNAL_ROOT=<raíz externa>`.
 
 ## Entrega
 

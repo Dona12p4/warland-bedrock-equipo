@@ -13,9 +13,9 @@ const {
 } = await load('tools/router/generate.mjs');
 const {parseCondition, evalCond, renderCond} = await load('tools/router/condition.mjs');
 const {loadRegistry} = await load('tools/router/registry.mjs');
-const {FIXTURE_RPS} = await load('tests/helpers/fixture_rps.mjs');
+const {INLINE_RPS: FIXTURE_RPS, withExpInline} = await load('tests/helpers/fixture_rps.mjs'); // 0.2.2: el mecanismo inline se prueba con exp inline
 
-const registry = () => loadRegistry(path.resolve('registro/consumidores.json'));
+const registry = () => withExpInline(loadRegistry(path.resolve('registro/consumidores.json')));
 const build = () => buildServerForm(registry(), FIXTURE_RPS);
 const buildGrid = () => buildServerForm(registry(), FIXTURE_RPS, {probeGrid: true});
 const childName = (e) => Object.keys(e)[0];

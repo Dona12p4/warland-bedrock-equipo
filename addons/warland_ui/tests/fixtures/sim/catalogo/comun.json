@@ -1,0 +1,13 @@
+{
+  "namespace": "comun",
+  "base": {"type": "image", "size": [20, 10], "texture": "textures/base", "layer": 1},
+  "con_hijos": {"type": "panel", "controls": [{"viejo": {"type": "label", "text": "viejo"}}]},
+  "con_color": {"type": "label", "$color|default": [1, 0, 0], "color": "$color", "text": "$texto"},
+  "movil_o_no": {
+    "type": "panel",
+    "variables": [
+      {"requires": "$movil", "size": [10, 10]},
+      {"requires": "(not $movil)", "size": [99, 99]}
+    ]
+  }
+}

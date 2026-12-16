@@ -63,6 +63,18 @@
               "prueba_catalogo_inicio_tab_perfil": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 0,
                 "controls": [
                   {
@@ -153,8 +165,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_tab_perfil_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -176,7 +188,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -198,6 +210,18 @@
               "prueba_catalogo_inicio_tab_misiones": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 1,
                 "controls": [
                   {
@@ -288,8 +312,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_tab_misiones_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -311,7 +335,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -333,6 +357,18 @@
               "prueba_catalogo_inicio_tab_guia": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 2,
                 "controls": [
                   {
@@ -423,8 +459,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_tab_guia_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -446,7 +482,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -468,6 +504,18 @@
               "prueba_catalogo_inicio_tab_equipos": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 3,
                 "controls": [
                   {
@@ -558,8 +606,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_tab_equipos_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -581,7 +629,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -603,6 +651,18 @@
               "prueba_catalogo_inicio_tab_parcelas": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 4,
                 "controls": [
                   {
@@ -693,8 +753,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_tab_parcelas_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -716,7 +776,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -738,6 +798,18 @@
               "prueba_catalogo_inicio_tab_lobby": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 5,
                 "controls": [
                   {
@@ -828,8 +900,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_tab_lobby_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -851,7 +923,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -954,8 +1026,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_action_primary_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -982,7 +1054,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -1120,8 +1192,8 @@
                   },
                   {
                     "prueba_catalogo_inicio_action_secondary_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -1148,7 +1220,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -2059,8 +2131,8 @@
                   },
                   {
                     "prueba_catalogo_ficha_answer_cancel_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -2087,7 +2159,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -2190,8 +2262,8 @@
                   },
                   {
                     "prueba_catalogo_ficha_answer_confirm_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -2218,7 +2290,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -3104,6 +3176,18 @@
                     "prueba_catalogo_tienda_offer_0_item": {
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (#form_button_text = ''))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
                       "collection_index": 26,
                       "controls": [
                         {
@@ -3173,8 +3257,8 @@
                         },
                         {
                           "prueba_catalogo_tienda_offer_0_item_label": {
-                            "anchor_from": "top_left",
-                            "anchor_to": "top_left",
+                            "anchor_from": "left_middle",
+                            "anchor_to": "left_middle",
                             "bindings": [
                               {
                                 "binding_collection_name": "form_buttons",
@@ -3196,7 +3280,7 @@
                             ],
                             "size": [
                               "100% - 22px",
-                              "100%"
+                              "default"
                             ],
                             "text": "#form_button_text",
                             "type": "label"
@@ -3456,6 +3540,18 @@
                     "prueba_catalogo_tienda_offer_1_item": {
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
+                      "bindings": [
+                        {
+                          "binding_collection_name": "form_buttons",
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (#form_button_text = ''))",
+                          "target_property_name": "#visible"
+                        }
+                      ],
                       "collection_index": 29,
                       "controls": [
                         {
@@ -3525,8 +3621,8 @@
                         },
                         {
                           "prueba_catalogo_tienda_offer_1_item_label": {
-                            "anchor_from": "top_left",
-                            "anchor_to": "top_left",
+                            "anchor_from": "left_middle",
+                            "anchor_to": "left_middle",
                             "bindings": [
                               {
                                 "binding_collection_name": "form_buttons",
@@ -3548,7 +3644,7 @@
                             ],
                             "size": [
                               "100% - 22px",
-                              "100%"
+                              "default"
                             ],
                             "text": "#form_button_text",
                             "type": "label"
@@ -3760,8 +3856,8 @@
                   },
                   {
                     "prueba_catalogo_tienda_exit_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -3788,7 +3884,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -3968,8 +4064,8 @@
                   },
                   {
                     "prueba_catalogo_compra_answer_confirm_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -3996,7 +4092,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -4099,8 +4195,8 @@
                   },
                   {
                     "prueba_catalogo_compra_answer_cancel_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -4127,7 +4223,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -8296,8 +8392,8 @@
                   },
                   {
                     "prueba_catalogo_mochila_action_back_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -8324,7 +8420,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -8427,8 +8523,8 @@
                   },
                   {
                     "prueba_catalogo_mochila_action_refresh_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -8455,7 +8551,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -8648,8 +8744,8 @@
                   },
                   {
                     "prueba_catalogo_aviso_choice_settings_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -8676,7 +8772,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -8780,8 +8876,8 @@
                   },
                   {
                     "prueba_catalogo_aviso_choice_start_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -8808,7 +8904,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"

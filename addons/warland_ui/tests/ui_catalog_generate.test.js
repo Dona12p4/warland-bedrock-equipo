@@ -209,7 +209,7 @@ test('homeBook: 6 pestañas por collection_index, pestaña activa por flag, acci
     const tab = find(doc, n(`inicio_tab_${v}`));
     assert.equal(tab.collection_index, i);
     assert.deepEqual(tab.offset, [8, 27 + 23 * i]);
-    assert.equal(visibleBindings(tab).length, 0, 'la pestaña siempre se ve');
+    assert.deepEqual(visibleBindings(tab).map((b) => b.source_property_name), ["(not (#form_button_text = ''))"], 'la pestaña solo se ve si existe su botón');
     const sel = find(doc, n(`inicio_tab_${v}_selected`));
     assert.equal(sel.texture, `textures/catalogo/pestana_${v}_activa`);
     for (const w of tabs) assert.equal(visibleWith(sel, `${MARK}[tab:${w}]Hola`), v === w, `${v} con ${w}`);
@@ -261,6 +261,8 @@ test('detailCard: respuestas por rol y flip_book con los campos del creador', ()
   const noLoop = catalogo();
   piece(noLoop, 'ficha').flipbook.loop = false;
   assert.equal(generateUi(noLoop).doc[n('ficha_flipbook')].next, undefined);
+  assert.equal(generateUi(noLoop).doc[n('ficha_flipbook')].looping, false, 'Bedrock repite por defecto: loop:false debe emitir looping:false');
+  assert.equal(doc[n('ficha_flipbook')].looping, undefined, 'con loop:true se repite por next/por defecto');
 });
 
 test('referenceText: gap_i de 2^i por clave, entrada por rol, subrayado y alto del cuerpo', () => {

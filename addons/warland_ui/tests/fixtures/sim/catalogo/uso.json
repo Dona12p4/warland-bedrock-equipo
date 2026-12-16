@@ -1,0 +1,20 @@
+{
+  "namespace": "uso",
+  "boton@comun.base": {"texture": "textures/boton"},
+  "derivado@comun.con_hijos": {"controls": [{"nuevo": {"type": "label", "text": "nuevo"}}]},
+  "sin_color@comun.con_color": {"$texto": "hola"},
+  "con_color@comun.con_color": {"$texto": "adios", "$color": [0, 1, 0]},
+  "mismo_ns@boton": {"layer": 5},
+  "huerfano@comun.no_existe": {},
+  "ciclo_a@uso.ciclo_b": {},
+  "ciclo_b@uso.ciclo_a": {},
+  "sin_valor": {"type": "label", "text": "$nada"},
+  "padre": {
+    "type": "panel",
+    "$texto": "desde padre",
+    "controls": [
+      {"hijo@comun.con_color": {"$texto": "$texto"}},
+      {"roto@comun.fantasma": {}}
+    ]
+  }
+}

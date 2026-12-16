@@ -71,6 +71,8 @@ export function createWarlandUI<P, F extends FormLike>(addonId: string, ports: P
   let registerArgs: { interfaces: string[]; contractVersion: number } | undefined;
   const lateRegisters = new Set<string>(); // requestId de register vencidos: un ok tardío recupera el modo normal
   let retryInFlight: string | undefined;
+  let registerDeferred = false; // register programado y aún no enviado
+  const afterRegisterSend: (() => void)[] = []; // envíos que exigen registro previo, en orden
   let warnedDegraded = false;
 
   const key = (interfaceId: string, pageId: string): string => `${interfaceId}\u0000${pageId}`;
@@ -304,11 +306,14 @@ export function createWarlandUI<P, F extends FormLike>(addonId: string, ports: P
       registerRequestId = requestId;
       registerArgs = { interfaces: [...interfaces], contractVersion };
       registerState = 'pending';
+      registerDeferred = true;
       // sendScriptEvent no se admite en ejecución temprana (carga del script): el envío real se difiere
       // al tick siguiente y el plazo de ack se mide desde ese envío.
       ports.after(1, () => {
         if (registerRequestId !== requestId) return;
         send(EVENTS.register, { protocolVersion: PROTOCOL_VERSION, requestId, addonId, interfaces: [...interfaces], contractVersion });
+        registerDeferred = false;
+        for (const queued of afterRegisterSend.splice(0)) queued(); // los open adelantados salen tras el register
         ports.after(TIMEOUTS.registerTicks, () => {
           if (registerRequestId !== requestId) return;
           registerRequestId = undefined;
@@ -341,9 +346,11 @@ export function createWarlandUI<P, F extends FormLike>(addonId: string, ports: P
         }
         const requestId = ports.newRequestId();
         pendingOpens.set(requestId, pending);
-        send(EVENTS.open, {
+        const sendOpen = (): void => send(EVENTS.open, {
           protocolVersion: PROTOCOL_VERSION, requestId, addonId, interfaceId, pageId, playerId, initiator: opts?.initiator ?? 'player',
         });
+        if (registerDeferred) afterRegisterSend.push(() => { if (pendingOpens.has(requestId)) sendOpen(); });
+        else sendOpen();
         ports.after(TIMEOUTS.openTicks, () => onOpenTimeout(requestId));
       });
     },

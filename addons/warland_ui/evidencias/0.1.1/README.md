@@ -34,7 +34,7 @@ Cambios de Cajero 1.2.17 que afectan al enrutador:
 | `warland_experiencias` `ui/server_form.json` | `d4a8b08236407d96db15df6d788042a8bacf15df7cb06169124bd898599eb419` |
 | `warland_venue` `ui/server_form.json` | `1f78714edff789fdcb079cbc68a1063e53e1f153bd9ffc095159ffbcbba1722c` |
 
-## Verificación (2026-12-15, `WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3`)
+## Verificación (2026-12-15, `WARLAND_EXTERNAL_ROOT=<raíz externa>`)
 
 `npm run typecheck`, `npm run build`, `npm test` (367 pasan, 0 fallan), `npm run test:package` (7 OK), `npm run drift` (Experiencias y Venue coinciden con lo instalado) y `npm run package`: correctos.
 

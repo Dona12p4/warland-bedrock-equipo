@@ -1,11 +1,10 @@
 // Generador del único ui/server_form.json del RP de Warland UI (port ampliado de puente_ui.py).
 //
 // warland_ui_router (panel 0×0) tiene un hijo por ruta, exactamente uno visible por título:
-//   1. Rutas por marca, una por interfaz en orden del registro. Una interfaz `inline` es UN solo hijo
-//      (`<addonId>_<interfaceId>@server_form.<panel>`): su panel copiado tiene un único filtro #visible,
-//      que pasa a ser `marca OR heredada`. Una interfaz `namespace` es un envoltorio
-//      `<addonId>_<interfaceId>` con el filtro y el hijo `<addonId>_<interfaceId>@<ns>.<control>`.
-//   2. Rutas heredadas por prefijo de interfaces `namespace` (`<addonId>_<interfaceId>_heredado`).
+//   1. Rutas por interfaz en orden del registro, UN solo hijo cada una. `inline` (obsoleto):
+//      `<addonId>_<interfaceId>@server_form.<panel>`, panel copiado con un único filtro #visible que pasa a ser
+//      `marca OR heredada`. `namespace`: envoltorio `<addonId>_<interfaceId>` con el filtro `marca OR heredada` y el
+//      hijo `<addonId>_<interfaceId>@<ns>.<control>` (0.2.2: ya no hay hijo `_heredado` aparte; duplicaba controles).
 //   3. `cajero`: respaldo `normal@warland_book.route`, visible si no coincide ninguna ruta anterior.
 //
 //   4. `warland_ui_sonda`: sonda de diagnóstico, NO es una ruta. Panel pequeño, arriba y en una capa superior,
@@ -112,7 +111,6 @@ function collectRoutes(registry) {
         claim(inlinePanels, design.panel, where, 'panel inline');
       } else if (design.kind === 'namespace') {
         claim(nsControls, design.control, where, 'control namespace');
-        if (prefixes.length > 0) claimName(`${name}_heredado`);
       }
       routes.push({consumer: c, where, mark, name, design, prefixes});
     }
@@ -296,7 +294,7 @@ export function routeConditions(registry) {
     const parts = [];
     if (seenPrefixes.length) parts.push(noneOf(seenPrefixes.map(contains)));
     parts.push(anyOf(r.prefixes.map(contains)));
-    const excluded = routes.filter((x) => x !== r || r.design.kind !== 'inline').map((x) => contains(x.mark));
+    const excluded = routes.filter((x) => x !== r).map((x) => contains(x.mark));
     if (excluded.length) parts.push(noneOf(excluded));
     legacyCond.set(r, allOf(parts));
     seenPrefixes.push(...r.prefixes);
@@ -306,22 +304,15 @@ export function routeConditions(registry) {
 
   const branches = [];
   const markFilters = [];
-  const legacyFilters = [];
   for (const r of routes) {
     branches.push({route: r, child: r.name, kind: 'marca', cond: markCond.get(r)});
-    if (legacyCond.has(r)) {
-      const child = r.design.kind === 'inline' ? r.name : `${r.name}_heredado`;
-      branches.push({route: r, child, kind: 'heredada', cond: legacyCond.get(r)});
-    }
-    if (r.design.kind === 'inline') {
-      markFilters.push({route: r, child: r.name, kind: 'marca', cond: legacyCond.has(r) ? anyOf([markCond.get(r), legacyCond.get(r)]) : markCond.get(r)});
-    } else {
-      markFilters.push({route: r, child: r.name, kind: 'marca', cond: markCond.get(r)});
-      if (legacyCond.has(r)) legacyFilters.push({route: r, child: `${r.name}_heredado`, kind: 'heredada', cond: legacyCond.get(r)});
-    }
+    // 0.2.2: una interfaz (inline o namespace) es UN solo hijo con el filtro `marca OR heredada`: dos hijos
+    // duplicarían todos sus controles en cada long_form.
+    if (legacyCond.has(r)) branches.push({route: r, child: r.name, kind: 'heredada', cond: legacyCond.get(r)});
+    markFilters.push({route: r, child: r.name, kind: 'marca', cond: legacyCond.has(r) ? anyOf([markCond.get(r), legacyCond.get(r)]) : markCond.get(r)});
   }
   branches.push({route: undefined, child: FALLBACK, kind: 'respaldo', cond: fallbackCond});
-  const filters = [...markFilters, ...legacyFilters, {route: undefined, child: FALLBACK, kind: 'respaldo', cond: fallbackCond}];
+  const filters = [...markFilters, {route: undefined, child: FALLBACK, kind: 'respaldo', cond: fallbackCond}];
   return {routes, branches, filters, fallbackCond};
 }
 
@@ -441,7 +432,7 @@ function probePanel(rc, withGrids = false) {
   let row = 1;
   rc.filters.forEach((f, i) => {
     left.push(...yesNo(`${PROBE_CONTROL}_f${i}`, f.child, 0, row++ * PROBE_LINE, renderCond(f.cond)));
-    if (f.route?.design.kind === 'inline') {
+    if (f.route !== undefined && rc.branches.some((b) => b.route === f.route && b.kind === 'heredada')) {
       for (const b of rc.branches.filter((x) => x.route === f.route)) {
         left.push(...yesNo(`${PROBE_CONTROL}_f${i}_${b.kind}`, `  rama ${b.kind}`, 0, row++ * PROBE_LINE, renderCond(b.cond)));
       }
@@ -494,7 +485,6 @@ export function buildServerForm(registry, rps, opts = {}) {
   const filterOf = (child) => rc.filters.find((f) => f.child === child).cond;
 
   const markChildren = [];
-  const legacyChildren = [];
   const copied = {};
   const taken = new Map(['namespace', 'main_screen_content', ROUTER_CONTROL, PROBE_CELL].map((k) => [k, 'Warland UI']));
   for (const r of routes) {
@@ -506,7 +496,6 @@ export function buildServerForm(registry, rps, opts = {}) {
       checkNamespaceTemplate(r, rp, opts.outRp);
       const child = `${r.name}@${r.design.control}`;
       markChildren.push({[r.name]: wrapper(filterOf(r.name), child)});
-      if (r.prefixes.length > 0) legacyChildren.push({[`${r.name}_heredado`]: wrapper(filterOf(`${r.name}_heredado`), child)});
     }
   }
 
@@ -518,7 +507,6 @@ export function buildServerForm(registry, rps, opts = {}) {
       size,
       controls: [
         ...markChildren,
-        ...legacyChildren,
         {[FALLBACK]: wrapper(rc.fallbackCond, `normal${longForm}`, size)},
         {[PROBE_CONTROL]: probePanel(rc, opts.probeGrid === true)},
       ],

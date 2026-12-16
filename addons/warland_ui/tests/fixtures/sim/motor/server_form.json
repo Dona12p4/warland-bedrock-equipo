@@ -1,0 +1,40 @@
+{
+  "namespace": "server_form",
+  "main_screen_content": {
+    "type": "panel",
+    "controls": [{"server_form_factory": {"type": "factory", "control_ids": {"long_form": "@server_form.warland_ui_router", "custom_form": "@server_form.custom_form"}}}]
+  },
+  "warland_ui_router": {
+    "type": "panel", "size": [0, 0],
+    "controls": [
+      {"ruta_a": {
+        "type": "panel", "size": [0, 0],
+        "bindings": [
+          {"binding_name": "#title_text", "binding_condition": "once"},
+          {"binding_type": "view", "source_property_name": "(not ((#title_text - 'A') = #title_text))", "target_property_name": "#visible", "binding_condition": "once"}
+        ],
+        "controls": [{"hola_a": {"type": "label", "text": "#title_text", "size": [100, 10], "bindings": [{"binding_name": "#title_text"}]}}]
+      }},
+      {"ruta_b@server_form.ruta_b_def": {}},
+      {"warland_ui_sonda": {
+        "type": "panel", "size": [5, 5],
+        "bindings": [
+          {"binding_name": "#title_text", "binding_condition": "once"},
+          {"binding_type": "view", "source_property_name": "(not ((#title_text - 'SONDA') = #title_text))", "target_property_name": "#visible", "binding_condition": "once"}
+        ]
+      }}
+    ]
+  },
+  "ruta_b_def": {
+    "type": "panel", "size": [0, 0],
+    "bindings": [
+      {"binding_name": "#title_text", "binding_condition": "once"},
+      {"binding_type": "view", "source_property_name": "(not ((#title_text - 'B') = #title_text))", "target_property_name": "#visible", "binding_condition": "once"}
+    ],
+    "controls": [
+      {"fantasma@server_form.no_existe": {}},
+      {"foto": {"type": "image", "texture": "textures/ruta_b_inexistente", "size": [5, 5]}},
+      {"hola_b": {"type": "label", "text": "ruta b", "size": [100, 10]}}
+    ]
+  }
+}

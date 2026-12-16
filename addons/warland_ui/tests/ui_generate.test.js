@@ -34,8 +34,9 @@ function allControls(doc) {
   for (const c of controls(doc.root)) out.push(c);
   return out;
 }
-const find = (doc, name) => {
+const find = (doc, name, opcional = false) => {
   const hit = allControls(doc).find(([n]) => n === name);
+  if (opcional && !hit) return undefined;
   assert.ok(hit, `no existe el control ${name}`);
   return hit[1];
 };
@@ -44,7 +45,9 @@ const visibleCond = (body) => {
   const vis = visibleBindings(body);
   assert.equal(vis.length, 1, 'un único binding #visible');
   assert.equal(vis[0].binding_type, 'view');
-  return parseCondition(vis[0].source_property_name);
+  // La guarda de existencia del botón (fila presente) se une al #visible por título; aquí se evalúa solo la parte de título.
+  const fuente = vis[0].source_property_name.replace(/^\((.*) and \(not \(#form_button_text = ''\)\)\)$/, '$1');
+  return parseCondition(fuente);
 };
 /** Todos los valores hoja de un JSON, por tipo. */
 function leaves(v, out = {strings: new Set(), numbers: new Set(), arrays: new Set()}) {
@@ -399,4 +402,59 @@ test('compatible con el enrutador: buildServerForm enruta la marca a <ns>.root',
   } finally {
     fs.rmSync(rp, {recursive: true, force: true});
   }
+});
+
+test('buttonList: las filas fijas llevan guarda de existencia (una fila sin botón no dibuja su piel)', () => {
+  const {doc} = generateUi(completo());
+  const rows = [...allControls(doc)].filter(([n]) => /_row_\d+$/.test(n));
+  assert.ok(rows.length >= 4);
+  for (const [name, body] of rows) {
+    const vis = visibleBindings(body);
+    assert.equal(vis.length, 1, `${name}: un único #visible`);
+    assert.match(vis[0].source_property_name, /\(not \(#form_button_text = ''\)\)/, name);
+    assert.ok(body.bindings.some((b) => b.binding_name === '#form_button_text' && b.binding_type === 'collection'), `${name}: enlaza #form_button_text`);
+  }
+  // Con paginación, la guarda se une a la condición de página dentro del mismo binding.
+  const paged = rows.filter(([, b]) => /pag:/.test(visibleBindings(b)[0].source_property_name));
+  assert.ok(paged.length > 0);
+  assert.ok(paged.every(([, b]) => / and \(not \(#form_button_text = ''\)\)\)$/.test(visibleBindings(b)[0].source_property_name)));
+});
+
+test('buttonList: etiqueta de fila centrada en vertical (left_middle, alto default) con el margen horizontal', () => {
+  const {doc} = generateUi(completo());
+  const [name, label] = [...allControls(doc)].find(([n]) => /_row_2_label$/.test(n));
+  assert.equal(label.anchor_from, 'left_middle', name);
+  assert.equal(label.anchor_to, 'left_middle');
+  assert.equal(label.size[1], 'default');
+  assert.match(String(label.size[0]), /^100% - \d+(\.\d+)?px$/);
+  assert.equal(label.offset[1], 0);
+});
+
+test('cardGrid, pestañas y backBar: cada botón de índice fijo lleva guarda de existencia; un botón solo con icono se guarda por su textura', () => {
+  const {doc} = generateUi(completo());
+  for (const re of [/_card_\d+$/, /_tab_[a-z]+$/]) {
+    const hits = [...allControls(doc)].filter(([n]) => re.test(n));
+    assert.ok(hits.length > 0, String(re));
+    for (const [n, b] of hits) {
+      const conLabel = Boolean(find(doc, `${n}_label`, true));
+      if (conLabel) assert.match(visibleBindings(b)[0].source_property_name, /#form_button_text = ''/, n);
+      else assert.equal(visibleBindings(b).length, 0, `${n}: botón de pura piel sin guarda`);
+    }
+  }
+  const spec = completo();
+  const back = JSON.parse(JSON.stringify(spec));
+  const barra = (function buscar(x) {
+    if (Array.isArray(x)) { for (const i of x) { const r = buscar(i); if (r) return r; } return undefined; }
+    if (x && typeof x === 'object') { if (x.type === 'backBar') return x; for (const v of Object.values(x)) { const r = buscar(v); if (r) return r; } }
+    return undefined;
+  })(back.tree);
+  assert.ok(barra, 'la descripción completa tiene un backBar');
+  barra.buttons[0].label = null;
+  barra.buttons[0].icon = {offset: [0, 0], size: [8, 8]};
+  const {doc: d2} = generateUi(back);
+  const [, b] = [...allControls(d2)].find(([n]) => /_back$/.test(n));
+  assert.match(visibleBindings(b)[0].source_property_name, /#texture/);
+  barra.buttons[0].icon = null; // pura piel: sin etiqueta ni icono, sin guarda
+  const {doc: d3} = generateUi(back);
+  assert.equal(visibleBindings([...allControls(d3)].find(([n]) => /_back$/.test(n))[1]).length, 0);
 });

@@ -475,6 +475,30 @@ test('integración con el coordinador real: concesión, revoke a otro propietari
   assert.equal(pa.warns.length + pb.warns.length, 0);
 });
 
+test('register y open en el mismo tick: el open espera al register diferido y se concede', async () => {
+  const p = fakePorts();
+  const coord = createCoordinator({now: () => 1000, bootId: 'b1'});
+  const send = p.sendEvent;
+  p.sendEvent = (id, message) => {
+    send(id, message);
+    for (const e of coord.handle(id, message)) p.handler(e.event, JSON.stringify(e.payload), true);
+  };
+  const ui = createWarlandUI('exp', p);
+  ui.page('journal', 'p0', () => ({}));
+  ui.register(['journal']);
+  const outcome = ui.open(player(), 'journal', 'p0');
+  await flush();
+  assert.equal(p.sent.length, 0); // nada sale antes del tick diferido
+  await p.advance(1);
+  assert.deepEqual(p.sent.map((s) => s.id), [EVENTS.register, EVENTS.open]); // register primero, en orden
+  assert.equal(p.shows.length, 1);
+  await p.settle({canceled: true, cancelationReason: 'UserClosed'});
+  const result = await outcome;
+  assert.equal(result.ok, true);
+  assert.equal(result.degraded, false);
+  assert.equal(p.warns.length, 0);
+});
+
 // --- Task 8: recuperación del modo degradado y limpieza por jugador ---
 async function degradedCtx() {
   const p = fakePorts();

@@ -20,17 +20,18 @@
 // Resolución de los RP (solo lectura; este CLI solo escribe `--out`):
 //   - `--rp addonId=ruta` manda sobre todo lo demás (relativa a cwd).
 //   - rpPath del registro que empieza por `../` es de un paquete hermano fuera de warland_ui: se resuelve
-//     contra la raíz externa (`--external-root`, env WARLAND_EXTERNAL_ROOT o EXTERNAL_ROOT por defecto).
+//     contra la raíz externa (`--external-root`, env WARLAND_EXTERNAL_ROOT o, por defecto, el directorio padre de warland_ui).
 //   - cualquier otro rpPath es relativo a cwd.
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadRegistry} from './registry.mjs';
+import {DEFAULT_EXTERNAL_ROOT, raizExterna} from '../simulador/rutas.mjs';
 import {buildServerForm, serializeServerForm} from './generate.mjs';
 import {measureBudget, formatBudget} from './budget.mjs';
 import {explainTitle, formatExplain} from './explain.mjs';
 
-export const DEFAULT_EXTERNAL_ROOT = '/home/TheDarkness6859/Documentos/warland_3';
+export {DEFAULT_EXTERNAL_ROOT};
 export const SERVER_FORM_OUT = 'addon/resource_packs/ui/server_form.json';
 export const REGISTRY_PATH = 'registro/consumidores.json';
 
@@ -50,7 +51,7 @@ export function resolveRps(registry, {cwd, externalRoot, overrides = {}}) {
 }
 
 function parseArgs(argv, env) {
-  const opts = {registry: undefined, out: undefined, check: false, budget: false, explain: undefined, allowFixtures: false, overrides: {}, externalRoot: env.WARLAND_EXTERNAL_ROOT ?? DEFAULT_EXTERNAL_ROOT};
+  const opts = {registry: undefined, out: undefined, check: false, budget: false, explain: undefined, allowFixtures: false, overrides: {}, externalRoot: raizExterna(env)};
   const value = (i, flag) => {
     if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) throw new Error(`${flag} necesita un valor`);
     return argv[i + 1];
@@ -80,6 +81,12 @@ function parseArgs(argv, env) {
   return opts;
 }
 
+/** 0.2.2: `inline` está obsoleto; un aviso por entrada con el comando para migrarla. */
+export function inlineWarnings(registry) {
+  return registry.consumers.flatMap((c) => c.interfaces.filter((i) => i.design.kind === 'inline').map((i) =>
+    `aviso: ${c.addonId}/${i.interfaceId} usa design.kind 'inline' (obsoleto: cada cambio de su diseño exige regenerar Warland UI). Migre con: npm run extraer -- --addon ${c.addonId} --interfaz ${i.interfaceId} --out <dir>`));
+}
+
 /** @returns {number} código de salida */
 export function main(argv, io = {}) {
   const cwd = io.cwd ?? process.cwd();
@@ -92,6 +99,7 @@ export function main(argv, io = {}) {
       process.stdout.write(formatExplain(explainTitle(registry, opts.explain)));
       return 0;
     }
+    for (const w of inlineWarnings(registry)) process.stderr.write(`${w}\n`);
     const rps = resolveRps(registry, {cwd, externalRoot: path.resolve(cwd, opts.externalRoot), overrides: opts.overrides});
     const out = path.resolve(cwd, opts.out ?? SERVER_FORM_OUT);
     // RP que contiene la salida (<rp>/ui/server_form.json): su propio server_form.json no es ajeno.
@@ -123,6 +131,7 @@ export function main(argv, io = {}) {
     return 0;
   } catch (e) {
     process.stderr.write(`error: ${e.message}\n`);
+    if (/ENOENT|no se pudo leer/.test(e.message)) process.stderr.write('pista: los RP de ../ se buscan bajo la raíz externa; defina WARLAND_EXTERNAL_ROOT (o --external-root) con la carpeta que contiene experiencias/, venue/ y servidor_pruebas_bedrock/\n');
     return 1;
   }
 }

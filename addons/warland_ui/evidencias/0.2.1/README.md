@@ -140,7 +140,7 @@ cambia entre ambas.
 `tests/bench.test.js` y la batería ampliada de `tests/generate.test.js` con títulos de la demo; se mantiene la
 propiedad "exactamente una ruta" con los tres modelos de cliente), `npm run typecheck`, `npm run build`,
 `npm run drift`, `npm run test:package` y `npm run package` con
-`WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3`.
+`WARLAND_EXTERNAL_ROOT=<raíz externa>`.
 
 ## Entrega
 

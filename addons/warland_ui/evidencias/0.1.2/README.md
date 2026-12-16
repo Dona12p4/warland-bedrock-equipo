@@ -18,7 +18,7 @@ contengan el patrón `\d+\.\d+\.\d+`.
 Versión 0.1.2 en `package.json`, `package-lock.json`, manifiestos BP/RP (cabecera, módulos y dependencia BP→RP),
 `sdk/VERSION`, `Diagnostic.ts` y tests. La prueba de `tools/test_package.py` se renombra a un nombre neutral respecto a la versión.
 
-## Verificación (2026-12-15, `WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3`)
+## Verificación (2026-12-15, `WARLAND_EXTERNAL_ROOT=<raíz externa>`)
 
 `npm run build`, `npm test` (368 pasan, 0 fallan), `npm run typecheck`, `npm run test:package` (7 OK) y `npm run package`: correctos.
 

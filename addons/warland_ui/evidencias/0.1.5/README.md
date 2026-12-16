@@ -16,7 +16,7 @@ Análisis completo en `docs/OPTIMIZACION_UI.md`. Lo único que cambia en el RP e
 - La semántica del enrutado no cambia: las mismas condiciones, y el respaldo sigue siendo el complemento exacto
   (la batería de títulos y la equivalencia con el puente 1.0.3 pasan sin cambios).
 
-## Antes / después (RP real, `WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3`)
+## Antes / después (RP real, `WARLAND_EXTERNAL_ROOT=<raíz externa>`)
 
 | Medida | 0.1.4 | 0.1.5 |
 |---|---|---|

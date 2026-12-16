@@ -1,0 +1,55 @@
+{
+  "namespace": "common",
+  "_nota": "Sustitutos mínimos escritos a mano de nombres que los RP de prueba toman del cliente; no es material de Mojang.",
+  "close_button": {
+    "type": "button"
+  },
+  "container_gamepad_helpers": {
+    "type": "panel"
+  },
+  "container_item": {
+    "type": "panel"
+  },
+  "inventory_selected_icon_button": {
+    "type": "button"
+  },
+  "item_lock_notification_factory": {
+    "type": "panel"
+  },
+  "root_panel": {
+    "type": "panel"
+  },
+  "scrollbar_box_image": {
+    "type": "image"
+  },
+  "scrolling_panel": {
+    "type": "panel"
+  },
+  "selected_item_details_factory": {
+    "type": "panel"
+  },
+  "text_edit_box": {
+    "type": "editbox"
+  },
+  "close_button_panel": {
+    "type": "panel"
+  },
+  "common_panel": {
+    "type": "panel"
+  },
+  "flying_item_renderer": {
+    "type": "panel"
+  },
+  "gamepad_cursor_button": {
+    "type": "button"
+  },
+  "hotbar_grid_template": {
+    "type": "grid"
+  },
+  "inventory_panel_bottom_half_with_label": {
+    "type": "panel"
+  },
+  "inventory_take_progress_icon_button": {
+    "type": "button"
+  }
+}

@@ -82,6 +82,18 @@
               "warland_ui_diagnostic_inicio_tab_resumen": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 0,
                 "controls": [
                   {
@@ -196,8 +208,8 @@
                   },
                   {
                     "warland_ui_diagnostic_inicio_tab_resumen_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -219,7 +231,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -241,6 +253,18 @@
               "warland_ui_diagnostic_inicio_tab_consumidores": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 1,
                 "controls": [
                   {
@@ -355,8 +379,8 @@
                   },
                   {
                     "warland_ui_diagnostic_inicio_tab_consumidores_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -378,7 +402,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -400,6 +424,18 @@
               "warland_ui_diagnostic_inicio_tab_sesion": {
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
+                "bindings": [
+                  {
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#form_button_text = ''))",
+                    "target_property_name": "#visible"
+                  }
+                ],
                 "collection_index": 2,
                 "controls": [
                   {
@@ -514,8 +550,8 @@
                   },
                   {
                     "warland_ui_diagnostic_inicio_tab_sesion_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -537,7 +573,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#form_button_text",
                       "type": "label"
@@ -658,8 +694,8 @@
                   },
                   {
                     "warland_ui_diagnostic_inicio_action_primary_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -686,7 +722,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"
@@ -807,8 +843,8 @@
                   },
                   {
                     "warland_ui_diagnostic_inicio_action_secondary_label": {
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
                       "bindings": [
                         {
                           "binding_collection_name": "form_buttons",
@@ -835,7 +871,7 @@
                       ],
                       "size": [
                         "100% - 4px",
-                        "100%"
+                        "default"
                       ],
                       "text": "#text",
                       "type": "label"

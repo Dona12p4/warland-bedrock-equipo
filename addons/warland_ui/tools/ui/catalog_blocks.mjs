@@ -81,7 +81,7 @@ function button(ctx, name, s, {index, role, size, offset} = {}) {
   const label = s.label && role !== undefined ? {...s.label, strip: [...(s.label.strip ?? []), roleToken(role)]} : s.label ?? null;
   const {control} = stateButton(ctx, {
     name, index, textures: s.textures, label, icon: s.icon ?? null,
-    size: size ?? s.hit.size, offset: offset ?? s.hit.offset,
+    size: size ?? s.hit.size, offset: offset ?? s.hit.offset, guard: index !== undefined && role === undefined,
   });
   if (index === undefined) delete control.collection_index;
   if (role !== undefined) bindVisible(control, '#form_button_text', roleExpr('#form_button_text', role));
@@ -157,7 +157,7 @@ function detailCard(b, ctx) {
     const animName = `${name}_flipbook`;
     const ref = `@${ctx.ns}.${animName}`;
     ctx.define(animName, {
-      anim_type: 'flip_book', initial_uv: [0, 0], frame_count: f.frames, frame_step: f.frameStep, fps: f.fps, ...(f.loop ? {next: ref} : {}),
+      anim_type: 'flip_book', initial_uv: [0, 0], frame_count: f.frames, frame_step: f.frameStep, fps: f.fps, ...(f.loop ? {next: ref} : {looping: false}),
     });
     controls.push(entry(`${name}_motion`, {
       type: 'image', ...TOP_LEFT, offset: f.offset, size: f.size, uv_size: f.uvSize, texture: '#texture', keep_ratio: f.keepRatio === true,

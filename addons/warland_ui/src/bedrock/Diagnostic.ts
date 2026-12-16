@@ -17,7 +17,7 @@ import type { Wired } from '../core/wire.js';
 
 const COMMAND_ID = 'warland_ui:diag';
 const PROTOCOL_VERSION = 1;
-const VERSION = '0.2.1';
+const VERSION = '0.2.2';
 export const DIAG_PROBE_TITLE = '[WLUI1|warland_ui|diagnostic]WLUI-SONDA Warland UI';
 
 export function registerDiagnostic(wired: Wired): void {

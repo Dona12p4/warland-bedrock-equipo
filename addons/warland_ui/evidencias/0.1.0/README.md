@@ -13,7 +13,7 @@ El renderizado solo se acredita con cliente real: todo lo marcado abajo como "en
 
 ```
 cd warland_ui
-export WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3   # (= DEFAULT_EXTERNAL_ROOT de tools/router/cli.mjs: /home/... es el mismo directorio) raíz con experiencias/, venue/ y servidor_pruebas_bedrock/ (solo lectura)
+export WARLAND_EXTERNAL_ROOT=<raíz externa>   # raíz con experiencias/, venue/ y servidor_pruebas_bedrock/ (solo lectura)
 npm run typecheck
 npm run build        # tsc + generador JSON UI + enrutador (--check) + verify (escribe release_manifest.json)
 npm test             # 366 pruebas Node

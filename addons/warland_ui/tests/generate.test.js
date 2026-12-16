@@ -9,9 +9,9 @@ const load = (p) => import(pathToFileURL(path.resolve(p)).href);
 const {buildServerForm, serializeServerForm, stripMarkInContentBindings, ROUTER_CONTROL, PROBE_CONTROL, PROBE_TOKEN, PROBE_MARK, PROBE_TESTS} = await load('tools/router/generate.mjs');
 const {parseCondition, evalCond} = await load('tools/router/condition.mjs');
 const {loadRegistry} = await load('tools/router/registry.mjs');
-const {FIXTURE_RPS} = await load('tests/helpers/fixture_rps.mjs');
+const {INLINE_RPS: FIXTURE_RPS, withExpInline} = await load('tests/helpers/fixture_rps.mjs'); // 0.2.2: el mecanismo inline se prueba con exp inline
 
-const shippedRegistry = () => loadRegistry(path.resolve('registro/consumidores.json'));
+const shippedRegistry = () => withExpInline(loadRegistry(path.resolve('registro/consumidores.json')));
 // El registro real (0.1.4) NO enruta el diagnostico; estas pruebas ejercitan el generador con la interfaz
 // de diagnostico reactivada (la especificacion y el generador siguen en el repositorio).
 const realRegistry = () => {
@@ -213,18 +213,18 @@ for (const [title, expected] of BATTERY) {
   });
 }
 
-test('la batería también se cumple con una ruta heredada de un consumidor namespace', () => {
+test('la batería también se cumple con una ruta heredada de un consumidor namespace (un solo hijo, 0.2.2)', () => {
   const reg = realRegistry();
   reg.consumers.find((c) => c.addonId === 'warland_ui').interfaces.find((i) => i.interfaceId === 'diagnostic').legacyTitlePrefixes = ['Diagnóstico · '];
   const doc = build(reg);
   const names = doc[ROUTER_CONTROL].controls.map(childName);
-  assert.deepEqual(names, [ROUTE.exp, ROUTE.venue, 'warland_ui_demo', 'warland_ui_diagnostic', 'warland_ui_diagnostic_heredado', 'cajero', PROBE_CONTROL]);
+  assert.deepEqual(names, [ROUTE.exp, ROUTE.venue, 'warland_ui_demo', 'warland_ui_diagnostic', 'cajero', PROBE_CONTROL]);
   const cases = [
-    ['Diagnóstico · x', 'warland_ui_diagnostic_heredado'],
+    ['Diagnóstico · x', 'warland_ui_diagnostic'],
     ['[WLUI1|warland_ui|diagnostic]', 'warland_ui_diagnostic'],
     ['Diagnóstico · [WLUI1|warland_ui|diagnostic]', 'warland_ui_diagnostic'],
     ['Cuaderno de pesca · Diagnóstico · ', ROUTE.exp],
-    ['Diagnóstico · [WLUI1|otro|x]', 'warland_ui_diagnostic_heredado'],
+    ['Diagnóstico · [WLUI1|otro|x]', 'warland_ui_diagnostic'],
     ['[WLUI1|exp|journal]Diagnóstico · ', ROUTE.exp],
     ['nada', 'cajero'],
   ];

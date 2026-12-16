@@ -4,7 +4,7 @@ Lee esto antes de tocar menús, formularios o `ui/server_form.json` en cualquier
 
 ## Qué es
 
-Warland UI (`addons/warland_ui`, 0.2.1) es la API común de formularios de Warland. Es el **único dueño** de `ui/server_form.json` del resource pack. Antes, cada addon redefinía ese archivo y solo ganaba un pack: aparecían menús grises, vacíos o de otro addon. Ahora hay cuatro piezas:
+Warland UI (`addons/warland_ui`, 0.2.2) es la API común de formularios de Warland. Es el **único dueño** de `ui/server_form.json` del resource pack. Antes, cada addon redefinía ese archivo y solo ganaba un pack: aparecían menús grises, vacíos o de otro addon. Ahora hay cuatro piezas:
 
 - **Enrutador**: genera un único `server_form.json` desde `registro/consumidores.json`. Cada `long_form` se dibuja con el diseño del addon que lo abrió, por la marca del título.
 - **Coordinador** (en el BP): una sesión por jugador; decide quién puede mostrar un menú y quién lo pierde.
@@ -69,7 +69,7 @@ void ui.open(player, 'menu', 'aviso', undefined, { initiator: 'system' });     /
 ### Diseño `namespace` o `inline`
 
 - **`namespace`** (usa este en addons nuevos): tu diseño vive en tu RP y el enrutador solo lo referencia. Opcionalmente `"uiSpec": "registro/ui/<archivo>.ui.json"` (ruta relativa a `warland_ui/`) para generarlo con `npm run ui`; solo para el RP de `warland_ui` (el generador nunca escribe en el RP de otro addon).
-- **`inline`**: el generador **copia** al enrutador los controles cuyo nombre empieza por `prefix` (y el panel `panel`). Solo para diseños que ya vivían en un `server_form.json` (cuaderno, agenda de Venue). Cada cambio exige regenerar y publicar Warland UI, y entra en deriva.
+- **`inline` (OBSOLETO desde 0.2.2; el generador avisa por cada entrada)**: el generador **copia** al enrutador los controles cuyo nombre empieza por `prefix` (y el panel `panel`). Solo para diseños que ya vivían en un `server_form.json` (hoy la agenda de Venue). Cada cambio exige regenerar y publicar Warland UI, y entra en deriva. **Las interfaces nuevas siempre usan `namespace`.** Para migrar un inline de cualquier addon: `npm run extraer -- --addon <id> --interfaz <id> --out <dir>` produce `ui/<namespace>.json` (referencias reescritas, resta de marca y `once` integrados); el dueño lo copia a su RP, lo registra en `_ui_defs.json` y borra su `server_form.json`; Warland UI cambia el registro a `namespace` (la generación falla si el RP no trae el archivo). Orden de instalación: el addon primero o a la vez, después Warland UI; nunca Warland UI sola. Tras migrar, cambiar el diseño NO exige regenerar Warland UI; solo registrar una interfaz NUEVA. Cuaderno de Experiencias: migrado en 0.2.2 (`propuestas/exp_journal/`); agenda de Venue: propuesta lista en `propuestas/venue_agenda/`, pendiente de orden expresa.
 
 ### Prefijos heredados
 
@@ -86,9 +86,12 @@ void ui.open(player, 'menu', 'aviso', undefined, { initiator: 'system' });     /
 | `node tools/router/cli.mjs --rp <addonId>=<ruta>` | Sustituye el RP de un consumidor (otras opciones: `--registry`, `--out`, `--external-root`) |
 | `npm run ui` / `npm run ui -- --check --check-textures` | Genera piezas JSON UI desde `uiSpec` del registro, o comprueba sin escribir |
 | `node tools/ui/cli.mjs --spec <archivo.ui.json> --rp <dir>` | Genera una descripción concreta en `<dir>/ui/<ns>.json` |
+| `npm run extraer -- --addon X --interfaz Y --out <dir>` | Extrae un diseño `inline` a un archivo de namespace propio (`--todas`: todos) |
 | `npm run drift` | Compara la fuente de cada consumidor `inline` con el pack instalado en el servidor de pruebas |
 
 Los bloques del generador (`BASIC_BLOCK_TYPES` en `tools/ui/schema.mjs`): `page`, `group`, `header`, `buttonList`, `cardGrid`, `tabs`, `imageSlot`, `textBody`, `backBar`. Ejemplo completo: `registro/ui/warland_ui_diagnostic.ui.json`; animaciones copiables: `registro/ui/ejemplos/animaciones.ejemplo.json`. Los datos viajan en el título y en las etiquetas de botón como tokens (`sdk/tokens.ts`: `titleWithTokens`, `flag`, `roleLabel`, `progressLabel`, `achievementLabel`, `stripCodes`).
+
+Guarda de existencia: los botones de índice fijo (filas, tarjetas, pestañas, backBar) llevan un único `#visible` con `(not (#form_button_text = ''))` (por `#texture` si solo tienen icono), unido con `and` a la condición de página o título; así una fila cuyo índice supera los botones enviados no dibuja su piel. Un botón de pura piel (`label` e `icon` nulos, p. ej. un cierre) no se guarda, porque un script puede enviarlo con texto vacío. Los botones con rol del catálogo se ocultan por su marcador `[wl:<rol>]`.
 
 Con npm, los flags del CLI necesitan `--` (`npm run router -- --check`); sin él, npm se queda con el flag.
 
@@ -112,7 +115,7 @@ La checklist completa (unos 10 minutos) está en `evidencias/0.2.1/README.md`.
 6. **Ningún mensaje concede nada.** `onSelect` revalida jugador, estado y permisos antes de dar objetos o dinero.
 7. **JSON UI arriesgado, no en el enrutador:** un `scroll_view` hecho a mano colgó el cliente en la 0.1.2 (usa los de `common`); las rejillas (`grid`) sin colección están retenidas; no uses PNG grandes (nada de más de 1024 px). Usa `binding_condition: "once"` en bindings que solo lean `#title_text`, y no en los que dependan de otra cosa (`#form_button_text`, colecciones).
 8. **Paquetes inmutables:** un `warland_ui_<versión>.mcaddon` ya generado no se sobrescribe (`tools/package.py` lo rechaza). Cualquier cambio sube la versión (`package.json`, manifiestos, `sdk/VERSION`, `release_manifest.json` con `npm run build`). No instales en el servidor de pruebas ni en el oficial sin orden expresa.
-9. **Deriva:** la fuente `inline` de un consumidor debe coincidir con su pack instalado. Si cambias el diseño de Experiencias o Venue, regenera Warland UI y pasa `npm run drift`; `package` se niega a empaquetar si difieren.
+9. **Deriva (solo `inline`, hoy Venue):** la fuente `inline` de un consumidor debe coincidir con su pack instalado. Si cambias el diseño de Venue, regenera Warland UI y pasa `npm run drift`; `package` se niega a empaquetar si difieren.
 10. **Coordina antes de cambiar el enrutador o el registro.** Un fallo ahí afecta a todos los menús, incluidos Cajero y los vanilla. No migres Cajero (es del equipo del propietario) ni Venue sin orden expresa.
 
 ## Mapa de archivos
@@ -135,11 +138,11 @@ La checklist completa (unos 10 minutos) está en `evidencias/0.2.1/README.md`.
 
 ## Cómo verificar
 
-Desde `addons/warland_ui/`. `registro/consumidores.json` apunta a RP hermanos con rutas `../...` que se resuelven contra la raíz del árbol original `warland_3`: define `WARLAND_EXTERNAL_ROOT` con esa raíz (sin ella usa un valor por defecto de la máquina del autor). Sin esos RP, `build`, `drift` y `package` fallan; `npm test` y `npm run router:check` usan copias congeladas (`tests/fixtures`).
+Desde `addons/warland_ui/`. `registro/consumidores.json` apunta a RP hermanos con rutas `../...` que se resuelven contra la raíz externa: define `WARLAND_EXTERNAL_ROOT` con la carpeta que contiene `experiencias/`, `venue/` y `servidor_pruebas_bedrock/` (sin ella se usa el directorio que contiene `warland_ui/`, fuente única en `tools/simulador/rutas.mjs`). Sin esos RP, `build`, `drift` y `package` fallan; `npm test` y `npm run router:check` usan copias congeladas (`tests/fixtures`).
 
 ```
 npm run typecheck
-npm test                  # compila tests y ejecuta node --test (431 pasan en 0.2.1)
+npm test                  # compila tests y ejecuta node --test
 npm run build             # tsc + ui --check + router --check + verify --write
 npm run drift
 npm run test:package
@@ -148,10 +151,12 @@ WARLAND_EXTERNAL_ROOT=<raíz de warland_3> npm run package
 
 `npm run package` encadena todo lo anterior y escribe `paquetes/warland_ui_<versión>.mcaddon` con su `.sha256`. Los cambios de menú se aprueban solo con prueba en el cliente real: la validación automática no acredita el renderizado. Sigue la checklist de `evidencias/0.2.1/README.md`.
 
+Para comprobar un menú sin el juego (traza, dibujo y capturas), ver la sección "Para agentes" de `tools/simulador/README.md`.
+
 ## Quién mantiene y dónde preguntar
 
-- Warland UI lo mantiene el asistente de Dark (Claude) en `addons-Dark`.
+- Warland UI lo mantiene el asistente del propietario (Claude) en `addons-<propietario>`.
 - El cuaderno de Experiencias, su RP y su puente los mantiene Codex; coordina con él antes de cambiar su `server_form.json` o los títulos que lleva.
-- Venue también lo mantiene el asistente de Dark; su paso a la SDK (agenda, bestiario, maestría) está previsto pero solo se hace con orden expresa de Dark.
+- Venue también lo mantiene el asistente del propietario; su paso a la SDK (agenda, bestiario, maestría) está previsto pero solo se hace con orden expresa del propietario.
 - Cajero es del equipo del propietario: no lo migres ni modifiques su pack desde aquí.
 - Cambios en el enrutador, el registro o la SDK: avisa y espera confirmación; después, evidencias nuevas en `evidencias/<versión>/`.

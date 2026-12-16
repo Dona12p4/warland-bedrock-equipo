@@ -1,0 +1,533 @@
+{
+ "namespace": "m",
+ "etiqueta_cuerpo": {
+  "type": "label",
+  "text": "#form_text",
+  "size": [
+   100,
+   10
+  ],
+  "bindings": [
+   {
+    "binding_name": "#form_text"
+   }
+  ]
+ },
+ "solo_con_x": {
+  "type": "panel",
+  "size": [
+   10,
+   10
+  ],
+  "bindings": [
+   {
+    "binding_name": "#title_text"
+   },
+   {
+    "binding_type": "view",
+    "source_property_name": "(not ((#title_text - 'X') = #title_text))",
+    "target_property_name": "#visible"
+   }
+  ],
+  "controls": [
+   {
+    "dentro": {
+     "type": "label",
+     "text": "visible con X",
+     "size": [
+      60,
+      10
+     ]
+    }
+   }
+  ]
+ },
+ "entrada_boton": {
+  "type": "panel",
+  "size": [
+   100,
+   12
+  ],
+  "controls": [
+   {
+    "b": {
+     "type": "button",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "default_control": "d",
+     "hover_control": "h",
+     "pressed_control": "p",
+     "button_mappings": [
+      {
+       "from_button_id": "button.menu_select",
+       "to_button_id": "button.form_button_click",
+       "mapping_type": "pressed",
+       "sound_name": "random.click"
+      }
+     ],
+     "bindings": [
+      {
+       "binding_type": "collection_details",
+       "binding_collection_name": "form_buttons"
+      }
+     ],
+     "controls": [
+      {
+       "d": {
+        "type": "image",
+        "texture": "textures/tiene",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      },
+      {
+       "h": {
+        "type": "image",
+        "texture": "textures/hover",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      },
+      {
+       "p": {
+        "type": "image",
+        "texture": "textures/pressed",
+        "size": [
+         "100%",
+         "100%"
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "t": {
+     "type": "label",
+     "text": "#form_button_text",
+     "size": [
+      80,
+      10
+     ],
+     "bindings": [
+      {
+       "binding_name": "#form_button_text",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   },
+   {
+    "icono": {
+     "type": "image",
+     "size": [
+      8,
+      8
+     ],
+     "texture": "#texture",
+     "bindings": [
+      {
+       "binding_name": "#form_button_texture",
+       "binding_name_override": "#texture",
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "lista": {
+  "type": "stack_panel",
+  "orientation": "vertical",
+  "size": [
+   100,
+   100
+  ],
+  "collection_name": "form_buttons",
+  "factory": {
+   "name": "buttons",
+   "control_ids": {
+    "button": "@m.entrada_boton"
+   }
+  },
+  "bindings": [
+   {
+    "binding_name": "#form_button_contents",
+    "binding_name_override": "#collection_length"
+   }
+  ]
+ },
+ "con_hermanos": {
+  "type": "panel",
+  "controls": [
+   {
+    "grupo_a": {
+     "type": "panel",
+     "size": [
+      50,
+      20
+     ],
+     "controls": [
+      {
+       "boton@m.entrada_boton": {
+        "collection_index": 0
+       }
+      }
+     ]
+    }
+   },
+   {
+    "grupo_b": {
+     "type": "panel",
+     "size": [
+      50,
+      20
+     ],
+     "controls": [
+      {
+       "boton@m.entrada_boton": {
+        "collection_index": 1
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "collection_name": "form_buttons"
+ },
+ "inestable": {
+  "type": "panel",
+  "size": [
+   100,
+   100
+  ],
+  "controls": [
+   {
+    "rejilla": {
+     "type": "grid",
+     "size": [
+      10,
+      10
+     ]
+    }
+   },
+   {
+    "hermano": {
+     "type": "label",
+     "text": "hermano",
+     "size": [
+      40,
+      10
+     ]
+    }
+   },
+   {
+    "mala_expr": {
+     "type": "label",
+     "text": "x",
+     "size": [
+      40,
+      10
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "(#a ? 1)",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   },
+   {
+    "rara": {
+     "type": "panel",
+     "size": [
+      5,
+      5
+     ],
+     "foo": 1
+    }
+   },
+   {
+    "fuera": {
+     "type": "label",
+     "text": "no debe verse",
+     "ignored": true
+    }
+   },
+   {
+    "sin_ref@m.no_existe": {}
+   },
+   {
+    "tex": {
+     "type": "image",
+     "size": [
+      10,
+      10
+     ],
+     "texture": "textures/no_existe"
+    }
+   },
+   {
+    "vacia": {
+     "type": "image",
+     "size": [
+      10,
+      10
+     ],
+     "texture": ""
+    }
+   },
+   {
+    "cargando": {
+     "type": "image",
+     "size": [
+      10,
+      10
+     ],
+     "texture": "loading"
+    }
+   },
+   {
+    "oculto_estatico": {
+     "type": "panel",
+     "visible": false,
+     "controls": [
+      {
+       "rara2": {
+        "type": "grid",
+        "foo": 1,
+        "controls": [
+         {
+          "i": {
+           "type": "image",
+           "texture": "textures/otra_no_existe"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "nine": {
+  "type": "image",
+  "texture": "textures/con_nine",
+  "size": [
+   20,
+   20
+  ]
+ },
+ "nine_propio": {
+  "type": "image",
+  "texture": "textures/con_nine",
+  "size": [
+   20,
+   20
+  ],
+  "nineslice_size": 9
+ },
+ "override": {
+  "type": "panel",
+  "size": [
+   100,
+   50
+  ],
+  "collection_name": "form_buttons",
+  "controls": [
+   {
+    "hallazgo@m.entrada_boton": {
+     "collection_index": 0,
+     "visible": false,
+     "bindings": [
+      {
+       "binding_type": "collection",
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(#form_button_text = 'ok')",
+       "target_property_name": "#visible"
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "override_oculto": {
+  "type": "panel",
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "x": {
+     "type": "panel",
+     "visible": false,
+     "size": [
+      10,
+      10
+     ],
+     "bindings": [
+      {
+       "binding_type": "view",
+       "source_property_name": "'false'",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "img": {
+        "type": "image",
+        "texture": "textures/jamas",
+        "size": [
+         5,
+         5
+        ]
+       },
+       "g": {
+        "type": "grid"
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "factoria_sin_long": {
+  "type": "factory",
+  "control_ids": {
+   "custom_form": "@m.nine"
+  }
+ },
+ "factoria_sin_coleccion": {
+  "type": "panel",
+  "size": [
+   10,
+   10
+  ],
+  "factory": {
+   "name": "f",
+   "control_ids": {
+    "button": "@m.nine"
+   }
+  }
+ },
+ "factoria_otra": {
+  "type": "stack_panel",
+  "size": [
+   10,
+   10
+  ],
+  "collection_name": "otra",
+  "factory": {
+   "name": "f",
+   "control_ids": {
+    "button": "@m.nine"
+   }
+  }
+ },
+ "factoria_doble": {
+  "type": "stack_panel",
+  "size": [
+   100,
+   100
+  ],
+  "collection_name": "form_buttons",
+  "factory": {
+   "name": "f",
+   "control_ids": {
+    "a": "@m.nine",
+    "b": "@m.nine_propio"
+   }
+  }
+ },
+ "dim_mala": {
+  "type": "panel",
+  "size": [
+   "10em",
+   5
+  ],
+  "controls": [
+   {
+    "hover_d": {
+     "type": "image",
+     "size": [
+      "9em",
+      5
+     ]
+    }
+   }
+  ]
+ },
+ "dim_boton": {
+  "type": "button",
+  "size": [
+   10,
+   10
+  ],
+  "default_control": "d",
+  "hover_control": "h",
+  "collection_index": 0,
+  "controls": [
+   {
+    "d": {
+     "type": "panel",
+     "size": [
+      5,
+      5
+     ]
+    }
+   },
+   {
+    "h": {
+     "type": "panel",
+     "size": [
+      "7em",
+      5
+     ]
+    }
+   }
+  ]
+ },
+ "lista_dim": {
+  "type": "stack_panel",
+  "size": [
+   100,
+   100
+  ],
+  "collection_name": "form_buttons",
+  "factory": {
+   "name": "f",
+   "control_ids": {
+    "b": "@m.dim_mala"
+   }
+  }
+ },
+ "lista_dim_boton": {
+  "type": "stack_panel",
+  "size": [
+   100,
+   100
+  ],
+  "collection_name": "form_buttons",
+  "factory": {
+   "name": "f",
+   "control_ids": {
+    "b": "@m.dim_boton"
+   }
+  }
+ }
+}

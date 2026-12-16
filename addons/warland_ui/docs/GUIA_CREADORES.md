@@ -54,7 +54,7 @@ void ui.open(player, 'menu', 'aviso', undefined, { initiator: 'system' }); // av
   de otras interfaces). Los prefijos de todas las interfaces no pueden solaparse (el registro lo comprueba).
 - JSON UI solo sabe si el título **contiene** un texto, no dónde: con dos marcas gana la primera del registro.
 
-## 4. Diseño: `namespace` (recomendado) o `inline`
+## 4. Diseño: `namespace` (siempre en interfaces nuevas) o `inline` (obsoleto)
 
 **`namespace`**: tu diseño vive en tu RP, en tu propio archivo y namespace, y el enrutador solo lo referencia.
 
@@ -68,10 +68,27 @@ void ui.open(player, 'menu', 'aviso', undefined, { initiator: 'system' }); // av
 Ejemplo mínimo real: la interfaz demo, `addon/resource_packs/ui/warland_ui_demo.json` (etiquetas e imágenes,
 tamaño fijo) y su registro en `registro/consumidores.json`.
 
-**`inline`** (solo para diseños que ya existían dentro de un `server_form.json`, como el cuaderno y la agenda):
+**`inline`** (OBSOLETO desde 0.2.2; solo diseños que ya existían dentro de un `server_form.json`, hoy la agenda de Venue):
 el generador **copia** al enrutador los controles cuyo nombre empieza por `prefix` y reescribe el filtro
 `#visible` de `panel`. Inconveniente: cada cambio de tu diseño obliga a regenerar y publicar Warland UI
-(ver Deriva). Para un addon nuevo, usa `namespace`.
+(ver Deriva). Para una interfaz nueva, usa siempre `namespace`.
+
+**Migrar un diseño `inline` existente (cualquier addon).** Desde 0.2.2 `inline` está **obsoleto**: el generador avisa
+por cada entrada inline. Pasos genéricos:
+
+1. `npm run extraer -- --addon <addonId> --interfaz <interfaceId> --out <dir>` (o `--todas`). Lee tu `server_form.json`
+   (solo lectura) y escribe `<dir>/ui/<namespace>.json` (namespace = tu `panel`, o `--namespace`): tu panel y todos los
+   controles con el prefijo, con las referencias `server_form.x` reescritas a `<namespace>.x`, la resta de la marca en
+   `#texture`/`#text`, `once` integrado y el filtro `#visible` del panel raíz retirado (lo pone el enrutador).
+   Lista las referencias que no se pueden mover y falla si hay alguna.
+2. En tu RP: copia el archivo, añádelo a `ui/_ui_defs.json`, borra tu `ui/server_form.json` y haz que tus herramientas
+   generen el archivo nuevo. Los títulos y prefijos heredados no cambian.
+3. En Warland UI: cambia la entrada del registro a `{"kind": "namespace", "control": "<namespace>.<panel>"}` (conserva
+   `legacyTitlePrefixes`) y sube versión. La generación **falla** si tu RP aún no trae el archivo.
+4. **Orden de instalación:** primero (o a la vez) tu addon con el archivo, después Warland UI. Nunca Warland UI sola.
+
+Después de migrar, **cambiar tu diseño nunca exige regenerar Warland UI**: solo registrar una interfaz NUEVA lo exige.
+Ejemplos: `propuestas/exp_journal/` (adoptada en 0.2.2) y `propuestas/venue_agenda/` (pendiente de orden de Dark).
 
 ## 5. Registro y generador
 
@@ -86,7 +103,7 @@ Añade tu entrada a `registro/consumidores.json`:
 }
 ```
 
-Después, desde `warland_ui/` (con `WARLAND_EXTERNAL_ROOT` apuntando a la raíz de `warland_3`):
+Después, desde `warland_ui/` (con `WARLAND_EXTERNAL_ROOT` apuntando a la carpeta que contiene los addons hermanos; por defecto, el directorio que contiene `warland_ui/`):
 
 | Comando | Qué hace |
 |---|---|
@@ -94,15 +111,16 @@ Después, desde `warland_ui/` (con `WARLAND_EXTERNAL_ROOT` apuntando a la raíz 
 | `npm run router -- --check` | Falla si el `server_form.json` no está al día (lo usan `build` y `package`) |
 | `npm run router -- --explain "<título>"` | Qué ruta gana para ese título, cada rama (marca/heredada) y por qué |
 | `npm run router -- --budget` | Coste estimado de cada ruta (ver sección 7) |
+| `npm run extraer -- --addon X --interfaz Y --out <dir>` | Extrae un diseño `inline` a un archivo de namespace propio (`--todas` para todos) |
 | `npm run drift` | Comprueba que la fuente de cada consumidor `inline` es igual al pack instalado |
 | `npm run build` / `npm test` / `npm run package` | Compilar, probar y empaquetar (paquete inmutable) |
 
 Propiedad que mantienen las pruebas: **para cualquier título se ve exactamente una ruta** (la respaldo de
 Cajero/vanilla es el complemento exacto de las demás).
 
-## 6. Deriva (inline)
+## 6. Deriva (inline, obsoleto)
 
-Una ruta `inline` es una copia. Si cambias tu `server_form.json` y no regeneras Warland UI, el cliente dibujará la
+Solo afecta a las entradas `inline` (hoy Venue). Una ruta `inline` es una copia. Si cambias tu `server_form.json` y no regeneras Warland UI, el cliente dibujará la
 versión vieja. `npm run drift` compara tu fuente con el pack instalado en el servidor de pruebas y `package` se
 niega a empaquetar si difieren.
 

@@ -1,0 +1,345 @@
+{
+ "namespace": "sc",
+ "_nota": "Maqueta escrita a mano (solo tipos y propiedades): imita la forma de una plantilla de scroll sin copiar material de Mojang.",
+ "txt": {
+  "type": "label",
+  "text": "hola",
+  "size": [
+   40,
+   10
+  ]
+ },
+ "boton_x": {
+  "type": "panel",
+  "size": [
+   10,
+   10
+  ]
+ },
+ "entrada": {
+  "type": "input_panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "hijo@sc.txt": {}
+   }
+  ]
+ },
+ "dos_entradas": {
+  "type": "panel",
+  "$touch|default": false,
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "raton@sc.entrada": {
+     "ignored": "$touch"
+    }
+   },
+   {
+    "tactil@sc.entrada": {
+     "ignored": "(not $touch)"
+    }
+   }
+  ]
+ },
+ "ignorado_not_false": {
+  "type": "panel",
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "a@sc.txt": {
+     "ignored": "(not false)"
+    }
+   },
+   {
+    "b@sc.txt": {
+     "ignored": "(not true)"
+    }
+   }
+  ]
+ },
+ "ignorado_roto": {
+  "type": "panel",
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "a@sc.txt": {
+     "ignored": "$sin_valor"
+    }
+   },
+   {
+    "b@sc.txt": {
+     "ignored": "(1 +"
+    }
+   }
+  ]
+ },
+ "visible_expresion": {
+  "type": "panel",
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "a@sc.txt": {
+     "visible": "(not true)"
+    }
+   },
+   {
+    "b@sc.txt": {
+     "visible": "(not false)"
+    }
+   }
+  ]
+ },
+ "tipo_desconocido": {
+  "type": "carousel_label",
+  "size": [
+   50,
+   20
+  ],
+  "controls": [
+   {
+    "hijo@sc.txt": {}
+   }
+  ]
+ },
+ "barra": {
+  "type": "panel",
+  "size": [
+   "100%c",
+   "100%"
+  ],
+  "controls": [
+   {
+    "pila": {
+     "type": "stack_panel",
+     "orientation": "horizontal",
+     "size": [
+      "default",
+      "100%"
+     ],
+     "controls": [
+      {
+       "relleno": {
+        "type": "panel",
+        "size": [
+         5,
+         "100%"
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "visor_con_barra": {
+  "type": "stack_panel",
+  "orientation": "horizontal",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "visor": {
+     "type": "panel",
+     "size": [
+      "fill",
+      "100%"
+     ],
+     "controls": [
+      {
+       "cuerpo@sc.txt": {
+        "size": [
+         "100%",
+         10
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "barra@sc.barra": {}
+   }
+  ]
+ },
+ "anim_espera": {
+  "anim_type": "wait",
+  "duration": 1,
+  "next": "@sc.anim_pos"
+ },
+ "anim_pos": {
+  "anim_type": "offset",
+  "from": [
+   30,
+   6
+  ],
+  "to": [
+   20,
+   6
+  ],
+  "duration": 1
+ },
+ "anim_tam": {
+  "anim_type": "size",
+  "from": [
+   12,
+   8
+  ],
+  "to": [
+   20,
+   8
+  ],
+  "duration": 1
+ },
+ "hoja": {
+  "type": "panel",
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "mov": {
+     "type": "image",
+     "texture": "textures/tiene",
+     "keep_ratio": false,
+     "size": [
+      10,
+      10
+     ],
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": "@sc.anim_espera"
+    }
+   },
+   {
+    "cre": {
+     "type": "image",
+     "texture": "textures/tiene",
+     "keep_ratio": false,
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "size": "@sc.anim_tam"
+    }
+   },
+   {
+    "rota": {
+     "type": "image",
+     "texture": "textures/tiene",
+     "keep_ratio": false,
+     "size": [
+      10,
+      10
+     ],
+     "offset": "@sc.no_existe"
+    }
+   }
+  ]
+ },
+ "scroll_maqueta": {
+  "type": "panel",
+  "$touch|default": false,
+  "size": [
+   100,
+   50
+  ],
+  "controls": [
+   {
+    "scroll_touch": {
+     "type": "input_panel",
+     "ignored": "(not $touch)",
+     "controls": [
+      {
+       "vista@sc.scroll_vista": {}
+      }
+     ]
+    }
+   },
+   {
+    "scroll_mouse": {
+     "type": "input_panel",
+     "ignored": "$touch",
+     "controls": [
+      {
+       "vista@sc.scroll_vista": {}
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "scroll_vista": {
+  "type": "scroll_view",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "scroll_content": "contenido",
+  "scroll_view_port": "visor",
+  "scroll_box_and_track_panel": "barra",
+  "controls": [
+   {
+    "pila": {
+     "type": "stack_panel",
+     "orientation": "horizontal",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "size": [
+         "fill",
+         "100%"
+        ],
+        "controls": [
+         {
+          "contenido": {
+           "type": "panel",
+           "size": [
+            "100%c",
+            "100%c"
+           ],
+           "controls": [
+            {
+             "texto@sc.txt": {
+              "size": [
+               "100%",
+               10
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "barra@sc.barra": {}
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

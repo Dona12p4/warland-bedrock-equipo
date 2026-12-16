@@ -12,7 +12,7 @@ cambió solo: RP `ui/server_form.json` (ruta inline del cuaderno regenerada para
 ## Equivalencia repo vs instalado
 
 Comparación archivo a archivo de `addon/{behavior_packs,resource_packs}` contra `servidor_pruebas_bedrock/{behavior_packs,resource_packs}/warland_ui`
-(`diff -rq`, `WARLAND_EXTERNAL_ROOT=/var/home/TheDarkness6859/Documentos/warland_3`): mismos 11 archivos del BP y 4 del RP, **idénticos byte a byte**
+(`diff -rq`, `WARLAND_EXTERNAL_ROOT=<raíz externa>`): mismos 11 archivos del BP y 4 del RP, **idénticos byte a byte**
 (incluido `server_form.json`, SHA-256 `e5d8f053d70298bbc5cf56f98fe66e1f15346ea19dde6c83e9b00337d2a83b78`). Sin diferencias de formato.
 
 ## Cambios en el repositorio

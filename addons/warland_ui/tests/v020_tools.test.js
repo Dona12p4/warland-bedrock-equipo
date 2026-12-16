@@ -165,6 +165,6 @@ test('CLI --budget: imprime la tabla y el recuento de once, sin escribir', () =>
   const r = run(['--registry', REGISTRY, ...rpArgs, '--out', out, '--budget']);
   assert.equal(r.code, 0, r.err);
   assert.match(r.out, /warland_ui_demo/);
-  assert.match(r.out, /binding_condition "once" añadido en copias inline: exp\/journal \d+, venue\/agenda \d+/);
+  assert.match(r.out, /binding_condition "once" añadido en copias inline: venue\/agenda \d+/);
   assert.equal(fs.existsSync(out), false);
 });

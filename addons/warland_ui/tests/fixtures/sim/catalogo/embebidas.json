@@ -1,0 +1,29 @@
+{
+  "namespace": "emb",
+  "base_a": {"type": "label", "text": "A"},
+  "base_b": {"type": "label", "text": "B"},
+  "anidado": {
+    "type": "panel",
+    "controls": [{"o@emb.base_a": {"controls": [{"i@emb.base_a": {}}]}}]
+  },
+  "contiene_se": {"type": "panel", "controls": [{"dentro@emb.contiene_se": {}}]},
+  "contiene_via_otro": {"type": "panel", "controls": [{"x@emb.otro": {}}]},
+  "otro": {"type": "panel", "controls": [{"y@emb.contiene_via_otro": {}}]},
+  "expr": {
+    "type": "panel",
+    "$flag": false,
+    "$nombre": "ficha",
+    "ignored": "(not $flag)",
+    "texture": "textures/ui/$nombre-x",
+    "source": "textures/ui/$nombre/arte",
+    "bindings": [{"binding_name": "#t_$nombre"}]
+  },
+  "expr_falta": {"type": "panel", "ignored": "(not $nadie)", "precio": "$100"},
+  "parametrizado": {
+    "type": "panel",
+    "$tipo": "base_b",
+    "controls": [{"hijo@emb.$tipo": {}}, {"hijo_$tipo": {"type": "panel"}}]
+  },
+  "parametrizado_falta": {"type": "panel", "controls": [{"hijo@emb.$ninguno": {}}]},
+  "def_param@emb.$tipo_def": {"$tipo_def": "base_a"}
+}

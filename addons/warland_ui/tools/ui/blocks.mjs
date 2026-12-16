@@ -97,18 +97,49 @@ function buttonLabel(label) {
   const bindings = [collectionBinding('#form_button_text')];
   if (strip.length > 0) bindings.push({binding_type: 'view', source_property_name: subtract('#form_button_text', strip), target_property_name: '#text'});
   return {
-    type: 'label', ...TOP_LEFT, offset: [label.inset, 0], size: [`100% - ${label.inset}px`, '100%'], layer: 1,
+    // Centrada en vertical: un label dibuja el texto desde la parte alta de su caja, así que la caja mide `default`.
+    type: 'label', anchor_from: 'left_middle', anchor_to: 'left_middle', offset: [label.inset, 0], size: [`100% - ${label.inset}px`, 'default'], layer: 1,
     text: strip.length > 0 ? '#text' : '#form_button_text',
     color: label.color, font_scale_factor: label.scale, localize: false,
     bindings,
   };
 }
 
+const HAY_TEXTO = "(not (#form_button_text = ''))";
+const HAY_ICONO = "(not ((#texture = '') or (#texture = 'loading')))";
+
+/**
+ * Guarda de existencia de un botón de índice fijo: sin ella, una fila cuyo índice supera los botones enviados
+ * dibuja igualmente sus imágenes de estado (los hijos estáticos no dependen de la colección). Se une, en el
+ * ÚNICO #visible del control, a las condiciones de título. Un botón solo con icono (sin etiqueta) se
+ * considera presente por su textura; los demás, por su texto. Un botón de pura piel (label e icon nulos) NO
+ * se guarda: un script puede enviarlo legítimamente con texto vacío y desaparecería sin aviso (son botones
+ * posicionales únicos, con poco riesgo de fantasma). Los botones con rol del catálogo se ocultan por su
+ * marcador de rol (un texto vacío no lo contiene) y no necesitan esta guarda.
+ */
+function addExistenceGuard(control, conds, soloIcono) {
+  const bindings = Array.isArray(control.bindings) ? control.bindings : [];
+  if (bindings.some((b) => b.target_property_name === '#visible')) throw new Error('el control ya tiene un binding #visible');
+  if (conds.length > 0 && !bindings.some((b) => b.binding_name === '#title_text' && Object.keys(b).length === 1)) bindings.push({binding_name: '#title_text'});
+  if (soloIcono) {
+    bindings.push(collectionBinding('#form_button_texture', '#texture'), collectionBinding('#form_button_texture_file_system', '#texture_file_system'));
+  } else {
+    bindings.push(collectionBinding('#form_button_text'));
+  }
+  const guard = soloIcono ? HAY_ICONO : HAY_TEXTO;
+  const title = conds.length === 0 ? undefined : renderCond(conds.length === 1 ? conds[0] : {op: 'and', args: conds});
+  bindings.push({binding_type: 'view', source_property_name: title ? `(${title} and ${guard})` : guard, target_property_name: '#visible'});
+  control.bindings = bindings;
+  return control;
+}
+
 /**
  * Botón de formulario por índice fijo: panel con `collection_index`, botón de tres estados con las
  * texturas del creador, etiqueta e icono opcionales (null = no hay).
  */
-export function stateButton(ctx, {name, index, textures, label, icon, size, offset, conds = []}) {
+export function stateButton(ctx, {name, index, textures, label, icon, size, offset, conds = [], guard = index !== undefined}) {
+  // Un botón de pura piel (sin etiqueta ni icono, p. ej. un cierre) no lleva guarda: el script puede enviarlo con texto vacío.
+  guard = guard && Boolean(label || icon);
   const states = ['default', 'hover', 'pressed'];
   const control = {
     type: 'panel', ...TOP_LEFT, size, offset, collection_index: index,
@@ -124,7 +155,7 @@ export function stateButton(ctx, {name, index, textures, label, icon, size, offs
       ...(icon ? [entry(`${name}_icon`, {type: 'image', ...TOP_LEFT, offset: icon.offset, size: icon.size, layer: 2, bindings: iconBindings()})] : []),
     ],
   };
-  return {name, control: addTitleVisibility(control, conds)};
+  return {name, control: guard ? addExistenceGuard(control, conds, label === null && icon !== null && icon !== undefined) : addTitleVisibility(control, conds)};
 }
 
 /** Contenedor con desplazamiento: `scroll_view` nativo con barra del creador. */
