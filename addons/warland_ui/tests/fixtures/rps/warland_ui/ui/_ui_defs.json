@@ -1,5 +1,6 @@
 {
   "ui_defs": [
-    "ui/warland_ui_diagnostic.json"
+    "ui/warland_ui_diagnostic.json",
+    "ui/warland_ui_demo.json"
   ]
 }

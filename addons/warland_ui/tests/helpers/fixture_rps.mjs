@@ -5,8 +5,8 @@
 //     ← /var/home/TheDarkness6859/Documentos/warland_3/servidor_pruebas_bedrock/resource_packs/WARLAND_Cajero_RP/ui/
 //   venue/ui/server_form.json
 //     ← /var/home/TheDarkness6859/Documentos/warland_3/venue/addon/resource_packs/ui/server_form.json
-//   experiencias/ui/server_form.json
-//     ← /var/home/TheDarkness6859/Documentos/warland_3/experiencias/addon/RP/ui/server_form.json
+//   experiencias/ui/server_form.json  (refrescada 2026-12-15 desde el pack instalado warland_experiencias 0.13.6, copia de solo lectura)
+//     ← /var/home/TheDarkness6859/Documentos/warland_3/servidor_pruebas_bedrock/resource_packs/warland_experiencias/ui/server_form.json
 //   warland_ui/ui/{warland_ui_diagnostic,_ui_defs}.json
 //     stub mínimo (panel `root`); se sustituye por la plantilla real en la Task 10.
 import path from 'node:path';

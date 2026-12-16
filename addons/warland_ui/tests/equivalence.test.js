@@ -17,7 +17,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const load = (p) => import(pathToFileURL(path.resolve(p)).href);
-const {buildServerForm, ROUTER_CONTROL} = await load('tools/router/generate.mjs');
+const {buildServerForm, ROUTER_CONTROL, PROBE_CONTROL} = await load('tools/router/generate.mjs');
 const {parseCondition, evalCond} = await load('tools/router/condition.mjs');
 const {loadRegistry} = await load('tools/router/registry.mjs');
 const {FIXTURE_RPS} = await load('tests/helpers/fixture_rps.mjs');
@@ -32,7 +32,8 @@ const baseName = (k) => k.split('@', 1)[0];
 
 // Ruta = {name, target, cond}. target: control al que apunta el hijo (o, si es envoltorio, su hijo).
 function routesOf(doc, routerName) {
-  return doc[routerName].controls.map((entry) => {
+  // 0.1.7: la sonda no es una ruta.
+  return doc[routerName].controls.filter((entry) => Object.keys(entry)[0] !== PROBE_CONTROL).map((entry) => {
     const [key, body] = Object.entries(entry)[0];
     const [name, ref] = key.split('@');
     let panelBody = body;
@@ -118,11 +119,23 @@ test('(4) controles cuaderno y venue de la fixture existen en la salida con igua
     if (Array.isArray(c.bindings)) c.bindings = c.bindings.filter((b) => b.target_property_name !== '#visible');
     return c;
   };
-  const copied = Object.keys(old).filter((k) => /^warland_(experiencias_cuaderno|venue_)/.test(k));
+  // 0.1.6: las expresiones de contenido llevan `(#title_text - '<marca>')`; se deshace para comparar con el origen.
+  const unwrap = (v) => JSON.parse(JSON.stringify(v).replace(/\(#title_text - '\[WLUI1\|[a-z0-9_]+\|[a-z0-9_]+\]'\)/g, '#title_text'));
+  // 0.2.0: los bindings view que solo leen #title_text llevan además binding_condition "once"; se quita para comparar.
+  const unOnce = (v) => JSON.parse(JSON.stringify(v), (k, x) => {
+    if (x && typeof x === 'object' && x.binding_type === 'view' && x.binding_condition === 'once') { const {binding_condition: _c, ...rest} = x; return rest; }
+    return x;
+  });
+  // Venue se compara con el puente 1.0.3. El cuaderno de Experiencias cambió después del puente (0.13.6), así que
+  // se compara con la fixture refrescada del pack instalado (tests/fixtures/rps/experiencias), no con el puente.
+  const expFixture = JSON.parse(fs.readFileSync(path.join(FIXTURE_RPS.exp, 'ui/server_form.json'), 'utf8'));
+  const sourceOf = (key) => (key.startsWith('warland_experiencias_cuaderno') ? expFixture : old);
+  const keysOf = (doc) => Object.keys(doc).filter((k) => /^warland_(experiencias_cuaderno|venue_)/.test(k));
+  const copied = [...new Set([...keysOf(old).filter((k) => k.startsWith('warland_venue_')), ...keysOf(expFixture).filter((k) => k.startsWith('warland_experiencias_cuaderno'))])];
   assert.ok(copied.length > 20, 'hay controles que comparar');
   for (const key of copied) {
     assert.ok(key in now, `falta ${key}`);
-    assert.deepEqual(strip(now[key]), strip(old[key]), key);
+    assert.deepEqual(unOnce(unwrap(strip(now[key]))), unOnce(strip(sourceOf(key)[key])), key);
   }
   // Y no se añade ningún control copiado nuevo.
   const newCopied = Object.keys(now).filter((k) => /^warland_(experiencias_cuaderno|venue_)/.test(k));

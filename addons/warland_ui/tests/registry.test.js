@@ -22,7 +22,8 @@ test('el registro real carga con 4 consumidores', () => {
   assert.deepEqual(r.consumers.map((c) => c.addonId), ['exp', 'venue', 'cajero', 'warland_ui']);
   const ui = r.consumers.find((c) => c.addonId === 'warland_ui');
   assert.equal(ui.rpPath, 'addon/resource_packs');
-  assert.equal(ui.interfaces[0].design.uiSpec, 'registro/ui/warland_ui_diagnostic.ui.json');
+  // 0.1.4: diagnostico retirado del RP distribuido; 0.2.0: interfaz demo (namespace propio, sin prefijo heredado).
+  assert.deepEqual(ui.interfaces, [{interfaceId: 'demo', design: {kind: 'namespace', control: 'warland_ui_demo.demo'}}]);
 });
 
 test('acepta el documento base', () => { assert.doesNotThrow(() => validateRegistry(base())); });

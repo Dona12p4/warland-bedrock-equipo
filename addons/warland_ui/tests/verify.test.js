@@ -23,7 +23,7 @@ test('un RP namespace gestionado con server_form.json propio se rechaza', () => 
   fs.writeFileSync(path.join(dir, 'ui/server_form.json'), '{}');
   const other = structuredClone(registry.consumers.find((c) => c.addonId === 'warland_ui'));
   other.addonId = 'otro';
-  other.interfaces[0].interfaceId = 'otra';
+  other.interfaces = [{interfaceId: 'otra', design: {kind: 'namespace', control: 'warland_ui_diagnostic.root'}}];
   const errors = verify.checkRouterOwnership({...registry, consumers: [...registry.consumers, other]}, {...FIXTURE_RPS, otro: dir});
   assert.equal(errors.length, 1);
   assert.match(errors[0], /otro/);
@@ -43,7 +43,7 @@ test('checkManifestVersions: coincide con package.json y detecta desajustes', ()
   assert.deepEqual(verify.checkManifestVersions(path.resolve('.')), []);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'wlui-v-'));
   fs.cpSync(path.resolve('addon'), path.join(dir, 'addon'), {recursive: true, filter: (s) => !s.includes('scripts')});
-  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({version: '0.2.0'}));
+  fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({version: '0.3.0'}));
   assert.ok(verify.checkManifestVersions(dir).length >= 2);
 });
 

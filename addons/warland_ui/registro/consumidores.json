@@ -38,8 +38,8 @@
       "rpPath": "addon/resource_packs",
       "interfaces": [
         {
-          "interfaceId": "diagnostic",
-          "design": {"kind": "namespace", "control": "warland_ui_diagnostic.root", "uiSpec": "registro/ui/warland_ui_diagnostic.ui.json"}
+          "interfaceId": "demo",
+          "design": {"kind": "namespace", "control": "warland_ui_demo.demo"}
         }
       ]
     }

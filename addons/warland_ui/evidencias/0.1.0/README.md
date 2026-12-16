@@ -71,18 +71,18 @@ Antes la fixture del puente era 1.0.2 (carpeta `puente_1_0_2`, renombrada); se r
 - Cajero y los formularios vanilla se **enrutan** (rutas heredadas / respaldo) pero **no se arbitran**: no tienen lease en el coordinador.
 - La SDK y el coordinador son para menús de addons que usan la SDK; los menús heredados siguen su ruta de siempre.
 
-## Lista de verificación en juego (SIN MARCAR; nada se ha probado en cliente)
+## Lista de verificación en juego (marcada parcialmente con la prueba de 0.1.4; el resto sigue sin probar)
 
 ### Carga y orden
-- [ ] Orden de packs: Warland UI en índice 0, antes de Cajero/Venue/Experiencias; entrada del puente `04af48db-…` retirada.
-- [ ] Carga en BDS sin errores de UI ni de scripts (log del servidor limpio).
-- [ ] Bedrock interpreta los literales `[WLUI1|…]` en los bindings (la ruta por marca se activa).
+- [x] Orden de packs: Warland UI en índice 0, antes de Cajero/Venue/Experiencias; entrada del puente `04af48db-…` retirada. (verificado en 0.1.4)
+- [x] Carga en BDS sin errores de UI ni de scripts (log del servidor limpio). (verificado en 0.1.4: carga y funciona; log no revisado en detalle)
+- [x] Bedrock interpreta los literales `[WLUI1|…]` en los bindings (la ruta por marca se activa). (verificado en 0.1.4)
 
 ### Compatibilidad con los menús existentes (sin pantallas grises)
-- [ ] Experiencias: el cuaderno de pesca abre y renderiza su propia UI, con Warland UI cargado.
+- [x] Experiencias: el cuaderno de pesca abre y renderiza su propia UI, con Warland UI cargado. (verificado en 0.1.4)
 - [ ] Venue: Agenda, Bestiario y Maestría abren y renderizan igual que con el puente 1.0.x.
-- [ ] Cajero: el libro principal `WARLAND |` y sus formularios personalizados (custom_form) abren y renderizan.
-- [ ] Formularios vanilla (ActionForm/ModalForm genéricos, p. ej. de otros addons) siguen renderizando.
+- [x] Cajero: el libro principal `WARLAND |` y sus formularios personalizados (custom_form) abren y renderizan. (verificado en 0.1.4)
+- [x] Formularios vanilla (ActionForm/ModalForm genéricos, p. ej. de otros addons) siguen renderizando. (verificado en 0.1.4: inventario creativo)
 
 ### Coordinador y SDK
 - [ ] Mapeo de `UserBusy`: 3 intentos separados por 5 ticks; si fallan se libera la sesión y se avisa.

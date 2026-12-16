@@ -1,32 +1,26 @@
-// Consumidor de diagnóstico de Warland UI: formulario `diagnostic` del propio addon. Es el ejemplo de uso
-// de la SDK para los creadores de addons: registra la interfaz, define la página, atiende la selección y
-// CIERRA la sesión al terminar (si no, el coordinador la mantiene hasta que caduca el lease).
+// Diagnóstico de Warland UI (0.2.0): informe en texto plano con un ActionForm vanilla y sonda del enrutador.
 //
 //   /scriptevent warland_ui:diag      ejecutado por un jugador (ScriptEventSource.Entity)
 //
-// El diagnóstico no concede nada: "Actualizar" solo reabre y vuelve a leer el estado del coordinador.
-// Qué hace cada botón lo decide `diagnosticSelection` (src/core/diagnostic.ts, mapa de índices documentado allí).
+// 0.1.3 retira del RP distribuido el JSON UI del diagnóstico (scroll_view a mano; sospechoso del cuelgue
+// del cliente en 0.1.2). El título NO lleva marca ni tokens, de modo que el enrutador lo manda al respaldo
+// (Cajero/vanilla) y no hay sesión de la SDK. Solo lee el estado del coordinador; no concede nada.
+// 0.1.7: el título lleva el literal de sonda '[WLUI1|warland_ui|diagnostic]' y el texto 'WLUI-SONDA'. Esa marca no
+// está registrada como ruta, así que el formulario sigue cayendo en el respaldo vanilla; 'WLUI-SONDA' muestra
+// encima el panel `warland_ui_sonda` del enrutador, cuyas etiquetas A..F dicen qué literales reconoce el cliente.
+// 0.2.0: misma marca y título; la sonda pasa a ser de rutas (control negativo, filtros exactos, rejilla perezosa).
 import { Player, ScriptEventSource, system } from '@minecraft/server';
 import { ActionFormData } from '@minecraft/server-ui';
-import { warlandUI } from '../../sdk/bedrock.js';
-import { DIAG_TABS, DIAG_ADDON_ID, DIAG_INTERFACE_ID, diagnosticLabels, diagnosticSelection } from '../core/diagnostic.js';
-import type { DiagTab, DiagnosticInfo } from '../core/diagnostic.js';
+import { diagnosticBody } from '../core/diagnostic.js';
+import type { DiagnosticInfo } from '../core/diagnostic.js';
 import type { Wired } from '../core/wire.js';
 
 const COMMAND_ID = 'warland_ui:diag';
-const PAGE = 'main';
 const PROTOCOL_VERSION = 1;
-const VERSION = '0.1.2';
-
-const asTab = (data: unknown): DiagTab => {
-  const tab = (data as { tab?: unknown } | undefined)?.tab;
-  return (DIAG_TABS as readonly unknown[]).includes(tab) ? (tab as DiagTab) : 'resumen';
-};
+const VERSION = '0.2.1';
+export const DIAG_PROBE_TITLE = '[WLUI1|warland_ui|diagnostic]WLUI-SONDA Warland UI';
 
 export function registerDiagnostic(wired: Wired): void {
-  const ui = warlandUI(DIAG_ADDON_ID);
-  ui.register([DIAG_INTERFACE_ID]); // la SDK difiere el envío al tick siguiente (ejecución temprana)
-
   const read = (player: Player): DiagnosticInfo => {
     const snapshot = wired.coordinator.snapshot();
     return {
@@ -35,30 +29,12 @@ export function registerDiagnostic(wired: Wired): void {
     };
   };
 
-  ui.page(DIAG_INTERFACE_ID, PAGE, (player, data) => {
-    const labels = diagnosticLabels(read(player), asTab(data));
-    // Los botones se añaden en el orden de DIAG_REGIONS (+ la X): el índice es el contrato con el JSON UI.
-    const form = new ActionFormData().title(labels.title).body(labels.body);
-    for (const b of labels.buttons) {
-      if (b.icon === undefined) form.button(b.text);
-      else form.button(b.text, b.icon);
-    }
-    return form;
-  });
-
-  ui.onSelect(DIAG_INTERFACE_ID, PAGE, (player, selection, ctx) => {
-    const choice = diagnosticSelection(selection);
-    if (choice.kind === 'close') { ui.close(player); return; }
-    // Pestaña nueva, o la misma si es "Actualizar"/informativo: reabre (nada que autorizar).
-    const tab = choice.kind === 'tab' ? choice.tab : asTab(ctx.data);
-    void ui.open(player, DIAG_INTERFACE_ID, PAGE, { tab });
-  });
-
   system.afterEvents.scriptEventReceive.subscribe((ev) => {
-    // Único origen no-script aceptado, solo para este id: un jugador que ejecuta el comando.
+    // Único origen aceptado, solo para este id: un jugador que ejecuta el comando.
     if (ev.id !== COMMAND_ID || ev.sourceType !== ScriptEventSource.Entity) return;
     const player = ev.sourceEntity;
     if (!(player instanceof Player)) return;
-    void ui.open(player, DIAG_INTERFACE_ID, PAGE, { tab: 'resumen' });
+    const form = new ActionFormData().title(DIAG_PROBE_TITLE).body(diagnosticBody(read(player))).button('Cerrar');
+    void form.show(player).catch(() => undefined);
   });
 }

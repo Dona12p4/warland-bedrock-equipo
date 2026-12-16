@@ -25,3 +25,8 @@ Versión 0.1.2 en `package.json`, `package-lock.json`, manifiestos BP/RP (cabece
 ## En juego
 
 Siguen vigentes las listas de comprobación de `evidencias/0.1.1/README.md` y `evidencias/0.1.0/README.md`. Pendiente, no desplegado.
+
+## Resultado en juego (añadido 2026-12-15)
+
+**Falla**: el cliente se congela/cae al abrir cualquier `long_form` (bastón). Causa atribuida al `scroll_view` armado a mano del diagnóstico;
+retirado en 0.1.3, que lo corrigió (confirmado en 0.1.4, ver `evidencias/0.1.4/README.md`).

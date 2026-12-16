@@ -2,6 +2,8 @@
 //
 //   node tools/router/cli.mjs [--registry <ruta>] [--rp <addonId>=<ruta>]... [--out <ruta>]
 //                             [--external-root <ruta>] [--check]
+//   node tools/router/cli.mjs --budget              coste estimado por ruta (no escribe; tools/router/budget.mjs)
+//   node tools/router/cli.mjs --explain "<título>"  qué ruta gana para ese título y por qué (no escribe ni lee RP)
 //
 // Con npm el flag necesita `--`: `npm run router -- --check` (sin él, npm se queda con --check).
 //
@@ -25,6 +27,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadRegistry} from './registry.mjs';
 import {buildServerForm, serializeServerForm} from './generate.mjs';
+import {measureBudget, formatBudget} from './budget.mjs';
+import {explainTitle, formatExplain} from './explain.mjs';
 
 export const DEFAULT_EXTERNAL_ROOT = '/home/TheDarkness6859/Documentos/warland_3';
 export const SERVER_FORM_OUT = 'addon/resource_packs/ui/server_form.json';
@@ -46,7 +50,7 @@ export function resolveRps(registry, {cwd, externalRoot, overrides = {}}) {
 }
 
 function parseArgs(argv, env) {
-  const opts = {registry: undefined, out: undefined, check: false, allowFixtures: false, overrides: {}, externalRoot: env.WARLAND_EXTERNAL_ROOT ?? DEFAULT_EXTERNAL_ROOT};
+  const opts = {registry: undefined, out: undefined, check: false, budget: false, explain: undefined, allowFixtures: false, overrides: {}, externalRoot: env.WARLAND_EXTERNAL_ROOT ?? DEFAULT_EXTERNAL_ROOT};
   const value = (i, flag) => {
     if (i + 1 >= argv.length || argv[i + 1].startsWith('--')) throw new Error(`${flag} necesita un valor`);
     return argv[i + 1];
@@ -54,6 +58,13 @@ function parseArgs(argv, env) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--check') opts.check = true;
+    else if (a === '--budget') opts.budget = true;
+    else if (a === '--explain') {
+      // El título puede estar vacío o empezar por '-'; solo se exige que exista.
+      if (i + 1 >= argv.length) throw new Error('--explain necesita un título');
+      opts.explain = argv[++i];
+    }
+    else if (a === '--probe-grid') opts.probeGrid = true;
     else if (a === '--allow-fixtures') opts.allowFixtures = true;
     else if (a === '--registry') opts.registry = value(i++, a);
     else if (a === '--out') opts.out = value(i++, a);
@@ -65,6 +76,7 @@ function parseArgs(argv, env) {
       opts.overrides[v.slice(0, eq)] = v.slice(eq + 1);
     } else throw new Error(`argumento desconocido: ${a}`);
   }
+  if ([opts.check, opts.budget, opts.explain !== undefined].filter(Boolean).length > 1) throw new Error('--check, --budget y --explain no se combinan');
   return opts;
 }
 
@@ -76,10 +88,20 @@ export function main(argv, io = {}) {
   try {
     const opts = parseArgs(argv, process.env);
     const registry = loadRegistry(path.resolve(cwd, opts.registry ?? REGISTRY_PATH));
+    if (opts.explain !== undefined) {
+      process.stdout.write(formatExplain(explainTitle(registry, opts.explain)));
+      return 0;
+    }
     const rps = resolveRps(registry, {cwd, externalRoot: path.resolve(cwd, opts.externalRoot), overrides: opts.overrides});
     const out = path.resolve(cwd, opts.out ?? SERVER_FORM_OUT);
     // RP que contiene la salida (<rp>/ui/server_form.json): su propio server_form.json no es ajeno.
-    const bytes = serializeServerForm(buildServerForm(registry, rps, {outRp: path.dirname(path.dirname(out))}).serverForm);
+    const {serverForm, onceBindings} = buildServerForm(registry, rps, {outRp: path.dirname(path.dirname(out)), probeGrid: opts.probeGrid === true});
+    if (opts.budget) {
+      process.stdout.write(formatBudget(measureBudget(registry, rps, serverForm)));
+      process.stdout.write(`binding_condition "once" añadido en copias inline: ${Object.entries(onceBindings).map(([k, v]) => `${k} ${v}`).join(', ') || 'ninguna'}\n`);
+      return 0;
+    }
+    const bytes = serializeServerForm(serverForm);
     const usesFixtures = Object.values(rps).some((p) => p.split(path.sep).join('/').includes('/tests/fixtures/'));
     const underAddon = out.split(path.sep).join('/').includes('/addon/');
     if (!opts.check && usesFixtures && underAddon && !opts.allowFixtures) {

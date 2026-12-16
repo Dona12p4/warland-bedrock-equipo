@@ -1,6 +1,6 @@
 # Addons de Dark
 
-Importación de los proyectos locales, actualizada el 15 de diciembre de 2026 (Warland Venue 0.1.186 y Warland Sports 1.10.52). Incluye Warland UI 0.1.2 (`addons/warland_ui`), la API común de formularios: enrutador único de `server_form.json`, coordinador de sesiones, SDK copiable y generador de piezas JSON UI. Aún sin validar en juego. Fuentes y paquetes BP/RP copiados byte por byte. Las dependencias instalables y los archivos temporales de pruebas quedan fuera del repositorio.
+Importación de los proyectos locales, actualizada el 15 de diciembre de 2026 (Warland Venue 0.1.186 y Warland Sports 1.10.52). Incluye Warland UI 0.2.1 (`addons/warland_ui`), la API común de formularios: enrutador único de `server_form.json`, coordinador de sesiones, SDK copiable, generador de piezas JSON UI, banco de pruebas en juego y guía para creadores (`addons/warland_ui/docs/GUIA_CREADORES.md`). Validada en juego el 15 de diciembre de 2026 con Experiencias 0.13.7 (cuaderno migrado a la SDK). Fuentes y paquetes BP/RP copiados byte por byte. Las dependencias instalables y los archivos temporales de pruebas quedan fuera del repositorio.
 
 ## Warland Sports 1.10.52
 

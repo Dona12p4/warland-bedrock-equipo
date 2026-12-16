@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import package  # noqa: E402
 
 
-def make_root(tmp: Path, version="0.1.2") -> Path:
+def make_root(tmp: Path, version="0.1.7") -> Path:
     root = tmp / "warland_ui"
     (root / "addon/behavior_packs/scripts").mkdir(parents=True)
     (root / "addon/resource_packs/ui").mkdir(parents=True)
@@ -37,7 +37,7 @@ class PackageTests(unittest.TestCase):
 
     def test_contiene_dos_mcpack_con_la_version_del_manifiesto(self):
         outer = zipfile.ZipFile(io.BytesIO(package.build_payload(self.root)))
-        self.assertEqual(outer.namelist(), ["warland_ui_BP_0.1.2.mcpack", "warland_ui_RP_0.1.2.mcpack"])
+        self.assertEqual(outer.namelist(), ["warland_ui_BP_0.1.7.mcpack", "warland_ui_RP_0.1.7.mcpack"])
         for name in outer.namelist():
             inner = zipfile.ZipFile(io.BytesIO(outer.read(name)))
             self.assertEqual(json.loads(inner.read("manifest.json"))["header"]["version"], [0, 1, 2])
@@ -59,7 +59,7 @@ class PackageTests(unittest.TestCase):
             package.build_payload(self.root)
 
     def test_destino_existente_distinto_aborta(self):
-        target = self.root / "paquetes" / "warland_ui_0.1.2.mcaddon"
+        target = self.root / "paquetes" / "warland_ui_0.1.7.mcaddon"
         target.parent.mkdir()
         target.write_bytes(b"otro contenido")
         with self.assertRaises(SystemExit) as cm:

@@ -1,0 +1,87 @@
+{
+  "namespace": "warland_ui_demo",
+  "demo": {
+    "type": "panel",
+    "size": [220, 112],
+    "anchor_from": "center",
+    "anchor_to": "center",
+    "controls": [
+      {
+        "fondo": {
+          "type": "image",
+          "texture": "textures/ui/warland_ui/blanco",
+          "color": [0.08, 0.1, 0.16],
+          "alpha": 0.92,
+          "size": ["100%", "100%"],
+          "layer": 1
+        }
+      },
+      {
+        "franja": {
+          "type": "image",
+          "texture": "textures/ui/warland_ui/blanco",
+          "color": [0.35, 0.75, 1.0],
+          "size": ["100%", 2],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 2
+        }
+      },
+      {
+        "titulo": {
+          "type": "label",
+          "text": "#text",
+          "color": [1, 1, 1],
+          "shadow": true,
+          "size": ["100% - 12px", 10],
+          "offset": [6, 7],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 3,
+          "bindings": [
+            {"binding_name": "#title_text", "binding_condition": "once"},
+            {"binding_type": "view", "source_property_name": "(#title_text - '[WLUI1|warland_ui|demo]' - 'WLUI-SONDA ')", "target_property_name": "#text", "binding_condition": "once"}
+          ]
+        }
+      },
+      {
+        "ruta": {
+          "type": "label",
+          "text": "Ruta solo-marca: [WLUI1|warland_ui|demo]",
+          "color": [0.55, 0.85, 1.0],
+          "size": ["100% - 12px", 10],
+          "offset": [6, 20],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 3
+        }
+      },
+      {
+        "cuerpo": {
+          "type": "label",
+          "text": "#form_text",
+          "color": [0.85, 0.85, 0.85],
+          "size": ["100% - 12px", "default"],
+          "max_size": ["100% - 12px", 64],
+          "offset": [6, 34],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 3,
+          "bindings": [{"binding_name": "#form_text"}]
+        }
+      },
+      {
+        "pie": {
+          "type": "label",
+          "text": "Esc (o atrás) para cerrar",
+          "color": [0.6, 0.6, 0.6],
+          "size": ["100% - 12px", 10],
+          "offset": [6, -4],
+          "anchor_from": "bottom_left",
+          "anchor_to": "bottom_left",
+          "layer": 3
+        }
+      }
+    ]
+  }
+}

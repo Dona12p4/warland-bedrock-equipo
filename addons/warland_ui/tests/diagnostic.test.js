@@ -20,7 +20,7 @@ const {FIXTURE_RPS} = await load('tests/helpers/fixture_rps.mjs');
 const ROOT = path.resolve('.');
 const RP = path.join(ROOT, 'addon/resource_packs');
 const SPEC_PATH = path.join(ROOT, 'registro/ui/warland_ui_diagnostic.ui.json');
-const GENERATED = path.join(RP, 'ui/warland_ui_diagnostic.json');
+const GENERATED = path.join(FIXTURE_RPS.warland_ui, 'ui/warland_ui_diagnostic.json'); // copia de prueba: 0.1.4 no la distribuye
 const NS = 'warland_ui_diagnostic';
 const n = (s) => `${NS}_${s}`;
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -32,13 +32,13 @@ const REGISTERED = [
   {addonId: 'cajero', interfaces: [], contractVersion: 1},
 ];
 const SESSION = {playerId: 'p1', owner: 'exp', interfaceId: 'journal', sessionId: 's1', generation: 2, stack: ['portada', 'ficha'], leaseUntil: 61000};
-const info = (extra = {}) => ({version: '0.1.2', protocolVersion: 1, registered: REGISTERED, session: undefined, errors: 0, ...extra});
+const info = (extra = {}) => ({version: '0.1.7', protocolVersion: 1, registered: REGISTERED, session: undefined, errors: 0, ...extra});
 
 // ---- diagnosticBody ----------------------------------------------------------------------------
 
 test('diagnosticBody: versión, protocolo, los 4 consumidores y "sin sesión activa"', () => {
   const body = diagnosticBody(info());
-  assert.match(body, /0\.1\.2/);
+  assert.match(body, /0\.1\.7/);
   assert.match(body, /protocolVersion 1/);
   for (const c of REGISTERED) assert.ok(body.includes(c.addonId), `lista ${c.addonId}`);
   assert.match(body, /sin sesión activa/);
@@ -130,10 +130,9 @@ function* blocks(b) {
 
 test('warland_ui_diagnostic.json es byte a byte la salida de generateUi sobre la descripción', () => {
   const result = generateUi(spec());
-  assert.ok(fs.readFileSync(GENERATED).equals(serializeUi(result.doc)), 'no editado a mano: ejecute npm run ui');
+  assert.ok(fs.readFileSync(GENERATED).equals(serializeUi(result.doc)), 'la copia de prueba difiere del generador');
   assert.equal(result.doc.namespace, NS);
   assert.equal(result.doc.root.type, 'panel');
-  assert.ok(readJson(path.join(RP, 'ui/_ui_defs.json')).ui_defs.includes('ui/warland_ui_diagnostic.json'));
   assert.ok(readJson(path.join(RP, 'ui/_ui_defs.json')).ui_defs.includes('ui/server_form.json'));
 });
 
@@ -241,11 +240,10 @@ test('nombre de consumidor hostil: ni el cuerpo ni las etiquetas activan accione
 
 test('server_form.json: la ruta de la marca apunta a @warland_ui_diagnostic.root', () => {
   const form = readJson(path.join(RP, 'ui/server_form.json'));
+  // 0.1.4: el RP distribuido ya no enruta el diagnostico.
   const route = form.warland_ui_router.controls.find((c) => Object.keys(c)[0] === 'warland_ui_diagnostic');
-  assert.ok(route, 'existe la ruta warland_ui_diagnostic');
-  const wrapper = route.warland_ui_diagnostic;
-  assert.deepEqual(wrapper.controls, [{'warland_ui_diagnostic@warland_ui_diagnostic.root': {}}]);
-  assert.ok(JSON.stringify(wrapper.bindings).includes('[WLUI1|warland_ui|diagnostic]'));
+  assert.equal(route, undefined);
+  assert.equal(JSON.stringify(form).includes('warland_ui_diagnostic'), false);
 });
 
 function run(main, args) {
@@ -261,7 +259,7 @@ function run(main, args) {
 test('npm run ui -- --check --check-textures pasa sin --allow-missing-specs', () => {
   const r = run(uiMain, ['--check', '--check-textures']);
   assert.equal(r.code, 0, r.err);
-  assert.match(r.out, /warland_ui\/diagnostic: 1 texturas referenciadas/);
+  assert.doesNotMatch(r.out, /warland_ui\/diagnostic/);
 });
 
 test('el router resuelve la plantilla de warland_ui (copia en fixtures) con los RP de prueba', () => {
@@ -272,9 +270,12 @@ test('el router resuelve la plantilla de warland_ui (copia en fixtures) con los 
   assert.equal(run(routerMain, [...rp, '--out', out, '--check']).code, 0);
 });
 
-test('la plantilla de warland_ui en tests/fixtures es copia de la real', () => {
-  const f = 'ui/warland_ui_diagnostic.json';
-  assert.ok(fs.readFileSync(path.join(FIXTURE_RPS.warland_ui, f)).equals(fs.readFileSync(path.join(RP, f))));
+test('0.1.4: el RP distribuido no incluye warland_ui_diagnostic.json ni lo lista en _ui_defs (0.2.0: solo añade la demo)', () => {
+  assert.equal(fs.existsSync(path.join(RP, 'ui/warland_ui_diagnostic.json')), false);
+  assert.equal(readJson(path.join(RP, 'ui/_ui_defs.json')).ui_defs.includes('ui/warland_ui_diagnostic.json'), false);
+  const files = fs.readdirSync(path.join(RP, 'ui'));
+  assert.deepEqual(files.sort(), ['_ui_defs.json', 'server_form.json', 'warland_ui_demo.json']);
+  for (const f of files) assert.equal(fs.readFileSync(path.join(RP, 'ui', f), 'utf8').includes('scroll_view'), false, f);
 });
 
 test('package.json: build comprueba la interfaz, las texturas y el router real, sin atajos', () => {
@@ -289,16 +290,15 @@ test('package.json: build comprueba la interfaz, las texturas y el router real, 
 
 // ---- Cableado del BP (solo texto: Bedrock no se ejecuta en Node) --------------------------------
 
-test('Diagnostic.ts: scriptevent de jugador, SDK, errores y snapshot del coordinador', () => {
+test('Diagnostic.ts (0.1.7): scriptevent de jugador, ActionForm vanilla sin SDK, título de sonda', () => {
   const src = fs.readFileSync(path.join(ROOT, 'src/bedrock/Diagnostic.ts'), 'utf8');
   assert.match(src, /warland_ui:diag/);
   assert.match(src, /ScriptEventSource\.Entity/);
-  assert.match(src, /warlandUI\(DIAG_ADDON_ID\)/);
-  assert.equal(DIAG_ADDON_ID, 'warland_ui');
-  assert.match(src, /\.close\(/, 'el consumidor cierra la sesión');
-  assert.match(src, /diagnosticSelection\(/);
   assert.match(src, /errors\(\)/);
   assert.match(src, /snapshot\(\)/);
+  assert.doesNotMatch(src, /titleWithTokens|warlandUI\(/, 'el titulo no usa la SDK ni tokens');
+  assert.ok(src.includes("'[WLUI1|warland_ui|diagnostic]WLUI-SONDA Warland UI'"), 'título de sonda 0.1.7');
+  assert.match(src, /\.title\(DIAG_PROBE_TITLE\)/);
   const main = fs.readFileSync(path.join(ROOT, 'src/main.ts'), 'utf8');
   assert.match(main, /Diagnostic/);
 });

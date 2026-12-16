@@ -6,15 +6,27 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const load = (p) => import(pathToFileURL(path.resolve(p)).href);
-const {buildServerForm, serializeServerForm, ROUTER_CONTROL} = await load('tools/router/generate.mjs');
+const {buildServerForm, serializeServerForm, stripMarkInContentBindings, ROUTER_CONTROL, PROBE_CONTROL, PROBE_TOKEN, PROBE_MARK, PROBE_TESTS} = await load('tools/router/generate.mjs');
 const {parseCondition, evalCond} = await load('tools/router/condition.mjs');
 const {loadRegistry} = await load('tools/router/registry.mjs');
 const {FIXTURE_RPS} = await load('tests/helpers/fixture_rps.mjs');
 
-const realRegistry = () => loadRegistry(path.resolve('registro/consumidores.json'));
+const shippedRegistry = () => loadRegistry(path.resolve('registro/consumidores.json'));
+// El registro real (0.1.4) NO enruta el diagnostico; estas pruebas ejercitan el generador con la interfaz
+// de diagnostico reactivada (la especificacion y el generador siguen en el repositorio).
+const realRegistry = () => {
+  const reg = shippedRegistry();
+  reg.consumers.find((c) => c.addonId === 'warland_ui').interfaces.push({
+    interfaceId: 'diagnostic',
+    design: {kind: 'namespace', control: 'warland_ui_diagnostic.root', uiSpec: 'registro/ui/warland_ui_diagnostic.ui.json'},
+  });
+  return reg;
+};
 const build = (registry = realRegistry(), rps = FIXTURE_RPS) => buildServerForm(registry, rps).serverForm;
 
 const childName = (entry) => Object.keys(entry)[0];
+// 0.1.7: la sonda es un hijo del enrutador pero no una ruta.
+const routeEntries = (doc) => doc[ROUTER_CONTROL].controls.filter((e) => childName(e) !== PROBE_CONTROL);
 const visibleOf = (doc, entry) => {
   // El filtro de un hijo está en su propio cuerpo (envoltorio o respaldo) o, si es una referencia
   // `nombre@server_form.panel`, en el panel copiado al documento.
@@ -56,13 +68,16 @@ test('router: hijos en orden marca/inline → heredado → respaldo', () => {
   assert.deepEqual(router.controls.map(childName), [
     'exp_journal@server_form.warland_experiencias_cuaderno',
     'venue_agenda@server_form.warland_venue_agenda',
+    'warland_ui_demo',
     'warland_ui_diagnostic',
     'cajero',
+    PROBE_CONTROL,
   ]);
-  assert.deepEqual(router.controls[2].warland_ui_diagnostic.controls, [{'warland_ui_diagnostic@warland_ui_diagnostic.root': {}}]);
-  assert.deepEqual(router.controls[3].cajero.controls, [{'normal@warland_book.route': {}}]);
-  assert.deepEqual(router.controls[3].cajero.size, ['100%', '100%']);
-  assert.deepEqual(router.controls[2].warland_ui_diagnostic.size, [0, 0]);
+  assert.deepEqual(router.controls[2].warland_ui_demo.controls, [{'warland_ui_demo@warland_ui_demo.demo': {}}]);
+  assert.deepEqual(router.controls[3].warland_ui_diagnostic.controls, [{'warland_ui_diagnostic@warland_ui_diagnostic.root': {}}]);
+  assert.deepEqual(router.controls[4].cajero.controls, [{'normal@warland_book.route': {}}]);
+  assert.deepEqual(router.controls[4].cajero.size, ['100%', '100%']);
+  assert.deepEqual(router.controls[3].warland_ui_diagnostic.size, [0, 0]);
 });
 
 test('Cajero sin size en el factory (< 1.2.17) sigue aceptándose y el enrutador queda a 0x0', () => {
@@ -93,11 +108,54 @@ test('cada panel destino tiene exactamente un binding #visible de tipo view y vi
   }
 });
 
+// 0.1.5 (docs/OPTIMIZACION_UI.md): el título de un formulario no cambia mientras está abierto, así que los
+// bindings que el enrutador genera se evalúan una sola vez (`binding_condition: "once"`, patrón vanilla
+// progress_screen/manifest_validation_screen) en vez de en cada fotograma.
+const titleBindingIndex = (bindings) => bindings.findIndex((b) => b.binding_name === '#title_text' && b.binding_type === undefined);
+
+test('0.1.5: el filtro #visible de cada ruta se evalúa una sola vez (binding_condition once)', () => {
+  const doc = build();
+  for (const entry of doc[ROUTER_CONTROL].controls) {
+    const [vis] = visibleOf(doc, entry);
+    assert.equal(vis.binding_condition, 'once', childName(entry));
+  }
+});
+
+test('0.1.5: en los envoltorios propios (respaldo y namespace) #title_text también es once y precede al filtro', () => {
+  const doc = build();
+  const wrappers = doc[ROUTER_CONTROL].controls.map((e) => Object.values(e)[0]).filter((b) => Array.isArray(b.bindings));
+  assert.ok(wrappers.length >= 2, 'respaldo + diagnóstico');
+  for (const w of wrappers) {
+    assert.deepEqual(w.bindings[0], {binding_name: '#title_text', binding_condition: 'once'});
+    assert.equal(w.bindings[1].target_property_name, '#visible');
+  }
+});
+
+test('0.1.5: en los paneles inline copiados solo cambia el filtro #visible; su #title_text queda intacto y va antes', () => {
+  const doc = build();
+  for (const panel of ['warland_experiencias_cuaderno', 'warland_venue_agenda']) {
+    const b = doc[panel].bindings;
+    const t = titleBindingIndex(b);
+    const v = b.findIndex((x) => x.target_property_name === '#visible');
+    assert.deepEqual(b[t], {binding_name: '#title_text'}, panel);
+    assert.ok(t < v, `${panel}: #title_text antes del filtro`);
+  }
+});
+
+test('0.1.5: lanza si el panel inline vincula #title_text después del filtro (once leería un título vacío)', () => {
+  const rps = copyFixtures();
+  editJson(path.join(rps.venue, 'ui/server_form.json'), (d) => {
+    d.warland_venue_agenda.bindings.reverse();
+  });
+  assert.throws(() => build(realRegistry(), rps), /warland_venue_agenda.*#title_text.*antes/);
+});
+
 // Review Focus 5: exactamente un hijo visible por título.
 const ROUTE = {
   exp: 'exp_journal@server_form.warland_experiencias_cuaderno',
   venue: 'venue_agenda@server_form.warland_venue_agenda',
   diag: 'warland_ui_diagnostic',
+  demo: 'warland_ui_demo',
   cajero: 'cajero',
 };
 const BATTERY = [
@@ -122,15 +180,33 @@ const BATTERY = [
   ['[WLUI1|warland_ui|diagnostic] texto [WLUI1|venue|agenda]', 'venue'],
   // Marca dentro de texto de usuario: el enrutador la ve igual (no puede anclar al inicio).
   ['Agenda de Warland · nota del jugador [WLUI1|exp|journal]', 'exp'],
-  // Marca desconocida + prefijo heredado: lo desconocido nunca cae en una ruta heredada.
-  ['Cuaderno de pesca · [WLUI1|desconocido|x]', 'cajero'],
+  // 0.1.7: marca desconocida + prefijo heredado → la interfaz del prefijo (solo excluye marcas registradas de otras).
+  ['Cuaderno de pesca · [WLUI1|desconocido|x]', 'exp'],
+  ['Bestiario de Warland · [WLUI1|desconocido|x]', 'venue'],
+  // 0.1.7: título marcado que además lleva su prefijo heredado (cuaderno migrado al SDK).
+  ['[WLUI1|exp|journal]Cuaderno de pesca · Bitácora[seca]', 'exp'],
+  ['[WLUI1|venue|agenda]Bestiario de Warland · I', 'venue'],
+  // 0.1.7: marca de otra interfaz + prefijo heredado → la interfaz marcada.
+  ['[WLUI1|venue|agenda]Cuaderno de pesca · x', 'venue'],
+  ['[WLUI1|exp|journal]Bestiario de Warland · x', 'exp'],
+  ['[WLUI1|warland_ui|diagnostic]Agenda de Warland · x', 'diag'],
+  // Título de la sonda: el formulario sigue en el respaldo (en el registro de pruebas con diagnóstico, va a él).
+  ['[WLUI1|warland_ui|diagnostic]WLUI-SONDA Warland UI', 'diag'],
+  ['WLUI-SONDA', 'cajero'],
   ['[WLUI1|exp|journa]', 'cajero'],
+  // 0.2.0: interfaz demo, ruta solo-marca (sin prefijo heredado).
+  ['[WLUI1|warland_ui|demo]WLUI-SONDA Demo de Warland UI', 'demo'],
+  ['[WLUI1|warland_ui|demo]', 'demo'],
+  ['Cuaderno de pesca · [WLUI1|warland_ui|demo]', 'demo'],
+  ['[WLUI1|warland_ui|demo]Agenda de Warland · x', 'demo'],
+  ['[WLUI1|exp|journal][WLUI1|warland_ui|demo]', 'exp'],
+  ['WLUI-SONDA Demo de Warland UI', 'cajero'],
   ['[wlui1|exp|journal]', 'cajero'],
 ];
 for (const [title, expected] of BATTERY) {
   test(`batería de títulos: ${JSON.stringify(title)} → ${expected}`, () => {
     const doc = build();
-    const visible = doc[ROUTER_CONTROL].controls
+    const visible = routeEntries(doc)
       .filter((entry) => evalCond(parseCondition(visibleOf(doc, entry)[0].source_property_name), title))
       .map(childName);
     assert.deepEqual(visible, [ROUTE[expected]]);
@@ -139,20 +215,21 @@ for (const [title, expected] of BATTERY) {
 
 test('la batería también se cumple con una ruta heredada de un consumidor namespace', () => {
   const reg = realRegistry();
-  reg.consumers.find((c) => c.addonId === 'warland_ui').interfaces[0].legacyTitlePrefixes = ['Diagnóstico · '];
+  reg.consumers.find((c) => c.addonId === 'warland_ui').interfaces.find((i) => i.interfaceId === 'diagnostic').legacyTitlePrefixes = ['Diagnóstico · '];
   const doc = build(reg);
   const names = doc[ROUTER_CONTROL].controls.map(childName);
-  assert.deepEqual(names, [ROUTE.exp, ROUTE.venue, 'warland_ui_diagnostic', 'warland_ui_diagnostic_heredado', 'cajero']);
+  assert.deepEqual(names, [ROUTE.exp, ROUTE.venue, 'warland_ui_demo', 'warland_ui_diagnostic', 'warland_ui_diagnostic_heredado', 'cajero', PROBE_CONTROL]);
   const cases = [
     ['Diagnóstico · x', 'warland_ui_diagnostic_heredado'],
     ['[WLUI1|warland_ui|diagnostic]', 'warland_ui_diagnostic'],
     ['Diagnóstico · [WLUI1|warland_ui|diagnostic]', 'warland_ui_diagnostic'],
     ['Cuaderno de pesca · Diagnóstico · ', ROUTE.exp],
-    ['Diagnóstico · [WLUI1|otro|x]', 'cajero'],
+    ['Diagnóstico · [WLUI1|otro|x]', 'warland_ui_diagnostic_heredado'],
+    ['[WLUI1|exp|journal]Diagnóstico · ', ROUTE.exp],
     ['nada', 'cajero'],
   ];
   for (const [title, want] of cases) {
-    const visible = doc[ROUTER_CONTROL].controls
+    const visible = routeEntries(doc)
       .filter((entry) => evalCond(parseCondition(visibleOf(doc, entry)[0].source_property_name), title))
       .map(childName);
     assert.deepEqual(visible, [want], title);
@@ -326,3 +403,177 @@ test('opts.outRp: el server_form.json del RP de salida no cuenta como redefinici
   assert.doesNotThrow(() => buildServerForm(realRegistry(), rps, {outRp: rps.warland_ui}));
   assert.throws(() => buildServerForm(realRegistry(), rps, {outRp: path.join(rps.warland_ui, '..')}), /warland_ui.*server_form\.json/);
 });
+
+test('0.1.4: el registro real no enruta el diagnostico (sin ruta ni namespace en el router)', () => {
+  const doc = build(shippedRegistry());
+  const names = doc[ROUTER_CONTROL].controls.map(childName);
+  assert.ok(!names.some((n) => n.includes('warland_ui_diagnostic')), names.join(','));
+  assert.ok(!JSON.stringify(doc).includes('warland_ui_diagnostic.root'));
+});
+
+// 0.1.6 (informe de Codex 2026-12-15): con el título marcado, las expresiones del consumidor que derivan
+// contenido de #title_text (#texture, #text...) conservarían la marca por delante. El generador resta la marca
+// antes de la expresión del consumidor; los filtros #visible no se tocan.
+const MARK_EXP = '[WLUI1|exp|journal]';
+const MARK_VENUE = '[WLUI1|venue|agenda]';
+
+// Evaluador mínimo de la resta de cadenas de JSON UI: `(#title_text - 'a' - 'b')` quita cada texto del título.
+function evalSub(expr, title) {
+  const toks = expr.match(/#title_text|'[^']*'|\(|\)|-/g);
+  let i = 0;
+  const term = () => {
+    const t = toks[i++];
+    if (t === '(') { const v = sub(); assert.equal(toks[i++], ')'); return v; }
+    return t === '#title_text' ? title : t.slice(1, -1);
+  };
+  const sub = () => {
+    let v = term();
+    while (toks[i] === '-') { i++; v = v.split(term()).join(''); }
+    return v;
+  };
+  const out = sub();
+  assert.equal(i, toks.length, expr);
+  return out;
+}
+
+const collect = (node, pred, out = []) => {
+  if (Array.isArray(node)) node.forEach((n) => collect(n, pred, out));
+  else if (node && typeof node === 'object') {
+    if (typeof node.source_property_name === 'string' && pred(node)) out.push(node);
+    Object.values(node).forEach((n) => collect(n, pred, out));
+  }
+  return out;
+};
+const isContent = (b) => b.target_property_name !== '#visible' && b.source_property_name.includes('#title_text');
+const sourceDoc = (rp) => JSON.parse(fs.readFileSync(path.join(rp, 'ui/server_form.json'), 'utf8'));
+
+test('0.1.6: #texture sobre #title_text resta la marca y da la misma ruta con título marcado y heredado', () => {
+  const doc = build();
+  const orig = collect(sourceDoc(FIXTURE_RPS.experiencias ?? FIXTURE_RPS.exp), isContent);
+  const gen = collect(doc.warland_experiencias_cuaderno, isContent);
+  assert.ok(orig.length > 0 && gen.length > 0);
+  const tex = gen.find((b) => b.target_property_name === '#texture');
+  assert.ok(tex);
+  assert.ok(tex.source_property_name.includes(`(#title_text - '${MARK_EXP}')`));
+  const origTex = orig.find((b) => b.target_property_name === '#texture');
+  // La expresión original, evaluada con el título legacy, es la referencia.
+  const legacy = 'Cuaderno de pesca · Ficha[capturas]';
+  const marked = `${MARK_EXP}${legacy}`;
+  assert.equal(evalSub(tex.source_property_name, marked), evalSub(tex.source_property_name, legacy));
+  assert.equal(evalSub(tex.source_property_name, legacy), evalSub(origTex.source_property_name, legacy));
+  // sin la corrección la marca quedaría delante
+  assert.ok(evalSub(origTex.source_property_name, marked).startsWith(MARK_EXP));
+});
+
+test('0.1.6: toda expresión de contenido copiada, con todas sus apariciones de #title_text, queda envuelta', () => {
+  const doc = build();
+  const all = [...collect(doc.warland_experiencias_cuaderno, isContent)];
+  const exp = JSON.stringify(sourceDoc(FIXTURE_RPS.experiencias ?? FIXTURE_RPS.exp));
+  assert.ok(all.length > 0);
+  for (const b of all) {
+    const total = b.source_property_name.split('#title_text').length - 1;
+    const wrapped = b.source_property_name.split(`(#title_text - '${MARK_EXP}')`).length - 1;
+    assert.equal(wrapped, total, b.source_property_name);
+  }
+  assert.ok(exp.length > 0);
+  // varias apariciones en una misma expresión
+  const node = {bindings: [{source_property_name: "((#title_text - 'a') + #title_text)", target_property_name: '#text'}]};
+  assert.equal(stripMarkInContentBindings(node, MARK_EXP), 1);
+  assert.equal(node.bindings[0].source_property_name, `(((#title_text - '${MARK_EXP}') - 'a') + (#title_text - '${MARK_EXP}'))`);
+});
+
+test('0.1.6: los bindings #visible y los que no usan #title_text quedan intactos', () => {
+  const doc = build();
+  for (const [panel, rpKey] of [['warland_experiencias_cuaderno', 'experiencias'], ['warland_venue_agenda', 'venue']]) {
+    const key = FIXTURE_RPS[rpKey] ? rpKey : 'exp';
+    const orig = collect(sourceDoc(FIXTURE_RPS[key]), (b) => b.target_property_name === '#visible').map((b) => b.source_property_name);
+    const gen = collect(doc[panel], (b) => b.target_property_name === '#visible').map((b) => b.source_property_name);
+    // todos los filtros anidados del original (menos el del panel raíz, reescrito por el enrutador) siguen idénticos
+    // el único #visible que cambia es el del panel raíz (reescrito por el enrutador, con marcas)
+    const changed = gen.filter((g) => !orig.includes(g));
+    assert.equal(changed.length, 1, panel);
+    assert.ok(changed[0].includes('[WLUI1|'));
+    assert.ok(gen.every((g) => !g.includes(`(#title_text - '${MARK_EXP}') -`)));
+  }
+  const noTitle = {bindings: [{source_property_name: "('a' + 'b')", target_property_name: '#text'}, {source_property_name: "(#title_text = 'x')", target_property_name: '#visible'}]};
+  assert.equal(stripMarkInContentBindings(noTitle, MARK_EXP), 0);
+  assert.equal(noTitle.bindings[1].source_property_name, "(#title_text = 'x')");
+});
+
+test('0.1.6: cada consumidor inline usa su propia marca', () => {
+  const doc = build();
+  const wrappedWith = (panel, mark) => collect(doc[panel], (b) => isContent(b) && b.source_property_name.includes(`(#title_text - '${mark}')`));
+  assert.ok(wrappedWith('warland_experiencias_cuaderno', MARK_EXP).length > 0);
+  assert.equal(wrappedWith('warland_experiencias_cuaderno', MARK_VENUE).length, 0);
+  // los bindings de contenido de la agenda (si los hay) llevan solo la marca de venue
+  assert.equal(wrappedWith('warland_venue_agenda', MARK_EXP).length, 0);
+});
+
+test('0.1.6: idempotente (regenerar da los mismos bytes) y no vuelve a envolver una expresión ya envuelta', () => {
+  const a = serializeServerForm(build());
+  const b = serializeServerForm(build());
+  assert.ok(a.equals(b));
+  const node = {bindings: [{source_property_name: `((#title_text - '${MARK_EXP}') - 'x')`, target_property_name: '#text'}]};
+  assert.equal(stripMarkInContentBindings(node, MARK_EXP), 0);
+  assert.equal(stripMarkInContentBindings(node, MARK_EXP), 0);
+});
+
+// ---- 0.1.7: enrutado robusto y sonda --------------------------------------------------------------
+
+// Evaluador con un cliente "que no reconoce" ciertos literales: contains(T) es falso si fails(T).
+const evalClient = (c, title, fails) => {
+  switch (c.op) {
+    case 'contains': return !fails(c.text) && title.includes(c.text);
+    case 'not': return !evalClient(c.arg, title, fails);
+    case 'and': return c.args.every((a) => evalClient(a, title, fails));
+    case 'or': return c.args.some((a) => evalClient(a, title, fails));
+    default: throw new Error(c.op);
+  }
+};
+const visibleWith = (doc, title, fails) => routeEntries(doc)
+  .filter((entry) => evalClient(parseCondition(visibleOf(doc, entry)[0].source_property_name), title, fails))
+  .map(childName);
+const CLIENTS = {
+  'todo casa': () => false,
+  'marcas completas no casan': (t) => /^\[WLUI1\|[a-z0-9_]+\|[a-z0-9_]+\]$/.test(t),
+  'nada con corchetes casa': (t) => t.includes('[') || t.includes(']'),
+};
+
+for (const [client, fails] of Object.entries(CLIENTS)) {
+  test(`0.1.7 (${client}): título marcado + heredado llega a su interfaz y exactamente una ruta es visible`, () => {
+    for (const doc of [build(), build(shippedRegistry())]) {
+      assert.deepEqual(visibleWith(doc, '[WLUI1|exp|journal]Cuaderno de pesca · Bitácora[seca]', fails), [ROUTE.exp]);
+      assert.deepEqual(visibleWith(doc, '[WLUI1|venue|agenda]Bestiario de Warland · I', fails), [ROUTE.venue]);
+      assert.deepEqual(visibleWith(doc, 'Cuaderno de pesca · Mapa', fails), [ROUTE.exp]);
+      assert.deepEqual(visibleWith(doc, 'Cofre', fails), ['cajero']);
+      assert.deepEqual(visibleWith(doc, '[WLUI1|desconocido|x]', fails), ['cajero']);
+      for (const [title] of BATTERY) assert.equal(visibleWith(doc, title, fails).length, 1, `${client}: ${JSON.stringify(title)}`);
+    }
+  });
+}
+
+test('0.1.7: filtro del cuaderno = marca propia OR (heredado AND sin marcas de otras interfaces)', () => {
+  const doc = build(shippedRegistry());
+  const [vis] = visibleOf(doc, routeEntries(doc)[0]);
+  // 0.2.0: la marca de la demo es una marca registrada más que la rama heredada excluye.
+  assert.equal(vis.source_property_name,
+    "((not ((#title_text - '[WLUI1|exp|journal]') = #title_text)) or ((not ((#title_text - 'Cuaderno de pesca · ') = #title_text)) and ((#title_text - '[WLUI1|venue|agenda]' - '[WLUI1|warland_ui|demo]') = #title_text)))");
+  for (const e of routeEntries(doc)) {
+    assert.ok(!visibleOf(doc, e)[0].source_property_name.includes("'[WLUI1|'"), `${childName(e)}: sin guarda genérica [WLUI1|`);
+  }
+});
+
+test('0.1.7: el respaldo es el complemento exacto de la unión de rutas', () => {
+  const doc = build(shippedRegistry());
+  const entries = routeEntries(doc);
+  const fallback = parseCondition(visibleOf(doc, entries.at(-1))[0].source_property_name);
+  const others = entries.slice(0, -1).map((e) => parseCondition(visibleOf(doc, e)[0].source_property_name));
+  const titles = [...BATTERY.map(([t]) => t), 'Maestría de Warland · [WLUI1|exp|journal]', '[WLUI1|warland_ui|diagnostic]WLUI-SONDA Warland UI'];
+  for (const t of titles) assert.equal(evalCond(fallback, t), !others.some((c) => evalCond(c, t)), t);
+});
+
+test('0.1.7: el título del diagnóstico cae en el respaldo con el registro real', () => {
+  const doc = build(shippedRegistry());
+  assert.deepEqual(visibleWith(doc, '[WLUI1|warland_ui|diagnostic]WLUI-SONDA Warland UI', () => false), ['cajero']);
+});
+
