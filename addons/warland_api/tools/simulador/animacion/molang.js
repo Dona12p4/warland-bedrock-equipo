@@ -327,6 +327,8 @@ function parsear(tokens) {
 
 const cache = new WeakMap(); // avisos → Map(texto → Expresion)
 
+const recortar = (texto, max = 80) => (texto.length > max ? `${texto.slice(0, max)}…` : texto);
+
 /** Compila (con caché) un texto Molang. Una sintaxis rota compila a una expresión que evalúa a 0. */
 export function compilarMolang(texto, avisos) {
   const clave = avisos ?? sinAviso;
@@ -340,7 +342,7 @@ export function compilarMolang(texto, avisos) {
     const sentencias = parsear(tokenizarMolang(fuente));
     expr = {texto: fuente, sentencias, roto: false};
   } catch (e) {
-    avisar(avisos, `Molang no analizable: ${fuente.length > 80 ? fuente.slice(0, 80) : fuente}`);
+    avisar(avisos, `Molang no analizable: ${recortar(fuente)}`);
     expr = {texto: fuente, sentencias: [], roto: true};
   }
   porTexto.set(fuente, expr);
@@ -357,10 +359,10 @@ export function evaluar(expr, ctx) {
       ultimo = v === undefined ? 0 : v;
       if (s.ret) break;
     }
-    if (typeof ultimo === 'number' && !Number.isFinite(ultimo)) { avisar(ctx.avisos, `Molang: resultado no finito en '${expr.texto.slice(0, 80)}'; supuesto 0`); return 0; }
+    if (typeof ultimo === 'number' && !Number.isFinite(ultimo)) { avisar(ctx.avisos, `Molang: resultado no finito en '${recortar(expr.texto)}'; supuesto 0`); return 0; }
     return ultimo;
   } catch (e) {
-    avisar(ctx.avisos, `Molang: error al evaluar '${expr.texto.slice(0, 80)}' (${e?.message ?? e}); supuesto 0`);
+    avisar(ctx.avisos, `Molang: error al evaluar '${recortar(expr.texto)}' (${e?.message ?? e}); supuesto 0`);
     return 0;
   }
 }

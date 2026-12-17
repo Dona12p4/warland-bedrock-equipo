@@ -19,6 +19,9 @@ function limpiarErrores() {
   vaciar(lista);
   lista.hidden = true;
 }
+const NOMBRE_TIPO = {camara: 'cámara', animacion: 'animación'};
+const nombreTipo = (t) => NOMBRE_TIPO[t] ?? t;
+const NOMBRE_CALIDAD = {basica: 'Básica', juego: 'Juego (aproximado)'};
 const COLORES = {sonido: '#c0392b', golpe: '#e67e22', propiedad: '#2980b9', camara: '#8e44ad', equipar: '#16a085', animacion: '#27ae60', variable: '#7f8c8d'};
 
 function el(tag, atributos = {}, ...hijos) {
@@ -39,7 +42,7 @@ function llenarLista(ul, items, vacio) {
 }
 
 async function peticion(ruta, opciones) {
-  // El único POST es el del script de un escenario: el navegador envía solo el `Origin` propio y JSON.
+  // Los POST son el del script y el del vídeo de un escenario: el navegador envía solo el `Origin` propio y JSON.
   const r = opciones?.metodo === 'POST'
     ? await fetch(ruta, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(opciones.cuerpo ?? {})})
     : await fetch(ruta);
@@ -76,6 +79,7 @@ function montar() {
   let carga = Promise.resolve();
   let seleccion = 0;
   let seleccionPendiente = false;
+  let preparando = false; // el audio se está preparando: Reproducir queda apagado
 
   function encolar(accion) {
     const idSeleccion = seleccion;
@@ -90,22 +94,29 @@ function montar() {
   // ---- estructura ----
   ui.criatura = el('select', {id: 'anim_criatura'});
   ui.escenario = el('select', {id: 'anim_escenario'});
-  ui.animacion = el('select', {id: 'anim_animacion'});
+  ui.animacion = el('select', {id: 'anim_animacion'}, el('option', {value: '', texto: '(ninguna)'}));
   ui.vista = el('select', {id: 'anim_vista'}, el('option', {value: 'tercera', texto: 'tercera persona'}), el('option', {value: 'primera', texto: 'primera persona'}), el('option', {value: 'mano', texto: 'mano (brazo derecho)'}));
+  ui.calidad = el('select', {id: 'anim_calidad'}, el('option', {value: 'basica', texto: 'Básica'}), el('option', {value: 'juego', texto: 'Juego (aproximado)'}));
+  ui.luz = el('select', {id: 'anim_luz'}, ...[['escenario', 'Luz del escenario'], ['dia', 'día'], ['noche', 'noche'], ['cueva', 'cueva']].map(([value, texto]) => el('option', {value, texto})));
+  ui.luzEtiqueta = el('label', {texto: 'Luz: ', hidden: true}, ui.luz);
   ui.ticks = el('input', {id: 'anim_ticks', type: 'number', min: '1', max: '12000', step: '1', value: '100'});
-  ui.supuestos = el('div', {id: 'anim_supuestos'});
-  ui.propiedades = el('div', {id: 'anim_propiedades'});
+  ui.supuestos = el('div', {id: 'anim_supuestos'}, el('p', {class: 'nota', texto: 'Elige una criatura para ver los supuestos'}));
+  ui.propiedades = el('div', {id: 'anim_propiedades'}, el('p', {class: 'nota', texto: 'Elige una criatura para ver sus propiedades'}));
   ui.msg = el('p', {id: 'anim_msg', class: 'nota'});
   ui.audioMsg = el('p', {id: 'anim_audio', class: 'nota', texto: 'El audio se activa con el primer clic en Reproducir (el navegador lo bloquea hasta entonces).'});
   ui.jugar = el('button', {id: 'anim_jugar', texto: 'Reproducir'});
   ui.golpe = el('button', {id: 'anim_golpe', texto: 'Disparar golpe ahora'});
   ui.limpiar = el('button', {id: 'anim_limpiar', texto: 'Quitar eventos añadidos'});
+  ui.exportar = el('button', {id: 'anim_exportar', texto: 'Exportar vídeo', disabled: true});
+  ui.exportarNota = el('p', {id: 'anim_exportar_nota', class: 'nota', texto: 'Exporta el escenario guardado con la calidad elegida (y la luz, en calidad juego); no incluye los cambios hechos en la pestaña (eventos, vista, duración, propiedades, supuestos, animación o controlador extra).'});
+  ui.exportarSin = el('p', {id: 'anim_exportar_sin', class: 'nota', texto: 'Elige un escenario para poder exportar vídeo.'});
+  ui.exportado = el('div', {id: 'anim_exportado'});
   ui.lienzo = el('canvas', {id: 'anim_lienzo', width: String(TAM), height: String(TAM)});
   ui.barra = el('input', {id: 'anim_barra', type: 'range', min: '0', max: '5', step: '0.01', value: '0'});
   ui.tiempo = el('span', {id: 'anim_tiempo', texto: '0.00 s'});
   ui.lineas = el('div', {id: 'anim_lineas'});
   ui.avisos = el('ul', {id: 'anim_avisos'});
-  ui.marcas = el('div', {id: 'anim_marcas'});
+  ui.marcas = el('div', {id: 'anim_marcas'}, el('p', {class: 'nota', texto: 'Elige una criatura para ver las marcas del script'}));
   ui.recargar = el('button', {id: 'anim_recargar_script', texto: 'Volver a ejecutar el script', hidden: true});
   ui.aplicados = el('ul', {id: 'anim_aplicados'});
   ui.desfases = el('ul', {id: 'anim_desfases'});
@@ -117,13 +128,15 @@ function montar() {
       el('label', {texto: 'Escenario: '}, ui.escenario),
       el('label', {texto: 'Animación o controlador extra: '}, ui.animacion),
       el('label', {texto: 'Vista: '}, ui.vista),
+      el('label', {texto: 'Calidad: '}, ui.calidad), ui.luzEtiqueta,
       el('label', {texto: 'Duración (ticks, 20 = 1 s): '}, ui.ticks),
-      el('h3', {texto: 'Supuestos'}), ui.supuestos,
+      el('details', {id: 'anim_supuestos_detalles'}, el('summary', {texto: 'Supuestos'}), ui.supuestos),
       el('h3', {texto: 'Propiedades iniciales'}), ui.propiedades,
     ),
     el('div', {id: 'anim_centro', class: 'anim_col'},
-      el('div', {class: 'fila'}, ui.jugar, ui.tiempo, ui.golpe, ui.limpiar),
-      ui.lienzo, ui.barra, ui.lineas, ui.msg, ui.audioMsg,
+      el('div', {class: 'fila'}, ui.jugar, ui.tiempo, ui.golpe, ui.limpiar, ui.exportar),
+      ui.exportarNota, ui.exportarSin,
+      ui.lienzo, ui.barra, ui.lineas, ui.exportado, ui.msg, ui.audioMsg,
       el('h3', {texto: 'Desfases sonido-animación'}), ui.desfases,
       el('h3', {texto: 'Supuestos aplicados'}), ui.aplicados,
     ),
@@ -133,6 +146,8 @@ function montar() {
     ),
   );
 
+  llenarLista(ui.desfases, [], '(ninguno)');
+  llenarLista(ui.aplicados, [], '(ninguno)');
   let avisosMostrados;
   function pintarAvisos(avisos = control.avisosVisibles()) {
     if (avisosMostrados?.length === avisos.length && avisos.every((aviso, i) => aviso === avisosMostrados[i])) return;
@@ -145,10 +160,16 @@ function montar() {
   const g2d = ui.lienzo.getContext('2d');
   function dibujar() {
     sucioDibujo = false;
-    const img = control.paquete() ? control.dibujar(t, {tam: TAM}) : null;
+    const img = control.paquete() ? control.dibujar(t, {tam: TAM, calidad: ui.calidad.value, luz: ui.luz.value === 'escenario' ? undefined : ui.luz.value}) : null;
     if (!img) { g2d.clearRect(0, 0, TAM, TAM); return; }
     g2d.putImageData(new ImageData(new Uint8ClampedArray(img.rgba.buffer, img.rgba.byteOffset, img.rgba.length), img.ancho, img.alto), 0, 0);
-    if (img.pendientes === 0) pintarAvisos();
+    if (img.pendientes === 0) { pintarAvisos(); llenarLista(ui.aplicados, control.supuestosAplicados(), '(ninguno)'); }
+  }
+  // Calidad y luz del escenario (o básica) y visibilidad del selector de luz.
+  function mostrarCalidad() {
+    ui.calidad.value = control.opciones().calidad ?? 'basica';
+    ui.luz.value = 'escenario';
+    ui.luzEtiqueta.hidden = ui.calidad.value !== 'juego';
   }
 
   function pintarLineas() {
@@ -156,13 +177,13 @@ function montar() {
     const dur = control.duracion_s();
     const pct = (s) => `${Math.min(100, Math.max(0, (s / dur) * 100))}%`;
     for (const p of control.pistas()) {
-      const fila = el('div', {class: 'pista', title: `${p.tipo} ${p.id}`});
+      const fila = el('div', {class: 'pista', title: `${nombreTipo(p.tipo)} ${p.id}`});
       fila.append(el('div', {class: 'barra', style: `left:${pct(p.desde_s)};width:${Math.max(0.5, ((p.hasta_s - p.desde_s) / dur) * 100)}%`, texto: p.id}));
       ui.lineas.append(fila);
     }
     const marcas = el('div', {class: 'pista'});
     for (const m of control.marcasTiempo()) {
-      marcas.append(el('div', {class: 'marca', style: `left:${pct(m.t_s)};background:${COLORES[m.tipo] ?? '#444'}`, title: `${m.t_s.toFixed(2)} s · ${m.tipo}: ${m.texto}`}));
+      marcas.append(el('div', {class: 'marca', style: `left:${pct(m.t_s)};background:${COLORES[m.tipo] ?? '#444'}`, title: `${m.t_s.toFixed(2)} s · ${nombreTipo(m.tipo)}: ${m.texto}`}));
     }
     const camara = control.pistaCamara();
     if (camara.length) {
@@ -173,7 +194,7 @@ function montar() {
       }
       ui.lineas.append(el('div', {class: 'etiqueta', texto: 'Cámara'}), pc);
     }
-    ui.lineas.append(marcas, el('div', {class: 'etiqueta', texto: `Marcas: ${Object.keys(COLORES).join(', ')}. Clic para mover el tiempo.`}), el('div', {class: 'cursor', id: 'anim_cursor'}));
+    ui.lineas.append(marcas, el('div', {class: 'etiqueta', texto: `Marcas: ${Object.keys(COLORES).map(nombreTipo).join(', ')}. Clic para mover el tiempo.`}), el('div', {class: 'cursor', id: 'anim_cursor'}));
     moverCursor();
   }
   function pintarMarcas() {
@@ -218,7 +239,7 @@ function montar() {
         entrada = el('span', {texto: ''}); // valor estructurado: solo lectura, ya se muestra completo en `salida` como JSON
         salida.textContent = Object.entries(s.valor).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(' · ');
       } else salida.textContent = String(s.valor);
-      fila.append(el('label', {texto: `${s.clave}${s.cambiado ? ' *' : ''}: `}, entrada, ' ', salida));
+      fila.append(el('label', {texto: `${s.etiqueta ?? s.clave}${s.cambiado ? ' *' : ''}`}, ' ', el('small', {class: 'clave', texto: s.clave}), entrada, ' ', salida));
       ui.supuestos.append(fila);
       if (s.clave === 'golpe_ticks') {
         ui.supuestos.append(el('p', {class: 'nota', texto: golpe
@@ -299,12 +320,14 @@ function montar() {
     if (!activa || seleccionPendiente || !control.paquete()) return;
     if (t >= control.duracion_s() - 1e-6) fijarTiempo(0);
     const intento = ++intentoReproduccion;
-    ui.jugar.disabled = true;
+    preparando = true;
+    actualizarSinCriatura();
     try { await prepararAudio(intento); } catch (e) {
       if (intento === intentoReproduccion) mostrarError(e);
     }
     if (!activa || intento !== intentoReproduccion) return;
-    ui.jugar.disabled = false;
+    preparando = false;
+    actualizarSinCriatura();
     reproduciendo = true;
     ui.jugar.textContent = 'Pausa';
     inicioReloj = performance.now();
@@ -315,14 +338,38 @@ function montar() {
   function pausar() {
     intentoReproduccion += 1;
     reproduciendo = false;
-    ui.jugar.disabled = false;
+    preparando = false;
+    actualizarSinCriatura();
     ui.jugar.textContent = 'Reproducir';
     detenerAudio();
   }
   function pedirCuadro() {
     if (activa && cuadro === undefined) cuadro = requestAnimationFrame(bucle);
   }
+  let exportando = false;
+  let exportandoNombre = '';
+  const botonCerrar = () => el('button', {id: 'anim_exportado_cerrar', texto: 'Cerrar', onclick: () => vaciar(ui.exportado)});
+  const verExportado = () => ui.exportado.scrollIntoView?.({block: 'nearest'});
+  function pintarExportando() {
+    vaciar(ui.exportado);
+    if (!exportando) return;
+    ui.exportado.append(el('p', {class: 'nota', texto: `Generando vídeo de ${exportandoNombre}… con calidad juego puede tardar un par de minutos`}));
+  }
+  function actualizarSinCriatura() {
+    const sin = control.criatura() === undefined || seleccionPendiente;
+    ui.jugar.disabled = sin || preparando;
+    ui.golpe.disabled = sin;
+    ui.limpiar.disabled = sin || !control.hayEventosAnadidos();
+  }
+  // Solo se exporta con un escenario ya aplicado y la selección asentada; mientras exporta el servidor tiene el candado.
+  function actualizarExportar() {
+    actualizarSinCriatura();
+    const aplicado = control.escenario() !== undefined;
+    ui.exportar.disabled = exportando || seleccionPendiente || !aplicado;
+    ui.exportarSin.hidden = aplicado;
+  }
   function invalidarDibujo() {
+    actualizarExportar();
     sucioDibujo = true;
     pedirCuadro();
   }
@@ -384,11 +431,13 @@ function montar() {
     if (!p) {
       const anterior = control.criatura();
       ui.criatura.value = anterior ? `${anterior.id}\u0000${anterior.pack}` : valor;
+      ui.criatura.title = anterior?.id ?? '';
       ui.msg.textContent = 'No se pudo cargar la criatura (ver errores).';
       pintarAvisos();
       return false;
     }
     ui.criatura.value = valor;
+    ui.criatura.title = id;
     ui.msg.textContent = '';
     vaciar(ui.animacion);
     ui.animacion.append(el('option', {value: '', texto: '(ninguna)'}));
@@ -396,6 +445,7 @@ function montar() {
     if (!conservarEscenario) ui.escenario.value = '';
     ui.recargar.hidden = true;
     ui.vista.value = 'tercera';
+    mostrarCalidad();
     pintarPropiedades();
     fijarTiempo(0);
     recalcular();
@@ -409,7 +459,7 @@ function montar() {
     ui.criatura.append(el('option', {value: '', texto: grupos.length ? '(elige una criatura)' : '(no hay criaturas: usa --mundo o --pack)'}));
     for (const g of grupos) {
       const og = el('optgroup', {label: g.grupo});
-      for (const o of g.opciones) og.append(el('option', {value: o.valor, disabled: o.sinGeometria, texto: o.sinGeometria ? `${o.texto} — sin geometría` : o.texto}));
+      for (const o of g.opciones) og.append(el('option', {value: o.valor, title: o.id, disabled: o.sinGeometria, texto: o.sinGeometria ? `${o.texto} — sin geometría` : o.texto}));
       ui.criatura.append(og);
     }
     vaciar(ui.escenario);
@@ -425,6 +475,8 @@ function montar() {
     seleccionPendiente = true;
     limpiarErrores();
     control.limpiarDiagnosticos(opciones);
+    pintarExportando();
+    actualizarExportar();
     ui.msg.textContent = '';
     pintarAvisos();
     encolar(async () => {
@@ -458,6 +510,7 @@ function montar() {
         ui.recargar.hidden = true;
         ui.animacion.value = '';
         ui.vista.value = 'tercera';
+        mostrarCalidad();
         pintarPropiedades();
         recalcular();
         if (nombre) mostrarError(`El escenario ${nombre} no está disponible.`);
@@ -480,6 +533,7 @@ function montar() {
         if (!vigente()) return;
         ui.recargar.hidden = !e.conScript;
         ui.vista.value = control.opciones().vista;
+        mostrarCalidad();
         pintarPropiedades();
         ui.escenario.value = e.nombre;
         recalcular();
@@ -487,6 +541,40 @@ function montar() {
         if (vigente()) ui.msg.textContent = '';
       }
     });
+  });
+  ui.exportar.addEventListener('click', async () => {
+    if (exportando || seleccionPendiente || control.escenario() === undefined) return;
+    const idSeleccion = seleccion;
+    exportando = true;
+    ui.exportar.textContent = 'Exportando…';
+    exportandoNombre = control.escenario();
+    actualizarExportar();
+    pintarExportando();
+    verExportado();
+    let r;
+    try {
+      r = await control.exportarVideo({calidad: ui.calidad.value, luz: ui.luz.value});
+    } catch (e) {
+      r = {error: e?.message ?? String(e)};
+    }
+    exportando = false;
+    ui.exportar.textContent = 'Exportar vídeo';
+    actualizarExportar();
+    vaciar(ui.exportado);
+    if (r.descartado || idSeleccion !== seleccion) return;
+    if (r.error) { ui.exportado.append(el('p', {class: 'nota error', texto: r.error}), botonCerrar()); verExportado(); return; }
+    const v = r.resultado;
+    const propios = new Set(control.avisosVisibles()); // los del panel de avisos no se repiten bajo el vídeo
+    const url = `/api/animacion/video?archivo=${encodeURIComponent(v.archivo)}`;
+    ui.exportado.append(
+      el('video', {controls: true, src: url, width: '256', height: '256'}),
+      el('p', {class: 'fila'},
+        el('a', {class: 'boton', href: url, download: v.archivo, texto: 'Descargar vídeo'}),
+        botonCerrar()),
+      el('p', {class: 'nota', texto: [v.escenario, NOMBRE_CALIDAD[v.calidad] ?? v.calidad, v.luz, `${v.duracion_s} s`, `${v.tam} px`].filter((x) => x !== null && x !== undefined).join(' · ')}),
+      ...(Array.isArray(v.avisos) ? v.avisos : []).map(String).filter((a) => !propios.has(a)).map((a) => el('p', {class: 'nota', texto: a})),
+    );
+    verExportado();
   });
   ui.recargar.addEventListener('click', () => {
     if (!activa || ui.recargar.hidden || ui.recargar.disabled || seleccionPendiente) return;
@@ -505,6 +593,8 @@ function montar() {
   });
   ui.animacion.addEventListener('change', () => { control.elegirAnimacion(ui.animacion.value); recalcular({supuestos: false}); });
   ui.vista.addEventListener('change', () => { control.fijarOpciones({vista: ui.vista.value}); recalcular({supuestos: false}); });
+  ui.calidad.addEventListener('change', () => { ui.luzEtiqueta.hidden = ui.calidad.value !== 'juego'; invalidarDibujo(); });
+  ui.luz.addEventListener('change', invalidarDibujo);
   ui.ticks.addEventListener('change', () => { control.fijarOpciones({hastaTick: Number(ui.ticks.value)}); recalcular({supuestos: false}); });
   ui.jugar.addEventListener('click', () => { if (reproduciendo) pausar(); else reproducir(); });
   ui.barra.addEventListener('input', () => {

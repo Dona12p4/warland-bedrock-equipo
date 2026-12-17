@@ -204,6 +204,31 @@ test('GET /api/router: con la raíz externa real que aún no trae el espacio de 
   } finally { await srv.cerrar(); }
 });
 
+test('errores de /api/router y /api/ui no filtran el home (ni file:// ni rutas absolutas)', async () => {
+  // Home falso con ñ, creado en tiempo de ejecución; el HOME apunta a un enlace y la raíz externa vive detrás de él.
+  const base = fs.realpathSync(tmp('home-falso-'));
+  const real = path.join(base, 'home', 'Nuñez_Ángel');
+  fs.mkdirSync(path.join(real, 'Diseño', 'vacio'), {recursive: true});
+  fs.symlinkSync(path.join(base, 'home'), path.join(base, 'enlace'));
+  const antes = process.env.HOME;
+  process.env.HOME = path.join(base, 'enlace', 'Nuñez_Ángel');
+  const srv = await crearServidor({escenario: escObj, puerto: 0, raices: {escenarios: escenarioTemporal()}, router: {externalRoot: path.join(real, 'Diseño', 'vacio')}});
+  try {
+    for (const ruta of ['/api/router', '/api/ui']) {
+      const r = await pedir(`${srv.url}${ruta}`);
+      assert.equal(r.status, 500, `${ruta}: ${r.cuerpo}`);
+      const error = JSON.parse(r.cuerpo).error;
+      assert.match(error, /\S/);
+      assert.doesNotMatch(error, /Nu.ez|Ángel|Diseño|file:\/\//, ruta);
+      assert.doesNotMatch(error, /(^|[\s'"(])\/[\w.-]+\/[\w.-]+/, ruta);
+    }
+  } finally {
+    await srv.cerrar();
+    process.env.HOME = antes;
+    fs.rmSync(base, {recursive: true, force: true});
+  }
+});
+
 function hijo(args, extra = {}) {
   return spawnSync(process.execPath, args, {encoding: 'utf8', cwd: process.cwd(), timeout: 60000, ...extra});
 }
@@ -502,29 +527,71 @@ test('/api/ui se comprime con gzip si el cliente lo acepta (no-store se mantiene
 });
 
 // `--no-abrir`: el CLI no debe lanzar xdg-open (agentes y CI no abren pestañas en el escritorio del usuario).
-async function lanzarCli(args, {esperarMarca = false} = {}) {
+// Sondeo por condición, sin esperas fijas. El servidor escucha antes de lanzar xdg-open, así que en el caso negativo
+// la señal real es un CLI de control (sin la bandera) cuya marca sí aparece.
+async function esperar(condicion, {limiteMs = 30000, pasoMs = 50} = {}) {
+  for (const fin = Date.now() + limiteMs; Date.now() < fin;) {
+    if (condicion()) return true;
+    await new Promise((r) => setTimeout(r, pasoMs));
+  }
+  return false;
+}
+
+async function lanzarCli(args, dir, marca, cierres) {
   const {spawn} = await import('node:child_process');
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sim-xdg-'));
-  const marca = path.join(dir, 'abierto.txt');
-  fs.writeFileSync(path.join(dir, 'xdg-open'), `#!/bin/sh\necho "$1" > "${marca}"\n`, {mode: 0o755});
-  const hijo = spawn(process.execPath, ['tools/simulador/cli.mjs', 'menu_muestra', ...args], {env: {...process.env, PATH: `${dir}:${process.env.PATH}`}, stdio: ['ignore', 'pipe', 'pipe']});
+  const hijo = spawn(process.execPath, ['tools/simulador/cli.mjs', 'menu_muestra', ...args], {env: {...process.env, PATH: `${dir}:${process.env.PATH}`, MARCA: marca}, stdio: ['ignore', 'pipe', 'pipe']});
   let salida = '';
   hijo.stdout.on('data', (d) => { salida += d; });
-  try {
-    for (let i = 0; i < 100 && !/Simulador de/.test(salida); i++) await new Promise((r) => setTimeout(r, 100));
-    assert.match(salida, /Simulador de "menu_muestra" en http:\/\/127\.0\.0\.1:\d+/);
-    // Caso positivo: el lanzador arranca antes un hijo, así que se espera la marca (hasta ~5 s); en el negativo basta una espera corta.
-    if (esperarMarca) for (let i = 0; i < 50 && !fs.existsSync(marca); i++) await new Promise((r) => setTimeout(r, 100));
-    else await new Promise((r) => setTimeout(r, 500));
-    return fs.existsSync(marca);
-  } finally {
+  // Se registra el cierre antes de las aserciones: un fallo de arranque nunca deja vivo al CLI ni a su hijo.
+  cierres.push(async () => {
+    if (hijo.exitCode !== null || hijo.signalCode !== null) return;
+    const salio = new Promise((r) => hijo.once('exit', r));
     hijo.kill('SIGINT');
-    await new Promise((r) => hijo.once('exit', r));
-    fs.rmSync(dir, {recursive: true, force: true});
-  }
+    await salio;
+  });
+  const salido = () => hijo.exitCode !== null || hijo.signalCode !== null;
+  await esperar(() => /Simulador de/.test(salida) || salido());
+  assert.match(salida, /Simulador de "menu_muestra" en http:\/\/127\.0\.0\.1:\d+/, `el CLI no arrancó: ${salida}`);
 }
 
 test('cli: --no-abrir no lanza xdg-open; sin la bandera sí', {timeout: 60000}, async () => {
-  assert.equal(await lanzarCli(['--no-abrir']), false);
-  assert.equal(await lanzarCli([], {esperarMarca: true}), true);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sim-xdg-'));
+  fs.writeFileSync(path.join(dir, 'xdg-open'), '#!/bin/sh\necho "$1" > "$MARCA"\n', {mode: 0o755});
+  const sin = path.join(dir, 'sin.txt');
+  const con = path.join(dir, 'con.txt');
+  const cierres = [];
+  try {
+    await lanzarCli(['--no-abrir'], dir, sin, cierres);
+    await lanzarCli([], dir, con, cierres);
+    assert.ok(await esperar(() => fs.existsSync(con)), 'sin la bandera el CLI abre el navegador');
+    assert.equal(fs.existsSync(sin), false, '--no-abrir no debe abrir el navegador');
+  } finally {
+    for (const cerrar of cierres) await cerrar();
+    fs.rmSync(dir, {recursive: true, force: true});
+  }
+});
+
+test('GET /api/ui: avisos de lectura (ELOOP) sin ruta absoluta ni usuario', async () => {
+  const base = fs.realpathSync(tmp('home-avisos-'));
+  const home = path.join(base, 'Nuñez_Ángel');
+  const {escenario, dir} = escenarioConRp();
+  const rp = path.join(home, 'rp');
+  fs.mkdirSync(home);
+  fs.cpSync(dir, rp, {recursive: true});
+  const defsRuta = path.join(rp, 'ui/_ui_defs.json');
+  const defs = JSON.parse(fs.readFileSync(defsRuta, 'utf8'));
+  fs.writeFileSync(defsRuta, JSON.stringify({ui_defs: [...defs.ui_defs, 'ui/extra.json']}));
+  fs.symlinkSync('extra.json', path.join(rp, 'ui/extra.json')); // enlace a sí mismo: ELOOP con la ruta en el mensaje
+  escenario.rutas.consumidores[0].rpPath = rp;
+  const antes = process.env.HOME;
+  process.env.HOME = home;
+  try {
+    const r = cargarRecursosUi({escenario, router: routerFx(), cliente: clienteInventado()});
+    const texto = r.avisos.join('|');
+    assert.match(texto, /extra\.json no se pudo leer/);
+    assert.doesNotMatch(texto, /Nu.ez|Ángel|\/tmp\//);
+  } finally {
+    process.env.HOME = antes;
+    fs.rmSync(base, {recursive: true, force: true});
+  }
 });

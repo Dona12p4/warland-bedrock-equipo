@@ -1,12 +1,16 @@
 // Modelo del panel lateral, sin DOM.
 import {quitarCodigos} from './modo_texto.js';
 
-const TIPOS_CONOCIDOS = new Set(['chat', 'actionbar', 'sonido', 'scriptevent', 'formulario', 'registro', 'error', 'no_simulado', 'consola']);
+const TIPOS_CONOCIDOS = new Set(['chat', 'actionbar', 'sonido', 'scriptevent', 'formulario', 'registro', 'error', 'no_simulado', 'consola', 'marca']);
 const linea = (e) => `[${e.tick}] ${e.jugador ?? ''}${e.jugador ? ': ' : ''}${quitarCodigos(e.texto)}`;
 
 const AVISO_APROXIMADO = 'dibujo aproximado: no es exacto al píxel';
 
 export function clasificarAviso(entrada) {
+  // Las marcas son efectos observables, no avisos; solo `aviso` va sin tick para que se deduplique.
+  if (entrada?.tipo === 'marca' && entrada.marca?.tipo === 'aviso') return `aviso: ${entrada.marca.texto ?? entrada.marca.api}`;
+  // `playsound` con volumenMin solo deja esta marca: sin ella el aviso real no saldría en ningún sitio.
+  if (entrada?.tipo === 'marca' && entrada.marca?.tipo === 'comando_no_simulado') return `no simulado: ${entrada.marca.comando ?? entrada.marca.api}: ${entrada.marca.motivo ?? entrada.marca.texto}`;
   if (!entrada || typeof entrada !== 'object' || TIPOS_CONOCIDOS.has(entrada.tipo)) return;
   return `[${entrada.tick}] ${entrada.tipo}: ${entrada.mensaje ?? entrada.titulo ?? entrada.api ?? JSON.stringify(entrada)}`;
 }

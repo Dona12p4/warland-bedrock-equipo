@@ -10,6 +10,9 @@ import {combinarSupuestos, describirSupuestos} from './supuestos.js';
 import {crearInforme} from '../revisor/informe.js';
 import {DURACION_MINIMA, cercana} from '../packs/cercania.js';
 
+/** Un solo texto para la vista previa y la exportación, para que se deduplique. */
+export const avisoSonidoSinArchivo = (id) => `sonido '${id}': sin archivo en el paquete, se omite del audio`;
+
 export const TICKS_POR_SEGUNDO = 20;
 export const MAX_TICKS = 12000;
 export const MAX_FOTOGRAMAS = 150000;
@@ -211,7 +214,7 @@ function simularCliente({def, paquete, eventos, supuestos, hastaTick, fps, aviso
     const s = paquete?.sonidos?.[id];
     const o = {tipo: 'sonido', id, ...extra};
     if (!s || !Array.isArray(s.archivos) || s.archivos.length === 0) {
-      if (!informeSonidos.has(id)) { informeSonidos.add(id); avisos?.aviso(`sonido '${id}' no está definido en el paquete; se reproduce sin duración`); }
+      if (!informeSonidos.has(id)) { informeSonidos.add(id); avisos?.aviso(avisoSonidoSinArchivo(id)); }
       return o;
     }
     const i = 0;

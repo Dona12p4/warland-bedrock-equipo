@@ -11,20 +11,25 @@ const RAIZ = (() => {
   return d;
 })();
 
+// El home puede ser un enlace (`/home/x` -> `/var/home/x`): los mensajes del sistema traen la ruta resuelta.
+const realHome = () => { try { return fs.realpathSync(os.homedir()); } catch { return os.homedir(); } };
+
 /**
  * Quita rutas absolutas de un mensaje (URL `file://`, raíz externa, raíz del proyecto, directorio de trabajo y home).
  * Con `generico`, cualquier otra ruta absoluta que quede se sustituye por `<ruta>/<último segmento>`.
  */
 export function sinRutas(mensaje, {generico = false} = {}) {
   let m = String(mensaje).replace(/file:\/\/[^\s'"`()<>]*/g, '<archivo>');
-  const sustituciones = [[rutaExterna(''), '<raíz externa>'], [RAIZ, '.'], [process.cwd(), '.'], [os.homedir(), '~']];
-  for (const [ruta, marca] of sustituciones) {
-    const r = ruta.replace(/[\\/]+$/, '');
-    if (r.length > 1) m = m.split(r).join(marca);
+  const sustituciones = [[rutaExterna(''), '<raíz externa>'], [RAIZ, '.'], [process.cwd(), '.'], [os.homedir(), '~'], [realHome(), '~']];
+  // Solo en el límite de un segmento (`/home/ana` no toca `/home/anabel`) y la ruta más larga primero.
+  for (const [ruta, marca] of sustituciones.map(([r, x]) => [r.replace(/[\\/]+$/, ''), x]).sort((a, b) => b[0].length - a[0].length)) {
+    if (ruta.length > 1) m = m.replace(new RegExp(`${ruta.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=[\\\\/]|$|[^\\p{L}\\p{N}_.@+-])`, 'gu'), () => marca);
   }
   // Una ruta sigue a una marca (`<raíz externa>/x/y`) o ya está sustituida: no se toca. Los directorios pueden llevar
   // espacios internos ("Mis packs/..."); el último segmento no (no hay forma de saber dónde acaba la ruta en el texto).
-  const SEG = '[\\w.@+-]+';
-  if (generico) m = m.replace(new RegExp(`(?<![\\w<>~.\\-)/])\\/(?:${SEG}(?: ${SEG})*\\/)*${SEG}`, 'g'), (p) => `<ruta>/${p.slice(p.lastIndexOf('/') + 1)}`);
+  const SEG = '[\\p{L}\\p{N}_.@+-]+';
+  // Los nombres bajo el home (`~/Diseño/a.json`) también delatan al usuario: en modo genérico solo queda el último segmento.
+  if (generico) m = m.replace(new RegExp(`(?<![\\p{L}\\p{N}_.])~\\/(?:${SEG}(?: ${SEG})*\\/)*${SEG}`, 'gu'), (p) => `<ruta>/${p.slice(p.lastIndexOf('/') + 1)}`);
+  if (generico) m = m.replace(new RegExp(`(?<![\\p{L}\\p{N}_<>~.\\-)/])\\/(?:${SEG}(?: ${SEG})*\\/)*${SEG}`, 'gu'), (p) => `<ruta>/${p.slice(p.lastIndexOf('/') + 1)}`);
   return m;
 }

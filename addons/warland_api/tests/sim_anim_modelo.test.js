@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 
 const imp = (r) => import(pathToFileURL(path.resolve(r)).href);
@@ -320,4 +321,182 @@ test('imagen vacía: textura transparente avisa (tras cargarla), con textura opa
   await o.cargarTextura('prueba:criatura', 'textures/prueba');
   o.dibujar(0);
   assert.ok(!o.avisosVisibles().some((a) => vacia.test(a) || /100 % transparente/.test(a)), o.avisosVisibles().join('|'));
+});
+
+// ---- calidad 'juego' en la página ----
+const hash = (img) => createHash('sha256').update(img.rgba).digest('hex');
+const cielo = (img) => [...img.rgba.slice(0, 4)].join(',');
+async function controlJuego(leerImagen, escenario) {
+  const avisos = [];
+  const c = crearControlAnimaciones({peticion: peticionDe(paquete()).peticion, leerImagen, avisos: {aviso: (t) => avisos.push(t)}});
+  await c.cargarCriatura('prueba:criatura', 'prueba');
+  if (escenario) await c.aplicarEscenario(escenario);
+  await c.cargarTextura('prueba:criatura', 'textures/prueba');
+  return c;
+}
+const sinVanilla = (urls) => async (url) => {
+  if (url.startsWith('/vanilla/')) { urls.push(url); throw new Error('textura no disponible (404)'); }
+  return IMAGEN();
+};
+const asentar = () => new Promise((r) => setTimeout(r, 5));
+
+test('calidad: basica es idéntica a no pasar calidad, juego pinta cielo y la luz cambia el cielo', async () => {
+  const urls = [];
+  const c = await controlJuego(sinVanilla(urls));
+  assert.equal(hash(c.dibujar(0, {calidad: 'basica'})), hash(c.dibujar(0)));
+  const j = c.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  const dia = c.dibujar(0, {calidad: 'juego'});
+  assert.notEqual(hash(dia), hash(c.dibujar(0)));
+  assert.notEqual(cielo(dia), cielo(c.dibujar(0)), 'la esquina superior es cielo, no el fondo transparente');
+  assert.notEqual(cielo(c.dibujar(0, {calidad: 'juego', luz: 'noche'})), cielo(dia));
+  assert.ok(j.pendientes > 0);
+});
+
+test('calidad: desconocida avisa con el mensaje de errorCalidad y dibuja básica', async () => {
+  const errores = [];
+  const c = crearControlAnimaciones({peticion: peticionDe(paquete()).peticion, leerImagen: IMAGEN, avisos: {error: (t) => errores.push(t)}});
+  await c.cargarCriatura('prueba:criatura', 'prueba');
+  assert.equal(hash(c.dibujar(0, {calidad: 'mala'})), hash(c.dibujar(0)));
+  assert.ok(errores.some((e) => e.includes("se esperaba 'basica' o 'juego'")), errores.join('|'));
+});
+
+test('calidad juego: un 404 de textura vanilla se pide una sola vez y avisa del suelo plano', async () => {
+  const urls = [];
+  const c = await controlJuego(sinVanilla(urls));
+  c.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  for (let i = 0; i < 10; i++) c.dibujar(i / 10, {calidad: 'juego'});
+  assert.deepEqual(urls.sort(), ['/vanilla/textures/blocks/grass_top', '/vanilla/textures/misc/enchanted_item_glint']);
+  assert.ok(c.avisosVisibles().some((a) => /suelo de color plano/.test(a)), c.avisosVisibles().join('|'));
+  assert.ok(c.supuestosAplicados().some((s) => /sin calibrar/.test(s)));
+});
+
+test('calidad: al volver a basica no queda ningún aviso ni supuesto de juego', async () => {
+  const c = await controlJuego(sinVanilla([]));
+  c.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  c.dibujar(0, {calidad: 'juego'});
+  assert.ok(c.avisosVisibles().some((a) => /suelo de color plano/.test(a)));
+  c.dibujar(0, {calidad: 'basica'});
+  assert.ok(!c.avisosVisibles().some((a) => /suelo|juego/.test(a)), c.avisosVisibles().join('|'));
+  assert.ok(!c.supuestosAplicados().some((s) => /perfil juego/.test(s)));
+});
+
+test('calidad: luz y fondo del escenario se usan, y luz del selector manda', async () => {
+  const esc = {nombre: 'e', animacion: {criatura: {id: 'prueba:criatura'}, hastaTick: 40, calidad: 'juego', luz: 'noche', fondo: [9, 8, 7, 255]}};
+  const c = await controlJuego(sinVanilla([]), esc);
+  assert.equal(c.opciones().calidad, 'juego');
+  const a = c.dibujar(0, {calidad: 'juego'});
+  assert.equal(cielo(a), '9,8,7,255');
+  const b = c.dibujar(0, {calidad: 'juego', luz: 'dia'});
+  assert.equal(cielo(b), '9,8,7,255');
+  assert.notEqual(hash(a), hash(b), 'la luz del selector cambia el color de la entidad');
+});
+
+test('calidad juego: textura transparente con geometría válida sigue avisando imagen vacía; opaca no', async () => {
+  const vacia = /^imagen vacía/;
+  const t = await controlJuego(async (url) => (url.startsWith('/vanilla/') ? IMAGEN() : TRANSPARENTE()));
+  t.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  t.dibujar(0, {calidad: 'juego'});
+  const av = t.avisosVisibles();
+  assert.ok(av.some((a) => vacia.test(a)), av.join('|'));
+  assert.ok(av.some((a) => /100 % transparente/.test(a)), av.join('|'));
+  const o = await controlJuego(async () => IMAGEN());
+  o.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  o.dibujar(0, {calidad: 'juego'});
+  assert.ok(!o.avisosVisibles().some((a) => vacia.test(a)), o.avisosVisibles().join('|'));
+});
+
+test('calidad juego: avisos de luz y fondo inválidos desaparecen al corregir o volver a basica', async () => {
+  const esc = {nombre: 'e', animacion: {criatura: {id: 'prueba:criatura'}, hastaTick: 40, fondo: 'raro'}};
+  const c = await controlJuego(sinVanilla([]), esc);
+  const hay = (re) => c.avisosVisibles().some((a) => re.test(a));
+  c.dibujar(0, {calidad: 'juego', luz: 'rara'});
+  assert.ok(hay(/^luz:/) && hay(/^fondo:/));
+  c.dibujar(0, {calidad: 'juego', luz: 'noche'});
+  assert.ok(!hay(/^luz:/) && hay(/^fondo:/), 'la luz corregida ya no avisa');
+  c.dibujar(0, {calidad: 'basica'});
+  assert.ok(!hay(/^luz:/) && !hay(/^fondo:/), 'en basica no queda ninguno');
+});
+
+test('calidad juego: cambiar de escenario o de criatura limpia los supuestos del perfil', async () => {
+  const c = await controlJuego(sinVanilla([]));
+  c.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  c.dibujar(0, {calidad: 'juego'});
+  assert.ok(c.supuestosAplicados().some((s) => /perfil juego/.test(s)));
+  c.limpiarDiagnosticos();
+  assert.ok(!c.supuestosAplicados().some((s) => /perfil juego/.test(s)));
+  c.dibujar(0, {calidad: 'juego'});
+  assert.ok(c.supuestosAplicados().some((s) => /perfil juego/.test(s)));
+  c.limpiarEscenario();
+  c.limpiarDiagnosticos();
+  assert.ok(!c.supuestosAplicados().some((s) => /perfil juego/.test(s)));
+});
+
+test('calidad juego: la pasada extra de entidad vacía corre una vez por fotograma, no por cuadro', async () => {
+  const c = await controlJuego(async (url) => (url.startsWith('/vanilla/') ? IMAGEN() : TRANSPARENTE()));
+  c.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  c.dibujar(0, {calidad: 'juego'});
+  const base = c.pasadasEntidad();
+  for (let i = 0; i < 5; i++) c.dibujar(0, {calidad: 'juego'});
+  c.dibujar(0.001, {calidad: 'juego'}); // mismo fotograma
+  assert.equal(c.pasadasEntidad() - base, 0, 'el mismo fotograma ya se juzgó');
+  c.dibujar(0.5, {calidad: 'juego'});
+  assert.equal(c.pasadasEntidad() - base, 1, 'otro fotograma, otra pasada');
+  c.dibujar(0.5, {calidad: 'juego'});
+  assert.equal(c.pasadasEntidad() - base, 1);
+  const o = await controlJuego(async () => IMAGEN());
+  o.dibujar(0, {calidad: 'juego'});
+  await asentar();
+  o.dibujar(0, {calidad: 'juego'});
+  const n = o.pasadasEntidad();
+  o.dibujar(0.5, {calidad: 'juego'});
+  assert.equal(o.pasadasEntidad(), n, 'con una imagen con entidad no se juzga más');
+});
+
+test('exportarVideo: envía escenario, origen, calidad y luz; traduce 409, 503 y 422; descarta lo tardío', async () => {
+  const esc = {nombre: 'e', origen: 'pack:0', animacion: {criatura: {id: 'prueba:criatura'}}};
+  const pedidos = [];
+  let respuesta = {estado: 200, cuerpo: {archivo: 'v.mp4', escenario: 'e', calidad: 'juego', luz: 'noche', duracion_s: 2, tam: 256}};
+  let espera;
+  const peticion = async (ruta, op) => {
+    if (ruta.endsWith('/video')) {
+      pedidos.push({ruta, op});
+      if (espera) await espera;
+      return respuesta;
+    }
+    return {estado: 404, cuerpo: {}};
+  };
+  const c = crearControlAnimaciones({peticion});
+  assert.deepEqual(await c.exportarVideo({}), {error: 'No hay escenario seleccionado'});
+  assert.equal(pedidos.length, 0);
+  await c.aplicarEscenario(esc);
+  assert.equal((await c.exportarVideo({calidad: 'juego', luz: 'noche'})).resultado.archivo, 'v.mp4');
+  assert.deepEqual(pedidos[0].op, {metodo: 'POST', cuerpo: {escenario: 'e', origen: 'pack:0', calidad: 'juego', luz: 'noche'}});
+  await c.exportarVideo({calidad: 'juego', luz: 'escenario'});
+  assert.deepEqual(pedidos[1].op.cuerpo, {escenario: 'e', origen: 'pack:0', calidad: 'juego'}, "luz 'escenario' no se envía");
+  await c.exportarVideo({calidad: 'basica', luz: 'noche'});
+  assert.deepEqual(pedidos[2].op.cuerpo, {escenario: 'e', origen: 'pack:0', calidad: 'basica'}, 'con básica no se envía luz');
+  respuesta = {estado: 409, cuerpo: {error: 'Ya hay otra ejecución en curso (script o vídeo)'}};
+  assert.deepEqual(await c.exportarVideo({}), {error: 'Ya hay otra ejecución en curso'});
+  respuesta = {estado: 503, cuerpo: {error: 'ffmpeg'}};
+  assert.deepEqual(await c.exportarVideo({}), {error: 'Falta ffmpeg en el equipo'});
+  respuesta = {estado: 422, cuerpo: {error: 'traza: falta la criatura'}};
+  assert.deepEqual(await c.exportarVideo({}), {error: 'traza: falta la criatura'});
+  const peticionFalla = crearControlAnimaciones({peticion: async (ruta) => { if (ruta.endsWith('/video')) throw new Error('sin red'); return {estado: 404, cuerpo: {}}; }});
+  await peticionFalla.aplicarEscenario(esc);
+  assert.deepEqual(await peticionFalla.exportarVideo({}), {error: 'sin red'});
+  // respuesta tardía tras cambiar de escenario
+  respuesta = {estado: 200, cuerpo: {archivo: 'tarde.mp4'}};
+  let soltar;
+  espera = new Promise((res) => { soltar = res; });
+  const tardia = c.exportarVideo({});
+  await c.aplicarEscenario({...esc, nombre: 'otro'});
+  soltar();
+  assert.deepEqual(await tardia, {descartado: true});
 });

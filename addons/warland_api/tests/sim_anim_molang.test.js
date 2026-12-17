@@ -152,3 +152,28 @@ test('el sufijo f de los números (0.0f, 1f) es un flotante, no un error', () =>
   assert.equal(ev('2f * 3F'), 6);
   assert.deepEqual(avisos(), []);
 });
+
+test('compilarMolang: el aviso de sintaxis rota recorta a 80 caracteres y termina en …', () => {
+  const {ev, avisos} = nuevo();
+  const largo = `1 + ${'2 + '.repeat(30)}`;
+  ev(largo);
+  assert.ok(avisos().includes(`Molang no analizable: ${largo.slice(0, 80)}…`), avisos().join('\n'));
+});
+
+test('compilarMolang: un texto roto corto no lleva …', () => {
+  const {ev, avisos} = nuevo();
+  ev('1 +');
+  assert.ok(avisos().includes('Molang no analizable: 1 +'), avisos().join('\n'));
+});
+
+test('evaluar: resultado no finito y error de evaluación recortan con … si la expresión pasa de 80', () => {
+  const {inf, ctx} = nuevo();
+  const texto = 'x'.repeat(100);
+  assert.equal(evaluar({texto, sentencias: [{e: () => Infinity}]}, ctx), 0);
+  assert.equal(evaluar({texto, sentencias: [{e: () => { throw new Error('falla'); }}]}, ctx), 0);
+  assert.equal(evaluar({texto: 'corta', sentencias: [{e: () => Infinity}]}, ctx), 0);
+  const a = inf.resultado().avisos;
+  assert.ok(a.includes(`Molang: resultado no finito en '${'x'.repeat(80)}…'; supuesto 0`), a.join('\n'));
+  assert.ok(a.includes(`Molang: error al evaluar '${'x'.repeat(80)}…' (falla); supuesto 0`), a.join('\n'));
+  assert.ok(a.includes("Molang: resultado no finito en 'corta'; supuesto 0"), a.join('\n'));
+});

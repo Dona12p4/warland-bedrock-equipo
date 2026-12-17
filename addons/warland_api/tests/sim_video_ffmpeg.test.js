@@ -9,6 +9,7 @@ import {pathToFileURL} from 'node:url';
 const imp = (p) => import(pathToFileURL(path.resolve(p)).href);
 const {localizarFfmpeg, abrirCodificador, sondear, ErrorFfmpeg} = await imp('tools/simulador/animacion/ffmpeg.mjs');
 const {eventosSonidoDe, construirFiltroAudio, medirSilencioInicial} = await imp('tools/simulador/animacion/mezcla_audio.mjs');
+const {avisoSonidoSinArchivo} = await imp('tools/simulador/animacion/linea_tiempo.js');
 const {ajustesSonido} = await imp('tools/simulador/animacion/paquete.mjs');
 const {abrirFuentes} = await imp('tools/simulador/animacion/fuentes_criaturas.mjs');
 const {crearPack, packCriatura} = await imp('tests/helpers/packs_prueba.mjs');
@@ -122,7 +123,7 @@ test('eventosSonidoDe: omite sin archivo y t_s negativo con aviso; dos sonidos d
   assert.equal(r.length, 2);
   assert.deepEqual(r.map((e) => [e.t_s, e.id, e.volumen, e.tono, e.silencio_inicial_ms]), [[0.5, id, 1, 1, 0], [0.5, id, 1, 1, 0]]);
   assert.ok(r[0].bytes.length > 0);
-  assert.ok(avisos.includes('sonido sin.definir: sin archivo, se omite'), avisos.join('\n'));
+  assert.ok(avisos.includes(avisoSonidoSinArchivo('sin.definir')), avisos.join('\n'));
   assert.ok(avisos.some((a) => /antes de t = 0/.test(a)), avisos.join('\n'));
   assert.deepEqual(omitidos.map((o) => o.id), ['sin.definir', id]);
   assert.ok(omitidos.every((o) => typeof o.omitido === 'string'));

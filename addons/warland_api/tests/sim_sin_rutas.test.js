@@ -16,3 +16,41 @@ test('genérico: directorios con espacios en una ruta desconocida', () => {
 test('genérico: dos rutas separadas por texto siguen siendo dos rutas', () => {
   assert.equal(sinRutas('ver /var/tmp/a.json y /var/tmp/b', {generico: true}), 'ver <ruta>/a.json y <ruta>/b');
 });
+
+// Home falso construido en tiempo de ejecución (nunca el usuario real): con ñ, tildes y un enlace simbólico.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+function conHomeFalso(fn) {
+  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sim-home-')));
+  const home = path.join(base, 'home', 'Nuñez_Ángel');
+  fs.mkdirSync(path.join(home, 'Diseño'), {recursive: true});
+  const enlace = path.join(base, 'enlace');
+  fs.symlinkSync(path.join(base, 'home'), enlace);
+  const antes = process.env.HOME;
+  process.env.HOME = path.join(enlace, 'Nuñez_Ángel'); // el home «oficial» es el enlace; el real queda detrás
+  try { return fn({home, enlace: path.join(enlace, 'Nuñez_Ángel')}); } finally {
+    process.env.HOME = antes;
+    fs.rmSync(base, {recursive: true, force: true});
+  }
+}
+
+test('genérico: ruta del home con ñ y tildes no deja usuario ni carpeta', () => conHomeFalso(({home, enlace}) => {
+  for (const h of [home, enlace]) {
+    const m = sinRutas(`ENOENT '${h}/Diseño/a.json'`, {generico: true});
+    assert.doesNotMatch(m, /Nu.ez|Ángel|Diseño/);
+  }
+}));
+
+test('file:// con ruta del home queda como <archivo>', () => conHomeFalso(({home}) => {
+  assert.equal(sinRutas(`falla en file://${home}/x/y.mjs:3`), 'falla en <archivo>');
+}));
+
+test('el home solo se sustituye en el límite de un segmento', () => {
+  const antes = process.env.HOME;
+  process.env.HOME = '/srv/fake/ana';
+  try {
+    assert.equal(sinRutas('a /srv/fake/ana/x y /srv/fake/anabel/x'), 'a ~/x y /srv/fake/anabel/x');
+  } finally { process.env.HOME = antes; }
+});

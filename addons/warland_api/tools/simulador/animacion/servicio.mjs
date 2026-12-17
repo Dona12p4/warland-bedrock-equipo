@@ -3,6 +3,7 @@
 // (`bytesTextura`, `bytesSonido`), nunca uniendo texto del cliente a una ruta; una textura o un sonido solo se entrega si
 // figura en el paquete de esa criatura.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import {abrirFuentes, listarCriaturas, mundoPorDefecto} from './fuentes_criaturas.mjs';
@@ -10,7 +11,11 @@ import {construirPaquete, conSonidos, bytesTextura, bytesSonido, ErrorCriatura} 
 import {listarEscenariosAnimacion, cargarEscenarioAnimacion, DIR_ESCENARIOS_ANIMACION} from './escenario_animacion.mjs';
 import {sinRutas} from '../sin_rutas.mjs';
 import {packsDelMundo, packsDelRegistro} from '../packs/mundo.mjs';
-import {ejecutarBloque} from './ejecutar.mjs';
+import {ejecutarBloque, ejecutarAnimacion, TAM_POR_DEFECTO} from './ejecutar.mjs';
+import {generarVideo} from './video.mjs';
+import {ErrorFfmpeg} from './ffmpeg.mjs';
+import {errorCalidad, errorLuz} from './calidad.js';
+import {PERFIL_JUEGO} from '../dibujo/perfil_juego.js';
 import {ErrorEscenario} from './linea_tiempo.js';
 import {SUPUESTOS_POR_DEFECTO} from './supuestos.js';
 
@@ -20,7 +25,9 @@ const MAX_TEXTO = 300;
 const MAX_NOMBRE = 100;
 const MAX_CUERPO = 2048;
 const MAX_CACHE_SCRIPT = 4;
-const CAMPOS_ESCENARIO = ['criatura', 'vista', 'supuestos', 'consultas', 'propiedades', 'variables', 'variante', 'observar', 'eventos', 'hastaTick', 'clientes'];
+const MAX_VIDEOS = 10;
+const NOMBRE_VIDEO = /^[A-Za-z0-9_-]+\.mp4$/;
+const CAMPOS_ESCENARIO = ['criatura', 'vista', 'supuestos', 'consultas', 'propiedades', 'variables', 'variante', 'observar', 'eventos', 'hastaTick', 'clientes', 'calidad', 'luz', 'fondo'];
 
 /** Opciones por defecto: lo dado, o `WARLAND_SIM_ANIM_FUENTES` (JSON `{mundo?, packs?}`), o el mundo de pruebas / el registro. */
 function opcionesDeFuentes(animacion, entorno) {
@@ -34,11 +41,13 @@ function opcionesDeFuentes(animacion, entorno) {
     registro = false;
     if (!mundo && !packs.length) { mundo = mundoPorDefecto(); registro = !mundo; }
   }
-  return {registro, mundo, packs, ...(o.cliente !== undefined ? {cliente: o.cliente} : {}), escenarios: typeof o.escenarios === 'string' ? o.escenarios : DIR_ESCENARIOS_ANIMACION};
+  return {registro, mundo, packs, ...(o.cliente !== undefined ? {cliente: o.cliente} : {}), escenarios: typeof o.escenarios === 'string' ? o.escenarios : DIR_ESCENARIOS_ANIMACION,
+    dirVideos: typeof o.dirVideos === 'string' ? o.dirVideos : path.join(os.tmpdir(), `warland-simulador-videos-${process.getuid?.() ?? 'u'}`)};
 }
 
 /** @returns {{manejar(ruta: string, url: URL, req, res, responder: Function): boolean}} `true` si la ruta era suya. */
-export function crearServicioAnimacion({animacion, router = {}} = {}) {
+/** `clienteVanilla`: función que da el cliente vanilla del servidor (el mismo de `/vanilla/`); `generador`: sustituto de `generarVideo` (solo pruebas). */
+export function crearServicioAnimacion({animacion, router = {}, clienteVanilla, generador = generarVideo} = {}) {
   const op = opcionesDeFuentes(animacion, process.env.WARLAND_SIM_ANIM_FUENTES);
   let fuentes;
   let falloFuentes;
@@ -131,6 +140,7 @@ export function crearServicioAnimacion({animacion, router = {}} = {}) {
 
   const cacheScripts = new Map(); // `${escenario}\0${origen}` → {sello, resultado}
   let ocupado = false;
+  const cierre = new AbortController(); // al cerrar el servidor se corta la exportación en curso (y con ella su ffmpeg)
   const selloDe = (nombre) => { try { const st = fs.statSync(path.resolve(op.escenarios, `${nombre}.mjs`)); return `${st.size}:${Math.trunc(st.mtimeMs)}`; } catch { return undefined; } };
 
   const leerCuerpo = (req) => new Promise((resolve) => {
@@ -142,9 +152,8 @@ export function crearServicioAnimacion({animacion, router = {}} = {}) {
     req.on('error', () => resolve({largo: true}));
   });
 
-  /** POST /api/animacion/script: ejecuta el bloque `script` de un escenario de la lista y devuelve sus marcas. */
-  async function ejecutarScript(req, res, responder) {
-    const aqui = (estado, obj) => json(res, responder, estado, obj, req);
+  /** Valida la petición (Origin, tipo, tamaño, JSON, escenario y origen por id) como `ejecutarScript`; devuelve `{cuerpo, nombre, lista, elegido}` (lo usan los dos POST) o responde y devuelve `undefined`. */
+  async function leerPeticion(req, aqui) {
     const origenHttp = req.headers.origin;
     if (typeof origenHttp !== 'string' || origenHttp !== `http://${req.headers.host}`) return aqui(403, {error: 'Origin obligatorio y propio'});
     if (!/^application\/json\s*(;|$)/i.test(String(req.headers['content-type'] ?? ''))) return aqui(415, {error: 'Content-Type debe ser application/json'});
@@ -153,7 +162,7 @@ export function crearServicioAnimacion({animacion, router = {}} = {}) {
     let cuerpo;
     try { cuerpo = JSON.parse(texto); } catch { return aqui(400, {error: 'JSON no válido'}); }
     if (cuerpo === null || typeof cuerpo !== 'object' || Array.isArray(cuerpo)) return aqui(400, {error: 'se esperaba un objeto {escenario, origen?}'});
-    const {escenario: nombre, origen: idOrigen, forzar} = cuerpo;
+    const {escenario: nombre, origen: idOrigen} = cuerpo;
     if (typeof nombre !== 'string' || typeof idOrigen !== 'string' && idOrigen !== undefined) return aqui(400, {error: 'escenario (y origen) deben ser texto'});
     if (nombre.length > MAX_NOMBRE || !/^[A-Za-z0-9_-]+$/.test(nombre) || !listarEscenariosAnimacion({dir: op.escenarios}).includes(nombre)) return aqui(404, {error: 'escenario desconocido'});
     if (idOrigen !== undefined && (idOrigen.length > MAX_TEXTO || idOrigen.includes('\0'))) return aqui(404, {error: 'origen desconocido'});
@@ -163,7 +172,40 @@ export function crearServicioAnimacion({animacion, router = {}} = {}) {
       elegido = lista.find((x) => x.id === idOrigen);
       if (!elegido) return aqui(404, {error: 'origen desconocido'});
     }
-    if (ocupado) return aqui(409, {error: 'ya hay un script en ejecución; vuelve a intentarlo cuando termine'});
+    return {cuerpo, nombre, lista, elegido};
+  }
+
+  /** Nombre único `<escenario>_<calidad>_<AAAAMMDD-HHMMSS-mmm>[_n]` y borrado de los MP4 (y `.json`) más antiguos tras los últimos `MAX_VIDEOS`. */
+  /** La carpeta de vídeos debe ser un directorio real (no enlace) del usuario actual; `crear` la crea con 0700 si falta. Devuelve `true` si es segura. */
+  const carpetaSegura = (crear) => {
+    try {
+      if (crear) fs.mkdirSync(op.dirVideos, {recursive: true, mode: 0o700});
+      const st = fs.lstatSync(op.dirVideos);
+      return st.isDirectory() && (process.getuid === undefined || st.uid === process.getuid());
+    } catch { return false; }
+  };
+  const ocupadoNombre = (f) => { try { fs.lstatSync(f); return true; } catch { return false; } }; // lstat: un enlace roto o plantado también cuenta como ocupado
+  const nombreVideo = (nombre, calidad) => {
+    const sello = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').replace('.', '-').replace('Z', '');
+    const raiz = `${nombre}_${calidad}_${sello}`;
+    let n = raiz;
+    for (let i = 2; ocupadoNombre(path.join(op.dirVideos, `${n}.mp4`)); i++) n = `${raiz}_${i}`;
+    return n;
+  };
+  const podarVideos = () => {
+    const mtime = (f) => { try { return fs.statSync(path.join(op.dirVideos, f)).mtimeMs; } catch { return undefined; } }; // otro simulador pudo borrarlo
+    const mp4 = fs.readdirSync(op.dirVideos).filter((f) => NOMBRE_VIDEO.test(f)).map((f) => ({f, t: mtime(f)})).filter((x) => x.t !== undefined).sort((a, b) => b.t - a.t || (a.f < b.f ? 1 : -1));
+    for (const {f} of mp4.slice(MAX_VIDEOS)) for (const x of [f, f.replace(/\.mp4$/, '.json')]) fs.rmSync(path.join(op.dirVideos, x), {force: true});
+  };
+
+  /** POST /api/animacion/script: ejecuta el bloque `script` de un escenario de la lista y devuelve sus marcas. */
+  async function ejecutarScript(req, res, responder) {
+    const aqui = (estado, obj) => json(res, responder, estado, obj, req);
+    const p = await leerPeticion(req, aqui);
+    if (!p) return;
+    const {nombre, lista, cuerpo: {forzar}} = p;
+    let elegido = p.elegido;
+    if (ocupado) return aqui(409, {error: 'Ya hay otra ejecución en curso (script o vídeo)'});
     ocupado = true;
     try {
       let e;
@@ -195,7 +237,71 @@ export function crearServicioAnimacion({animacion, router = {}} = {}) {
     } finally { ocupado = false; }
   }
 
+
+  /** POST /api/animacion/video: dibuja el escenario de la lista con la calidad pedida y lo codifica a MP4 en la carpeta de vídeos del servidor. */
+  async function exportarVideo(req, res, responder) {
+    const aqui = (estado, obj) => json(res, responder, estado, obj, req);
+    const p = await leerPeticion(req, aqui);
+    if (!p) return;
+    const {nombre, lista, cuerpo: {calidad = 'basica', luz}} = p;
+    if (errorCalidad(calidad)) return aqui(400, {error: `calidad: ${errorCalidad(calidad)}`});
+    if (luz !== undefined && (typeof luz !== 'string' || errorLuz(luz))) return aqui(400, {error: "luz: se esperaba 'dia', 'noche' o 'cueva'"});
+    if (ocupado) return aqui(409, {error: 'Ya hay otra ejecución en curso (script o vídeo)'});
+    ocupado = true;
+    try {
+      if (!carpetaSegura(true)) return aqui(503, {error: 'La carpeta de vídeos no es segura (debe ser un directorio propio, no un enlace); no se exporta'});
+      let e;
+      try { e = await cargarEscenarioAnimacion(nombre, {dir: op.escenarios, fresco: true}); } catch (err) { return aqui(500, {error: limpio(err.message)}); }
+      const a = e.animacion;
+      // El origen del script, si lo hay, sale de la lista del servidor; nunca `confiarOrigen` ni rutas del escenario.
+      const elegido = p.elegido ?? (a.script === undefined ? undefined : lista.find((x) => x.id === origenDelEscenario(a.script, lista)));
+      if (a.script !== undefined && !elegido) return aqui(400, {error: 'el origen del script del escenario no está entre los orígenes del servidor (ver `origenes` en /api/animacion/escenarios)'});
+      if (!abrir()) return aqui(500, {error: `no se pudieron abrir las fuentes de criaturas: ${falloFuentes}`});
+      // generarVideo exige que la traza se simule a los fps del vídeo; se clona para no tocar el escenario cacheado
+      const esc = {...e, animacion: {...a, supuestos: {...a.supuestos, fps: 30}}};
+      const lado = calidad === 'juego' ? PERFIL_JUEGO.TAM_JUEGO : TAM_POR_DEFECTO;
+      let traza;
+      try {
+        ({traza} = await ejecutarAnimacion({escenario: esc, fuentes: abrir(), png: false, tam: lado, calidad, ...(luz !== undefined ? {luz} : {}),
+          entornoScript: elegido ? {origen: elegido.origen, router, mundoPorDefecto: op.mundo ?? mundoPorDefecto} : {}, conservarFotogramas: true}));
+      } catch (err) {
+        if (err instanceof ErrorCriatura) return aqui(422, {error: limpio(err.message)});
+        if (err instanceof ErrorEscenario) return aqui(400, {error: limpio(err.message)});
+        throw err;
+      }
+      if (traza.errores.length) return aqui(422, {error: 'la animación tiene errores; no se genera el vídeo', errores: traza.errores.map(limpio)});
+      const base = nombreVideo(nombre, calidad);
+      let r;
+      try {
+        const cv = clienteVanilla ? clienteVanilla() : op.cliente;
+        r = await generador({traza, escenario: esc, fuentes: traza.fuentes, paquete: traza.paquete, salida: path.join(op.dirVideos, `${base}.mp4`), fps: 30, tam: lado,
+          calidad: {calidad, ...(luz !== undefined ? {luz} : {})}, signal: cierre.signal, hilos: 2,
+          ...(cv !== undefined ? {clienteVanilla: cv} : {})}); // el cliente vanilla del servidor (el de /vanilla/), no el `cliente` observado de la traza
+      } catch (err) {
+        if (err instanceof ErrorFfmpeg) return aqui(/^ffmpeg no disponible/.test(err.message) ? 503 : 500, {error: limpio(err.message)});
+        throw err;
+      }
+      try { podarVideos(); } catch { /* la poda es un extra: nunca estropea una exportación lograda */ }
+      const v = r.meta.video;
+      return aqui(200, {archivo: path.basename(r.archivo), escenario: nombre, calidad, luz: r.meta.calidad.luz ?? null, duracion_s: v.duracion_s, tam: v.ancho, bytes: fs.statSync(r.archivo).size, avisos: r.meta.avisos.map(limpio), supuestos: r.meta.supuestos.map(limpio)});
+    } finally { ocupado = false; }
+  }
+
+  /** GET /api/animacion/video?archivo=<nombre>: sirve un MP4 que generó el servidor; el nombre debe cumplir el patrón y existir en la carpeta de vídeos. */
+  function descargarVideo(url, req, res, responder) {
+    const archivo = param(url, 'archivo');
+    let st;
+    if (archivo && NOMBRE_VIDEO.test(archivo) && carpetaSegura(false)) { try { st = fs.lstatSync(path.join(op.dirVideos, archivo)); } catch { /* no existe */ } } // lstat: un enlace no es un archivo
+    if (!st?.isFile()) return json(res, responder, 404, {error: 'vídeo desconocido'}, req);
+    res.writeHead(200, {'Content-Type': 'video/mp4', 'Content-Length': st.size, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff'});
+    // shortcut: sin soporte de Range; añadirlo si el <video> no deja buscar en clips largos.
+    const flujo = fs.createReadStream(path.join(op.dirVideos, archivo)).on('error', () => res.destroy());
+    res.on('close', () => flujo.destroy());
+    flujo.pipe(res);
+  }
+
   return {
+    cerrar() { cierre.abort(); },
     async manejar(ruta, url, req, res, responder) {
       if (!ruta.startsWith('/api/animacion/')) return false;
       const aqui = (estado, obj) => json(res, responder, estado, obj, req);
@@ -203,6 +309,12 @@ export function crearServicioAnimacion({animacion, router = {}} = {}) {
         if (ruta === '/api/animacion/script') {
           if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); aqui(405, {error: 'método no permitido'}); return true; }
           await ejecutarScript(req, res, responder);
+          return true;
+        }
+        if (ruta === '/api/animacion/video') {
+          if (req.method === 'GET') { descargarVideo(url, req, res, responder); return true; }
+          if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); aqui(405, {error: 'método no permitido'}); return true; }
+          await exportarVideo(req, res, responder);
           return true;
         }
         if (ruta === '/api/animacion/criaturas') { json(res, responder, 200, lista(), req); return true; }

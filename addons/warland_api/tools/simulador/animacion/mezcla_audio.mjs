@@ -2,6 +2,7 @@
 // números calculados aquí: ningún id ni ruta del pack entra en el `filter_complex`.
 import {duracionOgg, OggNoAnalizable} from '../packs/ogg.js';
 import {bytesSonido, ajustesSonido} from './paquete.mjs';
+import {avisoSonidoSinArchivo} from './linea_tiempo.js';
 import {decodificarAudio} from './ffmpeg.mjs';
 
 const TASA = 48000;
@@ -34,7 +35,7 @@ export function eventosSonidoDe(cliente, {fuentes, paquete, avisos, omitidos} = 
     const id = String(e.id);
     if (!Number.isFinite(e.t_s)) { omitir(e, 'instante no válido', `sonido ${id}: instante no válido, se omite`); continue; }
     if (e.t_s < 0) { omitir(e, 'antes de t = 0', `sonido ${id}: empieza antes de t = 0 (${e.t_s} s), se omite`); continue; }
-    if (typeof e.archivo !== 'string' || !e.archivo) { omitir(e, 'sin archivo', `sonido ${id}: sin archivo, se omite`); continue; }
+    if (typeof e.archivo !== 'string' || !e.archivo) { omitir(e, 'sin archivo', avisoSonidoSinArchivo(id)); continue; }
     let bytes;
     try {
       bytes = bytesSonido(fuentes, id, 0);

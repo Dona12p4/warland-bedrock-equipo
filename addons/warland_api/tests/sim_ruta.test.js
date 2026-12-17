@@ -98,3 +98,25 @@ test('destinoPermitido: rechaza RP del registro efectivo y raíces externas, ace
   const con = {...opc, overrides: {exp: path.join(os.tmpdir(), 'rp-exp-o')}};
   assert.equal(destinoPermitido(path.join(os.tmpdir(), 'rp-exp-o/ui/a.json'), con).ok, false);
 });
+
+test('cargarRecursosUi: un brarchive ilegible no deja rutas del disco en los avisos', { skip: process.getuid?.() === 0 }, () => {
+  const {dir, ns} = rpMuestra();
+  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sim-home-')));
+  const home = path.join(base, 'Nuñez_Ángel');
+  const archivo = path.join(home, 'cliente', '__brarchive', 'ui.brarchive');
+  fs.mkdirSync(path.dirname(archivo), {recursive: true});
+  fs.writeFileSync(archivo, 'x');
+  fs.chmodSync(archivo, 0);
+  const antes = process.env.HOME;
+  process.env.HOME = home;
+  try {
+    const cliente = {disponible: true, version: 'v', dirVersion: path.join(home, 'cliente'), dirVanilla: path.join(home, 'cliente'), dirVanillaBase: path.join(home, 'cliente'), archivos: [archivo]};
+    const r = cargarRecursosUi({escenario: escenarioMuestra(dir, ns), router, cliente});
+    assert.ok(r.avisos.some((a) => a.includes('ui.brarchive')), r.avisos.join('|'));
+    assert.doesNotMatch(r.avisos.join('|'), /Nu.ez|Ángel|sim-home/);
+  } finally {
+    process.env.HOME = antes;
+    fs.chmodSync(archivo, 0o600);
+    fs.rmSync(base, {recursive: true, force: true});
+  }
+});

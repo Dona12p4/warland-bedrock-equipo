@@ -76,6 +76,17 @@ export function localizarFfmpeg({env = process.env} = {}) {
   return {disponible: true, ffmpeg, ffprobe, version, codificadores};
 }
 
+const memoLocalizar = new Map(); // `${WARLAND_FFMPEG}\0${PATH}` → resultado disponible
+/** Como `localizarFfmpeg`, pero solo recuerda los aciertos (un fallo siempre vuelve a sondear). Evita 2 `spawnSync` por exportación. */
+export function localizarFfmpegMemo(env = process.env) {
+  const clave = `${env.WARLAND_FFMPEG ?? ''}\0${env.PATH ?? ''}`;
+  const previo = memoLocalizar.get(clave);
+  if (previo) return previo;
+  const info = localizarFfmpeg({env});
+  if (info.disponible) memoLocalizar.set(clave, info);
+  return info;
+}
+
 let cache;
 function binarios(opciones = {}) {
   if (opciones.ffmpeg && opciones.ffprobe) return opciones;
@@ -123,14 +134,14 @@ function ejecutar(binario, args, {entrada, limite_ms, maxStdout = MAX_STDOUT}) {
  * (`filter_complex`, que debe producir `[a]`) con las `entradasAudio` (`-i` 1..N). `salida` se borra si algo falla.
  * @returns {{escribir(rgba: Uint8Array): Promise<void>, cerrar(): Promise<{codigo: number, stderr: string}>, abortar(): void}}
  */
-export function abrirCodificador({ffmpeg, ancho, alto, fps, entradasAudio = [], filtro, duracion_s, salida}) {
+export function abrirCodificador({ffmpeg, ancho, alto, fps, entradasAudio = [], filtro, duracion_s, salida, hilos}) {
   const bin = ffmpeg ?? binarios().ffmpeg;
   for (const [n, v] of [['ancho', ancho], ['alto', alto], ['fps', fps], ['duracion_s', duracion_s]]) {
     if (!Number.isFinite(v) || v <= 0) throw new ErrorFfmpeg(`parámetro de vídeo no válido: ${n}`);
   }
   const args = ['-hide_banner', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${ancho}x${alto}`, '-r', String(fps), '-i', 'pipe:0'];
   for (const e of entradasAudio) args.push('-i', e.ruta);
-  args.push('-filter_complex', filtro, '-map', '0:v', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-ac', '2',
+  args.push('-filter_complex', filtro, '-map', '0:v', '-map', '[a]', ...(hilos ? ['-threads', String(hilos)] : []), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-ar', '48000', '-ac', '2',
     '-t', String(duracion_s), '-movflags', '+faststart', '-y', salida);
   const hijo = spawn(bin, args, {stdio: ['pipe', 'ignore', 'pipe'], shell: false});
   const tamFotograma = ancho * alto * 4;

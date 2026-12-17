@@ -53,6 +53,7 @@
   gap: 6px;
   margin-bottom: 10px;
 }
+#vista_animaciones #anim_centro > .fila button { min-height: 30px; padding: 4px 8px; font-size: 12px; }
 #vista_animaciones #anim_jugar { border-color: #84e5d1; background: var(--acento); color: #102b28; }
 #vista_animaciones #anim_jugar:hover:not(:disabled) { background: #a6f1e1; }
 #vista_animaciones #anim_tiempo { margin-right: auto; color: var(--atenuado); font: 12px var(--mono); }
@@ -143,3 +144,23 @@ body[data-vista="presentacion"] #vista_animaciones #anim_lienzo { width: min(100
   }
   body[data-vista="presentacion"] #vista_animaciones #anim_der { border-top: 1px solid var(--borde); border-left: 0; }
 }
+#vista_animaciones #anim_exportado { margin: 10px 0; }
+#vista_animaciones #anim_exportado:empty { display: none; }
+#vista_animaciones #anim_exportado .nota.error { color: var(--error); }
+#vista_animaciones #anim_propiedades input { display: block; margin-top: 4px; }
+#vista_animaciones small.clave { display: block; color: var(--atenuado); font-size: 11px; font-family: var(--mono); }
+#vista_animaciones #anim_supuestos_detalles > summary { margin: 17px 0 7px; color: #d3e0e7; font-size: 13px; font-weight: 670; cursor: pointer; }
+#vista_animaciones a.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+  background: #141e29;
+  color: var(--texto);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+#vista_animaciones a.boton:hover { border-color: #567182; background-color: #1c2b38; }

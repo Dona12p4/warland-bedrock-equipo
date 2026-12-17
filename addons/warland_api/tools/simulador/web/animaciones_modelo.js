@@ -6,12 +6,17 @@ import {combinarSupuestos, describirSupuestos} from '../animacion/supuestos.js';
 import {crearInforme} from '../revisor/informe.js';
 import {dibujarFotograma, camaraDeFotograma, imagenVacia, texturaTransparente, avisoTexturaTransparente, AVISO_IMAGEN_VACIA} from '../dibujo/escena.js';
 import {marcasAEventos, SUPUESTO_MEZCLA} from '../animacion/marcas_a_eventos.js';
+import {mallasDeFotograma} from '../dibujo/escena.js';
+import {rasterizar} from '../dibujo/rasterizador.js';
+import {construirEscenaJuego, fondoDeJuego} from '../dibujo/escena_juego.js';
+import {errorCalidad, errorLuz, errorFondo} from '../animacion/calidad.js';
 
 const esObjeto = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 const unicos = (l) => [...new Set(l)];
 export const TICKS_POR_DEFECTO = 100;
 const MAX_FOTOGRAMAS_GUARDADOS = 8000;
 const API = '/api/animacion';
+const TEXTURAS_JUEGO = {suelo: 'textures/blocks/grass_top', glint: 'textures/misc/enchanted_item_glint'};
 
 /** Desplegable de criaturas: un grupo por addon; las que no tienen geometría salen marcadas (no se pueden dibujar). */
 export function opcionesCriaturas(respuesta) {
@@ -139,6 +144,10 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
   let pendientes = 0;
   let avisosDibujo = [];
   const vacios = new Map(); // `${cliente}\0${t_s}` → ¿la imagen salió vacía? (solo con todas las texturas cargadas)
+  const vanilla = new Map(); // ruta vanilla → {ancho, alto, rgba} | null (404: no se repite) | 'pendiente'
+  let supuestosDibujo = []; // supuestos del perfil 'juego' del último dibujo
+  let claveCalidad = 'basica';
+  let pasadasEntidad = 0; // pasadas extra de "entidad vacía" con calidad juego (para las pruebas)
 
   function limpiarDiagnosticos({conservarAvisos = false} = {}) {
     versionDiagnosticos += 1;
@@ -146,6 +155,8 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     avisosScript = [];
     avisosMotor = [];
     avisosDibujo = [];
+    supuestosDibujo = [];
+    claveCalidad = 'basica';
     vacios.clear();
     if (!conservarAvisos) {
       propios.clear();
@@ -279,6 +290,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     return true;
   }
 
+  const hayEventosAnadidos = () => eventosUsuario.length > 0;
   const limpiarEventos = () => { eventosUsuario = []; sucio = true; };
 
   function fijarOpciones(cambios) {
@@ -341,6 +353,22 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     return resultadoScript;
   }
 
+  const MENSAJES_VIDEO = {409: 'Ya hay otra ejecución en curso', 503: 'Falta ffmpeg en el equipo'};
+  /**
+   * Exporta a MP4 el escenario guardado (sin los cambios hechos en la pestaña) con la calidad y la luz dadas.
+   * Devuelve `{resultado}`, `{error}` o `{descartado: true}` si el escenario cambió mientras tanto.
+   */
+  async function exportarVideo({calidad = 'basica', luz} = {}) {
+    const esc = escenarioActual;
+    if (!esc) return {error: 'No hay escenario seleccionado'};
+    const cuerpo = {escenario: esc.nombre, ...(typeof esc.origen === 'string' ? {origen: esc.origen} : {}), calidad, ...(calidad === 'juego' && luz && luz !== 'escenario' ? {luz} : {})};
+    const r = await pedir(`${API}/video`, {metodo: 'POST', cuerpo});
+    if (esc !== escenarioActual) return {descartado: true};
+    if (r.estado === 200 && esObjeto(r.cuerpo) && typeof r.cuerpo.archivo === 'string') return {resultado: r.cuerpo};
+    const detalle = Array.isArray(r.cuerpo?.errores) && r.cuerpo.errores.length ? `: ${r.cuerpo.errores.join('; ')}` : '';
+    return {error: MENSAJES_VIDEO[r.estado] ?? (r.cuerpo?.error ? `${r.cuerpo.error}${detalle}` : `no se pudo exportar el vídeo (${r.estado || 'sin respuesta'})`)};
+  }
+
   /** Aplica un escenario de `/api/animacion/escenarios` (la criatura debe estar cargada); con `script` pide sus marcas al servidor. */
   async function aplicarEscenario(esc) {
     const a = esObjeto(esc?.animacion) ? esc.animacion : {};
@@ -356,7 +384,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     for (const [k, v] of Object.entries(a.supuestos ?? {})) fijarSupuesto(k, v);
     if (esObjeto(a.consultas) && Object.keys(a.consultas).length) cambiosSupuestos.consultas = {...a.consultas};
     const ticksScript = esc?.conScript && Number.isInteger(esc.script?.ticks) ? esc.script.ticks : undefined;
-    opciones = {hastaTick: Number.isInteger(a.hastaTick) ? a.hastaTick : ticksScript ?? TICKS_POR_DEFECTO, variante: a.variante ?? 0, vista: a.vista ?? 'tercera', clientes: a.clientes ? copiaPlana(a.clientes) : undefined, observar: a.observar};
+    opciones = {hastaTick: Number.isInteger(a.hastaTick) ? a.hastaTick : ticksScript ?? TICKS_POR_DEFECTO, variante: a.variante ?? 0, vista: a.vista ?? 'tercera', clientes: a.clientes ? copiaPlana(a.clientes) : undefined, observar: a.observar, calidad: a.calidad, luz: a.luz};
     sucio = true;
     avisosSonidos = [];
     if (esc?.conScript) {
@@ -486,19 +514,69 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
   };
   const urlSonidoN = (id, n) => `${API}/sonido?id=${encodeURIComponent(criatura.id)}&sonido=${encodeURIComponent(id)}&n=${n}${criatura.pack ? `&pack=${encodeURIComponent(criatura.pack)}` : ''}`;
 
-  /** Dibuja el fotograma de `t_s`; `pendientes` > 0 si faltan texturas por llegar (se vuelve a pedir al cambiar). */
-  function dibujar(t_s, {tam = 256, cliente} = {}) {
+  /** Textura vanilla (`/vanilla/`, la misma ruta que usa la página de menús) o `null` si falta o aún llega; un 404 se recuerda. */
+  function texturaVanilla(ruta) {
+    if (!vanilla.has(ruta)) {
+      vanilla.set(ruta, 'pendiente');
+      pendientes += 1;
+      Promise.resolve().then(() => leerImagen(`/vanilla/${ruta.split('/').map(encodeURIComponent).join('/')}`)).catch(() => null).then((img) => {
+        vanilla.set(ruta, img ?? null);
+        pendientes -= 1;
+        cambio();
+      });
+    }
+    const v = vanilla.get(ruta);
+    return v && v !== 'pendiente' ? v : null;
+  }
+
+  /**
+   * Dibuja el fotograma de `t_s`; `pendientes` > 0 si faltan texturas por llegar (se vuelve a pedir al cambiar).
+   * Con `calidad: 'juego'` construye la escena como `animacion/ejecutar.mjs`; `luz` y `fondo` mandan sobre los del escenario.
+   */
+  function dibujar(t_s, {tam = 256, cliente, calidad = 'basica', luz} = {}) {
     const fotograma = estadoEn(t_s, cliente);
     if (!fotograma) return null;
     const informe = crearInforme();
+    const a = esObjeto(escenarioActual?.animacion) ? escenarioActual.animacion : {};
+    let perfil = calidad;
+    const mCalidad = errorCalidad(perfil);
+    if (mCalidad) { informarError(`calidad: ${mCalidad} (recibido ${JSON.stringify(perfil)})`); perfil = 'basica'; }
+    let luzJuego = luz ?? a.luz ?? 'dia';
+    avisosValidacion.delete('luz'); avisosValidacion.delete('fondo');
+    if (perfil === 'juego' && errorLuz(luzJuego)) { avisarValidacion('luz', `luz: ${errorLuz(luzJuego)} (recibido ${JSON.stringify(luzJuego)}), se usa dia`); luzJuego = 'dia'; }
+    let fondoJuego = a.fondo ?? 'cielo';
+    if (perfil === 'juego' && errorFondo(fondoJuego)) { avisarValidacion('fondo', `fondo: ${errorFondo(fondoJuego)} (recibido ${JSON.stringify(fondoJuego)}), se usa cielo`); fondoJuego = 'cielo'; }
+    // Al cambiar de perfil se olvidan los avisos y supuestos de dibujo del anterior.
+    const clave = perfil === 'juego' ? `juego|${JSON.stringify(luzJuego)}|${JSON.stringify(fondoJuego)}` : 'basica';
+    if (clave !== claveCalidad) { claveCalidad = clave; avisosDibujo = []; supuestosDibujo = []; vacios.clear(); }
     const S = supuestosCombinados(undefined);
     const paqueteConProp = conPropiedades(paquete, propiedades);
     const camara = camaraDeFotograma({vista: opciones.vista, fotograma, paquete: paqueteConProp, supuestos: S, rotacion: S.camara_rotacion, avisos: informe});
-    const img = dibujarFotograma({paquete: paqueteConProp, fotograma, texturaDe, camara, tam, avisos: informe, umbralAlfa: S.umbral_alfa});
+    let img;
+    let mallasJuego;
+    if (perfil === 'juego') {
+      const mallas = mallasJuego = mallasDeFotograma({paquete: paqueteConProp, fotograma, texturaDe, avisos: informe, ocultarRig: camara.vista === 'mano'});
+      const texturas = {suelo: texturaVanilla(TEXTURAS_JUEGO.suelo), glint: texturaVanilla(TEXTURAS_JUEGO.glint)};
+      const cielo = fondoJuego === 'cielo';
+      if (cielo && !texturas.suelo) informe.aviso(`sin ${TEXTURAS_JUEGO.suelo} del cliente vanilla: suelo de color plano`);
+      const escena = construirEscenaJuego({mallas, luz: luzJuego, fondo: fondoJuego, texturas, t_s, avisos: informe});
+      img = rasterizar(mallas, camara, {ancho: tam, alto: tam, umbralAlfa: S.umbral_alfa, escena, fondo: fondoDeJuego(fondoJuego)}, informe);
+    } else {
+      img = dibujarFotograma({paquete: paqueteConProp, fotograma, texturaDe, camara, tam, avisos: informe, umbralAlfa: S.umbral_alfa});
+    }
     const r = informe.resultado();
     if (pendientes === 0) {
       avisosDibujo = unicos([...avisosDibujo, ...r.avisos]);
-      vacios.set(`${cliente ?? ''}\u0000${t_s}`, imagenVacia(img));
+      if (perfil === 'juego') supuestosDibujo = unicos([...supuestosDibujo, ...r.supuestos]);
+      // Con 'juego' el cielo y el suelo cubren la imagen: la entidad se juzga en una pasada aparte, sin escena ni fondo (solo su alfa).
+      if (perfil === 'juego') {
+        // Una pasada por fotograma real (no por cuadro de pantalla), y ninguna cuando ya hay una imagen con entidad.
+        const k = `${cliente ?? ''}\u0000${fotograma.t_s ?? t_s}`;
+        if (!vacios.has(k) && ![...vacios.values()].includes(false)) {
+          pasadasEntidad += 1;
+          vacios.set(k, imagenVacia(rasterizar(mallasJuego, camara, {ancho: tam, alto: tam, umbralAlfa: S.umbral_alfa})));
+        }
+      } else vacios.set(`${cliente ?? ''}\u0000${t_s}`, imagenVacia(img));
     }
     return {...img, pendientes};
   }
@@ -517,17 +595,17 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
   function avisosVisibles() {
     return unicos([...lista.avisos, ...(paquete?.avisos ?? []), ...propios, ...avisosValidacion.values(), ...(avisos?.error ? [] : errores), ...avisosScript, ...avisosSonidos, ...avisosMotor, ...avisosDibujo, ...avisosImagenVacia()]);
   }
-  const supuestosAplicados = () => unicos([...(trazaActual()?.supuestosAplicados ?? []), ...supuestosScript]);
+  const supuestosAplicados = () => unicos([...(trazaActual()?.supuestosAplicados ?? []), ...supuestosScript, ...supuestosDibujo]);
   const propiedadesIniciales = () => {
     const d = esObjeto(paquete?.descripcion?.propiedades) ? paquete.descripcion.propiedades : {};
     return Object.entries(d).map(([clave, def]) => ({clave, tipo: def?.tipo, valor: Object.hasOwn(propiedades, clave) ? propiedades[clave] : def?.defecto}));
   };
 
   return {
-    cargarLista, cargarCriatura, limpiarDiagnosticos, limpiarEscenario, cargarTextura, supuestos, fijarSupuesto, fijarPropiedad, disparar, limpiarEventos, ejecutar, estadoEn, marcasTiempo,
-    fijarOpciones, aplicarEscenario, marcasScript, pistaCamara, recargarScript: () => (escenarioActual?.conScript ? cargarScript(escenarioActual, {forzar: true}) : undefined), animacionesDisponibles, elegirAnimacion, dibujar, pistas, urlSonido, avisosVisibles, supuestosAplicados, propiedadesIniciales,
-    lista: () => lista, escenarios: () => escenarios, paquete: () => paquete, criatura: () => criatura,
+    cargarLista, cargarCriatura, limpiarDiagnosticos, limpiarEscenario, cargarTextura, supuestos, fijarSupuesto, fijarPropiedad, disparar, limpiarEventos, hayEventosAnadidos, ejecutar, estadoEn, marcasTiempo,
+    fijarOpciones, aplicarEscenario, exportarVideo, marcasScript, pistaCamara, recargarScript: () => (escenarioActual?.conScript ? cargarScript(escenarioActual, {forzar: true}) : undefined), animacionesDisponibles, elegirAnimacion, dibujar, pistas, urlSonido, avisosVisibles, supuestosAplicados, propiedadesIniciales,
+    escenario: () => escenarioActual?.nombre, lista: () => lista, escenarios: () => escenarios, paquete: () => paquete, criatura: () => criatura,
     opciones: () => ({...opciones}), duracion_s: () => opciones.hastaTick / TICKS_POR_SEGUNDO, golpeDelAddon: () => golpeDelAddon(paquete),
-    texturasPendientes: () => pendientes,
+    texturasPendientes: () => pendientes, pasadasEntidad: () => pasadasEntidad,
   };
 }

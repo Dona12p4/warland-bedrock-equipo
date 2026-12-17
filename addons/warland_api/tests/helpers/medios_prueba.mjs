@@ -42,7 +42,7 @@ export function binariosPrueba() {
 
 function correr(args) {
   const i = binariosPrueba();
-  const r = spawnSync(i.ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', ...args], {encoding: 'utf8', timeout: 120000});
+  const r = spawnSync(i.ffmpeg, ['-hide_banner', '-loglevel', 'error', '-y', '-threads', '1', ...args], {encoding: 'utf8', timeout: 120000});
   if (r.error) throw new Error(`ffmpeg de prueba no se pudo ejecutar: ${r.error.code ?? r.error.message}`);
   if (r.status !== 0) throw new Error(`ffmpeg de prueba falló: ${String(r.stderr).slice(-300)}`);
 }

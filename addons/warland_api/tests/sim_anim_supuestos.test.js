@@ -52,7 +52,9 @@ test('describirSupuestos marca solo lo cambiado', () => {
   const s = combinarSupuestos({fps: 30}, crearInforme());
   const d = describirSupuestos(s);
   assert.deepEqual(d.filter((e) => e.cambiado).map((e) => e.clave), ['fps']);
-  for (const e of d) assert.ok(e.fuente && e.descripcion, e.clave);
+  for (const e of d) assert.ok(e.fuente && e.descripcion && e.etiqueta, e.clave);
+  assert.equal(d.length, 13);
+  assert.equal(d.find((e) => e.clave === 'golpe_ticks').etiqueta, 'Duración del golpe (ticks)');
   assert.match(d.find((e) => e.clave === 'golpe_ticks').fuente, /suposición de la investigación del cliente/);
   assert.equal(d.find((e) => e.clave === 'fps').min, 1);
 });

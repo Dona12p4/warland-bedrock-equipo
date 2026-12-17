@@ -155,7 +155,11 @@ test('sonido: duración real del paquete o aviso si falta', () => {
   assert.equal(a.archivo, 'sounds/a');
   assert.equal(b.duracion_s, undefined);
   assert.equal(c.duracion_s, undefined);
-  assert.ok(T.avisos.some((x) => x.includes("'b'")) && T.avisos.some((x) => x.includes("'c'")));
+  assert.ok(T.avisos.some((x) => x.includes("'b'")) && T.avisos.includes(L.avisoSonidoSinArchivo('c')));
+});
+
+test('avisoSonidoSinArchivo: texto único para vista previa y exportación', () => {
+  assert.equal(L.avisoSonidoSinArchivo('c'), "sonido 'c': sin archivo en el paquete, se omite del audio");
 });
 
 test('reproducirHasta, fotogramas guardados y eventos de animación/equipar/variable', () => {

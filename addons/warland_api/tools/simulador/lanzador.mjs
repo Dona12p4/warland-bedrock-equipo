@@ -81,7 +81,7 @@ function leerJson(req) {
 
 export async function crearLanzador({nombre, dir, puerto = 0, tiempoArranqueMs = 30000, animacion} = {}) {
   dir = path.resolve(dir ?? path.join(RAIZ, 'tools/simulador/escenarios'));
-  const limpio = (m) => sinRutas(String(m).split(dir).join('<escenarios>'));
+  const limpio = (m) => sinRutas(String(m).split(dir).join('<escenarios>'), {generico: true});
   let actual;
   try { actual = await arrancarHijo(nombre, dir, tiempoArranqueMs, animacion); } catch (e) { throw new Error(limpio(aTexto(e))); }
   let cambiando = false;
@@ -123,7 +123,7 @@ export async function crearLanzador({nombre, dir, puerto = 0, tiempoArranqueMs =
       r.pipe(res);
       r.on('error', () => res.destroy());
     });
-    salida.on('error', (e) => { if (!res.headersSent) responder(res, 502, {error: `El escenario "${actual.nombre}" no responde: ${aTexto(e)}`}); else res.destroy(); });
+    salida.on('error', (e) => { if (!res.headersSent) responder(res, 502, {error: `El escenario "${actual.nombre}" no responde: ${limpio(aTexto(e))}`}); else res.destroy(); });
     res.on('close', () => salida.destroy());
     salida.end(cuerpoPost);
   }
@@ -145,20 +145,22 @@ export async function crearLanzador({nombre, dir, puerto = 0, tiempoArranqueMs =
       const denegado = comprobarAcceso(req, puertoEnlazado);
       if (denegado) return texto(res, denegado.estado, denegado.motivo);
       const ruta = (req.url ?? '/').split(/[?#]/)[0];
-      if (ruta === '/api/animacion/script') {
-        // Único POST que se reenvía al hijo (ejecuta el script de un escenario de la lista del servidor del hijo): mismas reglas aquí y allí.
+      const esVideo = ruta === '/api/animacion/video';
+      if (ruta === '/api/animacion/script' || esVideo && req.method === 'POST') {
+        // Únicos POST que se reenvían al hijo (script o vídeo de un escenario de la lista del servidor del hijo): mismas reglas aquí y allí. La descarga GET del vídeo pasa por el proxy genérico.
+        const max = esVideo ? 2048 : 4096;
         if (req.method !== 'POST') return texto(res, 405, 'Método no permitido', {Allow: 'POST'});
         if (req.headers.origin === undefined) return texto(res, 403, 'Origin requerido');
         if (!/^application\/json\s*(;|$)/i.test(String(req.headers['content-type'] ?? ''))) return texto(res, 415, 'Se espera application/json');
         const partes = [];
         let n = 0;
-        for await (const c of req) { n += c.length; if (n <= 4096) partes.push(c); }
-        if (n > 4096) return texto(res, 413, 'Cuerpo demasiado grande');
+        for await (const c of req) { n += c.length; if (n <= max) partes.push(c); }
+        if (n > max) return texto(res, 413, 'Cuerpo demasiado grande');
         return proxy(req, res, Buffer.concat(partes));
       }
       const post = ruta === '/api/cambiar' || ruta === '/api/relleno';
       if (req.method !== (post ? 'POST' : 'GET')) {
-        return texto(res, 405, 'Método no permitido', {Allow: post ? 'GET, POST' : 'GET'});
+        return texto(res, 405, 'Método no permitido', {Allow: post || esVideo ? 'GET, POST' : 'GET'});
       }
       if (!post) {
         if (ruta === '/api/catalogo') {
@@ -174,7 +176,7 @@ export async function crearLanzador({nombre, dir, puerto = 0, tiempoArranqueMs =
       if (origen === undefined) return texto(res, 403, 'Origin requerido');
       if (!/^application\/json\s*(;|$)/i.test(String(req.headers['content-type'] ?? ''))) return texto(res, 415, 'Se espera application/json');
       let cuerpo;
-      try { cuerpo = await leerJson(req); } catch (e) { return texto(res, e.estado ?? 400, aTexto(e)); }
+      try { cuerpo = await leerJson(req); } catch (e) { return texto(res, e.estado ?? 400, limpio(aTexto(e))); }
       if (!cuerpo) return responder(res, 400, {error: 'Cuerpo JSON inválido'});
       if (ruta === '/api/relleno') {
         try {

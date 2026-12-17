@@ -18,13 +18,13 @@ const esperar = async (cond, ms = 15000) => { for (let t = 0; t < ms / 50 && !(a
 const escenarioMin = (nombre) => `export default {nombre: ${JSON.stringify(nombre)}, descripcion: 'minimo', jugador: {id: 'j', name: 'J'}, abrir() {}};\n`;
 
 /** Lanza el CLI en modo navegador sobre un directorio temporal con escenarios mínimos. */
-async function lanzar() {
+async function lanzar(envExtra = {}) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'sim-lanzador-'));
   fs.writeFileSync(path.join(tmp, 'base.mjs'), escenarioMin('base'));
   fs.writeFileSync(path.join(tmp, 'otro.mjs'), escenarioMin('otro'));
   fs.writeFileSync(path.join(tmp, 'roto.mjs'), "export default {nombre: 'roto', descripcion: 'sin jugador ni abrir'};\n");
   fs.writeFileSync(path.join(tmp, 'importa.mjs'), "import './nada.mjs';\nexport default {};\n");
-  const hijo = spawn(process.execPath, [cli, 'base', '--no-abrir', '--puerto', '0', '--escenarios', tmp], {stdio: ['ignore', 'pipe', 'pipe'], env});
+  const hijo = spawn(process.execPath, [cli, 'base', '--no-abrir', '--puerto', '0', '--escenarios', tmp], {stdio: ['ignore', 'pipe', 'pipe'], env: {...env, ...envExtra}});
   const estado = {tmp, hijo, salida: '', err: '', pids: [], url: undefined};
   hijo.stdout.on('data', (d) => { estado.salida += d; });
   hijo.stderr.on('data', (d) => { estado.err += d; estado.pids = [...estado.err.matchAll(/hijo (\d+) para (\S+)/g)].map((m) => ({pid: Number(m[1]), nombre: m[2]})); });
@@ -172,4 +172,19 @@ test('lanzador: si el primer escenario no carga, el CLI sale con 1 y el motivo',
     const pid = /hijo (\d+) para/.exec(err)?.[1];
     if (pid) assert.equal(vivo(Number(pid)), false);
   } finally { fs.rmSync(tmp, {recursive: true, force: true}); }
+});
+
+test('un error del hijo con ruta del home no llega a la página con ruta ni usuario', {timeout: 60000}, async () => {
+  const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sim-home-')));
+  const home = path.join(base, 'Nuñez_Ángel');
+  fs.mkdirSync(home);
+  const e = await lanzar({HOME: home});
+  try {
+    // Se escribe después de arrancar: el listado inicial no lo toca y el cambio sí lo carga (y falla con la ruta).
+    fs.writeFileSync(path.join(e.tmp, 'ruta_home.mjs'), `throw new Error("ENOENT '" + process.env.HOME + "/Diseño/a.json'");\n`);
+    const r = await pedir(e.url, {metodo: 'POST', ruta: '/api/cambiar', cuerpo: {nombre: 'ruta_home'}});
+    assert.equal(r.estado, 502, r.texto);
+    assert.match(JSON.parse(r.texto).error, /ENOENT/);
+    assert.doesNotMatch(r.texto, /Nu.ez|Ángel|Diseño|\/tmp\//);
+  } finally { await e.limpiar(); fs.rmSync(base, {recursive: true, force: true}); }
 });

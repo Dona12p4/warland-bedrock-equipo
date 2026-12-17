@@ -131,13 +131,14 @@ test('(c) un escenario sin bloque script da la misma traza byte a byte que antes
   assert.equal(r.traza.script, undefined);
   assert.ok(!r.stdout.includes('"origen":"mano"'));
   assert.ok(!r.traza.servidor.eventos.some((e) => e.origen === 'script'));
+  // El hash cambió solo por el texto del aviso de sonido sin archivo (SIMC-N6).
   // Salida del commit cbd4f96 (último antes del Plan 3) para el mismo escenario y pack, generada en un worktree temporal de ese commit
   // (escenario en --escenarios, `--pack`, `--sin-png`). Incluye sin cambios `servidor.eventos[].origen` de las variables. Para regenerar el hash tras un
   // cambio legítimo del formato de la traza: ejecutar este escenario con `--sin-png` y calcular el sha256 de stdout.
   const hash = crypto.createHash('sha256').update(r.stdout).digest('hex');
   assert.equal(hash, HASH_PLAN2, `traza distinta de la del Plan 2: ${hash}`);
 });
-const HASH_PLAN2 = 'c9d60669d1305db8928cceb1606956addc4e75eeec9c0db539de2d2da0a2d783';
+const HASH_PLAN2 = '5d6a83cdb45f76863221edf8ec7757e6581695e00b901c700e7c2cabf33cd3f5';
 
 test('(d) script y eventos a mano: orden estable (a igual tick, primero la mano) y `origen` en cada evento', () => {
   const f = fixture();

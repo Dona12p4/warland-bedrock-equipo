@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {localizarFfmpeg, abrirCodificador, ErrorFfmpeg} from './ffmpeg.mjs';
+import {localizarFfmpegMemo, abrirCodificador, ErrorFfmpeg} from './ffmpeg.mjs';
 import {eventosSonidoDe, construirFiltroAudio, medirSilencioInicial} from './mezcla_audio.mjs';
 import {TICKS_POR_SEGUNDO} from './linea_tiempo.js';
 import {texturaDeFuente, resolverCapturas} from './ejecutar.mjs';
@@ -52,7 +52,7 @@ function validar({traza, fps, tam, bucles, presupuesto, salida}) {
  * lanzar `ffmpeg`, de modo que salen aunque `ffmpeg` falte).
  * @returns {Promise<{archivo: string, json: string, meta: object, png: string[]}>}
  */
-export async function generarVideo({traza, escenario, fuentes, paquete, cliente, salida, fps = 30, tam, calidad = {}, presupuesto = {}, bucles = 1, incluirPng = false, dirTrabajo}) {
+export async function generarVideo({traza, escenario, fuentes, paquete, cliente, salida, fps = 30, tam, calidad = {}, presupuesto = {}, bucles = 1, incluirPng = false, dirTrabajo, signal, clienteVanilla, hilos}) {
   const pres = {duracion_max_s: 60, lado_max: 1080, ...presupuesto};
   paquete ??= traza?.paquete;
   fuentes ??= traza?.fuentes;
@@ -110,7 +110,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
   const cache = new Map();
   const texturaDe = texturaDeFuente(fuentes, cache, dibujo);
   const rot = Array.isArray(traza.supuestos?.camara_rotacion?.valor) ? traza.supuestos.camara_rotacion.valor : [0, 0];
-  const texturasJuego = juego ? cargarTexturasJuego() : null;
+  const texturasJuego = juego ? cargarTexturasJuego(clienteVanilla !== undefined ? {cliente: clienteVanilla} : {}) : null;
   if (juego && fondo === 'cielo') for (const t of texturasJuego.avisos) if (/suelo de color plano/.test(t)) dibujo.aviso(t);
   const dibujar = (fotograma, t_glint) => {
     const camara = camaraDeFotograma({vista: a.vista, fotograma, paquete, supuestos: {camara_mano: traza.supuestos?.camara_mano?.valor}, rotacion: rot, avisos: dibujo});
@@ -145,7 +145,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     clienteTraza.png = [...png];
   }
 
-  const info = localizarFfmpeg();
+  const info = localizarFfmpegMemo();
   if (!info.disponible) throw new ErrorFfmpeg(`ffmpeg no disponible: ${info.motivo}`);
 
   const trabajo = dirTrabajo ?? fs.mkdtempSync(path.join(os.tmpdir(), 'warland-video-'));
@@ -153,6 +153,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
   let codificador;
   let cerrado = false;
   const sonidosJson = [];
+  const alAbortar = () => codificador?.abortar();
   try {
     // sonidos: la base se repite por bucle y se corta al presupuesto
     const omitidos = [];
@@ -188,12 +189,15 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     }
     sonidosJson.sort((x, y) => x.t_s - y.t_s);
 
+    if (signal?.aborted) throw new ErrorFfmpeg('vídeo: cancelado');
     codificador = abrirCodificador({
-      ffmpeg: info.ffmpeg, ancho: lado, alto: lado, fps, duracion_s, salida,
+      hilos, ffmpeg: info.ffmpeg, ancho: lado, alto: lado, fps, duracion_s, salida,
       entradasAudio: mezcla.map((m) => ({ruta: m.ruta})),
       filtro: construirFiltroAudio(mezcla, {duracion_s, primeraEntrada: 1}),
     });
+    signal?.addEventListener('abort', alAbortar, {once: true}); // corta ffmpeg aunque esté en escribir() (drain) o en cerrar()
     for (let i = 0; i < total; i++) {
+      if (signal?.aborted) throw new ErrorFfmpeg('vídeo: cancelado');
       const img = dibujar(fotogramaDe(i % fotogramasBase), i / fps);
       aplanarSobreNegro(img.rgba);
       await codificador.escribir(img.rgba);
@@ -202,6 +206,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     await codificador.cerrar();
     cerrado = true;
   } finally {
+    signal?.removeEventListener('abort', alAbortar);
     if (codificador && !cerrado) codificador.abortar();
     cache.clear();
     try { fs.rmSync(trabajo, {recursive: true, force: true}); } catch { /* ya no está */ }

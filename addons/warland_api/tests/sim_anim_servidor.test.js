@@ -13,6 +13,7 @@ import {pathToFileURL} from 'node:url';
 const imp = (p) => import(pathToFileURL(path.resolve(p)).href);
 const {crearServidor} = await imp('tools/simulador/servidor.mjs');
 const {packCriatura} = await imp('tests/helpers/packs_prueba.mjs');
+const {omitirSinFfmpeg} = await imp('tests/helpers/medios_prueba.mjs');
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'anim-srv-'));
 const escObj = {nombre: 'prueba', descripcion: '', jugador: {nombre: 'P'}};
@@ -152,6 +153,19 @@ test('escenarios de animación: lista con su contenido', async () => {
     assert.equal(e[0].animacion.hastaTick, 20);
     assert.equal(e[0].animacion.eventos[0].tipo, 'golpe');
     assert.ok(!('capturas' in e[0].animacion) && !('fuentes' in e[0].animacion));
+  });
+});
+
+test('escenarios de animación: calidad, luz y fondo llegan a la página cuando el archivo los trae', async () => {
+  const dir = tmp();
+  fs.writeFileSync(path.join(dir, 'uno.mjs'), "export default {nombre: 'uno', animacion: {criatura: {id: 'prueba:oso'}, hastaTick: 20, calidad: 'juego', luz: 'noche', fondo: [1, 2, 3, 255]}};\n");
+  fs.writeFileSync(path.join(dir, 'dos.mjs'), "export default {nombre: 'dos', animacion: {criatura: {id: 'prueba:oso'}, hastaTick: 20}};\n");
+  await conServidor({packs: [], registro: false, cliente: null, escenarios: dir}, async (srv) => {
+    const e = json(await pedir(`${srv.url}/api/animacion/escenarios`)).escenarios;
+    const a = e.find((x) => x.nombre === 'uno').animacion;
+    assert.deepEqual([a.calidad, a.luz, a.fondo], ['juego', 'noche', [1, 2, 3, 255]]);
+    const b = e.find((x) => x.nombre === 'dos').animacion;
+    assert.ok(!('calidad' in b) && !('luz' in b) && !('fondo' in b));
   });
 });
 
@@ -427,12 +441,13 @@ test('script: a través del lanzador el POST llega al servidor del hijo (Origin 
   const dirMenus = tmp();
   fs.writeFileSync(path.join(dirMenus, 'base.mjs'), "export default {nombre: 'base', descripcion: 'minimo', jugador: {id: 'j', name: 'J'}, abrir() {}};\n");
   const cli = path.resolve('tools/simulador/cli.mjs');
-  const env = {...process.env, WARLAND_SIM_ANIM_FUENTES: JSON.stringify({packs: f.opciones.packs, registro: false, cliente: null, escenarios: f.dirEsc})};
+  const env = {...process.env, WARLAND_SIM_ANIM_FUENTES: JSON.stringify({packs: f.opciones.packs, registro: false, cliente: null, escenarios: f.dirEsc, dirVideos: path.join(f.d, 'videos')})};
   const hijo = spawn(process.execPath, [cli, 'base', '--no-abrir', '--puerto', '0', '--escenarios', dirMenus], {stdio: ['ignore', 'pipe', 'pipe'], env});
   let salida = '';
   let err = '';
   hijo.stdout.on('data', (d) => { salida += d; });
   hijo.stderr.on('data', (d) => { err += d; });
+  const salio = new Promise((r) => hijo.once('exit', r));
   try {
     for (let i = 0; i < 600 && !/Simulador de/.test(salida) && hijo.exitCode === null; i++) await new Promise((r) => setTimeout(r, 50));
     const url = /en (http:\/\/127\.0\.0\.1:\d+)/.exec(salida)?.[1];
@@ -447,10 +462,222 @@ test('script: a través del lanzador el POST llega al servidor del hijo (Origin 
     assert.equal(json(r).marcas.length, 4);
     assert.equal(r.headers['cache-control'], 'no-store');
     assert.ok(!r.cuerpo.toString().includes(os.tmpdir()));
+    // vídeo: mismas reglas en el proxy y en el hijo; la descarga GET llega al hijo sin Origin
+    assert.equal((await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}, headers: {Origin: 'http://ejemplo.test'}})).status, 403);
+    assert.equal((await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano', relleno: 'x'.repeat(3000)}})).status, 413);
+    assert.equal((await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano', calidad: 'ultra'}})).status, 400);
+    assert.equal((await pedir(`${url}${VIDEO}?archivo=nada.mp4`)).status, 404);
+    assert.equal((await pedir(`${url}${VIDEO}`, {method: 'PUT'})).headers.allow, 'GET, POST');
+    if (!omitirSinFfmpeg()) { // exporta en el hijo y descarga el MP4 por el proxy genérico, sin Origin
+      const x = await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}});
+      assert.equal(x.status, 200, x.cuerpo.toString());
+      const d = await pedir(`${url}${VIDEO}?archivo=${json(x).archivo}`);
+      assert.equal(d.status, 200);
+      assert.equal(d.headers['content-type'], 'video/mp4');
+      assert.ok(d.cuerpo.length > 0);
+    }
   } finally {
     const pids = [...err.matchAll(/hijo (\d+) para/g)].map((m) => Number(m[1]));
-    hijo.kill('SIGKILL');
+    if (hijo.exitCode === null && hijo.signalCode === null) { hijo.kill('SIGKILL'); await salio; }
     for (const pid of pids) { try { process.kill(pid, 'SIGKILL'); } catch { /* ya no está */ } }
+    fs.rmSync(dirMenus, {recursive: true, force: true});
     f.limpiar();
   }
+});
+
+// ---- POST /api/animacion/video y descarga ----
+const VIDEO = '/api/animacion/video';
+const conVideos = async (fn, extra = {}) => {
+  const f = fixtureScript();
+  const dirVideos = path.join(tmp(), 'videos');
+  try { await conServidor({...f.opciones, dirVideos, ...extra}, (srv) => fn(srv, f, dirVideos)); } finally { f.limpiar(); }
+};
+
+test('vídeo: reglas como las del script (Origin, tipo, tamaño, listas, calidad y luz)', async () => {
+  await conVideos(async (srv) => {
+    const e = (cuerpo, headers) => enviar(srv, VIDEO, {cuerpo, headers}).then((r) => r.status);
+    assert.equal(await e({escenario: 'plano'}, {Origin: 'http://ejemplo.test'}), 403);
+    assert.equal(await e({escenario: 'plano'}, {'Content-Type': 'text/plain'}), 415);
+    assert.equal((await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano', relleno: 'x'.repeat(5000)}})).status, 413);
+    assert.equal(await e({escenario: 'nada'}), 404);
+    assert.equal(await e({escenario: '../plano'}), 404);
+    assert.equal(await e({escenario: 'plano', origen: 'pack:99'}), 404);
+    assert.equal(await e({escenario: 'plano', calidad: 'ultra'}), 400);
+    assert.equal(await e({escenario: 'plano', luz: 'atardecer'}), 400);
+    assert.equal((await pedir(`${srv.url}${VIDEO}`, {method: 'PUT'})).status, 405);
+  });
+});
+
+test('vídeo: una criatura ausente da 422 sin rutas', async () => {
+  const f = fixtureScript();
+  f.escribir('fantasma', {nombre: 'fantasma', animacion: {criatura: {id: 'prueba:no_existe'}, hastaTick: 5}});
+  try {
+    await conServidor(f.opciones, async (srv) => {
+      const r = await enviar(srv, VIDEO, {cuerpo: {escenario: 'fantasma'}});
+      assert.equal(r.status, 422, r.cuerpo.toString());
+      assert.ok(!r.cuerpo.toString().includes(os.tmpdir()));
+    });
+  } finally { f.limpiar(); }
+});
+
+test('vídeo: exporta, descarga sin Origin, no repite nombre y conserva solo los 10 más recientes', {skip: omitirSinFfmpeg(), timeout: 120_000}, async () => {
+  await conVideos(async (srv, f, dirVideos) => {
+    f.escribir('corto', {nombre: 'corto', animacion: {criatura: {id: 'prueba:oso'}, hastaTick: 2}}); // ~3 fotogramas: el perfil juego dibuja a 1024 px
+    fs.mkdirSync(dirVideos, {recursive: true});
+    for (let i = 0; i < 11; i++) {
+      const base = path.join(dirVideos, `viejo_basica_${i}`);
+      fs.writeFileSync(`${base}.mp4`, 'x'); fs.writeFileSync(`${base}.json`, '{}');
+      fs.utimesSync(`${base}.mp4`, 1000 + i, 1000 + i);
+    }
+    const r1 = await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}});
+    assert.equal(r1.status, 200, r1.cuerpo.toString());
+    const j1 = json(r1);
+    assert.match(j1.archivo, /^plano_basica_\d{8}-\d{6}-\d{3}(_\d+)?\.mp4$/);
+    assert.equal(j1.escenario, 'plano');
+    assert.equal(j1.tam, 256, 'tam es el lado en píxeles');
+    assert.ok(j1.bytes > 0 && j1.duracion_s > 0);
+    assert.ok(!r1.cuerpo.toString().includes(os.tmpdir()));
+    const d = await pedir(`${srv.url}${VIDEO}?archivo=${j1.archivo}`);
+    assert.equal(d.status, 200);
+    assert.equal(d.headers['content-type'], 'video/mp4');
+    assert.ok(d.cuerpo.length > 0);
+    const r2 = await enviar(srv, VIDEO, {cuerpo: {escenario: 'corto', calidad: 'juego', luz: 'noche'}});
+    assert.equal(r2.status, 200, r2.cuerpo.toString());
+    const j2 = json(r2);
+    assert.notEqual(j2.archivo, j1.archivo);
+    assert.equal(j2.calidad, 'juego');
+    assert.equal(j2.tam, 1024);
+    assert.equal(j2.luz, 'noche');
+    const mp4 = fs.readdirSync(dirVideos).filter((n) => n.endsWith('.mp4'));
+    assert.equal(mp4.length, 10);
+    assert.ok(mp4.includes(j1.archivo) && mp4.includes(j2.archivo));
+    assert.ok(!fs.existsSync(path.join(dirVideos, 'viejo_basica_0.json')), 'el .json del borrado también se va');
+  });
+});
+
+test('vídeo: descarga con nombres manipulados o inexistentes da 404', async () => {
+  await conVideos(async (srv, f, dirVideos) => {
+    fs.mkdirSync(dirVideos, {recursive: true});
+    fs.writeFileSync(path.join(dirVideos, 'x.json'), '{}');
+    for (const a of ['../x.mp4', '/etc/passwd', 'x.json', 'noexiste.mp4', '..%2Fx.mp4', 'a/b.mp4']) {
+      assert.equal((await pedir(`${srv.url}${VIDEO}?archivo=${a}`)).status, 404, a);
+    }
+    assert.equal((await pedir(`${srv.url}${VIDEO}`)).status, 404);
+  });
+});
+
+test('vídeo: sin ffmpeg da 503 en español y el candado se libera; con un script en marcha da 409', async () => {
+  const f = fixtureScript();
+  const lento = crearBpPrueba({'scripts/main.js': '', 'scripts/efectos.js': 'export function lanzar() { for (;;) {} }'});
+  const esc = escenarioScript(lento.dir, {limite_ms: 1500});
+  esc.animacion.script.acciones = [{tick: 0, tipo: 'llamada', modulo: 'efectos.js', funcion: 'lanzar'}];
+  f.escribir('lento', {...esc, nombre: 'lento'});
+  const previo = process.env.WARLAND_FFMPEG;
+  process.env.WARLAND_FFMPEG = path.join(tmp(), 'no_hay_ffmpeg');
+  try {
+    await conServidor({...f.opciones, packs: [f.pack, f.bp.dir, lento.dir], dirVideos: path.join(tmp(), 'v')}, async (srv) => {
+      const [uno, dos] = await Promise.all([enviar(srv, RUTA, {cuerpo: {escenario: 'lento'}}), (async () => { await new Promise((r) => setTimeout(r, 300)); return enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}}); })()]);
+      assert.equal(dos.status, 409, dos.cuerpo.toString());
+      assert.match(json(dos).error, /otra ejecución en curso/);
+      assert.equal(uno.status, 200);
+      for (let i = 0; i < 2; i++) { // el fallo no deja el candado cogido
+        const r = await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}});
+        assert.equal(r.status, 503, r.cuerpo.toString());
+        assert.match(json(r).error, /ffmpeg no disponible/);
+        assert.ok(!r.cuerpo.toString().includes(os.tmpdir()));
+      }
+    });
+  } finally {
+    if (previo === undefined) delete process.env.WARLAND_FFMPEG; else process.env.WARLAND_FFMPEG = previo;
+    f.limpiar(); lento.limpiar();
+  }
+});
+
+const hijosFfmpeg = () => spawnSync('pgrep', ['-P', String(process.pid), '-x', 'ffmpeg'], {encoding: 'utf8'}).stdout.split('\n').filter(Boolean);
+
+test('vídeo: con una exportación en marcha el script recibe 409 y cerrar el servidor corta ffmpeg y libera el candado', {skip: omitirSinFfmpeg() || process.platform !== 'linux' && 'pgrep solo en Linux', timeout: 120_000}, async () => {
+  const f = fixtureScript();
+  f.escribir('largo', {nombre: 'largo', animacion: {criatura: {id: 'prueba:oso'}, hastaTick: 1200}}); // 60 s de clip: tarda en codificarse
+  const srv = await crearServidor({escenario: escObj, puerto: 0, animacion: {...f.opciones, dirVideos: path.join(f.d, 'v')}});
+  try {
+    const exportacion = enviar(srv, VIDEO, {cuerpo: {escenario: 'largo'}}).then((r) => r.status, () => 'cortada');
+    for (let i = 0; i < 400 && !hijosFfmpeg().length; i++) await new Promise((r) => setTimeout(r, 50));
+    assert.ok(hijosFfmpeg().length >= 1, 'ffmpeg debería estar en marcha');
+    assert.equal((await enviar(srv, RUTA, {cuerpo: {escenario: 'sc'}})).status, 409);
+    await srv.cerrar();
+    await Promise.race([exportacion, new Promise((_, rj) => setTimeout(() => rj(new Error('la exportación no terminó al cerrar')), 10000))]);
+    for (let i = 0; i < 100 && hijosFfmpeg().length; i++) await new Promise((r) => setTimeout(r, 50));
+    assert.deepEqual(hijosFfmpeg(), [], 'no queda ningún ffmpeg');
+    assert.deepEqual(fs.readdirSync(path.join(f.d, 'v')).filter((n) => n.endsWith('.mp4')), [], 'no queda un MP4 a medias');
+  } finally { await srv.cerrar(); f.limpiar(); }
+});
+
+// ---- carpeta de vídeos: endurecimiento ----
+test('vídeo: una carpeta que es un enlace se rechaza (503 en el POST, 404 en el GET) y no se escribe', async () => {
+  const f = fixtureScript();
+  const real = tmp();
+  const enlace = path.join(tmp(), 'videos');
+  fs.symlinkSync(real, enlace);
+  try {
+    await conServidor({...f.opciones, dirVideos: enlace}, async (srv) => {
+      const r = await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}});
+      assert.equal(r.status, 503, r.cuerpo.toString());
+      assert.match(json(r).error, /carpeta de vídeos no es segura/);
+      assert.ok(!r.cuerpo.toString().includes(os.tmpdir()));
+      fs.writeFileSync(path.join(real, 'x.mp4'), 'x');
+      assert.equal((await pedir(`${srv.url}${VIDEO}?archivo=x.mp4`)).status, 404);
+      assert.deepEqual(fs.readdirSync(real), ['x.mp4']);
+    });
+  } finally { f.limpiar(); }
+});
+
+test('vídeo: un archivo de la carpeta que es un enlace a otro sitio da 404 al descargar', async () => {
+  await conVideos(async (srv, f, dirVideos) => {
+    fs.mkdirSync(dirVideos, {recursive: true, mode: 0o700});
+    const fuera = path.join(tmp(), 'secreto.mp4');
+    fs.writeFileSync(fuera, 'secreto');
+    fs.symlinkSync(fuera, path.join(dirVideos, 'enlace.mp4'));
+    fs.writeFileSync(path.join(dirVideos, 'real.mp4'), 'ok');
+    assert.equal((await pedir(`${srv.url}${VIDEO}?archivo=enlace.mp4`)).status, 404);
+    assert.equal((await pedir(`${srv.url}${VIDEO}?archivo=real.mp4`)).status, 200);
+  });
+});
+
+test('vídeo: el POST crea la carpeta con modo 0700, pasa el cliente vanilla del servidor y la poda tolera archivos que desaparecen', {skip: process.platform === 'win32' && 'sin modos POSIX'}, async () => {
+  const {crearServicioAnimacion} = await imp('tools/simulador/animacion/servicio.mjs');
+  const f = fixtureScript();
+  const dirVideos = path.join(tmp(), 'videos');
+  const clienteFalso = {disponible: false, marca: 'del-servidor'};
+  let recibido;
+  const generador = async (o) => { recibido = o; fs.writeFileSync(o.salida, 'mp4'); return {archivo: o.salida, meta: {video: {duracion_s: 1, ancho: 256}, calidad: {}, avisos: [], supuestos: []}}; };
+  const servicio = crearServicioAnimacion({animacion: {...f.opciones, dirVideos}, clienteVanilla: () => clienteFalso, generador});
+  const servidor = http.createServer((req, res) => {
+    servicio.manejar(req.url.split('?')[0], new URL(req.url, 'http://127.0.0.1'), req, res, (rs, st, tipo, cuerpo) => { rs.writeHead(st, {'Content-Type': tipo}); rs.end(cuerpo); });
+  });
+  await new Promise((ok) => servidor.listen(0, '127.0.0.1', ok));
+  const srv = {url: `http://127.0.0.1:${servidor.address().port}`};
+  // 12 vídeos viejos para que la poda borre; uno de ellos será un enlace roto al que `statSync` falla (ENOENT)
+  fs.mkdirSync(dirVideos, {recursive: true});
+  for (let i = 0; i < 12; i++) fs.writeFileSync(path.join(dirVideos, `v_${i}.mp4`), 'x');
+  fs.symlinkSync(path.join(dirVideos, 'no_existe'), path.join(dirVideos, 'roto.mp4'));
+  try {
+    const r = await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}});
+    assert.equal(r.status, 200, r.cuerpo.toString());
+    assert.equal(recibido.clienteVanilla, clienteFalso);
+  } finally { servicio.cerrar(); servidor.close(); f.limpiar(); }
+});
+
+test('vídeo: la carpeta por defecto es por usuario y se crea con modo 0700', {skip: process.platform === 'win32' && 'sin modos POSIX'}, async () => {
+  const dir = path.join(tmp(), 'v');
+  const f = fixtureScript();
+  try {
+    await conServidor({...f.opciones, dirVideos: dir}, async (srv) => {
+      await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano', calidad: 'nula'}}); // 400 antes de crear nada
+      assert.ok(!fs.existsSync(dir));
+      await enviar(srv, VIDEO, {cuerpo: {escenario: 'plano'}}).catch(() => {});
+      assert.equal(fs.statSync(dir).mode & 0o777, 0o700);
+    });
+  } finally { f.limpiar(); }
+  const fuente = fs.readFileSync('tools/simulador/animacion/servicio.mjs', 'utf8');
+  assert.match(fuente, /warland-simulador-videos-\$\{process\.getuid\?\.\(\) \?\? 'u'\}/);
 });

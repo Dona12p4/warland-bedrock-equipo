@@ -12,6 +12,10 @@ import {REGISTRY_PATH, resolveRps, DEFAULT_EXTERNAL_ROOT} from '../router/cli.mj
 import {cargarRecursosUi, rpsDelEscenario} from './render/recursos.mjs';
 import {localizarCliente, leerTexturaVanilla} from './render/cliente_vanilla.mjs';
 import {crearServicioAnimacion} from './animacion/servicio.mjs';
+import {sinRutas} from './sin_rutas.mjs';
+
+// Todo error que llega a la página pasa por aquí: sin rutas absolutas ni nombre de usuario.
+const limpio = (e) => sinRutas(e && e.message ? e.message : String(e), {generico: true});
 
 const TIPOS = {
   '.js': 'text/javascript; charset=utf-8',
@@ -141,14 +145,14 @@ export async function crearServidor({escenario, puerto = 0, host = '127.0.0.1', 
     if (c.disponible) clienteMemo = c;
     return c;
   };
-  const servicioAnimacion = crearServicioAnimacion({animacion, router});
+  const servicioAnimacion = crearServicioAnimacion({animacion, router, clienteVanilla: clienteCacheado});
   const servidor = http.createServer(async (req, res) => {
     try {
       const denegado = comprobarAcceso(req, puertoEnlazado);
       if (denegado) return responder(res, denegado.estado, 'text/plain; charset=utf-8', `${denegado.motivo}\n`);
       const rutaPeticion = (req.url ?? '/').split(/[?#]/)[0];
-      const esScriptPost = req.method === 'POST' && rutaPeticion === '/api/animacion/script';
-      if (req.method !== 'GET' && !esScriptPost) { res.setHeader('Allow', 'GET'); return responder(res, 405, 'text/plain; charset=utf-8', 'Método no permitido\n'); }
+      const esScriptPost = req.method === 'POST' && (rutaPeticion === '/api/animacion/script' || rutaPeticion === '/api/animacion/video');
+      if (req.method !== 'GET' && !esScriptPost) { res.setHeader('Allow', rutaPeticion === '/api/animacion/video' ? 'GET, POST' : 'GET'); return responder(res, 405, 'text/plain; charset=utf-8', 'Método no permitido\n'); }
       const ruta = (req.url ?? '/').split(/[?#]/)[0];
       if (await servicioAnimacion.manejar(ruta, new URL(req.url ?? '/', 'http://127.0.0.1'), req, res, responder)) return undefined;
       if (ruta === '/api/escenarios') return json(res, 200, listarEscenarios(todas.escenarios ? {dir: todas.escenarios} : {}));
@@ -160,7 +164,7 @@ export async function crearServidor({escenario, puerto = 0, host = '127.0.0.1', 
       }
       if (ruta === '/api/router') {
         try { return json(res, 200, generarRouter(router, escenario)); } catch (e) {
-          return json(res, 500, {error: e && e.message ? e.message : String(e)});
+          return json(res, 500, {error: limpio(e)});
         }
       }
       if (ruta === '/api/ui') {
@@ -173,7 +177,7 @@ export async function crearServidor({escenario, puerto = 0, host = '127.0.0.1', 
           }
           return responder(res, 200, 'application/json; charset=utf-8', cuerpo);
         } catch (e) {
-          return json(res, 500, {error: e && e.message ? e.message : String(e)});
+          return json(res, 500, {error: limpio(e)});
         }
       }
       if (ruta.startsWith('/rp/')) {
@@ -200,7 +204,7 @@ export async function crearServidor({escenario, puerto = 0, host = '127.0.0.1', 
       }
       return responder(res, 200, r.tipo, datos);
     } catch (e) {
-      return responder(res, 500, 'text/plain; charset=utf-8', `Error interno: ${e && e.message ? e.message : e}\n`);
+      return responder(res, 500, 'text/plain; charset=utf-8', `Error interno: ${limpio(e)}\n`);
     }
   });
 
@@ -213,6 +217,6 @@ export async function crearServidor({escenario, puerto = 0, host = '127.0.0.1', 
   return {
     url: `http://127.0.0.1:${dir.port}`,
     direccion: dir.address,
-    cerrar: () => new Promise((resolve) => { servidor.closeAllConnections?.(); servidor.close(() => resolve()); }),
+    cerrar: () => new Promise((resolve) => { servicioAnimacion.cerrar(); servidor.closeAllConnections?.(); servidor.close(() => resolve()); }),
   };
 }

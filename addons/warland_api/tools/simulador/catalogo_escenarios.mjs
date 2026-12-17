@@ -43,7 +43,7 @@ export async function describirEscenarios({dir = DIR_POR_DEFECTO} = {}) {
       const url = `${pathToFileURL(archivo).href}?v=${fs.statSync(archivo).mtimeMs}`;
       escenario = (await import(url)).default;
     } catch (e) {
-      resultado.push({nombre, interfaces: [], error: sinRutas(e && e.message ? e.message : e)});
+      resultado.push({nombre, interfaces: [], error: sinRutas(e && e.message ? e.message : e, {generico: true})});
       continue;
     }
     const entrada = {nombre, interfaces: interfacesDe(escenario)};
@@ -51,7 +51,7 @@ export async function describirEscenarios({dir = DIR_POR_DEFECTO} = {}) {
     try {
       validarEscenario(escenario, `${nombre}.mjs`);
     } catch (e) {
-      entrada.error = sinRutas(e.message);
+      entrada.error = sinRutas(e.message, {generico: true});
     }
     resultado.push(entrada);
   }

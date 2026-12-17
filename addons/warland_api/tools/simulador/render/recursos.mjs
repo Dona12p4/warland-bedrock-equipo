@@ -2,7 +2,6 @@
 // registro efectivo, índice de texturas (RP y vanilla) y comprobación de destinos de escritura.
 // Nada se escribe en disco y nada de Mojang sale de memoria. El índice no lleva rutas del disco.
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {loadRegistry, isSafeRelative} from '../../router/registry.mjs';
@@ -10,6 +9,7 @@ import {buildServerForm, serializeServerForm} from '../../router/generate.mjs';
 import {REGISTRY_PATH, resolveRps} from '../../router/cli.mjs';
 import {pngSize} from '../../router/budget.mjs';
 import {rutaExterna} from '../rutas.mjs';
+import {sinRutas} from '../sin_rutas.mjs';
 import {registroEfectivo} from '../escenario.mjs';
 import {PRESETS, variablesPlataforma} from './pantalla.js';
 import {medirImagen} from './imagen.js';
@@ -67,7 +67,7 @@ function documentosDeRp(addonId, rp, avisos) {
   const archivoDefs = path.join(rp, 'ui', '_ui_defs.json');
   if (!fs.existsSync(archivoDefs)) return docs;
   let defs;
-  try { defs = leerJson(archivoDefs).ui_defs; } catch (e) { avisos.push(`${addonId}: ui/_ui_defs.json ilegible: ${e.message}`); return docs; }
+  try { defs = leerJson(archivoDefs).ui_defs; } catch (e) { avisos.push(`${addonId}: ui/_ui_defs.json ilegible: ${sinRutas(e.message, {generico: true})}`); return docs; }
   if (!Array.isArray(defs)) { avisos.push(`${addonId}: ui/_ui_defs.json sin lista ui_defs`); return docs; }
   for (const rel of defs) {
     if (typeof rel !== 'string' || !isSafeRelative(rel) || !rel.startsWith('ui/') || !rel.endsWith('.json')) {
@@ -76,7 +76,7 @@ function documentosDeRp(addonId, rp, avisos) {
     }
     if (rel === 'ui/server_form.json') continue;
     try { docs.push(leerJson(path.join(rp, rel))); } catch (e) {
-      avisos.push(`${addonId}: ${rel} no se pudo leer: ${e.code === 'ENOENT' ? 'no existe' : e.message}`);
+      avisos.push(`${addonId}: ${rel} no se pudo leer: ${e.code === 'ENOENT' ? 'no existe' : sinRutas(e.message, {generico: true})}`);
     }
   }
   return docs;
@@ -128,11 +128,6 @@ function texturasLiterales(documentos) {
   return [...rutas];
 }
 
-/** Texto sin rutas absolutas del disco: el inicio se abrevia a `~` y el resto a `…/<nombre>`. */
-function sinRutas(texto) {
-  return String(texto).replace(os.homedir(), '~').replace(/\/[^\s,;:]+/g, (p) => `…/${path.basename(p)}`);
-}
-
 const urlVanilla = (ruta) => `/vanilla/${ruta.split('/').map(encodeURIComponent).join('/')}`;
 
 /**
@@ -161,7 +156,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
       vanilla.motivo = 'el JSON UI del cliente está vacío o corrupto';
     }
   } else {
-    vanilla.motivo = sinRutas((cliente && cliente.motivo) || 'sin motivo');
+    vanilla.motivo = sinRutas((cliente && cliente.motivo) || 'sin motivo', {generico: true});
   }
   if (!hayCliente) avisos.push(`modo sin cliente: fidelidad reducida (${vanilla.motivo})`);
   const propios = [];
@@ -196,7 +191,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const huella = crypto.createHash('sha256')
     .update(JSON.stringify([propios, combinado, texturas, vanilla.version ?? null, preset])).digest('hex');
   const anchosFuente = hayCliente ? leerAnchosFuenteVanilla(cliente) : undefined;
-  return {documentos, variablesGlobales, texturas, vanilla, avisos, huella, anchosFuente, registro, pantalla: {preset, escalaGui: escenario && escenario.pantalla ? escenario.pantalla.escalaGui : undefined}};
+  return {documentos, variablesGlobales, texturas, vanilla, avisos: avisos.map((a) => sinRutas(a, {generico: true})), huella, anchosFuente, registro, pantalla: {preset, escalaGui: escenario && escenario.pantalla ? escenario.pantalla.escalaGui : undefined}};
 }
 
 /** Resuelve `ruta` por el ancestro existente más profundo (enlaces simbólicos incluidos). */

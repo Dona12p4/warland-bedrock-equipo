@@ -111,15 +111,15 @@ test('arranqueDeSimulacion: t_s 0,75 con 0,2 s de silencio inicial da 0,95 ± 0,
   } finally { fs.rmSync(dir, {recursive: true, force: true}); }
 });
 
-test('arranqueDeGrabacion: decodifica solo una ventana acotada (una grabación de 1 h no se carga entera en memoria)', {...opciones, timeout: 120_000}, async () => {
+test('arranqueDeGrabacion: decodifica solo una ventana acotada (una grabación larga no se carga entera en memoria)', {...opciones, timeout: 120_000}, async () => {
   const dir = tmp();
   try {
-    const larga = crearAudioLargoPitido({dir, nombre: 'hora', duracion_s: 3600, pitido_en_s: 3});
+    const larga = crearAudioLargoPitido({dir, nombre: 'hora', duracion_s: 400, pitido_en_s: 3}); // 400 s = más de 3 ventanas; basta para probar la acotación sin sintetizar una hora
     const r = await arranqueDeGrabacion(larga, info);
     assert.equal(r.claro, true, JSON.stringify(r));
     assert.ok(Math.abs(r.arranque_s - 3) <= 0.05, String(r.arranque_s));
     assert.equal(r.ventana_s, VENTANA_DECODIFICACION_S, 'dice la ventana usada');
-    // la decodificación acotada produce como mucho la ventana, no la hora entera (3600 s a 16 kHz = 57,6 M muestras)
+    // la decodificación acotada produce como mucho la ventana, no la hora entera (400 s a 16 kHz = 6,4 M muestras)
     const m = await decodificarAudio(larga, {canales: 1, tasa: 16000, duracion_max_s: 10});
     assert.ok(m instanceof Float32Array);
     assert.ok(m.length <= 10 * 16000 + 16000 * 0.1, `${m.length} muestras`);

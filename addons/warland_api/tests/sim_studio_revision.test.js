@@ -48,3 +48,25 @@ test('el panel y el registro incremental clasifican avisos con el mismo texto', 
     '[13] aviso: Aviso de prueba\ncon detalle',
   ]);
 });
+
+test('clasificarAviso: una entrada marca no es un aviso', () => {
+  assert.equal(clasificarAviso({tick: 100, tipo: 'marca', marca: {tick: 100, orden: 17, tipo: 'temporizador', accion: 'ejecutar', handle: 1}}), undefined);
+});
+
+test('modeloPanel: 60 ticks con el intervalo del coordinador no generan avisos', () => {
+  const log = [20, 40, 60].map((tick, i) => ({tick, tipo: 'marca', marca: {tick, orden: i + 1, tipo: 'temporizador', accion: 'ejecutar', handle: 1}}));
+  assert.deepEqual(modeloPanel({log}).avisos, []);
+});
+
+test('clasificarAviso: una marca aviso sigue siendo aviso, con su texto y sin tick', () => {
+  const marca = (tick) => ({tick, tipo: 'marca', marca: {tick, orden: tick, tipo: 'aviso', api: 'registro', texto: 'registro de comando "x" anotado'}});
+  assert.equal(clasificarAviso(marca(5)), 'aviso: registro de comando "x" anotado');
+  assert.deepEqual(modeloPanel({log: [marca(5), marca(25)]}).avisos, ['aviso: registro de comando "x" anotado']);
+  assert.equal(clasificarAviso({tick: 20, tipo: 'marca', marca: {tick: 20, orden: 1, tipo: 'temporizador'}}), undefined);
+});
+
+test('clasificarAviso: comando_no_simulado se muestra como aviso, sin tick y deduplicado', () => {
+  const marca = (tick) => ({tick, tipo: 'marca', marca: {tick, orden: tick, tipo: 'comando_no_simulado', comando: 'playsound', motivo: 'volumenMin se ignora'}});
+  assert.equal(clasificarAviso(marca(5)), 'no simulado: playsound: volumenMin se ignora');
+  assert.deepEqual(modeloPanel({log: [marca(5), marca(25)]}).avisos, ['no simulado: playsound: volumenMin se ignora']);
+});
