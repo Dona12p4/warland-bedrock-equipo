@@ -1,0 +1,241 @@
+// Endpoints GET de recursos de animación del servidor del simulador. Solo sirven datos (lista de criaturas, paquetes JSON,
+// texturas PNG, `.ogg` y escenarios): nada se dibuja aquí. Los recursos se resuelven siempre a través del `Conjunto`
+// (`bytesTextura`, `bytesSonido`), nunca uniendo texto del cliente a una ruta; una textura o un sonido solo se entrega si
+// figura en el paquete de esa criatura.
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import {abrirFuentes, listarCriaturas, mundoPorDefecto} from './fuentes_criaturas.mjs';
+import {construirPaquete, conSonidos, bytesTextura, bytesSonido, ErrorCriatura} from './paquete.mjs';
+import {listarEscenariosAnimacion, cargarEscenarioAnimacion, DIR_ESCENARIOS_ANIMACION} from './escenario_animacion.mjs';
+import {sinRutas} from '../sin_rutas.mjs';
+import {packsDelMundo, packsDelRegistro} from '../packs/mundo.mjs';
+import {ejecutarBloque} from './ejecutar.mjs';
+import {ErrorEscenario} from './linea_tiempo.js';
+import {SUPUESTOS_POR_DEFECTO} from './supuestos.js';
+
+const limpio = (t) => sinRutas(String(t), {generico: true});
+const MAX_PAQUETES = 6;
+const MAX_TEXTO = 300;
+const MAX_NOMBRE = 100;
+const MAX_CUERPO = 2048;
+const MAX_CACHE_SCRIPT = 4;
+const CAMPOS_ESCENARIO = ['criatura', 'vista', 'supuestos', 'consultas', 'propiedades', 'variables', 'variante', 'observar', 'eventos', 'hastaTick', 'clientes'];
+
+/** Opciones por defecto: lo dado, o `WARLAND_SIM_ANIM_FUENTES` (JSON `{mundo?, packs?}`), o el mundo de pruebas / el registro. */
+function opcionesDeFuentes(animacion, entorno) {
+  let o = animacion;
+  if (!o && entorno) { try { o = JSON.parse(entorno); } catch { o = undefined; } }
+  o = o && typeof o === 'object' ? o : {};
+  const packs = Array.isArray(o.packs) ? o.packs.filter((p) => typeof p === 'string') : [];
+  let mundo = typeof o.mundo === 'string' ? o.mundo : undefined;
+  let registro = o.registro;
+  if (registro === undefined) {
+    registro = false;
+    if (!mundo && !packs.length) { mundo = mundoPorDefecto(); registro = !mundo; }
+  }
+  return {registro, mundo, packs, ...(o.cliente !== undefined ? {cliente: o.cliente} : {}), escenarios: typeof o.escenarios === 'string' ? o.escenarios : DIR_ESCENARIOS_ANIMACION};
+}
+
+/** @returns {{manejar(ruta: string, url: URL, req, res, responder: Function): boolean}} `true` si la ruta era suya. */
+export function crearServicioAnimacion({animacion, router = {}} = {}) {
+  const op = opcionesDeFuentes(animacion, process.env.WARLAND_SIM_ANIM_FUENTES);
+  let fuentes;
+  let falloFuentes;
+  const abrir = () => {
+    if (fuentes || falloFuentes) return fuentes;
+    try {
+      fuentes = abrirFuentes({registro: op.registro, mundo: op.mundo, packs: op.packs, router, ...(op.cliente !== undefined ? {cliente: op.cliente} : {})});
+    } catch (e) { falloFuentes = limpio(e && e.message ? e.message : e); }
+    return fuentes;
+  };
+  const paquetes = new Map();
+  const paqueteDe = (id, pack, sonidos = []) => {
+    const clave = `${id}\0${pack ?? ''}\0${sonidos.join('\u0001')}`;
+    if (paquetes.has(clave)) return paquetes.get(clave);
+    const base = construirPaquete(abrir(), id, pack ? {pack} : {});
+    const p = sonidos.length ? conSonidos(abrir(), base, sonidos) : base;
+    if (paquetes.size >= MAX_PAQUETES) paquetes.delete(paquetes.keys().next().value);
+    paquetes.set(clave, p);
+    return p;
+  };
+  const param = (url, k) => {
+    const v = url.searchParams.get(k);
+    return typeof v === 'string' && v.length > 0 && v.length <= MAX_TEXTO && !v.includes('\0') ? v : undefined;
+  };
+  // Sonidos extra pedidos (los de los eventos del escenario): lista acotada; solo se resuelven por `sound_definitions`.
+  const sonidosDe = (url) => (param(url, 'sonidos') ?? '').split(',').filter(Boolean).slice(0, 32).sort();
+  const json = (res, responder, estado, obj, req) => {
+    const cuerpo = JSON.stringify(obj);
+    if (estado === 200 && /\bgzip\b/.test(String(req?.headers?.['accept-encoding'] ?? ''))) {
+      return responder(res, 200, 'application/json; charset=utf-8', zlib.gzipSync(cuerpo), {'Content-Encoding': 'gzip', Vary: 'Accept-Encoding'});
+    }
+    return responder(res, estado, 'application/json; charset=utf-8', cuerpo);
+  };
+  const fallo = (res, responder, e) => {
+    const m = limpio(e && e.message ? e.message : e);
+    return json(res, responder, e instanceof ErrorCriatura ? 404 : 500, {error: m});
+  };
+
+  function lista() {
+    const f = abrir();
+    if (!f) return {fuentes: [], grupos: [], avisos: [`no se pudieron abrir las fuentes de criaturas: ${falloFuentes}`]};
+    const grupos = listarCriaturas(f);
+    const avisos = f.avisos.map(limpio);
+    if (!grupos.length) avisos.push('sin fuentes de criaturas: usa --mundo <dir>, --pack <dir> o el registro');
+    return {fuentes: f.fuentes, grupos, avisos};
+  }
+
+  async function escenarios() {
+    const avisos = [];
+    const salida = [];
+    const lista = origenesDisponibles();
+    for (const nombre of listarEscenariosAnimacion({dir: op.escenarios})) {
+      try {
+        const e = await cargarEscenarioAnimacion(nombre, {dir: op.escenarios, fresco: true});
+        const animacionE = Object.fromEntries(CAMPOS_ESCENARIO.filter((k) => e.animacion[k] !== undefined).map((k) => [k, e.animacion[k]]));
+        const s = e.animacion.script;
+        // Del bloque `script` solo salen datos sin rutas (qué jugadores se observan y cuántos ticks); el origen va como id del servidor.
+        const conScript = s !== undefined ? {conScript: true, origen: origenDelEscenario(s, lista) ?? null, script: {observa: Array.isArray(s.observa) ? s.observa : [s.observa], ticks: s.ticks}} : {};
+        salida.push({nombre: e.nombre, descripcion: e.descripcion ?? '', avisos: (e.avisos ?? []).map(limpio), animacion: animacionE, ...conScript});
+      } catch (err) { avisos.push(limpio(`escenario ${nombre}: ${err.message}`)); }
+    }
+    return {escenarios: salida, origenes: lista.map(({id, nombre}) => ({id, nombre})), avisos};
+  }
+
+  // ---- scripts reales (SEGURIDAD) ----
+  // El cliente solo nombra un escenario de la carpeta de escenarios y, como mucho, un id de la lista fija de orígenes del
+  // servidor. Nunca se importa un archivo ni se une texto del cliente a una ruta, y nunca se pasa `confiarOrigen`.
+  const aMismaRuta = (a, b) => { try { return fs.realpathSync(a) === fs.realpathSync(b); } catch { return path.resolve(a) === path.resolve(b); } };
+  /** Orígenes que el servidor ya lista: `[{id, nombre, origen}]` (`origen` es interno y no sale por la red). */
+  function origenesDisponibles() {
+    const lista = [];
+    op.packs.forEach((dir, i) => lista.push({id: `pack:${i}`, nombre: limpio(path.basename(dir)), origen: {pack: dir}, clase: 'pack', dir}));
+    if (op.mundo) {
+      try { for (const p of packsDelMundo(op.mundo).packs) lista.push({id: `mundo:${p.nombre}`, nombre: limpio(p.nombre), origen: {mundo: op.mundo, rp: p.nombre}, clase: 'mundo', rp: p.nombre}); } catch { /* sin mundo legible */ }
+    }
+    if (op.registro) {
+      try { for (const p of packsDelRegistro({router})) lista.push({id: `addon:${p.nombre}`, nombre: limpio(p.nombre), origen: {addon: p.nombre}, clase: 'addon', addon: p.nombre}); } catch { /* sin registro */ }
+    }
+    return lista;
+  }
+  /** Id del origen del servidor equivalente al `script.origen` del escenario (comparación en el servidor), o `undefined`. */
+  function origenDelEscenario(script, lista) {
+    const o = script?.origen;
+    if (!o || typeof o !== 'object') return undefined;
+    if (typeof o.addon === 'string') return lista.find((x) => x.clase === 'addon' && x.addon === o.addon)?.id;
+    if (typeof o.pack === 'string') return lista.find((x) => x.clase === 'pack' && aMismaRuta(x.dir, o.pack))?.id;
+    if (typeof o.mundo === 'string' && op.mundo && aMismaRuta(op.mundo, o.mundo)) return lista.find((x) => x.clase === 'mundo' && x.rp === o.rp)?.id;
+    return undefined;
+  }
+
+  const cacheScripts = new Map(); // `${escenario}\0${origen}` → {sello, resultado}
+  let ocupado = false;
+  const selloDe = (nombre) => { try { const st = fs.statSync(path.resolve(op.escenarios, `${nombre}.mjs`)); return `${st.size}:${Math.trunc(st.mtimeMs)}`; } catch { return undefined; } };
+
+  const leerCuerpo = (req) => new Promise((resolve) => {
+    const partes = [];
+    let n = 0;
+    let largo = false;
+    req.on('data', (c) => { n += c.length; if (n > MAX_CUERPO) largo = true; else partes.push(c); });
+    req.on('end', () => resolve(largo ? {largo: true} : {texto: Buffer.concat(partes).toString('utf8')}));
+    req.on('error', () => resolve({largo: true}));
+  });
+
+  /** POST /api/animacion/script: ejecuta el bloque `script` de un escenario de la lista y devuelve sus marcas. */
+  async function ejecutarScript(req, res, responder) {
+    const aqui = (estado, obj) => json(res, responder, estado, obj, req);
+    const origenHttp = req.headers.origin;
+    if (typeof origenHttp !== 'string' || origenHttp !== `http://${req.headers.host}`) return aqui(403, {error: 'Origin obligatorio y propio'});
+    if (!/^application\/json\s*(;|$)/i.test(String(req.headers['content-type'] ?? ''))) return aqui(415, {error: 'Content-Type debe ser application/json'});
+    const {texto, largo} = await leerCuerpo(req);
+    if (largo) return aqui(413, {error: 'cuerpo demasiado grande'});
+    let cuerpo;
+    try { cuerpo = JSON.parse(texto); } catch { return aqui(400, {error: 'JSON no válido'}); }
+    if (cuerpo === null || typeof cuerpo !== 'object' || Array.isArray(cuerpo)) return aqui(400, {error: 'se esperaba un objeto {escenario, origen?}'});
+    const {escenario: nombre, origen: idOrigen, forzar} = cuerpo;
+    if (typeof nombre !== 'string' || typeof idOrigen !== 'string' && idOrigen !== undefined) return aqui(400, {error: 'escenario (y origen) deben ser texto'});
+    if (nombre.length > MAX_NOMBRE || !/^[A-Za-z0-9_-]+$/.test(nombre) || !listarEscenariosAnimacion({dir: op.escenarios}).includes(nombre)) return aqui(404, {error: 'escenario desconocido'});
+    if (idOrigen !== undefined && (idOrigen.length > MAX_TEXTO || idOrigen.includes('\0'))) return aqui(404, {error: 'origen desconocido'});
+    const lista = origenesDisponibles();
+    let elegido;
+    if (idOrigen !== undefined) {
+      elegido = lista.find((x) => x.id === idOrigen);
+      if (!elegido) return aqui(404, {error: 'origen desconocido'});
+    }
+    if (ocupado) return aqui(409, {error: 'ya hay un script en ejecución; vuelve a intentarlo cuando termine'});
+    ocupado = true;
+    try {
+      let e;
+      try { e = await cargarEscenarioAnimacion(nombre, {dir: op.escenarios, fresco: true}); } catch (err) { return aqui(500, {error: limpio(err.message)}); }
+      const a = e.animacion;
+      if (a.script === undefined) return aqui(400, {error: 'el escenario no tiene bloque `script`'});
+      elegido ??= lista.find((x) => x.id === origenDelEscenario(a.script, lista));
+      if (!elegido) return aqui(400, {error: 'el origen del script del escenario no está entre los orígenes del servidor (ver `origenes` en /api/animacion/escenarios)'});
+      const sello = selloDe(nombre);
+      const clave = `${nombre}\0${elegido.id}`;
+      const previo = cacheScripts.get(clave);
+      if (previo && previo.sello === sello && forzar !== true) return aqui(200, {...previo.resultado, cache: true});
+      const semilla = Number.isInteger(a.supuestos?.semilla_random) ? a.supuestos.semilla_random : SUPUESTOS_POR_DEFECTO.semilla_random;
+      let r;
+      try {
+        // Solo `origen` (ya resuelto en el servidor); jamás `confiarOrigen`.
+        r = await ejecutarBloque(a, {origen: elegido.origen, router, mundoPorDefecto: op.mundo ?? mundoPorDefecto}, semilla, `${nombre}.mjs`);
+      } catch (err) {
+        if (err instanceof ErrorEscenario) return aqui(400, {error: limpio(err.message)});
+        throw err;
+      }
+      const resultado = {
+        ticks: r.ticks, marcas: r.marcas, jugadores: r.jugadores, entidadObservada: r.entidadObservada,
+        avisos: (r.avisos ?? []).map(limpio), errores: (r.errores ?? []).map(limpio), recortado: r.recortado === true, supuestos: (r.supuestos ?? []).map(limpio),
+      };
+      if (cacheScripts.size >= MAX_CACHE_SCRIPT) cacheScripts.delete(cacheScripts.keys().next().value);
+      if (sello !== undefined) cacheScripts.set(clave, {sello, resultado});
+      return aqui(200, {...resultado, cache: false});
+    } finally { ocupado = false; }
+  }
+
+  return {
+    async manejar(ruta, url, req, res, responder) {
+      if (!ruta.startsWith('/api/animacion/')) return false;
+      const aqui = (estado, obj) => json(res, responder, estado, obj, req);
+      try {
+        if (ruta === '/api/animacion/script') {
+          if (req.method !== 'POST') { res.setHeader('Allow', 'POST'); aqui(405, {error: 'método no permitido'}); return true; }
+          await ejecutarScript(req, res, responder);
+          return true;
+        }
+        if (ruta === '/api/animacion/criaturas') { json(res, responder, 200, lista(), req); return true; }
+        if (ruta === '/api/animacion/escenarios') { json(res, responder, 200, await escenarios(), req); return true; }
+        const id = param(url, 'id');
+        if (ruta === '/api/animacion/criatura') {
+          if (!id) { aqui(404, {error: 'falta el id de la criatura'}); return true; }
+          json(res, responder, 200, paqueteDe(id, param(url, 'pack'), sonidosDe(url)), req);
+          return true;
+        }
+        if (ruta === '/api/animacion/textura') {
+          const ruta_ = param(url, 'ruta');
+          if (!id || !ruta_) { aqui(404, {error: 'faltan id o ruta'}); return true; }
+          const p = paqueteDe(id, param(url, 'pack'));
+          const del = (paq) => paq && paq.texturas && Object.hasOwn(paq.texturas, ruta_);
+          if (!del(p) && !del(p.rig)) { aqui(404, {error: 'la textura no pertenece a la criatura'}); return true; }
+          const t = bytesTextura(abrir(), ruta_);
+          responder(res, 200, t.tipo, Buffer.from(t.bytes));
+          return true;
+        }
+        if (ruta === '/api/animacion/sonido') {
+          const sonido = param(url, 'sonido');
+          const n = param(url, 'n') ?? '0';
+          if (!id || !sonido || !/^\d{1,4}$/.test(n)) { aqui(404, {error: 'faltan id, sonido o n válidos'}); return true; }
+          const p = paqueteDe(id, param(url, 'pack'), sonidosDe(url));
+          const def = (Object.hasOwn(p.sonidos ?? {}, sonido) ? p.sonidos : Object.hasOwn(p.rig?.sonidos ?? {}, sonido) ? p.rig.sonidos : {})[sonido];
+          if (!def || Number(n) >= def.archivos.length) { aqui(404, {error: 'el sonido no pertenece a la criatura'}); return true; }
+          responder(res, 200, 'audio/ogg', Buffer.from(bytesSonido(abrir(), sonido, Number(n))));
+          return true;
+        }
+        aqui(404, {error: 'recurso desconocido'});
+      } catch (e) { fallo(res, responder, e); }
+      return true;
+    },
+  };
+}

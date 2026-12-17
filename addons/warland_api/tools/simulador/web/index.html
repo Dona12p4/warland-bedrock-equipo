@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Warland Studio</title>
+<!--IMPORTMAP-->
+<link rel="stylesheet" href="/sim/web/studio.css">
+<link rel="stylesheet" href="/sim/web/studio_animaciones.css">
+</head>
+<body data-vista="estudio">
+<header class="studio_cabecera">
+  <div class="studio_cabecera_interior">
+    <div class="studio_marca">
+      <svg class="studio_logotipo" viewBox="0 0 36 36" aria-hidden="true"><rect x=".5" y=".5" width="35" height="35" rx="9" fill="#193632" stroke="#37635e"/><path d="M7 10h4v10h3v-5h4v5h3V10h4v14h-3v3h-5v-4h-2v4h-5v-3H7z" fill="#8ff1d8"/><path d="M25 10h4v14h-4z" fill="#5eae9d"/></svg>
+      <div>Warland <span>Studio</span></div>
+    </div>
+    <nav class="studio_selector" aria-label="Vistas de Warland Studio">
+      <button id="studio_inicio" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Biblioteca</span>
+      </button>
+      <button id="studio_volver" type="button" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16M17.5 9h1M17.5 13h1"/></svg>
+        <span>Estudio</span>
+      </button>
+      <button id="studio_presentar" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+        <span class="studio_entrada_presentacion">Presentación</span>
+        <span class="studio_salida_presentacion">Salir de presentación</span>
+      </button>
+    </nav>
+    <div id="studio_vistas">
+      <nav id="pestanas" role="tablist" aria-label="Herramientas del Estudio">
+        <button id="pestana_menus" type="button" role="tab" aria-controls="vista_menus" aria-selected="true">Menús</button>
+        <button id="pestana_animaciones" type="button" role="tab" aria-controls="vista_animaciones" aria-selected="false">Animaciones</button>
+      </nav>
+    </div>
+    <details id="studio_avisos">
+      <summary>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.6 2.8 18a1.5 1.5 0 0 0 1.3 2.2h15.8a1.5 1.5 0 0 0 1.3-2.2L13.7 4.6a2 2 0 0 0-3.4 0zM12 9v4m0 3.4v.1"/></svg>
+        Avisos <output id="studio_avisos_total" aria-label="Cantidad de avisos">0</output>
+      </summary>
+      <ul id="studio_avisos_lista" aria-label="Avisos del Estudio"></ul>
+    </details>
+  </div>
+</header>
+
+<main class="studio_principal">
+  <div class="studio_alertas" aria-label="Estado del simulador">
+    <div id="banner" class="studio_alerta" role="alert" hidden></div>
+    <div id="studio_error" class="studio_alerta" role="alert" hidden></div>
+    <ul id="studio_anim_error" class="studio_alerta" aria-label="Errores de animación" aria-live="polite" hidden></ul>
+    <div id="escenario_msg" class="studio_estado" role="status"></div>
+    <div class="studio_registro_errores" hidden>
+      <h2 id="studio_rotulo_errores">Errores del simulador</h2>
+      <ul id="errores" aria-labelledby="studio_rotulo_errores"></ul>
+    </div>
+  </div>
+
+  <section id="studio_biblioteca" aria-labelledby="studio_titulo_biblioteca" hidden>
+    <div class="studio_portada">
+      <div class="studio_portada_texto">
+        <h1 id="studio_titulo_biblioteca">Biblioteca</h1>
+        <p>Explora los menús y las animaciones disponibles en las fuentes abiertas del simulador.</p>
+      </div>
+      <div class="studio_portada_arte" aria-hidden="true">
+        <svg viewBox="0 0 460 228" fill="none">
+          <rect x="50" y="31" width="360" height="166" rx="10" fill="#13242d" stroke="#579a96"/>
+          <path d="M50 59h360M305 59v138" stroke="#40706f"/>
+          <circle cx="65" cy="45" r="2.5" fill="#84e5d1"/><circle cx="74" cy="45" r="2.5" fill="#5e9c98"/><circle cx="83" cy="45" r="2.5" fill="#365e62"/>
+          <rect x="66" y="73" width="223" height="87" rx="5" fill="#183840" stroke="#355e64"/>
+          <path d="M176 83v67M125 117h103M144 92l69 53m0-53-69 53" stroke="#5b9b98" stroke-opacity=".25"/>
+          <path d="m177 91 24 12v26l-24 13-24-13v-26l24-12z" fill="#294f50" stroke="#94eee0"/>
+          <path d="m153 103 24 13 24-13m-24 13v26" stroke="#94eee0"/>
+          <path d="M69 176h217" stroke="#355e64" stroke-width="4" stroke-linecap="round"/>
+          <path d="M69 176h76" stroke="#84e5d1" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="145" cy="176" r="4" fill="#84e5d1"/>
+          <rect x="319" y="76" width="74" height="18" rx="4" fill="#19353c" stroke="#355e64"/>
+          <path d="M321 110h54m-54 12h64m-64 12h48m-48 24h58m-58 12h40" stroke="#579a96" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+          <path d="M34 46V23h23M426 182v23h-23" stroke="#84e5d1" stroke-opacity=".65"/>
+        </svg>
+      </div>
+    </div>
+    <div class="studio_catalogo_barra">
+      <div>
+        <h2>Recursos</h2>
+        <div id="studio_total" role="status"></div>
+      </div>
+      <div class="studio_filtros">
+        <label class="studio_busqueda">
+          <span class="studio_sr">Buscar recursos</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+          <input id="studio_buscar" type="search" placeholder="Buscar recursos">
+        </label>
+        <label class="studio_sr" for="studio_tipo">Tipo de recurso</label>
+        <select id="studio_tipo">
+          <option value="todos">Todos los tipos</option>
+          <option value="menus">Menús</option>
+          <option value="animaciones">Animaciones</option>
+        </select>
+        <label class="studio_sr" for="studio_addon">Addon</label>
+        <select id="studio_addon"><option value="">Todos los addons</option></select>
+      </div>
+    </div>
+    <p id="studio_info" role="status"></p>
+    <div id="studio_tarjetas"></div>
+  </section>
+
+  <div id="studio_trabajo">
+    <section id="vista_menus" role="tabpanel" aria-labelledby="pestana_menus">
+      <div class="studio_espacio_titulo">
+        <h1 id="titulo">Simulador de menús Warland</h1>
+      </div>
+      <div class="studio_banco">
+        <div id="simulador">
+          <div class="studio_lienzo_cabecera">
+            <h2>Lienzo</h2>
+            <div id="barra">
+              <label>Modo <select id="modo"><option value="json">JSON UI</option><option value="texto">texto</option></select></label>
+              <label>Pantalla <select id="preset"></select></label>
+              <label>Escala GUI <select id="escala"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+              <label class="studio_selector_escenario">Escenario <select id="escenario"></select></label>
+              <button id="crear_relleno" type="button" hidden>Crear escenario básico</button>
+            </div>
+          </div>
+          <div class="studio_escena">
+            <div id="marco"><div id="lienzo"></div></div>
+            <div id="formulario" hidden></div>
+          </div>
+          <div class="studio_pie_lienzo">
+            <span id="ruta"></span>
+            <button id="reiniciar" type="button">Reiniciar</button>
+          </div>
+          <details class="studio_detalle studio_scriptevent">
+            <summary>scriptevent</summary>
+            <div class="studio_fila_evento">
+              <label><span>ID del evento</span><input id="se_id" placeholder="warland_ui:test"></label>
+              <label><span>Mensaje</span><input id="se_msg"></label>
+              <button id="disparar" type="button">Disparar</button>
+            </div>
+          </details>
+        </div>
+
+        <aside class="studio_controles" aria-labelledby="studio_titulo_controles">
+          <details class="studio_controles_desplegable" open>
+            <summary id="studio_titulo_controles">Controles</summary>
+            <section class="studio_controles_bloque" aria-label="Estado del dibujo">
+              <h3>Enrutador</h3><div id="router">cargando…</div>
+              <h3>Dibujo</h3><div id="dibujo_ruta">(sin dibujo)</div>
+            </section>
+            <details class="studio_detalle">
+              <summary>Avisos</summary>
+              <ul id="avisos"></ul>
+              <h3>No soportado (JSON UI)</h3><ul id="dibujo_nosoportado"></ul>
+              <h3>Texturas ausentes</h3><ul id="dibujo_texturas"></ul>
+              <h3>Avisos del motor</h3><ul id="dibujo_avisos"></ul>
+              <h3>No simulado</h3><ul id="nosimulado"></ul>
+            </details>
+            <details class="studio_detalle">
+              <summary>Jugador</summary>
+              <pre id="jugador"></pre>
+              <label for="jugador_props">Propiedades dinámicas</label>
+              <textarea id="jugador_props" rows="3" placeholder='{"clave": 1, "otra": null}'></textarea>
+              <button id="jugador_aplicar" type="button">Aplicar</button> <span id="jugador_msg" role="status"></span>
+            </details>
+            <details class="studio_detalle">
+              <summary>Mundo</summary>
+              <pre id="mundo"></pre>
+              <label for="mundo_props">Propiedades dinámicas</label>
+              <textarea id="mundo_props" rows="3" placeholder='{"clave": "valor"}'></textarea>
+              <button id="mundo_aplicar" type="button">Aplicar</button> <span id="mundo_msg" role="status"></span>
+            </details>
+            <details class="studio_detalle">
+              <summary>Eventos del coordinador</summary><ul id="eventos"></ul>
+              <h3>Chat</h3><ul id="chat"></ul>
+              <h3>Actionbar</h3><ul id="actionbar"></ul>
+              <h3>Sonidos</h3><ul id="sonidos"></ul>
+            </details>
+            <details class="studio_detalle">
+              <summary>Consola</summary><ul id="consola"></ul>
+            </details>
+          </details>
+        </aside>
+      </div>
+    </section>
+    <section id="vista_animaciones" role="tabpanel" aria-labelledby="pestana_animaciones" hidden></section>
+  </div>
+</main>
+<script type="module" src="/sim/web/app.js"></script>
+<script type="module" src="/sim/web/animaciones.js"></script>
+<script type="module" src="/sim/web/studio.js"></script>
+</body>
+</html>

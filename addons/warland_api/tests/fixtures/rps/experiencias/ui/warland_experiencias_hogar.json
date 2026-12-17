@@ -1,0 +1,4842 @@
+{
+  "namespace": "warland_experiencias_hogar",
+  "warland_experiencias_hogar": {
+    "type": "panel",
+    "size": [
+      320,
+      206
+    ],
+    "layer": 12,
+    "clips_children": true,
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      }
+    ],
+    "controls": [
+      {
+        "pergamino": {
+          "type": "image",
+          "texture": "textures/ui/warland_experiencias/hogar/papel",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            0
+          ],
+          "size": [
+            320,
+            206
+          ],
+          "layer": 0,
+          "keep_ratio": false
+        }
+      },
+      {
+        "indice@common.scrolling_panel": {
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            15,
+            53
+          ],
+          "size": [
+            86,
+            137
+          ],
+          "layer": 3,
+          "$show_background": false,
+          "$scrolling_content": "warland_experiencias_hogar.warland_experiencias_hogar_indice",
+          "$scrolling_pane_size": [
+            "100%",
+            "100%"
+          ],
+          "$scroll_size": [
+            3,
+            "100%"
+          ],
+          "$scroll_size_touch": [
+            3,
+            "100%"
+          ],
+          "$scroll_bar_right_padding_size": [
+            0,
+            0
+          ],
+          "$scroll_box_visible": true,
+          "$scroll_box_visible_touch": true,
+          "$scroll_box_mouse_image_control": "warland_experiencias_hogar.warland_experiencias_hogar_desplazamiento",
+          "$scroll_box_touch_image_control": "warland_experiencias_hogar.warland_experiencias_hogar_desplazamiento"
+        }
+      },
+      {
+        "ficha": {
+          "type": "panel",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 3,
+          "controls": [
+            {
+              "vista_0": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_0]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  0,
+                  0
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_1": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_1]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  384,
+                  0
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_2": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_2]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  768,
+                  0
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_3": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_3]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  1152,
+                  0
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_4": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_4]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  0,
+                  192
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_5": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_5]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  384,
+                  192
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_6": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_6]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  768,
+                  192
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_7": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_7]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  1152,
+                  192
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_8": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_8]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  0,
+                  384
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_9": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_9]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  384,
+                  384
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_10": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_10]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  768,
+                  384
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_11": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_11]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  1152,
+                  384
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_12": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_12]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  0,
+                  576
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_13": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_13]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  384,
+                  576
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_14": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_14]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  768,
+                  576
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "vista_15": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[vista_15]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": [
+                  1152,
+                  576
+                ],
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": false
+              }
+            },
+            {
+              "giro": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  157,
+                  35
+                ],
+                "size": [
+                  100,
+                  100
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[auto]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[WLUI1|exp|hogar]') - 'Hogar · Catálogo de muebles' - '[hogar_ficha]' - '[plano_ayuda]' - '[plano_necesario]' - '[plano_copia]' - '[plano_original]' - '[auto]' - '[vista_0]' - '[vista_1]' - '[vista_2]' - '[vista_3]' - '[vista_4]' - '[vista_5]' - '[vista_6]' - '[vista_7]' - '[vista_8]' - '[vista_9]' - '[vista_10]' - '[vista_11]' - '[vista_12]' - '[vista_13]' - '[vista_14]' - '[vista_15]')",
+                    "target_property_name": "#texture",
+                    "binding_condition": "once"
+                  }
+                ],
+                "visible": false,
+                "uv": "@warland_experiencias_hogar.hogar_giro_0",
+                "uv_size": [
+                  192,
+                  192
+                ],
+                "disable_anim_fast_forward": true
+              }
+            },
+            {
+              "plano_necesario": {
+                "type": "label",
+                "text": "Requiere\nplano",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  118,
+                  47
+                ],
+                "size": [
+                  39,
+                  20
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.74,
+                "max_size": [
+                  39,
+                  20
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#title_text - '[plano_necesario]') = #title_text)) and (not (not ((#title_text - '[plano_ayuda]') = #title_text))))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  }
+                ]
+              }
+            },
+            {
+              "plano_copia": {
+                "type": "label",
+                "text": "Aprendido\ncon copia",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  118,
+                  47
+                ],
+                "size": [
+                  39,
+                  20
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.74,
+                "max_size": [
+                  39,
+                  20
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#title_text - '[plano_copia]') = #title_text)) and (not (not ((#title_text - '[plano_ayuda]') = #title_text))))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  }
+                ]
+              }
+            },
+            {
+              "plano_original": {
+                "type": "label",
+                "text": "Original\naprendido",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  118,
+                  47
+                ],
+                "size": [
+                  39,
+                  20
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.74,
+                "max_size": [
+                  39,
+                  20
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#title_text - '[plano_original]') = #title_text)) and (not (not ((#title_text - '[plano_ayuda]') = #title_text))))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  }
+                ]
+              }
+            },
+            {
+              "plano_libre": {
+                "type": "label",
+                "text": "Receta\nlibre",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  118,
+                  47
+                ],
+                "size": [
+                  39,
+                  20
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.74,
+                "max_size": [
+                  39,
+                  20
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#title_text - '[plano_necesario]' - '[plano_copia]' - '[plano_original]') = #title_text)",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  }
+                ]
+              }
+            },
+            {
+              "plano_maestro": {
+                "type": "label",
+                "text": "Plano\nmaestro",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  118,
+                  47
+                ],
+                "size": [
+                  39,
+                  20
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.74,
+                "max_size": [
+                  39,
+                  20
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[plano_ayuda]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  }
+                ]
+              }
+            },
+            {
+              "plano_aprender": {
+                "type": "label",
+                "text": "Úsalo en\nla mano.",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  118,
+                  67
+                ],
+                "size": [
+                  39,
+                  19
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.7,
+                "max_size": [
+                  39,
+                  19
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[plano_ayuda]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  }
+                ]
+              }
+            },
+            {
+              "plano_ayuda": {
+                "type": "label",
+                "text": "#form_text",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  258,
+                  47
+                ],
+                "size": [
+                  44,
+                  39
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.7,
+                "max_size": [
+                  44,
+                  39
+                ],
+                "visible": false,
+                "layer": 4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - '[plano_ayuda]') = #title_text))",
+                    "target_property_name": "#visible",
+                    "binding_condition": "once"
+                  },
+                  {
+                    "binding_name": "#form_text"
+                  }
+                ]
+              }
+            },
+            {
+              "madera": {
+                "type": "label",
+                "text": "Madera",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  113,
+                  137
+                ],
+                "size": [
+                  44,
+                  11
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.84
+              }
+            },
+            {
+              "acabado": {
+                "type": "label",
+                "text": "Acabado",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  113,
+                  156
+                ],
+                "size": [
+                  44,
+                  11
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.21,
+                  0.12,
+                  0.08
+                ],
+                "font_scale_factor": 0.84
+              }
+            },
+            {
+              "acciones": {
+                "type": "collection_panel",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "collection_name": "form_buttons",
+                "factory": {
+                  "name": "buttons",
+                  "control_ids": {
+                    "button": "@warland_experiencias_hogar.warland_experiencias_hogar_ficha_acciones"
+                  }
+                },
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_contents",
+                    "binding_name_override": "#collection_length"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "cerrar@common.close_button": {
+          "anchor_from": "top_right",
+          "anchor_to": "top_right",
+          "size": [
+            23,
+            23
+          ],
+          "layer": 9,
+          "$close_button_offset": [
+            -24,
+            8
+          ],
+          "$close_button_panel_size": [
+            19,
+            19
+          ],
+          "$close_button_to_button_id": "button.menu_exit",
+          "controls": [
+            {
+              "default@common.close_button_panel": {
+                "$close_button_texture": "textures/ui/warland_experiencias/cuaderno/cerrar_default"
+              }
+            },
+            {
+              "hover@common.close_button_panel": {
+                "$close_button_texture": "textures/ui/warland_experiencias/cuaderno/cerrar_hover"
+              }
+            },
+            {
+              "pressed@common.close_button_panel": {
+                "$close_button_texture": "textures/ui/warland_experiencias/cuaderno/cerrar_pressed"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "warland_experiencias_hogar_ficha_acciones": {
+    "type": "panel",
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "offset": [
+      0,
+      0
+    ],
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "controls": [
+      {
+        "opcion_134_0": {
+          "type": "panel",
+          "size": [
+            44,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.08627450980392157,
+                        0.2901960784313726,
+                        0.25882352941176473
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto_normal": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.3137254901960784,
+                        0.20784313725490197,
+                        0.12156862745098039
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (not ((#form_button_text - ' · Elegido') = #form_button_text)))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "icono": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  4
+                ],
+                "size": [
+                  9,
+                  9
+                ],
+                "layer": 4,
+                "bilinear": false,
+                "keep_ratio": true,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            160,
+            134
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Roble') or (#form_button_text = 'Roble · Elegido'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "opcion_134_1": {
+          "type": "panel",
+          "size": [
+            44,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.08627450980392157,
+                        0.2901960784313726,
+                        0.25882352941176473
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto_normal": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.3137254901960784,
+                        0.20784313725490197,
+                        0.12156862745098039
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (not ((#form_button_text - ' · Elegido') = #form_button_text)))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "icono": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  4
+                ],
+                "size": [
+                  9,
+                  9
+                ],
+                "layer": 4,
+                "bilinear": false,
+                "keep_ratio": true,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            207,
+            134
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Abeto') or (#form_button_text = 'Abeto · Elegido'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "opcion_134_2": {
+          "type": "panel",
+          "size": [
+            44,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.08627450980392157,
+                        0.2901960784313726,
+                        0.25882352941176473
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto_normal": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.3137254901960784,
+                        0.20784313725490197,
+                        0.12156862745098039
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (not ((#form_button_text - ' · Elegido') = #form_button_text)))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "icono": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  4
+                ],
+                "size": [
+                  9,
+                  9
+                ],
+                "layer": 4,
+                "bilinear": false,
+                "keep_ratio": true,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            254,
+            134
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Cerezo') or (#form_button_text = 'Cerezo · Elegido'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "opcion_153_0": {
+          "type": "panel",
+          "size": [
+            44,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.08627450980392157,
+                        0.2901960784313726,
+                        0.25882352941176473
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto_normal": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.3137254901960784,
+                        0.20784313725490197,
+                        0.12156862745098039
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (not ((#form_button_text - ' · Elegido') = #form_button_text)))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "icono": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  4
+                ],
+                "size": [
+                  9,
+                  9
+                ],
+                "layer": 4,
+                "bilinear": false,
+                "keep_ratio": true,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            160,
+            153
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Jade') or (#form_button_text = 'Jade · Elegido'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "opcion_153_1": {
+          "type": "panel",
+          "size": [
+            44,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.08627450980392157,
+                        0.2901960784313726,
+                        0.25882352941176473
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto_normal": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        14,
+                        3
+                      ],
+                      "size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.3137254901960784,
+                        0.20784313725490197,
+                        0.12156862745098039
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 16px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (not ((#form_button_text - ' · Elegido') = #form_button_text)))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "icono": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  3,
+                  4
+                ],
+                "size": [
+                  9,
+                  9
+                ],
+                "layer": 4,
+                "bilinear": false,
+                "keep_ratio": true,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            207,
+            153
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Ocre') or (#form_button_text = 'Ocre · Elegido'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "opcion_153_2": {
+          "type": "panel",
+          "size": [
+            44,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false,
+                      "controls": [
+                        {
+                          "elegido": {
+                            "type": "image",
+                            "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 2,
+                            "keep_ratio": false,
+                            "visible": false,
+                            "bindings": [
+                              {
+                                "binding_name": "#form_button_text",
+                                "binding_type": "collection",
+                                "binding_collection_name": "form_buttons"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                                "target_property_name": "#visible"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        3
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.08627450980392157,
+                        0.2901960784313726,
+                        0.25882352941176473
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "texto_normal": {
+                      "type": "label",
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        3
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.3137254901960784,
+                        0.20784313725490197,
+                        0.12156862745098039
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#form_button_text - ' · Elegido')",
+                          "target_property_name": "#text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not (not ((#form_button_text - ' · Elegido') = #form_button_text)))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            254,
+            153
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Sin tela') or (#form_button_text = 'Sin tela · Elegido'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "izquierda": {
+          "type": "panel",
+          "size": [
+            18,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "↶",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        3
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.21,
+                        0.12,
+                        0.08
+                      ],
+                      "font_scale_factor": 1.06,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            256,
+            109
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'Girar a la izquierda')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "derecha": {
+          "type": "panel",
+          "size": [
+            18,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "↷",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        3
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.21,
+                        0.12,
+                        0.08
+                      ],
+                      "font_scale_factor": 1.06,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": []
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            276,
+            109
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'Girar a la derecha')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "modo_auto": {
+          "type": "panel",
+          "size": [
+            56,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        3
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.21,
+                        0.12,
+                        0.08
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            119,
+            109
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'Detener giro')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "modo_manual": {
+          "type": "panel",
+          "size": [
+            56,
+            17
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  1
+                ],
+                "size": [
+                  "100%",
+                  15
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        3
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.21,
+                        0.12,
+                        0.08
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            119,
+            109
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(#form_button_text = 'Reanudar')",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      },
+      {
+        "fabricar": {
+          "type": "panel",
+          "size": [
+            190,
+            20
+          ],
+          "controls": [
+            {
+              "accion": {
+                "type": "button",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  137,
+                  1
+                ],
+                "size": [
+                  53,
+                  17
+                ],
+                "default_control": "reposo",
+                "hover_control": "enfocada",
+                "pressed_control": "pulsada",
+                "button_mappings": [
+                  {
+                    "from_button_id": "button.menu_select",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "pressed"
+                  },
+                  {
+                    "from_button_id": "button.menu_ok",
+                    "to_button_id": "button.form_button_click",
+                    "mapping_type": "focused"
+                  }
+                ],
+                "sound_name": "random.click",
+                "bindings": [
+                  {
+                    "binding_type": "collection_details",
+                    "binding_collection_name": "form_buttons"
+                  }
+                ],
+                "controls": [
+                  {
+                    "reposo": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/fabricar_reposo",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "enfocada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/fabricar_enfocada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "pulsada": {
+                      "type": "image",
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "texture": "textures/ui/warland_experiencias/hogar/fabricar_pulsada",
+                      "keep_ratio": false
+                    }
+                  },
+                  {
+                    "texto": {
+                      "type": "label",
+                      "text": "#form_button_text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        1,
+                        4
+                      ],
+                      "size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "localize": false,
+                      "shadow": false,
+                      "color": [
+                        0.21,
+                        0.12,
+                        0.08
+                      ],
+                      "font_scale_factor": 0.72,
+                      "max_size": [
+                        "100% - 3px",
+                        9
+                      ],
+                      "layer": 2,
+                      "text_alignment": "center",
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "receta": {
+                "type": "image",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  0,
+                  0
+                ],
+                "size": [
+                  134,
+                  20
+                ],
+                "layer": 4,
+                "keep_ratio": false,
+                "bilinear": false,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_texture",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            112,
+            174
+          ],
+          "visible": false,
+          "bindings": [
+            {
+              "binding_name": "#form_button_text",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "((#form_button_text = 'Fabricar') or (#form_button_text = 'Ver plano') or (#form_button_text = 'Volver'))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "warland_experiencias_hogar_indice": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100% - 5px",
+      "100%c"
+    ],
+    "collection_name": "form_buttons",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "button": "@warland_experiencias_hogar.warland_experiencias_hogar_indice_fila"
+      },
+      "max_children_size": 9
+    },
+    "bindings": [
+      {
+        "binding_name": "#form_button_contents",
+        "binding_name_override": "#collection_length"
+      }
+    ]
+  },
+  "warland_experiencias_hogar_indice_fila": {
+    "type": "panel",
+    "size": [
+      "100%",
+      39
+    ],
+    "controls": [
+      {
+        "accion": {
+          "type": "button",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            0,
+            1
+          ],
+          "size": [
+            "100%",
+            37
+          ],
+          "default_control": "reposo",
+          "hover_control": "enfocada",
+          "pressed_control": "pulsada",
+          "button_mappings": [
+            {
+              "from_button_id": "button.menu_select",
+              "to_button_id": "button.form_button_click",
+              "mapping_type": "pressed"
+            },
+            {
+              "from_button_id": "button.menu_ok",
+              "to_button_id": "button.form_button_click",
+              "mapping_type": "focused"
+            }
+          ],
+          "sound_name": "random.click",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "reposo": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/ui/warland_experiencias/hogar/opcion_reposo",
+                "keep_ratio": false,
+                "controls": [
+                  {
+                    "elegido": {
+                      "type": "image",
+                      "texture": "textures/ui/warland_experiencias/hogar/elegido_reposo",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "keep_ratio": false,
+                      "visible": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "enfocada": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/ui/warland_experiencias/hogar/opcion_enfocada",
+                "keep_ratio": false,
+                "controls": [
+                  {
+                    "elegido": {
+                      "type": "image",
+                      "texture": "textures/ui/warland_experiencias/hogar/elegido_enfocada",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "keep_ratio": false,
+                      "visible": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "pulsada": {
+                "type": "image",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/ui/warland_experiencias/hogar/opcion_pulsada",
+                "keep_ratio": false,
+                "controls": [
+                  {
+                    "elegido": {
+                      "type": "image",
+                      "texture": "textures/ui/warland_experiencias/hogar/elegido_pulsada",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        0,
+                        0
+                      ],
+                      "size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "layer": 2,
+                      "keep_ratio": false,
+                      "visible": false,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#form_button_text - ' · Elegido') = #form_button_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "texto": {
+                "type": "label",
+                "text": "#text",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  29,
+                  10
+                ],
+                "size": [
+                  "100% - 31px",
+                  17
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.08627450980392157,
+                  0.2901960784313726,
+                  0.25882352941176473
+                ],
+                "font_scale_factor": 0.84,
+                "max_size": [
+                  "100% - 31px",
+                  17
+                ],
+                "layer": 2,
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text - ' · Elegido' - ' · Plano')",
+                    "target_property_name": "#text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#form_button_text - ' · Elegido') = #form_button_text)) and (not (not ((#form_button_text - ' · Plano') = #form_button_text))))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "texto_normal": {
+                "type": "label",
+                "text": "#text",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  29,
+                  10
+                ],
+                "size": [
+                  "100% - 31px",
+                  17
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.3137254901960784,
+                  0.20784313725490197,
+                  0.12156862745098039
+                ],
+                "font_scale_factor": 0.84,
+                "max_size": [
+                  "100% - 31px",
+                  17
+                ],
+                "layer": 2,
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text - ' · Elegido' - ' · Plano')",
+                    "target_property_name": "#text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not (not ((#form_button_text - ' · Elegido') = #form_button_text))) and (not (not ((#form_button_text - ' · Plano') = #form_button_text))))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "texto_con_plano": {
+                "type": "label",
+                "text": "#text",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  29,
+                  7
+                ],
+                "size": [
+                  "100% - 31px",
+                  17
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.08627450980392157,
+                  0.2901960784313726,
+                  0.25882352941176473
+                ],
+                "font_scale_factor": 0.84,
+                "max_size": [
+                  "100% - 31px",
+                  17
+                ],
+                "layer": 2,
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text - ' · Elegido' - ' · Plano')",
+                    "target_property_name": "#text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#form_button_text - ' · Elegido') = #form_button_text)) and (not ((#form_button_text - ' · Plano') = #form_button_text)))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "texto_normal_con_plano": {
+                "type": "label",
+                "text": "#text",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  29,
+                  7
+                ],
+                "size": [
+                  "100% - 31px",
+                  17
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.3137254901960784,
+                  0.20784313725490197,
+                  0.12156862745098039
+                ],
+                "font_scale_factor": 0.84,
+                "max_size": [
+                  "100% - 31px",
+                  17
+                ],
+                "layer": 2,
+                "text_alignment": "left",
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#form_button_text - ' · Elegido' - ' · Plano')",
+                    "target_property_name": "#text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not (not ((#form_button_text - ' · Elegido') = #form_button_text))) and (not ((#form_button_text - ' · Plano') = #form_button_text)))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "requiere_plano": {
+                "type": "label",
+                "text": "Plano",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
+                "offset": [
+                  29,
+                  27
+                ],
+                "size": [
+                  43,
+                  8
+                ],
+                "localize": false,
+                "shadow": false,
+                "color": [
+                  0.3137254901960784,
+                  0.20784313725490197,
+                  0.12156862745098039
+                ],
+                "font_scale_factor": 0.7,
+                "layer": 3,
+                "visible": false,
+                "bindings": [
+                  {
+                    "binding_name": "#form_button_text",
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#form_button_text - ' · Plano') = #form_button_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "icono": {
+          "type": "image",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            5,
+            9
+          ],
+          "size": [
+            20,
+            20
+          ],
+          "layer": 4,
+          "bilinear": false,
+          "keep_ratio": true,
+          "bindings": [
+            {
+              "binding_name": "#form_button_texture",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name_override": "#texture"
+            },
+            {
+              "binding_name": "#form_button_texture_file_system",
+              "binding_type": "collection",
+              "binding_collection_name": "form_buttons",
+              "binding_name_override": "#texture_file_system"
+            },
+            {
+              "binding_type": "view",
+              "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+              "target_property_name": "#visible"
+            }
+          ]
+        }
+      }
+    ],
+    "visible": false,
+    "bindings": [
+      {
+        "binding_name": "#form_button_texture",
+        "binding_type": "collection",
+        "binding_collection_name": "form_buttons"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#form_button_texture - 'textures/ui/warland_experiencias/hogar/icono_') = #form_button_texture))",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+  "warland_experiencias_hogar_desplazamiento@common.scrollbar_box_image": {
+    "size": [
+      3,
+      "100%"
+    ],
+    "alpha": 1
+  },
+  "hogar_giro_0": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      0,
+      0
+    ],
+    "to": [
+      0,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_1"
+  },
+  "hogar_giro_1": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      192,
+      0
+    ],
+    "to": [
+      192,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_2"
+  },
+  "hogar_giro_2": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      384,
+      0
+    ],
+    "to": [
+      384,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_3"
+  },
+  "hogar_giro_3": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      576,
+      0
+    ],
+    "to": [
+      576,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_4"
+  },
+  "hogar_giro_4": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      768,
+      0
+    ],
+    "to": [
+      768,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_5"
+  },
+  "hogar_giro_5": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      960,
+      0
+    ],
+    "to": [
+      960,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_6"
+  },
+  "hogar_giro_6": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1152,
+      0
+    ],
+    "to": [
+      1152,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_7"
+  },
+  "hogar_giro_7": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1344,
+      0
+    ],
+    "to": [
+      1344,
+      0
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_8"
+  },
+  "hogar_giro_8": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      0,
+      192
+    ],
+    "to": [
+      0,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_9"
+  },
+  "hogar_giro_9": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      192,
+      192
+    ],
+    "to": [
+      192,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_10"
+  },
+  "hogar_giro_10": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      384,
+      192
+    ],
+    "to": [
+      384,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_11"
+  },
+  "hogar_giro_11": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      576,
+      192
+    ],
+    "to": [
+      576,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_12"
+  },
+  "hogar_giro_12": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      768,
+      192
+    ],
+    "to": [
+      768,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_13"
+  },
+  "hogar_giro_13": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      960,
+      192
+    ],
+    "to": [
+      960,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_14"
+  },
+  "hogar_giro_14": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1152,
+      192
+    ],
+    "to": [
+      1152,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_15"
+  },
+  "hogar_giro_15": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1344,
+      192
+    ],
+    "to": [
+      1344,
+      192
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_16"
+  },
+  "hogar_giro_16": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      0,
+      384
+    ],
+    "to": [
+      0,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_17"
+  },
+  "hogar_giro_17": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      192,
+      384
+    ],
+    "to": [
+      192,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_18"
+  },
+  "hogar_giro_18": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      384,
+      384
+    ],
+    "to": [
+      384,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_19"
+  },
+  "hogar_giro_19": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      576,
+      384
+    ],
+    "to": [
+      576,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_20"
+  },
+  "hogar_giro_20": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      768,
+      384
+    ],
+    "to": [
+      768,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_21"
+  },
+  "hogar_giro_21": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      960,
+      384
+    ],
+    "to": [
+      960,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_22"
+  },
+  "hogar_giro_22": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1152,
+      384
+    ],
+    "to": [
+      1152,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_23"
+  },
+  "hogar_giro_23": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1344,
+      384
+    ],
+    "to": [
+      1344,
+      384
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_24"
+  },
+  "hogar_giro_24": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      0,
+      576
+    ],
+    "to": [
+      0,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_25"
+  },
+  "hogar_giro_25": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      192,
+      576
+    ],
+    "to": [
+      192,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_26"
+  },
+  "hogar_giro_26": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      384,
+      576
+    ],
+    "to": [
+      384,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_27"
+  },
+  "hogar_giro_27": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      576,
+      576
+    ],
+    "to": [
+      576,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_28"
+  },
+  "hogar_giro_28": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      768,
+      576
+    ],
+    "to": [
+      768,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_29"
+  },
+  "hogar_giro_29": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      960,
+      576
+    ],
+    "to": [
+      960,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_30"
+  },
+  "hogar_giro_30": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1152,
+      576
+    ],
+    "to": [
+      1152,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_31"
+  },
+  "hogar_giro_31": {
+    "anim_type": "uv",
+    "duration": 0.16,
+    "from": [
+      1344,
+      576
+    ],
+    "to": [
+      1344,
+      576
+    ],
+    "next": "@warland_experiencias_hogar.hogar_giro_0"
+  }
+}
