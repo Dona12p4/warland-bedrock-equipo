@@ -1,0 +1,599 @@
+{
+ "dibujos": [
+  {
+   "ruta": "warland_ui_demo",
+   "noSoportados": [],
+   "propiedadesIgnoradas": [],
+   "texturasAusentes": [
+    "textures/ui/warland_ui/blanco"
+   ],
+   "avisos": [],
+   "textos": [
+    "Demo de Warland UI",
+    "Ruta solo-marca: [WLUI1|warland_ui|demo]",
+    "Abierta por el banco de pruebas (initiator player).\nPedida por Jugador.\nSi ves este panel, la ruta solo-marca funciona.",
+    "Esc (o atrás) para cerrar",
+    "rutas (debe verse SI o no):",
+    "exp_journal",
+    "no",
+    "  rama marca",
+    "no",
+    "  rama heredada",
+    "no",
+    "exp_hogar",
+    "no",
+    "  rama marca",
+    "no",
+    "  rama heredada",
+    "no",
+    "venue_agenda",
+    "no",
+    "  rama marca",
+    "no",
+    "  rama heredada",
+    "no",
+    "warland_ui_demo",
+    "SI",
+    "cajero",
+    "no",
+    "sonda 0.2.0",
+    "control +: visible (OK)",
+    "T-diag = T",
+    "SI",
+    "T-demo = T",
+    "no",
+    "R: WLUI-SONDA Demo de Warland UI"
+   ],
+   "botones": [],
+   "botonesFormulario": 1,
+   "botonesSinDibujar": [
+    0
+   ]
+  }
+ ],
+ "cajas": [
+  [
+   {
+    "id": "main_screen_content",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:exp_journal",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/1:exp_hogar",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/2:venue_agenda",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 4,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo",
+    "x": 320,
+    "y": 180,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo",
+    "x": 210,
+    "y": 124,
+    "w": 220,
+    "h": 112,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo/0:fondo",
+    "x": 210,
+    "y": 124,
+    "w": 220,
+    "h": 112,
+    "capa": 1,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo/1:franja",
+    "x": 210,
+    "y": 124,
+    "w": 220,
+    "h": 2,
+    "capa": 2,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo/2:titulo",
+    "x": 216,
+    "y": 131,
+    "w": 208,
+    "h": 10,
+    "capa": 3,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo/3:ruta",
+    "x": 216,
+    "y": 144,
+    "w": 208,
+    "h": 10,
+    "capa": 3,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo/4:cuerpo",
+    "x": 216,
+    "y": 158,
+    "w": 208,
+    "h": 50,
+    "capa": 3,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo/0:warland_ui_demo/5:pie",
+    "x": 216,
+    "y": 222,
+    "w": 208,
+    "h": 10,
+    "capa": 3,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:cajero",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda",
+    "x": 168,
+    "y": 4,
+    "w": 304,
+    "h": 117,
+    "capa": 100,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/0:warland_ui_sonda_rutas",
+    "x": 168,
+    "y": 4,
+    "w": 150,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/1:warland_ui_sonda_f0_nombre",
+    "x": 168,
+    "y": 13,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/2:warland_ui_sonda_f0_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/3:warland_ui_sonda_f0_no",
+    "x": 298,
+    "y": 13,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/4:warland_ui_sonda_f0_marca_nombre",
+    "x": 168,
+    "y": 22,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/5:warland_ui_sonda_f0_marca_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/6:warland_ui_sonda_f0_marca_no",
+    "x": 298,
+    "y": 22,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/7:warland_ui_sonda_f0_heredada_nombre",
+    "x": 168,
+    "y": 31,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/8:warland_ui_sonda_f0_heredada_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/9:warland_ui_sonda_f0_heredada_no",
+    "x": 298,
+    "y": 31,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/10:warland_ui_sonda_f1_nombre",
+    "x": 168,
+    "y": 40,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/11:warland_ui_sonda_f1_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/12:warland_ui_sonda_f1_no",
+    "x": 298,
+    "y": 40,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/13:warland_ui_sonda_f1_marca_nombre",
+    "x": 168,
+    "y": 49,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/14:warland_ui_sonda_f1_marca_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/15:warland_ui_sonda_f1_marca_no",
+    "x": 298,
+    "y": 49,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/16:warland_ui_sonda_f1_heredada_nombre",
+    "x": 168,
+    "y": 58,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/17:warland_ui_sonda_f1_heredada_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/18:warland_ui_sonda_f1_heredada_no",
+    "x": 298,
+    "y": 58,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/19:warland_ui_sonda_f2_nombre",
+    "x": 168,
+    "y": 67,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/20:warland_ui_sonda_f2_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/21:warland_ui_sonda_f2_no",
+    "x": 298,
+    "y": 67,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/22:warland_ui_sonda_f2_marca_nombre",
+    "x": 168,
+    "y": 76,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/23:warland_ui_sonda_f2_marca_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/24:warland_ui_sonda_f2_marca_no",
+    "x": 298,
+    "y": 76,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/25:warland_ui_sonda_f2_heredada_nombre",
+    "x": 168,
+    "y": 85,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/26:warland_ui_sonda_f2_heredada_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/27:warland_ui_sonda_f2_heredada_no",
+    "x": 298,
+    "y": 85,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/28:warland_ui_sonda_f3_nombre",
+    "x": 168,
+    "y": 94,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/29:warland_ui_sonda_f3_si",
+    "x": 278,
+    "y": 94,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/30:warland_ui_sonda_f3_no",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/31:warland_ui_sonda_f4_nombre",
+    "x": 168,
+    "y": 103,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/32:warland_ui_sonda_f4_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/33:warland_ui_sonda_f4_no",
+    "x": 298,
+    "y": 103,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/34:warland_ui_sonda_control",
+    "x": 322,
+    "y": 4,
+    "w": 150,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/35:warland_ui_sonda_positivo",
+    "x": 322,
+    "y": 13,
+    "w": 150,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/36:warland_ui_sonda_negativo",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/37:warland_ui_sonda_eq_diag_nombre",
+    "x": 322,
+    "y": 31,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/38:warland_ui_sonda_eq_diag_si",
+    "x": 432,
+    "y": 31,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/39:warland_ui_sonda_eq_diag_no",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/40:warland_ui_sonda_eq_demo_nombre",
+    "x": 322,
+    "y": 40,
+    "w": 108,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/41:warland_ui_sonda_eq_demo_si",
+    "x": 168,
+    "y": 4,
+    "w": 0,
+    "h": 0,
+    "capa": 101,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/42:warland_ui_sonda_eq_demo_no",
+    "x": 452,
+    "y": 40,
+    "w": 18,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:warland_ui_sonda/43:warland_ui_sonda_r",
+    "x": 168,
+    "y": 112,
+    "w": 300,
+    "h": 9,
+    "capa": 101,
+    "visible": true
+   }
+  ]
+ ],
+ "errores": []
+}

@@ -14,6 +14,8 @@ import {cargarMetricas, metricasConAnchos, METRICAS_PRUEBA} from '/sim/render/fu
 import {medirImagen} from '/sim/render/imagen.js';
 import {instruccionesDibujo, crearAnimador, avisosFuentes} from '/sim/web/dibujo_modelo.js';
 import {pintar} from '/sim/web/dibujo.js';
+import {crearDesplazamiento} from '/sim/render/entrada.js';
+import {enlazarEntrada, conservarTabla} from '/sim/web/entrada_pagina.js';
 
 const $ = (id) => document.getElementById(id);
 const vaciar = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
@@ -32,8 +34,10 @@ let avisosMenu = new Set();
 const ui = {
   entorno: undefined, metricas: METRICAS_PRUEBA, payload: undefined,
   preset: 'pc-1080p', escala: 3, modo: 'json',
-  escena: undefined, animador: undefined, t0: 0, idEscena: undefined, idT0: undefined,
+  escena: undefined, animador: undefined, t0: 0, idEscena: undefined, idT0: undefined, k: 1,
 };
+ui.tabla = crearDesplazamiento();
+const politicaTabla = conservarTabla(ui.tabla);
 const pedidas = new Set();
 
 function pedirTextura(ruta) {
@@ -53,7 +57,7 @@ function renderizarEscena(form) {
   const p = espacioUi(ui.preset, ui.escala);
   ui.escena = renderizarFormulario({
     catalogo: ui.entorno.catalogo, form, pantalla: {w: p.w, h: p.h},
-    medirTexto: ui.entorno.medirTexto, tamanoTextura: ui.entorno.tamanoTextura, alDesconocida: pedirTextura,
+    medirTexto: ui.entorno.medirTexto, tamanoTextura: ui.entorno.tamanoTextura, alDesconocida: pedirTextura, desplazamiento: ui.tabla,
   });
   ui.animador = crearAnimador(ui.escena, ui.entorno.catalogo);
   // Un re-render por textura tardía o por cambio de pantalla no reinicia las animaciones: solo un formulario nuevo.
@@ -67,6 +71,7 @@ function ajustarMarco() {
   lienzo.style.width = `${pr.ancho}px`;
   lienzo.style.height = `${pr.alto}px`;
   const k = Math.min(1, ($('simulador').clientWidth - 32) / pr.ancho);
+  ui.k = k;
   lienzo.style.transform = `scale(${k})`;
   marco.style.width = `${pr.ancho * k}px`;
   marco.style.height = `${pr.alto * k}px`;
@@ -81,6 +86,7 @@ function pintarJson(form) {
   if (!form) { ui.escena = undefined; ui.idEscena = null; pintar([], $('lienzo')); return; }
   if (ui.idEscena !== form.id) {
     ui.idEscena = form.id;
+    politicaTabla(form);
     try { renderizarEscena(form); } catch (e) {
       ui.escena = undefined;
       sim.registrar('error', {mensaje: `render JSON UI: ${e && e.message ? e.message : e}`});
@@ -273,6 +279,11 @@ function enlazarControles() {
   $('preset').addEventListener('change', () => { ui.preset = $('preset').value; ui.escala = PRESETS[ui.preset].escalaGui; $('escala').value = String(ui.escala); cambia(); });
   $('escala').addEventListener('change', () => { ui.escala = Number($('escala').value); cambia(); });
   window.addEventListener('resize', () => { if (menusActivos && ui.modo === 'json') ajustarMarco(); });
+  enlazarEntrada({
+    lienzo: $('lienzo'), escena: () => ui.escena, tabla: ui.tabla, factor: () => ui.k,
+    escalaGui: () => espacioUi(ui.preset, ui.escala).escalaGui, activo: () => menusActivos && ui.modo === 'json',
+    alCambiar: () => { ui.idEscena = undefined; refrescar(); }, // sin tocar ui.t0: no reinicia animaciones
+  });
   enlazarEdicion('jugador', () => jugador);
   enlazarEdicion('mundo', () => world);
   document.addEventListener('studio:visibilidad', (e) => {

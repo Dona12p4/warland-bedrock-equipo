@@ -3,19 +3,20 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {construirPaquete, conSonidos, bytesTextura} from './paquete.mjs';
+import {construirPaquete, conSonidos, conParticulas, bytesTextura} from './paquete.mjs';
 import {simular, ErrorEscenario, TICKS_POR_SEGUNDO} from './linea_tiempo.js';
 import {SUPUESTOS_POR_DEFECTO} from './supuestos.js';
 import {crearInforme} from '../revisor/informe.js';
-import {mallasDeFotograma, camaraDeFotograma, imagenVacia, texturaTransparente, avisoTexturaTransparente, AVISO_IMAGEN_VACIA} from '../dibujo/escena.js';
+import {mallasDeFotograma, camaraDeFotograma, crearAnclas, imagenVacia, texturaTransparente, avisoTexturaTransparente, AVISO_IMAGEN_VACIA} from '../dibujo/escena.js';
 import {rasterizar} from '../dibujo/rasterizador.js';
+import {crearSistemaParticulas} from '../dibujo/particulas.js';
 import {decodificarImagen} from '../packs/imagen.mjs';
 import {pngDesdeRgba} from '../muestras/png.mjs';
 import {sinRutas} from '../sin_rutas.mjs';
 import {propiedadesPorDefecto} from './escenario_animacion.mjs';
 import {correrScript} from './corredor_scripts.mjs';
 import {validarBloqueScript} from './bloque_script.mjs';
-import {marcasAEventos, SUPUESTO_MEZCLA} from './marcas_a_eventos.js';
+import {marcasAEventos, posicionObservadaDe, SUPUESTO_MEZCLA} from './marcas_a_eventos.js';
 import {errorCalidad, errorFondo} from './escenario_animacion.mjs';
 import {construirEscenaJuego, fondoDeJuego} from '../dibujo/escena_juego.js';
 import {describirPerfil, CALIBRADO, PERFIL_JUEGO} from '../dibujo/perfil_juego.js';
@@ -129,7 +130,10 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
   const lado = tam ?? (juego ? PERFIL_JUEGO.TAM_JUEGO : TAM_POR_DEFECTO);
   const informe = crearInforme();
   const previos = avisosDesde ?? fuentes.avisos.length;
-  const base = construido ?? construirPaquete(fuentes, a.criatura.id, {pack: a.criatura.pack});
+  // con 'juego' el paquete lleva las partículas aunque el llamador ya lo construyera sin ellas (determinista)
+  const base = juego
+    ? construirPaquete(fuentes, construido?.id ?? a.criatura.id, {pack: construido?.pack ?? a.criatura.pack, tipo: construido?.tipo, particulas: true})
+    : (construido ?? construirPaquete(fuentes, a.criatura.id, {pack: a.criatura.pack}));
   const avisosFuente = fuentes.avisos.slice(previos);
   const supuestos = {...(a.supuestos ?? {})};
   const conScript = a.script !== undefined;
@@ -140,12 +144,14 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
     const semilla = Number.isInteger(supuestos.semilla_random) ? supuestos.semilla_random : SUPUESTOS_POR_DEFECTO.semilla_random;
     resultadoScript = await ejecutarBloque(a, entornoScript, semilla, `${escenario.nombre}.mjs`);
     const iniciales = {...propiedadesPorDefecto(base), ...(a.propiedades ?? {})};
-    conversion = marcasAEventos(resultadoScript, {observa: a.script.observa, propiedadesIniciales: iniciales, avisos: informe});
+    conversion = marcasAEventos(resultadoScript, {observa: a.script.observa, propiedadesIniciales: iniciales, avisos: informe, particulas: juego});
     eventosScript = conversion.eventos;
   }
   const idsSonido = [...(a.eventos ?? []), ...eventosScript].filter((e) => e && e.tipo === 'sonido').map((e) => e.id);
   const conSon = conSonidos(fuentes, base, idsSonido);
-  const paquete = conPropiedades(conSon, a.propiedades, informe);
+  // ids de partícula de eventos (los cortos de clips y controladores ya van en el paquete por `efectosParticula`)
+  const idsParticula = juego ? [...(a.eventos ?? []), ...eventosScript].filter((e) => e && e.tipo === 'particula' && typeof e.id === 'string' && !Object.hasOwn(base.efectosParticula ?? {}, e.id)).map((e) => e.id) : [];
+  const paquete = conPropiedades(juego ? conParticulas(fuentes, conSon, idsParticula) : conSon, a.propiedades, informe);
 
   let eventos = [...(a.eventos ?? [])];
   for (const [clave, valor] of Object.entries(a.variables ?? {})) eventos.push({tick: 0, tipo: 'variable', clave, valor, origen: 'escenario'});
@@ -158,7 +164,7 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
 
   let traza;
   try {
-    traza = simular({paquete, eventos, supuestos, clientes: conScript ? combinarClientes(conversion.clientes, a.clientes) : a.clientes, hastaTick, observar: a.observar, avisos: informe, ...(conservarFotogramas ? {guardarFotogramas: true} : {}), variante: a.variante ?? 0, vista: a.vista ?? 'tercera'});
+    traza = simular({paquete, eventos, supuestos, clientes: conScript ? combinarClientes(conversion.clientes, a.clientes) : a.clientes, hastaTick, observar: a.observar, avisos: informe, ...(conservarFotogramas ? {guardarFotogramas: true} : {}), variante: a.variante ?? 0, vista: a.vista ?? 'tercera', particulas: juego});
   } catch (e) {
     if (e instanceof ErrorEscenario) throw e;
     traza = {version: 1, criatura: {id: paquete.id, tipo: paquete.tipo, addon: paquete.addon, pack: paquete.pack}, supuestos: {}, supuestosAplicados: [], hastaTick, fps: SUPUESTOS_POR_DEFECTO.fps,
@@ -178,6 +184,7 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
   const archivos = [];
   const dibujo = crearInforme();
   let dibujadas = 0;
+  let huboCuadros = false;
 
   if (png && traza.clientes.length) {
     const salida = dirSalida ?? fs.mkdtempSync(path.join(os.tmpdir(), 'warland-animar-'));
@@ -189,6 +196,16 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
     const usados = new Set();
     for (const c of traza.clientes) c.png = [];
     let vacias = 0;
+    const sistemas = new Map(); // un sistema por cliente de la traza (compila una vez)
+    const sistemaDe = (cliente) => {
+      if (!sistemas.has(cliente.nombre)) {
+        const fotogramaEn = (t) => traza.reproducirHasta(t, cliente.nombre);
+        const anclaDe = crearAnclas({paquete, fotogramaEn, posicionObservada: posicionObservadaDe(a.script), avisos: dibujo});
+        const semilla = traza.supuestos?.semilla_random?.valor ?? SUPUESTOS_POR_DEFECTO.semilla_random;
+        sistemas.set(cliente.nombre, crearSistemaParticulas({paquete, eventos: (cliente.eventos ?? []).filter((e) => e.tipo === 'particula'), semilla, anclaDe, texturaDe}));
+      }
+      return sistemas.get(cliente.nombre);
+    };
     let texturasJuego = null;
     if (juego) {
       texturasJuego = cargarTexturasJuego();
@@ -206,6 +223,8 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
         if (juego) {
           // un PNG suelto se dibuja en t = 0 (el brillo de encantamiento animado solo se mueve en el vídeo)
           opcionesDibujo.escena = construirEscenaJuego({mallas, luz: luzJuego, fondo: fondoJuego, texturas: texturasJuego, t_s: 0, avisos: dibujo});
+          const cuadros = sistemaDe(cliente).cuadros(cap.t_s, dibujo);
+          if (cuadros.length) { opcionesDibujo.escena.particulas = cuadros; huboCuadros = true; }
           opcionesDibujo.fondo = fondoDeJuego(fondoJuego);
         }
         const img = rasterizar(mallas, camara, opcionesDibujo, dibujo);
@@ -232,7 +251,7 @@ export async function ejecutarAnimacion({escenario, fuentes, dirSalida, png = tr
   if (juego && dibujadas === 0) {
     // sin dibujar nada (--sin-png o sin cliente) la traza igualmente declara el perfil y que no está calibrado
     const cielo = fondoJuego === 'cielo';
-    for (const t of describirPerfil({cielo, suelo: cielo, niebla: cielo, mancha: true})) dibujo.supuesto(t);
+    for (const t of describirPerfil({cielo, suelo: cielo, niebla: cielo, mancha: true, particulas: huboCuadros})) dibujo.supuesto(t);
   }
   const d = dibujo.resultado();
   traza.avisos = unico([...(escenario.avisos ?? []), ...paquete.avisos, ...avisosFuente, ...(resultadoScript?.avisos ?? []), ...traza.avisos, ...informe.resultado().avisos, ...d.avisos]).map(limpio);

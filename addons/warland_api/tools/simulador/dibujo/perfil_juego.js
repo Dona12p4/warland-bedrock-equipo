@@ -6,9 +6,9 @@ export const CALIBRADO = false;
 /** Grupos de constantes calibrados con capturas del juego (tres mobs de prueba, día y noche, 1920×1080, gráficos clásicos). */
 export const CALIBRADOS = Object.freeze(['cielo', 'luz de nivel noche']);
 /** Grupos que siguen siendo supuestos propios. */
-export const SIN_CALIBRAR = Object.freeze(['luz de entidad', 'curva de luz entre niveles (LUZ_MINIMA, BRILLO_OPCION)', 'niebla', 'tinte del suelo', 'mancha', 'brillo de encantamiento']);
+export const SIN_CALIBRAR = Object.freeze(['luz de entidad', 'curva de luz entre niveles (LUZ_MINIMA, BRILLO_OPCION)', 'niebla', 'tinte del suelo', 'mancha', 'brillo de encantamiento', 'partículas (tamaño, material, luz)']);
 // Qué elemento de `dibuja` hace relevante a cada grupo en la traza (sin entrada: siempre).
-const ELEMENTO_DE = Object.freeze({cielo: 'cielo', niebla: 'niebla', 'tinte del suelo': 'suelo', mancha: 'mancha', 'brillo de encantamiento': 'glint'});
+const ELEMENTO_DE = Object.freeze({cielo: 'cielo', niebla: 'niebla', 'tinte del suelo': 'suelo', mancha: 'mancha', 'brillo de encantamiento': 'glint', 'partículas (tamaño, material, luz)': 'particulas'});
 
 const normalizar = (v) => {
   const n = Math.hypot(v[0], v[1], v[2]);

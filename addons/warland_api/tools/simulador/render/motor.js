@@ -1,7 +1,7 @@
 // Motor JSON UI: bindings, colecciones, factorías, botones y "no soportado" (isomorfo, sin DOM).
 // Resuelve el árbol con el catálogo, evalúa los bindings de cada nodo, calcula el layout y devuelve la Escena.
 import {evaluarExpresion, ExpresionNoSoportada} from './expresiones.js';
-import {calcularLayout} from './layout.js';
+import {calcularLayout, aplicarDesplazamientos} from './layout.js';
 import {segmentosFormato} from './fuente.js';
 import {crearReproductor} from './animaciones.js';
 
@@ -168,6 +168,7 @@ function crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida}
       noSoportado(meta, nodo, tipo, motivo);
       return {nombre: nodo.nombre, tipo: nodo.tipo, props, hijos: [], meta};
     };
+    if (nodo.problemas?.includes('referencia sin resolver: common.scrolling_panel') && !estado.avisos.includes(AVISO_SIN_SCROLLING_PANEL)) estado.avisos.push(AVISO_SIN_SCROLLING_PANEL);
     if (nodo.tipo === 'no_soportado' || nodo.problemas?.length) {
       return hoja(nodo.tipo === '' ? 'no_soportado' : nodo.tipo, (nodo.problemas ?? []).join('; ') || 'sin motivo');
     }
@@ -292,7 +293,9 @@ function valorAnimado(catalogo, ref, prop) {
   return undefined;
 }
 
-function construir(proceso, nodoResuelto, pantalla, medirTexto, tamanoTextura, catalogo, aseprite) {
+const AVISO_SIN_SCROLLING_PANEL = 'scrolling_panel sin cliente vanilla: sin desplazamiento';
+
+function construir(proceso, nodoResuelto, pantalla, medirTexto, tamanoTextura, catalogo, aseprite, desplazamiento = {}) {
   const raiz = proceso.renderizar(nodoResuelto, {}, 0) ?? {nombre: nodoResuelto.nombre, tipo: nodoResuelto.tipo, props: {visible: false}, hijos: [], meta: {}};
   const caja = calcularLayout(raiz, {x: 0, y: 0, w: pantalla.w, h: pantalla.h}, {medirTexto, tamanoTextura, valorAnimado: (ref, prop) => valorAnimado(catalogo, ref, prop)});
   const {estado} = proceso;
@@ -303,18 +306,20 @@ function construir(proceso, nodoResuelto, pantalla, medirTexto, tamanoTextura, c
   };
   const avisosLayout = new Map();
   aplicar(caja, escena.botones, escena.sonidos, avisosLayout, (r) => catalogo.definicion(r)?.anim_type !== undefined);
+  const scrolls = aplicarDesplazamientos(caja, desplazamiento);
+  if (scrolls.some((s) => s.yMax > 0)) escena.scrolls = scrolls;
   for (const [t, n] of avisosLayout) escena.avisos.push(n > 1 ? `${t} (×${n})` : t);
   avisarAnimaciones(escena, catalogo, aseprite);
   return escena;
 }
 
-export function renderizarRaiz({catalogo, ref, form, pantalla, medirTexto, tamanoTextura, alDesconocida, aseprite}) {
+export function renderizarRaiz({catalogo, ref, form, pantalla, medirTexto, tamanoTextura, alDesconocida, aseprite, desplazamiento}) {
   const proceso = crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida});
-  return construir(proceso, catalogo.resolver(ref), pantalla, medirTexto, tamanoTextura, catalogo, aseprite);
+  return construir(proceso, catalogo.resolver(ref), pantalla, medirTexto, tamanoTextura, catalogo, aseprite, desplazamiento);
 }
 
-export function renderizarFormulario({catalogo, form, pantalla, medirTexto, tamanoTextura, alDesconocida, aseprite}) {
-  const escena = renderizarRaiz({catalogo, ref: 'server_form.main_screen_content', form, pantalla, medirTexto, tamanoTextura, alDesconocida, aseprite});
+export function renderizarFormulario({catalogo, form, pantalla, medirTexto, tamanoTextura, alDesconocida, aseprite, desplazamiento}) {
+  const escena = renderizarRaiz({catalogo, ref: 'server_form.main_screen_content', form, pantalla, medirTexto, tamanoTextura, alDesconocida, aseprite, desplazamiento});
   escena.ruta = rutaElegida(escena);
   return escena;
 }

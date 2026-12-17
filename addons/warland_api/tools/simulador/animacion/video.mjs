@@ -10,7 +10,10 @@ import {TICKS_POR_SEGUNDO} from './linea_tiempo.js';
 import {texturaDeFuente, resolverCapturas} from './ejecutar.mjs';
 import {errorCalidad, errorFondo, errorLuz} from './escenario_animacion.mjs';
 import {crearInforme} from '../revisor/informe.js';
-import {mallasDeFotograma, camaraDeFotograma} from '../dibujo/escena.js';
+import {mallasDeFotograma, camaraDeFotograma, crearAnclas} from '../dibujo/escena.js';
+import {crearSistemaParticulas} from '../dibujo/particulas.js';
+import {posicionObservadaDe} from './marcas_a_eventos.js';
+import {SUPUESTOS_POR_DEFECTO} from './supuestos.js';
 import {rasterizar} from '../dibujo/rasterizador.js';
 import {construirEscenaJuego, fondoDeJuego} from '../dibujo/escena_juego.js';
 import {CALIBRADO, describirPerfil} from '../dibujo/perfil_juego.js';
@@ -112,13 +115,24 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
   const rot = Array.isArray(traza.supuestos?.camara_rotacion?.valor) ? traza.supuestos.camara_rotacion.valor : [0, 0];
   const texturasJuego = juego ? cargarTexturasJuego(clienteVanilla !== undefined ? {cliente: clienteVanilla} : {}) : null;
   if (juego && fondo === 'cielo') for (const t of texturasJuego.avisos) if (/suelo de color plano/.test(t)) dibujo.aviso(t);
-  const dibujar = (fotograma, t_glint) => {
+  // partículas (solo juego): sin estado, así que cada fotograma sale igual dibujado suelto; con bucles > 1 cada bucle las reproduce desde el principio
+  let sistema = null;
+  let huboCuadros = false;
+  if (juego) {
+    const anclaDe = crearAnclas({paquete, fotogramaEn: (t) => fotogramaDe(Math.round(t * fps)), posicionObservada: posicionObservadaDe(a.script), avisos: dibujo});
+    const semilla = traza.supuestos?.semilla_random?.valor ?? SUPUESTOS_POR_DEFECTO.semilla_random;
+    sistema = crearSistemaParticulas({paquete, eventos: (clienteTraza.eventos ?? []).filter((e) => e.tipo === 'particula'), semilla, anclaDe, texturaDe});
+    if (bucles > 1) supuestos.push('partículas: con bucles cada bucle las reproduce desde el principio; las del bucle anterior se cortan al reiniciar');
+  }
+  const dibujar = (fotograma, t_glint, t_particulas) => {
     const camara = camaraDeFotograma({vista: a.vista, fotograma, paquete, supuestos: {camara_mano: traza.supuestos?.camara_mano?.valor}, rotacion: rot, avisos: dibujo});
     const mallas = mallasDeFotograma({paquete, fotograma, texturaDe, avisos: dibujo, ocultarRig: camara.vista === 'mano'});
     const opciones = {ancho: lado, alto: lado, umbralAlfa: traza.supuestos?.umbral_alfa?.valor};
     if (juego) {
       opciones.escena = construirEscenaJuego({mallas, luz, fondo, texturas: texturasJuego, t_s: t_glint, avisos: dibujo});
       opciones.fondo = fondoDeJuego(fondo);
+      const cuadros = sistema.cuadros(t_particulas, dibujo);
+      if (cuadros.length) { opciones.escena.particulas = cuadros; huboCuadros = true; }
     }
     return rasterizar(mallas, camara, opciones, dibujo);
   };
@@ -134,7 +148,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     const usados = new Set();
     for (const cap of resolverCapturas(a, [nombreCliente], traza.hastaTick)) {
       if (cap.cliente !== nombreCliente) continue;
-      const img = dibujar(fotogramaDe(Math.round(cap.t_s * fps)), 0); // un PNG suelto se dibuja en t = 0, como en la CLI de imagen
+      const img = dibujar(fotogramaDe(Math.round(cap.t_s * fps)), 0, cap.t_s); // un PNG suelto se dibuja en t = 0, como en la CLI de imagen
       const raiz = `${seguro(escenario.nombre)}_${seguro(cap.cliente)}_${cap.tick}`;
       let nombre = `${raiz}.png`;
       for (let n = 2; usados.has(nombre); n++) nombre = `${raiz}_${n}.png`;
@@ -198,7 +212,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     signal?.addEventListener('abort', alAbortar, {once: true}); // corta ffmpeg aunque esté en escribir() (drain) o en cerrar()
     for (let i = 0; i < total; i++) {
       if (signal?.aborted) throw new ErrorFfmpeg('vídeo: cancelado');
-      const img = dibujar(fotogramaDe(i % fotogramasBase), i / fps);
+      const img = dibujar(fotogramaDe(i % fotogramasBase), i / fps, (i % fotogramasBase) / fps);
       aplanarSobreNegro(img.rgba);
       await codificador.escribir(img.rgba);
       img.rgba = null; // sin acumular fotogramas
@@ -213,7 +227,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
   }
 
   const d = dibujo.resultado();
-  if (juego) supuestos.push(...describirPerfil({cielo: fondo === 'cielo', suelo: fondo === 'cielo', niebla: fondo === 'cielo', mancha: true}));
+  if (juego) supuestos.push(...describirPerfil({cielo: fondo === 'cielo', suelo: fondo === 'cielo', niebla: fondo === 'cielo', mancha: true, particulas: huboCuadros}));
   const todosAvisos = unico([...(traza.avisos ?? []), ...d.avisos, ...avisos]).map(limpio);
   const todosSupuestos = unico([...(traza.supuestosAplicados ?? []), ...d.supuestos, ...supuestos]).map(limpio);
   traza.avisos = todosAvisos;

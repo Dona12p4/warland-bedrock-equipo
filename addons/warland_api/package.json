@@ -19,7 +19,8 @@
     "simular": "tsc && node tools/simulador/cli.mjs",
     "simular:rapido": "node tools/simulador/cli.mjs",
     "revisar": "node tools/simulador/revisor/cli.mjs",
-    "animar": "node tools/simulador/animacion/cli.mjs"
+    "animar": "node tools/simulador/animacion/cli.mjs",
+    "giro": "node tools/giro/cli.mjs"
   },
   "devDependencies": {
     "@minecraft/server": "2.12.0",

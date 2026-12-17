@@ -1,0 +1,493 @@
+{
+ "txt": [
+  {
+   "id": "txt",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "boton_x": [
+  {
+   "id": "boton_x",
+   "x": 195,
+   "y": 145,
+   "w": 10,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "entrada": [
+  {
+   "id": "entrada",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "entrada/0:hijo",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "dos_entradas": [
+  {
+   "id": "dos_entradas",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "dos_entradas/0:raton",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "dos_entradas/0:raton/0:hijo",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "ignorado_not_false": [
+  {
+   "id": "ignorado_not_false",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "ignorado_not_false/0:b",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "ignorado_roto": [
+  {
+   "id": "ignorado_roto",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "ignorado_roto/0:a",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "ignorado_roto/1:b",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "visible_expresion": [
+  {
+   "id": "visible_expresion",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "visible_expresion/0:a",
+   "x": 150,
+   "y": 125,
+   "w": 0,
+   "h": 0,
+   "capa": 0,
+   "visible": false
+  },
+  {
+   "id": "visible_expresion/1:b",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "tipo_desconocido": [
+  {
+   "id": "tipo_desconocido",
+   "x": 175,
+   "y": 140,
+   "w": 50,
+   "h": 20,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "tipo_desconocido/0:hijo",
+   "x": 180,
+   "y": 145,
+   "w": 40,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "barra": [
+  {
+   "id": "barra",
+   "x": 197.5,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "barra/0:pila",
+   "x": 197.5,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "barra/0:pila/0:relleno",
+   "x": 197.5,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "visor_con_barra": [
+  {
+   "id": "visor_con_barra",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "visor_con_barra/0:visor",
+   "x": 0,
+   "y": 0,
+   "w": 395,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "visor_con_barra/0:visor/0:cuerpo",
+   "x": 0,
+   "y": 145,
+   "w": 395,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "visor_con_barra/1:barra",
+   "x": 395,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "visor_con_barra/1:barra/0:pila",
+   "x": 395,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "visor_con_barra/1:barra/0:pila/0:relleno",
+   "x": 395,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "anim_espera": [
+  {
+   "id": "anim_espera",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "anim_pos": [
+  {
+   "id": "anim_pos",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "anim_tam": [
+  {
+   "id": "anim_tam",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "hoja": [
+  {
+   "id": "hoja",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "hoja/0:mov",
+   "x": 180,
+   "y": 131,
+   "w": 10,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "hoja/1:cre",
+   "x": 150,
+   "y": 125,
+   "w": 12,
+   "h": 8,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "hoja/2:rota",
+   "x": 195,
+   "y": 145,
+   "w": 10,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "scroll_maqueta": [
+  {
+   "id": "scroll_maqueta",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila",
+   "x": 150,
+   "y": 125,
+   "w": 100,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila/0:visor",
+   "x": 150,
+   "y": 125,
+   "w": 95,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila/0:visor/0:contenido",
+   "x": 150,
+   "y": 145,
+   "w": 95,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila/0:visor/0:contenido/0:texto",
+   "x": 150,
+   "y": 145,
+   "w": 95,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila/1:barra",
+   "x": 245,
+   "y": 125,
+   "w": 5,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila/1:barra/0:pila",
+   "x": 245,
+   "y": 125,
+   "w": 5,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_maqueta/0:scroll_mouse/0:vista/0:pila/1:barra/0:pila/0:relleno",
+   "x": 245,
+   "y": 125,
+   "w": 5,
+   "h": 50,
+   "capa": 0,
+   "visible": true
+  }
+ ],
+ "scroll_vista": [
+  {
+   "id": "scroll_vista",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila",
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila/0:visor",
+   "x": 0,
+   "y": 0,
+   "w": 395,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila/0:visor/0:contenido",
+   "x": 0,
+   "y": 145,
+   "w": 395,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila/0:visor/0:contenido/0:texto",
+   "x": 0,
+   "y": 145,
+   "w": 395,
+   "h": 10,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila/1:barra",
+   "x": 395,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila/1:barra/0:pila",
+   "x": 395,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  },
+  {
+   "id": "scroll_vista/0:pila/1:barra/0:pila/0:relleno",
+   "x": 395,
+   "y": 0,
+   "w": 5,
+   "h": 300,
+   "capa": 0,
+   "visible": true
+  }
+ ]
+}

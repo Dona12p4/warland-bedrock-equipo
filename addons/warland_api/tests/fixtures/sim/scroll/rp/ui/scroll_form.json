@@ -1,0 +1,1931 @@
+{
+ "namespace": "scroll_form",
+ "filas": {
+  "type": "stack_panel",
+  "anchor_from": "top_left",
+  "anchor_to": "top_left",
+  "size": [
+   60,
+   "100%c"
+  ],
+  "collection_name": "form_buttons",
+  "controls": [
+   {
+    "fila_0": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 0,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_0": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_1": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 1,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_1": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_2": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 2,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_2": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_3": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 3,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_3": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_4": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 4,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_4": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_5": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 5,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_5": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_6": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 6,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_6": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_7": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 7,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_7": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_8": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 8,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_8": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_9": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 9,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_9": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_10": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 10,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_10": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fila_11": {
+     "type": "panel",
+     "size": [
+      60,
+      10
+     ],
+     "collection_index": 11,
+     "bindings": [
+      {
+       "binding_collection_name": "form_buttons",
+       "binding_name": "#form_button_text",
+       "binding_type": "collection"
+      },
+      {
+       "binding_type": "view",
+       "source_property_name": "(not (#form_button_text = ''))",
+       "target_property_name": "#visible"
+      }
+     ],
+     "controls": [
+      {
+       "boton_11": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "_nota": "Formularios sinteticos escritos a mano para probar el desplazamiento headless; no es material de Mojang.",
+ "lista": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "cuerpo": {
+     "type": "label",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      20
+     ],
+     "size": [
+      200,
+      10
+     ],
+     "text": "#form_text",
+     "bindings": [
+      {
+       "binding_name": "#form_text"
+      }
+     ]
+    }
+   },
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_form.filas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "cerrar": {
+     "type": "panel",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      100
+     ],
+     "size": [
+      60,
+      10
+     ],
+     "collection_name": "form_buttons",
+     "collection_index": 12,
+     "controls": [
+      {
+       "boton_12": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "doble": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "cuerpo": {
+     "type": "label",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      20
+     ],
+     "size": [
+      200,
+      10
+     ],
+     "text": "#form_text",
+     "bindings": [
+      {
+       "binding_name": "#form_text"
+      }
+     ]
+    }
+   },
+   {
+    "a": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_form.filas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "b": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      90,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.filas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "cerrar": {
+     "type": "panel",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      100
+     ],
+     "size": [
+      60,
+      10
+     ],
+     "collection_name": "form_buttons",
+     "collection_index": 12,
+     "controls": [
+      {
+       "boton_12": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "raros": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "cuerpo": {
+     "type": "label",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      20
+     ],
+     "size": [
+      200,
+      10
+     ],
+     "text": "#form_text",
+     "bindings": [
+      {
+       "binding_name": "#form_text"
+      }
+     ]
+    }
+   },
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido": {
+           "type": "stack_panel",
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "size": [
+            60,
+            "100%c"
+           ],
+           "collection_name": "form_buttons",
+           "controls": [
+            {
+             "fila_0": {
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 0,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_0": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_1": {
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 1,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_1": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_2": {
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 2,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_2": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_3": {
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 3,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_3": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_4": {
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 4,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_4": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_5": {
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 5,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_5": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_6": {
+              "type": "panel",
+              "size": [
+               60,
+               0
+              ],
+              "collection_index": 6,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_6": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_7": {
+              "type": "panel",
+              "size": [
+               0,
+               10
+              ],
+              "collection_index": 7,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_7": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "fila_8": {
+              "offset": [
+               100,
+               0
+              ],
+              "type": "panel",
+              "size": [
+               60,
+               10
+              ],
+              "collection_index": 8,
+              "bindings": [
+               {
+                "binding_collection_name": "form_buttons",
+                "binding_name": "#form_button_text",
+                "binding_type": "collection"
+               },
+               {
+                "binding_type": "view",
+                "source_property_name": "(not (#form_button_text = ''))",
+                "target_property_name": "#visible"
+               }
+              ],
+              "controls": [
+               {
+                "boton_8": {
+                 "type": "button",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "default_control": "reposo",
+                 "button_mappings": [
+                  {
+                   "from_button_id": "button.menu_select",
+                   "to_button_id": "button.form_button_click",
+                   "mapping_type": "pressed"
+                  }
+                 ],
+                 "bindings": [
+                  {
+                   "binding_type": "collection_details",
+                   "binding_collection_name": "form_buttons"
+                  }
+                 ],
+                 "controls": [
+                  {
+                   "reposo": {
+                    "type": "panel",
+                    "size": [
+                     "100%",
+                     "100%"
+                    ]
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "cerrar": {
+     "type": "panel",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      100
+     ],
+     "size": [
+      60,
+      10
+     ],
+     "collection_name": "form_buttons",
+     "collection_index": 12,
+     "controls": [
+      {
+       "boton_12": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "anidado": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "cuerpo": {
+     "type": "label",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      20
+     ],
+     "size": [
+      200,
+      10
+     ],
+     "text": "#form_text",
+     "bindings": [
+      {
+       "binding_name": "#form_text"
+      }
+     ]
+    }
+   },
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido": {
+           "type": "stack_panel",
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "size": [
+            60,
+            "100%c"
+           ],
+           "controls": [
+            {
+             "interno": {
+              "type": "scroll_view",
+              "size": [
+               60,
+               20
+              ],
+              "scroll_content": "contenido",
+              "scroll_view_port": "visor",
+              "controls": [
+               {
+                "visor": {
+                 "type": "panel",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "clips_children": true,
+                 "controls": [
+                  {
+                   "contenido@scroll_form.filas": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left"
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "relleno@scroll_fixture.fila": {
+              "size": [
+               60,
+               100
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "cerrar": {
+     "type": "panel",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      100
+     ],
+     "size": [
+      60,
+      10
+     ],
+     "collection_name": "form_buttons",
+     "collection_index": 12,
+     "controls": [
+      {
+       "boton_12": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "texto": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido": {
+           "type": "label",
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "size": [
+            60,
+            "default"
+           ],
+           "text": "#form_text",
+           "bindings": [
+            {
+             "binding_name": "#form_text"
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "cerrar": {
+     "type": "panel",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      100
+     ],
+     "size": [
+      60,
+      10
+     ],
+     "collection_name": "form_buttons",
+     "collection_index": 0,
+     "controls": [
+      {
+       "boton_0": {
+        "type": "button",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "default_control": "reposo",
+        "button_mappings": [
+         {
+          "from_button_id": "button.menu_select",
+          "to_button_id": "button.form_button_click",
+          "mapping_type": "pressed"
+         }
+        ],
+        "bindings": [
+         {
+          "binding_type": "collection_details",
+          "binding_collection_name": "form_buttons"
+         }
+        ],
+        "controls": [
+         {
+          "reposo": {
+           "type": "panel",
+           "size": [
+            "100%",
+            "100%"
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

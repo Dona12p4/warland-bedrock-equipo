@@ -116,6 +116,14 @@ Este proyecto hace que la imagen se parezca a los **gráficos clásicos** de Bed
   - los efectos de partícula de las animaciones (`particle_effects` en fotogramas clave);
   - los comandos `particle` y `spawnParticle` de los scripts, que hoy son marcas.
 
+**Ampliación decidida por el usuario (2026-12-17).** Un inventario de humo sobre los addons del servidor de pruebas (332 partículas definidas en 12 RP; 118 referenciadas y definidas) mostró que el alcance anterior cubre muy poco: `math.*` aparece en 238 efectos, `variable.particle_age` en 262, `particle_lifetime` en 184, `particle_random_*` en 150, el ternario en 40 y `emitter_*` en 26; hay 75 efectos con `particles_add`, 82 con `particles_alpha` y 175 con `particles_blend`; 20 usan forma disco, 34 emisor `steady` y 59 `particle_motion_parametric`; 74 llevan giro. Por eso el alcance de §6.2 se amplía a:
+  - Molang con el evaluador existente (`animacion/molang.js`): `math.*`, ternario, `variable.particle_age`, `particle_lifetime`, `particle_random_1..4`, `emitter_age`, `emitter_lifetime` y `emitter_random_1..4`, con la misma semilla;
+  - emisores `instant` y `steady` con `emitter_lifetime_once` (`looping` y `manual` salen como aviso); formas punto, caja, esfera y disco;
+  - velocidad inicial, `particle_motion_dynamic`, `particle_motion_parametric` y giro inicial y dinámico;
+  - cuadro `lookat_xyz`, `lookat_y` o `rotate_xyz` (los otros modos avisan), flipbook, tinte constante o en gradiente de N paradas y materiales `particles_alpha`, `particles_blend` y `particles_add`.
+
+  Siguen fuera, con aviso por campo: curvas (26 efectos definidos, ninguno referenciado), colisión (18; 8), eventos (2), `emitter_shape_custom` (5, todos referenciados), `entity_aabb`, `query.*` y variables propias de un addon (valen 0 y un aviso nombra la variable). Ningún script usa el comando `/particle`, así que el disparador es solo `spawnParticle` y los `particle_effects` de las animaciones. Con este alcance 267 de las 332 definidas (80 %) y 93 de las 118 referenciadas (79 %) se dibujan sin aviso; con variables ajenas y `query.*` a 0, 89 % y 92 %. El orden de mezcla, el ancla y la semilla de §12.9 no cambian.
+
 ### 6.3 Vídeo
 
 - `npm run animar -- <entrada> --video [archivo.mp4] [--fps 30]`.

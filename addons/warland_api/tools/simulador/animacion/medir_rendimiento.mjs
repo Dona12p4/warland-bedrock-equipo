@@ -24,12 +24,15 @@ function mallaSintetica() {
 /**
  * Dibuja `fotogramas` cuadros (por defecto fps x segundos) de una malla de ~200 caras. Con `perfil:'juego'` añade cielo, suelo
  * (con `grass_top` si hay cliente vanilla), niebla, mancha y luz, como el vídeo real (la escena se construye en cada cuadro).
+ * `cuadros` (solo con 'juego'): cuadros de partículas semitransparentes repartidos alrededor de la malla, para medir el coste de dibujarlos.
  */
-export function medirRendimiento({tam = 1024, fps = 30, segundos = 10, fotogramas, perfil = 'basica'} = {}) {
+export function medirRendimiento({tam = 1024, fps = 30, segundos = 10, fotogramas, perfil = 'basica', cuadros = 0} = {}) {
   const n = fotogramas ?? Math.round(fps * segundos);
   const malla = mallaSintetica();
   const juego = perfil === 'juego';
   const texturas = juego ? cargarTexturasJuego() : null;
+  const blanco = {ancho: 1, alto: 1, rgba: [255, 255, 255, 255]};
+  const particulas = juego ? Array.from({length: cuadros}, (_, k) => ({centro: [((k * 7) % 41) - 20, (k * 3) % 30, ((k * 11) % 31) - 15], mitad: [1.5, 1.5], giro: 0, orientacion: 'lookat_xyz', color: [1, 0.6, 0.2, 0.6], material: 'particles_blend', textura: blanco, uv: [0, 0, 1, 1], orden: k})) : [];
   let rss = process.resourceUsage().maxRSS;
   const t0 = performance.now();
   for (let i = 0; i < n; i++) {
@@ -38,6 +41,7 @@ export function medirRendimiento({tam = 1024, fps = 30, segundos = 10, fotograma
     if (juego) {
       opciones.escena = construirEscenaJuego({mallas: [malla], luz: 'dia', fondo: 'cielo', texturas, t_s: i / fps, avisos: avisosNulos});
       opciones.fondo = fondoDeJuego('cielo');
+      if (particulas.length) opciones.escena.particulas = particulas;
     }
     rasterizar(malla, camara, opciones, avisosNulos); // el cuadro se descarta: nunca se acumulan
     if (i % 16 === 0) rss = Math.max(rss, process.resourceUsage().maxRSS);

@@ -1,0 +1,533 @@
+{
+ "dibujos": [
+  {
+   "ruta": "muestra_menu",
+   "noSoportados": [],
+   "propiedadesIgnoradas": [],
+   "texturasAusentes": [],
+   "avisos": [],
+   "textos": [
+    "Menú de muestra",
+    "Ver detalle",
+    "Cerrar"
+   ],
+   "botones": [
+    0,
+    1
+   ],
+   "botonesFormulario": 2,
+   "botonesSinDibujar": []
+  },
+  {
+   "ruta": "muestra_menu",
+   "noSoportados": [],
+   "propiedadesIgnoradas": [],
+   "texturasAusentes": [],
+   "avisos": [],
+   "textos": [
+    "Detalle",
+    "Información",
+    "Volver"
+   ],
+   "botones": [
+    0,
+    1
+   ],
+   "botonesFormulario": 2,
+   "botonesSinDibujar": []
+  }
+ ],
+ "cajas": [
+  [
+   {
+    "id": "main_screen_content",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:exp_journal",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/1:exp_hogar",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/2:venue_agenda",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 4,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu",
+    "x": 320,
+    "y": 180,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu",
+    "x": 200,
+    "y": 90,
+    "w": 240,
+    "h": 180,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/0:muestra_menu_hoja_background",
+    "x": 200,
+    "y": 90,
+    "w": 240,
+    "h": 180,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/1:muestra_menu_titulo",
+    "x": 210,
+    "y": 98,
+    "w": 220,
+    "h": 14,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button/0:muestra_menu_indice_row_0_default",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button/1:muestra_menu_indice_row_0_hover",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button/2:muestra_menu_indice_row_0_pressed",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/1:muestra_menu_indice_row_0_label",
+    "x": 216,
+    "y": 123.5,
+    "w": 214,
+    "h": 9,
+    "capa": 1,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida",
+    "x": 200,
+    "y": 240,
+    "w": 240,
+    "h": 30,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button/0:muestra_menu_salida_back_default",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button/1:muestra_menu_salida_back_hover",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button/2:muestra_menu_salida_back_pressed",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/1:muestra_menu_salida_back_label",
+    "x": 211,
+    "y": 250.5,
+    "w": 54,
+    "h": 9,
+    "capa": 1,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:cajero",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/6:warland_ui_sonda",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 100,
+    "visible": false
+   }
+  ],
+  [
+   {
+    "id": "main_screen_content",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router",
+    "x": 0,
+    "y": 0,
+    "w": 640,
+    "h": 360,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:exp_journal",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/1:exp_hogar",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/2:venue_agenda",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 4,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/3:warland_ui_demo",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu",
+    "x": 320,
+    "y": 180,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu",
+    "x": 200,
+    "y": 90,
+    "w": 240,
+    "h": 180,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/0:muestra_menu_hoja_background",
+    "x": 200,
+    "y": 90,
+    "w": 240,
+    "h": 180,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/1:muestra_menu_titulo",
+    "x": 210,
+    "y": 98,
+    "w": 220,
+    "h": 14,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button/0:muestra_menu_indice_row_0_default",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button/1:muestra_menu_indice_row_0_hover",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/0:muestra_menu_indice_row_0_button/2:muestra_menu_indice_row_0_pressed",
+    "x": 210,
+    "y": 118,
+    "w": 220,
+    "h": 20,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/2:muestra_menu_indice/0:muestra_menu_indice_row_0/1:muestra_menu_indice_row_0_label",
+    "x": 216,
+    "y": 123.5,
+    "w": 214,
+    "h": 9,
+    "capa": 1,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida",
+    "x": 200,
+    "y": 240,
+    "w": 240,
+    "h": 30,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button/0:muestra_menu_salida_back_default",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button/1:muestra_menu_salida_back_hover",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/0:muestra_menu_salida_back_button/2:muestra_menu_salida_back_pressed",
+    "x": 205,
+    "y": 243,
+    "w": 60,
+    "h": 24,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:muestra_menu/0:muestra_menu/3:muestra_menu_salida/0:muestra_menu_salida_back/1:muestra_menu_salida_back_label",
+    "x": 211,
+    "y": 250.5,
+    "w": 54,
+    "h": 9,
+    "capa": 1,
+    "visible": true
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/5:cajero",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 0,
+    "visible": false
+   },
+   {
+    "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/6:warland_ui_sonda",
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0,
+    "capa": 100,
+    "visible": false
+   }
+  ]
+ ],
+ "errores": []
+}

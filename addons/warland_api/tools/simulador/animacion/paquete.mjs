@@ -115,6 +115,7 @@ function descripcionDe(def, aviso) {
     },
     propiedades,
     efectosSonido: cadenas(d.sound_effects),
+    efectosParticula: cadenas(d.particle_effects),
   };
 }
 
@@ -188,14 +189,45 @@ function resolverSonidos(f, ids, aviso, sonidos = {}) {
   return sonidos;
 }
 
-function construir(f, entrada, {conRig}) {
+/** Ids de efecto de partícula de todos los `particle_effects` (clips y controladores; búsqueda recursiva de la clave). */
+function efectosDeParticula(valor, salida, enParticulas = false, prof = 0) {
+  if (prof > PROFUNDIDAD_MAX) return;
+  if (Array.isArray(valor)) { for (const v of valor) efectosDeParticula(v, salida, enParticulas, prof + 1); return; }
+  if (!esObjeto(valor)) return;
+  for (const [k, v] of Object.entries(valor)) {
+    if (enParticulas && k === 'effect' && typeof v === 'string') salida.push(v);
+    else efectosDeParticula(v, salida, enParticulas || k === 'particle_effects', prof + 1);
+  }
+}
+
+/** Resuelve efectos de partícula por id completo; añade la definición y sus texturas medibles. */
+function resolverParticulas(f, ids, aviso, particulas, texturas) {
+  asegurarCategoria(f, 'particulas');
+  asegurarCategoria(f, 'texturas');
+  for (const id of ids) {
+    if (Object.hasOwn(particulas, id)) continue;
+    const r = f.conjunto.resolver('particulas', id);
+    const def = r && definicionDe(f, 'particulas', r);
+    if (!esObjeto(def)) { aviso(`la partícula ${id} no se resuelve (si es vanilla, hace falta el cliente instalado)`); continue; }
+    particulas[id] = def;
+    const ruta = def.description?.basic_render_parameters?.texture;
+    if (typeof ruta !== 'string' || Object.hasOwn(texturas, ruta)) continue;
+    const t = f.conjunto.textura(ruta);
+    const bytes = t && f.conjunto.leer(t.indice, t.archivo);
+    const dim = bytes && (/\.tga$/i.test(t.archivo) ? medirTga(bytes) : medirImagen(bytes));
+    if (dim) texturas[ruta] = {ancho: dim.ancho, alto: dim.alto};
+    else aviso(`la textura ${ruta} (partícula ${id}) no se encuentra o no se puede medir`);
+  }
+}
+
+function construir(f, entrada, {conRig, particulas: conPart = false}) {
   const pack = entrada.indice.fuente.nombre;
   const avisos = [];
   const aviso = (t) => avisos.push(`${pack}: ${entrada.id}: ${t}`);
   for (const c of ['geometrias', 'animaciones', 'controladores', 'renderControllers', 'sonidos', 'texturas']) asegurarCategoria(f, c);
   const def = entrada.def ?? definicionDe(f, entrada.tipo === 'entidad' ? 'entidades' : 'attachables', entrada);
   const desc = descripcionDe(def, aviso);
-  const {efectosSonido, ...descripcion} = desc;
+  const {efectosSonido, efectosParticula, ...descripcion} = desc;
   const conBp = entrada.tipo === 'entidad' ? propiedadesDelBp(f, entrada) : {sinFuente: true};
   for (const [k, v] of Object.entries(conBp.props ?? {})) {
     if (!esObjeto(v)) continue;
@@ -249,6 +281,19 @@ function construir(f, entrada, {conRig}) {
   for (const a of Object.values(animaciones)) for (const e of efectosDe(a)) ids.add(efectosSonido[e] ?? e);
   const sonidos = resolverSonidos(f, ids, aviso);
 
+  // Partículas (solo con la bandera): el nombre corto se resuelve con `description.particle_effects`; un id con `:` va tal cual.
+  let extraParticulas = {};
+  if (conPart) {
+    const cortos = [];
+    efectosDeParticula([animaciones, controladores], cortos);
+    const ids = new Set(cortos.map((c) => (Object.hasOwn(efectosParticula, c) ? efectosParticula[c] : c)));
+    if (ids.size) {
+      const particulas = {};
+      resolverParticulas(f, ids, aviso, particulas, texturas);
+      extraParticulas = {particulas, efectosParticula};
+    }
+  }
+
   // Duraciones fijas de todas las expresiones Molang de la criatura.
   const textos = [];
   textosMolang([def && def.description, animaciones, controladores, renderControllers], textos);
@@ -271,15 +316,15 @@ function construir(f, entrada, {conRig}) {
   return {
     id: entrada.id, tipo: entrada.tipo, addon: addonDe(entrada.id, pack), pack,
     descripcion, geometrias, animaciones, controladores, renderControllers, sonidos, texturas,
-    duracionesFijas: fijas, rig, avisos,
+    duracionesFijas: fijas, rig, avisos, ...extraParticulas,
   };
 }
 
 /** @returns {object} PaqueteCriatura de `id` (entidad o attachable; `pack` desambigua entre packs). */
-export function construirPaquete(f, id, {pack, tipo} = {}) {
+export function construirPaquete(f, id, {pack, tipo, particulas = false} = {}) {
   const entrada = entradaDe(f, id, pack, tipo);
   if (!entrada) throw new ErrorCriatura(`criatura inexistente: ${id}${pack ? ` (pack ${pack})` : ''}`);
-  return construir(f, entrada, {conRig: true});
+  return construir(f, entrada, {conRig: true, particulas});
 }
 
 /**
@@ -293,6 +338,20 @@ export function conSonidos(f, paquete, ids) {
   const avisos = [...paquete.avisos];
   const sonidos = resolverSonidos(f, nuevos, (t) => avisos.push(`${paquete.pack}: ${paquete.id}: ${t}`), {...paquete.sonidos});
   return {...paquete, sonidos, avisos};
+}
+
+/**
+ * Copia del paquete con las partículas `ids` (id completo, p. ej. las de los `spawnParticle` de un script) resueltas, con la
+ * textura en `texturas`. Las ya presentes no se tocan.
+ */
+export function conParticulas(f, paquete, ids) {
+  const nuevos = [...new Set(ids)].filter((id) => typeof id === 'string' && id && !Object.hasOwn(paquete.particulas ?? {}, id));
+  if (!nuevos.length) return paquete;
+  const avisos = [...paquete.avisos];
+  const particulas = {...paquete.particulas};
+  const texturas = {...paquete.texturas};
+  resolverParticulas(f, nuevos, (t) => avisos.push(`${paquete.pack}: ${paquete.id}: ${t}`), particulas, texturas);
+  return {...paquete, particulas, texturas, avisos, efectosParticula: paquete.efectosParticula ?? {}};
 }
 
 /** Entidad cliente del jugador vanilla con su geometría, animaciones y controladores (en memoria); `null` sin cliente. */

@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import {abrirFuentes, listarCriaturas, mundoPorDefecto} from './fuentes_criaturas.mjs';
-import {construirPaquete, conSonidos, bytesTextura, bytesSonido, ErrorCriatura} from './paquete.mjs';
+import {construirPaquete, conSonidos, conParticulas, bytesTextura, bytesSonido, ErrorCriatura} from './paquete.mjs';
 import {listarEscenariosAnimacion, cargarEscenarioAnimacion, DIR_ESCENARIOS_ANIMACION} from './escenario_animacion.mjs';
 import {sinRutas} from '../sin_rutas.mjs';
 import {packsDelMundo, packsDelRegistro} from '../packs/mundo.mjs';
@@ -17,6 +17,7 @@ import {ErrorFfmpeg} from './ffmpeg.mjs';
 import {errorCalidad, errorLuz} from './calidad.js';
 import {PERFIL_JUEGO} from '../dibujo/perfil_juego.js';
 import {ErrorEscenario} from './linea_tiempo.js';
+import {posicionObservadaDe} from './marcas_a_eventos.js';
 import {SUPUESTOS_POR_DEFECTO} from './supuestos.js';
 
 const limpio = (t) => sinRutas(String(t), {generico: true});
@@ -59,11 +60,12 @@ export function crearServicioAnimacion({animacion, router = {}, clienteVanilla, 
     return fuentes;
   };
   const paquetes = new Map();
-  const paqueteDe = (id, pack, sonidos = []) => {
-    const clave = `${id}\0${pack ?? ''}\0${sonidos.join('\u0001')}`;
+  const paqueteDe = (id, pack, sonidos = [], particulas = null) => {
+    const clave = `${id}\0${pack ?? ''}\0${sonidos.join('\u0001')}\0${particulas ? `p${particulas.join('\u0001')}` : ''}`;
     if (paquetes.has(clave)) return paquetes.get(clave);
-    const base = construirPaquete(abrir(), id, pack ? {pack} : {});
-    const p = sonidos.length ? conSonidos(abrir(), base, sonidos) : base;
+    const base = construirPaquete(abrir(), id, {...(pack ? {pack} : {}), ...(particulas ? {particulas: true} : {})});
+    const conS = sonidos.length ? conSonidos(abrir(), base, sonidos) : base;
+    const p = particulas?.length ? conParticulas(abrir(), conS, particulas) : conS;
     if (paquetes.size >= MAX_PAQUETES) paquetes.delete(paquetes.keys().next().value);
     paquetes.set(clave, p);
     return p;
@@ -74,6 +76,8 @@ export function crearServicioAnimacion({animacion, router = {}, clienteVanilla, 
   };
   // Sonidos extra pedidos (los de los eventos del escenario): lista acotada; solo se resuelven por `sound_definitions`.
   const sonidosDe = (url) => (param(url, 'sonidos') ?? '').split(',').filter(Boolean).slice(0, 32).sort();
+  // Ausente = cliente sin partículas (paquete de siempre); presente, aun vacío, pide las de clips y controladores más las listadas.
+  const particulasDe = (url) => (!url.searchParams.has('particulas') ? null : (param(url, 'particulas') ?? '').split(',').filter(Boolean).slice(0, 32).sort());
   const json = (res, responder, estado, obj, req) => {
     const cuerpo = JSON.stringify(obj);
     if (estado === 200 && /\bgzip\b/.test(String(req?.headers?.['accept-encoding'] ?? ''))) {
@@ -105,7 +109,7 @@ export function crearServicioAnimacion({animacion, router = {}, clienteVanilla, 
         const animacionE = Object.fromEntries(CAMPOS_ESCENARIO.filter((k) => e.animacion[k] !== undefined).map((k) => [k, e.animacion[k]]));
         const s = e.animacion.script;
         // Del bloque `script` solo salen datos sin rutas (qué jugadores se observan y cuántos ticks); el origen va como id del servidor.
-        const conScript = s !== undefined ? {conScript: true, origen: origenDelEscenario(s, lista) ?? null, script: {observa: Array.isArray(s.observa) ? s.observa : [s.observa], ticks: s.ticks}} : {};
+        const conScript = s !== undefined ? {conScript: true, origen: origenDelEscenario(s, lista) ?? null, script: {observa: Array.isArray(s.observa) ? s.observa : [s.observa], ticks: s.ticks, posicion_observada: posicionObservadaDe(s)}} : {};
         salida.push({nombre: e.nombre, descripcion: e.descripcion ?? '', avisos: (e.avisos ?? []).map(limpio), animacion: animacionE, ...conScript});
       } catch (err) { avisos.push(limpio(`escenario ${nombre}: ${err.message}`)); }
     }
@@ -322,13 +326,13 @@ export function crearServicioAnimacion({animacion, router = {}, clienteVanilla, 
         const id = param(url, 'id');
         if (ruta === '/api/animacion/criatura') {
           if (!id) { aqui(404, {error: 'falta el id de la criatura'}); return true; }
-          json(res, responder, 200, paqueteDe(id, param(url, 'pack'), sonidosDe(url)), req);
+          json(res, responder, 200, paqueteDe(id, param(url, 'pack'), sonidosDe(url), particulasDe(url)), req);
           return true;
         }
         if (ruta === '/api/animacion/textura') {
           const ruta_ = param(url, 'ruta');
           if (!id || !ruta_) { aqui(404, {error: 'faltan id o ruta'}); return true; }
-          const p = paqueteDe(id, param(url, 'pack'));
+          const p = paqueteDe(id, param(url, 'pack'), [], particulasDe(url));
           const del = (paq) => paq && paq.texturas && Object.hasOwn(paq.texturas, ruta_);
           if (!del(p) && !del(p.rig)) { aqui(404, {error: 'la textura no pertenece a la criatura'}); return true; }
           const t = bytesTextura(abrir(), ruta_);

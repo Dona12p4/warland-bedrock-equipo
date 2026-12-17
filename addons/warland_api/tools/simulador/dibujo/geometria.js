@@ -146,6 +146,18 @@ function ordenar(huesos, ctx) {
   return orden;
 }
 
+/** Locators `{nombre: [x,y,z] | {offset:[x,y,z]}}` en coordenadas absolutas del modelo; los no válidos se omiten con aviso. */
+function leerLocators(crudo, base, ctx) {
+  const salida = {};
+  if (!esObjeto(crudo)) return salida;
+  for (const [n, v] of Object.entries(crudo)) {
+    const p = Array.isArray(v) ? v : (esObjeto(v) ? v.offset : null);
+    if (Array.isArray(p) && p.length >= 3 && p.slice(0, 3).every((x) => typeof x === 'number' && Number.isFinite(x))) salida[n] = p.slice(0, 3);
+    else ctx.avisoUnico(`locator:${n}`, `geometría ${base}: locator ${n} no válido`);
+  }
+  return salida;
+}
+
 /**
  * Carga la geometría `id` de un documento ya parseado. Devuelve `null` (con aviso) si no está.
  * `avisos` es `{aviso(texto), supuesto(texto)}`.
@@ -190,7 +202,6 @@ export function cargarGeometria(documento, id, avisos) {
     }
     if (propio(h, 'poly_mesh')) ctx.avisoUnico('poly_mesh', `geometría ${base}: poly_mesh no soportado`);
     if (propio(h, 'texture_meshes')) ctx.avisoUnico('texture_meshes', `geometría ${base}: texture_meshes no soportado`);
-    if (propio(h, 'locators')) ctx.avisoUnico('locators', `geometría ${base}: locators ignorados`);
     if (propio(h, 'binding')) ctx.avisoUnico('binding', `geometría ${base}: binding conservado como texto (lo resuelve el motor)`);
     const hueso = {
       nombre,
@@ -203,6 +214,7 @@ export function cargarGeometria(documento, id, avisos) {
       inflar: num(h.inflate, 0),
       nunca_dibujar: h.never_render === true || h.neverRender === true,
       binding: typeof h.binding === 'string' ? h.binding : null,
+      locators: leerLocators(h.locators, base, ctx),
     };
     if (Array.isArray(h.cubes)) {
       for (const c of h.cubes) {

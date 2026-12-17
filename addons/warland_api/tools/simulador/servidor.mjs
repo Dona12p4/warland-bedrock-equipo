@@ -34,7 +34,7 @@ function raicesPorDefecto() {
 
 /** Resuelve `rel` (segmentos ya validados) bajo `raiz`; null si no existe, no es archivo o escapa por enlace simbólico. */
 function bajoRaiz(raiz, segmentos, tipos = TIPOS) {
-  if (typeof raiz !== 'string' || !raiz) return null;
+  if (typeof raiz !== 'string' || !raiz || !segmentos.length) return null;
   const tipo = tipos[path.extname(segmentos[segmentos.length - 1]).toLowerCase()];
   if (!tipo) return null;
   try {
@@ -62,6 +62,7 @@ export function resolverRuta(urlPath, raices) {
   if (segmentos.some((s) => s === '' || s === '.' || s === '..')) return null;
   const [prefijo, ...resto] = segmentos;
   if (prefijo === 'sim') {
+    if (raices.escenarios && resto[0] === 'escenarios') return bajoRaiz(raices.escenarios, resto.slice(1));
     const fuente = resto.length >= 3 && resto[0] === 'web' && resto[1] === 'fuente';
     return bajoRaiz(raices.sim, resto, fuente ? {...TIPOS, ...TIPOS_FUENTE} : TIPOS);
   }

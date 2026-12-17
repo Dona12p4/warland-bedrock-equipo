@@ -109,17 +109,29 @@ test('poly_mesh avisa una vez y el hueso se dibuja sin esa parte', () => {
   assert.equal(g.huesos[0].cubos.length, 1);
 });
 
-test('texture_meshes, locators, binding y clave de cubo desconocida avisan una vez', () => {
+test('texture_meshes, binding y clave de cubo desconocida avisan una vez', () => {
   const doc = envolverGeometria('geometry.c', [
     {name: 'a', binding: "q.item_slot_to_bone_name('main_hand')", texture_meshes: [{texture: 't'}], locators: {l: [0, 0, 0]},
       cubes: [{origin: [0, 0, 0], size: [1, 1, 1], uv: [0, 0], rareza: 1}, {origin: [0, 0, 0], size: [1, 1, 1], uv: [0, 0], rareza: 2}]},
     {name: 'b', texture_meshes: [{}], locators: {m: [0, 0, 0]}, binding: 'x'},
   ]);
   const {g, avisos} = carga(doc, 'geometry.c');
-  for (const clave of ['texture_meshes', 'locators', 'binding', 'rareza']) {
+  for (const clave of ['texture_meshes', 'binding', 'rareza']) {
     assert.equal(avisos.filter((a) => a.includes(clave)).length, 1, `${clave}: ${JSON.stringify(avisos)}`);
   }
+  assert.equal(avisos.filter((a) => a.includes('locators')).length, 0);
+  assert.deepEqual(g.huesos[0].locators, {l: [0, 0, 0]});
   assert.equal(g.huesos[0].binding, "q.item_slot_to_bone_name('main_hand')");
+});
+
+test('locators: [x,y,z] y {offset} válidos; otro formato avisa una vez por nombre y se omite', () => {
+  const doc = envolverGeometria('geometry.l', [
+    {name: 'a', pivot: [0, 0, 0], locators: {punta: [1, 2, 3], otro: {offset: [4, 5, 6]}, malo: 'x'}},
+    {name: 'b', pivot: [0, 0, 0], locators: {malo: 5}},
+  ]);
+  const {g, avisos} = carga(doc, 'geometry.l');
+  assert.deepEqual(g.huesos[0].locators, {punta: [1, 2, 3], otro: [4, 5, 6]});
+  assert.deepEqual(avisos.filter((a) => a.includes('locator ')), ['geometría geometry.l: locator malo no válido']);
 });
 
 test('ciclo de parent no cuelga y avisa; parent inexistente se cuelga de la raíz', () => {

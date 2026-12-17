@@ -16,7 +16,7 @@ function comoDocumento(def, id) {
   return esObjeto(def.description) ? {format_version: '1.12.0', 'minecraft:geometry': [def]} : {[id]: def};
 }
 
-function separarPose(pose) {
+export function separarPose(pose) {
   const ent = {huesos: {}, visibilidad: {}};
   const rig = {huesos: {}, visibilidad: {}};
   for (const campo of ['huesos', 'visibilidad']) {
@@ -29,14 +29,9 @@ function separarPose(pose) {
   return {ent, rig};
 }
 
-/**
- * Mallas (una por capa de textura, en orden) de un fotograma del motor.
- * `texturaDe(ruta, {rig})` devuelve `{ancho, alto, rgba}` o null. `avisos`: `{aviso, supuesto}`.
- * `ocultarRig`: no dibuja el rig del jugador (sus huesos siguen sirviendo de enlace a los attachables); lo usa la vista 'mano'.
- */
-export function mallasDeFotograma({paquete, fotograma, texturaDe, avisos, ocultarRig = false}) {
-  const av = avisos ?? {aviso() {}, supuesto() {}};
-  const {pose, aspectos} = fotograma;
+/** Aspectos del rig, enlaces de attachable reconstruidos y las dos poses de un fotograma (lo comparten el dibujo y los localizadores). */
+function prepararFotograma({paquete, fotograma, av}) {
+  const {pose, aspectos} = fotograma ?? {};
   const {ent, rig: poseRig} = separarPose(pose);
   const caches = new Map();
   const geometriaDe = (paq, id) => {
@@ -63,7 +58,17 @@ export function mallasDeFotograma({paquete, fotograma, texturaDe, avisos, oculta
     if (!r) { av.aviso(`enlace del hueso ${hueso}: no hay un rig con el hueso ${nombre}; se dibuja sin enlace`); continue; }
     enlaces[hueso] = {geometria: r.geo, pose: poseRig, hueso: nombre};
   }
-  const poseEnt = {...ent, enlaces};
+  return {lista, rigs, geometriaDe, poseRig, poseEnt: {...ent, enlaces}};
+}
+
+/**
+ * Mallas (una por capa de textura, en orden) de un fotograma del motor.
+ * `texturaDe(ruta, {rig})` devuelve `{ancho, alto, rgba}` o null. `avisos`: `{aviso, supuesto}`.
+ * `ocultarRig`: no dibuja el rig del jugador (sus huesos siguen sirviendo de enlace a los attachables); lo usa la vista 'mano'.
+ */
+export function mallasDeFotograma({paquete, fotograma, texturaDe, avisos, ocultarRig = false}) {
+  const av = avisos ?? {aviso() {}, supuesto() {}};
+  const {lista, rigs, geometriaDe, poseRig, poseEnt} = prepararFotograma({paquete, fotograma, av});
 
   const mallas = [];
   const dibujar = (a, geo, p, paq, esRig) => {
@@ -81,6 +86,63 @@ export function mallasDeFotograma({paquete, fotograma, texturaDe, avisos, oculta
     if (geo) dibujar(a, geo, poseEnt, paquete, false);
   }
   return mallas;
+}
+
+const SIN_AVISOS = {aviso() {}, supuesto() {}};
+
+/**
+ * Posición `[x,y,z]` (unidades del modelo) del localizador de un fotograma: el de los huesos de las geometrías de los aspectos
+ * que no son del rig, con la pose y los enlaces del fotograma. Sin localizador, o si no existe, `[0,0,0]` (y aviso en el segundo caso).
+ */
+export function posicionDeLocalizador({paquete, fotograma, localizador, avisos}) {
+  if (typeof localizador !== 'string' || localizador === '') return [0, 0, 0];
+  const av = avisos ?? SIN_AVISOS;
+  const {lista, geometriaDe, poseEnt} = prepararFotograma({paquete, fotograma, av});
+  for (const a of lista) {
+    if (a.rig === true || !a.geometria) continue;
+    const geo = geometriaDe(paquete, a.geometria);
+    for (const h of geo?.huesos ?? []) {
+      const loc = Object.hasOwn(h.locators ?? {}, localizador) ? h.locators[localizador] : null;
+      if (!loc) continue;
+      const m = matricesDeHuesos(geo, poseEnt, av).get(h.nombre);
+      if (m) return punto(m, [-loc[0], loc[1], loc[2]]);
+    }
+  }
+  av.aviso(`partícula: localizador ${localizador} no existe en la geometría; se ancla al origen de la entidad`);
+  return [0, 0, 0];
+}
+
+/**
+ * Función `(emisor) => [x,y,z]|null` de anclas con memoria por emisor. Script (`ubicacion`): relativa a `posicionObservada` en
+ * unidades del modelo (X negada); localizador: `posicionDeLocalizador` sobre `fotogramaEn(emisor.t_s)`; si no, el origen. El giro de la entidad no se aplica.
+ */
+export function crearAnclas({paquete, fotogramaEn, posicionObservada, avisos}) {
+  const av = avisos ?? SIN_AVISOS;
+  const memoria = new Map();
+  const calcular = (em) => {
+    const u = Array.isArray(em.ubicacion) ? {x: em.ubicacion[0], y: em.ubicacion[1], z: em.ubicacion[2]} : em.ubicacion; // los eventos de traza la llevan como [x, y, z]
+    if (u && typeof u === 'object') {
+      if (![u.x, u.y, u.z].every(Number.isFinite)) { av.aviso('partícula de script: ubicacion no finita; no se dibuja'); return null; }
+      const p = posicionObservada;
+      if (!Array.isArray(p) || p.length < 3 || !p.slice(0, 3).every(Number.isFinite)) {
+        av.aviso('partícula de script: sin posición de la entidad observada; se ancla al origen de la entidad');
+        return [0, 0, 0];
+      }
+      return [-(u.x - p[0]) * 16, (u.y - p[1]) * 16, (u.z - p[2]) * 16];
+    }
+    if (typeof em.localizador !== 'string' || em.localizador === '') return [0, 0, 0];
+    try {
+      return posicionDeLocalizador({paquete, fotograma: fotogramaEn(em.t_s), localizador: em.localizador, avisos: av});
+    } catch (e) {
+      av.aviso(`partícula: no se pudo anclar al localizador ${em.localizador} (${e?.message ?? e}); se ancla al origen de la entidad`);
+      return [0, 0, 0];
+    }
+  };
+  return (em) => {
+    const k = Number.isInteger(em.indice) ? em.indice : em;
+    if (!memoria.has(k)) memoria.set(k, calcular(em));
+    return memoria.get(k);
+  };
 }
 
 /** Dibuja un fotograma del motor. `tam`: número o `{ancho, alto}`. Devuelve `{ancho, alto, rgba}`. */

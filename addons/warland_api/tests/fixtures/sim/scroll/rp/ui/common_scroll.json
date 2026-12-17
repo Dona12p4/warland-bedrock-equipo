@@ -1,0 +1,77 @@
+{
+ "namespace": "common",
+ "_nota": "Sustituto sintetico de una plantilla de scroll con la forma comprobada en memoria; no es material de Mojang.",
+ "scrolling_panel": {
+  "type": "panel",
+  "controls": [
+   {
+    "scroll_mouse": {
+     "type": "input_panel",
+     "size": [
+      "100%",
+      "100%"
+     ],
+     "controls": [
+      {
+       "vista": {
+        "type": "scroll_view",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "scroll_content": "scrolling_content",
+        "scroll_view_port": "scrolling_view_port",
+        "controls": [
+         {
+          "pila": {
+           "type": "stack_panel",
+           "orientation": "horizontal",
+           "size": [
+            "100%",
+            "100%"
+           ],
+           "controls": [
+            {
+             "background_and_viewport": {
+              "type": "panel",
+              "size": [
+               "100%",
+               "100%"
+              ],
+              "clips_children": true,
+              "controls": [
+               {
+                "scrolling_view_port": {
+                 "type": "panel",
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "clips_children": true,
+                 "controls": [
+                  {
+                   "scrolling_content@$scrolling_content": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left"
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

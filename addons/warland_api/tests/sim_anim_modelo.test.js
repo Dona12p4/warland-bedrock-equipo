@@ -263,7 +263,8 @@ test('lista de marcas: tick, tipo, destinatario y, si no se convirtió, el motiv
   const ajena = por('propiedad')[0];
   assert.equal(ajena.convertida, false);
   assert.match(ajena.motivo, /entidad no observada/);
-  assert.match(por('particula')[0].motivo, /partículas/);
+  assert.equal(por('particula')[0].convertida, true, 'la página convierte spawnParticle en evento (particulas: true)');
+  assert.equal(por('particula')[0].motivo, undefined);
   const sin = crearControlAnimaciones({peticion: peticionDe(paquete()).peticion});
   assert.deepEqual(sin.marcasScript(), []);
 });

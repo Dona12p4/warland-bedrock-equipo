@@ -12,6 +12,7 @@ Warland API (`addons/warland_api`, 0.2.2) es la API común de formularios de War
 - **Coordinador** (en el BP): una sesión por jugador; decide quién puede mostrar un menú y quién lo pierde.
 - **SDK copiable** (`sdk/`): páginas, pila, Volver/cerrar, reintentos, `revoke` y modo degradado. Se copia a cada addon.
 - **Generador de piezas JSON UI** (`npm run ui`): construye diseños desde descripciones `.ui.json`.
+- **Generador de giro** (`npm run giro`): atlas de vistas giratorias y fragmento JSON UI desde un modelo de cubos. Ver `docs/GUIA_GIRO.md`.
 
 No impone estilo: cada addon conserva su aspecto, en su propio RP y namespace. Warland API solo arbitra y enruta. No guarda datos de los consumidores (peces, dinero, recompensas).
 

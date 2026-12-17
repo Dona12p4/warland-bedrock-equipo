@@ -1,0 +1,555 @@
+{
+ "namespace": "scroll_fixture",
+ "_nota": "Controles sinteticos escritos a mano para probar el desplazamiento; no es material de Mojang.",
+ "fila": {
+  "type": "panel",
+  "size": [
+   60,
+   10
+  ]
+ },
+ "filas": {
+  "type": "stack_panel",
+  "size": [
+   60,
+   "100%c"
+  ],
+  "controls": [
+   {
+    "f0@scroll_fixture.fila": {}
+   },
+   {
+    "f1@scroll_fixture.fila": {}
+   },
+   {
+    "f2@scroll_fixture.fila": {}
+   },
+   {
+    "f3@scroll_fixture.fila": {}
+   },
+   {
+    "f4@scroll_fixture.fila": {}
+   },
+   {
+    "f5@scroll_fixture.fila": {}
+   },
+   {
+    "f6@scroll_fixture.fila": {}
+   },
+   {
+    "f7@scroll_fixture.fila": {}
+   },
+   {
+    "f8@scroll_fixture.fila": {}
+   },
+   {
+    "f9@scroll_fixture.fila": {}
+   },
+   {
+    "f10@scroll_fixture.fila": {}
+   },
+   {
+    "f11@scroll_fixture.fila": {}
+   }
+  ]
+ },
+ "filas_cortas": {
+  "type": "stack_panel",
+  "size": [
+   60,
+   "100%c"
+  ],
+  "controls": [
+   {
+    "f0@scroll_fixture.fila": {}
+   },
+   {
+    "f1@scroll_fixture.fila": {}
+   },
+   {
+    "f2@scroll_fixture.fila": {}
+   }
+  ]
+ },
+ "texto": {
+  "type": "label",
+  "text": "Linea 1\nLinea 2\nLinea 3\nLinea 4\nLinea 5\nLinea 6\nLinea 7\nLinea 8\nLinea 9\nLinea 10",
+  "size": [
+   60,
+   "default"
+  ],
+  "color": [
+   1,
+   1,
+   1
+  ]
+ },
+ "lista_larga": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.filas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "texto_largo": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.texto": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "lista_corta": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.filas_cortas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "vista_cero": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      0
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.filas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "sin_contenido": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "hermanos": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "a": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.filas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "b": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      90,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido@scroll_fixture.filas_cortas": {
+           "anchor_from": "top_left",
+           "anchor_to": "top_left"
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "anidado": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "externo": {
+     "type": "scroll_view",
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "scroll_content": "contenido",
+     "scroll_view_port": "visor",
+     "controls": [
+      {
+       "visor": {
+        "type": "panel",
+        "anchor_from": "top_left",
+        "anchor_to": "top_left",
+        "size": [
+         "100%",
+         "100%"
+        ],
+        "clips_children": true,
+        "controls": [
+         {
+          "contenido": {
+           "type": "stack_panel",
+           "anchor_from": "top_left",
+           "anchor_to": "top_left",
+           "size": [
+            60,
+            "100%c"
+           ],
+           "controls": [
+            {
+             "a@scroll_fixture.fila": {}
+            },
+            {
+             "interno": {
+              "type": "scroll_view",
+              "anchor_from": "top_left",
+              "anchor_to": "top_left",
+              "offset": [
+               0,
+               0
+              ],
+              "size": [
+               60,
+               20
+              ],
+              "scroll_content": "contenido",
+              "scroll_view_port": "visor",
+              "controls": [
+               {
+                "visor": {
+                 "type": "panel",
+                 "anchor_from": "top_left",
+                 "anchor_to": "top_left",
+                 "size": [
+                  "100%",
+                  "100%"
+                 ],
+                 "clips_children": true,
+                 "controls": [
+                  {
+                   "contenido@scroll_fixture.filas": {
+                    "anchor_from": "top_left",
+                    "anchor_to": "top_left"
+                   }
+                  }
+                 ]
+                }
+               }
+              ]
+             }
+            },
+            {
+             "b0@scroll_fixture.fila": {}
+            },
+            {
+             "b1@scroll_fixture.fila": {}
+            },
+            {
+             "b2@scroll_fixture.fila": {}
+            },
+            {
+             "b3@scroll_fixture.fila": {}
+            },
+            {
+             "b4@scroll_fixture.fila": {}
+            },
+            {
+             "b5@scroll_fixture.fila": {}
+            },
+            {
+             "b6@scroll_fixture.fila": {}
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "vanilla_lista": {
+  "type": "panel",
+  "size": [
+   "100%",
+   "100%"
+  ],
+  "controls": [
+   {
+    "lista@common.scrolling_panel": {
+     "anchor_from": "top_left",
+     "anchor_to": "top_left",
+     "offset": [
+      15,
+      53
+     ],
+     "size": [
+      60,
+      40
+     ],
+     "$scrolling_content": "scroll_fixture.filas"
+    }
+   }
+  ]
+ },
+ "via_uno@common.scrolling_panel": {},
+ "indirecto": {
+  "type": "panel",
+  "controls": [
+   {
+    "x@scroll_fixture.via_uno": {}
+   }
+  ]
+ }
+}

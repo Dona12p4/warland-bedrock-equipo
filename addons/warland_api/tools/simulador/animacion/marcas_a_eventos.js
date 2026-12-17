@@ -26,6 +26,14 @@ const MOTIVOS_NO_EVENTO = {
   comando_no_simulado: 'comando no simulado por el servidor',
 };
 
+/** Posición inicial `[x, y, z]` de la entidad observada del escenario (la marcada `observada` o la primera); `null` sin ella. */
+export function posicionObservadaDe(script) {
+  const ents = script && script.mundo && Array.isArray(script.mundo.entidades) ? script.mundo.entidades : [];
+  const e = ents.find((x) => esObjeto(x) && x.observada === true) ?? ents.find(esObjeto);
+  const p = e && e.posicion;
+  return Array.isArray(p) && p.length === 3 && p.every(Number.isFinite) ? [...p] : null;
+}
+
 const num = (x) => typeof x === 'number' && Number.isFinite(x);
 
 /**
@@ -39,7 +47,7 @@ const aVec3 = (v) => {
   return a && a.length === 3 && a.every(Number.isFinite) ? a : undefined;
 };
 
-export function marcasAEventos(resultado, {observa, propiedadesIniciales = {}, avisos = sinAvisos} = {}) {
+export function marcasAEventos(resultado, {observa, propiedadesIniciales = {}, avisos = sinAvisos, particulas = false} = {}) {
   if (!esObjeto(resultado) || !Array.isArray(resultado.marcas) || !Array.isArray(resultado.jugadores)) {
     throw new Error('marcasAEventos: se esperaba un resultado con marcas y jugadores');
   }
@@ -134,6 +142,15 @@ export function marcasAEventos(resultado, {observa, propiedadesIniciales = {}, a
         if (para.length === 0) { descarta(ajenos.length ? 'ningún observado en la dimensión del sonido' : 'ningún observado presente'); break; }
         emite({tipo: 'sonido', id: m.id, para});
         if (ajenos.length) nota.motivo = `no llega a ${ajenos.join(', ')} (otra dimensión)`;
+        break;
+      }
+      case 'particula': {
+        if (!particulas) { descarta(MOTIVOS_NO_EVENTO.particula, {silencioso: true}); break; }
+        const ubicacion = aVec3(m.ubicacion);
+        if (!ubicacion) { descarta('ubicación de partícula no válida'); break; }
+        const para = [...observados.values()].filter((j) => !salio.has(j.id) && m.tick >= entra(j) && !(cadena(m.dimension) && cadena(j.dimension) && j.dimension !== m.dimension)).map((j) => j.id);
+        if (para.length === 0) { descarta('ningún observado presente en la dimensión de la partícula'); break; }
+        emite({tipo: 'particula', id: m.id, ubicacion, para});
         break;
       }
       case 'camara': {

@@ -4,10 +4,11 @@
 import {simular, validarEventos, ErrorEscenario, TICKS_POR_SEGUNDO} from '../animacion/linea_tiempo.js';
 import {combinarSupuestos, describirSupuestos} from '../animacion/supuestos.js';
 import {crearInforme} from '../revisor/informe.js';
-import {dibujarFotograma, camaraDeFotograma, imagenVacia, texturaTransparente, avisoTexturaTransparente, AVISO_IMAGEN_VACIA} from '../dibujo/escena.js';
+import {dibujarFotograma, camaraDeFotograma, crearAnclas, imagenVacia, texturaTransparente, avisoTexturaTransparente, AVISO_IMAGEN_VACIA} from '../dibujo/escena.js';
 import {marcasAEventos, SUPUESTO_MEZCLA} from '../animacion/marcas_a_eventos.js';
 import {mallasDeFotograma} from '../dibujo/escena.js';
 import {rasterizar} from '../dibujo/rasterizador.js';
+import {crearSistemaParticulas} from '../dibujo/particulas.js';
 import {construirEscenaJuego, fondoDeJuego} from '../dibujo/escena_juego.js';
 import {errorCalidad, errorLuz, errorFondo} from '../animacion/calidad.js';
 
@@ -53,13 +54,13 @@ function mezclar(mano, script) {
  * propiedades solo vuelve a convertir.
  * @returns {{eventos: object[], clientes: object[], marcasAnotadas: object[], eventosScript: object[]}}
  */
-export function eventosDeEscenario(escenario, resultadoScript, {propiedadesIniciales = {}, avisos} = {}) {
+export function eventosDeEscenario(escenario, resultadoScript, {propiedadesIniciales = {}, avisos, particulas = false} = {}) {
   const a = esObjeto(escenario?.animacion) ? escenario.animacion : {};
   const mano = [...(Array.isArray(a.eventos) ? a.eventos : []), ...Object.entries(a.variables ?? {}).map(([clave, valor]) => ({tick: 0, tipo: 'variable', clave, valor}))]
     .map((e) => (esObjeto(e) ? {...e, origen: e.origen ?? 'escenario'} : e));
   if (!resultadoScript) return {eventos: mano, clientes: [], marcasAnotadas: [], eventosScript: []};
   const observa = a.script?.observa ?? escenario?.script?.observa;
-  const conv = marcasAEventos(resultadoScript, {observa: Array.isArray(observa) ? observa : [observa], propiedadesIniciales, avisos});
+  const conv = marcasAEventos(resultadoScript, {observa: Array.isArray(observa) ? observa : [observa], propiedadesIniciales, avisos, particulas});
   return {eventos: mezclar(mano, conv.eventos), clientes: conv.clientes, marcasAnotadas: conv.marcasAnotadas, eventosScript: conv.eventos};
 }
 
@@ -147,6 +148,11 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
   const vanilla = new Map(); // ruta vanilla → {ancho, alto, rgba} | null (404: no se repite) | 'pendiente'
   let supuestosDibujo = []; // supuestos del perfil 'juego' del último dibujo
   let claveCalidad = 'basica';
+  const sistemas = new Map(); // nombre de cliente → {sistema, avisos}; uno por traza, perfil y paquete
+  let particulasPedidas = new Set(); // claves de ids ya pedidas al servidor con `particulas=`
+  let avisosParticulas = []; // avisos del servidor al resolver partículas; solo en juego
+  let idsParticulas = []; // ids de script pedidos (también viajan en `/textura`)
+  let perfilActual = 'basica'; // con 'juego' las peticiones llevan siempre `particulas=`
   let pasadasEntidad = 0; // pasadas extra de "entidad vacía" con calidad juego (para las pruebas)
 
   function limpiarDiagnosticos({conservarAvisos = false} = {}) {
@@ -157,6 +163,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     avisosDibujo = [];
     supuestosDibujo = [];
     claveCalidad = 'basica';
+    sistemas.clear();
     vacios.clear();
     if (!conservarAvisos) {
       propios.clear();
@@ -191,6 +198,9 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     }
     paquete = r.cuerpo;
     criatura = {id, pack: pack ?? paquete.pack};
+    particulasPedidas = new Set();
+    idsParticulas = [];
+    avisosParticulas = [];
     limpiarDiagnosticos();
     limpiarEscenario();
     return paquete;
@@ -228,7 +238,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     let img = null;
     try {
       if (!leerImagen) throw new Error('sin lector de imágenes');
-      img = await leerImagen(`${API}/textura?id=${encodeURIComponent(id)}&ruta=${encodeURIComponent(ruta)}${pack ? `&pack=${encodeURIComponent(pack)}` : ''}`);
+      img = await leerImagen(`${API}/textura?id=${encodeURIComponent(id)}&ruta=${encodeURIComponent(ruta)}${pack ? `&pack=${encodeURIComponent(pack)}` : ''}${perfilActual === 'juego' ? `&particulas=${encodeURIComponent(idsParticulas.join(','))}` : ''}`);
     } catch (e) {
       if (version === versionDiagnosticos) avisar(`textura ${ruta}: ${e && e.message ? e.message : e}`);
     }
@@ -330,6 +340,34 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     sucio = true;
   }
 
+  /**
+   * Con 'juego': pide al servidor las partículas de clips y controladores (siempre con `particulas=`, aun vacío) y las de los eventos con id
+   * completo que el paquete aún no trae; las fusiona en el paquete. Una respuesta 200 sin `particulas` es normal (ningún id resolvió).
+   */
+  async function cargarParticulasDeEventos(eventos) {
+    if (!paquete || !criatura) return;
+    const ids = unicos((eventos ?? []).filter((e) => e && e.tipo === 'particula' && typeof e.id === 'string' && e.id.includes(':') && !Object.hasOwn(paquete.particulas ?? {}, e.id)).map((e) => e.id)).sort().slice(0, 32);
+    const clave = ids.join(',');
+    if (particulasPedidas.has(clave)) return;
+    particulasPedidas.add(clave);
+    idsParticulas = unicos([...idsParticulas, ...ids]).sort().slice(0, 32);
+    const q = `id=${encodeURIComponent(criatura.id)}${criatura.pack ? `&pack=${encodeURIComponent(criatura.pack)}` : ''}&particulas=${encodeURIComponent(idsParticulas.join(','))}`;
+    const version = versionDiagnosticos;
+    pendientes += 1; // mientras llegan no se guardan avisos de dibujo
+    let r;
+    try { r = await pedir(`${API}/criatura?${q}`); } finally { pendientes -= 1; }
+    if (version !== versionDiagnosticos) return;
+    if (r.estado !== 200 || !esObjeto(r.cuerpo)) avisar(`no se pudieron resolver las partículas (${r.estado || 'sin respuesta'})`);
+    else if (esObjeto(r.cuerpo.particulas)) {
+      paquete = {...paquete, particulas: {...(paquete.particulas ?? {}), ...r.cuerpo.particulas}, texturas: {...(paquete.texturas ?? {}), ...(r.cuerpo.texturas ?? {})},
+        efectosParticula: {...(paquete.efectosParticula ?? {}), ...(r.cuerpo.efectosParticula ?? {})}};
+      // aparte de `paquete.avisos`: solo se muestran con calidad juego (basica queda como antes)
+      avisosParticulas = unicos([...avisosParticulas, ...(r.cuerpo.avisos ?? []).filter((t) => !(paquete.avisos ?? []).includes(t))]);
+      sistemas.clear();
+    }
+    cambio();
+  }
+
   /** Ejecuta el script del escenario en el servidor (una sola vez por escenario; el resultado se guarda). Un fallo se publica en el canal de errores. */
   async function cargarScript(esc, {forzar = false} = {}) {
     resultadoScript = undefined;
@@ -415,7 +453,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     if (resultadoScript && escenarioActual?.conScript) {
       // Se vuelve a convertir (barato), no a ejecutar el script: las marcas son las del servidor.
       try {
-        conversion = eventosDeEscenario({animacion: {eventos: eventosEscenario, variables, script: escenarioActual.script}}, resultadoScript, {propiedadesIniciales: propiedadesVigentes(), avisos: informe});
+        conversion = eventosDeEscenario({animacion: {eventos: eventosEscenario, variables, script: escenarioActual.script}}, resultadoScript, {propiedadesIniciales: propiedadesVigentes(), avisos: informe, particulas: true});
       } catch (e) {
         informarError(`marcas del script: ${e && e.message ? e.message : e}`);
         traza = null; avisosMotor = []; sucio = false;
@@ -433,7 +471,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     try {
       traza = simular({
         paquete: conPropiedades(paquete, propiedades), eventos, supuestos: cambiosSupuestos, clientes, hastaTick: opciones.hastaTick,
-        observar: opciones.observar, avisos: informe, variante: opciones.variante, vista: opciones.vista, guardarFotogramas: total <= MAX_FOTOGRAMAS_GUARDADOS,
+        observar: opciones.observar, avisos: informe, variante: opciones.variante, vista: opciones.vista, guardarFotogramas: total <= MAX_FOTOGRAMAS_GUARDADOS, particulas: true,
       });
     } catch (e) {
       informarError(e instanceof ErrorEscenario ? e.message : `motor: ${e && e.message ? e.message : e}`);
@@ -443,6 +481,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
       return null;
     }
     avisosMotor = traza.avisos;
+    sistemas.clear();
     sucio = false;
     return traza;
   }
@@ -529,6 +568,21 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     return v && v !== 'pendiente' ? v : null;
   }
 
+  /** Sistema de partículas del cliente (uno por traza); sus avisos de ancla se guardan aparte para reemitirlos en cada dibujo. */
+  function sistemaDe(cliente, paqueteConProp, S) {
+    const tr = trazaActual();
+    const c = tr?.clientes.find((x) => x.nombre === cliente) ?? tr?.clientes[0];
+    if (!c) return null;
+    if (!sistemas.has(c.nombre)) {
+      const avisosAncla = [];
+      const anclaDe = crearAnclas({paquete: paqueteConProp, fotogramaEn: (t) => estadoEn(t, c.nombre), posicionObservada: escenarioActual?.script?.posicion_observada ?? null,
+        avisos: {aviso: (t) => avisosAncla.push(t), supuesto() {}}});
+      const texturaDeParticula = (ruta) => (Object.hasOwn(paquete?.texturas ?? {}, ruta) ? texturaDe(ruta) : texturaVanilla(ruta));
+      sistemas.set(c.nombre, {sistema: crearSistemaParticulas({paquete: paqueteConProp, eventos: (c.eventos ?? []).filter((e) => e.tipo === 'particula'), semilla: S.semilla_random, anclaDe, texturaDe: texturaDeParticula}), avisos: avisosAncla});
+    }
+    return sistemas.get(c.nombre);
+  }
+
   /**
    * Dibuja el fotograma de `t_s`; `pendientes` > 0 si faltan texturas por llegar (se vuelve a pedir al cambiar).
    * Con `calidad: 'juego'` construye la escena como `animacion/ejecutar.mjs`; `luz` y `fondo` mandan sobre los del escenario.
@@ -536,6 +590,8 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
   function dibujar(t_s, {tam = 256, cliente, calidad = 'basica', luz} = {}) {
     const fotograma = estadoEn(t_s, cliente);
     if (!fotograma) return null;
+    perfilActual = calidad === 'juego' && !errorCalidad(calidad) ? 'juego' : 'basica';
+    if (perfilActual === 'juego') cargarParticulasDeEventos((trazaActual()?.clientes ?? []).flatMap((c) => c.eventos ?? [])).catch(() => {});
     const informe = crearInforme();
     const a = esObjeto(escenarioActual?.animacion) ? escenarioActual.animacion : {};
     let perfil = calidad;
@@ -548,7 +604,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     if (perfil === 'juego' && errorFondo(fondoJuego)) { avisarValidacion('fondo', `fondo: ${errorFondo(fondoJuego)} (recibido ${JSON.stringify(fondoJuego)}), se usa cielo`); fondoJuego = 'cielo'; }
     // Al cambiar de perfil se olvidan los avisos y supuestos de dibujo del anterior.
     const clave = perfil === 'juego' ? `juego|${JSON.stringify(luzJuego)}|${JSON.stringify(fondoJuego)}` : 'basica';
-    if (clave !== claveCalidad) { claveCalidad = clave; avisosDibujo = []; supuestosDibujo = []; vacios.clear(); }
+    if (clave !== claveCalidad) { claveCalidad = clave; avisosDibujo = []; supuestosDibujo = []; vacios.clear(); sistemas.clear(); }
     const S = supuestosCombinados(undefined);
     const paqueteConProp = conPropiedades(paquete, propiedades);
     const camara = camaraDeFotograma({vista: opciones.vista, fotograma, paquete: paqueteConProp, supuestos: S, rotacion: S.camara_rotacion, avisos: informe});
@@ -560,6 +616,12 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
       const cielo = fondoJuego === 'cielo';
       if (cielo && !texturas.suelo) informe.aviso(`sin ${TEXTURAS_JUEGO.suelo} del cliente vanilla: suelo de color plano`);
       const escena = construirEscenaJuego({mallas, luz: luzJuego, fondo: fondoJuego, texturas, t_s, avisos: informe});
+      const entrada = sistemaDe(cliente, paqueteConProp, S);
+      if (entrada) {
+        const cuadros = entrada.sistema.cuadros(t_s, informe);
+        for (const t of entrada.avisos) informe.aviso(t);
+        if (cuadros.length) escena.particulas = cuadros;
+      }
       img = rasterizar(mallas, camara, {ancho: tam, alto: tam, umbralAlfa: S.umbral_alfa, escena, fondo: fondoDeJuego(fondoJuego)}, informe);
     } else {
       img = dibujarFotograma({paquete: paqueteConProp, fotograma, texturaDe, camara, tam, avisos: informe, umbralAlfa: S.umbral_alfa});
@@ -593,7 +655,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
   }
 
   function avisosVisibles() {
-    return unicos([...lista.avisos, ...(paquete?.avisos ?? []), ...propios, ...avisosValidacion.values(), ...(avisos?.error ? [] : errores), ...avisosScript, ...avisosSonidos, ...avisosMotor, ...avisosDibujo, ...avisosImagenVacia()]);
+    return unicos([...lista.avisos, ...(paquete?.avisos ?? []), ...propios, ...avisosValidacion.values(), ...(avisos?.error ? [] : errores), ...avisosScript, ...avisosSonidos, ...(claveCalidad.startsWith('juego') ? avisosParticulas : []), ...avisosMotor, ...avisosDibujo, ...avisosImagenVacia()]);
   }
   const supuestosAplicados = () => unicos([...(trazaActual()?.supuestosAplicados ?? []), ...supuestosScript, ...supuestosDibujo]);
   const propiedadesIniciales = () => {

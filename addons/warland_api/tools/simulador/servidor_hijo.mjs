@@ -25,7 +25,7 @@ try {
   const {cargarEscenario} = await import('./escenario.mjs');
   const {crearServidor} = await import('./servidor.mjs');
   const escenario = await cargarEscenario(nombre, dir ? {dir} : {});
-  srv = await crearServidor({escenario, puerto: 0});
+  srv = await crearServidor({escenario, puerto: 0, ...(dir ? {raices: {escenarios: dir}} : {})});
   process.stdout.write(`LISTO ${srv.url}\n`);
 } catch (e) {
   process.stderr.write(`${e && e.message ? e.message : String(e)}\n`);

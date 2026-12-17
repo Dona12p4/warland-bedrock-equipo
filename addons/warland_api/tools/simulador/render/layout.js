@@ -266,3 +266,53 @@ export function calcularLayout(nodo, padre, ctx) {
   }
   return c;
 }
+
+// Descendientes de `caja` en profundidad, sin entrar en otro scroll_view (su contenido es suyo).
+export function* descendientesSinScroll(caja, camino = []) {
+  for (const h of caja.hijos) {
+    const ruta = [...camino, h];
+    yield ruta;
+    if (h.tipo !== 'scroll_view') yield* descendientesSinScroll(h, ruta);
+  }
+}
+
+/**
+ * Contenido y vista de un `scroll_view` ya posicionado (coordenadas absolutas), o null.
+ * Contenido: el descendiente llamado como `scroll_content` (hijo o nieto). Vista: el ancestro más cercano
+ * del contenido que recorta, o el propio scroll. `yMax` es 0 con vista sin altura.
+ */
+export function datosDeScroll(caja) {
+  if (!caja || caja.tipo !== 'scroll_view' || !caja.visible) return null;
+  const nombre = caja.nodo.props?.scroll_content;
+  if (typeof nombre !== 'string') return null;
+  const ruta = [...descendientesSinScroll(caja)].find((r) => r[r.length - 1].nombre === nombre && r[r.length - 1].visible);
+  if (!ruta) return null;
+  const contenido = ruta[ruta.length - 1];
+  const puerto = [...ruta].reverse().slice(1).find((c) => c.recorta) ?? caja;
+  const vista = {x: puerto.x, y: puerto.y, w: puerto.w, h: puerto.h};
+  const yMax = vista.h > 0 ? Math.max(0, contenido.h - vista.h) : 0;
+  return {id: caja.id, nombre: caja.nombre, puerto: puerto.nombre, vista, contenido, alturaContenido: contenido.h, yMax};
+}
+
+/**
+ * Anclaje del desplazamiento tras `calcularLayout`: recorta cada `y` de `tabla` (id del scroll → px) a [0, yMax],
+ * lo reescribe si el id está en la tabla y desplaza el contenido en -y. Con tabla vacía no mueve nada.
+ * Devuelve [{id, nombre, vista, contenido (altura), yMax, y}] de los scrolls visibles.
+ */
+export function aplicarDesplazamientos(raiz, tabla = {}) {
+  const salida = [];
+  const recorrer = (caja) => {
+    if (!caja.visible) return;
+    const d = datosDeScroll(caja);
+    if (d) {
+      const pedido = Number(tabla[d.id]);
+      const y = Number.isFinite(pedido) ? Math.min(Math.max(pedido, 0), d.yMax) : 0;
+      if (Object.hasOwn(tabla, d.id)) tabla[d.id] = y;
+      mover(d.contenido, 0, -y);
+      salida.push({id: d.id, nombre: d.nombre, vista: {...d.vista}, contenido: d.alturaContenido, yMax: d.yMax, y});
+    }
+    for (const h of caja.hijos) recorrer(h);
+  };
+  recorrer(raiz);
+  return salida;
+}

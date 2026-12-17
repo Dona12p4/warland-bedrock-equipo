@@ -303,7 +303,7 @@ test('script: la lista de escenarios marca los que traen script y no filtra el o
       const sc = r.escenarios.find((e) => e.nombre === 'sc');
       const plano = r.escenarios.find((e) => e.nombre === 'plano');
       assert.equal(sc.conScript, true);
-      assert.deepEqual(sc.script, {observa: ['j1'], ticks: 20});
+      assert.deepEqual(sc.script, {observa: ['j1'], ticks: 20, posicion_observada: [1, 64, 1]});
       assert.equal(typeof sc.origen, 'string');
       assert.ok(r.origenes.some((o) => o.id === sc.origen));
       assert.equal(plano.conScript, undefined);

@@ -74,6 +74,10 @@ registrarTipoEvento('equipar', {
     c.registrar({tipo: 'equipar', ...(cadena(ev.objeto) ? {valor: ev.objeto} : {})});
   },
 });
+registrarTipoEvento('particula', {
+  validar: trasValidar(requiere('id'), (ev) => (ev.ubicacion === undefined || vec3(ev.ubicacion) ? undefined : "'ubicacion' debe ser [x, y, z]")),
+  cliente(ev, c) { c.registrar({tipo: 'particula', id: ev.id, ...(ev.ubicacion ? {ubicacion: ev.ubicacion} : {})}); },
+});
 registrarTipoEvento('sonido', {
   validar: requiere('id'),
   cliente(ev, c) { c.registrar(c.sonido(ev.id, {})); },
@@ -157,7 +161,7 @@ function limpio(x) {
   return x;
 }
 
-function simularCliente({def, paquete, eventos, supuestos, hastaTick, fps, avisos, observar, guardarFotogramas, variante, vista, hastaMs = Infinity}) {
+function simularCliente({def, paquete, eventos, supuestos, hastaTick, fps, avisos, observar, guardarFotogramas, variante, vista, particulas = false, hastaMs = Infinity}) {
   const entraTick = def.entra_tick;
   const latProp = def.latencia_propiedades_ms;
   const latEv = supuestos.latencia_eventos_ms;
@@ -249,7 +253,7 @@ function simularCliente({def, paquete, eventos, supuestos, hastaTick, fps, aviso
 
     for (const ev of res.eventos) {
       if (ev.tipo === 'sonido') trazaEventos.push({t_s: r6(t_s), ...sonido(idDeEfecto(ev.id), {})});
-      else if (ev.tipo === 'particula') trazaEventos.push({t_s: r6(t_s), tipo: 'particula', id: ev.id});
+      else if (ev.tipo === 'particula') trazaEventos.push({t_s: r6(t_s), tipo: 'particula', id: ev.id, ...(particulas && ev.localizador !== undefined ? {localizador: ev.localizador} : {})});
       else if (ev.tipo === 'transicion') trazaEventos.push({t_s: r6(t_s), tipo: 'transicion', estado: ev.estado, desde: ev.desde});
     }
 
@@ -381,7 +385,7 @@ function margenesDe(cliente, paquete) {
  * Simula el escenario. `eventos` es la línea de eventos (la misma lista que alimentarán los scripts reales con `origen: 'script'`).
  * `clientes` por defecto `[{nombre: 'principal'}]`; `observar` son expresiones Molang muestreadas una vez por tick.
  */
-export function simular({paquete, eventos, supuestos, clientes, hastaTick, observar, avisos, guardarFotogramas = false, maxFotogramas = MAX_FOTOGRAMAS, variante = 0, vista = 'tercera'} = {}) {
+export function simular({paquete, eventos, supuestos, clientes, hastaTick, observar, avisos, guardarFotogramas = false, maxFotogramas = MAX_FOTOGRAMAS, variante = 0, vista = 'tercera', particulas = false} = {}) {
   const informe = avisos ?? crearInforme();
   if (!esObjeto(paquete)) throw new ErrorEscenario('paquete: se esperaba un PaqueteCriatura');
   if (!Number.isInteger(hastaTick) || hastaTick < 1 || hastaTick > MAX_TICKS) {
@@ -415,7 +419,7 @@ export function simular({paquete, eventos, supuestos, clientes, hastaTick, obser
   const evs = validarEventos(eventos, informe, hastaTick, nombres);
   for (const ev of evs) TIPOS.get(ev.tipo).servidor?.(ev, {tick: ev.tick, avisos: informe});
 
-  const comun = {paquete, eventos: evs, supuestos: S, hastaTick, fps, observar, variante, vista};
+  const comun = {paquete, eventos: evs, supuestos: S, hastaTick, fps, observar, variante, vista, particulas};
   const resultados = defs.map((def) => simularCliente({...comun, def, avisos: informe, guardarFotogramas}));
   const clientesTraza = resultados.map((r) => r.cliente);
   const r = informe.resultado();

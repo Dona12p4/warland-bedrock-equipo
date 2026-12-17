@@ -595,3 +595,16 @@ test('GET /api/ui: avisos de lectura (ELOOP) sin ruta absoluta ni usuario', asyn
     fs.rmSync(base, {recursive: true, force: true});
   }
 });
+
+test('resolverRuta: /sim/escenarios sale de raices.escenarios; sin archivo o con escapes es null', () => {
+  const dir = path.resolve('tests/fixtures/sim/scroll/escenarios');
+  const raices = raicesReales({escenarios: dir});
+  const r = resolverRuta('/sim/escenarios/lista_larga.mjs', raices);
+  assert.equal(r.archivo, path.join(fs.realpathSync(dir), 'lista_larga.mjs'));
+  assert.equal(resolverRuta('/sim/escenarios/no_existe.mjs', raices), null);
+  assert.equal(resolverRuta('/sim/escenarios', raices), null);
+  assert.equal(resolverRuta('/sim/escenarios/', raices), null);
+  for (const mala of ['/sim/escenarios/../mc/server.js', '/sim/escenarios/%2e%2e/mc/server.js', '/sim/escenarios/..%2fmc/server.js', '/sim/escenarios/a\\b.mjs', '/sim/escenarios/a%00.mjs']) {
+    assert.equal(resolverRuta(mala, raices), null, mala);
+  }
+});

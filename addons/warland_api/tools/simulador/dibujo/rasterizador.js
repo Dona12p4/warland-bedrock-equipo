@@ -98,6 +98,33 @@ function claseMaterial(nombre) {
   };
 }
 
+const SUPUESTO_PARTICULAS = 'partículas: cuadros orientados a la cámara, semilado en bloques (1 bloque = 16 unidades), particles_alpha como recorte con el umbral_alfa, anclas fijas (sin el giro de la entidad) y luz uniforme del nivel de luz';
+
+const finitos = (v, n) => Array.isArray(v) && v.length >= n && v.slice(0, n).every((x) => Number.isFinite(x));
+
+/** Cuadro: `giro` en grados (alrededor de la normal), `color` 0..1 (se acota), `uv` en texels. Ejes `{r, u}` (derecha y arriba, unitarios, ya girados) de un cuadro, o `null` si no se debe dibujar (tamaño, alfa, textura o números no válidos). */
+function ejesDeCuadro(q, vista) {
+  if (!q || !finitos(q.centro, 3) || !finitos(q.mitad, 2) || !finitos(q.color, 4) || !finitos(q.uv, 4) || !texturaGlintValida(q.textura)) return null;
+  if (!(q.mitad[0] > 0) || !(q.mitad[1] > 0) || !(q.color[3] > 0)) return null;
+  let r = vista.R; let u = vista.U;
+  if (q.orientacion !== 'rotate_xyz') {
+    const y = q.orientacion === 'lookat_y';
+    let d = sub(vista.ojo, q.centro);
+    if (y) d = [d[0], 0, d[2]];
+    if (Math.hypot(d[0], d[1], d[2]) > 1e-9) {
+      d = norm(d);
+      const r0 = cruz([0, 1, 0], d);
+      if (Math.hypot(r0[0], r0[1], r0[2]) > 1e-6) { r = norm(r0); u = y ? [0, 1, 0] : cruz(d, r); }
+    }
+  }
+  const g = Number.isFinite(q.giro) ? q.giro * RAD : 0;
+  if (g) {
+    const cs = Math.cos(g); const sn = Math.sin(g);
+    [r, u] = [[0, 1, 2].map((i) => r[i] * cs + u[i] * sn), [0, 1, 2].map((i) => -r[i] * sn + u[i] * cs)];
+  }
+  return {r, u};
+}
+
 function sombreado(normal) {
   const [nx, ny, nz] = normal;
   return nx * nx * SOMBRA.lateralEO + nz * nz * SOMBRA.lateralNS + ny * ny * (ny >= 0 ? SOMBRA.arriba : SOMBRA.abajo);
@@ -136,14 +163,16 @@ export function rasterizar(entrada, camara, opciones, avisos) {
   }
   const fondo = Array.isArray(op.fondo) && op.fondo.length === 4 ? op.fondo : [0, 0, 0, 0];
   const umbral = fin(op.umbralAlfa, 0.5);
+  const conParticulas = Array.isArray(op.escena?.particulas) && op.escena.particulas.length > 0;
   const rgba = new Uint8ClampedArray(ancho * alto * 4);
   for (let i = 0; i < ancho * alto; i++) rgba.set(fondo, i * 4);
   const supuestosEscena = () => {
     const e = op.escena;
-    for (const s of describirPerfil({cielo: !!e.cielo, suelo: !!e.suelo, niebla: !!(e.niebla && e.cielo), mancha: !!e.mancha})) av.supuesto(s);
+    for (const s of describirPerfil({cielo: !!e.cielo, suelo: !!e.suelo, niebla: !!(e.niebla && e.cielo), mancha: !!e.mancha, particulas: conParticulas})) av.supuesto(s);
   };
   if (!malla || !malla.caras || malla.caras.length === 0) {
     if (op.escena) supuestosEscena();
+    if (conParticulas) av.aviso('partículas: sin entidad que encuadrar, no se dibujan');
     if (op.escena?.cielo) rellenarCielo({rgba, ancho, alto, vista: null, cielo: op.escena.cielo});
     return {ancho, alto, rgba};
   }
@@ -152,6 +181,7 @@ export function rasterizar(entrada, camara, opciones, avisos) {
   if (op.escena) {
     nivelBrillo = factorDeNivelRGB(resolverNivel(op.escena.luz, av));
     supuestosEscena();
+    if (conParticulas) av.supuesto(SUPUESTO_PARTICULAS);
   } else {
     av.supuesto(`sombreado fijo por cara (arriba ${SOMBRA.arriba}, norte/sur ${SOMBRA.lateralNS}, este/oeste ${SOMBRA.lateralEO}, abajo ${SOMBRA.abajo}); sin luz ni sombras del juego`);
   }
@@ -162,6 +192,7 @@ export function rasterizar(entrada, camara, opciones, avisos) {
   // Perfil 'juego': cielo de fondo y, tras fijar el encuadre con la entidad sola, suelo y mancha (antes que la entidad, así no la oscurece) como capas más.
   let capas = mallas;
   let niebla = null;
+  let capasBase = 0; // suelo y mancha: se dibujan antes que la entidad y quedan fuera del orden global de las caras mezcladas
   if (op.escena) {
     const esc = op.escena;
     if (esc.cielo) rellenarCielo({rgba, ancho, alto, vista, cielo: esc.cielo});
@@ -170,6 +201,7 @@ export function rasterizar(entrada, camara, opciones, avisos) {
     const suelo = porEncima ? carasDeSuelo(esc) : null;
     const mancha = !esc.mancha || vista.ojo[1] >= alturaDeMancha(esc.mancha) ? carasDeMancha(esc) : null;
     capas = [...(suelo ? [suelo] : []), ...(mancha ? [mancha] : []), ...mallas];
+    capasBase = (suelo ? 1 : 0) + (mancha ? 1 : 0);
     if (esc.niebla && esc.cielo && esc.niebla.fin > esc.niebla.inicio) niebla = {inicio: esc.niebla.inicio, inv: 1 / (esc.niebla.fin - esc.niebla.inicio), color: esc.cielo.horizonte};
   }
   const profundidad = new Float32Array(ancho * alto); // 1/z (mayor = más cerca)
@@ -203,10 +235,27 @@ export function rasterizar(entrada, camara, opciones, avisos) {
       return {x: dot(d, vista.R), y: dot(d, vista.U), z: dot(d, vista.F), u: cara.uv[i][0], v: cara.uv[i][1]};
     });
     const profCentro = dot(sub(cen, vista.ojo), vista.F);
-    preparadas.push({capa, tex: m.textura, envolver: m.envolver === true, tinte: Array.isArray(m.tinte) ? m.tinte : null, cl, cv, brillo: cl.emisivo && nivelBrillo === null ? [1, 1, 1] : (nivelBrillo === null ? (() => { const s = sombreado(cara.normal); return [s, s, s]; })() : (() => { const l = luzDeEntidad(cara.normal); return nivelBrillo.map((x) => l * x); })()), mascara: cl.emisivo && nivelBrillo !== null, prof: profCentro});
+    preparadas.push({capa, tex: m.textura, envolver: m.envolver === true, tinte: Array.isArray(m.tinte) ? m.tinte : null, cl, cv, brillo: cl.emisivo && nivelBrillo === null ? [1, 1, 1] : (nivelBrillo === null ? (() => { const s = sombreado(cara.normal); return [s, s, s]; })() : (() => { const l = luzDeEntidad(cara.normal); return nivelBrillo.map((x) => l * x); })()), mascara: cl.emisivo && nivelBrillo !== null, prof: profCentro, orden: preparadas.length});
+  }
+  if (conParticulas) {
+    const capa = capas.length; // pseudo-malla detrás de todas: solo desempata el orden; al triángulo se le pasa capa 0 (profundidad estricta)
+    for (const q of op.escena.particulas) {
+      const e = ejesDeCuadro(q, vista);
+      if (!e) continue;
+      const modo = q.material === 'particles_alpha' ? 'prueba' : q.material === 'particles_add' ? 'suma' : 'mezcla';
+      const [c, w, h] = [q.centro, q.mitad[0], q.mitad[1]];
+      const esq = (sr, su) => [c[0] + e.r[0] * w * sr + e.u[0] * h * su, c[1] + e.r[1] * w * sr + e.u[1] * h * su, c[2] + e.r[2] * w * sr + e.u[2] * h * su];
+      const uv = [[q.uv[0], q.uv[1]], [q.uv[2], q.uv[1]], [q.uv[2], q.uv[3]], [q.uv[0], q.uv[3]]];
+      const cv = [esq(-1, 1), esq(1, 1), esq(1, -1), esq(-1, -1)].map((pt, i) => {
+        const d = sub(pt, vista.ojo);
+        return {x: dot(d, vista.R), y: dot(d, vista.U), z: dot(d, vista.F), u: uv[i][0], v: uv[i][1]};
+      });
+      preparadas.push({capa, tex: q.textura, envolver: false, tinte: null, cl: {glint: false, emisivo: false, conocido: true, mezcla: modo !== 'prueba', prueba: modo === 'prueba'},
+        cv, brillo: nivelBrillo, mascara: false, prof: dot(sub(c, vista.ojo), vista.F), orden: Number.isFinite(q.orden) ? q.orden : 0, part: {color: q.color.slice(0, 4).map((x) => Math.min(1, Math.max(0, x))), modo}});
+    }
   }
 
-  const dibujarTriangulo = (a0, b0, c0, cl, brillo, mezclar, tinteCara, tex, envolver, capa, mascara) => {
+  const dibujarTriangulo = (a0, b0, c0, cl, brillo, mezclar, tinteCara, tex, envolver, capa, mascara, part) => {
     const tw = tex.ancho; const th = tex.alto; const datos = tex.rgba;
     const minIz = capa > 0 ? 1 - 1e-6 : 1;
     const proy = (p) => ({sx: vista.cx + (p.x / p.z) * vista.foco, sy: vista.cy - (p.y / p.z) * vista.foco, iz: 1 / p.z, uz: p.u / p.z, vz: p.v / p.z});
@@ -242,6 +291,7 @@ export function rasterizar(entrada, camara, opciones, avisos) {
         if (envolver) { tu = ((tu % tw) + tw) % tw; tv = ((tv % th) + th) % th; } else { tu = Math.min(Math.max(tu, 0), tw - 1); tv = Math.min(Math.max(tv, 0), th - 1); }
         const t = (tv * tw + tu) * 4;
         let alfa = datos[t + 3] / 255;
+        if (part) alfa *= part.color[3];
         if (cl.prueba && alfa < umbral) continue;
         if (!cl.prueba && !cl.mezcla) alfa = 1;
         if (cl.glint && !glint) alfa *= ALFA_GLINT;
@@ -252,6 +302,7 @@ export function rasterizar(entrada, camara, opciones, avisos) {
           g = g * (1 - ta) + tinteCara[1] * 255 * ta;
           bl = bl * (1 - ta) + tinteCara[2] * 255 * ta;
         }
+        if (part) { r *= part.color[0]; g *= part.color[1]; bl *= part.color[2]; }
         if (mascara) { // perfil 'juego', material emisivo: el alfa de la textura es la máscara de brillo (255 = iluminado, menos = brilla)
           const m = datos[t + 3] / 255;
           r *= brillo[0] * m + (1 - m); g *= brillo[1] * m + (1 - m); bl *= brillo[2] * m + (1 - m);
@@ -285,6 +336,11 @@ export function rasterizar(entrada, camara, opciones, avisos) {
           const da = rgba[o + 3] / 255;
           const sa = alfa + da * (1 - alfa);
           if (sa <= 0) continue;
+          if (part?.modo === 'suma') {
+            rgba[o] = Math.min(255, Math.round(rgba[o] + r * alfa)); rgba[o + 1] = Math.min(255, Math.round(rgba[o + 1] + g * alfa)); rgba[o + 2] = Math.min(255, Math.round(rgba[o + 2] + bl * alfa));
+            rgba[o + 3] = Math.round(sa * 255);
+            continue;
+          }
           rgba[o] = Math.round((r * alfa + rgba[o] * da * (1 - alfa)) / sa);
           rgba[o + 1] = Math.round((g * alfa + rgba[o + 1] * da * (1 - alfa)) / sa);
           rgba[o + 2] = Math.round((bl * alfa + rgba[o + 2] * da * (1 - alfa)) / sa);
@@ -296,11 +352,20 @@ export function rasterizar(entrada, camara, opciones, avisos) {
 
   const dibujarCara = (p, mezclar) => {
     const poly = recortarCerca(p.cv);
-    for (let i = 1; i + 1 < poly.length; i++) dibujarTriangulo(poly[0], poly[i], poly[i + 1], p.cl, p.brillo, mezclar, p.tinte, p.tex, p.envolver, p.capa, p.mascara);
+    for (let i = 1; i + 1 < poly.length; i++) dibujarTriangulo(poly[0], poly[i], poly[i + 1], p.cl, p.brillo, mezclar, p.tinte, p.tex, p.envolver, p.part ? 0 : p.capa, p.mascara, p.part ?? null);
   };
-  for (let capa = 0; capa < capas.length; capa++) {
+  const dibujarCapa = (capa) => {
     for (const p of preparadas) if (p.capa === capa && !p.cl.mezcla) dibujarCara(p, false);
     const mezcladas = preparadas.filter((p) => p.capa === capa && p.cl.mezcla).sort((a, b) => b.prof - a.prof);
+    for (const p of mezcladas) dibujarCara(p, true);
+  };
+  if (!conParticulas) {
+    for (let capa = 0; capa < capas.length; capa++) dibujarCapa(capa);
+  } else {
+    for (let capa = 0; capa < capasBase; capa++) dibujarCapa(capa);
+    // opacos y recortes de cada capa (los cuadros son la última) y luego una sola pasada con todo lo mezclado o aditivo, de atrás adelante
+    for (let capa = capasBase; capa <= capas.length; capa++) for (const p of preparadas) if (p.capa === capa && !p.cl.mezcla) dibujarCara(p, false);
+    const mezcladas = preparadas.filter((p) => p.capa >= capasBase && p.cl.mezcla).sort((a, b) => (b.prof - a.prof) || (a.capa - b.capa) || (a.orden - b.orden));
     for (const p of mezcladas) dibujarCara(p, true);
   }
   return {ancho, alto, rgba};

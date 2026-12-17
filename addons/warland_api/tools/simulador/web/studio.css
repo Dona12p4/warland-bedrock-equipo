@@ -277,7 +277,7 @@ button.studio_tarjeta:disabled { opacity: .75; }
 #crear_relleno { color: var(--acento); }
 .studio_escena { display: grid; justify-items: center; min-width: 0; padding: 16px; background: radial-gradient(ellipse at 50% 46%, #263d41, #17252e 76%); }
 #marco { position: relative; overflow: hidden; background: #202020; }
-#lienzo { position: relative; transform-origin: 0 0; overflow: hidden; background: #3a3a3a; font-family: sans-serif; }
+#lienzo { touch-action: none; position: relative; transform-origin: 0 0; overflow: hidden; background: #3a3a3a; font-family: sans-serif; }
 #formulario { width: min(100%, 760px); min-height: 240px; padding: 14px 18px; border: 1px solid var(--borde); border-radius: 8px; background: #101923; font-size: 13px; overflow-wrap: anywhere; }
 #formulario h2 { margin: 5px 0 8px; font-size: 20px; }
 #formulario p { color: var(--atenuado); }
