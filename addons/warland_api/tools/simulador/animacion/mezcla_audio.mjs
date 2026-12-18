@@ -1,8 +1,8 @@
 // Del cliente observado de la traza a los sonidos que se mezclan en el MP4 (`adelay` + `amix`). El filtro solo lleva
 // números calculados aquí: ningún id ni ruta del pack entra en el `filter_complex`.
 import {duracionOgg, OggNoAnalizable} from '../packs/ogg.js';
-import {bytesSonido, ajustesSonido} from './paquete.mjs';
-import {avisoSonidoSinArchivo} from './linea_tiempo.js';
+import {bytesSonido, ajustesSonido, resolverSonidoUi} from './paquete.mjs';
+import {avisoSonido} from './aviso_sonido.js';
 import {decodificarAudio} from './ffmpeg.mjs';
 
 const TASA = 48000;
@@ -29,20 +29,26 @@ function emisor(avisos) {
 export function eventosSonidoDe(cliente, {fuentes, paquete, avisos, omitidos} = {}) {
   const avisar = emisor(avisos);
   const salida = [];
-  const omitir = (e, motivo, texto) => { avisar(texto); omitidos?.push({t_s: e.t_s, id: e.id, omitido: motivo}); };
+  const avisados = new Set(); // un aviso de sonido por id
+  const omitir = (e, motivo, texto) => { if (texto) avisar(texto); omitidos?.push({t_s: e.t_s, id: e.id, omitido: motivo}); };
   for (const e of (cliente && cliente.eventos) ?? []) {
     if (!e || e.tipo !== 'sonido') continue;
     const id = String(e.id);
     if (!Number.isFinite(e.t_s)) { omitir(e, 'instante no válido', `sonido ${id}: instante no válido, se omite`); continue; }
     if (e.t_s < 0) { omitir(e, 'antes de t = 0', `sonido ${id}: empieza antes de t = 0 (${e.t_s} s), se omite`); continue; }
-    if (typeof e.archivo !== 'string' || !e.archivo) { omitir(e, 'sin archivo', avisoSonidoSinArchivo(id)); continue; }
+    if (typeof e.archivo !== 'string' || !e.archivo) {
+      // Un id que sí se resuelve no avisa: decir «sin archivo» sería falso.
+      const {motivo} = resolverSonidoUi(fuentes, id);
+      omitir(e, 'sin archivo', motivo && !avisados.has(id) ? (avisados.add(id), avisoSonido(id, motivo)) : undefined);
+      continue;
+    }
     let bytes;
     try {
       bytes = bytesSonido(fuentes, id, 0);
       if (/\.ogg$/i.test(e.archivo)) duracionOgg(bytes);
     } catch (err) {
       if (!(err instanceof OggNoAnalizable) && err?.name !== 'ErrorCriatura') throw err;
-      omitir(e, 'archivo ilegible', `sonido ${id}: sin archivo, se omite (${err.message})`);
+      omitir(e, 'archivo ilegible', avisados.has(id) ? undefined : (avisados.add(id), avisoSonido(id, 'sin archivo')));
       continue;
     }
     const {volumen, tono} = ajustesSonido(fuentes, id, avisos);

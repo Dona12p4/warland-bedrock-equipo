@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "escenario": "cosmeticos",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "clic",
+      "tick": 5,
+      "x": 365,
+      "y": 243,
+      "objetivo": {
+        "indice": 1
+      }
+    },
+    {
+      "tipo": "clic",
+      "tick": 8,
+      "x": 365,
+      "y": 243,
+      "objetivo": {
+        "indice": 1
+      }
+    },
+    {
+      "tipo": "clic",
+      "tick": 10,
+      "x": 365,
+      "y": 275,
+      "objetivo": {
+        "indice": 3
+      }
+    },
+    {
+      "tipo": "cerrar",
+      "tick": 13
+    }
+  ]
+}

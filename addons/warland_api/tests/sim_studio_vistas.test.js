@@ -414,3 +414,18 @@ test('las vistas del Studio construyen nodos seguros y conservan los controles d
   assert.match(app, /addEventListener\('studio:visibilidad'/);
   for (const id of ['escenario', 'crear_relleno', 'preset', 'escala', 'modo']) assert.ok(app.includes(`$('${id}')`));
 });
+
+test('la página engancha el sonido de los menús en el único oyente del simulador', () => {
+  const app = readFileSync('tools/simulador/web/app.js', 'utf8');
+  const html = readFileSync('tools/simulador/web/index.html', 'utf8');
+  assert.match(html, /<input type="checkbox" id="sonido_activo" checked> Sonido/);
+  assert.match(html, /id="sonido_msg" aria-live=/);
+  assert.match(app, /from '\/sim\/web\/sonido\.js'/);
+  assert.doesNotMatch(app, /aviso_sonido/);
+  assert.ok(app.includes("$('sonido_activo')"));
+  assert.equal(app.match(/sim\.alRegistrar =/g).length, 1);
+  assert.match(app, /entrada\.tipo === 'sonido'/);
+  assert.match(app, /avisosMenu = new Set\(avisos\)/);
+  assert.match(app, /lista\(\$\('avisos'\), avisos,/);
+  assert.match(app, /\.\.\.ui\.avisosSonido\]/);
+});

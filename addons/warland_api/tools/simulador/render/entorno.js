@@ -1,5 +1,6 @@
 // Entorno de render: catálogo + medición de texto + tamaños de textura (isomorfo, sin DOM).
 import {crearCatalogo} from './catalogo.js';
+import {variablesPlataforma} from './pantalla.js';
 import {medirTexto, metricasDeFuente} from './fuente.js';
 
 const EXTENSION = /\.(png|jpe?g|tga)$/i;
@@ -25,4 +26,9 @@ export function crearEntornoRender({documentos, origenes, variablesGlobales = {}
     urlTextura: (ruta) => mapa.get(clave(ruta))?.url,
     agregarTextura,
   };
+}
+
+/** Entorno de la página para un preset: las variables de plataforma del preset mandan sobre las del payload. */
+export function entornoDePayload(payload, preset, metricas) {
+  return crearEntornoRender({...payload, variablesGlobales: {...payload.variablesGlobales, ...variablesPlataforma(preset)}}, metricas);
 }

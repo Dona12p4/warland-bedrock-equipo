@@ -1,0 +1,608 @@
+{
+  "versionTraza": 1,
+  "aviso": "Evidencia del simulador, no validación de Bedrock",
+  "etiquetas": {
+    "resultado": "medido",
+    "formulario": "medido",
+    "desplazamientos": "medido",
+    "resumen": "medido",
+    "nuevos.log": "medido",
+    "noSimulado": "supuesto"
+  },
+  "recorrido": {
+    "version": 1,
+    "escenario": "tienda",
+    "escenarioEjecutado": "tienda",
+    "pantalla": {
+      "preset": "pc-1080p",
+      "escalaGui": 3
+    }
+  },
+  "huella": "f3cc800dc4476723dfb8e7aadb8527b86068b5bf1fc8b9f8acb629483b5ea520",
+  "entorno": {
+    "hermetico": true,
+    "vanilla": false
+  },
+  "pasos": [
+    {
+      "i": 0,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 5,
+        "x": 365,
+        "y": 238,
+        "objetivo": {
+          "indice": 0
+        }
+      },
+      "tick": 5,
+      "resultado": {
+        "x": 365,
+        "y": 238,
+        "destino": 0,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|tienda]Tienda"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 0
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 0",
+          "Artículo 0",
+          "Artículo 1",
+          "Artículo 2",
+          "Artículo 3",
+          "Artículo 4",
+          "Artículo 5",
+          "Artículo 6",
+          "Artículo 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 1,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 8,
+        "x": 365,
+        "y": 268,
+        "objetivo": {
+          "indice": 3
+        }
+      },
+      "tick": 8,
+      "resultado": {
+        "x": 365,
+        "y": 268,
+        "destino": 3,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_3",
+        "titulo": "[WLUI1|regr|tienda]Tienda"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 0
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 3",
+          "Artículo 0",
+          "Artículo 1",
+          "Artículo 2",
+          "Artículo 3",
+          "Artículo 4",
+          "Artículo 5",
+          "Artículo 6",
+          "Artículo 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 2,
+      "tipo": "rueda",
+      "entrada": {
+        "tipo": "rueda",
+        "tick": 9,
+        "x": 365,
+        "y": 253,
+        "muescas": 2.5,
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 10,
+      "retraso": 1,
+      "resultado": {
+        "x": 365,
+        "y": 253,
+        "destino": null,
+        "causa": "desplazado"
+      },
+      "formulario": {
+        "id": "form_3",
+        "titulo": "[WLUI1|regr|tienda]Tienda"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 40
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 3",
+          "Artículo 0",
+          "Artículo 1",
+          "Artículo 2",
+          "Artículo 3",
+          "Artículo 4",
+          "Artículo 5",
+          "Artículo 6",
+          "Artículo 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 3,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 10,
+        "x": 365,
+        "y": 248,
+        "objetivo": {
+          "indice": 5
+        }
+      },
+      "tick": 10,
+      "resultado": {
+        "x": 365,
+        "y": 248,
+        "destino": 5,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_4",
+        "titulo": "[WLUI1|regr|tienda]Tienda"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 40
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 5",
+          "Artículo 0",
+          "Artículo 1",
+          "Artículo 2",
+          "Artículo 3",
+          "Artículo 4",
+          "Artículo 5",
+          "Artículo 6",
+          "Artículo 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 4,
+      "tipo": "arrastrar",
+      "entrada": {
+        "tipo": "arrastrar",
+        "tick": 14,
+        "desde": [
+          365,
+          258
+        ],
+        "hasta": [
+          365,
+          278
+        ],
+        "via": [
+          365,
+          265
+        ],
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 14,
+      "resultado": {
+        "x": 365,
+        "y": 278,
+        "destino": null,
+        "causa": "arrastre"
+      },
+      "formulario": {
+        "id": "form_4",
+        "titulo": "[WLUI1|regr|tienda]Tienda"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 20
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 5",
+          "Artículo 0",
+          "Artículo 1",
+          "Artículo 2",
+          "Artículo 3",
+          "Artículo 4",
+          "Artículo 5",
+          "Artículo 6",
+          "Artículo 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 5,
+      "tipo": "tecla",
+      "entrada": {
+        "tipo": "tecla",
+        "tick": 15,
+        "nombre": "Home",
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 15,
+      "resultado": {
+        "x": 365,
+        "y": 278,
+        "destino": null,
+        "causa": "desplazado"
+      },
+      "formulario": {
+        "id": "form_4",
+        "titulo": "[WLUI1|regr|tienda]Tienda"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 0
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 5",
+          "Artículo 0",
+          "Artículo 1",
+          "Artículo 2",
+          "Artículo 3",
+          "Artículo 4",
+          "Artículo 5",
+          "Artículo 6",
+          "Artículo 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 6,
+      "tipo": "cerrar",
+      "entrada": {
+        "tipo": "cerrar",
+        "tick": 17
+      },
+      "tick": 17,
+      "resultado": {
+        "cerrado": true
+      },
+      "formulario": null,
+      "desplazamientos": null,
+      "resumen": null,
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    }
+  ],
+  "formularios": [
+    {
+      "id": "form_1",
+      "titulo": "[WLUI1|regr|tienda]Tienda",
+      "cuerpo": "pulsado: -",
+      "botones": [
+        {
+          "texto": "Artículo 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 3",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 4",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 5",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 6",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 7",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_2",
+      "titulo": "[WLUI1|regr|tienda]Tienda",
+      "cuerpo": "pulsado: 0",
+      "botones": [
+        {
+          "texto": "Artículo 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 3",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 4",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 5",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 6",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 7",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_3",
+      "titulo": "[WLUI1|regr|tienda]Tienda",
+      "cuerpo": "pulsado: 3",
+      "botones": [
+        {
+          "texto": "Artículo 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 3",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 4",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 5",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 6",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 7",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_4",
+      "titulo": "[WLUI1|regr|tienda]Tienda",
+      "cuerpo": "pulsado: 5",
+      "botones": [
+        {
+          "texto": "Artículo 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 3",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 4",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 5",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 6",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Artículo 7",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    }
+  ],
+  "errores": [],
+  "noSimulado": []
+}

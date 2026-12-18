@@ -109,6 +109,7 @@ export const sim = {
   },
 
   reiniciar() {
+    sim._restaurarTick?.(); // quita la envoltura del perfilador, si la hay
     temporizadores = [];
     for (const b of buses) b._vaciar();
     sim.players.clear();

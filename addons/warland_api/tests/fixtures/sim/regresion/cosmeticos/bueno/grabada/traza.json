@@ -1,0 +1,275 @@
+{
+  "versionTraza": 1,
+  "aviso": "Evidencia del simulador, no validación de Bedrock",
+  "etiquetas": {
+    "resultado": "medido",
+    "formulario": "medido",
+    "desplazamientos": "medido",
+    "resumen": "medido",
+    "nuevos.log": "medido",
+    "noSimulado": "supuesto"
+  },
+  "recorrido": {
+    "version": 1,
+    "escenario": "cosmeticos",
+    "escenarioEjecutado": "cosmeticos",
+    "pantalla": {
+      "preset": "pc-1080p",
+      "escalaGui": 3
+    }
+  },
+  "huella": "b5809f543a5787d51011b7e1a316c7ecb63ad12f70517c12706e5711beb45112",
+  "entorno": {
+    "hermetico": true,
+    "vanilla": false
+  },
+  "pasos": [
+    {
+      "i": 0,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 5,
+        "x": 365,
+        "y": 243,
+        "objetivo": {
+          "indice": 1
+        }
+      },
+      "tick": 5,
+      "resultado": {
+        "x": 365,
+        "y": 243,
+        "destino": 1,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|cosmeticos]Cosméticos"
+      },
+      "desplazamientos": [],
+      "resumen": {
+        "textos": [
+          "elegido: 1",
+          "Tarjeta 0",
+          "Tarjeta 1",
+          "Tarjeta 2",
+          "Confirmar"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 1,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 8,
+        "x": 365,
+        "y": 243,
+        "objetivo": {
+          "indice": 1
+        }
+      },
+      "tick": 8,
+      "resultado": {
+        "x": 365,
+        "y": 243,
+        "destino": 1,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_3",
+        "titulo": "[WLUI1|regr|cosmeticos]Cosméticos"
+      },
+      "desplazamientos": [],
+      "resumen": {
+        "textos": [
+          "elegido: 1",
+          "Tarjeta 0",
+          "Tarjeta 1",
+          "Tarjeta 2",
+          "Confirmar"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 2,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 10,
+        "x": 365,
+        "y": 275,
+        "objetivo": {
+          "indice": 3
+        }
+      },
+      "tick": 10,
+      "resultado": {
+        "x": 365,
+        "y": 275,
+        "destino": 3,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_4",
+        "titulo": "[WLUI1|regr|cosmeticos]Cosméticos"
+      },
+      "desplazamientos": [],
+      "resumen": {
+        "textos": [
+          "elegido: 1 (confirmado)",
+          "Tarjeta 0",
+          "Tarjeta 1",
+          "Tarjeta 2",
+          "Confirmar"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 3,
+      "tipo": "cerrar",
+      "entrada": {
+        "tipo": "cerrar",
+        "tick": 13
+      },
+      "tick": 13,
+      "resultado": {
+        "cerrado": true
+      },
+      "formulario": null,
+      "desplazamientos": null,
+      "resumen": null,
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    }
+  ],
+  "formularios": [
+    {
+      "id": "form_1",
+      "titulo": "[WLUI1|regr|cosmeticos]Cosméticos",
+      "cuerpo": "elegido: -",
+      "botones": [
+        {
+          "texto": "Tarjeta 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Confirmar",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_2",
+      "titulo": "[WLUI1|regr|cosmeticos]Cosméticos",
+      "cuerpo": "elegido: 1",
+      "botones": [
+        {
+          "texto": "Tarjeta 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Confirmar",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_3",
+      "titulo": "[WLUI1|regr|cosmeticos]Cosméticos",
+      "cuerpo": "elegido: 1",
+      "botones": [
+        {
+          "texto": "Tarjeta 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Confirmar",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_4",
+      "titulo": "[WLUI1|regr|cosmeticos]Cosméticos",
+      "cuerpo": "elegido: 1 (confirmado)",
+      "botones": [
+        {
+          "texto": "Tarjeta 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Tarjeta 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Confirmar",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    }
+  ],
+  "errores": [],
+  "noSimulado": []
+}

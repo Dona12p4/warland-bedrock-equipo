@@ -55,7 +55,7 @@ function validar({traza, fps, tam, bucles, presupuesto, salida}) {
  * lanzar `ffmpeg`, de modo que salen aunque `ffmpeg` falte).
  * @returns {Promise<{archivo: string, json: string, meta: object, png: string[]}>}
  */
-export async function generarVideo({traza, escenario, fuentes, paquete, cliente, salida, fps = 30, tam, calidad = {}, presupuesto = {}, bucles = 1, incluirPng = false, dirTrabajo, signal, clienteVanilla, hilos}) {
+export async function generarVideo({traza, escenario, fuentes, paquete, cliente, salida, fps = 30, tam, calidad = {}, presupuesto = {}, bucles = 1, incluirPng = false, dirTrabajo, signal, clienteVanilla, hilos, alProgreso}) {
   const pres = {duracion_max_s: 60, lado_max: 1080, ...presupuesto};
   paquete ??= traza?.paquete;
   fuentes ??= traza?.fuentes;
@@ -177,9 +177,12 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     for (let b = 0; b < bucles; b++) for (const e of base_) eventos.push({...e, t_s: Number((e.t_s + (b * fotogramasBase) / fps).toFixed(6))});
     const motivoFin = recortado ? 'tras el corte' : 'tras el final';
     const mezcla = [];
+    alProgreso?.({fase: 'audio', hechos: 0, total: eventos.length});
     const rutaPorId = new Map();
     const silencioPorId = new Map();
-    for (const e of eventos) {
+    for (const [i, e] of eventos.entries()) {
+      if (i > 0) alProgreso?.({fase: 'audio', hechos: i, total: eventos.length});
+      if (signal?.aborted) throw new ErrorFfmpeg('vídeo: cancelado'); // antes de cada ffprobe
       const ficha = {t_s: e.t_s, id: e.id, archivo: e.archivo, silencio_inicial_ms: 0, volumen: e.volumen, tono: e.tono};
       if (e.t_s >= duracion_s) {
         sonidosJson.push({...ficha, omitido: motivoFin});
@@ -201,6 +204,7 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
       sonidosJson.push(ficha);
       mezcla.push({...e, ruta: rutaPorId.get(e.id)});
     }
+    alProgreso?.({fase: 'audio', hechos: eventos.length, total: eventos.length});
     sonidosJson.sort((x, y) => x.t_s - y.t_s);
 
     if (signal?.aborted) throw new ErrorFfmpeg('vídeo: cancelado');
@@ -212,11 +216,13 @@ export async function generarVideo({traza, escenario, fuentes, paquete, cliente,
     signal?.addEventListener('abort', alAbortar, {once: true}); // corta ffmpeg aunque esté en escribir() (drain) o en cerrar()
     for (let i = 0; i < total; i++) {
       if (signal?.aborted) throw new ErrorFfmpeg('vídeo: cancelado');
+      alProgreso?.({fase: 'codificacion', hechos: i, total});
       const img = dibujar(fotogramaDe(i % fotogramasBase), i / fps, (i % fotogramasBase) / fps);
       aplanarSobreNegro(img.rgba);
       await codificador.escribir(img.rgba);
       img.rgba = null; // sin acumular fotogramas
     }
+    alProgreso?.({fase: 'codificacion', hechos: total, total});
     await codificador.cerrar();
     cerrado = true;
   } finally {

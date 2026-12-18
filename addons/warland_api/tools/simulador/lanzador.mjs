@@ -146,9 +146,10 @@ export async function crearLanzador({nombre, dir, puerto = 0, tiempoArranqueMs =
       if (denegado) return texto(res, denegado.estado, denegado.motivo);
       const ruta = (req.url ?? '/').split(/[?#]/)[0];
       const esVideo = ruta === '/api/animacion/video';
-      if (ruta === '/api/animacion/script' || esVideo && req.method === 'POST') {
-        // Únicos POST que se reenvían al hijo (script o vídeo de un escenario de la lista del servidor del hijo): mismas reglas aquí y allí. La descarga GET del vídeo pasa por el proxy genérico.
-        const max = esVideo ? 2048 : 4096;
+      const esCancelar = ruta === '/api/animacion/video/cancelar';
+      if (ruta === '/api/animacion/script' || (esVideo || esCancelar) && req.method === 'POST') {
+        // Únicos POST que se reenvían al hijo (script, vídeo o cancelar de un escenario de la lista del servidor del hijo): mismas reglas aquí y allí. La descarga GET del vídeo pasa por el proxy genérico.
+        const max = esVideo || esCancelar ? 2048 : 4096;
         if (req.method !== 'POST') return texto(res, 405, 'Método no permitido', {Allow: 'POST'});
         if (req.headers.origin === undefined) return texto(res, 403, 'Origin requerido');
         if (!/^application\/json\s*(;|$)/i.test(String(req.headers['content-type'] ?? ''))) return texto(res, 415, 'Se espera application/json');

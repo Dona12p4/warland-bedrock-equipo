@@ -8,6 +8,7 @@ import {indexarPack, crearConjunto} from '../packs/indice.mjs';
 import {packsDelMundo, packsDelRegistro} from '../packs/mundo.mjs';
 import {localizarCliente} from '../render/cliente_vanilla.mjs';
 import {rutaExterna} from '../rutas.mjs';
+import {rpsDelEscenario} from '../render/recursos.mjs';
 import {sinRutas} from '../sin_rutas.mjs';
 
 const limpio = (t) => sinRutas(t, {generico: true});
@@ -101,6 +102,11 @@ export function abrirFuentes({registro = true, mundo, packs = [], router = {}, c
   };
   indexarCriaturas(f);
   return f;
+}
+
+/** Fuentes del menú: los RP del escenario (`cliente` ya resuelto: `null` o un cliente disponible). */
+export function abrirFuentesDeEscenario({escenario, router, cliente}) {
+  return abrirFuentes({registro: false, packs: Object.values(rpsDelEscenario({escenario, router}).rps).filter(Boolean), router, cliente});
 }
 
 function indexarCriaturas(f) {

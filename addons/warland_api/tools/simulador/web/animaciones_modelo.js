@@ -94,11 +94,24 @@ function conPropiedades(paquete, propiedades) {
   return {...paquete, descripcion: {...paquete.descripcion, propiedades: nuevas}};
 }
 
+export const INTERVALO_SONDEO_MS = 500;
+const FASES_VIDEO = {simulacion: 'Simulando', audio: 'Preparando el audio', codificacion: 'Codificando'};
+/** Textos de la barra de progreso de la exportación; `p` es null hasta el primer sondeo (la fase inicial es la simulación). */
+export function textoProgresoVideo(p, nombre) {
+  const fase = FASES_VIDEO[p?.fase] ?? 'Generando';
+  const avance = p && Number.isFinite(p.hechos) && Number.isFinite(p.total) && p.total > 0 ? ` (${p.hechos}/${p.total})` : '';
+  return {
+    texto: `${fase} vídeo de ${nombre}${avance}… con calidad juego puede tardar un par de minutos`,
+    aviso: !p || p.fase === 'simulacion' ? 'En esta fase la cancelación se aplica al terminar la simulación.' : null,
+  };
+}
+const TEMPORIZADOR = {cada: (fn, ms) => { const id = setInterval(fn, ms); return () => clearInterval(id); }};
+
 /**
  * @param {{peticion: (ruta: string) => Promise<{estado: number, cuerpo?: any}>, leerImagen?: (url: string) => Promise<{ancho: number, alto: number, rgba: Uint8Array}>,
  *          avisos?: {aviso?(texto: string): void, error?(texto: string): void}, alCambiar?: () => void}} deps
  */
-export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar} = {}) {
+export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar, temporizador = TEMPORIZADOR} = {}) {
   let escenarioActual; // escenario aplicado (de /api/animacion/escenarios)
   let resultadoScript; // lo que devolvió POST /api/animacion/script; no se vuelve a pedir al mover supuestos
   let conversion;      // {eventos, clientes, marcasAnotadas, eventosScript} de la última ejecución
@@ -391,20 +404,38 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
     return resultadoScript;
   }
 
-  const MENSAJES_VIDEO = {409: 'Ya hay otra ejecución en curso', 503: 'Falta ffmpeg en el equipo'};
+  const MENSAJES_VIDEO = {409: 'Ya hay otra ejecución en curso', 503: 'Falta ffmpeg en el equipo', 410: 'Exportación cancelada'};
   /**
    * Exporta a MP4 el escenario guardado (sin los cambios hechos en la pestaña) con la calidad y la luz dadas.
    * Devuelve `{resultado}`, `{error}` o `{descartado: true}` si el escenario cambió mientras tanto.
    */
-  async function exportarVideo({calidad = 'basica', luz} = {}) {
+  async function exportarVideo({calidad = 'basica', luz, alProgreso} = {}) {
     const esc = escenarioActual;
     if (!esc) return {error: 'No hay escenario seleccionado'};
     const cuerpo = {escenario: esc.nombre, ...(typeof esc.origen === 'string' ? {origen: esc.origen} : {}), calidad, ...(calidad === 'juego' && luz && luz !== 'escenario' ? {luz} : {})};
-    const r = await pedir(`${API}/video`, {metodo: 'POST', cuerpo});
+    // Sondeo del progreso: se salta el tick si el GET anterior sigue en vuelo; se para al volver el POST (también si falla).
+    let enVuelo = false;
+    let sondeando = true;
+    const parar = temporizador.cada(async () => {
+      if (enVuelo || !sondeando) return;
+      enVuelo = true;
+      try {
+        const p = await pedir(`${API}/video/progreso`);
+        if (sondeando && p.estado === 200 && esObjeto(p.cuerpo)) alProgreso?.(p.cuerpo);
+      } finally { enVuelo = false; }
+    }, INTERVALO_SONDEO_MS);
+    let r;
+    try { r = await pedir(`${API}/video`, {metodo: 'POST', cuerpo}); } finally { sondeando = false; parar(); }
     if (esc !== escenarioActual) return {descartado: true};
     if (r.estado === 200 && esObjeto(r.cuerpo) && typeof r.cuerpo.archivo === 'string') return {resultado: r.cuerpo};
     const detalle = Array.isArray(r.cuerpo?.errores) && r.cuerpo.errores.length ? `: ${r.cuerpo.errores.join('; ')}` : '';
     return {error: MENSAJES_VIDEO[r.estado] ?? (r.cuerpo?.error ? `${r.cuerpo.error}${detalle}` : `no se pudo exportar el vídeo (${r.estado || 'sin respuesta'})`)};
+  }
+
+  /** Pide cancelar la exportación en curso; la verdad es la respuesta del POST de exportación. */
+  async function cancelarExportacion() {
+    const r = await pedir(`${API}/video/cancelar`, {metodo: 'POST', cuerpo: {}});
+    return {cancelado: r.estado === 200 && r.cuerpo?.cancelado === true};
   }
 
   /** Aplica un escenario de `/api/animacion/escenarios` (la criatura debe estar cargada); con `script` pide sus marcas al servidor. */
@@ -665,7 +696,7 @@ export function crearControlAnimaciones({peticion, leerImagen, avisos, alCambiar
 
   return {
     cargarLista, cargarCriatura, limpiarDiagnosticos, limpiarEscenario, cargarTextura, supuestos, fijarSupuesto, fijarPropiedad, disparar, limpiarEventos, hayEventosAnadidos, ejecutar, estadoEn, marcasTiempo,
-    fijarOpciones, aplicarEscenario, exportarVideo, marcasScript, pistaCamara, recargarScript: () => (escenarioActual?.conScript ? cargarScript(escenarioActual, {forzar: true}) : undefined), animacionesDisponibles, elegirAnimacion, dibujar, pistas, urlSonido, avisosVisibles, supuestosAplicados, propiedadesIniciales,
+    fijarOpciones, aplicarEscenario, exportarVideo, cancelarExportacion, marcasScript, pistaCamara, recargarScript: () => (escenarioActual?.conScript ? cargarScript(escenarioActual, {forzar: true}) : undefined), animacionesDisponibles, elegirAnimacion, dibujar, pistas, urlSonido, avisosVisibles, supuestosAplicados, propiedadesIniciales,
     escenario: () => escenarioActual?.nombre, lista: () => lista, escenarios: () => escenarios, paquete: () => paquete, criatura: () => criatura,
     opciones: () => ({...opciones}), duracion_s: () => opciones.hastaTick / TICKS_POR_SEGUNDO, golpeDelAddon: () => golpeDelAddon(paquete),
     texturasPendientes: () => pendientes, pasadasEntidad: () => pasadasEntidad,

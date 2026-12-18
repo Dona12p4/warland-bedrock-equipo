@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "escenario": "misiones",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "pulsar",
+      "tick": 5,
+      "indice": 2
+    },
+    {
+      "tipo": "rueda",
+      "tick": 8,
+      "x": 365,
+      "y": 253,
+      "muescas": 1,
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista"
+    },
+    {
+      "tipo": "tecla",
+      "tick": 9,
+      "nombre": "End",
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista"
+    },
+    {
+      "tipo": "tecla",
+      "tick": 10,
+      "nombre": "Home",
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista"
+    }
+  ]
+}

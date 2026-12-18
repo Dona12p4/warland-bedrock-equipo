@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "escenario": "no_determinista",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "clic",
+      "tick": 5,
+      "x": 365,
+      "y": 234,
+      "objetivo": {
+        "indice": 0
+      }
+    },
+    {
+      "tipo": "rueda",
+      "tick": 6,
+      "x": 365,
+      "y": 253,
+      "muescas": 1.5,
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+    },
+    {
+      "tipo": "arrastrar",
+      "tick": 10,
+      "desde": [
+        365,
+        243
+      ],
+      "hasta": [
+        365,
+        223
+      ],
+      "via": [
+        365,
+        236
+      ],
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+    },
+    {
+      "tipo": "arrastrar",
+      "tick": 10,
+      "desde": [
+        365,
+        253
+      ],
+      "hasta": [
+        365,
+        254
+      ],
+      "via": [
+        365,
+        260
+      ],
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+    },
+    {
+      "tipo": "tecla",
+      "tick": 10,
+      "nombre": "Home",
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+    },
+    {
+      "tipo": "pulsar",
+      "tick": 11,
+      "indice": 2
+    },
+    {
+      "tipo": "cerrar",
+      "tick": 13
+    },
+    {
+      "tipo": "cerrar",
+      "tick": 15
+    }
+  ]
+}

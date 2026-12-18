@@ -11,6 +11,7 @@ import {pngSize} from '../../router/budget.mjs';
 import {rutaExterna} from '../rutas.mjs';
 import {sinRutas} from '../sin_rutas.mjs';
 import {registroEfectivo} from '../escenario.mjs';
+import {SIN_PERFIL} from '../perfil/perfilador.js';
 import {PRESETS, variablesPlataforma} from './pantalla.js';
 import {medirImagen} from './imagen.js';
 import {localizarCliente, cargarUiVanilla, indiceTexturasVanilla, avisosArchivosVanilla, leerAnchosFuenteVanilla} from './cliente_vanilla.mjs';
@@ -46,8 +47,10 @@ function contexto(router, escenario) {
   const cwd = router.cwd ?? process.cwd();
   const base = loadRegistry(path.resolve(cwd, router.registro ?? REGISTRY_PATH));
   const registro = registroEfectivo({registro: base, escenario});
-  const externalRoot = path.resolve(cwd, router.externalRoot ?? rutaExterna(''));
-  const overrides = {...(overridesDelEntorno() ?? {}), ...(router.overrides ?? {}), ...(escenario && escenario.rutas && escenario.rutas.rp ? escenario.rutas.rp : {})};
+  // Hermético: sin raíz externa (un `../` en rpPath cae bajo cwd); no se lee WARLAND_EXTERNAL_ROOT.
+  const externalRoot = router.hermetico ? cwd : path.resolve(cwd, router.externalRoot ?? rutaExterna(''));
+  // router.hermetico: ni el entorno del proceso influye en los RP.
+  const overrides = {...(router.hermetico ? {} : overridesDelEntorno() ?? {}), ...(router.overrides ?? {}), ...(escenario && escenario.rutas && escenario.rutas.rp ? escenario.rutas.rp : {})};
   const rps = resolveRps(registro, {cwd, externalRoot, overrides});
   return {cwd, registro, externalRoot, overrides, rps};
 }
@@ -134,7 +137,7 @@ const urlVanilla = (ruta) => `/vanilla/${ruta.split('/').map(encodeURIComponent)
  * Reúne lo que el motor necesita para dibujar los formularios del escenario.
  * `router`: {cwd?, registro? (ruta del registro), externalRoot?, overrides?}; `rutasExtra`: rutas vanilla ya conocidas.
  */
-export function cargarRecursosUi({escenario, router = {}, cliente = localizarCliente(), rutasExtra = []} = {}) {
+export function cargarRecursosUi({escenario, router = {}, cliente = router.hermetico ? {disponible: false, motivo: 'regresión hermética'} : localizarCliente(), rutasExtra = [], pantalla, perfilador = SIN_PERFIL} = {}) {
   const nombre = (escenario && escenario.nombre) || '(sin nombre)';
   const {cwd, registro, rps} = contexto(router, escenario);
   const avisos = [];
@@ -145,7 +148,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const vanilla = {disponible: false};
   let hayCliente = false;
   if (cliente && cliente.disponible) {
-    const ui = cargarUiVanilla(cliente);
+    const ui = perfilador.medir('recursos.vanilla', () => cargarUiVanilla(cliente));
     avisos.push(...ui.avisos);
     if (ui.documentos.length) {
       documentos.push(...ui.documentos);
@@ -165,17 +168,19 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const texturas = {};
   for (const c of registro.consumers) {
     const rp = rps[c.addonId];
-    propios.push(...documentosDeRp(c.addonId, rp, avisos, origenes));
-    texturasDeRp(c.addonId, rp, avisos, texturas);
+    propios.push(...perfilador.medir('recursos.documentos', () => documentosDeRp(c.addonId, rp, avisos, origenes)));
+    perfilador.medir('recursos.texturas', () => texturasDeRp(c.addonId, rp, avisos, texturas));
   }
   documentos.push(...propios);
   const outRp = path.resolve(cwd, 'addon/resource_packs');
-  const {serverForm} = buildServerForm(registro, rps, {outRp});
-  const combinado = JSON.parse(serializeServerForm(serverForm).toString('utf8'));
+  const combinado = perfilador.medir('recursos.documentos', () => {
+    const {serverForm} = buildServerForm(registro, rps, {outRp});
+    return JSON.parse(serializeServerForm(serverForm).toString('utf8'));
+  });
   documentos.push(combinado);
   origenes.push('generado');
 
-  const preset = (escenario && escenario.pantalla && escenario.pantalla.preset) || PRESET_POR_DEFECTO;
+  const preset = pantalla?.preset ?? escenario?.pantalla?.preset ?? PRESET_POR_DEFECTO;
   if (!Object.hasOwn(PRESETS, preset)) throw new Error(`Escenario ${nombre}: pantalla.preset desconocido: ${preset}`);
   variablesGlobales = {...variablesGlobales, ...variablesPlataforma(preset)};
 
@@ -183,7 +188,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
     const conocidas = new Set(Object.keys(texturas).map(claveTextura));
     const pedidas = [...new Set([...texturasLiterales(documentos), ...rutasExtra.map((r) => String(r).replace(EXTENSION, ''))])]
       .filter((r) => !conocidas.has(claveTextura(r)));
-    const halladas = indiceTexturasVanilla(cliente, pedidas);
+    const halladas = perfilador.medir('recursos.texturas', () => indiceTexturasVanilla(cliente, pedidas));
     for (const [ruta, m] of Object.entries(halladas)) {
       const clave = ruta.replace(EXTENSION, '');
       texturas[clave] = {url: urlVanilla(clave), ancho: m.ancho, alto: m.alto, ...(m.nineslice ? {nineslice: m.nineslice} : {})};
@@ -194,7 +199,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const huella = crypto.createHash('sha256')
     .update(JSON.stringify([propios, combinado, texturas, vanilla.version ?? null, preset])).digest('hex');
   const anchosFuente = hayCliente ? leerAnchosFuenteVanilla(cliente) : undefined;
-  return {documentos, origenes, variablesGlobales, texturas, vanilla, avisos: avisos.map((a) => sinRutas(a, {generico: true})), huella, anchosFuente, registro, pantalla: {preset, escalaGui: escenario && escenario.pantalla ? escenario.pantalla.escalaGui : undefined}};
+  return {documentos, origenes, variablesGlobales, texturas, vanilla, avisos: avisos.map((a) => sinRutas(a, {generico: true})), huella, anchosFuente, registro, pantalla: {preset, escalaGui: pantalla?.escalaGui ?? escenario?.pantalla?.escalaGui}};
 }
 
 /** Resuelve `ruta` por el ancestro existente más profundo (enlaces simbólicos incluidos). */

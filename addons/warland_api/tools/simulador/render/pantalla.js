@@ -2,10 +2,11 @@
 export const PRESETS = {
   'pc-1080p': {ancho: 1920, alto: 1080, escalaGui: 3},
   'pc-720p': {ancho: 1280, alto: 720, escalaGui: 2},
+  'movil-horizontal': {ancho: 2400, alto: 1080, escalaGui: 3},
 };
 
 // Variables globales de plataforma que el cliente define y el catálogo deja sin resolver.
-// Ambos presets son de escritorio con ratón: sin táctil, sin consola, sin bolsillo.
+// Base de escritorio con ratón: sin táctil, sin consola, sin bolsillo (los presets PC no la cambian).
 export const VARIABLES_PLATAFORMA = Object.freeze({
   $touch: false,
   $pocket_screen: false,
@@ -35,5 +36,5 @@ export function espacioUi(preset, escalaGui) {
 /** Variables de plataforma del preset, para pasarlas como `variablesGlobales` al catálogo. */
 export function variablesPlataforma(preset) {
   presetValido(preset);
-  return {...VARIABLES_PLATAFORMA};
+  return preset === 'movil-horizontal' ? {...VARIABLES_PLATAFORMA, $touch: true, $pocket_screen: true, $desktop_screen: false} : {...VARIABLES_PLATAFORMA};
 }

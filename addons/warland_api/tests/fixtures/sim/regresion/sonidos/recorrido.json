@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "escenario": "sonidos",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "clic",
+      "tick": 5,
+      "x": 365,
+      "y": 238,
+      "objetivo": {
+        "indice": 0
+      }
+    },
+    {
+      "tipo": "clic",
+      "tick": 8,
+      "x": 365,
+      "y": 258,
+      "objetivo": {
+        "indice": 2
+      }
+    },
+    {
+      "tipo": "cerrar",
+      "tick": 11
+    }
+  ]
+}

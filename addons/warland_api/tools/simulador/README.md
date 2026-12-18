@@ -390,6 +390,76 @@ Cómo grabar en el juego para que la comparación sea fiable:
 
 Cómo leer el resultado: `desfase_s` es el instante de la grabación en que cae el `t = 0` de la simulación; `origen_desfase` dice si salió de la detección (`automatico`) o de `--desfase` (`manual`). Si la grabación no tiene un arranque de sonido claro (sin pista de audio, ruido de fondo alto, dura menos de 0,5 s o no hay un salto nítido), o la simulación no tiene sonidos, la herramienta no inventa un desfase: falla con el motivo y pide `--desfase`. En ese caso mira la grabación, anota el segundo en que ocurre el primer sonido, réstale el instante de ese sonido en la simulación y repite el comando con `--desfase`. Con un desfase automático conviene mirar igualmente la lámina: si simulación y grabación no coinciden, repite con `--desfase` manual. La comparación es visual, no mide parecido ni valida Bedrock; las aproximaciones están en `DIFERENCIAS.md`.
 
+## Sonido en los menús
+
+La página reproduce el sonido de los botones (el `sound_name` del `button_mappings` del JSON UI) y el de un `playSound`/`/playsound` de script. La casilla «Sonido» de la barra lo enciende o apaga (activada por defecto, no se guarda); apagada, el sonido se resuelve y avisa pero no se descarga ni suena.
+
+- **Rutas** (loopback, solo GET, sobre los RP del escenario, no sobre los de la animación): `GET /api/animacion/sonido_ui?id=<sonido>` devuelve `resolverSonidoUi` (archivos con `existe`, `reproducible`, `peso`, `volumen`, `tono`) y, si no se resuelve, `aviso` y `motivo`; `GET /api/animacion/sonido_ui/archivo?id=<sonido>&n=<i>` entrega los bytes `.ogg`/`.wav` del archivo `i` de `archivos` (índice de la definición, incluidos los ausentes). Solo se sirven archivos bajo `sounds/`. La ruta expone cualquier id de `sound_definitions` de esos RP, solo en loopback.
+- **Variantes**: la página sortea entre los archivos reproducibles según `weight` (`Math.random`); `volume` y `pitch` de la llamada mandan sobre los de la definición (acotados a 0..1 y 0,25..4).
+- **Avisos**: `sonido 'ID': sin definición en sound_definitions` | `sin archivo` | `formato no reproducible`, el mismo texto que en la vista previa de animación y la exportación. Salen una vez por id y sesión en `#avisos` (modo texto y JSON UI) y en el panel de dibujo. El bloqueo de autoplay del navegador o la falta de `AudioContext` se avisan en `#sonido_msg`.
+- **Traza**: cada sonido de un paso entra en `pasos[i].nuevos.sonidos` (`id`, `fuente` `boton`|`script`|`comando`, `tick`, `volumen`, `tono`, `resuelto`, `motivo`, `candidatos`) y `regresion` lo compara. `pulsar(indice)` de la API headless no suena (no tiene geometría).
+- **Fuentes**: las `Fuentes` del menú se abren perezosas, una vez por servidor; un cambio de RP exige reiniciar el servidor.
+- Los sonidos de botón del juego vanilla son `.fsb` y no suenan (ver `DIFERENCIAS.md`). No es validación de Bedrock.
+
+## Recorridos
+
+Un recorrido es un JSON v1 (`version`, `escenario`, `pantalla {preset, escalaGui}`, `pasos`) con acciones de entrada (`clic`, `rueda`, `arrastrar`, `tecla`, `pulsar`, `cerrar`), cada una con su `tick` absoluto y, opcional, `ms` (nunca entra en la traza). Lo define y valida `recorrido/formato.js`.
+
+Reproducir: `npm run recorrido -- <archivo.json> [--escenario otro] [--escenarios dir]`. La traza (JSON) sale por `stdout`; es determinista (dos ejecuciones dan la misma salida) y no lleva rutas absolutas. Fixtures de ejemplo: `tests/fixtures/sim/recorrido/basico.json` y `con_error.json`.
+
+Códigos de salida: 0 todo bien; 2 si hubo errores del addon o algún paso con `resultado.error`; 1 archivo inexistente o inválido, argumento desconocido o escenario desconocido (sin traza, mensaje por `stderr`).
+
+Etiquetas de la traza: `resultado`, `formulario`, `desplazamientos`, `resumen` y `nuevos.log` son `medido`; `noSimulado` es `supuesto`. `objetivo_distinto` avisa de que un clic cayó en otro botón que al grabar. Es evidencia del simulador, no validación de Bedrock.
+
+Límites: último `tick` <= 72000, <= 5000 pasos, <= 1 MiB. Las animaciones de la página van por reloj real y headless no las muestrea (un clic sobre un botón animado puede dar `sin_boton`); las texturas vanilla tardías y la latencia real no se reproducen, solo los ticks; la grabación contiene solo acciones, escenario y pantalla.
+
+### Grabar en la página
+
+El botón **Grabar** (junto a Inspeccionar, habilitado cuando los recursos de JSON UI ya cargaron) reinicia el escenario y graba desde el tick 1: guarda `wl_grabar` (el nombre del escenario) en `sessionStorage` y recarga; la página consume la marca nada más arrancar y solo reanuda si el escenario cargado es ese y arrancó bien. Si el navegador bloquea `sessionStorage`, la página sigue funcionando pero avisa de que no se puede grabar tras recargar. Registra clic, rueda, arrastre, tecla, pulsar (modo texto) y cerrar (botón o Esc). Al pulsarlo de nuevo aparece el enlace **Descargar recorrido** (`recorrido-<escenario>.json`), validado con `validarRecorrido`. Un arrastre cancelado o sin soltar no se graba (se avisa).
+
+La grabación se detiene sola, con aviso, al: disparar un scriptevent, aplicar propiedades de jugador o mundo, salir de la vista Menús, cambiar el preset o la escala GUI, cambiar entre modo JSON y texto, pulsar Reiniciar o cambiar de escenario (no recarga: descarga y vuelve a pulsar), o alcanzar los límites (72000 ticks, 5000 pasos, 1 MiB). Grabar y el modo Inspeccionar son excluyentes: encender uno apaga o detiene el otro. Humo en navegador real: `tests/sim_recorrido_navegador.test.js`.
+
+## Regresiones
+
+Una regresión es un caso: una carpeta con un recorrido grabado (`recorrido.json`, ver Recorridos) y el resultado aprobado (`bueno/`). `npm run regresion -- <carpeta> [--aprobar] [--pantallas grabada,movil] [--caso nombre] [--escenarios dir]` reproduce cada caso de la carpeta en cada pantalla, compara la traza y la lista de dibujo con lo aprobado y dice qué cambió, sin navegador y de forma determinista.
+
+Estructura de un caso (`<carpeta>/<caso>/`): `recorrido.json`, `bueno/<pantalla>/traza.json` y `bueno/<pantalla>/<inicial|paso-NNNN>.lista.json` (una instrucción de dibujo por línea). Un caso es hermético si tiene `registro.json` (registro propio con sus resource packs `rp/`); entonces no entra nada del cliente, del registro real ni de `WARLAND_BEDROCK_VERSION_DIR`, `WARLAND_SIM_RP_OVERRIDES` y `WARLAND_EXTERNAL_ROOT`. Sin él usa el entorno real (`entorno.hermetico: false` en la traza). El escenario va en `escenarios/<caso>.mjs` del caso o en `--escenarios`.
+
+`--aprobar` es la única forma de escribir `bueno/` (solo bajo la carpeta del caso): imprime una línea por caso y pantalla (`aprobado (N cambios)` o `sin cambios`) y no informa de diferencias. Sin él nunca se escribe nada.
+
+Salidas: 0 todo igual; 2 hay diferencias o falta el resultado aprobado; 3 no comparable (entorno, pantalla o versión de traza distintos, o `bueno` incompleto o ilegible); 1 entrada inválida (sin informe, mensaje por `stderr`). Si hay 2 y 3 gana 2. El informe no nombra la carpeta recibida ni rutas.
+
+Pantallas: `grabada` (la del recorrido, se reproduce por coordenadas como en 5a) y `movil` (por objetivo: botón e id de scroll normalizado, que cambia entre `scroll_mouse` y `scroll_touch`).
+
+| Aspecto | Estado |
+|---|---|
+| Traza (resultados, formularios, desplazamientos, textos) y lista de dibujo del simulador | medido |
+| `movil-horizontal`: 2400x1080 px, escala GUI 3 (800x360), `$touch` y `$pocket_screen` true, `$desktop_screen` false | supuesto, entera |
+| `noSimulado` | supuesto |
+
+Casos incluidos (`tests/fixtures/sim/regresion/`, escritos desde cero y herméticos): `tienda` (7 pasos), `misiones` (scroll con rueda y teclas), `bestiario` (arrastre y textura ausente), `cosmeticos` (selección y botón fuera del scroll) y `sonidos` (cuatro botones con `sound_name`; solo se comprueba que la lista lo lleva, el sonido real es 5c). Cada caso pesa menos de 256 KiB.
+
+Límites: no compara píxeles; no recorre las ramas `$touch` de los packs vanilla; reproducir por objetivo no es fiel al gesto del humano (un paso `recortado`, `tapado` o no reproducible no consume ticks y los siguientes se adelantan: el informe muestra el paso no reproducible y el adelanto de los siguientes solo se ve por sus efectos, porque `tick` y `retraso` no se comparan); las animaciones siguen siendo el límite de 5a. A futuro: capturas PNG con un rasterizador propio de 600-900 líneas o captura CDP, que no es determinista.
+
+## Perfilado
+
+`npm run recorrido -- <archivo.json> --perfil <perfil.json> [--repeticiones N]` y `npm run regresion -- <carpeta> --perfil <dir> [--repeticiones N]` miden dónde se va el tiempo de un recorrido o de una regresión. `N` es un entero de 1 a 50 (por defecto 5); sin `--perfil`, `--repeticiones` es un error, y con `--aprobar` también. El JSON de perfil es siempre un archivo aparte de la traza, nunca dentro de `bueno/` (una ruta con un segmento `bueno`, o el propio recorrido de entrada, se rechaza con salida 1). En `regresion` escribe `<dir>/<caso>.<pantalla>.perfil.json`. Sin `--perfil` la salida es idéntica a la de siempre y el código de salida no cambia con él.
+
+Formato (versión 1): `{version, entorno {node, plataforma, hermetico, vanilla, pantalla {preset}}, repeticiones, avisos, ejecuciones [{total_ms, sin_atribuir_ms, tramos {id: {n, total_ms, max_ms}}, ticks {n, total_ms, max_ms}}], resumen {id: {min_ms, mediana_ms, max_ms}}}`. `resumen` es el mínimo, la mediana y el máximo, entre repeticiones, del `total_ms` de cada id (sin percentil 95).
+
+Qué mide cada tramo: `escenario` (carga del BP y del escenario, con los ticks de su `abrir`), `recursos` (con `recursos.vanilla`, `recursos.documentos`, `recursos.texturas` y `recursos.resto`), `ui.calculo`, `ui.lista` y `ui.dom` (solo en la página; mutación del DOM). `ticks` es `tick.script`: solo la parte síncrona del tick; las continuaciones de promesas no se atribuyen a él y quedan en `sin_atribuir`. `sin_atribuir_ms` es lo que no se midió, no una pausa de nada concreto, y `ui.dom` no incluye el layout ni el pintado del navegador.
+
+Los tiempos son evidencia local del simulador, no tiempos de Bedrock. El reloj del navegador puede tener resolución gruesa (y los tiempos incluyen pausas del GC). La repetición 1 se ejecuta en el propio proceso; las 2 a N relanzan un proceso (marca interna `--_repeticion`, no documentada para uso) y una traza distinta de la primera, o una repetición que falla, queda en `avisos` sin cambiar el código de salida. El coste de `regresion --perfil` es N × casos × pantallas ejecuciones.
+
+Panel «Perfil» del estudio: el botón «Perfil» enciende una tabla (filas `tr[data-id]`) con la última acción: un cambio de formulario, su `ui.calculo` más el primer cuadro tras él (`ui.lista` y `ui.dom`). Al encenderlo se fuerza un render para tener una acción; la tabla se refresca como mucho 4 veces por segundo y apagado no mide nada. Humo en navegador real: `tests/sim_perfil_navegador.test.js`.
+
+### Progreso y cancelación de la exportación de vídeo
+
+- **`GET /api/animacion/video/progreso`** → `{activo, fase: 'simulacion'|'audio'|'codificacion'|null, hechos, total, escenario, calidad, desde_ms}`. `activo` solo es cierto durante una exportación de vídeo (no durante un script). La fase `simulacion` es indeterminada (`hechos` y `total` nulos). La página lo sondea cada 500 ms sin solapar peticiones y deja de hacerlo al volver el POST de exportación, ante un error de red o si cambió el escenario.
+- **`POST /api/animacion/video/cancelar`** (cuerpo `{}`, `Origin` propio y JSON; otro método da 405) → `200 {cancelado: true}` si se pidió la cancelación; `404` si no hay una exportación de vídeo activa. La exportación cancelada responde `410 {error: 'exportación cancelada'}` en su propio POST; el `409` no cambia. En un servidor local de un solo usuario la cancelación es anónima: cualquiera con acceso al puerto puede pedirla.
+- La cancelación en `simulacion` espera al final de la simulación (la página lo avisa junto al botón «Cancelar»); en `audio` y `codificacion` se aplica en el siguiente sonido o fotograma. Cancelar durante el cierre del vídeo también vale, y la verdad es la respuesta del POST de exportación, no la de cancelar.
+- Con el lanzador, reiniciar el servidor (cambio de escenario o de servidor) corta la exportación en curso.
+
 ## Para agentes
 
 Cómo comprobar un menú sin abrir el juego, para cualquier addon que use la librería (Codex o Claude):

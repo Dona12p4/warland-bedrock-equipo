@@ -1,0 +1,254 @@
+{
+  "versionTraza": 1,
+  "aviso": "Evidencia del simulador, no validación de Bedrock",
+  "etiquetas": {
+    "resultado": "medido",
+    "formulario": "medido",
+    "desplazamientos": "medido",
+    "resumen": "medido",
+    "nuevos.log": "medido",
+    "noSimulado": "supuesto"
+  },
+  "recorrido": {
+    "version": 1,
+    "escenario": "sonidos",
+    "escenarioEjecutado": "sonidos",
+    "pantalla": {
+      "preset": "movil-horizontal",
+      "escalaGui": 3
+    }
+  },
+  "huella": "5f34d5a423fe3399fde8d4164a584443bec6017c4a9e5d2c94ad849f8eb1ce51",
+  "entorno": {
+    "hermetico": true,
+    "vanilla": false
+  },
+  "pasos": [
+    {
+      "i": 0,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 5,
+        "x": 365,
+        "y": 238,
+        "objetivo": {
+          "indice": 0
+        }
+      },
+      "tick": 5,
+      "resultado": {
+        "x": 445,
+        "y": 238,
+        "destino": 0,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|sonidos]Sonidos"
+      },
+      "desplazamientos": [],
+      "resumen": {
+        "textos": [
+          "ultimo: 0",
+          "Sonido 0",
+          "Sonido 1",
+          "Sonido 2",
+          "Sonido 3"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": [],
+        "sonidos": [
+          {
+            "id": "regr.pulsar",
+            "fuente": "boton",
+            "tick": 5,
+            "volumen": 0.8,
+            "tono": 1.25,
+            "resuelto": true,
+            "candidatos": [
+              {
+                "archivo": "sounds/regr/pulsar.ogg",
+                "peso": 1
+              }
+            ]
+          },
+          {
+            "id": "regr.variado",
+            "fuente": "script",
+            "tick": 6,
+            "volumen": 0.6,
+            "tono": 1,
+            "resuelto": true,
+            "candidatos": [
+              {
+                "archivo": "sounds/regr/pulsar.ogg",
+                "peso": 3
+              },
+              {
+                "archivo": "sounds/regr/variante.ogg",
+                "peso": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "i": 1,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 8,
+        "x": 365,
+        "y": 258,
+        "objetivo": {
+          "indice": 2
+        }
+      },
+      "tick": 8,
+      "resultado": {
+        "x": 445,
+        "y": 258,
+        "destino": 2,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_3",
+        "titulo": "[WLUI1|regr|sonidos]Sonidos"
+      },
+      "desplazamientos": [],
+      "resumen": {
+        "textos": [
+          "ultimo: 2",
+          "Sonido 0",
+          "Sonido 1",
+          "Sonido 2",
+          "Sonido 3"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": [],
+        "sonidos": [
+          {
+            "id": "regr.grave",
+            "fuente": "boton",
+            "tick": 8,
+            "volumen": 1,
+            "tono": 1,
+            "resuelto": false,
+            "motivo": "sonido 'regr.grave': sin definición en sound_definitions",
+            "candidatos": []
+          }
+        ]
+      }
+    },
+    {
+      "i": 2,
+      "tipo": "cerrar",
+      "entrada": {
+        "tipo": "cerrar",
+        "tick": 11
+      },
+      "tick": 11,
+      "resultado": {
+        "cerrado": true
+      },
+      "formulario": null,
+      "desplazamientos": null,
+      "resumen": null,
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    }
+  ],
+  "formularios": [
+    {
+      "id": "form_1",
+      "titulo": "[WLUI1|regr|sonidos]Sonidos",
+      "cuerpo": "ultimo: -",
+      "botones": [
+        {
+          "texto": "Sonido 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 3",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_2",
+      "titulo": "[WLUI1|regr|sonidos]Sonidos",
+      "cuerpo": "ultimo: 0",
+      "botones": [
+        {
+          "texto": "Sonido 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 3",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_3",
+      "titulo": "[WLUI1|regr|sonidos]Sonidos",
+      "cuerpo": "ultimo: 2",
+      "botones": [
+        {
+          "texto": "Sonido 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Sonido 3",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    }
+  ],
+  "errores": [],
+  "noSimulado": []
+}

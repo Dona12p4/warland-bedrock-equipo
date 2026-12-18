@@ -139,7 +139,7 @@ const TIPOS = {png: 'image/png', jpg: 'image/jpeg'};
 /** Normaliza una ruta relativa (barras, sin `/` inicial ni final); undefined si sale del pack (`..`) o queda vacía. */
 function normalizarRel(rel) {
   const limpia = String(rel).replace(/\\/g, '/').replace(/^\/+/, '').replace(/\/+$/, '');
-  if (!limpia || limpia.split('/').includes('..')) return undefined;
+  if (!limpia || limpia.includes('\0') || limpia.split('/').includes('..')) return undefined;
   return limpia;
 }
 
@@ -166,17 +166,22 @@ function leerEnRaiz(raiz, dir, base, soloExiste = false) {
     const bytes = nombre ? a.entradas.get(nombre) : undefined;
     if (nombre && bytes && bytes.length > 0) return {bytes: soloExiste ? undefined : bytes, origen: 'brarchive', archivo: a};
   }
-  const suelto = buscarSueltoBytes(path.join(raiz, dir), base, soloExiste);
+  const suelto = buscarSueltoBytes(raiz, dir, base, soloExiste);
   return suelto ? {bytes: suelto, origen: 'suelto'} : undefined;
 }
 
-function buscarSueltoBytes(dir, base, soloExiste = false) {
+/** Archivo suelto de `<raiz>/<dir>`; su ruta real debe quedar bajo la raíz (un enlace hacia fuera no se lee). */
+function buscarSueltoBytes(raiz, dir0, base, soloExiste = false) {
+  const dir = path.join(raiz, dir0);
   let nombres;
   try { nombres = fs.readdirSync(dir); } catch { return undefined; }
   const n = nombres.find((x) => x.toLowerCase() === base);
   if (!n) return undefined;
   const f = path.join(dir, n);
-  try { return fs.statSync(f).isFile() ? (soloExiste ? true : fs.readFileSync(f)) : undefined; } catch { return undefined; }
+  try {
+    if (!fs.realpathSync(f).startsWith(fs.realpathSync(raiz) + path.sep)) return undefined;
+    return fs.statSync(f).isFile() ? (soloExiste ? true : fs.readFileSync(f)) : undefined;
+  } catch { return undefined; }
 }
 
 function partirRel(rel) {

@@ -1,0 +1,269 @@
+{
+  "versionTraza": 1,
+  "aviso": "Evidencia del simulador, no validación de Bedrock",
+  "etiquetas": {
+    "resultado": "medido",
+    "formulario": "medido",
+    "desplazamientos": "medido",
+    "resumen": "medido",
+    "nuevos.log": "medido",
+    "noSimulado": "supuesto"
+  },
+  "recorrido": {
+    "version": 1,
+    "escenario": "bestiario",
+    "escenarioEjecutado": "bestiario",
+    "pantalla": {
+      "preset": "pc-1080p",
+      "escalaGui": 3
+    }
+  },
+  "huella": "46aff947dd55dcf889f2638193bd78a9a1468df87d28d3536559bfdda7890f1f",
+  "entorno": {
+    "hermetico": true,
+    "vanilla": false
+  },
+  "pasos": [
+    {
+      "i": 0,
+      "tipo": "arrastrar",
+      "entrada": {
+        "tipo": "arrastrar",
+        "tick": 5,
+        "desde": [
+          365,
+          258
+        ],
+        "hasta": [
+          365,
+          238
+        ],
+        "via": [
+          365,
+          251
+        ],
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_bestiario/0:regr_bestiario/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 5,
+      "resultado": {
+        "x": 365,
+        "y": 238,
+        "destino": null,
+        "causa": "arrastre"
+      },
+      "formulario": {
+        "id": "form_1",
+        "titulo": "[WLUI1|regr|bestiario]Bestiario"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_bestiario/0:regr_bestiario/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 20
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "vistas: 0",
+          "Criatura 0",
+          "Criatura 1",
+          "Criatura 2",
+          "Criatura 3",
+          "Criatura 4",
+          "Criatura 5",
+          "Criatura 6",
+          "Criatura 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 1,
+      "tipo": "clic",
+      "entrada": {
+        "tipo": "clic",
+        "tick": 9,
+        "x": 365,
+        "y": 258,
+        "objetivo": {
+          "indice": 4
+        }
+      },
+      "tick": 9,
+      "resultado": {
+        "x": 365,
+        "y": 258,
+        "destino": 4,
+        "causa": "ok"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|bestiario]Bestiario"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_bestiario/0:regr_bestiario/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 20
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "vistas: 1",
+          "Criatura 0",
+          "Criatura 1",
+          "Criatura 2",
+          "Criatura 3",
+          "Criatura 4",
+          "Criatura 5",
+          "Criatura 6",
+          "Criatura 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 2,
+      "tipo": "cerrar",
+      "entrada": {
+        "tipo": "cerrar",
+        "tick": 12
+      },
+      "tick": 12,
+      "resultado": {
+        "cerrado": true
+      },
+      "formulario": null,
+      "desplazamientos": null,
+      "resumen": null,
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    }
+  ],
+  "formularios": [
+    {
+      "id": "form_1",
+      "titulo": "[WLUI1|regr|bestiario]Bestiario",
+      "cuerpo": "vistas: 0",
+      "botones": [
+        {
+          "texto": "Criatura 0",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 1",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 2",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 3",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 4",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 5",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 6",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 7",
+          "icono": "textures/regr/no_existe"
+        }
+      ]
+    },
+    {
+      "id": "form_2",
+      "titulo": "[WLUI1|regr|bestiario]Bestiario",
+      "cuerpo": "vistas: 1",
+      "botones": [
+        {
+          "texto": "Criatura 0",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 1",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 2",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 3",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 4",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 5",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 6",
+          "icono": "textures/regr/no_existe"
+        },
+        {
+          "texto": "Criatura 7",
+          "icono": "textures/regr/no_existe"
+        }
+      ]
+    }
+  ],
+  "errores": [],
+  "noSimulado": []
+}

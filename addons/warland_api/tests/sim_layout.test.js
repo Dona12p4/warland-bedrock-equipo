@@ -23,6 +23,12 @@ test('pantalla: espacio de UI y escalas', () => {
   assert.throws(() => espacioUi('pc-1080p', 0));
   assert.throws(() => espacioUi('xx'), /pc-1080p.*pc-720p/);
   assert.equal(variablesPlataforma('pc-720p').$touch, false);
+  assert.equal(variablesPlataforma('pc-1080p').$desktop_screen, true);
+  assert.deepEqual(espacioUi('movil-horizontal'), {w: 800, h: 360, escalaGui: 3});
+  assert.deepEqual(PRESETS['movil-horizontal'], {ancho: 2400, alto: 1080, escalaGui: 3});
+  assert.deepEqual(PRESETS['pc-1080p'], {ancho: 1920, alto: 1080, escalaGui: 3});
+  assert.deepEqual(PRESETS['pc-720p'], {ancho: 1280, alto: 720, escalaGui: 2});
+  assert.deepEqual(variablesPlataforma('movil-horizontal'), {$touch: true, $pocket_screen: true, $desktop_screen: false, $is_ps4: false, $is_xbox: false, $is_switch: false, $is_console: false, $is_pregame: false, $is_holographic: false});
 });
 
 test('parsearDimension', () => {

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "escenario": "bestiario",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "arrastrar",
+      "tick": 5,
+      "desde": [
+        365,
+        258
+      ],
+      "hasta": [
+        365,
+        238
+      ],
+      "via": [
+        365,
+        251
+      ],
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_bestiario/0:regr_bestiario/1:lista/0:scroll_mouse/0:vista"
+    },
+    {
+      "tipo": "clic",
+      "tick": 9,
+      "x": 365,
+      "y": 258,
+      "objetivo": {
+        "indice": 4
+      }
+    },
+    {
+      "tipo": "cerrar",
+      "tick": 12
+    }
+  ]
+}

@@ -16,7 +16,7 @@ export const quitarMarca = (titulo) => String(titulo).replace(/^\[WLUI1\|[^\]]*\
 
 const dentro = (v, x, y) => x >= v.x && x < v.x + v.w && y >= v.y && y < v.y + v.h;
 // El orden de `scrolls` es el del árbol: el último que contiene el punto es el más interno.
-const bajoPunto = (scrolls, x, y) => scrolls.filter((s) => dentro(s.vista, x, y)).at(-1);
+export const bajoPunto = (scrolls, x, y) => scrolls.filter((s) => dentro(s.vista, x, y)).at(-1);
 /** Scroll al que van las teclas: el más interno bajo el puntero o, si no hay, el único con yMax > 0; si no, null. */
 export function scrollParaTecla(scrolls, puntero) {
   const bajo = puntero ? bajoPunto(scrolls, puntero.x, puntero.y) : undefined;

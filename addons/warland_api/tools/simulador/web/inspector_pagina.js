@@ -5,7 +5,7 @@ import {formatearInspeccion, CAUSAS} from '../render/inspeccion_texto.js';
 
 const FRENADOS = ['click', 'pointerover', 'pointerout'];
 
-export function enlazarInspector({lienzo, marco, ventana, boton, panel, anuncio, escena, escalaGui, factor, pantalla, activo}) {
+export function enlazarInspector({lienzo, marco, ventana, boton, panel, anuncio, escena, escalaGui, factor, pantalla, activo, alCambiar}) {
   const doc = lienzo.ownerDocument ?? globalThis.document;
   const crear = (clase) => {
     const d = doc.createElement('div');
@@ -64,6 +64,7 @@ export function enlazarInspector({lienzo, marco, ventana, boton, panel, anuncio,
   function encender() {
     if (encendido) return;
     encendido = true;
+    alCambiar?.(true);
     lienzo.addEventListener('click', alClic, true);
     lienzo.addEventListener('pointerover', frenar, true);
     lienzo.addEventListener('pointerout', frenar, true);
@@ -73,6 +74,7 @@ export function enlazarInspector({lienzo, marco, ventana, boton, panel, anuncio,
   function apagar() {
     if (!encendido) return;
     encendido = false;
+    alCambiar?.(false);
     for (const t of FRENADOS) lienzo.removeEventListener(t, t === 'click' ? alClic : frenar, true);
     ventana.removeEventListener('keydown', alEscape, true);
     boton.setAttribute('aria-pressed', 'false');

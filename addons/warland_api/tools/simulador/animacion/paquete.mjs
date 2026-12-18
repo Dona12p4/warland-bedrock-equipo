@@ -11,6 +11,7 @@ import path from 'node:path';
 import {parsearJsonBedrock} from '../packs/json_bedrock.js';
 import {bpDelPack} from '../packs/mundo.mjs';
 import {avisar, addonDe, asegurarCategoria, definicionDe} from './fuentes_criaturas.mjs';
+import {avisoSonido} from './aviso_sonido.js';
 
 export class ErrorCriatura extends Error {
   constructor(mensaje) {
@@ -36,12 +37,20 @@ function textosMolang(valor, salida, prof = 0) {
   }
 }
 
-/** Archivos de audio de una definición de sonido: nombres de `sounds` (cadena u objeto con `name`). */
-function archivosDeSonido(def) {
-  return lista(def && def.sounds)
-    .map((s) => (typeof s === 'string' ? s : esObjeto(s) && typeof s.name === 'string' ? s.name : undefined))
-    .filter(Boolean);
+/** Variantes de una definición de sonido, en orden: `{nombre, peso, crudo}` (`crudo` = la cadena u objeto original). */
+function variantesDeSonido(def) {
+  const salida = [];
+  for (const s of lista(def && def.sounds)) {
+    const nombre = typeof s === 'string' ? s : esObjeto(s) && typeof s.name === 'string' ? s.name : undefined;
+    if (!nombre) continue;
+    const w = esObjeto(s) ? s.weight : undefined;
+    salida.push({nombre, peso: typeof w === 'number' && Number.isFinite(w) && w > 0 ? w : 1, crudo: s});
+  }
+  return salida;
 }
+
+/** Archivos de audio de una definición de sonido: nombres de `sounds` (cadena u objeto con `name`). */
+const archivosDeSonido = (def) => variantesDeSonido(def).map((v) => v.nombre);
 
 function candidatosAudio(nombre) {
   const base = nombre.replace(/\\/g, '/');
@@ -161,30 +170,53 @@ function propiedadesDelBp(f, entrada) {
   return props === undefined ? {bp: true} : {bp: true, props};
 }
 
-/** Resuelve ids de sonido por `sound_definitions` con la duración real de cada .ogg. */
+/** Archivo hallado solo si está bajo `sounds/` (una definición hostil no puede apuntar a otras carpetas). */
+const dentroDeSounds = (h) => h && /^sounds\//i.test(h.nombre) ? h : undefined;
+
+/**
+ * Resuelve el sonido `id` de `sound_definitions` (único resolvedor del menú, la vista previa y la exportación). Sin
+ * `conDuracion` no se leen bytes de audio. Ver los contratos del plan de sonido (motivos, `existe`, `reproducible`).
+ */
+export function resolverSonidoUi(f, id, {conDuracion = false} = {}) {
+  asegurarCategoria(f, 'sonidos');
+  const r = typeof id === 'string' && id ? resolverSonido(f, id) : undefined;
+  if (!r || !r.def) return {id, ok: false, motivo: 'sin definición', archivos: [], volumen: 1, tono: 1};
+  const archivos = [];
+  const duraciones = [];
+  variantesDeSonido(r.def).forEach((v, i) => {
+    const hallado = dentroDeSounds(buscarAudio(f.conjunto, v.nombre));
+    const ajustes = ajustesSonido(f, id, () => {}, i);
+    archivos.push({
+      nombre: hallado ? hallado.nombre : candidatosAudio(v.nombre)[0],
+      existe: !!hallado,
+      reproducible: !!hallado && /\.(ogg|wav)$/i.test(hallado.nombre),
+      peso: v.peso, volumen: ajustes.volumen, tono: ajustes.tono,
+    });
+    if (!conDuracion) return;
+    let d = null;
+    if (hallado && /\.ogg$/i.test(hallado.nombre)) {
+      const bytes = hallado.fuente.leer(hallado.nombre);
+      try { if (bytes) d = duracionOgg(bytes).segundos; } catch (e) { if (!(e instanceof OggNoAnalizable)) throw e; }
+    }
+    duraciones.push(d);
+  });
+  const ok = archivos.some((a) => a.reproducible);
+  const motivo = !ok ? (archivos.some((a) => a.existe) ? 'formato no reproducible' : 'sin archivo') : archivos.some((a) => !a.reproducible) ? (archivos.some((a) => a.existe && !a.reproducible) ? 'formato no reproducible' : 'sin archivo') : undefined;
+  return {
+    id, ok, ...(motivo ? {motivo} : {}), archivos,
+    volumen: archivos[0]?.volumen ?? 1, tono: archivos[0]?.tono ?? 1,
+    ...(conDuracion ? {duraciones_s: duraciones} : {}),
+  };
+}
+
+/** Resuelve ids de sonido con la duración real de cada .ogg; los avisos van sin prefijo (texto único de `avisoSonido`). */
 function resolverSonidos(f, ids, aviso, sonidos = {}) {
   for (const id of ids) {
     if (Object.hasOwn(sonidos, id)) continue;
-    const r = resolverSonido(f, id);
-    if (!r || !r.def) { aviso(`el sonido ${id} no está en sound_definitions`); continue; }
-    const archivos = [];
-    const duraciones = [];
-    for (const nombre of archivosDeSonido(r.def)) {
-      const hallado = buscarAudio(f.conjunto, nombre);
-      archivos.push(hallado ? hallado.nombre : candidatosAudio(nombre)[0]);
-      if (!hallado) { aviso(`el audio ${nombre} (sonido ${id}) no existe`); duraciones.push(null); continue; }
-      if (!/\.ogg$/i.test(hallado.nombre)) { aviso(`el audio ${hallado.nombre} (sonido ${id}) no es .ogg: duración desconocida`); duraciones.push(null); continue; }
-      try {
-        const bytes = hallado.fuente.leer(hallado.nombre);
-        if (!bytes) throw new OggNoAnalizable('no se pudo leer');
-        duraciones.push(duracionOgg(bytes).segundos);
-      } catch (e) {
-        if (!(e instanceof OggNoAnalizable)) throw e;
-        aviso(`el audio ${hallado.nombre} (sonido ${id}) no es analizable (${e.message})`);
-        duraciones.push(null);
-      }
-    }
-    sonidos[id] = {archivos, duraciones_s: duraciones};
+    const r = resolverSonidoUi(f, id, {conDuracion: true});
+    if (r.motivo === 'sin definición') { aviso(avisoSonido(id, r.motivo)); continue; }
+    sonidos[id] = {archivos: r.archivos.map((a) => a.nombre), duraciones_s: r.duraciones_s, ...(r.ok ? {} : {motivo: r.motivo})};
+    if (r.motivo) aviso(avisoSonido(id, r.motivo));
   }
   return sonidos;
 }
@@ -279,7 +311,7 @@ function construir(f, entrada, {conRig, particulas: conPart = false}) {
   // Sonidos: los de la criatura y los `effect` de sus animaciones (clave corta de `sound_effects` o id directo).
   const ids = new Set(Object.values(efectosSonido));
   for (const a of Object.values(animaciones)) for (const e of efectosDe(a)) ids.add(efectosSonido[e] ?? e);
-  const sonidos = resolverSonidos(f, ids, aviso);
+  const sonidos = resolverSonidos(f, ids, (t) => avisos.push(t));
 
   // Partículas (solo con la bandera): el nombre corto se resuelve con `description.particle_effects`; un id con `:` va tal cual.
   let extraParticulas = {};
@@ -336,7 +368,7 @@ export function conSonidos(f, paquete, ids) {
   if (!nuevos.length) return paquete;
   asegurarCategoria(f, 'sonidos');
   const avisos = [...paquete.avisos];
-  const sonidos = resolverSonidos(f, nuevos, (t) => avisos.push(`${paquete.pack}: ${paquete.id}: ${t}`), {...paquete.sonidos});
+  const sonidos = resolverSonidos(f, nuevos, (t) => avisos.push(t), {...paquete.sonidos});
   return {...paquete, sonidos, avisos};
 }
 
@@ -405,7 +437,7 @@ export function bytesSonido(f, id, indice) {
  * `.aviso(texto)`; sin él, el aviso va a `f.avisos`.
  * @returns {{volumen: number, tono: number}}
  */
-export function ajustesSonido(f, id, avisos) {
+export function ajustesSonido(f, id, avisos, indice = 0) {
   asegurarCategoria(f, 'sonidos');
   const emitir = (t) => {
     if (typeof avisos === 'function') avisos(t);
@@ -415,7 +447,7 @@ export function ajustesSonido(f, id, avisos) {
   };
   const r = resolverSonido(f, id);
   const def = r && r.def;
-  const primera = def ? lista(def.sounds)[0] : undefined;
+  const primera = def ? variantesDeSonido(def)[indice]?.crudo : undefined;
   const valor = (clave) => {
     const v = esObjeto(primera) && primera[clave] !== undefined ? primera[clave] : def?.[clave];
     if (v === undefined) return 1;

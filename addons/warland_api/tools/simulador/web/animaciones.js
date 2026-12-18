@@ -1,6 +1,6 @@
 // Pestaña "Animaciones" (DOM). La lógica vive en `animaciones_modelo.js`; aquí solo se monta la página, se vuelca el RGBA de
 // `dibujarFotograma` en un <canvas> y se reproducen los .ogg reales en los instantes de la traza.
-import {crearControlAnimaciones, opcionesCriaturas, golpeDelAddon} from './animaciones_modelo.js';
+import {crearControlAnimaciones, opcionesCriaturas, golpeDelAddon, textoProgresoVideo} from './animaciones_modelo.js';
 
 const $ = (id) => document.getElementById(id);
 const TAM = 256;
@@ -108,6 +108,7 @@ function montar() {
   ui.golpe = el('button', {id: 'anim_golpe', texto: 'Disparar golpe ahora'});
   ui.limpiar = el('button', {id: 'anim_limpiar', texto: 'Quitar eventos añadidos'});
   ui.exportar = el('button', {id: 'anim_exportar', texto: 'Exportar vídeo', disabled: true});
+  ui.cancelar = el('button', {id: 'anim_exportar_cancelar', texto: 'Cancelar', hidden: true, onclick: async () => { cancelando = true; ui.cancelar.disabled = true; await control.cancelarExportacion(); }});
   ui.exportarNota = el('p', {id: 'anim_exportar_nota', class: 'nota', texto: 'Exporta el escenario guardado con la calidad elegida (y la luz, en calidad juego); no incluye los cambios hechos en la pestaña (eventos, vista, duración, propiedades, supuestos, animación o controlador extra).'});
   ui.exportarSin = el('p', {id: 'anim_exportar_sin', class: 'nota', texto: 'Elige un escenario para poder exportar vídeo.'});
   ui.exportado = el('div', {id: 'anim_exportado'});
@@ -134,7 +135,7 @@ function montar() {
       el('h3', {texto: 'Propiedades iniciales'}), ui.propiedades,
     ),
     el('div', {id: 'anim_centro', class: 'anim_col'},
-      el('div', {class: 'fila'}, ui.jugar, ui.tiempo, ui.golpe, ui.limpiar, ui.exportar),
+      el('div', {class: 'fila'}, ui.jugar, ui.tiempo, ui.golpe, ui.limpiar, ui.exportar, ui.cancelar),
       ui.exportarNota, ui.exportarSin,
       ui.lienzo, ui.barra, ui.lineas, ui.exportado, ui.msg, ui.audioMsg,
       el('h3', {texto: 'Desfases sonido-animación'}), ui.desfases,
@@ -347,13 +348,19 @@ function montar() {
     if (activa && cuadro === undefined) cuadro = requestAnimationFrame(bucle);
   }
   let exportando = false;
+  let cancelando = false;
   let exportandoNombre = '';
   const botonCerrar = () => el('button', {id: 'anim_exportado_cerrar', texto: 'Cerrar', onclick: () => vaciar(ui.exportado)});
   const verExportado = () => ui.exportado.scrollIntoView?.({block: 'nearest'});
+  let progresoExport = null;
   function pintarExportando() {
     vaciar(ui.exportado);
+    ui.cancelar.hidden = !exportando;
+    ui.cancelar.disabled = cancelando;
     if (!exportando) return;
-    ui.exportado.append(el('p', {class: 'nota', texto: `Generando vídeo de ${exportandoNombre}… con calidad juego puede tardar un par de minutos`}));
+    const {texto, aviso} = textoProgresoVideo(progresoExport, exportandoNombre);
+    // Un solo <p> (el botón «Cancelar» vive junto a «Exportar vídeo») para que el contenedor siga con un único hijo.
+    ui.exportado.append(el('p', {class: 'nota', texto: aviso ? `${texto} ${aviso}` : texto}));
   }
   function actualizarSinCriatura() {
     const sin = control.criatura() === undefined || seleccionPendiente;
@@ -548,16 +555,19 @@ function montar() {
     exportando = true;
     ui.exportar.textContent = 'Exportando…';
     exportandoNombre = control.escenario();
+    progresoExport = null;
+    cancelando = false;
     actualizarExportar();
     pintarExportando();
     verExportado();
     let r;
     try {
-      r = await control.exportarVideo({calidad: ui.calidad.value, luz: ui.luz.value});
+      r = await control.exportarVideo({calidad: ui.calidad.value, luz: ui.luz.value, alProgreso: (p) => { progresoExport = p; pintarExportando(); }});
     } catch (e) {
       r = {error: e?.message ?? String(e)};
     }
     exportando = false;
+    ui.cancelar.hidden = true;
     ui.exportar.textContent = 'Exportar vídeo';
     actualizarExportar();
     vaciar(ui.exportado);

@@ -1,0 +1,118 @@
+{
+  "vanilla": true,
+  "version": "1.26.70.3",
+  "salida": {
+    "versionTraza": 1,
+    "aviso": "Evidencia del simulador, no validación de Bedrock",
+    "etiquetas": {
+      "resultado": "medido",
+      "formulario": "medido",
+      "desplazamientos": "medido",
+      "resumen": "medido",
+      "nuevos.log": "medido",
+      "noSimulado": "supuesto"
+    },
+    "recorrido": {
+      "version": 1,
+      "escenario": "lista_larga",
+      "escenarioEjecutado": "lista_larga",
+      "pantalla": {
+        "preset": "pc-1080p",
+        "escalaGui": 3
+      }
+    },
+    "huella": "11dc094966815b8c1b4ac115ef7c5ce09bb84d30758372ec2e17300cc5119a4a",
+    "pasos": [
+      {
+        "i": 0,
+        "tipo": "cerrar",
+        "entrada": {
+          "tipo": "cerrar",
+          "tick": 3
+        },
+        "tick": 3,
+        "resultado": {
+          "cerrado": true
+        },
+        "formulario": null,
+        "desplazamientos": null,
+        "resumen": null,
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 1,
+        "tipo": "pulsar",
+        "entrada": {
+          "tipo": "pulsar",
+          "tick": 4,
+          "indice": 0
+        },
+        "tick": 5,
+        "retraso": 1,
+        "resultado": {
+          "error": "pulsar(0): no hay formulario abierto para sim-1"
+        },
+        "formulario": null,
+        "desplazamientos": null,
+        "resumen": null,
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      }
+    ],
+    "formularios": [
+      {
+        "id": "form_1",
+        "titulo": "[WLUI1|scrollfix|lista]Lista larga",
+        "cuerpo": "pulsado: -",
+        "botones": [
+          {
+            "texto": "Fila 0"
+          },
+          {
+            "texto": "Fila 1"
+          },
+          {
+            "texto": "Fila 2"
+          },
+          {
+            "texto": "Fila 3"
+          },
+          {
+            "texto": "Fila 4"
+          },
+          {
+            "texto": "Fila 5"
+          },
+          {
+            "texto": "Fila 6"
+          },
+          {
+            "texto": "Fila 7"
+          },
+          {
+            "texto": "Fila 8"
+          },
+          {
+            "texto": "Fila 9"
+          },
+          {
+            "texto": "Fila 10"
+          },
+          {
+            "texto": "Fila 11"
+          },
+          {
+            "texto": "Cerrar"
+          }
+        ]
+      }
+    ],
+    "errores": [],
+    "noSimulado": []
+  }
+}

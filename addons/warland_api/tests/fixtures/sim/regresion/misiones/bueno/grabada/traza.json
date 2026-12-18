@@ -1,0 +1,360 @@
+{
+  "versionTraza": 1,
+  "aviso": "Evidencia del simulador, no validación de Bedrock",
+  "etiquetas": {
+    "resultado": "medido",
+    "formulario": "medido",
+    "desplazamientos": "medido",
+    "resumen": "medido",
+    "nuevos.log": "medido",
+    "noSimulado": "supuesto"
+  },
+  "recorrido": {
+    "version": 1,
+    "escenario": "misiones",
+    "escenarioEjecutado": "misiones",
+    "pantalla": {
+      "preset": "pc-1080p",
+      "escalaGui": 3
+    }
+  },
+  "huella": "d0d6396c80b2734c7758b124f9f473461c03cedc606ad0601a46113f27e2ff61",
+  "entorno": {
+    "hermetico": true,
+    "vanilla": false
+  },
+  "pasos": [
+    {
+      "i": 0,
+      "tipo": "pulsar",
+      "entrada": {
+        "tipo": "pulsar",
+        "tick": 5,
+        "indice": 2
+      },
+      "tick": 5,
+      "resultado": {
+        "indice": 2
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|misiones]Misiones"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 0
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 2",
+          "Misión 0",
+          "Misión 1",
+          "Misión 2",
+          "Misión 3",
+          "Misión 4",
+          "Misión 5",
+          "Misión 6",
+          "Misión 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 1,
+      "tipo": "rueda",
+      "entrada": {
+        "tipo": "rueda",
+        "tick": 8,
+        "x": 365,
+        "y": 253,
+        "muescas": 1,
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 8,
+      "resultado": {
+        "x": 365,
+        "y": 253,
+        "destino": null,
+        "causa": "desplazado"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|misiones]Misiones"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 16
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 2",
+          "Misión 0",
+          "Misión 1",
+          "Misión 2",
+          "Misión 3",
+          "Misión 4",
+          "Misión 5",
+          "Misión 6",
+          "Misión 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 2,
+      "tipo": "tecla",
+      "entrada": {
+        "tipo": "tecla",
+        "tick": 9,
+        "nombre": "End",
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 9,
+      "resultado": {
+        "x": 365,
+        "y": 253,
+        "destino": null,
+        "causa": "desplazado"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|misiones]Misiones"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 40
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 2",
+          "Misión 0",
+          "Misión 1",
+          "Misión 2",
+          "Misión 3",
+          "Misión 4",
+          "Misión 5",
+          "Misión 6",
+          "Misión 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    },
+    {
+      "i": 3,
+      "tipo": "tecla",
+      "entrada": {
+        "tipo": "tecla",
+        "tick": 10,
+        "nombre": "Home",
+        "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista"
+      },
+      "tick": 10,
+      "resultado": {
+        "x": 365,
+        "y": 253,
+        "destino": null,
+        "causa": "desplazado"
+      },
+      "formulario": {
+        "id": "form_2",
+        "titulo": "[WLUI1|regr|misiones]Misiones"
+      },
+      "desplazamientos": [
+        {
+          "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_misiones/0:regr_misiones/1:lista/0:scroll_mouse/0:vista",
+          "nombre": "vista",
+          "vista": {
+            "x": 335,
+            "y": 233,
+            "w": 60,
+            "h": 40
+          },
+          "contenido": 80,
+          "yMax": 40,
+          "y": 0
+        }
+      ],
+      "resumen": {
+        "textos": [
+          "pulsado: 2",
+          "Misión 0",
+          "Misión 1",
+          "Misión 2",
+          "Misión 3",
+          "Misión 4",
+          "Misión 5",
+          "Misión 6",
+          "Misión 7"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "nuevos": {
+        "log": [],
+        "noSimulado": []
+      }
+    }
+  ],
+  "formularios": [
+    {
+      "id": "form_1",
+      "titulo": "[WLUI1|regr|misiones]Misiones",
+      "cuerpo": "pulsado: -",
+      "botones": [
+        {
+          "texto": "Misión 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 3",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 4",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 5",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 6",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 7",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    },
+    {
+      "id": "form_2",
+      "titulo": "[WLUI1|regr|misiones]Misiones",
+      "cuerpo": "pulsado: 2",
+      "botones": [
+        {
+          "texto": "Misión 0",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 1",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 2",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 3",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 4",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 5",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 6",
+          "icono": "textures/regr/boton"
+        },
+        {
+          "texto": "Misión 7",
+          "icono": "textures/regr/boton"
+        }
+      ]
+    }
+  ],
+  "errores": [],
+  "noSimulado": []
+}

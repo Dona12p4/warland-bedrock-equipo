@@ -412,7 +412,11 @@ body[data-vista="presentacion"] .studio_escena { border-radius: 12px; }
 }
 
 /* Modo inspector */
-#inspeccionar[aria-pressed="true"] { color: var(--acento); border-color: var(--acento); }
+#inspeccionar[aria-pressed="true"], #grabar[aria-pressed="true"] { color: var(--acento); border-color: var(--acento); }
+#anuncio_recorrido { color: var(--atenuado); font-size: 12px; }
+#descarga_recorrido a { color: var(--acento); font-size: 12px; }
 .wl-inspector-caja { z-index: 50; box-sizing: border-box; border: 2px solid var(--acento); background: rgba(132, 229, 209, .18); }
 .wl-inspector-recorte { z-index: 49; box-sizing: border-box; border: 2px dashed var(--aviso); }
 #panel_inspector { width: min(100%, 760px); margin-top: 10px; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 8px; background: var(--panel); color: var(--texto); font: 12px/1.5 var(--mono); white-space: pre; overflow-x: auto; }
+#panel_perfil { width: min(100%, 760px); margin-top: 10px; padding: 10px 14px; border: 1px solid var(--borde); border-radius: 8px; background: var(--panel); color: var(--texto); font: 12px/1.5 var(--mono); }
+#panel_perfil td { padding: 0 10px 0 0; }

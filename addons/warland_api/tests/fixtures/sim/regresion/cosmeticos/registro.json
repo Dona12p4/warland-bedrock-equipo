@@ -1,0 +1,1 @@
+{"schemaVersion":1,"consumers":[{"addonId":"regr","contractVersion":1,"rpPath":"rp","interfaces":[{"interfaceId":"cosmeticos","design":{"kind":"namespace","control":"regr_cosmeticos.principal"}}]},{"addonId":"fabrica","contractVersion":1,"rpPath":"rp_fabrica","interfaces":[],"legacyFactory":{"routes":{"long_form":"@regr_fabrica.ruta","custom_form":"@regr_fabrica.despacho"}}}]}

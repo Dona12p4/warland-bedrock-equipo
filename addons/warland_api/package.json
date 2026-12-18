@@ -20,6 +20,8 @@
     "simular:rapido": "node tools/simulador/cli.mjs",
     "revisar": "node tools/simulador/revisor/cli.mjs",
     "animar": "node tools/simulador/animacion/cli.mjs",
+    "recorrido": "node --import ./tools/simulador/node_registro.mjs tools/simulador/recorrido/cli.mjs",
+    "regresion": "node --import ./tools/simulador/node_registro.mjs tools/simulador/regresion/cli.mjs",
     "giro": "node tools/giro/cli.mjs"
   },
   "devDependencies": {

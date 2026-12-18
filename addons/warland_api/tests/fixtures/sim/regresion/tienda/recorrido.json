@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "escenario": "tienda",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "clic",
+      "tick": 5,
+      "x": 365,
+      "y": 238,
+      "objetivo": {
+        "indice": 0
+      }
+    },
+    {
+      "tipo": "clic",
+      "tick": 8,
+      "x": 365,
+      "y": 268,
+      "objetivo": {
+        "indice": 3
+      }
+    },
+    {
+      "tipo": "rueda",
+      "tick": 9,
+      "x": 365,
+      "y": 253,
+      "muescas": 2.5,
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista"
+    },
+    {
+      "tipo": "clic",
+      "tick": 10,
+      "x": 365,
+      "y": 248,
+      "objetivo": {
+        "indice": 5
+      }
+    },
+    {
+      "tipo": "arrastrar",
+      "tick": 14,
+      "desde": [
+        365,
+        258
+      ],
+      "hasta": [
+        365,
+        278
+      ],
+      "via": [
+        365,
+        265
+      ],
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista"
+    },
+    {
+      "tipo": "tecla",
+      "tick": 15,
+      "nombre": "Home",
+      "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/0:regr_tienda/0:regr_tienda/1:lista/0:scroll_mouse/0:vista"
+    },
+    {
+      "tipo": "cerrar",
+      "tick": 17
+    }
+  ]
+}

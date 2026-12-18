@@ -178,7 +178,7 @@ export class Player extends Entity {
   }
   playSound(sonido, opciones) { this._reproducirSonido(sonido, opciones); }
   _reproducirSonido(sonido, opciones, extra = {}) {
-    sim.registrar('sonido', {jugador: this.name, sonido: String(sonido), opciones});
+    sim.registrar('sonido', {jugador: this.name, sonido: String(sonido), opciones, fuente: extra.via === 'comando' ? 'comando' : 'script'});
     const o = opciones || {};
     const marca = {jugador: this.id, id: String(sonido), volumen: o.volume ?? 1, tono: o.pitch ?? 1, ...extra};
     if (o.repetitions !== undefined) marca.repeticiones = o.repetitions;

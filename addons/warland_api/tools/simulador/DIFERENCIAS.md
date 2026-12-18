@@ -259,7 +259,7 @@ Cada evento `animacion` de la línea de tiempo se reproduce con las reglas de `p
 - **Fotogramas**: la entidad ve un evento en el primer fotograma con `t ≥ llegada`; a 30 fps una latencia de 100 ms cae exacta (33 fotogramas) y una de 120 ms en el siguiente. El primer fotograma de un cliente tiene `dt = 0`.
 - **Cliente tardío**: recibe como estado vigente las propiedades, el objeto equipado y las variables anteriores a su entrada; los sonidos, golpes y planos anteriores se pierden. Su `q.life_time` parte de 0.
 - **Límite de fotogramas**: `fps × hastaTick / 20 × nº de clientes ≤ 150 000` (con un cliente a 240 fps el máximo de 12 000 ticks, 144 000 fotogramas, entra).
-- **Sonidos**: la duración sale del paquete (`duraciones_s`, leída del `.ogg`); con varios archivos por sonido se usa siempre el primero (el juego elige uno al azar). Un sonido sin definición (`sonido '<id>': sin archivo en el paquete, se omite del audio`) o sin duración avisa.
+- **Sonidos**: la duración sale del paquete (`duraciones_s`, leída del `.ogg`); con varios archivos por sonido se usa siempre el primero (el juego elige uno al azar). El aviso es el mismo en el menú, la vista previa y la exportación: `sonido '<id>': sin definición en sound_definitions`, `sonido '<id>': sin archivo` o `sonido '<id>': formato no reproducible` (una vez por id). Una duración desconocida ya no es aviso: queda como supuesto (`sonido '<id>': duración desconocida`).
 - **Desfases**: cada `sonido` del servidor se empareja con la pista de animación de nombre afín (el último segmento del id tras el punto coincide, sin distinguir mayúsculas) más cercana en el tiempo y, si no hay ninguna afín, con el inicio de pista más cercano (hasta 5 s); es una heurística de lectura, no un modelo del juego.
 - **Márgenes de corte** (`resumen.margenes_corte`): compara las duraciones fijas halladas en el Molang del paquete (`duracionesFijas`, mismo léxico que el revisor) con el final real de cada clip sin bucle (inicio de su pista + `animation_length`), de cada sonido (duración del `.ogg`) y de cada golpe (`golpe_ticks`). Se informa si el corte difiere en más de 0,001 s y como mucho en max(0,1 s; 10 % de la duración) (mismos umbrales que `duracion_cercana`; duraciones menores de 0,2 s no se comparan); `margen_s = corte − duración` (positivo: el corte llega después del final). Es una sospecha por cercanía, sin nombres de addon en el código, deduplicada por (cliente, clip/sonido/golpe, corte) y limitada a 200 entradas. Un clip con `hold_on_last_frame` mantiene su pista hasta que el estado sale, así que su `hasta_s` coincide con el corte y no con el fin del clip: el fin está en `fin_s`.
 
@@ -486,7 +486,7 @@ La luz del perfil `juego` sube la luz oscura como el juego clásico: mínimo de 
 - **Archivo elegido (supuesto)**: siempre la variante 0 de la definición, la misma que usa la traza; el juego elige entre las variantes.
 - **Volumen y tono**: se aplican los `volume` y `pitch` de la definición de sonido (de la variante 0, o de la definición si la variante no los trae); 1 si no hay. Un rango `[a, b]` usa el punto medio y avisa. El tono se aplica con `asetrate` + `aresample`, de modo que cambia también la duración, como en el juego; se limita a 0,25..4.
 - **Silencio propio del `.ogg`**: se mide (primera muestra con amplitud > 1e-3) y se anota en el JSON del vídeo como `silencio_inicial_ms`; no se recorta el audio, y se descuenta al verificar el arranque.
-- **Sonido sin archivo**: un evento sin archivo, con archivo ilegible o con `t_s` negativo se omite con el aviso `sonido '<id>': sin archivo en el paquete, se omite del audio` (igual que en la vista previa; el motivo `archivo ilegible` conserva su texto) y queda en el JSON como `omitido`.
+- **Sonido sin archivo**: un evento sin archivo, con archivo ilegible o con `t_s` negativo se omite con el aviso `sonido '<id>': sin definición en sound_definitions`, `sin archivo` o `formato no reproducible` según el caso (el mismo texto que en el menú y la vista previa, una vez por id; un id que sí se resuelve y llega sin archivo se omite sin aviso; el motivo `archivo ilegible` del JSON se conserva) y queda en el JSON como `omitido`.
 - **ffmpeg**: se usa el del sistema (o el de `WARLAND_FFMPEG`) sin shell; los datos del pack nunca entran en el grafo de filtros, solo números calculados.
 
 ### Generación del vídeo
@@ -575,3 +575,25 @@ Lo que `--calidad juego` aproxima, con la luz **sin calibrar** en primer lugar. 
 - **Vídeo**: sonido mezclado desde los eventos del cliente observado (archivo de índice 0 de cada definición, con la latencia de la traza); MP4 sin alfa (el fondo transparente se aplana sobre negro); presupuesto de 60 s y 1080 px con recorte avisado.
 - **Comparación**: visual, con desfase automático por energía del audio o manual; ver «Comparación con una grabación: resumen de aproximaciones».
 - **Aceptación con el mundo de pruebas** (`tests/sim_calidad_juego_real.test.js`, condicionada a `WARLAND_EXTERNAL_ROOT`, cliente vanilla y `ffmpeg`): vídeo del coloso con su sonido (arranque de la pista decodificada a ±1 fotograma del instante con latencia más el silencio inicial del `.ogg`) y JSON con `sin calibrar` y `calibrado con capturas`. La comparación con una grabación real busca `WARLAND_GRABACION`, luego `evidencias/coloso.mp4` de esta carpeta y luego el de `$WARLAND_EXTERNAL_ROOT/warland_api/evidencias/` (con un `AVISO` que dice cuál usó) y se omite con `AVISO` si no hay ninguno; aún no hay una grabación del usuario, así que el desfase automático solo se ha probado con vídeos sintéticos.
+
+## Recorridos: qué es y qué no es
+
+Un recorrido grabado y su traza son evidencia del simulador, no validación de Bedrock. La reproducción headless usa las coordenadas grabadas (con la pantalla del recorrido forzada) y los `tick` absolutos; `objetivo_distinto` en un paso `clic` delata que cayó en un botón distinto al grabado. No se reproducen: las animaciones de la página (van por reloj real; un clic sobre un botón animado puede dar `sin_boton`), las texturas vanilla tardías, la latencia real ni los `scriptevent`, propiedades de jugador o mundo ni cambios de vista (detienen la grabación). Los `ms` del archivo son informativos y nunca entran en la traza.
+
+## Regresiones: qué es y qué no es
+
+Las regresiones de menús comparan la traza y la lista de dibujo del simulador con un resultado aprobado. Son evidencia del simulador, no validación de Bedrock. La pantalla `movil-horizontal` (2400x1080, escala GUI 3, variables táctiles) es enteramente supuesta, igual que `noSimulado`; no se comparan píxeles ni se recorren las ramas `$touch` de los packs vanilla. Reproducir por objetivo no es fiel al gesto original, y los sonidos solo se comprueban como dato de la lista de dibujo.
+
+## Sonido en los menús (5c)
+
+- **Vanilla `.fsb`**: los sonidos de botón del cliente vanilla (`random.click` = `sounds/random/click.fsb`) no suenan en v1: salen como `formato no reproducible`, avisado una vez por id y sesión en la página y registrado en cada clic de la traza (`resuelto: false`). Reproducirlos exigiría un decodificador FSB5. Un RP del addon con `.ogg` propio gana sobre el vanilla.
+- **Variante**: la traza lleva la variante 0 (volumen y tono de la definición); la página sortea con `weight` y usa los de la variante sorteada. La vista previa de animación sigue con la variante 0.
+- **Sin simular**: `location`, `volumenMin`, categorías, distancia y `repetitions`; `pulsar(indice)` de headless no suena (sin geometría).
+- **Autoplay**: el navegador bloquea el audio hasta un gesto; un script que suena antes del primer clic queda mudo con aviso de bloqueo.
+- **Fuentes**: las `Fuentes` del menú viven lo que el servidor; cambiar un RP exige reiniciarlo.
+- **Fuera de 5c**: `Dimension.playSound` y `revisor/tiempos.mjs` (una revisión futura debe usar `resolverSonidoUi`). No es validación de Bedrock. Cierra SIMC-N6 y la parte «sonido» de SIMC-14.
+
+## Perfilado (5d)
+
+- **Tiempos locales**: los tiempos de `--perfil` y del panel «Perfil» son evidencia del simulador en este equipo, no tiempos de Bedrock, y el reloj del navegador es grueso. `tick.script` mide solo la parte síncrona del tick; `sin_atribuir` significa «no medido», no una pausa de algo concreto. `ui.dom` no incluye layout ni pintado.
+- **Exportación de vídeo**: la cancelación espera al final de la fase solo en `simulacion` (al terminar la simulación); en `audio` y `codificacion` se aplica en el siguiente sonido o fotograma; es anónima en un servidor local de un solo usuario; reiniciar el servidor del lanzador corta la exportación.

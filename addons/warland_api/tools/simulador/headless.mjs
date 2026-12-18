@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL, fileURLToPath} from 'node:url';
 
+import {SIN_PERFIL} from './perfil/perfilador.js';
+
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 
 const MAX_TICKS_FORMULARIO = 60;
@@ -11,7 +13,7 @@ const MAX_TICKS_FORMULARIO = 60;
 
 const resumen = (e) => ({id: e.id, titulo: e.titulo, cuerpo: e.cuerpo, botones: e.botones.map((b) => ({...b}))});
 
-export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
+export async function ejecutarHeadless(nombre, {pasos, dir, router = {}, pantalla, hermetico = false, perfilador = SIN_PERFIL} = {}) {
   await import('./node_registro.mjs'); // antes de cualquier otro import: instala el hook de @minecraft/*
   const {cargarEscenario, crearEntornoNode} = await import('./escenario.mjs');
   const {ejecutarEscenario} = await import('./arranque.js');
@@ -23,8 +25,13 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
   const {buscarBoton, fueraDeVista, inspeccionar} = await import('./render/inspector.js');
   const {formatearInspeccion} = await import('./render/inspeccion_texto.js');
   const entrada = await import('./render/entrada.js');
+  const {instruccionesDibujo} = await import('./web/dibujo_modelo.js');
+  const {puntoDeBoton} = await import('./recorrido/objetivo.js');
   const {sim} = await import('./mc/nucleo.js');
   const ui = await import('./mc/server-ui.js');
+  const {abrirFuentesDeEscenario} = await import('./animacion/fuentes_criaturas.mjs');
+  const {resolverSonidoUi} = await import('./animacion/paquete.mjs');
+  const {localizarCliente} = await import('./render/cliente_vanilla.mjs');
 
   // Errores que escapan del addon: quedan en la traza (no matan el proceso con su traza propia).
   const alRechazo = (e) => sim.registrar('error', {mensaje: `promesa rechazada sin capturar: ${e && e.message ? e.message : String(e)}`, pila: e && e.stack});
@@ -32,6 +39,8 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
   process.on('unhandledRejection', alRechazo);
   process.on('uncaughtException', alExcepcion);
 
+  perfilador.iniciar();
+  let restaurarTicks = () => {};
   const formularios = [];
   const dibujos = [];
   try {
@@ -45,7 +54,8 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
       if (tituloPrevio !== undefined && t !== tituloPrevio) tabla.limpiar();
       tituloPrevio = t;
     };
-    const {jugador} = await ejecutarEscenario(escenario, crearEntornoNode(escenario));
+    const {jugador} = await perfilador.medirAsync('escenario', () => ejecutarEscenario(escenario, crearEntornoNode(escenario)));
+    restaurarTicks = perfilador.medirTicks(sim); // después: ejecutarEscenario llama a sim.reiniciar()
 
     // Mismas métricas que la página: metricas.json y, si hay cliente, los anchos de letra del juego.
     const metricasBase = cargarMetricas(JSON.parse(fs.readFileSync(path.join(AQUI, 'web/fuente/metricas.json'), 'utf8')));
@@ -57,15 +67,19 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
       const form = resumen(abierto);
       if (recursos?.abierto !== abierto) {
         const rutasExtra = form.botones.map((b) => b.icono).filter((i) => typeof i === 'string' && i.startsWith('textures/'));
-        const r = cargarRecursosUi({escenario, router, rutasExtra});
-        const entorno = crearEntornoRender({documentos: r.documentos, origenes: r.origenes, variablesGlobales: r.variablesGlobales, texturas: r.texturas}, metricasConAnchos(metricasBase, r.anchosFuente));
-        recursos = {abierto, r, entorno, p: espacioUi(r.pantalla.preset, r.pantalla.escalaGui)};
+        const r = perfilador.medir('recursos', () => cargarRecursosUi({
+          escenario, rutasExtra, pantalla, perfilador,
+          router: hermetico ? {...router, hermetico: true} : router,
+        }));
+        const metricas = metricasConAnchos(metricasBase, r.anchosFuente);
+        const entorno = crearEntornoRender({documentos: r.documentos, origenes: r.origenes, variablesGlobales: r.variablesGlobales, texturas: r.texturas}, metricas);
+        recursos = {abierto, r, entorno, metricas, p: espacioUi(r.pantalla.preset, r.pantalla.escalaGui)};
       }
       const {r, entorno, p} = recursos;
-      const escena = renderizarFormulario({
+      const escena = perfilador.medir('ui.calculo', () => renderizarFormulario({
         catalogo: entorno.catalogo, form, pantalla: {w: p.w, h: p.h}, medirTexto: entorno.medirTexto, tamanoTextura: entorno.tamanoTextura, desplazamiento: tabla,
-      });
-      return {abierto, form, r, p, escena};
+      }));
+      return {abierto, form, r, p, escena, entorno, metricas: recursos.metricas};
     };
     const dibujar = async () => {
       const {form, r, p, escena} = escenaActual();
@@ -100,12 +114,15 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
     const resultado = (x, y, destino, causa) => { puntero = {x, y}; return {x, y, destino, causa}; };
     const activar = async (x, y) => {
       const {abierto, escena} = escenaActual();
-      const r = buscarBoton(escena, x, y);
-      if (r.destino !== null) {
-        ui.responder(jugador.id, r.destino, abierto.id);
+      const r = inspeccionar(escena, x, y); // mismo resultado que buscarBoton, con el id de la caja
+      const destino = r.objetivo ? r.objetivo.indice : null;
+      if (destino !== null) {
+        const sonido = escena.sonidos[r.objetivo.id];
+        if (sonido) sim.registrar('sonido', {jugador: jugador.name, sonido, fuente: 'boton'});
+        ui.responder(jugador.id, destino, abierto.id);
         await sim.avanzarAsync(2);
       }
-      return resultado(x, y, r.destino, r.causa);
+      return resultado(x, y, destino, r.causa);
     };
     const inspeccion = (x, y) => {
       const {escena, p} = escenaActual();
@@ -114,8 +131,21 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
     const scrollsActuales = () => escenaActual().escena.scrolls ?? [];
     const centro = (s) => ({x: s.vista.x + s.vista.w / 2, y: s.vista.y + s.vista.h / 2});
 
+    // Fuentes de los RP del escenario, abiertas en el primer sonido (igual que la ruta del menú).
+    let fuentes;
+    const resolverSonido = (id) => {
+      fuentes ??= abrirFuentesDeEscenario({escenario, router: hermetico ? {...router, hermetico: true} : router, cliente: hermetico ? null : localizarCliente()});
+      return resolverSonidoUi(fuentes, id);
+    };
+
     const api = {
+      resolverSonido,
       dibujo: dibujar,
+      // Lista de dibujo de la escena actual, sin redondear (el redondeo lo hace reproducirRecorrido).
+      async lista() {
+        const {escena, p, entorno, metricas} = escenaActual();
+        return perfilador.medir('ui.lista', () => instruccionesDibujo(escena, {escala: p.escalaGui, urlTextura: entorno.urlTextura, tamanoTextura: entorno.tamanoTextura, sonidos: escena.sonidos, estados: {}, metricas}));
+      },
       async formulario() {
         const ok = await sim.esperarHasta(() => !!ui.formularioAbierto(jugador.id), MAX_TICKS_FORMULARIO);
         if (!ok) {
@@ -124,18 +154,30 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
         }
         return resumen(ui.formularioAbierto(jugador.id));
       },
+      tick: () => sim.tick,
+      formularioActual() {
+        const a = ui.formularioAbierto(jugador.id);
+        return a ? {id: a.id, titulo: a.titulo} : null;
+      },
+      huella() {
+        if (!recursos && ui.formularioAbierto(jugador.id)) escenaActual();
+        return recursos?.r.huella ?? null;
+      },
       async pulsar(indice) {
         const abierto = ui.formularioAbierto(jugador.id);
         if (!abierto) throw new Error(`pulsar(${indice}): no hay formulario abierto para ${jugador.id}`);
         ui.responder(jugador.id, indice, abierto && abierto.id);
         await sim.avanzarAsync(2);
+        return {indice};
       },
       async cerrar() {
+        const cerrado = !!ui.formularioAbierto(jugador.id);
         ui.cerrar(jugador.id);
         await sim.avanzarAsync(2);
+        return {cerrado};
       },
       avanzar: (ticks) => sim.avanzarAsync(ticks),
-      desplazamiento: () => scrollsActuales(),
+      desplazamiento: () => (ui.formularioAbierto(jugador.id) ? scrollsActuales() : null),
       async rueda(muescas, {x, y} = {}) {
         const scrolls = scrollsActuales();
         if (x === undefined) {
@@ -146,9 +188,10 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
         const cambio = entrada.rueda(tabla, scrolls, {x, y, muescas});
         return resultado(x, y, null, cambio ? 'desplazado' : 'sin_cambio');
       },
-      async arrastrar([x0, y0], [x1, y1]) {
+      async arrastrar([x0, y0], [x1, y1], {via} = {}) {
         const arrastre = entrada.crearArrastre(tabla);
         arrastre.baja(x0, y0, scrollsActuales());
+        if (via) arrastre.mueve(via[0], via[1]);
         arrastre.mueve(x1, y1);
         if (arrastre.suelta().esClic) return activar(x0, y0);
         return resultado(x1, y1, null, 'arrastre');
@@ -168,6 +211,15 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
         return {x: p.x, y: p.y, destino: null, causa: nueva === null ? 'tecla_ignorada' : nueva === antes ? 'sin_cambio' : 'desplazado'};
       },
       clic: (x, y) => activar(x, y),
+      // Pulsa el botón `indice` en el centro de su parte visible; recortado y tapado no tocan ticks ni puntero.
+      async clicObjetivo(indice) {
+        const {escena, p} = escenaActual();
+        const pt = puntoDeBoton(escena, indice, {w: p.w, h: p.h});
+        if (pt.motivo === 'recortado') return {x: null, y: null, destino: null, causa: 'recortado'};
+        if (pt.motivo) return {no_reproducible: pt.motivo};
+        if (buscarBoton(escena, pt.x, pt.y).destino !== indice) return {x: pt.x, y: pt.y, destino: null, causa: 'tapado'};
+        return activar(pt.x, pt.y);
+      },
       inspeccionar: inspeccion,
       inspeccionTexto: (x, y) => formatearInspeccion(inspeccion(x, y)),
     };
@@ -178,9 +230,11 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
       if (ui.formularioAbierto(jugador.id)) await dibujar();
     }
   } finally {
+    restaurarTicks();
     process.off('unhandledRejection', alRechazo);
     process.off('uncaughtException', alExcepcion);
   }
+  perfilador.terminar();
   return {
     formularios,
     dibujos,

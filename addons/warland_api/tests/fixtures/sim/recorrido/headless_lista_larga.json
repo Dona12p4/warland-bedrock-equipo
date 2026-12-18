@@ -1,0 +1,360 @@
+{
+  "vanilla": true,
+  "salida": {
+    "formularios": [
+      {
+        "id": "form_1",
+        "titulo": "[WLUI1|scrollfix|lista]Lista larga",
+        "cuerpo": "pulsado: -",
+        "botones": [
+          {
+            "texto": "Fila 0"
+          },
+          {
+            "texto": "Fila 1"
+          },
+          {
+            "texto": "Fila 2"
+          },
+          {
+            "texto": "Fila 3"
+          },
+          {
+            "texto": "Fila 4"
+          },
+          {
+            "texto": "Fila 5"
+          },
+          {
+            "texto": "Fila 6"
+          },
+          {
+            "texto": "Fila 7"
+          },
+          {
+            "texto": "Fila 8"
+          },
+          {
+            "texto": "Fila 9"
+          },
+          {
+            "texto": "Fila 10"
+          },
+          {
+            "texto": "Fila 11"
+          },
+          {
+            "texto": "Cerrar"
+          }
+        ]
+      }
+    ],
+    "dibujos": [
+      {
+        "ruta": "scrollfix_lista",
+        "noSoportados": [],
+        "propiedadesIgnoradas": [],
+        "texturasAusentes": [],
+        "avisos": [],
+        "textos": [
+          "pulsado: -"
+        ],
+        "botones": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "botonesFormulario": 13,
+        "botonesSinDibujar": [],
+        "scrolls": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 0
+          }
+        ],
+        "fueraDeVista": [
+          {
+            "indice": 4,
+            "y_necesario": 10
+          },
+          {
+            "indice": 5,
+            "y_necesario": 20
+          },
+          {
+            "indice": 6,
+            "y_necesario": 30
+          },
+          {
+            "indice": 7,
+            "y_necesario": 40
+          },
+          {
+            "indice": 8,
+            "y_necesario": 50
+          },
+          {
+            "indice": 9,
+            "y_necesario": 60
+          },
+          {
+            "indice": 10,
+            "y_necesario": 70
+          },
+          {
+            "indice": 11,
+            "y_necesario": 80
+          }
+        ],
+        "supuestosScroll": {
+          "pxPorMuesca": 16,
+          "umbralArrastre": 6,
+          "solapePagina": 8,
+          "alturaContenido": "deducida del layout (SIMC-17)",
+          "persistencia": "no verificada contra el juego"
+        }
+      }
+    ],
+    "errores": [],
+    "consola": [],
+    "noSimulado": [],
+    "log": [
+      {
+        "tick": 0,
+        "tipo": "marca",
+        "marca": {
+          "tick": 0,
+          "orden": 0,
+          "tipo": "temporizador",
+          "accion": "repetir",
+          "handle": 1,
+          "ticks": 20
+        }
+      },
+      {
+        "tick": 0,
+        "tipo": "marca",
+        "marca": {
+          "tick": 0,
+          "orden": 1,
+          "tipo": "temporizador",
+          "accion": "programar",
+          "handle": 2,
+          "ticks": 1
+        }
+      },
+      {
+        "tick": 0,
+        "tipo": "marca",
+        "marca": {
+          "tick": 0,
+          "orden": 2,
+          "tipo": "temporizador",
+          "accion": "programar",
+          "handle": 3,
+          "ticks": 1
+        }
+      },
+      {
+        "tick": 1,
+        "tipo": "marca",
+        "marca": {
+          "tick": 1,
+          "orden": 3,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 2
+        }
+      },
+      {
+        "tick": 1,
+        "tipo": "marca",
+        "marca": {
+          "tick": 1,
+          "orden": 4,
+          "tipo": "temporizador",
+          "accion": "programar",
+          "handle": 5,
+          "ticks": 20
+        }
+      },
+      {
+        "tick": 1,
+        "tipo": "marca",
+        "marca": {
+          "tick": 1,
+          "orden": 5,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 3
+        }
+      },
+      {
+        "tick": 1,
+        "tipo": "marca",
+        "marca": {
+          "tick": 1,
+          "orden": 6,
+          "tipo": "temporizador",
+          "accion": "programar",
+          "handle": 7,
+          "ticks": 20
+        }
+      },
+      {
+        "tick": 1,
+        "tipo": "formulario",
+        "jugador": "Jugador",
+        "id": "form_1",
+        "titulo": "[WLUI1|scrollfix|lista]Lista larga",
+        "botones": 13
+      },
+      {
+        "tick": 2,
+        "tipo": "scriptevent",
+        "id": "warland_ui:register",
+        "message": "{\"protocolVersion\":1,\"requestId\":\"warland_ui-0-1\",\"addonId\":\"warland_ui\",\"interfaces\":[\"demo\"],\"contractVersion\":1}",
+        "sourceType": "Server"
+      },
+      {
+        "tick": 2,
+        "tipo": "marca",
+        "marca": {
+          "tick": 2,
+          "orden": 7,
+          "tipo": "scriptevent",
+          "id": "warland_ui:register",
+          "mensaje": "{\"protocolVersion\":1,\"requestId\":\"warland_ui-0-1\",\"addonId\":\"warland_ui\",\"interfaces\":[\"demo\"],\"contractVersion\":1}"
+        }
+      },
+      {
+        "tick": 2,
+        "tipo": "scriptevent",
+        "id": "warland_ui:register",
+        "message": "{\"protocolVersion\":1,\"requestId\":\"scrollfix-0-1\",\"addonId\":\"scrollfix\",\"interfaces\":[\"lista\",\"doble\",\"raros\",\"anidado\"],\"contractVersion\":1}",
+        "sourceType": "Server"
+      },
+      {
+        "tick": 2,
+        "tipo": "marca",
+        "marca": {
+          "tick": 2,
+          "orden": 8,
+          "tipo": "scriptevent",
+          "id": "warland_ui:register",
+          "mensaje": "{\"protocolVersion\":1,\"requestId\":\"scrollfix-0-1\",\"addonId\":\"scrollfix\",\"interfaces\":[\"lista\",\"doble\",\"raros\",\"anidado\"],\"contractVersion\":1}"
+        }
+      },
+      {
+        "tick": 3,
+        "tipo": "scriptevent",
+        "id": "warland_ui:ack",
+        "message": "{\"protocolVersion\":1,\"requestId\":\"warland_ui-0-1\",\"addonId\":\"warland_ui\",\"status\":\"ok\"}",
+        "sourceType": "Server"
+      },
+      {
+        "tick": 3,
+        "tipo": "marca",
+        "marca": {
+          "tick": 3,
+          "orden": 9,
+          "tipo": "scriptevent",
+          "id": "warland_ui:ack",
+          "mensaje": "{\"protocolVersion\":1,\"requestId\":\"warland_ui-0-1\",\"addonId\":\"warland_ui\",\"status\":\"ok\"}"
+        }
+      },
+      {
+        "tick": 3,
+        "tipo": "scriptevent",
+        "id": "warland_ui:ack",
+        "message": "{\"protocolVersion\":1,\"requestId\":\"scrollfix-0-1\",\"addonId\":\"scrollfix\",\"status\":\"ok\"}",
+        "sourceType": "Server"
+      },
+      {
+        "tick": 3,
+        "tipo": "marca",
+        "marca": {
+          "tick": 3,
+          "orden": 10,
+          "tipo": "scriptevent",
+          "id": "warland_ui:ack",
+          "mensaje": "{\"protocolVersion\":1,\"requestId\":\"scrollfix-0-1\",\"addonId\":\"scrollfix\",\"status\":\"ok\"}"
+        }
+      },
+      {
+        "tick": 20,
+        "tipo": "marca",
+        "marca": {
+          "tick": 20,
+          "orden": 11,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 1
+        }
+      },
+      {
+        "tick": 21,
+        "tipo": "marca",
+        "marca": {
+          "tick": 21,
+          "orden": 12,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 5
+        }
+      },
+      {
+        "tick": 21,
+        "tipo": "marca",
+        "marca": {
+          "tick": 21,
+          "orden": 13,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 7
+        }
+      },
+      {
+        "tick": 40,
+        "tipo": "marca",
+        "marca": {
+          "tick": 40,
+          "orden": 14,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 1
+        }
+      },
+      {
+        "tick": 60,
+        "tipo": "marca",
+        "marca": {
+          "tick": 60,
+          "orden": 15,
+          "tipo": "temporizador",
+          "accion": "ejecutar",
+          "handle": 1
+        }
+      }
+    ]
+  }
+}

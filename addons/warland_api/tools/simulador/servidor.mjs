@@ -146,14 +146,14 @@ export async function crearServidor({escenario, puerto = 0, host = '127.0.0.1', 
     if (c.disponible) clienteMemo = c;
     return c;
   };
-  const servicioAnimacion = crearServicioAnimacion({animacion, router, clienteVanilla: clienteCacheado});
+  const servicioAnimacion = crearServicioAnimacion({animacion, router, escenario, clienteVanilla: clienteCacheado});
   const servidor = http.createServer(async (req, res) => {
     try {
       const denegado = comprobarAcceso(req, puertoEnlazado);
       if (denegado) return responder(res, denegado.estado, 'text/plain; charset=utf-8', `${denegado.motivo}\n`);
       const rutaPeticion = (req.url ?? '/').split(/[?#]/)[0];
-      const esScriptPost = req.method === 'POST' && (rutaPeticion === '/api/animacion/script' || rutaPeticion === '/api/animacion/video');
-      if (req.method !== 'GET' && !esScriptPost) { res.setHeader('Allow', rutaPeticion === '/api/animacion/video' ? 'GET, POST' : 'GET'); return responder(res, 405, 'text/plain; charset=utf-8', 'Método no permitido\n'); }
+      const esScriptPost = req.method === 'POST' && (rutaPeticion === '/api/animacion/script' || rutaPeticion === '/api/animacion/video' || rutaPeticion === '/api/animacion/video/cancelar');
+      if (req.method !== 'GET' && !esScriptPost) { res.setHeader('Allow', rutaPeticion === '/api/animacion/video' ? 'GET, POST' : rutaPeticion === '/api/animacion/video/cancelar' ? 'POST' : 'GET'); return responder(res, 405, 'text/plain; charset=utf-8', 'Método no permitido\n'); }
       const ruta = (req.url ?? '/').split(/[?#]/)[0];
       if (await servicioAnimacion.manejar(ruta, new URL(req.url ?? '/', 'http://127.0.0.1'), req, res, responder)) return undefined;
       if (ruta === '/api/escenarios') return json(res, 200, listarEscenarios(todas.escenarios ? {dir: todas.escenarios} : {}));

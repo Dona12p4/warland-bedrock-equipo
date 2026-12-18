@@ -89,7 +89,8 @@ test('un .ogg ausente da duración null y aviso', () => {
   const d = packCriatura(tmp(), {id: 'oso', addon: 'prueba', sinOgg: true});
   const p = construirPaquete(abrir([d]), 'prueba:oso');
   assert.deepEqual(p.sonidos['prueba.oso.golpe'].duraciones_s, [null]);
-  assert.ok(p.avisos.some((x) => x.includes('Pack prueba.oso') && /no existe/.test(x)), p.avisos.join('\n'));
+  assert.deepEqual(p.avisos, ["sonido 'prueba.oso.golpe': sin archivo"]);
+  assert.deepEqual(p.sonidos['prueba.oso.golpe'], {archivos: ['sounds/prueba/oso/golpe.ogg'], duraciones_s: [null], motivo: 'sin archivo'});
 });
 
 test('un .tga figura con su tamaño y bytesTextura lo entrega como PNG decodificable', () => {

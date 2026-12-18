@@ -1,0 +1,7 @@
+{"format_version": "1.14.0", "sound_definitions": {
+  "regr.pulsar": {"category": "ui", "sounds": [{"name": "sounds/regr/pulsar", "volume": 0.8, "pitch": 1.25}]},
+  "regr.variado": {"category": "ui", "sounds": [{"name": "sounds/regr/pulsar", "weight": 3}, {"name": "sounds/regr/variante", "weight": 1, "volume": 0.5}]},
+  "regr.suave": {"category": "ui", "sounds": ["sounds/regr/ausente"]},
+  "regr.agudo": {"category": "ui", "sounds": ["sounds/regr/agudo"]},
+  "regr.parcial": {"category": "ui", "sounds": ["sounds/regr/pulsar", "sounds/regr/ausente"]},
+  "regr.invertido": {"category": "ui", "sounds": ["sounds/regr/ausente", "sounds/regr/pulsar"]}}}

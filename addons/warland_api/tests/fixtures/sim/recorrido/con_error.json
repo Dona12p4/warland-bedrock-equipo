@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "escenario": "lista_larga",
+  "pantalla": {
+    "preset": "pc-1080p",
+    "escalaGui": 3
+  },
+  "pasos": [
+    {
+      "tipo": "cerrar",
+      "tick": 3
+    },
+    {
+      "tipo": "pulsar",
+      "tick": 4,
+      "indice": 0
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "vanilla": true,
+  "version": "1.26.70.3",
+  "salida": {
+    "versionTraza": 1,
+    "aviso": "Evidencia del simulador, no validación de Bedrock",
+    "etiquetas": {
+      "resultado": "medido",
+      "formulario": "medido",
+      "desplazamientos": "medido",
+      "resumen": "medido",
+      "nuevos.log": "medido",
+      "noSimulado": "supuesto"
+    },
+    "recorrido": {
+      "version": 1,
+      "escenario": "lista_larga",
+      "escenarioEjecutado": "lista_larga",
+      "pantalla": {
+        "preset": "pc-1080p",
+        "escalaGui": 3
+      }
+    },
+    "huella": "11dc094966815b8c1b4ac115ef7c5ce09bb84d30758372ec2e17300cc5119a4a",
+    "pasos": [
+      {
+        "i": 0,
+        "tipo": "clic",
+        "entrada": {
+          "tipo": "clic",
+          "tick": 5,
+          "x": 365,
+          "y": 234,
+          "objetivo": {
+            "indice": 0
+          }
+        },
+        "tick": 5,
+        "resultado": {
+          "x": 365,
+          "y": 234,
+          "destino": 0,
+          "causa": "ok"
+        },
+        "formulario": {
+          "id": "form_2",
+          "titulo": "[WLUI1|scrollfix|lista]Lista larga"
+        },
+        "desplazamientos": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 0
+          }
+        ],
+        "resumen": {
+          "textos": [
+            "pulsado: 0"
+          ],
+          "botones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 1,
+        "tipo": "rueda",
+        "entrada": {
+          "tipo": "rueda",
+          "tick": 6,
+          "x": 365,
+          "y": 253,
+          "muescas": 1.5,
+          "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+        },
+        "tick": 7,
+        "retraso": 1,
+        "resultado": {
+          "x": 365,
+          "y": 253,
+          "destino": null,
+          "causa": "desplazado"
+        },
+        "formulario": {
+          "id": "form_2",
+          "titulo": "[WLUI1|scrollfix|lista]Lista larga"
+        },
+        "desplazamientos": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 24
+          }
+        ],
+        "resumen": {
+          "textos": [
+            "pulsado: 0"
+          ],
+          "botones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 2,
+        "tipo": "arrastrar",
+        "entrada": {
+          "tipo": "arrastrar",
+          "tick": 10,
+          "desde": [
+            365,
+            243
+          ],
+          "hasta": [
+            365,
+            223
+          ],
+          "via": [
+            365,
+            236
+          ],
+          "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+        },
+        "tick": 10,
+        "resultado": {
+          "x": 365,
+          "y": 223,
+          "destino": null,
+          "causa": "arrastre"
+        },
+        "formulario": {
+          "id": "form_2",
+          "titulo": "[WLUI1|scrollfix|lista]Lista larga"
+        },
+        "desplazamientos": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 44
+          }
+        ],
+        "resumen": {
+          "textos": [
+            "pulsado: 0"
+          ],
+          "botones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 3,
+        "tipo": "arrastrar",
+        "entrada": {
+          "tipo": "arrastrar",
+          "tick": 10,
+          "desde": [
+            365,
+            253
+          ],
+          "hasta": [
+            365,
+            254
+          ],
+          "via": [
+            365,
+            260
+          ],
+          "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+        },
+        "tick": 10,
+        "resultado": {
+          "x": 365,
+          "y": 254,
+          "destino": null,
+          "causa": "arrastre"
+        },
+        "formulario": {
+          "id": "form_2",
+          "titulo": "[WLUI1|scrollfix|lista]Lista larga"
+        },
+        "desplazamientos": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 43
+          }
+        ],
+        "resumen": {
+          "textos": [
+            "pulsado: 0"
+          ],
+          "botones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 4,
+        "tipo": "tecla",
+        "entrada": {
+          "tipo": "tecla",
+          "tick": 10,
+          "nombre": "Home",
+          "scroll": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista"
+        },
+        "tick": 10,
+        "resultado": {
+          "x": 365,
+          "y": 254,
+          "destino": null,
+          "causa": "desplazado"
+        },
+        "formulario": {
+          "id": "form_2",
+          "titulo": "[WLUI1|scrollfix|lista]Lista larga"
+        },
+        "desplazamientos": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 0
+          }
+        ],
+        "resumen": {
+          "textos": [
+            "pulsado: 0"
+          ],
+          "botones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 5,
+        "tipo": "pulsar",
+        "entrada": {
+          "tipo": "pulsar",
+          "tick": 11,
+          "indice": 2
+        },
+        "tick": 11,
+        "resultado": {
+          "indice": 2
+        },
+        "formulario": {
+          "id": "form_3",
+          "titulo": "[WLUI1|scrollfix|lista]Lista larga"
+        },
+        "desplazamientos": [
+          {
+            "id": "main_screen_content/0:server_form_factory/0:warland_ui_router/4:scrollfix_lista/0:scrollfix_lista/1:lista",
+            "nombre": "lista",
+            "vista": {
+              "x": 335,
+              "y": 233,
+              "w": 60,
+              "h": 40
+            },
+            "contenido": 120,
+            "yMax": 80,
+            "y": 0
+          }
+        ],
+        "resumen": {
+          "textos": [
+            "pulsado: 2"
+          ],
+          "botones": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ]
+        },
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 6,
+        "tipo": "cerrar",
+        "entrada": {
+          "tipo": "cerrar",
+          "tick": 13
+        },
+        "tick": 13,
+        "resultado": {
+          "cerrado": true
+        },
+        "formulario": null,
+        "desplazamientos": null,
+        "resumen": null,
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      },
+      {
+        "i": 7,
+        "tipo": "cerrar",
+        "entrada": {
+          "tipo": "cerrar",
+          "tick": 15
+        },
+        "tick": 15,
+        "resultado": {
+          "cerrado": false
+        },
+        "formulario": null,
+        "desplazamientos": null,
+        "resumen": null,
+        "nuevos": {
+          "log": [],
+          "noSimulado": []
+        }
+      }
+    ],
+    "formularios": [
+      {
+        "id": "form_1",
+        "titulo": "[WLUI1|scrollfix|lista]Lista larga",
+        "cuerpo": "pulsado: -",
+        "botones": [
+          {
+            "texto": "Fila 0"
+          },
+          {
+            "texto": "Fila 1"
+          },
+          {
+            "texto": "Fila 2"
+          },
+          {
+            "texto": "Fila 3"
+          },
+          {
+            "texto": "Fila 4"
+          },
+          {
+            "texto": "Fila 5"
+          },
+          {
+            "texto": "Fila 6"
+          },
+          {
+            "texto": "Fila 7"
+          },
+          {
+            "texto": "Fila 8"
+          },
+          {
+            "texto": "Fila 9"
+          },
+          {
+            "texto": "Fila 10"
+          },
+          {
+            "texto": "Fila 11"
+          },
+          {
+            "texto": "Cerrar"
+          }
+        ]
+      },
+      {
+        "id": "form_2",
+        "titulo": "[WLUI1|scrollfix|lista]Lista larga",
+        "cuerpo": "pulsado: 0",
+        "botones": [
+          {
+            "texto": "Fila 0"
+          },
+          {
+            "texto": "Fila 1"
+          },
+          {
+            "texto": "Fila 2"
+          },
+          {
+            "texto": "Fila 3"
+          },
+          {
+            "texto": "Fila 4"
+          },
+          {
+            "texto": "Fila 5"
+          },
+          {
+            "texto": "Fila 6"
+          },
+          {
+            "texto": "Fila 7"
+          },
+          {
+            "texto": "Fila 8"
+          },
+          {
+            "texto": "Fila 9"
+          },
+          {
+            "texto": "Fila 10"
+          },
+          {
+            "texto": "Fila 11"
+          },
+          {
+            "texto": "Cerrar"
+          }
+        ]
+      },
+      {
+        "id": "form_3",
+        "titulo": "[WLUI1|scrollfix|lista]Lista larga",
+        "cuerpo": "pulsado: 2",
+        "botones": [
+          {
+            "texto": "Fila 0"
+          },
+          {
+            "texto": "Fila 1"
+          },
+          {
+            "texto": "Fila 2"
+          },
+          {
+            "texto": "Fila 3"
+          },
+          {
+            "texto": "Fila 4"
+          },
+          {
+            "texto": "Fila 5"
+          },
+          {
+            "texto": "Fila 6"
+          },
+          {
+            "texto": "Fila 7"
+          },
+          {
+            "texto": "Fila 8"
+          },
+          {
+            "texto": "Fila 9"
+          },
+          {
+            "texto": "Fila 10"
+          },
+          {
+            "texto": "Fila 11"
+          },
+          {
+            "texto": "Cerrar"
+          }
+        ]
+      }
+    ],
+    "errores": [],
+    "noSimulado": []
+  }
+}
