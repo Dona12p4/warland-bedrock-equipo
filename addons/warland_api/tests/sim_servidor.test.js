@@ -407,6 +407,11 @@ test('/api/ui, /rp/ y /vanilla/: recursos, tipos, no-store, sin rutas del disco 
     for (const t of Object.values(d.texturas)) assert.ok(!('archivo' in t) && !t.url.includes(os.tmpdir()));
     assert.ok(!ui.cuerpo.includes(os.tmpdir()) && !ui.cuerpo.includes(dir), '/api/ui expone rutas del disco');
     assert.ok(!('registro' in d));
+    assert.equal(d.origenes.length, d.documentos.length);
+    assert.equal(d.origenes.at(-1), 'generado');
+    assert.ok(d.origenes.includes('vanilla:a.json') && d.origenes.some((o) => /^muestra:ui\/[^/\\.][^/\\]*\.json$/.test(o)));
+    for (const o of d.origenes) assert.ok(!o.includes(os.tmpdir()) && !o.includes(dir) && !o.startsWith('/'), o);
+    assert.equal(JSON.parse((await pedir(`${srv.url}/api/ui`)).cuerpo).huella, d.huella);
 
     const x = await pedirBin(`${srv.url}/rp/muestra/textures/x.png`);
     assert.equal(x.status, 200);
@@ -439,6 +444,10 @@ test('/vanilla/ sin cliente es 404 y /api/ui avisa del modo sin cliente', async 
     assert.equal((await pedir(`${srv.url}/vanilla/textures/ui/White`)).status, 404);
     const d = JSON.parse((await pedir(`${srv.url}/api/ui`)).cuerpo);
     assert.ok(d.avisos.some((a) => a.includes('modo sin cliente: fidelidad reducida')));
+    assert.equal(d.origenes.length, d.documentos.length);
+    assert.equal(d.origenes.at(-1), 'generado');
+    assert.ok(d.origenes.some((o) => o.startsWith('muestra:')));
+    assert.ok(d.origenes.every((o) => o === 'generado' || /^[\w-]+:ui\/[^\\]+\.json$/.test(o) && !o.includes('..')), JSON.stringify(d.origenes));
   } finally { await srv.cerrar(); }
 });
 

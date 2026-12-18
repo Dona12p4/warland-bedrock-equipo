@@ -8,14 +8,6 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 
 const MAX_TICKS_FORMULARIO = 60;
 
-// Zona visible de cada caja: intersección de los recortes de sus ancestros (null = vacía).
-const interseccion = (a, b) => {
-  const x = Math.max(a.x, b.x), y = Math.max(a.y, b.y);
-  const x2 = Math.min(a.x + a.w, b.x + b.w), y2 = Math.min(a.y + a.h, b.y + b.h);
-  return x2 > x && y2 > y ? {x, y, w: x2 - x, h: y2 - y} : null;
-};
-const contiene = (r, x, y) => !!r && x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h;
-const buscarCaja = (caja, id) => (caja.id === id ? caja : caja.hijos.reduce((a, h) => a ?? buscarCaja(h, id), undefined));
 
 const resumen = (e) => ({id: e.id, titulo: e.titulo, cuerpo: e.cuerpo, botones: e.botones.map((b) => ({...b}))});
 
@@ -28,7 +20,8 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
   const {crearEntornoRender} = await import('./render/entorno.js');
   const {renderizarFormulario, textosVisibles, cajasVisibles} = await import('./render/motor.js');
   const {espacioUi} = await import('./render/pantalla.js');
-  const {datosDeScroll, descendientesSinScroll} = await import('./render/layout.js');
+  const {buscarBoton, fueraDeVista, inspeccionar} = await import('./render/inspector.js');
+  const {formatearInspeccion} = await import('./render/inspeccion_texto.js');
   const entrada = await import('./render/entrada.js');
   const {sim} = await import('./mc/nucleo.js');
   const ui = await import('./mc/server-ui.js');
@@ -65,7 +58,7 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
       if (recursos?.abierto !== abierto) {
         const rutasExtra = form.botones.map((b) => b.icono).filter((i) => typeof i === 'string' && i.startsWith('textures/'));
         const r = cargarRecursosUi({escenario, router, rutasExtra});
-        const entorno = crearEntornoRender({documentos: r.documentos, variablesGlobales: r.variablesGlobales, texturas: r.texturas}, metricasConAnchos(metricasBase, r.anchosFuente));
+        const entorno = crearEntornoRender({documentos: r.documentos, origenes: r.origenes, variablesGlobales: r.variablesGlobales, texturas: r.texturas}, metricasConAnchos(metricasBase, r.anchosFuente));
         recursos = {abierto, r, entorno, p: espacioUi(r.pantalla.preset, r.pantalla.escalaGui)};
       }
       const {r, entorno, p} = recursos;
@@ -103,42 +96,6 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
       return resumenDibujo;
     };
 
-    // Botones dentro del contenido de un scroll que no caben enteros en su vista, con el `y` que los deja enteros.
-    const fueraDeVista = (escena) => {
-      const salida = [];
-      for (const s of escena.scrolls) {
-        const d = datosDeScroll(buscarCaja(escena.raiz, s.id));
-        const dentro = new Set([d.contenido, ...[...descendientesSinScroll(d.contenido)].map((r) => r.at(-1))]);
-        for (const b of escena.botones) {
-          if (!dentro.has(b.caja)) continue;
-          const {x: izq, y: top, w, h} = b.caja;
-          if (w <= 0 || h <= 0 || izq < s.vista.x || izq + w > s.vista.x + s.vista.w) continue;
-          if (top >= s.vista.y && top + h <= s.vista.y + s.vista.h) continue;
-          const base = top + s.y; // posición con y = 0
-          const necesario = top < s.vista.y ? base - s.vista.y : base + h - s.vista.y - s.vista.h;
-          if (h > s.vista.h || necesario < 0 || necesario > s.yMax) continue;
-          salida.push({indice: b.indice, y_necesario: necesario});
-        }
-      }
-      return salida;
-    };
-
-    // Clic por zona visible: la caja del botón recortada por los ancestros; gana la mayor `capa`, a igualdad la última.
-    const buscarBoton = (escena, x, y) => {
-      const zonas = new Map();
-      const rec = (c, clip) => {
-        zonas.set(c, clip);
-        const para = !c.recorta ? clip : clip === undefined ? c : clip && interseccion(clip, c);
-        c.hijos.forEach((h) => rec(h, para));
-      };
-      rec(escena.raiz, undefined); // undefined = sin recorte; null = zona vacía
-      const visibles = new Set(cajasVisibles(escena));
-      const candidatos = escena.botones.filter((b) => visibles.has(b.caja) && contiene(b.caja, x, y));
-      const ok = candidatos.filter((b) => contiene(zonas.get(b.caja) === undefined ? b.caja : zonas.get(b.caja) && interseccion(b.caja, zonas.get(b.caja)), x, y));
-      if (ok.length) return {destino: ok.reduce((a, b) => (b.caja.capa >= a.caja.capa ? b : a)).indice, causa: 'ok'};
-      return {destino: null, causa: candidatos.length ? 'fuera_del_recorte' : 'sin_boton'};
-    };
-
     let puntero = null;
     const resultado = (x, y, destino, causa) => { puntero = {x, y}; return {x, y, destino, causa}; };
     const activar = async (x, y) => {
@@ -149,6 +106,10 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
         await sim.avanzarAsync(2);
       }
       return resultado(x, y, r.destino, r.causa);
+    };
+    const inspeccion = (x, y) => {
+      const {escena, p} = escenaActual();
+      return inspeccionar(escena, x, y, {w: p.w, h: p.h});
     };
     const scrollsActuales = () => escenaActual().escena.scrolls ?? [];
     const centro = (s) => ({x: s.vista.x + s.vista.w / 2, y: s.vista.y + s.vista.h / 2});
@@ -207,6 +168,8 @@ export async function ejecutarHeadless(nombre, {pasos, dir, router = {}} = {}) {
         return {x: p.x, y: p.y, destino: null, causa: nueva === null ? 'tecla_ignorada' : nueva === antes ? 'sin_cambio' : 'desplazado'};
       },
       clic: (x, y) => activar(x, y),
+      inspeccionar: inspeccion,
+      inspeccionTexto: (x, y) => formatearInspeccion(inspeccion(x, y)),
     };
 
     if (typeof pasos === 'function') await pasos(api);

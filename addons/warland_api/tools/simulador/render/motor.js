@@ -4,6 +4,7 @@ import {evaluarExpresion, ExpresionNoSoportada} from './expresiones.js';
 import {calcularLayout, aplicarDesplazamientos} from './layout.js';
 import {segmentosFormato} from './fuente.js';
 import {crearReproductor} from './animaciones.js';
+import {origenDeNodo} from './catalogo.js';
 
 export const TIPOS_SOPORTADOS = ['panel', 'image', 'label', 'button', 'stack_panel', 'collection_panel', 'factory', 'scroll_view',
   // Contenedores de entrada del scroll de vanilla: se disponen como `panel` (sin visuales; la semántica de entrada no se simula).
@@ -25,6 +26,15 @@ const ENRUTADOR = 'warland_ui_router';
 const SONDA = 'warland_ui_sonda';
 const COLECCION_BOTONES = 'form_buttons';
 const SIN_TEXTURA = new Set(['', 'loading']);
+
+// Procedencia fuera de banda (nodo de render → origen; meta → propiedades ignoradas): nunca entra en escenas ni trazas.
+const procedencia = new WeakMap();
+const ignoradasDe = new WeakMap();
+
+/** `{archivo, cadena, ref, problemas, ignoradas}` de la caja, o undefined (cajas sintéticas y nodos ocultos). */
+export function procedenciaDe(caja) {
+  return caja?.nodo ? procedencia.get(caja.nodo) : undefined;
+}
 
 const esObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const verdadero = (v) => (typeof v === 'string' ? v !== '' && v.toLowerCase() !== 'false' : Boolean(v));
@@ -135,7 +145,7 @@ function crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida}
     return {nombre: nodo.nombre, tipo: nodo.tipo, props: {...props, visible: false}, hijos: [], meta: {}};
   }
 
-  function renderizar(nodo, ctxPadre, profundidad) {
+  function renderizarNodo(nodo, ctxPadre, profundidad) {
     const base = nodo.props ?? {};
     const ign = bandera(base.ignored);
     if (ign.valor === true) return undefined;
@@ -177,8 +187,11 @@ function crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida}
       noSoportado(meta, nodo, nodo.tipo || 'sin tipo', nodo.tipo ? `tipo "${nodo.tipo}" no soportado` : 'el control no declara tipo');
     }
     if (profundidad >= PROFUNDIDAD_MAX) return hoja(nodo.tipo, 'profundidad máxima de controles superada');
+    const ignoradas = [];
+    ignoradasDe.set(meta, ignoradas);
     for (const k of Object.keys(props)) {
       if (k.startsWith('$') || PROPS.has(k)) continue;
+      ignoradas.push(k);
       una(estado.propiedadesIgnoradas, `pi|${nodo.nombre}|${k}`, {nombre: nodo.nombre, propiedad: k});
     }
     // Un binding con destino `#texture`/`#text` (p. ej. `binding_name_override`) fija esa propiedad si no hay valor literal.
@@ -222,6 +235,14 @@ function crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida}
       }
     }
     return {nombre: nodo.nombre, tipo: nodo.tipo, props, hijos, meta};
+  }
+
+  function renderizar(nodo, ctxPadre, profundidad) {
+    const r = renderizarNodo(nodo, ctxPadre, profundidad);
+    if (r && r.props.visible !== false) {
+      procedencia.set(r, {...origenDeNodo(nodo), ref: nodo.ref, problemas: nodo.problemas ?? [], ignoradas: ignoradasDe.get(r.meta) ?? []});
+    }
+    return r;
   }
 
   return {estado, renderizar, colecciones: cols};

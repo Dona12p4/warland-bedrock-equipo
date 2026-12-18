@@ -9,8 +9,8 @@ const clave = (ruta) => String(ruta).replace(EXTENSION, '').toLowerCase();
  * `texturas`: Record<ruta sin extensión, {url, ancho, alto, nineslice?: {nineslice_size, base_size}}>.
  * Las rutas se comparan sin extensión y sin distinguir mayúsculas (como las entradas de los brarchive).
  */
-export function crearEntornoRender({documentos, variablesGlobales = {}, texturas = {}}, metricas) {
-  const catalogo = crearCatalogo(documentos, {variablesGlobales});
+export function crearEntornoRender({documentos, origenes, variablesGlobales = {}, texturas = {}}, metricas) {
+  const catalogo = crearCatalogo(documentos, {variablesGlobales, origenes});
   const mapa = new Map();
   const agregarTextura = (ruta, t) => { mapa.set(clave(ruta), t); };
   for (const [ruta, t] of Object.entries(texturas)) agregarTextura(ruta, t);

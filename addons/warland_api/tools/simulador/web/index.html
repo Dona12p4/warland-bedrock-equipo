@@ -122,11 +122,14 @@
               <label>Pantalla <select id="preset"></select></label>
               <label>Escala GUI <select id="escala"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
               <label class="studio_selector_escenario">Escenario <select id="escenario"></select></label>
+              <button id="inspeccionar" type="button" aria-pressed="false">Inspeccionar</button>
               <button id="crear_relleno" type="button" hidden>Crear escenario básico</button>
             </div>
           </div>
           <div class="studio_escena">
             <div id="marco"><div id="lienzo"></div></div>
+            <div id="panel_inspector" hidden></div>
+            <div id="anuncio_inspector" aria-live="polite" class="studio_sr"></div>
             <div id="formulario" hidden></div>
           </div>
           <div class="studio_pie_lienzo">

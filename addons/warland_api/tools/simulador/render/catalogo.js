@@ -7,6 +7,14 @@ const PROFUNDIDAD_MAX = 64;
 const SOLO_VARIABLE = /^\$[A-Za-z_][A-Za-z0-9_]*$/;
 const VARIABLE_EN_TEXTO = /\$[A-Za-z_][A-Za-z0-9_]*/g;
 
+// Procedencia fuera de banda: ningún nodo, escena ni JSON la ve.
+const procedencia = new WeakMap();
+
+/** `{archivo, cadena}` de un nodo resuelto: archivo del eslabón más derivado y `ref` de la definición a la base más lejana. */
+export function origenDeNodo(nodo) {
+  return procedencia.get(nodo) ?? {archivo: undefined, cadena: []};
+}
+
 function normalizarRef(ref, ns) {
   const limpio = String(ref).replace(/^@/, '');
   return limpio.includes('.') ? limpio : `${ns}.${limpio}`;
@@ -17,18 +25,18 @@ function nombreDeClave(clave) {
   return i < 0 ? {nombre: clave, base: undefined} : {nombre: clave.slice(0, i), base: clave.slice(i + 1)};
 }
 
-export function crearCatalogo(documentos, {variablesGlobales = {}} = {}) {
+export function crearCatalogo(documentos, {variablesGlobales = {}, origenes} = {}) {
   /** @type {Map<string, {ns: string, nombre: string, base: string|undefined, def: object}>} */
   const defs = new Map();
   const espacios = [];
-  for (const doc of documentos) {
+  for (const [i, doc] of documentos.entries()) {
     if (!esObjeto(doc) || typeof doc.namespace !== 'string') continue;
     if (!espacios.includes(doc.namespace)) espacios.push(doc.namespace);
     for (const [clave, def] of Object.entries(doc)) {
       if (clave === 'namespace' || !esObjeto(def)) continue;
       const {nombre, base} = nombreDeClave(clave);
       const ref = `${doc.namespace}.${nombre}`;
-      const entrada = {ns: doc.namespace, nombre, base: base === undefined ? undefined : normalizarRef(base, doc.namespace), def};
+      const entrada = {ns: doc.namespace, nombre, archivo: origenes?.[i], base: base === undefined ? undefined : normalizarRef(base, doc.namespace), def};
       // `x@ns.x` amplía la definición anterior del mismo nombre (la que este documento sustituye).
       if (entrada.base === ref && defs.has(ref)) entrada.previa = defs.get(ref);
       defs.set(ref, entrada);
@@ -58,7 +66,7 @@ export function crearCatalogo(documentos, {variablesGlobales = {}} = {}) {
       if (!d) return {problema: `referencia sin resolver: ${actual}`};
       if (visto.includes(d)) return {problema: `ciclo de herencia: ${[...visto.map((x) => `${x.ns}.${x.nombre}`), actual].join(' → ')}`};
       visto.push(d);
-      lista.unshift({ns: d.ns, def: d.def, ref: actual});
+      lista.unshift({ns: d.ns, def: d.def, ref: actual, archivo: d.archivo});
       if (d.base === undefined) return {cadena: lista};
       let base = d.base;
       if (base.includes('$')) {
@@ -100,7 +108,9 @@ export function crearCatalogo(documentos, {variablesGlobales = {}} = {}) {
   }
 
   function noSoportado(nombre, ref, problema) {
-    return {nombre, ref, tipo: 'no_soportado', props: {}, hijos: [], problemas: [problema]};
+    const n = {nombre, ref, tipo: 'no_soportado', props: {}, hijos: [], problemas: [problema]};
+    procedencia.set(n, {archivo: undefined, cadena: []});
+    return n;
   }
 
   /**
@@ -114,10 +124,11 @@ export function crearCatalogo(documentos, {variablesGlobales = {}} = {}) {
     let controles;
     let nsControles;
     let origenControles;
-    for (const {ns, def, ref: refDef} of eslabones) {
+    let archivoControles;
+    for (const {ns, def, ref: refDef, archivo} of eslabones) {
       for (const [k, v] of Object.entries(def)) {
         if (k === 'controls') {
-          if (Array.isArray(v)) { controles = v; nsControles = ns; origenControles = refDef; }
+          if (Array.isArray(v)) { controles = v; nsControles = ns; origenControles = refDef; archivoControles = archivo; }
         } else fusion[k] = v;
       }
     }
@@ -182,15 +193,17 @@ export function crearCatalogo(documentos, {variablesGlobales = {}} = {}) {
       for (const entrada of controles) {
         if (!esObjeto(entrada)) continue;
         for (const [clave, cuerpo] of Object.entries(entrada)) {
-          hijos.push(resolverEntrada(clave, esObjeto(cuerpo) ? cuerpo : {}, nsControles, ambito, pilaHijos));
+          hijos.push(resolverEntrada(clave, esObjeto(cuerpo) ? cuerpo : {}, nsControles, archivoControles, ambito, pilaHijos));
         }
       }
     }
     const tipo = typeof propsFinal.type === 'string' ? propsFinal.type : '';
-    return {nombre, ref, tipo, props: propsFinal, hijos, problemas};
+    const nodo = {nombre, ref, tipo, props: propsFinal, hijos, problemas};
+    procedencia.set(nodo, {archivo: eslabones[eslabones.length - 1].archivo, cadena: eslabones.map((e) => e.ref).filter(Boolean).reverse()});
+    return nodo;
   }
 
-  function resolverEntrada(claveCruda, cuerpo, ns, ambito, pila) {
+  function resolverEntrada(claveCruda, cuerpo, ns, archivo, ambito, pila) {
     // `$x` en la clave (nombre o base): se sustituye con el ámbito del padre más las variables propias del cuerpo.
     const ambitoClave = {...ambito};
     for (const [k, v] of Object.entries(cuerpo)) if (k.startsWith('$') && !k.includes('|')) ambitoClave[k] = sustituirSuave(v, ambito);
@@ -199,11 +212,11 @@ export function crearCatalogo(documentos, {variablesGlobales = {}} = {}) {
     const faltan = clave.match(VARIABLE_EN_TEXTO);
     if (faltan) return noSoportado(nombre, base ?? '', `variable sin valor: ${faltan[0]}`);
     if (pila.length >= PROFUNDIDAD_MAX) return noSoportado(nombre, base ?? '', `profundidad máxima de controles superada en ${nombre}`);
-    if (base === undefined) return resolverEslabones(nombre, '', [{ns, def: cuerpo}], ambito, pila);
+    if (base === undefined) return resolverEslabones(nombre, '', [{ns, def: cuerpo, archivo}], ambito, pila);
     const refBase = normalizarRef(base, ns);
     const c = cadena(refBase, ambitoClave);
     if (!c.cadena) return noSoportado(nombre, refBase, c.problema);
-    return resolverEslabones(nombre, refBase, [...c.cadena, {ns, def: cuerpo}], ambito, pila);
+    return resolverEslabones(nombre, refBase, [...c.cadena, {ns, def: cuerpo, archivo}], ambito, pila);
   }
 
   return {

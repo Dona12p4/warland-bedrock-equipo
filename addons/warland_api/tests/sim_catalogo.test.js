@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const {crearCatalogo, recogerProblemas} = await import(path.resolve('tools/simulador/render/catalogo.js'));
+const {crearCatalogo, recogerProblemas, origenDeNodo} = await import(path.resolve('tools/simulador/render/catalogo.js'));
 const {generateUi} = await import(path.resolve('tools/ui/generate.mjs'));
 const {buildServerForm} = await import(path.resolve('tools/router/generate.mjs'));
 const {loadRegistry} = await import(path.resolve('tools/router/registry.mjs'));
@@ -176,4 +176,68 @@ test('JSON UI vanilla real: sin ciclos falsos (solo recuentos)', {skip: !cliente
   // Único caso real conocido: una definición cuya base es ella misma sin versión anterior (`x@ns.x`).
   const verdaderos = ciclos.filter((p) => !/ciclo de herencia: (\S+) → \1$/.test(p));
   assert.equal(verdaderos.length, 0);
+});
+
+// Procedencia fuera de banda (WeakMap): no entra en nodos, escenas ni JSON.
+const docA = {
+  namespace: 'ns',
+  raiz: {type: 'panel'},
+  'boton_base@ns.raiz': {},
+  'boton_comprar@ns.boton_base': {},
+  padre: {type: 'panel', controls: [{'hijo@ns.boton_base': {}}, {sinbase: {type: 'panel'}}]},
+  'a@ns.b': {},
+  'b@ns.a': {},
+  'roto@ns.no_existe': {},
+};
+
+test('procedencia: archivo y cadena @ref de la definición a la base más lejana', () => {
+  const c = crearCatalogo([docA], {origenes: ['rp:ui/a.json']});
+  assert.deepEqual(origenDeNodo(c.resolver('ns.boton_comprar')), {archivo: 'rp:ui/a.json', cadena: ['ns.boton_comprar', 'ns.boton_base', 'ns.raiz']});
+});
+
+test('procedencia: control en línea usa el archivo del padre y su base; sin base, cadena vacía', () => {
+  const c = crearCatalogo([docA], {origenes: ['rp:ui/a.json']});
+  const [hijo, sinbase] = c.resolver('ns.padre').hijos;
+  assert.deepEqual(origenDeNodo(hijo), {archivo: 'rp:ui/a.json', cadena: ['ns.boton_base', 'ns.raiz']});
+  assert.deepEqual(origenDeNodo(sinbase), {archivo: 'rp:ui/a.json', cadena: []});
+});
+
+test('procedencia: ciclo y @ref roto dejan problemas y origen vacío sin lanzar', () => {
+  const c = crearCatalogo([docA], {origenes: ['rp:ui/a.json']});
+  for (const ref of ['ns.a', 'ns.roto']) {
+    const n = c.resolver(ref);
+    assert.ok(n.problemas.length > 0, ref);
+    assert.deepEqual(origenDeNodo(n), {archivo: undefined, cadena: []}, ref);
+  }
+});
+
+test('procedencia: sin origenes resuelve igual y archivo queda sin definir', () => {
+  const c = crearCatalogo([docA]);
+  assert.deepEqual(origenDeNodo(c.resolver('ns.boton_comprar')), {archivo: undefined, cadena: ['ns.boton_comprar', 'ns.boton_base', 'ns.raiz']});
+  assert.deepEqual(c.resolver('ns.boton_comprar'), crearCatalogo([docA], {origenes: ['rp:ui/a.json']}).resolver('ns.boton_comprar'));
+});
+
+test('procedencia: x@ns.x aparece dos veces en la cadena', () => {
+  const c = crearCatalogo([{namespace: 'ns', x: {type: 'panel'}}, {namespace: 'ns', 'x@ns.x': {}}], {origenes: ['rp:ui/1.json', 'rp:ui/2.json']});
+  assert.deepEqual(origenDeNodo(c.resolver('ns.x')), {archivo: 'rp:ui/2.json', cadena: ['ns.x', 'ns.x']});
+});
+
+test('procedenciaDe: ignoradas por caja, ref y problemas; los ocultos no tienen', async () => {
+  const {escenaDe} = await import(path.resolve('tests/helpers/escena_scroll.mjs'));
+  const {procedenciaDe} = await import(path.resolve('tools/simulador/render/motor.js'));
+  const e = escenaDe({ref: 'scroll_fixture.demo', edita: (d) => {
+    d.demo = {type: 'panel', controls: [{x: {type: 'panel', p1: 1}}, {x: {type: 'panel', p2: 2}}, {o: {type: 'panel', visible: false}}, {'h@scroll_fixture.fila': {}}, {t: {type: 'sin_tipo_raro'}}, {'f@scroll_fixture.fila': {}}]};
+  }, origenes: ['exp:ui/scroll_fixture.json']});
+  const [x1, x2, oculto, h, t, f] = e.raiz.hijos;
+  assert.equal(procedenciaDe(h).archivo, 'exp:ui/scroll_fixture.json');
+  assert.equal(procedenciaDe(f).archivo, 'exp:ui/scroll_fixture.json');
+  assert.deepEqual(procedenciaDe(f).cadena, ['scroll_fixture.fila']);
+  assert.deepEqual(procedenciaDe(x1).ignoradas, ['p1']);
+  assert.deepEqual(procedenciaDe(x2).ignoradas, ['p2']);
+  assert.equal(procedenciaDe(oculto), undefined);
+  assert.equal(procedenciaDe(h).ref, 'scroll_fixture.fila');
+  assert.deepEqual(procedenciaDe(h).cadena, ['scroll_fixture.fila']);
+  assert.deepEqual(procedenciaDe(h).problemas, []);
+  assert.deepEqual(procedenciaDe(t).ignoradas, []);
+  assert.equal(procedenciaDe({nodo: {}}), undefined);
 });

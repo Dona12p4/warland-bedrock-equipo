@@ -82,6 +82,14 @@ El revisor (`npm run revisar`, ver el README) es estático: no ejecuta Molang ni
 
 El modo texto no demuestra que el menú se **vea** bien en el juego, y el dibujo JSON UI de F2 es aproximado. La prueba en el juego sigue siendo la validación definitiva.
 
+## Inspector (render/inspector.js)
+
+- Explica el **modelo del simulador**, no al juego: no afirma que el cliente se comporte igual.
+- Predice el clic **de la página** (la misma regla de `buscarBoton`: botón más alto cuya caja, recortada por sus ancestros, contiene el punto).
+- «Tapado» solo ocurre por otro botón válido; una caja que no es botón nunca tapa.
+- Inspecciona el layout estático: con animaciones activas avisa «posición animada: aproximado».
+- Las condiciones (`visible`, `ignored`, variables) ya están resueltas en la escena; el inspector no las reevalúa ni las muestra por caja.
+
 ## Catálogo JSON UI (render/catalogo.js)
 
 - **`controls` y herencia sin verificar**: el catálogo sustituye la lista `controls` de la base por la del derivado (así lo fija el plan). No está confirmado contra el cliente real que Bedrock no las fusione; ningún control del repositorio usa esa combinación. Hay que verificarlo en el juego antes de fiarse.

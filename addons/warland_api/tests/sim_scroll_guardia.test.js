@@ -39,6 +39,25 @@ for (const nombre of ESCENARIOS) {
   });
 }
 
+// Guardia de bytes: la escena completa (no solo las cajas) no cambia al añadir procedencia fuera de banda.
+const SHAS = leer('tests/fixtures/sim/inspector/escenas_sha.json');
+const {localizarCliente} = await imp('tools/simulador/render/cliente_vanilla.mjs');
+for (const nombre of ESCENARIOS) {
+  test(`escenas completas idénticas: ${nombre}`, (t) => {
+    if (nombre === 'exp_journal' && !process.env.WARLAND_EXTERNAL_ROOT) {
+      console.warn('AVISO: guardia de exp_journal omitida: falta WARLAND_EXTERNAL_ROOT');
+      t.skip('falta WARLAND_EXTERNAL_ROOT');
+      return;
+    }
+    if (localizarCliente().disponible !== SHAS[nombre].vanilla) {
+      console.warn(`AVISO: guardia de ${nombre} omitida: el cliente vanilla no coincide con el de la generación`);
+      t.skip('cliente vanilla distinto');
+      return;
+    }
+    assert.deepEqual(capturar(nombre).escenasSha, SHAS[nombre].sha);
+  });
+}
+
 test('dorado sc: las maquetas conservan sus cajas', () => {
   const dorado = leer(path.join(DIR_DORADOS, 'sc.json'));
   const doc = leer('tests/fixtures/sim/motor/sc.json');

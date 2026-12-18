@@ -16,6 +16,7 @@ import {instruccionesDibujo, crearAnimador, avisosFuentes} from '/sim/web/dibujo
 import {pintar} from '/sim/web/dibujo.js';
 import {crearDesplazamiento} from '/sim/render/entrada.js';
 import {enlazarEntrada, conservarTabla} from '/sim/web/entrada_pagina.js';
+import {enlazarInspector} from '/sim/web/inspector_pagina.js';
 
 const $ = (id) => document.getElementById(id);
 const vaciar = (el) => { while (el.firstChild) el.removeChild(el.firstChild); };
@@ -29,6 +30,7 @@ let jugador;
 let menusActivos = !$('vista_menus').hidden;
 let cuadroMenu;
 let avisosMenu = new Set();
+let inspector;
 
 // ---- Modo JSON UI ----
 const ui = {
@@ -179,7 +181,7 @@ async function cargarRouter() {
 }
 
 function refrescar() {
-  if (menusActivos) { pintarFormulario(); pintarPanel(); }
+  if (menusActivos) { pintarFormulario(); pintarPanel(); inspector?.recolocar(); }
 }
 
 function pedirCuadroMenu() {
@@ -255,7 +257,7 @@ async function cargarRecursosJsonUi() {
   ui.payload = d;
   // Maquetación con los anchos de letra del juego (si el cliente los dio); el dibujo usa Monocraft estirado a esos anchos.
   ui.metricas = metricasConAnchos(ui.metricas, d.anchosFuente);
-  ui.entorno = crearEntornoRender({documentos: d.documentos, variablesGlobales: d.variablesGlobales, texturas: d.texturas}, ui.metricas);
+  ui.entorno = crearEntornoRender({documentos: d.documentos, origenes: d.origenes, variablesGlobales: d.variablesGlobales, texturas: d.texturas}, ui.metricas);
   if (d.pantalla && d.pantalla.preset && PRESETS[d.pantalla.preset]) ui.preset = d.pantalla.preset;
   ui.escala = (d.pantalla && d.pantalla.escalaGui) || PRESETS[ui.preset].escalaGui;
   $('preset').value = ui.preset;
@@ -275,7 +277,7 @@ function enlazarControles() {
   $('preset').value = ui.preset;
   $('escala').value = String(ui.escala);
   const cambia = () => { ui.idEscena = undefined; refrescar(); };
-  $('modo').addEventListener('change', () => { ui.modo = $('modo').value; idPintado = undefined; ui.idEscena = undefined; refrescar(); pedirCuadroMenu(); });
+  $('modo').addEventListener('change', () => { inspector?.apagar(); ui.modo = $('modo').value; idPintado = undefined; ui.idEscena = undefined; refrescar(); pedirCuadroMenu(); });
   $('preset').addEventListener('change', () => { ui.preset = $('preset').value; ui.escala = PRESETS[ui.preset].escalaGui; $('escala').value = String(ui.escala); cambia(); });
   $('escala').addEventListener('change', () => { ui.escala = Number($('escala').value); cambia(); });
   window.addEventListener('resize', () => { if (menusActivos && ui.modo === 'json') ajustarMarco(); });
@@ -284,12 +286,18 @@ function enlazarControles() {
     escalaGui: () => espacioUi(ui.preset, ui.escala).escalaGui, activo: () => menusActivos && ui.modo === 'json',
     alCambiar: () => { ui.idEscena = undefined; refrescar(); }, // sin tocar ui.t0: no reinicia animaciones
   });
+  inspector = enlazarInspector({
+    lienzo: $('lienzo'), marco: $('marco'), ventana: window, boton: $('inspeccionar'), panel: $('panel_inspector'), anuncio: $('anuncio_inspector'),
+    escena: () => ui.escena, escalaGui: () => espacioUi(ui.preset, ui.escala).escalaGui, factor: () => ui.k,
+    pantalla: () => { const p = espacioUi(ui.preset, ui.escala); return {w: p.w, h: p.h}; }, activo: () => menusActivos && ui.modo === 'json',
+  });
   enlazarEdicion('jugador', () => jugador);
   enlazarEdicion('mundo', () => world);
   document.addEventListener('studio:visibilidad', (e) => {
     const activa = e.detail.activa && !$('vista_menus').hidden;
     if (menusActivos === activa) return;
     menusActivos = activa;
+    if (!menusActivos) inspector?.apagar();
     if (menusActivos) {
       refrescar();
       pedirCuadroMenu();

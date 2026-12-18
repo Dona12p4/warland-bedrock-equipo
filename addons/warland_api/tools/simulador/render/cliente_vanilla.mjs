@@ -114,6 +114,7 @@ function nombresDeArchivo(ruta) {
 
 export function cargarUiVanilla(cliente) {
   const documentos = [];
+  const nombres = [];
   const avisos = [];
   let variablesGlobales = {};
   const decodificador = new TextDecoder();
@@ -127,9 +128,10 @@ export function cargarUiVanilla(cliente) {
       try { json = JSON.parse(decodificador.decode(bytes)); } catch (e) { avisos.push(`${nombre}: JSON inválido (${e.message})`); continue; }
       if (nombre === '_global_variables.json') { variablesGlobales = {...variablesGlobales, ...json}; continue; }
       documentos.push(json);
+      nombres.push(nombre);
     }
   }
-  return {version: cliente.version, documentos, variablesGlobales, avisos};
+  return {version: cliente.version, documentos, nombres, variablesGlobales, avisos};
 }
 
 const TIPOS = {png: 'image/png', jpg: 'image/jpeg'};

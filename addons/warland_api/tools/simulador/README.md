@@ -116,6 +116,13 @@ Cada `show()` del código del addon aparece como: la **marca** Warland API (`add
 
 El panel lateral muestra: enrutador, jugador, mundo, chat, actionbar, sonidos, scriptevents, errores, avisos, consola (warn/error del addon y del SDK) y la lista **"no simulado"** (APIs que el código tocó y el simulador no implementa, con su conteo).
 
+### Inspector
+
+Responde «¿qué hay en este punto y por qué se pulsa o no?». Muestra el archivo y la cadena `@ref` del elemento que decide, su caja, capa y recorte, `offset`/`size`, bindings, problemas y propiedades ignoradas, si el punto se pulsa (y qué botón) o la causa por la que no, y la pila de cajas bajo el punto con el estado de cada una (`gana`, `tapado`, `recortado`, `fuera de vista`, `no recibe clic`, `botón sin índice`).
+
+- **En la página (JSON UI)**: botón **Inspeccionar** de la barra del lienzo. Con el modo activo, un clic sobre el lienzo no pulsa nada: fija la inspección, la dibuja resaltada (caja y recorte) y escribe el texto en el panel bajo el lienzo. Arrastrar y la rueda siguen desplazando. `Esc` o volver a pulsar el botón salen del modo (con el modo activo `Esc` no cierra el formulario). Solo funciona con clic; no hay hover en vivo ni atajo de teclado.
+- **En headless**: `api.inspeccionar(x, y)` (coordenadas en px UI) devuelve la inspección como objeto determinista; `api.inspeccionTexto(x, y)` devuelve ese mismo resultado ya formateado como el texto del panel; `formatearInspeccion` (`render/inspeccion_texto.js`) da el mismo texto que el panel. No escribe en la traza, no mueve el puntero ni toca la tabla de desplazamiento.
+
 ### Modo `--headless`
 
 `npm run simular -- --headless <escenario>` ejecuta el escenario sin navegador y devuelve una traza JSON (formularios vistos, errores, `noSimulado`). Es la vía para pruebas y para asistentes de IA. Por dentro siempre lanza un proceso hijo propio.

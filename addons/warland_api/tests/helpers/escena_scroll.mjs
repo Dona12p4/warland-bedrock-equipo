@@ -14,12 +14,12 @@ const leer = (f) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'));
 const metricas = cargarMetricas(leer('tools/simulador/web/fuente/metricas.json'));
 const RP = 'tests/fixtures/sim/scroll/rp/ui';
 
-export function escenaDe({archivo = 'scroll_fixture.json', ref, form = {titulo: 't', cuerpo: '', botones: []}, pantalla = {w: 400, h: 300}, vanilla = false, extra = {}, edita}) {
+export function escenaDe({archivo = 'scroll_fixture.json', ref, form = {titulo: 't', cuerpo: '', botones: []}, pantalla = {w: 400, h: 300}, vanilla = false, extra = {}, edita, origenes}) {
   const documentos = [leer(`${RP}/${archivo}`)];
   if (edita) edita(documentos[0]);
   if (vanilla === true) documentos.push(leer(`${RP}/common_scroll.json`));
   if (vanilla === 'minimo') documentos.push(leer('tests/fixtures/sim/catalogo/vanilla_minimo.json'));
-  const {catalogo, medirTexto, tamanoTextura} = crearEntornoRender({documentos, variablesGlobales: {}, texturas: {}}, metricas);
+  const {catalogo, medirTexto, tamanoTextura} = crearEntornoRender({documentos, origenes, variablesGlobales: {}, texturas: {}}, metricas);
   return renderizarRaiz({catalogo, ref, form, pantalla, medirTexto, tamanoTextura, ...extra});
 }
 

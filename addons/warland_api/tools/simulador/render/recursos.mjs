@@ -62,7 +62,7 @@ function leerJson(archivo) {
   return JSON.parse(fs.readFileSync(archivo, 'utf8'));
 }
 
-function documentosDeRp(addonId, rp, avisos) {
+function documentosDeRp(addonId, rp, avisos, origenes) {
   const docs = [];
   const archivoDefs = path.join(rp, 'ui', '_ui_defs.json');
   if (!fs.existsSync(archivoDefs)) return docs;
@@ -75,7 +75,7 @@ function documentosDeRp(addonId, rp, avisos) {
       continue;
     }
     if (rel === 'ui/server_form.json') continue;
-    try { docs.push(leerJson(path.join(rp, rel))); } catch (e) {
+    try { docs.push(leerJson(path.join(rp, rel))); origenes.push(`${addonId}:${rel}`); } catch (e) {
       avisos.push(`${addonId}: ${rel} no se pudo leer: ${e.code === 'ENOENT' ? 'no existe' : sinRutas(e.message, {generico: true})}`);
     }
   }
@@ -140,6 +140,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const avisos = [];
 
   const documentos = [];
+  const origenes = [];
   let variablesGlobales = {};
   const vanilla = {disponible: false};
   let hayCliente = false;
@@ -148,6 +149,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
     avisos.push(...ui.avisos);
     if (ui.documentos.length) {
       documentos.push(...ui.documentos);
+      origenes.push(...ui.nombres.map((n) => `vanilla:${n}`));
       variablesGlobales = {...ui.variablesGlobales};
       vanilla.disponible = true;
       vanilla.version = ui.version ?? cliente.version;
@@ -163,7 +165,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const texturas = {};
   for (const c of registro.consumers) {
     const rp = rps[c.addonId];
-    propios.push(...documentosDeRp(c.addonId, rp, avisos));
+    propios.push(...documentosDeRp(c.addonId, rp, avisos, origenes));
     texturasDeRp(c.addonId, rp, avisos, texturas);
   }
   documentos.push(...propios);
@@ -171,6 +173,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const {serverForm} = buildServerForm(registro, rps, {outRp});
   const combinado = JSON.parse(serializeServerForm(serverForm).toString('utf8'));
   documentos.push(combinado);
+  origenes.push('generado');
 
   const preset = (escenario && escenario.pantalla && escenario.pantalla.preset) || PRESET_POR_DEFECTO;
   if (!Object.hasOwn(PRESETS, preset)) throw new Error(`Escenario ${nombre}: pantalla.preset desconocido: ${preset}`);
@@ -191,7 +194,7 @@ export function cargarRecursosUi({escenario, router = {}, cliente = localizarCli
   const huella = crypto.createHash('sha256')
     .update(JSON.stringify([propios, combinado, texturas, vanilla.version ?? null, preset])).digest('hex');
   const anchosFuente = hayCliente ? leerAnchosFuenteVanilla(cliente) : undefined;
-  return {documentos, variablesGlobales, texturas, vanilla, avisos: avisos.map((a) => sinRutas(a, {generico: true})), huella, anchosFuente, registro, pantalla: {preset, escalaGui: escenario && escenario.pantalla ? escenario.pantalla.escalaGui : undefined}};
+  return {documentos, origenes, variablesGlobales, texturas, vanilla, avisos: avisos.map((a) => sinRutas(a, {generico: true})), huella, anchosFuente, registro, pantalla: {preset, escalaGui: escenario && escenario.pantalla ? escenario.pantalla.escalaGui : undefined}};
 }
 
 /** Resuelve `ruta` por el ancestro existente más profundo (enlaces simbólicos incluidos). */
