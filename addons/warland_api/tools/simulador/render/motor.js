@@ -112,14 +112,32 @@ function crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida}
   }
 
   // Evalúa los bindings del nodo; devuelve las variables locales (o lanza ExpresionNoSoportada).
-  function bindings(props, ctx) {
+  // El formulario estándar decide si reserva espacio según la textura de la
+  // imagen hija. Solo leer su enlace directo de colección, sin recorrer vistas
+  // ni compartir valores con el resto de las filas o de las expresiones.
+  function alcanceTextura(nodo, b, ctx, vars) {
+    if (b.resolve_sibling_scope !== true || !b.source_control_name || !/#texture\b/.test(b.source_property_name ?? '')) return vars;
+    const imagen = nodo.hijos?.find((h) => h.nombre === b.source_control_name && h.tipo === 'image');
+    const prop = imagen?.props;
+    if (!Array.isArray(prop?.bindings)) return vars;
+    const enlace = prop.bindings.find((v) => v?.binding_type === 'collection' && (v.binding_name_override ?? v.binding_name) === '#texture');
+    if (!enlace) return vars;
+    const nombre = enlace.binding_collection_name ?? prop.collection_name ?? ctx.coleccion;
+    const indice = Number.isInteger(prop.collection_index) ? prop.collection_index : ctx.indice;
+    if (nombre !== COLECCION_BOTONES || indice === undefined) return vars;
+    const item = cols[nombre][indice];
+    if (!item || !Object.hasOwn(item, enlace.binding_name)) return vars;
+    return {...vars, '#texture': item[enlace.binding_name]};
+  }
+
+  function bindings(nodo, props, ctx) {
     const vars = {};
     for (const b of Array.isArray(props.bindings) ? props.bindings : []) {
       if (!esObjeto(b)) continue;
       const tipo = b.binding_type ?? 'global';
       if (tipo === 'view') {
         if (typeof b.target_property_name !== 'string') continue;
-        vars[b.target_property_name] = evaluarExpresion(String(b.source_property_name ?? ''), vars);
+        vars[b.target_property_name] = evaluarExpresion(String(b.source_property_name ?? ''), alcanceTextura(nodo, b, ctx, vars));
       } else if (tipo === 'collection') {
         const nombre = b.binding_collection_name ?? ctx.coleccion;
         if (nombre !== undefined && !Object.hasOwn(cols, nombre)) avisar(`colección "${nombre}" desconocida (solo existe ${COLECCION_BOTONES})`);
@@ -166,7 +184,7 @@ function crearProceso({catalogo, form, medirTexto, tamanoTextura, alDesconocida}
     if (vis.valor !== undefined) props.visible = vis.valor;
     let vars;
     try {
-      vars = bindings(base, ctx);
+      vars = bindings(nodo, base, ctx);
     } catch (e) {
       if (!(e instanceof ExpresionNoSoportada)) throw e;
       noSoportado(meta, nodo, nodo.tipo, e.message);

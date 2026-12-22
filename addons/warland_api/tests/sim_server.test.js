@@ -285,7 +285,7 @@ test('world.getMoonPhase (ausente) es un no simulado explícito, no un TypeError
 });
 
 test('importar server.js en un proceso nuevo no deja rastro "no simulado"', () => {
-  const r = spawnSync(process.execPath, ['--import', path.resolve('tools/simulador/node_registro.mjs'), '--input-type=module', '-e',
+  const r = spawnSync(process.execPath, ['--import', pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href, '--input-type=module', '-e',
     `const {sim} = await import(${JSON.stringify(pathToFileURL(path.resolve('tools/simulador/mc/nucleo.js')).href)});
      await import(${JSON.stringify(pathToFileURL(path.resolve('tools/simulador/mc/server.js')).href)});
      console.log('@@' + JSON.stringify(sim.avisos));`], {encoding: 'utf8'});

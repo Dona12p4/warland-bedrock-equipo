@@ -8,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
 const url = (p) => pathToFileURL(path.resolve(p)).href;
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const FIX = path.resolve('tests/fixtures/sim/regresion');
 const SON = path.join(FIX, 'sonidos');
 const {sonidosDeLog} = await import(url('tools/simulador/recorrido/reproducir.mjs'));

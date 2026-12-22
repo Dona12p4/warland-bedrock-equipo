@@ -108,7 +108,7 @@ const cargas = {
     return () => {
       const bloque = crearModuloSeguro(new Block(p.dimension, Math.floor(pos.x), Math.floor(pos.y), Math.floor(pos.z), b.id), 'server.Block');
       emitirEventoMundo('playerInteractWithBlock', cargaEvento({
-        player: p, block: bloque, blockFace: 'Up', faceLocation: {x: pos.x, y: pos.y + 1, z: pos.z}, isFirstEvent: true,
+        player: p, block: bloque, blockFace: 'Up', faceLocation: {x: pos.x - bloque.x, y: 1, z: pos.z - bloque.z}, isFirstEvent: true,
       }, 'PlayerInteractWithBlockAfterEvent'));
     };
   },

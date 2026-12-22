@@ -13,7 +13,7 @@ import {pathToFileURL} from 'node:url';
 const imp = (p) => import(pathToFileURL(path.resolve(p)).href);
 const {resolverRuta, crearServidor} = await imp('tools/simulador/servidor.mjs');
 const {FIXTURE_RPS} = await imp('tests/helpers/fixture_rps.mjs');
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 
 const tmp = (p) => fs.mkdtempSync(path.join(os.tmpdir(), p));
 const raicesReales = (extra = {}) => ({sim: path.resolve('tools/simulador'), wlui: path.resolve('addon/behavior_packs/scripts'), ...extra});

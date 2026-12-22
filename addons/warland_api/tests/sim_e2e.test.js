@@ -12,7 +12,7 @@ import {pathToFileURL} from 'node:url';
 const url = (p) => pathToFileURL(path.resolve(p)).href;
 const imp = (p) => import(url(p));
 const {DEFAULT_EXTERNAL_ROOT} = await imp('tools/router/cli.mjs');
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 
 const RAIZ = process.env.WARLAND_EXTERNAL_ROOT ?? DEFAULT_EXTERNAL_ROOT;
 const SCRIPTS = path.join(RAIZ, 'experiencias/addon/BP/scripts');

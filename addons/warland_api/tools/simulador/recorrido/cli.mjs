@@ -6,7 +6,7 @@ import {parsearRecorrido} from './formato.js';
 import {fileURLToPath} from 'node:url';
 import {sinRutas} from '../sin_rutas.mjs';
 
-const REGISTRO = fileURLToPath(new URL('../node_registro.mjs', import.meta.url));
+const REGISTRO = new URL('../node_registro.mjs', import.meta.url).href;
 const CLI = fileURLToPath(import.meta.url);
 
 const salir = (codigo, texto, destino = process.stdout) => destino.write(texto, () => process.exit(codigo));

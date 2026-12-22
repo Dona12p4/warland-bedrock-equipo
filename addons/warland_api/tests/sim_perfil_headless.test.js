@@ -6,7 +6,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
 const url = (p) => pathToFileURL(path.resolve(p)).href;
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const TIENDA = path.resolve('tests/fixtures/sim/regresion/tienda');
 const TODO = 'await api.avanzar(3); return {form: api.formularioActual(), dibujo: await api.dibujo(), huella: api.huella(), lista: await api.lista()};';
 

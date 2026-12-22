@@ -24,7 +24,6 @@ export const EntitySwingSource = crearModuloSeguro(Object.freeze({
   Mine: 'Mine', None: 'None', ThrowItem: 'ThrowItem', UseItem: 'UseItem',
 }), 'server.EntitySwingSource');
 
-const PASO_RAYO = 0.1;
 const DISTANCIA_RAYO_DEFECTO = 16;
 const ALTURA_OJOS = 1.62;
 
@@ -143,32 +142,41 @@ export class Dimension {
     for (let i = this._cajas.length - 1; i >= 0; i--) if (dentro(this._cajas[i], x, y, z)) return this._cajas[i].id;
     return 'minecraft:air';
   }
-  /** Muestreo de pasos de 0,1 sobre las cajas: aproximado (no es un DDA exacto). */
+  /** Primer cruce de celdas de la cuadrícula. El simulador solo representa cubos completos. */
   getBlockFromRay(origen, direccion, opciones = {}) {
     avisarOpcionesNoSimuladas(opciones, ['maxDistance'], 'server.Dimension.getBlockFromRay');
     const o = vec3(origen, 'origen');
     const d = vec3(direccion, 'dirección');
     const largo = Math.hypot(d.x, d.y, d.z);
-    if (largo === 0 || !this._chunksCargados) return undefined;
     const maxDistancia = opciones.maxDistance ?? DISTANCIA_RAYO_DEFECTO;
-    const u = {x: d.x / largo, y: d.y / largo, z: d.z / largo};
-    let previo = [Math.floor(o.x), Math.floor(o.y), Math.floor(o.z)];
-    const pasos = Math.floor(maxDistancia / PASO_RAYO);
-    for (let i = 0; i <= pasos; i++) {
-      const t = i * PASO_RAYO;
-      const p = {x: o.x + u.x * t, y: o.y + u.y * t, z: o.z + u.z * t};
-      const actual = [Math.floor(p.x), Math.floor(p.y), Math.floor(p.z)];
-      const tipo = this._tipoEn(...actual);
+    if (!largo || !Number.isFinite(largo) || !this._chunksCargados || !this._cajas.length
+      || !Number.isFinite(maxDistancia) || maxDistancia < 0) return undefined;
+    const p = [o.x, o.y, o.z];
+    const u = [d.x, d.y, d.z].map((v) => v / largo);
+    const celda = p.map(Math.floor);
+    const paso = u.map(Math.sign);
+    const borde = (i) => paso[i] === 0 ? Infinity : (celda[i] + (paso[i] > 0 ? 1 : 0) - p[i]) / u[i];
+    const proximo = [borde(0), borde(1), borde(2)];
+    let cara = 'Up'; // Si el origen está dentro de un sólido se conserva la convención del simulador.
+    let t = 0;
+    while (t <= maxDistancia) {
+      const tipo = this._tipoEn(...celda);
       if (tipo !== 'minecraft:air') {
-        const eje = [0, 1, 2].find((k) => actual[k] !== previo[k]);
-        const comp = ['x', 'y', 'z'][eje ?? 1];
-        const cara = eje === undefined ? 'Up'
-          : ({x: u.x > 0 ? 'West' : 'East', y: u.y > 0 ? 'Down' : 'Up', z: u.z > 0 ? 'North' : 'South'})[comp];
-        const faceLocation = {...p};
-        if (eje !== undefined) faceLocation[comp] = u[comp] > 0 ? actual[eje] : actual[eje] + 1;
-        return {block: crearModuloSeguro(new Block(this, ...actual, tipo), 'server.Block'), face: cara, faceLocation};
+        const local = (i) => Math.max(0, Math.min(1, p[i] + u[i] * t - celda[i]));
+        const faceLocation = {x: local(0), y: local(1), z: local(2)};
+        return {block: crearModuloSeguro(new Block(this, ...celda, tipo), 'server.Block'), face: cara, faceLocation};
       }
-      previo = actual;
+      t = Math.min(...proximo);
+      if (t > maxDistancia) break;
+      // Una arista avanza por ambos ejes. Las celdas que solo se tocan en un punto quedan fuera.
+      const eje = proximo.indexOf(t);
+      cara = (paso[eje] > 0 ? ['West', 'Down', 'North'] : ['East', 'Up', 'South'])[eje];
+      for (let i = 0; i < 3; i++) {
+        if (proximo[i] !== t) continue;
+        celda[i] += paso[i];
+        if (!Number.isSafeInteger(celda[i])) return undefined;
+        proximo[i] = borde(i);
+      }
     }
     return undefined;
   }

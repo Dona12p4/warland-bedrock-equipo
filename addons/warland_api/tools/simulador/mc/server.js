@@ -88,21 +88,55 @@ export class ItemStack {
     this._lore = [];
   }
   get maxAmount() { return 64; }
-  getLore() { return [...this._lore]; }
-  setLore(lore) { this._lore = lore ? [...lore] : []; }
+  getLore() { return this._lore.map((x) => typeof x === 'string' ? x : x.text ?? x.translate ?? ''); }
+  getRawLore() { return this._lore.map((x) => typeof x === 'string' ? {text: x} : JSON.parse(JSON.stringify(x))); }
+  setLore(lore) { this._lore = lore ? JSON.parse(JSON.stringify(lore)) : []; }
   clone() {
     const c = new ItemStack(this.typeId, this.amount);
     c.nameTag = this.nameTag;
-    c._lore = [...this._lore];
+    c.setLore(this._lore);
     return c;
   }
 }
 
-function crearContenedor(tamano = 36) {
+// Referencia a la posición. Leer el objeto entrega una copia, escribir actualiza el inventario.
+function crearRanura(ranuras, i, vigente) {
+  if (!Number.isInteger(i) || i < 0 || i >= ranuras.length) throw new RangeError('Ranura fuera del inventario');
+  const leer = () => {
+    if (!vigente()) throw new Error('Ranura no válida');
+    return ranuras[i];
+  };
+  const exigir = () => {
+    const obj = leer();
+    if (!obj) throw new Error('Ranura vacía');
+    return obj;
+  };
+  return crearModuloSeguro({
+    get isValid() { return vigente(); },
+    hasItem() { return leer() !== undefined; },
+    getItem() { return leer()?.clone(); },
+    setItem(obj) { leer(); ranuras[i] = obj?.clone(); },
+    get typeId() { return exigir().typeId; },
+    get amount() { return exigir().amount; },
+    set amount(n) {
+      const obj = exigir();
+      if (!Number.isInteger(n) || n < 1) throw new RangeError('Cantidad inválida');
+      obj.amount = Math.min(n, obj.maxAmount);
+    },
+    get nameTag() { return exigir().nameTag; },
+    set nameTag(nombre) { exigir().nameTag = nombre; },
+    getLore() { return exigir().getLore(); },
+    getRawLore() { return exigir().getRawLore(); },
+    setLore(lineas) { exigir().setLore(lineas); },
+  }, 'server.ContainerSlot');
+}
+
+function crearContenedor(tamano = 36, vigente = () => true) {
   const ranuras = new Array(tamano).fill(undefined);
   return {
     get size() { return tamano; },
     get emptySlotsCount() { return ranuras.filter((r) => !r).length; },
+    getSlot(i) { return crearRanura(ranuras, i, vigente); },
     getItem(i) { return ranuras[i]; },
     setItem(i, item) { ranuras[i] = item; },
     addItem(item) {
@@ -127,7 +161,8 @@ export class Player extends Entity {
     this._modo = modo ?? GameMode.Survival;
     this._enSuelo = enSuelo ?? true;
     if (velocidad) this._vel = {x: velocidad[0], y: velocidad[1], z: velocidad[2]};
-    this._inventario = {typeId: 'minecraft:inventory', container: crearContenedor()};
+    this._ranuraActiva = 0;
+    this._inventario = {typeId: 'minecraft:inventory', container: crearContenedor(36, () => this.isValid)};
     for (const item of inventario || []) this._inventario.container.addItem(item);
     this.onScreenDisplay = {
       setActionBar: (texto) => { sim.registrar('actionbar', {jugador: this.name, texto: String(texto)}); },
@@ -143,6 +178,11 @@ export class Player extends Entity {
       clear: () => { this._camaraClear(); },
       fade: (opciones) => { this._camaraFade(opciones); },
     }, 'server.Player.camera');
+  }
+  get selectedSlotIndex() { return this._ranuraActiva; }
+  set selectedSlotIndex(i) {
+    if (!Number.isInteger(i) || i < 0 || i > 8) throw new RangeError('Selecciona una ranura entre 0 y 8');
+    this._ranuraActiva = i;
   }
   /** `extra` (`via`) lo pone el intérprete de comandos. */
   _camaraSet(preset, opciones, extra = {}) {

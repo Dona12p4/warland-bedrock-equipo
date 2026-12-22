@@ -143,7 +143,9 @@ if (OMITIR) console.warn(OMITIR);
 
 test('cliente real: version, namespaces y textura PNG', {skip: OMITIR}, () => {
   const u = cargarUiVanilla(real);
-  const mayor = fs.readdirSync(path.dirname(real.dirVersion)).filter((n) => /^\d+(\.\d+){2,3}$/.test(n))
+  const seleccion = process.env.WARLAND_BEDROCK_VERSION_DIR;
+  if (seleccion) assert.equal(real.dirVersion, path.resolve(seleccion));
+  const mayor = seleccion ? path.basename(path.resolve(seleccion)) : fs.readdirSync(path.dirname(real.dirVersion)).filter((n) => /^\d+(\.\d+){2,3}$/.test(n))
     .sort((a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); for (let i = 0; i < 4; i++) { const d = (x[i] ?? 0) - (y[i] ?? 0); if (d) return d; } return 0; }).pop();
   assert.equal(u.version, mayor);
   assert.ok(u.documentos.some((d) => d.namespace === 'server_form' && Object.keys(d).some((k) => k.split('@')[0] === 'long_form')));
@@ -181,3 +183,68 @@ test('guardia de licencia: ningún brarchive ni archivo con la magia en el repo'
     assert.ok(!(n === 8 && b.equals(Buffer.from(MAGIA))), `${f} empieza con la magia brarchive`);
   }
 });
+
+test('las imágenes de las carpetas vanilla versionadas completan el catálogo, sin afectar a la UI', async () => {
+  const raiz = tmp();
+  clienteFalso(raiz, '1.26.71.1');
+  const c = localizarCliente({env: {}, raiz});
+  const rp = path.dirname(c.dirVanilla);
+  const {listarVanilla} = await imp('tools/simulador/render/cliente_vanilla.mjs');
+  const clave = 'textures/items/echo_shard';
+  const capas = ['vanilla_1.2.9', 'vanilla_1.2.10', 'vanilla_1.3.0.bol-orig', 'otra_1.5.0'];
+  for (const [i, dir] of capas.entries()) {
+    escribir(path.join(rp, dir, '__brarchive/textures/items.brarchive'), escribirBrarchive([
+      ['echo_shard.png', png(10+i, 16)], ['echo_shard.json', '{"nineslice":3}'], ['existente.png', png(1, 2)]
+    ]));
+    escribir(path.join(rp, dir, 'ui/extra.json'), '{}');
+  }
+  escribir(path.join(c.dirVanilla, 'textures/items/existente.png'), png(7, 8));
+  escribir(path.join(rp, capas[0], 'textures/blocks/suelto.png'), png(4, 5));
+  escribir(path.join(rp, capas[2], 'textures/items/ajeno.png'), png(8, 9));
+  const antes = cargarUiVanilla(c);
+  assert.deepEqual(indiceTexturasVanilla(c, [clave])[clave], {ancho:11, alto:16, nineslice:{nineslice:3}});
+  assert.deepEqual(medirImagen(leerArchivoVanilla(c, clave+'.png')), {ancho:11, alto:16});
+  assert.ok(existeArchivoVanilla(c, clave+'.png'));
+  assert.deepEqual(listarVanilla(c, 'textures/items').filter(x=>x.endsWith('.png')), [clave+'.png','textures/items/existente.png']);
+  assert.equal(medirImagen(leerTexturaVanilla(c, 'textures/items/existente').bytes).ancho, 7);
+  assert.equal(medirImagen(leerTexturaVanilla(c, 'textures/blocks/suelto').bytes).alto, 5);
+  assert.equal(leerArchivoVanilla(c, 'ui/extra.json'), undefined);
+  assert.equal(leerTexturaVanilla(c, 'textures/items/ajeno'), undefined);
+  assert.equal(leerTexturaVanilla(c, 'textures/items/desconocido'), undefined);
+  assert.equal(leerArchivoVanilla(c, 'textures/../textures/items/echo_shard.png'), undefined);
+  assert.deepEqual(cargarUiVanilla(c),antes);
+});
+
+
+test('las capas se consultan una vez por cliente y las entradas vacías no ocultan versiones anteriores', () => {
+  const instancias = [tmp(), tmp()].map((raiz, i) => {
+    clienteFalso(raiz, '1.26.71.1');
+    const cliente = localizarCliente({env: {}, raiz});
+    const rp = path.dirname(cliente.dirVanilla);
+    escribir(path.join(rp,'vanilla_1.20.0/__brarchive/textures/items.brarchive'), escribirBrarchive([
+      ['echo_shard.png', Buffer.alloc(0)], ['otra.jpg', png(21, 8)]
+    ]));
+    escribir(path.join(rp,'vanilla_1.19.80/textures/items/echo_shard.png'), png(12+i, 12));
+    escribir(path.join(rp,'vanilla_1.19.80/textures/items/otra.png'), png(19, 8));
+    return cliente;
+  });
+  const readdir = fs.readdirSync;
+  const consultas = [];
+  try {
+    fs.readdirSync = function(dir, ...args) {
+      if (path.basename(dir) === 'resource_packs') consultas.push(dir);
+      return readdir(dir, ...args);
+    };
+    for (const [i, c] of instancias.entries()) {
+      for (let intento = 0; intento < 2; intento++) {
+        const t = leerTexturaVanilla(c, 'textures/items/echo_shard');
+        assert.equal(medirImagen(t.bytes).ancho, 12+i);
+        assert.equal(leerTexturaVanilla(c, 'textures/items/otra')?.tipo, 'image/jpeg');
+      }
+    }
+  } finally {
+    fs.readdirSync = readdir;
+  }
+  assert.deepEqual(consultas, instancias.map(c => path.dirname(c.dirVanilla)));
+});
+

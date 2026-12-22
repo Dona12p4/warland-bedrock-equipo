@@ -10,7 +10,7 @@ import {pathToFileURL} from 'node:url';
 
 const url = (p) => pathToFileURL(path.resolve(p)).href;
 const imp = (p) => import(url(p));
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const {pngSolido} = await imp('tools/simulador/muestras/png.mjs');
 const {medirImagen} = await imp('tools/simulador/render/imagen.js');
 

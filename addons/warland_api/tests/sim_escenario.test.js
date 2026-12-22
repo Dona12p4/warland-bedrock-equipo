@@ -10,7 +10,7 @@ import {pathToFileURL} from 'node:url';
 const imp = (p) => import(pathToFileURL(path.resolve(p)).href);
 const {validarEscenario, cargarEscenario, listarEscenarios, registroEfectivo} = await imp('tools/simulador/escenario.mjs');
 const {sim} = await imp('tools/simulador/mc/nucleo.js');
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const url = (p) => pathToFileURL(path.resolve(p)).href;
 
 const base = {nombre: 'x', jugador: {id: 'j1', name: 'Ana', dimension: 'minecraft:overworld'}, abrir() {}};
