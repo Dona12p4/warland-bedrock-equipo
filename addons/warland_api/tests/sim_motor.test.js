@@ -155,10 +155,10 @@ test('dimensión no soportada: se avisa y se marca sin romper el dibujo', () => 
 });
 
 test('ruta elegida equivale a explainTitle con el server_form combinado de los RP de prueba', async () => {
-  const {buildServerForm, PROBE_TOKEN} = await import(path.resolve('tools/router/generate.mjs'));
-  const {loadRegistry} = await import(path.resolve('tools/router/registry.mjs'));
-  const {explainTitle} = await import(path.resolve('tools/router/explain.mjs'));
-  const {FIXTURE_RPS} = await import(path.resolve('tests/helpers/fixture_rps.mjs'));
+  const {buildServerForm, PROBE_TOKEN} = await import(pathToFileURL(path.resolve('tools/router/generate.mjs')).href);
+  const {loadRegistry} = await import(pathToFileURL(path.resolve('tools/router/registry.mjs')).href);
+  const {explainTitle} = await import(pathToFileURL(path.resolve('tools/router/explain.mjs')).href);
+  const {FIXTURE_RPS} = await import(pathToFileURL(path.resolve('tests/helpers/fixture_rps.mjs')).href);
   const {variablesPlataforma} = await imp('pantalla.js');
   const registro = loadRegistry(path.resolve('registro/consumidores.json'));
   const {serverForm} = buildServerForm(registro, FIXTURE_RPS, {outRp: path.resolve('addon/resource_packs')});
@@ -328,4 +328,41 @@ test('maqueta de plantilla de scroll (sin cliente): un solo input_panel, conteni
   assert.deepEqual(e.noSoportados, []);
   assert.ok(caja(e, 'texto').w > 0);
   assert.equal(caja(e, 'visor').w, 95);
+});
+
+function listaConImagen({fuente = 'imagen', resolver = true, indice, expresion = "(not (#texture = ''))", adicional = []} = {}) {
+  const doc = fx('m');
+  doc.entrada_boton = {
+    type: 'panel', size: [32, 32],
+    bindings: [
+      {binding_type: 'view', resolve_sibling_scope: resolver, source_control_name: fuente, source_property_name: expresion, target_property_name: '#visible'},
+      ...adicional,
+    ],
+    controls: [{imagen: {
+      type: 'image', size: [20, 20], ...(indice === undefined ? {} : {collection_index: indice}),
+      bindings: [{binding_type: 'collection', binding_collection_name: 'form_buttons', binding_name: '#form_button_texture', binding_name_override: '#texture'}],
+    }}],
+  };
+  const env = crearEntornoRender({documentos: [doc], texturas: TEXTURAS}, METRICAS_PRUEBA);
+  const form = botones('a', {texto: 'b', icono: 'textures/icono_ok'}, 'c', {texto: 'd', icono: 'textures/tiene'});
+  return cajasVisibles(raiz(env, 'm.lista', form)).filter((c) => c.nombre === 'imagen').map((c) => c.nodo.props.texture);
+}
+
+test('la columna del icono solo se reserva en las filas con textura', () => {
+  assert.deepEqual(listaConImagen(), ['textures/icono_ok', 'textures/tiene']);
+});
+
+test('la dependencia del panel usa el índice explícito de la imagen', () => {
+  assert.deepEqual(listaConImagen({indice: 1}), Array(4).fill('textures/icono_ok'));
+  assert.deepEqual(listaConImagen({indice: 0}), []);
+});
+
+test('un nombre distinto o una vista sin alcance no toman el icono de un hijo', () => {
+  assert.deepEqual(listaConImagen({fuente: 'otra'}), []);
+  assert.deepEqual(listaConImagen({resolver: false}), []);
+});
+
+test('la textura del hijo sigue confinada a la expresión que la pide', () => {
+  const adicional = [{binding_type: 'view', source_property_name: "(#texture = '')", target_property_name: '#visible'}];
+  assert.deepEqual(listaConImagen({adicional}), [undefined, 'textures/icono_ok', undefined, 'textures/tiene']);
 });
