@@ -20,7 +20,7 @@ const aTexto = (e) => (e && e.message ? e.message : String(e));
 function arrancarHijo(nombre, dir, tiempoMs, animacion) {
   // Las fuentes de criaturas van al hijo por el entorno: el servidor del hijo las lee de `WARLAND_SIM_ANIM_FUENTES`.
   const env = animacion ? {...process.env, WARLAND_SIM_ANIM_FUENTES: JSON.stringify(animacion)} : process.env;
-  const hijo = spawn(process.execPath, ['--import', path.join(AQUI, 'node_registro.mjs'), path.join(AQUI, 'servidor_hijo.mjs'), '--escenarios', dir, nombre], {cwd: RAIZ, env, stdio: ['pipe', 'pipe', 'pipe']});
+  const hijo = spawn(process.execPath, ['--import', new URL('./node_registro.mjs', import.meta.url).href, path.join(AQUI, 'servidor_hijo.mjs'), '--escenarios', dir, nombre], {cwd: RAIZ, env, stdio: ['pipe', 'pipe', 'pipe']});
   process.stderr.write(`hijo ${hijo.pid} para ${nombre}\n`);
   const estado = {proceso: hijo, nombre, url: undefined, vivo: true, salida: new Promise((r) => hijo.once('exit', () => { estado.vivo = false; r(); }))};
   let cola = [];

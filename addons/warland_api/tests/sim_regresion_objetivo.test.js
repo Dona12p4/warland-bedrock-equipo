@@ -8,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
 const url = (p) => pathToFileURL(path.resolve(p)).href;
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const TIENDA = path.resolve('tests/fixtures/sim/regresion/tienda');
 await import(url('tools/simulador/node_registro.mjs')); // antes de cualquier módulo del simulador
 const {resolverScroll, puntoDeBoton, planArrastre, centroDeVista} = await import(url('tools/simulador/recorrido/objetivo.js'));

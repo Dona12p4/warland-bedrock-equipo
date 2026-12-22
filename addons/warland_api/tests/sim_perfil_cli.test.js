@@ -7,7 +7,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const OVERRIDES = {
   exp: 'tests/fixtures/rps/experiencias', venue: 'tests/fixtures/rps/venue', cajero: 'tests/fixtures/rps/cajero', warland_ui: 'tests/fixtures/rps/warland_ui',
 };

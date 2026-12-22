@@ -12,7 +12,7 @@ const salir = (codigo, texto, destino = process.stdout) => destino.write(texto, 
 const PANTALLAS = ['grabada', 'movil'];
 const RAIZ = fileURLToPath(new URL('../../..', import.meta.url)); // el hijo resuelve ./tools/... contra su cwd
 const HIJO = fileURLToPath(new URL('./hijo.mjs', import.meta.url));
-const REGISTRO = fileURLToPath(new URL('../node_registro.mjs', import.meta.url));
+const REGISTRO = new URL('../node_registro.mjs', import.meta.url).href;
 const USO = 'uso: npm run regresion -- <carpeta> [--aprobar] [--pantallas grabada,movil] [--caso nombre] [--escenarios dir]';
 
 function leerBueno(dir) {

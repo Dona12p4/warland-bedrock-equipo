@@ -8,7 +8,7 @@ import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 
 const {generarImportMap, ESPECIFICADORES} = await import(pathToFileURL(path.resolve('tools/simulador/especificadores.js')).href);
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const nucleo = pathToFileURL(path.resolve('tools/simulador/mc/nucleo.js')).href;
 const hijo = (codigo, extra = []) => spawnSync(process.execPath, ['--import', registro, ...extra, '--input-type=module', '-e', codigo], {encoding: 'utf8'});
 

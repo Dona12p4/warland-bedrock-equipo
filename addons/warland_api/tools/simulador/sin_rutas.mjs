@@ -25,6 +25,11 @@ export function sinRutas(mensaje, {generico = false} = {}) {
   for (const [ruta, marca] of sustituciones.map(([r, x]) => [r.replace(/[\\/]+$/, ''), x]).sort((a, b) => b[0].length - a[0].length)) {
     if (ruta.length > 1) m = m.replace(new RegExp(`${ruta.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=[\\\\/]|$|[^\\p{L}\\p{N}_.@+-])`, 'gu'), () => marca);
   }
+  // Los mensajes del proceso hijo pueden usar otra unidad o una carpeta compartida.
+  // La marca de una raíz conocida ya la sustituyó el bucle anterior.
+  if (generico) {
+    m = m.replace(/(?<![\p{L}\p{N}_.~-])(?:[A-Za-z]:[\\/]|\\\\|~\\)(?:[^\\/:*?"'<>|\r\n]+[\\/])*([^\\/:*?"'<>|\s,;)]*)/gu, '<ruta>/$1');
+  }
   // Una ruta sigue a una marca (`<raíz externa>/x/y`) o ya está sustituida: no se toca. Los directorios pueden llevar
   // espacios internos ("Mis packs/..."); el último segmento no (no hay forma de saber dónde acaba la ruta en el texto).
   const SEG = '[\\p{L}\\p{N}_.@+-]+';

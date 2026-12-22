@@ -9,7 +9,7 @@ import {mundoPorDefecto as mundoDefecto} from './fuentes_criaturas.mjs';
 import {sinRutas} from '../sin_rutas.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
-const REGISTRO = path.join(AQUI, '..', 'node_registro.mjs');
+const REGISTRO = new URL('../node_registro.mjs', import.meta.url).href;
 const HIJO = path.join(AQUI, 'script_hijo.mjs');
 const MARCA = '\n@@RESULTADO_SCRIPT@@';
 const MAX_SALIDA = 64 * 1024 * 1024;
@@ -19,7 +19,7 @@ const MEMORIA_MB = 400;
 const limpio = (t) => sinRutas(t, {generico: true});
 /** Texto que parece contener una ruta del sistema de archivos (URL file:, unidad de Windows o ruta absoluta de dos o más tramos). */
 export function pareceRuta(t) {
-  return /file:\/\//.test(t) || /(?:^|[\s"'`(=:,[])[A-Za-z]:\\/.test(t) || /(?:^|[\s"'`(=:,[])\/[\w.@+-]+\/[\w.@+-]/.test(t);
+  return /file:\/\//.test(t) || /(?:^|[\s"'`(=:,[])(?:[A-Za-z]:[\\/]|\\\\)/.test(t) || /(?:^|[\s"'`(=:,[])\/[\w.@+-]+\/[\w.@+-]/.test(t);
 }
 function limpiarProfundo(v) {
   if (typeof v === 'string') return pareceRuta(v) ? limpio(v) : v;

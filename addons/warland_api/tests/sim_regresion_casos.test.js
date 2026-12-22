@@ -11,7 +11,7 @@ const {entornoDelHijo, ENTORNO_EXTERNO} = await import(pathToFileURL(path.resolv
 const temporales = [];
 test.after(() => { for (const d of temporales) fs.rmSync(d, {recursive: true, force: true}); });
 
-const registro = path.resolve('tools/simulador/node_registro.mjs');
+const registro = pathToFileURL(path.resolve('tools/simulador/node_registro.mjs')).href;
 const FIX = path.resolve('tests/fixtures/sim/regresion');
 const INEXISTENTE = path.join(os.tmpdir(), 'wl-regresion-casos-no-existe');
 const LIMPIO = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('WARLAND_')));

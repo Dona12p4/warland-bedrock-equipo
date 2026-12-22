@@ -101,7 +101,7 @@ async function main(argv) {
   if (!disponibles.includes(opts.nombre)) { uso(disponibles, `Escenario "${opts.nombre}" no existe.`); return 1; }
 
   if (opts.headless) {
-    const r = spawnSync(process.execPath, ['--import', path.join(AQUI, 'node_registro.mjs'), path.join(AQUI, 'headless.mjs'), ...(dir ? ['--escenarios', dir] : []), opts.nombre], {stdio: 'inherit'});
+    const r = spawnSync(process.execPath, ['--import', new URL('./node_registro.mjs', import.meta.url).href, path.join(AQUI, 'headless.mjs'), ...(dir ? ['--escenarios', dir] : []), opts.nombre], {stdio: 'inherit'});
     return r.status ?? 1;
   }
   const {crearLanzador} = await import('./lanzador.mjs');

@@ -189,12 +189,69 @@ function partirRel(rel) {
   return {dir: i < 0 ? '' : rel.slice(0, i), base: rel.slice(i + 1).toLowerCase()};
 }
 
-/** Bytes de un archivo del cliente vanilla, solo lectura y sin copiar (vista sobre el brarchive; no modificar) (`rel` con `/`): primero `dirVanilla`, luego `dirVanillaBase`; brarchive sin distinguir mayúsculas o suelto. Nunca `*.bol-orig`; rechaza `..`. */
+// Se conservan las raíces habituales. Solo se consultan imágenes de
+// vanilla_X.Y.Z si faltan, sin mezclar sus fuentes o definiciones de UI.
+// El cliente apunta a una instalación fija durante la simulación.
+const indicesVersion = new WeakMap();
+
+function capasDe(cliente) {
+  if (indicesVersion.has(cliente)) return indicesVersion.get(cliente);
+  const estado = {raices: [], directorios: new Map()};
+  indicesVersion.set(cliente, estado);
+  if (!cliente.dirVersion || !cliente.dirVanilla) return estado;
+  const rp = path.join(cliente.dirVersion, 'data/resource_packs');
+  if (path.resolve(cliente.dirVanilla) !== path.resolve(rp, 'vanilla')) return estado;
+  estado.raices = soloDirs(rp)
+    .filter((e) => e.isDirectory() && /^vanilla_\d+\.\d+\.\d+$/.test(e.name))
+    .map((e) => e.name)
+    .sort((a, b) => comparar(b.slice(8), a.slice(8)))
+    .map((nombre) => path.join(rp, nombre));
+  return estado;
+}
+
+// Leer los nombres por carpeta bajo demanda. Pedir un objeto no debería
+// descomprimir todos los archivos de entidades, bloques o entorno.
+function imagenesDe(cliente, dir) {
+  const {raices, directorios} = capasDe(cliente);
+  if (directorios.has(dir)) return directorios.get(dir);
+  const indice = new Map();
+  for (const raiz of raices) {
+    const nombres = nombresDeArchivo(path.join(raiz, '__brarchive', dir + '.brarchive')) ?? [];
+    const sueltos = soloDirs(path.join(raiz, dir)).filter((e) => e.isFile()).map((e) => e.name);
+    for (const nombre of [...nombres, ...sueltos]) {
+      if (!/\.(png|jpg)$/i.test(nombre)) continue;
+      const clave = nombre.toLowerCase();
+      if (!indice.has(clave)) indice.set(clave, new Set());
+      indice.get(clave).add(raiz);
+    }
+  }
+  directorios.set(dir, indice);
+  return indice;
+}
+
+function* raicesPara(cliente, dir, base, textura = false) {
+  yield* raicesDe(cliente);
+  if (dir !== 'textures' && !dir.startsWith('textures/')) return;
+  if (!textura && !/\.(png|jpg)$/.test(base)) return;
+  const indice = imagenesDe(cliente, dir);
+  if (!textura) {
+    yield* indice.get(base) ?? [];
+    return;
+  }
+  const png = indice.get(base + '.png'), jpg = indice.get(base + '.jpg');
+  if (!png || !jpg) {
+    yield* png ?? jpg ?? [];
+    return;
+  }
+  for (const raiz of capasDe(cliente).raices) if (png.has(raiz) || jpg.has(raiz)) yield raiz;
+}
+
+/** Bytes de un archivo del cliente vanilla, solo lectura y sin copiar (vista sobre el brarchive; no modificar) (`rel` con `/`): `dirVanilla`, luego `dirVanillaBase` y, para imágenes ausentes, carpetas versionadas; brarchive sin distinguir mayúsculas o suelto. Nunca `*.bol-orig`; rechaza `..`. */
 export function leerArchivoVanilla(cliente, rel) {
   const limpia = typeof rel === 'string' ? normalizarRel(rel) : undefined;
   if (!limpia || !cliente) return undefined;
   const {dir, base} = partirRel(limpia);
-  for (const raiz of raicesDe(cliente)) {
+  for (const raiz of raicesPara(cliente, dir, base)) {
     const r = leerEnRaiz(raiz, dir, base);
     if (r) return r.bytes;
   }
@@ -206,7 +263,10 @@ export function existeArchivoVanilla(cliente, rel) {
   const limpia = typeof rel === 'string' ? normalizarRel(rel) : undefined;
   if (!limpia || !cliente) return false;
   const {dir, base} = partirRel(limpia);
-  return raicesDe(cliente).some((raiz) => leerEnRaiz(raiz, dir, base, true));
+  for (const raiz of raicesPara(cliente, dir, base)) {
+    if (leerEnRaiz(raiz, dir, base, true)) return true;
+  }
+  return false;
 }
 
 function soloDirs(ruta) {
@@ -217,8 +277,21 @@ function soloDirs(ruta) {
 export function listarVanilla(cliente, dirRel) {
   const raiz0 = typeof dirRel === 'string' ? normalizarRel(dirRel) : undefined;
   if (!raiz0 || !cliente) return [];
+  const salida = listarRaices(raicesDe(cliente), raiz0);
+  if (raiz0 !== 'textures' && !raiz0.startsWith('textures/')) return salida;
+  const vistas = new Set(salida.map((ruta) => ruta.toLowerCase()));
+  for (const ruta of listarRaices(capasDe(cliente).raices, raiz0)) {
+    const clave = ruta.toLowerCase();
+    if (!/\.(png|jpg)$/i.test(ruta) || vistas.has(clave)) continue;
+    vistas.add(clave);
+    salida.push(ruta);
+  }
+  return salida.sort();
+}
+
+function listarRaices(raices, raiz0) {
   const salida = new Set();
-  for (const raiz of raicesDe(cliente)) {
+  for (const raiz of raices) {
     const vistos = new Set();
     const andar = (rel) => {
       if (vistos.has(rel)) return;
@@ -243,7 +316,7 @@ export function leerTexturaVanilla(cliente, ruta) {
   const limpia = String(ruta).replace(/\\/g, '/').replace(/^\/+/, '');
   const {dir, base} = partirRel(limpia);
   if (!base || limpia.split('/').includes('..')) return undefined;
-  for (const raiz of raicesDe(cliente)) {
+  for (const raiz of raicesPara(cliente, dir, base, true)) {
     for (const ext of ['png', 'jpg']) {
       const r = leerEnRaiz(raiz, dir, `${base}.${ext}`);
       if (!r) continue;
