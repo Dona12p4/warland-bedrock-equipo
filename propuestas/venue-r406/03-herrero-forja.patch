@@ -1,0 +1,431 @@
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forge.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forge.js
+index 5d57b721054a9ab59634c651bf014d1a36083142..db622a6b3b15545a50eecb7ad65237ce1c487403 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forge.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forge.js
+@@ -6,13 +6,13 @@ import { FORGE_MSG as M, FORGE_SAMPLE_LORE, forgePreview, forgeDaggersPreview, f
+ import { FORGE_RECIPES, ASSEMBLY_RECIPES, isAssembly, ForgeError, canonical, sameItem, makeForgePlan, makeAssemblyPlan } from '../equipment/ForgePlan.js';
+ import { applyForge, recoverForge, assertForgeRecord } from '../equipment/ForgeRecovery.js';
+ import { requireVenueOperator, isVenueOperator } from './Permissions.js';
+-import { FORGE_FUEL, FORGE_RECEIPT, withForgeFuel, assertPurchase, applyPurchase, recoverPurchase, retryPurchase } from '../equipment/ForgePurchase.js';
++import { FORGE_FUEL, FORGE_RECEIPT, withForgeFuel, makeAssemblyPurchasePlan, assertPurchase, applyPurchase, recoverPurchase, retryPurchase } from '../equipment/ForgePurchase.js';
+ import { isCameraActive } from './Presentation.js';
+ import { smithForgeToken, smithVisitId } from './SmithPreview.js';
+ import { SMITH_VISIT as VISIT, SMITH_VISIT_TEXT as VT } from '../config/SmithVisit.js';
+ import { assertQuota, quotaUsed, creditQuota } from '../core/SmithVisit.js';
+ import { FORGE_CATALOG as C, FORGE_OFFERS, SAMPLE_OFFERS, FORGE_ICONS, offerLabel, offerCost, pieceLabel } from '../config/ForgeCatalog.js';
+-const TAG = 'warland_venue:forge_lab', SESSION = 'warland_venue:forge_session';
++import { SMITH_PREVIEW as SMITH } from '../config/SmithPreview.js';
+ const SAMPLE = 'warland_venue:forge_sample';
+ const PAUSE = 'warland_venue:forge_test_pause', PAUSED = 'warland_venue:forge_test_paused';
+ class ForgeTestPause extends Error {
+@@ -59,6 +59,11 @@ function settleQuota(p, r) { if (r.stage === 'committed' && r.visitId) {
+         j.write(creditQuota(q, r.visitId, r.id));
+ } }
+ function quotaLine(p, id) { return id ? `Forjas disponibles en esta visita: ${VISIT.limit - quotaUsed(quotaJournal(p).read(), id)}/${VISIT.limit}\n\n` : ''; }
++function forgeConfirmation(preview, visitId, personal) {
++    if (visitId && !personal)
++        return 'Esta muestra usa 1 de las ' + VISIT.limit + ' forjas de la visita.\n' + preview;
++    return preview;
++}
+ function checkQuota(p, id) { if (id && quotaUsed(quotaJournal(p).read(), id) >= VISIT.limit)
+     throw Error(VT.full); }
+ function purchaseIO(p, record, c = inventory(p), initialOutput) {
+@@ -148,7 +153,7 @@ function reconcile(p) {
+         return false;
+     }
+ }
+-function own(entity) { return entity.isValid && entity.hasTag(TAG) && typeof entity.getDynamicProperty(SESSION) === 'string'; }
++function own(entity) { return entity.isValid && entity.hasTag(VISIT.labTag) && typeof entity.getDynamicProperty(VISIT.labSession) === 'string'; }
+ export { own as isForgeProtected };
+ function available(p, npc, s) {
+     if (!p.isValid || !npc.isValid || isCameraActive(p) || s.entityId !== npc.id)
+@@ -157,7 +162,7 @@ function available(p, npc, s) {
+         if (smithForgeToken(npc) !== s.token)
+             return false;
+     }
+-    else if (!session || session.token !== s.token || session.entityId !== npc.id || !own(npc) || npc.getDynamicProperty(SESSION) !== s.token)
++    else if (!session || session.token !== s.token || session.entityId !== npc.id || !own(npc) || npc.getDynamicProperty(VISIT.labSession) !== s.token)
+         return false;
+     if (p.dimension.id !== npc.dimension.id)
+         return false;
+@@ -209,8 +214,12 @@ async function selectOffer(p, npc, s) {
+         if (options.length === 1)
+             return { id, ...options[0] };
+         const pieces = new ActionFormData().title('WL / ' + C.pieceTitle).body(options.length ? `${offerLabel(id)}\n${C.pieceBody}` : C.noPiece);
++        // En esta lista se elige la pieza que ya está en el inventario.
++        // El catálogo y la confirmación mantienen la imagen del resultado.
++        const base = FORGE_RECIPES[id].baseId.split(':')[1];
++        const icon = base === 'bow' ? 'bow_standby' : base === 'netherite_spear' ? 'spear/netherite_spear' : base;
+         for (const item of options)
+-            pieces.button(item.label, FORGE_ICONS[id]);
++            pieces.button(item.label, 'textures/items/' + icon);
+         pieces.button(C.back);
+         const picked = await show(p, npc, s, pieces);
+         if (!picked || picked.canceled || picked.selection === undefined)
+@@ -284,14 +293,15 @@ async function interact(p, npc, s = session) {
+         });
+         let plan;
+         try {
+-            plan = assembly ? makeAssemblyPlan(assembly, slots, snapshot(output), emptySlots) : makeForgePlan(recipe, slot, slots, snapshot(output));
++            const assemble = s.camp ? makeAssemblyPurchasePlan : makeAssemblyPlan;
++            plan = assembly ? assemble(assembly, slots, snapshot(output), emptySlots) : makeForgePlan(recipe, slot, slots, snapshot(output));
+         }
+         catch (error) {
+             if (assembly && error instanceof ForgeError && error.code === 'incompatible')
+                 throw Error(assembly === 'daggers' ? M.daggersSpace : '[Venue] Deja una ranura vacía para el báculo o usa las cantidades exactas de materiales.');
+             throw error;
+         }
+-        if (s.camp)
++        if (s.camp && !assembly)
+             plan = withForgeFuel(plan, slots);
+         let preview = forgeDaggersPreview();
+         if (!assembly) {
+@@ -310,7 +320,7 @@ async function interact(p, npc, s = session) {
+             if (wear)
+                 preview += `\nDesgaste del resultado: ${wear.damage}/${wear.maxDurability}`;
+         }
+-        const confirmation = new ActionFormData().title('WL / ' + (s.camp ? C.title : M.title)).body(preview);
++        const confirmation = new ActionFormData().title('WL / ' + (s.camp ? C.title : M.title)).body(forgeConfirmation(preview, visitId, personal));
+         confirmation.button(s.camp ? `${M.confirm}\nRecibes: ${label}` : M.confirm, s.camp ? FORGE_ICONS[offer] : undefined).button(M.cancel);
+         const choice = await show(p, npc, s, confirmation);
+         if (!choice || choice.canceled || choice.selection !== 0)
+@@ -381,7 +391,7 @@ async function interact(p, npc, s = session) {
+ function removeOwnedLoaded() {
+     for (const id of ['overworld', 'nether', 'the_end']) {
+         try {
+-            for (const entity of world.getDimension(id).getEntities({ tags: [TAG] }))
++            for (const entity of world.getDimension(id).getEntities({ tags: [VISIT.labTag] }))
+                 if (own(entity))
+                     entity.remove();
+         }
+@@ -453,10 +463,11 @@ export function openForgeLaboratory(p) {
+     const feet = p.dimension.getBlock(at), head = p.dimension.getBlock({ ...at, y: at.y + 1 }), floor = p.dimension.getBlock({ ...at, y: at.y - 1 });
+     if (!feet?.isAir || !head?.isAir || !floor || floor.isAir || floor.isLiquid)
+         throw Error(M.needSpace);
+-    const npc = p.dimension.spawnEntity('minecraft:villager_v2', at), s = { token: token(), entityId: npc.id };
++    const npc = p.dimension.spawnEntity(SMITH.npc, at), s = { token: token(), entityId: npc.id };
+     try {
+-        npc.addTag(TAG);
+-        writeConfirmed(npc, SESSION, s.token);
++        npc.addTag(VISIT.labTag);
++        writeConfirmed(npc, VISIT.labSession, s.token);
++        npc.setRotation({ x: 0, y: Math.atan2(d.x, -d.z) * 180 / Math.PI });
+         npc.nameTag = M.title;
+         session = s;
+         notify(p, M.opened);
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/SmithPreview.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/SmithPreview.js
+index b7b98998d1c074b2f2924771461649adb2dc1bff..a50745584583416c16ed579c185826ffaa75248f 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/SmithPreview.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/SmithPreview.js
+@@ -1,11 +1,11 @@
+ import { currentVenueSlot, nextVenueSlot, createVenueArea, venueAreaReady } from './AreaRecovery.js';
+ import { tickPlayers } from './TickPlayers.js';
+ import { confirmPlacement, checkPreviewPlayer, outline } from './PlacementPreview.js';
+-import { riftBusy } from '../core/RiftActivity.js';
++import { riftBlocksSmith } from '../core/RiftActivity.js';
+ import { colossiBusy } from '../core/ColossusActivity.js';
+ import { eventSettings } from './EventSettings.js';
+ import { SMITH_VISIT as V, SMITH_VISIT_TEXT as T } from '../config/SmithVisit.js';
+-import { visitAction, inSmithSanctuary, protectedSmithPair } from '../core/SmithVisit.js';
++import { visitAction, visitWarningMs, visitTimeLeft, inSmithSanctuary, protectedSmithPair } from '../core/SmithVisit.js';
+ import { system, world, BlockPermutation } from '@minecraft/server';
+ import { SMITH_PREVIEW as C } from '../config/SmithPreview.js';
+ import { SMITH_CAMP_BLOCKS as PLAN } from '../config/SmithCampPlan.js';
+@@ -31,8 +31,12 @@ export function smithForgeToken(e) {
+     return e.getDynamicProperty(C.tokenKey) === record.token ? record.token : undefined;
+ }
+ function remove(e) { try {
+-    if (e.isValid && isSmithPreview(e))
+-        e.remove();
++    if (!e.isValid || !isSmithPreview(e)) return;
++    // The lab uses the same immobile skin and rig, but owns a separate session.
++    // A camp token always wins. A stray tag alone cannot shield an orphan.
++    if (e.typeId === C.npc && e.hasTag?.(V.labTag) &&
++        typeof e.getDynamicProperty(V.labSession) === 'string' && e.getDynamicProperty(C.tokenKey) === undefined) return;
++    e.remove();
+ }
+ catch { } }
+ function sweep() { for (const d of ['overworld', 'nether', 'the_end'])
+@@ -49,7 +53,10 @@ const port = {
+     write: (p, v) => { const b = dim().getBlock(p); if (!b)
+         throw Error('Chunk no disponible'); b.setPermutation(BlockPermutation.resolve(v.type, v.states)); },
+     occupiedInventory: p => { const b = dim().getBlock(p); if (!b)
+-        throw Error('Chunk no disponible'); const c = b.getComponent('minecraft:inventory')?.container; return !!c && c.emptySlotsCount < c.size; },
++        throw Error('Chunk no disponible'); const c = b.getComponent('minecraft:inventory')?.container;
++        if (!c && (b.typeId === 'minecraft:barrel' || b.typeId === 'minecraft:blast_furnace'))
++            throw Error('Inventario del campamento no disponible');
++        return !!c && c.emptySlotsCount < c.size; },
+     save: r => {
+         try { journal.write(r); }
+         catch (error) {
+@@ -104,14 +111,14 @@ export function clearSmithPreview() {
+ }
+ function removeNpc() { if (npc)
+     remove(npc); npc = undefined; sweep(); }
+-function fail(error) { console.warn(`[Venue/herrero] ${String(error)}`); notify?.(M.pending); }
++function fail(error) { console.warn(`[Venue/herrero] ${String(error)}`); notify?.(fault ? M.journal : M.pending); }
+ async function findSmithSite(d, sites, exclusions, check) {
+     const read = (p) => d.getBlock(p);
+     let firstIssue = '';
+     for (const site of sites) {
+         check?.(site);
+         let issue = 'La parcela toca una zona reservada.';
+-        if (smithOutsideExclusions(site.x, site.z, exclusions())) {
++        if (!riftBlocksSmith(site) && smithOutsideExclusions(site.x, site.z, exclusions())) {
+             const surface = smithSurface(site, read);
+             issue = 'No hay suelo apto a esta altura.';
+             if (surface) {
+@@ -132,7 +139,7 @@ async function findSmithSite(d, sites, exclusions, check) {
+     throw Error('[Venue] Sin claro cercano. ' + firstIssue);
+ }
+ export async function createSmithPreview(d, position, visitOptions, manual, confirm) {
+-    if (riftBusy())
++    if (riftBlocksSmith())
+         throw Error('[Venue] Hay una grieta en curso.');
+     if (colossiBusy())
+         throw Error('[Venue] Hay un recorrido de colosos en curso.');
+@@ -147,8 +154,12 @@ export async function createSmithPreview(d, position, visitOptions, manual, conf
+     try {
+         if (manual)
+             anchor = await findSmithSite(d, manual.sites, () => manual.exclusions);
++        if (riftBlocksSmith(anchor))
++            throw Error('[Venue] La parcela toca una zona reservada.');
+         await load(anchor);
+         confirm?.();
++        if (riftBlocksSmith(anchor) || colossiBusy())
++            throw Error(M.duringEvent);
+         const terrain = surveySmithCamp(anchor, p => d.getBlock(p));
+         if (typeof terrain === 'string')
+             throw Error('[Venue] ' + terrain);
+@@ -199,7 +210,7 @@ export async function previewSmithParcel(p, exclusions, available) {
+     const sites = manualSmithSites(p.location, p.getViewDirection());
+     const check = (center) => {
+         checkPreviewPlayer(p, center);
+-        if (!available() || riftBusy() || colossiBusy())
++        if (!available() || riftBlocksSmith() || colossiBusy())
+             throw Error(M.duringEvent);
+     };
+     check(sites[0]);
+@@ -208,7 +219,7 @@ export async function previewSmithParcel(p, exclusions, available) {
+     const d = p.dimension, surface = await findSmithSite(d, sites, exclusions, check);
+     const recheck = () => {
+         check(surface);
+-        if (!smithOutsideExclusions(surface.x, surface.z, exclusions()))
++        if (riftBlocksSmith(surface) || !smithOutsideExclusions(surface.x, surface.z, exclusions()))
+             throw Error('[Venue] La parcela toca una zona reservada.');
+     };
+     const points = outline({ x: surface.x - C.radius, y: surface.y, z: surface.z - C.radius }, { x: surface.x + C.radius, y: surface.y, z: surface.z + C.radius }, () => surface.y);
+@@ -268,6 +279,40 @@ export function smithJournalStatus(now = Date.now()) {
+         return 'Visita terminada.';
+ }
+ export function smithBusy() { return busy || fault || !!record && record.phase !== 'idle'; }
++// Only a verified wait for full containers yields the world event slot.
++// Keep the same journal, area and camp protections until restoration.
++export function smithBlocksEvents() {
++    if (!smithBusy()) return false;
++    if (!waiting || busy || fault || !loaded || recoveryTick || cleanupFailures ||
++        npc?.isValid || record?.phase !== 'cleaning') return true;
++    const pending = record.next - record.cleaned.length;
++    if (pending < 1 || pending > 6) return true;
++    try {
++        const cleaned = new Set(record.cleaned);
++        for (let i = 0; i < record.next; i++) {
++            if (cleaned.has(i)) continue;
++            const c = record.cells[i];
++            if (!sameOwnedCamp(port.read(c.p), c.after) || !port.occupiedInventory(c.p))
++                return true;
++        }
++        return false;
++    } catch {
++        // A missing chunk or unknown inventory must never be read as empty.
++        return true;
++    }
++}
++export function smithExcludes(x, z, margin = 0) {
++    if (!record || record.phase === 'idle') return false;
++    const radius = 16 + margin;
++    return Math.abs(x - record.anchor.x) <= radius && Math.abs(z - record.anchor.z) <= radius;
++}
++// A distant open camp may be indefinite. Do not make its removal a
++// prerequisite for repairing the rift. Keep the lock during handoff.
++export function smithBlocksRiftRetry(site) {
++    if (!smithBusy()) return false;
++    if (busy || fault || !loaded || recoveryTick || !record || smithExcludes(site.x, site.z, 23)) return true;
++    return record.phase !== 'open' && smithBlocksEvents();
++}
+ export const smithForStar = () => fault || !loaded ? undefined : record;
+ export function smithCampStatus() { return record && record.phase !== 'idle' ? `${record.phase} · ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}${record.visit ? ` · ${Math.max(0, Math.ceil((record.visit.endsAt - Date.now()) / 60000))} min restantes` : ' · manual anterior'}` : 'Sin campamento'; }
+ export function smithSanctuaryAnchor() { return record?.visit && record.phase !== 'idle' ? record.anchor : undefined; }
+@@ -341,11 +386,13 @@ function tick() {
+                 return;
+             }
+             if (record.visit) {
+-                const action = visitAction(record.visit, Date.now());
++                const now = Date.now(), action = visitAction(record.visit, now);
+                 if (action === 'announce') {
+                     record.visit.announced = true;
++                    if (record.visit.endsAt - now <= visitWarningMs(record.visit))
++                        record.visit.warned = true;
+                     journal.write(record);
+-                    world.sendMessage(`§f[Venue] El Herrero ha llegado a ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}. Estancia: ${Math.round(record.visit.durationMs / 60000)} minutos. Santuario: 15 bloques.`);
++                    world.sendMessage(`§f[Venue] El Herrero ha llegado a ${record.anchor.x}, ${record.anchor.y}, ${record.anchor.z}. Estancia: ${visitTimeLeft(record.visit, now)}. Santuario: 15 bloques.`);
+                     for (const p of world.getAllPlayers())
+                         try {
+                             p.playSound('random.anvil_land', { volume: .35, pitch: 1 });
+@@ -355,7 +402,9 @@ function tick() {
+                 else if (action === 'warn') {
+                     record.visit.warned = true;
+                     journal.write(record);
+-                    eventNotice(record.visit.short ? T.shortWarning : T.warning);
++                    const remaining = visitTimeLeft(record.visit, now);
++                    const heading = record.visit.short ? '[Venue] Prueba: el Herrero' : '[Venue] El Herrero';
++                    eventNotice(heading + ' recoge su campamento en ' + remaining + '.');
+                 }
+             }
+         }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/config/SmithVisit.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/config/SmithVisit.js
+index 56269363b4404420d84b682a07fb9fa3725e3d33..12d9d6bde43d78f591656cd05c8faa7cc8d73e02 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/config/SmithVisit.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/config/SmithVisit.js
+@@ -1,5 +1,6 @@
+ /** Valores de laboratorio editables desde Programación; tiempos reales, no ticks. */
+ export const SMITH_VISIT = { limit: 2, radius: 15, shortMs: 180000, shortWarningMs: 60000, warningMs: 300000,
++    labTag: 'warland_venue:forge_lab', labSession: 'warland_venue:forge_session',
+     quotaKey: 'warland_venue:smith_quota', scheduleKey: 'warland_venue:event_schedule', searchArea: 'warland_venue_smith_search', maxCandidates: 24 };
+ export const SMITH_VISIT_TEXT = {
+     eventBusy: '[Venue] Retira el campamento o termina la búsqueda del Herrero antes de iniciar otro evento.',
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithCamp.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithCamp.js
+index f38ac5aae7497839c44a4b6c562b8c357a63a789..c2f437394b235a3dfd62eed0c36586433d315276 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithCamp.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithCamp.js
+@@ -69,6 +69,15 @@ export function cleanCampSlice(r, port, budget = 6) {
+         work++;
+         const c = r.cells[i];
+         const current = port.read(c.p);
++        // Bedrock toggles these states while someone is using the container.
++        // Wait instead of treating that transient state as a foreign replacement.
++        if ((current.type === 'minecraft:barrel' && current.states.open_bit === true &&
++            sameOwnedCamp({ type: current.type, states: { ...current.states, open_bit: false } }, c.after)) ||
++            (current.type === 'minecraft:lit_blast_furnace' &&
++            sameOwnedCamp({ type: 'minecraft:blast_furnace', states: current.states }, c.after))) {
++            waiting = true;
++            continue;
++        }
+         if (sameOwnedCamp(current, c.after)) {
+             if (port.occupiedInventory(c.p)) {
+                 waiting = true;
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithVisit.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithVisit.js
+index 509557181ea0c92c747cf402763a6c018d0268c3..661f519e842cfa0230b0dc426ccd7c16091646da 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithVisit.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/core/SmithVisit.js
+@@ -4,12 +4,25 @@ export function assertSmithVisit(v) {
+     if (!r || typeof r.id !== 'string' || !r.id || r.id.length > 160 || !Number.isSafeInteger(r.endsAt) || r.endsAt < 0 || !Number.isSafeInteger(r.durationMs) || r.durationMs < 60000 || r.durationMs > 2700000 || ![r.announced, r.warned, r.short].every(x => typeof x === 'boolean'))
+         throw Error('Visita del Herrero incompatible.');
+ }
++// Leave time between arrival and closing even for 1–5 minute visits.
++export function visitWarningMs(v) {
++    if (v.short) return C.shortWarningMs;
++    return v.durationMs > C.warningMs ? C.warningMs : Math.min(C.shortWarningMs, Math.floor(v.durationMs / 2));
++}
++export function visitTimeLeft(v, now) {
++    const seconds = Math.max(1, Math.ceil((v.endsAt - now) / 1000));
++    const minutes = Math.floor(seconds / 60), rest = seconds % 60;
++    const parts = [];
++    if (minutes) parts.push(minutes === 1 ? '1 minuto' : minutes + ' minutos');
++    if (rest) parts.push(rest === 1 ? '1 segundo' : rest + ' segundos');
++    return parts.join(' y ');
++}
+ export function visitAction(v, now) {
+     if (now >= v.endsAt)
+         return 'close';
+     if (!v.announced)
+         return 'announce';
+-    if (!v.warned && v.endsAt - now <= (v.short ? C.shortWarningMs : C.warningMs))
++    if (!v.warned && v.endsAt - now <= visitWarningMs(v))
+         return 'warn';
+     return 'none';
+ }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/equipment/ForgePurchase.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/equipment/ForgePurchase.js
+index a2cdeeb02f4e83bbd2205a76c67466a4ff7e55bb..cec6ecfd9d7cbf7dd5575f45d5d852294b3e4d5c 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/equipment/ForgePurchase.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/equipment/ForgePurchase.js
+@@ -1,16 +1,16 @@
+-import { ForgeError, canonical, sameItem } from './ForgePlan.js';
++import { ForgeError, canonical, sameItem, makeAssemblyPlan, isAssembly } from './ForgePlan.js';
+ import { assertForgeRecord } from './ForgeRecovery.js';
+ // Contrato de esquema 2: el combustible pertenece al mismo plan que los lingotes.
+ export const FORGE_FUEL = { typeId: 'minecraft:blaze_powder', count: 2 };
+ export const FORGE_RECEIPT = 'warland_venue:forge_purchase_id';
+-export function withForgeFuel(plan, slots) {
++function fuelChanges(slots) {
+     let remaining = FORGE_FUEL.count;
+     const fuel = [];
+     for (let slot = 0; slot < slots.length && remaining; slot++) {
+         const item = slots[slot];
+         if (!item || item.typeId !== FORGE_FUEL.typeId)
+             continue;
+-        if (plan.changes.some(c => c.slot === slot) || !Number.isInteger(item.amount) || item.amount < 1)
++        if (!Number.isInteger(item.amount) || item.amount < 1 || item.amount > 64)
+             throw new ForgeError('changed');
+         const paid = Math.min(item.amount, remaining);
+         remaining -= paid;
+@@ -18,8 +18,31 @@ export function withForgeFuel(plan, slots) {
+     }
+     if (remaining)
+         throw new ForgeError('materials');
++    return fuel;
++}
++function includeFuel(plan, fuel) {
++    if (fuel.some(payment => plan.changes.some(c => c.slot === payment.slot)))
++        throw new ForgeError('changed');
+     return { ...plan, changes: [...plan.changes.slice(0, -1), ...fuel, plan.changes.at(-1)] };
+ }
++export function withForgeFuel(plan, slots) {
++    return includeFuel(plan, fuelChanges(slots));
++}
++// Camp purchases may exchange an entire stack of fuel for the output in one
++// journaled change. Never clear it first or treat a filtered slot as empty.
++export function makeAssemblyPurchasePlan(recipe, slots, output, emptySlots) {
++    const fuel = fuelChanges(slots);
++    const freed = !emptySlots.length && fuel.find(c => c.after === null);
++    if (!freed)
++        return includeFuel(makeAssemblyPlan(recipe, slots, output, emptySlots), fuel);
++    const available = slots.slice();
++    available[freed.slot] = null;
++    const plan = makeAssemblyPlan(recipe, available, output, [freed.slot]);
++    if (plan.baseSlot !== freed.slot)
++        return includeFuel(plan, fuel);
++    plan.changes.at(-1).before = freed.before;
++    return includeFuel(plan, fuel.filter(c => c !== freed));
++}
+ export function assertPurchase(value) {
+     const r = value;
+     if (!r || r.schema !== 2 || typeof r.sample !== 'boolean' || !r.plan || !Array.isArray(r.plan.changes) || !Number.isInteger(r.applied) || r.applied < 0 || r.applied > r.plan.changes.length)
+@@ -39,8 +62,17 @@ export function assertPurchase(value) {
+             changes.push(c);
+             continue;
+         }
+-        if (c.slot === r.plan.baseSlot || !Number.isInteger(c.before.amount) || c.before.amount < 1 || c.before.amount > 64 || !c.before.metadata)
++        if (!Number.isInteger(c.before.amount) || c.before.amount < 1 || c.before.amount > 64 || !c.before.metadata || typeof c.before.metadata !== 'object')
+             throw Error('Combustible incompatible.');
++        if (c.slot === r.plan.baseSlot) {
++            if (!isAssembly(r.plan.recipe) || c !== r.plan.changes.at(-1))
++                throw Error('Entrega sobre combustible incompatible.');
++            // Only schema 2 knows about the fuel. The assembly validator still
++            // checks the output, ingredients and receipt progress as before.
++            paid += c.before.amount;
++            changes.push({ ...c, before: null });
++            continue;
++        }
+         if (c.after !== null && (!c.after || c.after.typeId !== FORGE_FUEL.typeId || !Number.isInteger(c.after.amount) || c.after.amount < 1 || c.after.amount >= c.before.amount || canonical(c.after.metadata) !== canonical(c.before.metadata)))
+             throw Error('Resto de combustible incompatible.');
+         paid += c.before.amount - (c.after?.amount ?? 0);
+@@ -48,7 +80,7 @@ export function assertPurchase(value) {
+     if (paid !== FORGE_FUEL.count || r.plan.changes.at(-1)?.slot !== r.plan.baseSlot || canonical(r).length > 100000)
+         throw Error('Coste de combustible incompatible.');
+     // El validador anterior conserva exactamente sus reglas; no se reinterpreta esquema 1.
+-    const applied = r.plan.changes.slice(0, r.applied).filter(c => c.before?.typeId !== FORGE_FUEL.typeId).length;
++    const applied = r.plan.changes.slice(0, r.applied).filter(c => c.slot === r.plan.baseSlot || c.before?.typeId !== FORGE_FUEL.typeId).length;
+     assertForgeRecord({ ...r, schema: 1, applied, plan: { ...r.plan, changes } });
+     if (r.stage === 'committed' && r.applied !== r.plan.changes.length || r.stage === 'aborted' && r.applied !== 0)
+         throw Error('Progreso de compra incompatible.');

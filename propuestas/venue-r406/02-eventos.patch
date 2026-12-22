@@ -1,0 +1,764 @@
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventGuide.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventGuide.js
+index 067996d3c482f7965cf1aa10bd542a843843a6d6..03f9856ba1b3947447657029ae4ab4ac27bcdb6a 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventGuide.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventGuide.js
+@@ -1,6 +1,6 @@
+ import { GameMode, system, world } from '@minecraft/server';
+ import { livePosition } from './ColossusBeacon.js';
+-import { createStarTracker } from './EventStars.js';
++import { createStarTracker, starOccluded } from './EventStars.js';
+ import { hasOwnedCamera } from './Presentation.js';
+ import { venuePreferences } from './VenuePreferences.js';
+ import { eventStar, starCoordinates, starInView } from '../core/EventStar.js';
+@@ -64,11 +64,17 @@ export function registerEventGuide(read, otherEvent) {
+         const ray = target && canSeeStar(p) && starInView(head,p.getViewDirection(),target.at);
+         if (!ray || !p.dimension.isChunkLoaded(target.at)) { if (pair) clear(p.id); return; }
+         const want = guideShown(head, target.at, !!pair?.on && pair.token === target.token);
+-        if (!want) nearby.tick(target, [p]);
+-        else if (p.dimension.getBlockFromRay(head,ray.direction,{maxDistance:ray.distance-.5,includeLiquidBlocks:false,includePassableBlocks:false})) { if (pair) clear(p.id); return; }
++        if (want && starOccluded(p.dimension,head,ray)) { if (pair) clear(p.id); return; }
+         if (!want) {
++            // El símbolo lejano puede dibujarse sobre paredes. Reutiliza la prueba de la partícula
++            // y reserva el fundido normal para el mismo objetivo sin obstáculos.
++            const visible = nearby.tick(target, [p]);
+             if (!pair)
+                 return;
++            if (!visible || pair.token !== target.token) {
++                clear(p.id);
++                return;
++            }
+             for (const r of pair.retiring)
+                 kill(r.anchor, p); // un relevo a medias no debe quedar encendido sin fundido
+             pair.retiring = [];
+@@ -95,11 +101,16 @@ export function registerEventGuide(read, otherEvent) {
+             const old = pair && pair.anchor.entity.isValid ? pair : undefined;
+             const at = { ...target.at }; // Ancla física en el evento, nunca sobre el jugador.
+             const entity = p.dimension.spawnEntity(ANCHOR, at);
+-            entity.setProperty(SEED, guideSeed(!!old && old.on));
+-            entity.setRotation({ x: 0, y: 0 }); // un giro aleatorio del cuerpo invertiría el rumbo que calcula Molang
+-            const retiring = old ? [...old.retiring, { anchor: old.anchor, until: tick + GUIDE_HANDOFF_TICKS }] : [];
++            // El ancla actual puede dejar de existir durante el relevo. Las anteriores conservan su plazo.
++            const retiring = pair?.retiring ?? [];
++            if (old)
++                retiring.push({ anchor: old.anchor, until: tick + GUIDE_HANDOFF_TICKS });
++            const seed = guideSeed(!!pair?.on && retiring.length > 0);
+             pair = { anchor: { entity, at }, p, on: false, token: '', species: target.species, values: {}, renew: tick + 200, recheck: 0, offAt: 0, retiring };
++            // Registrar antes de configurar para que clear también retire un alta fallida.
+             pairs.set(p.id, pair);
++            entity.setProperty(SEED, seed);
++            entity.setRotation({ x: 0, y: 0 }); // un giro aleatorio del cuerpo invertiría el rumbo que calcula Molang
+         }
+         const next = starCoordinates(target.at);
+         for (const k of Object.keys(next)) {
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventMenus.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventMenus.js
+index 014d04059379b3a8285d5e953f074ea244ed5917..fdc3a5d0e5264a9e6a6c6179ef51f7e37ef36aec 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventMenus.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventMenus.js
+@@ -122,8 +122,11 @@ export async function smithEventMenu(p, v) {
+     if (r.selection === 1)
+         await requestSmithSearch(p, v);
+     if (r.selection === 2) {
+-        cancelSmithSearch();
+-        if (smithBusy())
++        if (eventSearchBusy()) {
++            cancelSmithSearch();
++            p.sendMessage('[Venue] Búsqueda cancelada.');
++        }
++        else if (smithBusy())
+             closeSmithPreview(p);
+     }
+     if (r.selection === 3)
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventSchedule.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventSchedule.js
+index f17b3a902cf3479dfa83a76c68562ad95e852086..51061b0072887a0ec8c92147112ab9996540fbf1 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventSchedule.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventSchedule.js
+@@ -1,18 +1,24 @@
+-import { currentVenueSlot, nextVenueSlot, createVenueArea } from './AreaRecovery.js';
++import { currentVenueSlot, nextVenueSlot, createVenueArea, cancelVenueArea } from './AreaRecovery.js';
+ import { tickPlayers } from './TickPlayers.js';
+-import { riftBusy } from '../core/RiftActivity.js';
++import { riftBusy, riftBlocksSmith, riftBlocksRoute } from '../core/RiftActivity.js';
+ import { colossiBusy } from '../core/ColossusActivity.js';
+ import { world, system, BlockTypes, BlockVolume } from '@minecraft/server';
+ import { eventSettings, saveEventSettings } from './EventSettings.js';
+ import { countMeteor, smithDue, afterScheduledVisit, speciesLabels } from '../core/EventSchedule.js';
+-import { smithBusy, createSmithPreview } from './SmithPreview.js';
++import { smithBusy, smithBlocksEvents, createSmithPreview } from './SmithPreview.js';
+ import { SMITH_VISIT as C, SMITH_VISIT_TEXT as T } from '../config/SmithVisit.js';
+ import { clearPreviewSite, smithMarginTypes, smithOutsideExclusions, smithSurface } from '../core/SmithPreviewPlacement.js';
+ import { requireVenueOperator } from './Permissions.js';
+ let searching = false, cancelled = false, lastTry = 0;
+ const wait = () => new Promise(resolve => system.runTimeout(resolve, 1));
++// In-flight visits must not replace a newer operator decision. Only edits to
++// the smith invalidate this revision, even if a value is subsequently restored.
++let smithRevision = 0;
+ export const eventSearchBusy = () => searching;
+-export function cancelSmithSearch() { cancelled = true; }
++export function cancelSmithSearch() {
++    cancelled = true;
++    if (searching) cancelVenueArea(currentVenueSlot(C.searchArea));
++}
+ const dimension = () => world.getDimension('overworld');
+ function removeArea() { try {
+     if (world.tickingAreaManager.hasTickingArea(currentVenueSlot(C.searchArea)))
+@@ -40,30 +46,38 @@ async function safeSmithMargin(d, a, keepSearching) {
+     return true;
+ }
+ /** Sin despeje ni teletransporte: una escena temporal, candidatos finitos y lecturas por tandas. */
+-export async function searchSmith(v, short = false) {
+-    if (riftBusy() || colossiBusy() || searching || smithBusy() || v.state.event || v.isSearching())
++export async function searchSmith(v, short = false, automatic = false) {
++    if (riftBlocksSmith() || colossiBusy() || searching || smithBusy() || v.state.event || v.isSearching())
+         throw Error('[Venue] Termina el evento o la búsqueda actual antes de buscar al Herrero.');
+     if (!eventSettings().visits)
+         throw Error('[Venue] Activa Visitas del herrero.');
++    const revision = smithRevision;
++    const active = () => !cancelled && (!automatic || smithRevision === revision);
+     searching = true;
+     cancelled = false;
+     try {
+         const d = dimension(), spawn = world.getDefaultSpawnLocation();
+-        for (let n = 0; n < C.maxCandidates && !cancelled; n++) {
++        for (let n = 0; n < C.maxCandidates && active(); n++) {
+             if (v.state.event || v.isSearching() || !eventSettings().visits)
+                 break;
+             const angle = Math.random() * Math.PI * 2, radius = Math.sqrt(200 ** 2 + Math.random() * (800 ** 2 - 200 ** 2));
+             const x = Math.round(spawn.x + Math.cos(angle) * radius), z = Math.round(spawn.z + Math.sin(angle) * radius);
+             const distance = Math.hypot(x - spawn.x, z - spawn.z);
+-            if (distance < 200 || distance > 800 || !smithOutsideExclusions(x, z, v.state.settings.exclusions))
++            if (distance < 200 || distance > 800 || riftBlocksSmith({ x, z }) || !smithOutsideExclusions(x, z, v.state.settings.exclusions))
+                 continue;
+             removeArea();
+             const options = { dimension: d, from: { x: x - 17, y: 0, z: z - 17 }, to: { x: x + 17, y: 0, z: z + 17 } };
+             if (!world.tickingAreaManager.hasCapacity(options))
+                 throw Error('[Venue] Sin capacidad de carga para buscar al Herrero.');
+             const slot = nextVenueSlot(world.tickingAreaManager, C.searchArea);
+-            await createVenueArea(world.tickingAreaManager, slot, options);
++            try {
++                await createVenueArea(world.tickingAreaManager, slot, options);
++            } catch (error) {
++                if (!active()) return;
++                throw error;
++            }
+             await wait();
++            if (!active()) return;
+             let top;
+             try {
+                 top = d.getTopmostBlock({ x, z });
+@@ -77,17 +91,31 @@ export async function searchSmith(v, short = false) {
+             const a = smithSurface({ x, y: top.location.y + 1, z }, read);
+             if (!a || !clearPreviewSite(a, read))
+                 continue;
+-            const current = () => !cancelled && !v.state.event && !v.isSearching() && eventSettings().visits && smithOutsideExclusions(x, z, v.state.settings.exclusions);
++            const current = () => active() && !v.fault && !riftBlocksSmith(a) && !colossiBusy() && !v.state.event && !v.isSearching() && eventSettings().visits && smithOutsideExclusions(x, z, v.state.settings.exclusions);
+             if (!await safeSmithMargin(d, a, current) || !current())
+                 continue;
+             removeArea(); // Hand off the available ticking-area slot to the camp.
+-            await createSmithPreview(d, a, { short, minutes: eventSettings().smithMinutes });
+-            saveEventSettings(afterScheduledVisit(eventSettings(), Date.now()));
++            // La carga del campamento puede terminar después de una cancelación.
++            // Revalidar dentro de la misma visita antes de crear su diario.
++            const stale = new Error('La búsqueda del Herrero dejó de estar vigente.');
++            try {
++                await createSmithPreview(d, a, { short, minutes: eventSettings().smithMinutes }, undefined, () => {
++                    if (!current()) throw stale;
++                });
++            }
++            catch (error) {
++                if (error !== stale) throw error;
++                break;
++            }
++            // A manual visit may finish independently of the automatic timetable.
++            if (smithRevision === revision)
++                saveEventSettings(afterScheduledVisit(eventSettings(), Date.now()));
+             return;
+         }
+-        if (!cancelled)
++        if (active())
+             world.sendMessage(T.searchFail);
+-        saveEventSettings({ ...eventSettings(), nextSmith: Date.now() + 600000 });
++        if (smithRevision === revision && !cancelled)
++            saveEventSettings({ ...eventSettings(), nextSmith: Date.now() + 600000 });
+     }
+     finally {
+         removeArea();
+@@ -108,7 +136,9 @@ export function scheduleSummary() {
+ export function updateSchedule(p, patch, riftTrial = false) {
+     requireVenueOperator(p);
+     const old = eventSettings(), s = { ...old, ...patch };
+-    if (s.smithHours !== old.smithHours || s.smithAuto !== old.smithAuto || s.smithMode !== old.smithMode || s.smithMeteors !== old.smithMeteors) {
++    const newPeriod = s.smithHours !== old.smithHours || s.smithAuto !== old.smithAuto ||
++        s.smithMode !== old.smithMode || s.smithMeteors !== old.smithMeteors;
++    if (newPeriod) {
+         s.nextSmith = s.smithMode === 'meteors' ? Date.now() : Math.round(Date.now() + s.smithHours * 3600000);
+         s.completed = 0;
+     }
+@@ -123,11 +153,13 @@ export function updateSchedule(p, patch, riftTrial = false) {
+     else if (s.riftHours !== old.riftHours || s.riftAuto !== old.riftAuto)
+         s.nextRift = Math.round(Date.now() + s.riftHours * 3600000);
+     saveEventSettings(s);
++    if (newPeriod || s.visits !== old.visits || s.smithMinutes !== old.smithMinutes)
++        smithRevision++;
+     if (!s.visits)
+         cancelSmithSearch();
+     p.sendMessage('[Venue] Programación guardada.');
+ }
+-export function registerEventSchedule(v, startColossus, startRift) {
++export function registerEventSchedule(v, startColossus, startRift, meteorBlocked = riftBusy) {
+     removeArea();
+     try {
+         eventSettings();
+@@ -147,12 +179,19 @@ export function registerEventSchedule(v, startColossus, startRift) {
+                     s = next;
+                 }
+             }
+-            if (riftBusy() || colossiBusy() || v.fault || v.state.event || v.isSearching() || searching || smithBusy() || !tickPlayers().length || Date.now() - lastTry < 10000)
++            const riftOccupied = riftBusy();
++            if ((riftOccupied && meteorBlocked()) || colossiBusy() || v.fault || v.state.event || v.isSearching() || searching || smithBlocksEvents() || !tickPlayers().length || Date.now() - lastTry < 10000)
+                 return;
+             const now = Date.now();
+-            if (smithDue(s, now)) {
++            if (!smithBusy() && smithDue(s, now) && (!riftOccupied || !riftBlocksSmith())) {
+                 lastTry = now;
+-                void searchSmith(v).catch(error => { saveEventSettings({ ...eventSettings(), nextSmith: Date.now() + 600000 }); console.warn('[Venue/herrero] ' + String(error)); });
++                const revision = smithRevision;
++                void searchSmith(v, false, true).catch(error => {
++                    if (smithRevision !== revision)
++                        return;
++                    saveEventSettings({ ...eventSettings(), nextSmith: Date.now() + 600000 });
++                    console.warn('[Venue/herrero] ' + String(error));
++                });
+                 return;
+             }
+             if (s.meteorAuto && now >= s.nextMeteor && v.state.settings.enabled) {
+@@ -167,7 +206,7 @@ export function registerEventSchedule(v, startColossus, startRift) {
+                 }
+                 return;
+             }
+-            if (s.riftAuto && now >= s.nextRift) {
++            if (!riftOccupied && s.riftAuto && now >= s.nextRift) {
+                 const players = dimension().getPlayers();
+                 const origin = players[Math.floor(Math.random() * players.length)];
+                 if (origin) {
+@@ -183,7 +222,7 @@ export function registerEventSchedule(v, startColossus, startRift) {
+                     return;
+                 }
+             }
+-            if (!s.colossiAuto || now < s.nextColossi)
++            if (!s.colossiAuto || now < s.nextColossi || (riftOccupied && riftBlocksRoute(s.colossiSpecies)))
+                 return;
+             const origin = dimension().getPlayers()[0];
+             if (!origin)
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventStars.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventStars.js
+index 8494bdfcfc60851587018af757c2098f4c1342ee..d2d7d816bfce2a625aa3dddc529c465a622af133 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventStars.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/EventStars.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import {GameMode} from '@minecraft/server';
+ import {starInView} from '../core/EventStar.js';
+ import {hasOwnedCamera} from './Presentation.js';
+@@ -11,6 +12,13 @@ function canSee(p) {
+         !p.getDynamicProperty('warland:devour_recovery') && venuePreferences(p).beacon && venuePreferences(p).particles;
+ }
+ 
++// Keep the last half block clear at the marker, including for moving bodies.
++// A fractional maximum can miss the block immediately before that margin.
++export function starOccluded(d,eye,ray){
++    const reach=Math.max(.1,ray.distance-.5),dir=ray.direction;
++    return !!traceColossusPath(d,eye,{x:eye.x+dir.x*reach,y:eye.y+dir.y*reach,z:eye.z+dir.z*reach});
++}
++
+ export function createStarTracker(){
+     return {tick(star,players){
+         if(!star)return 0;
+@@ -21,7 +29,7 @@ export function createStarTracker(){
+                 if(!canSee(p))continue;
+                 const eye=p.getHeadLocation(),ray=starInView(eye,p.getViewDirection(),at);
+                 if(!ray||!p.dimension.isChunkLoaded(at))continue;
+-                const hit=p.dimension.getBlockFromRay(eye,ray.direction,{maxDistance:Math.max(.1,ray.distance-.5),includeLiquidBlocks:false,includePassableBlocks:false});
++                const hit=starOccluded(p.dimension,eye,ray);
+                 if(hit)continue;
+                 p.spawnParticle('warland_venue:fixed_event_'+star.style,at);
+                 emitted++;
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forms.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forms.js
+index 1e1b16760c4b1ca8c5024da129bdc472cad01211..ad73f54f5c83c1083ac73f24a7ddba7bb57e893c 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forms.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Forms.js
+@@ -3,16 +3,24 @@ import { FormCancelationReason } from "@minecraft/server-ui";
+ import { requireVenueOperator } from "./Permissions.js";
+ import { MSG } from "../config/Messages.js";
+ const pending = new Set();
++function disconnected() {
++    console.warn('[Venue] Formulario cerrado por desconexión.');
++}
+ export async function showForm(player, form) {
+-    if (pending.has(player.id)) {
++    const id = player.id;
++    if (pending.has(id)) {
+         player.sendMessage(MSG.formPending);
+         return;
+     }
+-    pending.add(player.id);
++    pending.add(id);
+     try {
+         for (let attempt = 0; attempt < 8; attempt++) {
++            if (attempt > 0 && !player.isValid)
++                return disconnected();
+             requireVenueOperator(player);
+             const result = await form.show(player);
++            if (!player.isValid)
++                return disconnected();
+             if (result.cancelationReason !== FormCancelationReason.UserBusy)
+                 return result;
+             if (attempt === 0)
+@@ -24,6 +32,6 @@ export async function showForm(player, form) {
+             player.sendMessage(MSG.formUnavailable);
+     }
+     finally {
+-        pending.delete(player.id);
++        pending.delete(id);
+     }
+ }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/JournalStartup.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/JournalStartup.js
+index 5485c742799a2a9895de6319159c403692c28cf9..981f2784377a3c12392cb7d67232dd5f578dbbaf 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/JournalStartup.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/JournalStartup.js
+@@ -4,17 +4,26 @@ import { system } from '@minecraft/server';
+ // player recovery and physical effects must never be repeated by this loop.
+ export function journalStartup(prepare, accept, failed) {
+     const delays = [20, 100, 600];
+-    let attempts = 0;
++    let attempts = 0, scheduled = false, accepted = false, reading = false;
+     function read() {
++        if (accepted || reading) return;
++        reading = true;
+         let saved;
+         try { saved = prepare(); }
+         catch (error) {
+-            const delay = delays[attempts++];
+-            failed(error, delay !== undefined);
+-            if (delay !== undefined) system.runTimeout(read, delay);
++            // A manual retry must not spend or postpone a pending timer.
++            if (!scheduled && attempts < delays.length) {
++                scheduled = true;
++                system.runTimeout(() => { scheduled = false; read(); }, delays[attempts++]);
++            }
++            try { failed(error, scheduled); } finally { reading = false; }
+             return;
+         }
++        // Make pending callbacks and old forms inert before any effects.
++        accepted = true;
++        reading = false;
+         accept(saved);
+     }
+     read();
++    return read;
+ }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Menu.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Menu.js
+index e0838f425c7083981af04bcfbd2a3a321b5da6ed..2186538655f85ccec78a112ef7d36e281e4a575c 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Menu.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Menu.js
+@@ -2,6 +2,7 @@ import { riftMenu } from './VoidRift.js';
+ import { colossiMenu } from './Colossi.js';
+ import { programmingMenu, smithEventMenu } from './EventMenus.js';
+ import { eventSearchBusy } from './EventSchedule.js';
++import { cameraLease } from './VenueCamera.js';
+ import { UI } from "../config/Interface.js";
+ import { ADMIN_FLAGS } from '../config/Settings.js';
+ import { zephyrDiagnosticMenu } from './ZephyrDiagnosticMenu.js';
+@@ -22,17 +23,45 @@ export async function menu(p, v) {
+     const eventId = v.state.event?.id;
+     const form = new ActionFormData().title('WL > Activar eventos').body('Eventos del mundo');
+     const actions = [];
+-    const button = (label, action) => { form.button(label,'textures/ui/bitacora/'+({'Meteorito':'craft','Grietas del Vacío':'sanctuary','Colosos errantes':'mob_sculk','Herrero y campamento':'plot'}[label]??'quest')); actions.push(action); };
+-    if (hasOwnedCamera(p))
+-        button(UI.returnCamera, () => { if (!hasOwnedCamera(p))
+-            return; clearOwnedCamera(p, true); p.sendMessage(MSG.cameraReturning); });
++    const icons = {
++        'Meteorito': 'textures/ui/bitacora/event_falling_meteor_v2',
++        'Herrero y campamento': 'textures/ui/bitacora/event_smith_preview_npc',
++        'Colosos errantes': 'textures/ui/bitacora/mob_geode_colossus',
++        'Grietas del Vacío': 'textures/ui/bitacora/mob_rift_herald',
++        'Programación de eventos': 'textures/ui/bitacora/clock',
++        'Diagnóstico de capa (Céfiro)': 'textures/items/warland_venue_zephyr_cloak',
++        [UI.returnCamera]: 'textures/ui/bitacora/back',
++        [UI.cancel]: 'textures/ui/bitacora/close',
++        [UI.recovery]: 'textures/items/warland_meteor_fragment',
++    };
++    const button = (label, action) => {
++        form.button(label, icons[label] ?? 'textures/ui/bitacora/quest');
++        actions.push(action);
++    };
++    if (hasOwnedCamera(p)) {
++        const lease = cameraLease(p);
++        button(UI.returnCamera, () => {
++            if (cameraLease(p) !== lease) {
++                p.sendMessage('[Venue] La toma cambió. Vuelve a abrir el menú.');
++                return;
++            }
++            if (hasOwnedCamera(p))
++                p.sendMessage(clearOwnedCamera(p, true) ? MSG.cameraReturning : '[Venue] No tienes una toma activa de Venue.');
++        });
++    }
+     if (v.isSearching()) {
+         const token = v.searchToken();
+         button(UI.cancel, () => { if (v.searchToken() !== token || !v.isSearching())
+             throw Error(MSG.menuChanged); v.cancel(); });
+     }
+-    if (v.state.event && !['cleaning', 'rollback', 'conflict'].includes(v.state.event.phase))
+-        button(UI.cancel, () => { sameEvent(v, eventId); v.cancel(); });
++    const canCancel = () => v.state.event && !['cleaning', 'rollback', 'conflict'].includes(v.state.event.phase);
++    if (canCancel())
++        button(UI.cancel, () => {
++            sameEvent(v, eventId);
++            if (!canCancel())
++                throw Error(MSG.menuChanged);
++            v.cancel();
++        });
+     if (v.state.event?.phase === 'conflict')
+         button(UI.recovery, () => { sameEvent(v, eventId); return recovery(p, v); });
+     const back = () => menu(p, v);
+@@ -59,7 +88,15 @@ async function meteorDevelopment(p, v) {
+         button(UI.start, () => v.start());
+         button(UI.randomMeteor, () => v.startRandom());
+     }
+-    ADMIN_FLAGS.forEach(flag => button(`${labels[flag]}: ${v.state.settings[flag] ? 'ON' : 'OFF'}`, async () => { v.setFlag(flag, !v.state.settings[flag]); await meteorDevelopment(p, v); }));
++    ADMIN_FLAGS.forEach(flag => {
++        const shown = !!v.state.settings[flag];
++        button(`${labels[flag]}: ${shown ? 'ON' : 'OFF'}`, async () => {
++            if (!!v.state.settings[flag] !== shown)
++                throw Error(MSG.menuChanged);
++            v.setFlag(flag, !shown);
++            await meteorDevelopment(p, v);
++        });
++    });
+     button(UI.siteHere, async () => {
+         const answer = await showForm(p, new ActionFormData().title('WL / ' + UI.siteTitle).body(UI.siteBody).button(UI.back).button(UI.siteAuthorize));
+         if (answer && !answer.canceled && answer.selection === 1) {
+@@ -135,13 +172,22 @@ export async function smithPreviewMenu(p, v) {
+         await menu(p, v);
+ }
+ async function recovery(p, v) {
+-    const eventId = v.state.event?.id;
++    const event = v.state.event;
++    if (event?.phase !== 'conflict')
++        throw Error(MSG.menuChanged);
++    // A second operator can resolve one cell and hit another in the same event.
++    const { id: eventId, cleanupCursor, resumePhase, reason } = event;
+     const r = await showForm(p, new ActionFormData().title('WL / ' + UI.recoveryTitle).body(v.status())
+         .button(UI.retry).button(UI.preserve).button(UI.back));
+     if (!r || r.canceled)
+         return;
+     admin(p);
+     sameEvent(v, eventId);
++    const current = v.state.event;
++    if ((r.selection === 0 || r.selection === 1) &&
++        (current?.phase !== 'conflict' || current.cleanupCursor !== cleanupCursor ||
++         current.resumePhase !== resumePhase || current.reason !== reason))
++        throw Error(MSG.menuChanged);
+     if (r.selection === 0)
+         v.retry(false);
+     else if (r.selection === 1)
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Permissions.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Permissions.js
+index 2460b84a668f49f1fe82dc08bbd1c96c15a0d32d..10b1135c961185aef97073ba291b68be3d807527 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Permissions.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Permissions.js
+@@ -3,17 +3,27 @@ import { MSG } from "../config/Messages.js";
+ // El nivel de operadores para comandos es GameDirectors. Admin no es un
+ // equivalente numérico universal de «jugador operador» en un servidor dedicado.
+ export const VENUE_PERMISSION = CommandPermissionLevel.GameDirectors;
++function hasOperatorAccess(player) {
++    return player.isValid && player.playerPermissionLevel === PlayerPermissionLevel.Operator && player.commandPermissionLevel >= VENUE_PERMISSION;
++}
+ export function isVenueOperator(player) {
+     try {
+-        return player.isValid && player.playerPermissionLevel === PlayerPermissionLevel.Operator && player.commandPermissionLevel >= VENUE_PERMISSION;
++        return hasOperatorAccess(player);
+     }
+     catch {
+         return false;
+     }
+ }
+ export function requireVenueOperator(player) {
+-    if (!isVenueOperator(player))
+-        throw Error(MSG.permissions);
++    try {
++        if (hasOperatorAccess(player))
++            return;
++    }
++    catch (error) {
++        console.error('[Venue] Error al consultar permisos.', error);
++        throw Error('[Venue] No se pudieron comprobar tus permisos. Vuelve a intentarlo.');
++    }
++    throw Error(MSG.permissions);
+ }
+ export function requireVenueCommand(origin) {
+     // GameDirectors también permite automatizaciones: Venue conserva el acceso
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Presentation.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Presentation.js
+index 655b1f48984ac3d4793dfd1f9e2a81632975af64..2524691dd3c5f13b6f0225a3c517a36c2f0bd0c4 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Presentation.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Presentation.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { cameraLease, claimVenueCamera, extendMeteorCamera, followsCamera, hasVenueCamera, recoverVenueCamera, registerVenueCamera, releaseVenueCamera, requestOwnCameraReturn, showCameraExitHint, tickVenueCamera, usesReducedCameraMotion } from './VenueCamera.js';
+ import { world, system, Player, EasingType, MolangVariableMap } from "@minecraft/server";
+ import { nextStreak, previewStreaks, SHOWER_TICKS } from "../events/meteor/RadiantShower.js";
+@@ -416,7 +417,15 @@ function fluidCameraTrack(e) {
+             const delta = { x: target.x - location.x, y: target.y - location.y, z: target.z - location.z }, length = Math.hypot(delta.x, delta.y, delta.z);
+             if (length > settings.maxSightDistance)
+                 continue;
+-            const hit = dim.getBlockFromRay(location, { x: delta.x / length, y: delta.y / length, z: delta.z / length }, { maxDistance: Math.max(0, length - settings.sightStopRadius), includeLiquidBlocks: false, includePassableBlocks: true });
++            if (length <= settings.sightStopRadius)
++                return track;
++            // Match the physical camera segment, preserving passable obstructions.
++            const t = 1 - settings.sightStopRadius / length;
++            const hit = traceColossusPath(dim, location, {
++                x: location.x + delta.x * t,
++                y: location.y + delta.y * t,
++                z: location.z + delta.z * t,
++            }, true);
+             if (!hit)
+                 return track;
+         }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Venue.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Venue.js
+index 30ce526523a601386840cecc3a808e20e89f933b..c1ba3e9ad363a0be8e09a416e9ffeaf860f05e0f 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Venue.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Venue.js
+@@ -17,7 +17,7 @@ import { cleanupDecision, reconcileWrite, owns } from "../core/Transaction.js";
+ import { EventRegistry } from "../core/EventRegistry.js";
+ import { meteorPlan, surveyCells } from "../events/meteor/Shape.js";
+ import { terrainPlan, terrainSurveyCells, inspectTerrainBlock, TerrainPlanError, isProtectedTerrainBlock } from "../events/meteor/TerrainPlan.js";
+-import { LoadedSearch, sceneChunks } from '../events/meteor/LoadedSearch.js';
++import { LoadedSearch, sceneChunks, RANDOM_LIMITS } from '../events/meteor/LoadedSearch.js';
+ import { isDistantSite } from '../events/meteor/DistantSites.js';
+ import { surfaceBodyPlan } from '../events/meteor/SurfaceBodyPlan.js';
+ import { adaptiveCraterPlan } from '../events/meteor/AdaptiveCraterPlan.js';
+@@ -71,8 +71,9 @@ export class Venue {
+     randomSearch;
+     isSearching() { return !!this.randomSearch && !this.state.event; }
+     searchToken() { return this.randomSearch; }
+-    constructor(canStart = () => true) {
++    constructor(canStart = () => true, reserved = () => false) {
+         this.canStart = canStart;
++        this.reserved = reserved;
+         this.registry.register({ id: "meteor", sealMs: LIMITS.sealMs, durationMs: LIMITS.durationMs });
+         try {
+             this.state = this.journal.read() ?? initialState();
+@@ -225,6 +226,7 @@ export class Venue {
+         if (result.kind === 'site') {
+             const range = dim.heightRange, center = { ...result.center, y: Math.max(range.min + 13, Math.min(range.max - 61, result.center.y)) };
+             try {
++                if (this.reserved(center.x, center.z, RANDOM_LIMITS.sceneRadius)) return;
+                 if (search.mode === 'distant' && !isDistantSite(center, this.overworldPositions())) {
+                     this.notify(MSG.randomDistanceChanged);
+                     return;
+@@ -250,7 +252,8 @@ export class Venue {
+             throw Error(MSG.noSite);
+         if (this.state.event)
+             throw Error(MSG.busy);
+-        if (!s.adaptiveTerrain && intersectsSite(site.center, site.dimension, s.exclusions))
++        if (this.reserved(site.center.x, site.center.z, RANDOM_LIMITS.sceneRadius) ||
++            (!s.adaptiveTerrain && intersectsSite(site.center, site.dimension, s.exclusions)))
+             throw Error(MSG.unsafe);
+         const now = Date.now(), serial = this.state.serial + 1;
+         const e = { id: `meteor_${serial}`, type: "meteor", slot: 1, center: { ...site.center }, dimension: site.dimension,
+@@ -347,13 +350,21 @@ export class Venue {
+                 }
+             }
+             await this.port.load(e);
+-            if (this.state.event?.id === e.id)
++            if (this.state.event?.id === e.id) {
+                 this.loadedId = e.id;
++                this.lastLoadWarning = undefined;
++            }
+             else
+                 this.port.unload(e);
+         }
+         catch (error) {
+-            this.notify(`[Venue] Carga de parcela pendiente: ${String(error)}`);
++            if (this.state.event?.id !== e.id) return;
++            // Keep retrying the lease, but notify once per incident and reason.
++            const reason = String(error);
++            if (this.lastLoadWarning?.id !== e.id || this.lastLoadWarning.reason !== reason) {
++                this.lastLoadWarning = { id: e.id, reason };
++                this.notify(`[Venue] Carga de parcela pendiente: ${reason}`);
++            }
+             if (this.state.event?.id === e.id && e.randomSite && e.phase === 'survey')
+                 this.finish(e, false, true);
+         }
+@@ -440,24 +451,26 @@ export class Venue {
+             }
+         }
+         catch (error) {
+-            // Descarga transitoria: conservar el cursor. Otros fallos exigen conciliación.
+-            if (!this.port.dimension(e.dimension).isChunkLoaded(e.center)) {
+-                this.loadedId = undefined;
+-                if (e.phase === 'falling') {
+-                    this.markUncertain(e);
+-                    e.phase = 'rollback';
+-                    e.cleanupCursor = 0;
+-                    this.save();
+-                    stopPresentation(e);
+-                }
+-                return;
+-            }
++            // La consulta y el guardado de la retirada también pueden fallar.
++            // Mantener el último diario confirmado y detener la escena en ese caso.
+             try {
++                if (!this.port.dimension(e.dimension).isChunkLoaded(e.center)) {
++                    this.loadedId = undefined;
++                    if (e.phase === 'falling') {
++                        this.markUncertain(e);
++                        e.phase = 'rollback';
++                        e.cleanupCursor = 0;
++                        this.save();
++                        stopPresentation(e);
++                    }
++                    return;
++                }
+                 this.markUncertain(e);
+                 this.conflict(e, String(error), e.hadImpact ? "cleaning" : "rollback");
+             }
+-            catch (saveError) {
+-                this.fail(saveError);
++            catch (recoveryError) {
++                this.fail(recoveryError);
++                stopPresentation(e);
+             }
+         }
+     }
+@@ -1221,6 +1234,7 @@ export class Venue {
+             this.finish(e, true);
+     }
+     finish(e, announce, keepRandom = false) {
++        if (this.lastLoadWarning?.id === e.id) this.lastLoadWarning = undefined;
+         this.port.removeVisual(e);
+         clearCameras();
+         this.port.unload(e);
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/VenueReferenceMenu.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/VenueReferenceMenu.js
+index 9a3bbaf0f0dc558e6e0bee76b80598e575811d5b..abf797d36f721d0688af6e818311882408ad34f2 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/VenueReferenceMenu.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/VenueReferenceMenu.js
+@@ -1,12 +1,26 @@
+ import { system } from '@minecraft/server';
+-import { ActionFormData } from '@minecraft/server-ui';
++import { ActionFormData, FormCancelationReason } from '@minecraft/server-ui';
++import { MSG } from '../config/Messages.js';
+ import { equipmentGuide } from '../config/EquipmentGuide.js';
+ import { recentVenueEventsText } from './RecentVenueEvents.js';
+ const nextTick = () => new Promise(done => system.run(done));
++async function showReference(p, form) {
++    // Match the camera menu's retry window. Closing a reader is final.
++    for (let attempt = 0; attempt < 8 && p.isValid; attempt++) {
++        const answer = await form.show(p);
++        if (!p.isValid || answer.cancelationReason !== FormCancelationReason.UserBusy)
++            return answer;
++        if (attempt < 7)
++            await new Promise(done => system.runTimeout(done, 5));
++    }
++    if (p.isValid)
++        p.sendMessage(MSG.formUnavailable);
++    return { canceled: true };
++}
+ export async function openRecentVenueEvents(p) {
+     if (!p.isValid)
+         return;
+-    await new ActionFormData().title('WL / Historial de eventos').body(recentVenueEventsText()).button('Cerrar').show(p);
++    await showReference(p, new ActionFormData().title('WL / Historial de eventos').body(recentVenueEventsText()).button('Cerrar'));
+ }
+ export async function openEquipmentGuide(p) {
+     if (!p.isValid)
+@@ -14,7 +28,7 @@ export async function openEquipmentGuide(p) {
+     const guide = new ActionFormData().title('WL / Guía de equipo').body('Elige un grupo para consultar sus usos y efectos.');
+     for (const section of equipmentGuide)
+         guide.button(section.title);
+-    const choice = await guide.button('Cerrar').show(p);
++    const choice = await showReference(p, guide.button('Cerrar'));
+     if (!p.isValid || choice.canceled || choice.selection === undefined)
+         return;
+     const section = equipmentGuide[choice.selection];
+@@ -27,7 +41,7 @@ export async function openEquipmentGuide(p) {
+         const menu = new ActionFormData().title('WL / ' + section.title).body('Elige qué consultar.');
+         for (const item of section.entries)
+             menu.button(item.title);
+-        const selection = await menu.button('Cerrar').show(p);
++        const selection = await showReference(p, menu.button('Cerrar'));
+         if (!p.isValid || selection.canceled || selection.selection === undefined)
+             return;
+         const item = section.entries[selection.selection];
+@@ -36,7 +50,7 @@ export async function openEquipmentGuide(p) {
+         await nextTick();
+         if (!p.isValid)
+             return;
+-        const detail = await new ActionFormData().title('WL / ' + item.title).body(item.body).button('Volver').button('Cerrar').show(p);
++        const detail = await showReference(p, new ActionFormData().title('WL / ' + item.title).body(item.body).button('Volver').button('Cerrar'));
+         if (detail.canceled || detail.selection !== 0)
+             return;
+     }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/WorldPort.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/WorldPort.js
+index 85dde8ca67cfd7fdfe5043bb7ad83db4505655c6..b872f447b1f7f99ab125789933a889dd27beed68 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/WorldPort.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/WorldPort.js
+@@ -1,4 +1,4 @@
+-import { createVenueArea, venueAreaReady } from './AreaRecovery.js';
++import { createVenueArea, venueAreaReady, cancelVenueArea } from './AreaRecovery.js';
+ import { aquaticPlant } from '../core/AquaticPlants.js';
+ import { PRESENTATION_V3 } from '../config/PresentationV3.js';
+ import { BlockPermutation, world } from "@minecraft/server";
+@@ -132,6 +132,7 @@ export class WorldPort {
+     }
+     unload(e) {
+         const m = world.tickingAreaManager, id = `warland_venue_${e.id}`;
++        cancelVenueArea(id);
+         if (m.hasTickingArea(id))
+             m.removeTickingArea(id);
+     }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/main.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/main.js
+index 58ae5729fb8a5e11764b529df8bd237a72c5a94d..7ba0f5ce9ea119b39ef4a8a788229468859375d7 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/main.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/main.js
+@@ -8,7 +8,7 @@ import { registerJournal } from './bedrock/PlayerJournal.js';
+ import { hasPendingRiftAnvil } from './bedrock/RiftAnvilTransaction.js';
+ import { registerRiftAnvilRecovery } from './bedrock/RiftAnvil.js';
+ import { registerRiftEnchantCombat } from './bedrock/RiftEnchantCombat.js';
+-import { registerVoidRift, openRift, openScheduledRift, riftBusy, riftForStar } from './bedrock/VoidRift.js';
++import { registerVoidRift, openRift, openScheduledRift, riftBlocksMeteor, riftExcludesMeteor, riftForStar } from './bedrock/VoidRift.js';
+ import { registerKineticLeap } from './bedrock/KineticLeap.js';
+ import { colossiBusy } from './core/ColossusActivity.js';
+ import { startColossus, registerColossi, registerColossusHealth } from './bedrock/Colossi.js';
+@@ -29,7 +29,7 @@ import { registerEquipment, registerEquipmentComponents } from './bedrock/Equipm
+ import { registerForge, isForgeProtected, canDescribeArmor } from './bedrock/Forge.js';
+ import { registerArmorLore } from './bedrock/ColossusArmorLore.js';
+ import { eventStar } from './core/EventStar.js';
+-import { registerSmithPreview, isSmithPreview, smithBlocksCombat, smithBusy, smithForStar } from './bedrock/SmithPreview.js';
++import { registerSmithPreview, isSmithPreview, smithBlocksCombat, smithBlocksEvents, smithExcludes, smithForStar, smithBlocksRiftRetry } from './bedrock/SmithPreview.js';
+ let venue;
+ const player = (origin) => {
+     if (!(origin.sourceEntity instanceof Player))
+@@ -105,7 +105,9 @@ function report(origin, error) {
+ world.afterEvents.worldLoad.subscribe(() => {
+     registerActionBar();
+     registerColossusHealth();
+-    venue = new Venue(() => !riftBusy() && !smithBusy() && !eventSearchBusy() && !colossiBusy());
++    venue = new Venue(
++        () => !riftBlocksMeteor() && !smithBlocksEvents() && !eventSearchBusy() && !colossiBusy(),
++        (x, z, radius) => smithExcludes(x, z, radius) || riftExcludesMeteor(x, z, radius));
+     venue.registerSafety();
+     registerColossusGear(venue);
+     registerPresentation();
+@@ -115,10 +117,12 @@ world.afterEvents.worldLoad.subscribe(() => {
+     registerSmithPreview();
+     registerHorizonBow();
+     registerShadowDaggers();
+-    registerEventSchedule(venue, startColossus, openScheduledRift); // Los cuatro eventos de Venue comparten un turno de aparición de la estrella.
++    registerEventSchedule(venue, startColossus, openScheduledRift, riftBlocksMeteor); // Los cuatro eventos de Venue comparten un turno de aparición de la estrella.
+     registerColossi(venue, now => eventStar('meteor', venue.fault ? undefined : venue.state?.event, now) ??
+         eventStar('rift', riftForStar(), now) ?? eventStar('smith', smithForStar(), now));
+-    registerVoidRift(() => !venue.fault && !venue.state.event && !venue.isSearching() && !smithBusy() && !eventSearchBusy() && !colossiBusy(), s => venue.state.settings.exclusions.some(a => ['overworld', 'minecraft:overworld'].includes(a.dimension) && s.x + 15 >= a.min.x && s.x - 16 <= a.max.x && s.z + 15 >= a.min.z && s.z - 21 <= a.max.z));
++    registerVoidRift(() => !venue.fault && !venue.state.event && !venue.isSearching() && !smithBlocksEvents() && !eventSearchBusy() && !colossiBusy(), s => smithExcludes(s.x, s.z, 21) || venue.state.settings.exclusions.some(a => ['overworld', 'minecraft:overworld'].includes(a.dimension) && s.x + 15 >= a.min.x && s.x - 16 <= a.max.x && s.z + 15 >= a.min.z && s.z - 21 <= a.max.z),
++        () => !!venue.state?.event || venue.isSearching(),
++        s => eventSearchBusy() || smithBlocksRiftRetry(s), colossiBusy);
+     registerKineticLeap();
+     registerZephyrCloak(p => !hasPendingRiftAnvil(p) && canDescribeArmor(p));
+     registerMoltHook();

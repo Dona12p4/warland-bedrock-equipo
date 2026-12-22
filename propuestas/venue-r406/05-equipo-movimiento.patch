@@ -1,0 +1,142 @@
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Equipment.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Equipment.js
+index 9994a4ecc0d712a2ebcb0c3719cfb0eb9e281d76..b961f13d730c8e69278b521849847f34ff687c08 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Equipment.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Equipment.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { actionBar } from './ActionBar.js';
+ import { world, system, Player, GameMode, EntityDamageCause, EntitySwingSource } from '@minecraft/server';
+ import { EQUIPMENT as C, EQUIPMENT_TEXT as T, EQUIPMENT_UI as UI, equipmentHudText, imbuedText, drainingText, pulseResultText } from '../config/Equipment.js';
+@@ -36,11 +37,8 @@ export function equipmentCanAffect(p, e) {
+ }
+ function visible(dimension, from, e) {
+     try {
+-        const to = e.getHeadLocation(), d = { x: to.x - from.x, y: to.y - from.y, z: to.z - from.z }, length = Math.hypot(d.x, d.y, d.z);
+-        if (length < .01)
+-            return true;
+-        const hit = dimension.getBlockFromRay(from, { x: d.x / length, y: d.y / length, z: d.z / length }, { maxDistance: length, includeLiquidBlocks: false, includePassableBlocks: false });
+-        return !hit;
++        const to = e.getHeadLocation();
++        return Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z) < .01 || !traceColossusPath(dimension, from, to);
+     }
+     catch {
+         return false;
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/KineticLeap.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/KineticLeap.js
+index e6bab4776547887406ce08a3a3e7246865606b59..468f47dcd431ed6113aeb363dc1aaaba2c0c0b48 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/KineticLeap.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/KineticLeap.js
+@@ -37,10 +37,15 @@ export function registerKineticLeap() {
+             armed.delete(e.entity.id);
+     });
+     function forget(id) { armed.delete(id); flights.delete(id); }
++    // Bedrock can extend an effect without firing another effectAdd event.
++    function ownBoost(effect, lease) {
++        return !!effect && !!lease && effect.amplifier === KINETIC.amplifiers[lease.level - 1] &&
++            effect.duration === lease.expiresTick - system.currentTick;
++    }
+     function release(p, lease) {
+         armed.delete(p.id);
+         const effect = p.getEffect(KINETIC.effect);
+-        if (effect && effect.amplifier === KINETIC.amplifiers[lease.level - 1] && effect.duration <= lease.expiresTick - system.currentTick + 1)
++        if (ownBoost(effect, lease))
+             p.removeEffect(KINETIC.effect);
+     }
+     world.afterEvents.playerLeave.subscribe(e => forget(e.playerId));
+@@ -105,7 +110,7 @@ export function registerKineticLeap() {
+                     const speed = p.getVelocity().y;
+                     const nativeLaunch = .42 + .1 * (KINETIC.amplifiers[lease.level - 1] + 1);
+                     const hasJumpInput = p.isJumping || Math.abs(speed - nativeLaunch) < .015;
+-                    if (lease.dimension === dimension && rise > 0 && rise <= nativeLaunch + .03 && hasJumpInput) {
++                    if (lease.dimension === dimension && rise > 0 && rise <= nativeLaunch + .03 && hasJumpInput && ownBoost(p.getEffect(KINETIC.effect), lease)) {
+                         const now = clock.now(Date.now());
+                         if (remainingCooldown(p.getDynamicProperty(KINETIC.cooldown), now) === 0) {
+                             reserveCooldown(p, KINETIC.cooldown, now, KINETIC.cooldownMs);
+@@ -132,7 +137,7 @@ export function registerKineticLeap() {
+                     release(p, lease);
+                 const effect = p.getEffect(KINETIC.effect), own = armed.get(id);
+                 const amp = KINETIC.amplifiers[level - 1];
+-                if (effect && (!own || effect.amplifier !== amp || effect.duration > own.expiresTick - tick + 1)) {
++                if (effect && !ownBoost(effect, own)) {
+                     armed.delete(id);
+                     continue;
+                 }
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/MoltHook.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/MoltHook.js
+index 6d42b9e3800d3ac6be11ad69f864aef53c1bcaf7..25aa55e73862cfd552dd4a3b08840702d34ed8c5 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/MoltHook.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/MoltHook.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { travelBlocked, blockedTravelHint } from './MobilityPolicy.js';
+ import { actionBar } from './ActionBar.js';
+ import { wearMobilityItem } from './MobilityWear.js';
+@@ -51,10 +52,8 @@ function routeFailure(c) {
+         return notes.lost;
+     if (distance < .30)
+         return;
+-    const dir = { x: (c.anchor.x - head.x) / distance, y: (c.anchor.y - head.y) / distance, z: (c.anchor.z - head.z) / distance };
+-    // 26.70's stable ray can truncate a fractional budget. The saved block
+-    // owns the anchor; the ray only determines whether the rope crosses a wall.
+-    const hit = d.getBlockFromRay(head, dir, { ...rayOptions, maxDistance: Math.ceil(distance) + 1 });
++    // The anchor belongs to the saved block. Check intervening cells up to its face.
++    const hit = traceColossusPath(d, head, c.anchor);
+     if (hit && !sameCell(hit.block.location, c.cell) && hookDistance(head, hookHitPoint(hit)) < distance - .06) {
+         // En el último metro el canto superior de la misma columna puede ocultar la cara
+         // inferior original a la cuerda; la colisión del jugador sigue siendo nativa.
+@@ -131,10 +130,13 @@ export function hookLanding(d, hit, feet) {
+     return fallback;
+ }
+ function aim(p, range) {
+-    const hit = p.getBlockFromViewDirection({ ...rayOptions, maxDistance: range });
++    const eye = p.getHeadLocation(), dir = p.getViewDirection();
++    const hit = traceColossusPath(p.dimension, eye, {
++        x: eye.x + dir.x * range, y: eye.y + dir.y * range, z: eye.z + dir.z * range,
++    });
+     if (!hit || hit.block.isLiquid || hit.block.isAir)
+         return;
+-    const point = hookHitPoint(hit), dist = hookDistance(p.getHeadLocation(), point);
++    const point = hookHitPoint(hit), dist = hookDistance(eye, point);
+     if (dist < C.minRange || dist > range)
+         return;
+     return { floorCatch: hit.face === Direction.Up && p.location.y > point.y + .5, anchor: point, cell: hit.block.location, type: hit.block.typeId, states: hit.block.permutation.getAllStates(), landing: hookLanding(p.dimension, hit, p.location) };
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/PrimordialTotem.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/PrimordialTotem.js
+index 2ce3035c0e6b66617b0a09829221a88966a54f36..06aa1fb31d1b1299f3aa9ac918478766d66ae2dc 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/PrimordialTotem.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/PrimordialTotem.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { travelBlocked } from './MobilityPolicy.js';
+ import { tickPlayers } from './TickPlayers.js';
+ import { riftOwnsSneak } from '../core/RiftActivity.js';
+@@ -21,8 +22,8 @@ function held(c) {
+     return c.offhand ? offhand(c.player) : c.player.selectedSlotIndex === c.slot && mainhand(c.player);
+ }
+ function clearSight(dimension, a, e) {
+-    const b = e.getHeadLocation(), d = { x: b.x - a.x, y: b.y - a.y, z: b.z - a.z }, n = Math.hypot(d.x, d.y, d.z);
+-    return n < .1 || !dimension.getBlockFromRay(a, { x: d.x / n, y: d.y / n, z: d.z / n }, { maxDistance: n, includeLiquidBlocks: false, includePassableBlocks: false });
++    const b = e.getHeadLocation();
++    return Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z) < .1 || !traceColossusPath(dimension, a, b);
+ }
+ function optionalVisual(effect) { try {
+     effect();
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ZephyrCloak.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ZephyrCloak.js
+index abe088528c92e440cb0ffd84476a3ed9d821daee..d8356121301b21b1ee2939817e03979ab32d1831 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ZephyrCloak.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ZephyrCloak.js
+@@ -105,14 +105,14 @@ function tap(p, f, slot, canFold = true) {
+     }
+     p.playSound('mob.phantom.flap', { pitch: 1.18, volume: .65 });
+ }
+-// Caída lenta vanilla de corta duración, renovada. Solo es nuestra la que aplicamos nosotros (slowUntil) y
+-// cuya duración restante no excede la prevista (+3 de margen); cualquier otra es ajena y jamás se toca.
++// Bedrock puede renovar Caída lenta sin avisar de la sustitución.
++// Retirar solo el nivel y el vencimiento que acabamos de aplicar.
+ function support(p, f, on) {
+     if (!on && !f.slow)
+         return; // Solo se retira lo que añadió la capa: sin addEffect/removeEffect inútiles.
+     try {
+         const tick = system.currentTick, current = p.getEffect('slow_falling');
+-        const ours = !!current && f.slow && current.duration <= f.slowUntil - tick + 3;
++        const ours = !!current && f.slow && current.amplifier === 0 && current.duration === f.slowUntil - tick;
+         if (on) {
+             if (current && !ours) {
+                 f.slow = false;

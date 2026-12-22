@@ -1,0 +1,685 @@
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCamera.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCamera.js
+index 1b04fb6a00415b8d957d69b5c183c33861bf77e3..bb1c827866065ce3b2a3f2e9d9ab9e5cdc2eb984 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCamera.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCamera.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { venuePreferences } from './VenuePreferences.js';
+ import { clearLens, clearLensTravel, rememberDiscovery } from './ColossusCameraSpace.js';
+ import * as mc from '@minecraft/server';
+@@ -51,7 +52,13 @@ function visible(d, from, to) {
+     const n = distance(from, to);
+     if (n < .45)
+         return true;
+-    return !d.getBlockFromRay(from, { x: (to.x - from.x) / n, y: (to.y - from.y) / n, z: (to.z - from.z) / n }, { maxDistance: n - .32, includePassableBlocks: false, includeLiquidBlocks: false });
++    // Stop 0.32 blocks before the subject, even on oblique shots.
++    const back = .32 / n;
++    return !traceColossusPath(d, from, {
++        x: to.x + (from.x - to.x) * back,
++        y: to.y + (from.y - to.y) * back,
++        z: to.z + (from.z - to.z) * back,
++    });
+ }
+ function clearShot(d, shot, mob, anchor) {
+     try {
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCrab.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCrab.js
+index 9649563d04841c77aa70ad5206149ec211c0e2f9..f7bcad6d328efec4de4b20d376facaced456b5ff 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCrab.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/CoastalCrab.js
+@@ -8,7 +8,7 @@ import { colossusContactClear, colossusParticle, isColossusTarget, traceColossus
+ import { flatDistanceSquared } from '../core/ColossusReach.js';
+ import { combatPhase, sampleMotionMargin } from '../core/ColossusCombat.js';
+ import { observeColossus } from './ColossusObservation.js';
+-import { ItemStack, system } from '@minecraft/server';
++import { system } from '@minecraft/server';
+ import { dealColossusContact } from './ColossusAbilities.js';
+ import { coastalImpactDamage } from '../core/ColossusAbilities.js';
+ import { COAST, tidalYaw, brineSpan, chargeDistance, coastalActivationRange, coastalCanStart, coastalChargeContact, coastalCycle, coastalReach, coastalSupport, coastHit, coastalOffset, emergenceAt, hookDistance } from '../core/CoastalCrab.js';
+@@ -211,7 +211,8 @@ function patrolAnchor(d, p, h, read) {
+                 continue;
+             const target = { x: Math.floor(cell.x) + .5, y: s.y - .08, z: Math.floor(cell.z) + .5 };
+             const dx = target.x - socket.x, dy = target.y - socket.y, dz = target.z - socket.z, len = Math.hypot(dx, dy, dz);
+-            const hit = d.getBlockFromRay(socket, { x: dx / len, y: dy / len, z: dz / len }, { maxDistance: len + .05, includeLiquidBlocks: false, includePassableBlocks: false });
++            const scale = (len + .05) / len;
++            const hit = traceColossusPath(d, socket, { x: socket.x + dx * scale, y: socket.y + dy * scale, z: socket.z + dz * scale });
+             if (hit && exposedCoastRock.test(hit.block.typeId))
+                 return {
+                     x: hit.block.x + hit.faceLocation.x, y: hit.block.y + hit.faceLocation.y, z: hit.block.z + hit.faceLocation.z,
+@@ -255,10 +256,11 @@ export class CoastalEncounter {
+     soundOrigin;
+     lastTravelSound = -Infinity;
+     request;
+-    constructor(excluded, allowed, save) {
++    constructor(excluded, allowed, save, releaseLot) {
+         this.excluded = excluded;
+         this.allowed = allowed;
+         this.save = save;
++        this.releaseLot = releaseLot;
+     }
+     pose(mob, n) {
+         if (mob.getProperty('warland_venue:coast_pose') !== n)
+@@ -758,10 +760,7 @@ export class CoastalEncounter {
+                     colossusParticle(d, 'coast_foam', { ...dest, y: Math.max(t.origin.y + 1.48, dest.y + .5) });
+             }
+             else if (c.kind === 'molt' && age >= 26 && !t.paid) {
+-                t.paid = 1;
+-                this.save(); // Reserve the single claw before creating a world item.
+-                const item = d.spawnItem(new ItemStack(COAST.claw), { ...t.position, y: t.position.y + 1.5 });
+-                item.setDynamicProperty('warland_venue:fragment_guard', Date.now() + 2500);
++                this.releaseLot(t, mob);
+             }
+             else if (c.kind === 'charge' || c.kind === 'hook') {
+                 const charge = c.kind === 'charge', distanceNow = charge ? chargeDistance(age) : hookDistance(age);
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Colossi.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Colossi.js
+index 05d652901b081ec42ee3a9ec81a70a70b418661e..1e378c0fe38fa67344ab8ca82558543a25d63c05 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Colossi.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Colossi.js
+@@ -40,7 +40,7 @@ import { ZEPHYR } from '../config/Zephyr.js';
+ import { registerCoastalCamera, startCoastalCamera, stopCoastalCamera } from './CoastalCamera.js';
+ import { CoastalEncounter, findCoastalSite, coastStoneType, coastStoneSupport, exposedCoastRock } from './CoastalCrab.js';
+ import { COAST } from '../core/CoastalCrab.js';
+-import { riftBusy } from '../core/RiftActivity.js';
++import { riftBusy, riftBlocksRoute } from '../core/RiftActivity.js';
+ import { ColossusAbilities, capColossusContact, dealLandContact } from './ColossusAbilities.js';
+ import { canStartLandContact, colossusContactClear, colossusWarningRing, isColossusTarget, traceColossusPath } from './ColossusReach.js';
+ import { centipedeBite, flatDistanceSquared, geodeStomp, legacyColossusContact } from '../core/ColossusReach.js';
+@@ -60,7 +60,7 @@ import { Journal } from '../core/Persistence.js';
+ import { smallFlora, creatures, damageStage, inColossusAura, rewardPlan, validateColossi } from '../core/Colossi.js';
+ import { COLOSSI as C } from '../config/Colossi.js';
+ import { canAffectTarget } from '../equipment/CombatPolicy.js';
+-import { smithBlocksCombat, smithBusy, isSmithPreview } from './SmithPreview.js';
++import { smithBlocksCombat, smithBlocksEvents, smithExcludes, isSmithPreview } from './SmithPreview.js';
+ import { canDescribeArmor, isForgeProtected } from './Forge.js';
+ import { eventSearchBusy } from './EventSchedule.js';
+ import { requireVenueOperator } from './Permissions.js';
+@@ -68,7 +68,7 @@ const score = new ColossusScore(venuePreferences, watchingColossus);
+ const dim = () => world.getDimension('overworld');
+ const GUARD = 'warland_venue:fragment_guard';
+ const journal = new Journal(world, validateColossi, 'warland_venue:colossi');
+-let record = { schema: 1 }, venue, fault = false, working = false, cancelled = false;
++let record = { schema: 1 }, venue, fault = false, working = false, cancelled = false, retryStartup;
+ let tile = '', areaSlot = 0, poseEnd = 0, impactAt = 0, nextAction = 0, lastSave = 0, missingSince = 0, lastWarning = '';
+ // The approved shake lasts 28 ticks. Release after its visible crest.
+ let releaseAt = 0, nextShake = 0, activePose = 0;
+@@ -138,7 +138,7 @@ async function load(p) {
+     tile = key;
+ }
+ function excluded(x, z, margin) {
+-    return venue.state.settings.exclusions.some(a => ['minecraft:overworld', 'overworld'].includes(a.dimension) && x + margin >= a.min.x && x - margin <= a.max.x && z + margin >= a.min.z && z - margin <= a.max.z);
++    return smithExcludes(x, z, margin) || venue.state.settings.exclusions.some(a => ['minecraft:overworld', 'overworld'].includes(a.dimension) && x + margin >= a.min.x && x - margin <= a.max.x && z + margin >= a.min.z && z - margin <= a.max.z);
+ }
+ function groundReader(kind) { return terrainReader(kind, dim()); }
+ function bodyProbe(kind, read = groundReader(kind)) { return probeBody(kind, read, excluded); }
+@@ -372,11 +372,38 @@ function releaseLot(t, e, limit = 1) {
+     if (end <= t.paid)
+         return;
+     const count = t.rewards.slice(t.paid, end).reduce((total, amount) => total + amount, 0);
++    if (record.trip !== t)
++        throw Error('El recorrido cambió antes de entregar los fragmentos.');
++    const molt = t.kind === 'coastal_crab';
++    const origin = molt ? t.position : e.location, d = dim(), { min, max } = d.heightRange;
++    let at = molt ? { ...origin, y: origin.y + 1.5 }
++        : { x: origin.x - t.dx * 1.7, y: origin.y + 1.6, z: origin.z - t.dz * 1.7 };
++    if (at.y >= max || !d.isChunkLoaded(at))
++        at = origin;
++    if (at.y < min || at.y >= max || !d.isChunkLoaded(at))
++        throw Error('La zona de entrega de fragmentos aún no está disponible.');
++    const stack = new ItemStack(creatures[t.kind].fragment, count);
++    // Commit a draft first. A failed write must not leak into the next ordinary save.
++    const reserved = { ...t, paid: end, fragmentReservation: {
++        first: t.paid + 1, amount: count, x: Math.floor(at.x), y: Math.floor(at.y), z: Math.floor(at.z)
++    } };
++    journal.write({ ...record, trip: reserved });
+     t.paid = end;
+-    save(); // Reserve before spawning. Replaying a tick must never duplicate a lot.
+-    const at = { x: e.location.x - t.dx * 1.7, y: e.location.y + 1.6, z: e.location.z - t.dz * 1.7 };
+-    const item = dim().spawnItem(new ItemStack(creatures[t.kind].fragment, count), at);
+-    item.setDynamicProperty(GUARD, Date.now() + 2500);
++    // The result of a spawn attempt can be uncertain. Never replay it on a later tick.
++    let item;
++    try {
++        item = d.spawnItem(stack, at);
++    } catch (error) {
++        reportUncertainLot(reserved);
++        throw error;
++    }
++    try {
++        item.setDynamicProperty(GUARD, Date.now() + 2500);
++    } finally {
++        save(); // The entity exists. Retire only the transient diagnostic receipt.
++    }
++    if (molt)
++        return; // The claw stays on the molting spot.
+     item.applyImpulse({ x: -t.dx * .12 + t.dz * .12, y: .18, z: -t.dz * .12 - t.dx * .12 });
+     if (t.kind === 'golden_owl')
+         dim().spawnParticle('warland_venue:owl_wind', at);
+@@ -385,6 +412,18 @@ function releaseLot(t, e, limit = 1) {
+     if (t.kind === 'astral_centipede')
+         push(e, e.location, 4, .5, true);
+ }
++// A crash may leave the same reservation with or without a physical item.
++// Advise the operator once per load. Never infer non-delivery from an empty floor.
++function reportUncertainLot(t, notify = text => console.warn(text)) {
++    const r = t?.fragmentReservation;
++    if (r === undefined)
++        return;
++    const valid = r && [r.first, r.amount, r.x, r.y, r.z].every(Number.isSafeInteger);
++    const detail = valid ? 'lotes ' + r.first + '-' + t.paid + ', ' + r.amount + ' fragmentos en ' +
++        r.x + ' ' + r.y + ' ' + r.z : 'comprobante incompleto';
++    notify('[Venue/colosos] Revisar entrega de ' + t.kind + ', ' + detail + '. Sin reemisión automática.');
++    delete t.fragmentReservation;
++}
+ function updateRewards(t, e, stage, expired) {
+     const ticks = system.currentTick;
+     if (!t.closing) {
+@@ -504,20 +543,53 @@ function formation(t) {
+     return best;
+ }
+ const ownedCoastStones = (t) => t.coastStones ?? (t.coastStone ? [t.coastStone] : []);
++function coastExcluded(x, z, margin) {
++    return excluded(x, z, margin) || riftBlocksRoute('coastal_crab', { x, z }, margin);
++}
++function coastReserved(landing, anchor, stones) {
++    return (landing && riftBlocksRoute('coastal_crab', landing, 4)) ||
++        (anchor && riftBlocksRoute('coastal_crab', anchor, 2)) ||
++        stones.some(p => riftBlocksRoute('coastal_crab', p, 1));
++}
+ function releaseCoastStone(t) {
+     const owned = ownedCoastStones(t);
+     if (!owned.length)
+         return;
+-    for (const p of [...owned].reverse()) {
++    if (record.trip !== t || riftBlocksRoute('coastal_crab'))
++        throw Error('Pendiente verificar la roca de desembarco.');
++    // Preflight all cells before the first write. Old journals only stored
++    // coordinates. A landing rock is always within 12 blocks of its origin.
++    const blocks = owned.map(p => {
++        if ((p.owner !== undefined && p.owner !== t.token) ||
++            (p.type !== undefined && p.type !== coastStoneType) ||
++            Math.hypot(p.x - t.origin.x, p.z - t.origin.z) > 12 || Math.abs(p.y - t.origin.y) > 6 ||
++            riftBlocksRoute('coastal_crab', p, 1)) {
++            console.warn('[Venue/costa] Se conserva una celda ajena o protegida.');
++            return;
++        }
+         const block = dim().getBlock(p);
+         if (!block)
+             throw Error('Pendiente retirar la roca de desembarco.');
+-        if (block.typeId === coastStoneType)
+-            block.setType('minecraft:air');
+-    }
++        return block;
++    });
+     delete t.coastStone;
+-    delete t.coastStones;
+-    save();
++    t.coastStones = owned;
++    // Retire from the top. If a write fails, persist only the remaining
++    // claims so a retry cannot remove a replacement in an already freed cell.
++    try {
++        while (owned.length) {
++            const b = blocks[owned.length - 1];
++            if (b?.typeId === coastStoneType)
++                b.setType('minecraft:air');
++            else if (b && !b.isAir)
++                console.warn('[Venue/costa] Se conserva el bloque que sustituyó la roca.');
++            owned.pop();
++        }
++        delete t.coastStones;
++    }
++    finally {
++        save();
++    }
+ }
+ function placeCoastalOutcrop(t, stone) {
+     const d = dim(), protectedNear = checkNeighbors();
+@@ -537,7 +609,9 @@ function placeCoastalOutcrop(t, stone) {
+         else if (p === stone)
+             throw Error('[Venue] Cambió la orilla antes del desembarco. Vuelve a invocarlo.');
+     }
+-    t.coastStones = owned;
++    if (coastReserved(t.coastLanding, t.coastAnchor, owned))
++        throw Error('[Venue] La roca coincide con una zona reservada.');
++    t.coastStones = owned.map(p => ({ ...p, owner: t.token, type: coastStoneType }));
+     save();
+     for (const p of owned)
+         d.getBlock(p).setType(coastStoneType);
+@@ -599,13 +673,14 @@ function forming(t) {
+             return;
+         const support = b.below();
+         if (excluded(c.p.x, c.p.z, 1) || keepPlayerExit(c.p, center, players) || protectedNeighbor(c.p) ||
+-            (!support || support.isWaterlogged || (!soil.has(support.typeId) && inspectTerrainBlock(support.typeId, 'body_on_surface') !== 'ground')) || (b.typeId !== (c.before ?? 'minecraft:air') && b.typeId !== c.type)) {
++            (!support || support.isWaterlogged || (!soil.has(support.typeId) && inspectTerrainBlock(support.typeId, 'body_on_surface') !== 'ground')) || b.typeId !== (c.before ?? 'minecraft:air')) {
+             // Drop this column and its unwritten cap. Keep the journal for completed cells.
+             t.rocks = t.rocks.filter((cell, i) => i < t.cursor || cell.p.x !== c.p.x || cell.p.z !== c.p.z);
+             continue;
+         }
+-        if (b.typeId !== c.type)
+-            b.setType(c.type);
++        // A matching stone outside the committed prefix is not proof of ownership.
++        // Leave uncertain cells in place after a restart, even at the cost of a stray rock.
++        b.setType(c.type);
+         t.cursor++;
+     }
+     save();
+@@ -613,6 +688,8 @@ function forming(t) {
+         finish(t);
+ }
+ function planBurrow(t, target, read, linked = false) {
++    if (riftBusy() && (!target || !Number.isFinite(target.x) || !Number.isFinite(target.z) ||
++        Math.hypot(target.x - t.position.x, target.z - t.position.z) > 64)) return;
+     const check = bodyProbe(t.kind, read);
+     const remaining = t.distance - (t.manualTravel ?? Math.hypot(t.position.x - t.origin.x, t.position.z - t.origin.z));
+     for (const advance of new Set([linked ? ambushStride(t.position, t, target, remaining) : Math.max(0, Math.min(12, remaining)), 0])) {
+@@ -947,11 +1024,25 @@ async function step() {
+     working = true;
+     try {
+         await load(t.position);
+-        if (cancelled) {
+-            cancelled = false;
++        if (cancelled || t.coastCancelled === true) {
++            if (t.kind === 'coastal_crab' && riftBlocksRoute(t.kind))
++                return;
+             finish(t);
++            cancelled = false;
+             return;
+         }
++        // Recheck the saved envelope after an asynchronous load or restart.
++        // A journal still being read cannot authorize movement or cleanup.
++        if (riftBusy()) {
++            if (riftBlocksRoute(t.kind)) return;
++            if (!t.origin || !t.position || !Number.isFinite(t.distance) ||
++                riftBlocksRoute(t.kind, t.origin, t.distance) || riftBlocksRoute(t.kind, t.position) ||
++                (t.kind === 'coastal_crab' && coastReserved(t.coastLanding, t.coastAnchor, ownedCoastStones(t))) ||
++                (t.phase === 'forming' && t.rocks.some(cell => !cell.p || riftBlocksRoute(t.kind, cell.p)))) {
++                finish(t);
++                return;
++            }
++        }
+         if (t.phase === 'forming') {
+             stopColossusExit(t.token);
+             forming(t);
+@@ -974,6 +1065,10 @@ async function step() {
+             return;
+         }
+         missingSince = 0;
++        if (riftBusy() && riftBlocksRoute(t.kind, mob.location)) {
++            finish(t);
++            return;
++        }
+         if (mob.id !== t.entityId) {
+             t.entityId = mob.id;
+             save();
+@@ -1099,6 +1194,9 @@ function advanceEncounter(t, mob, combat, attackers, health, stage) {
+         gorilla ??= new GorillaEncounter(allowed, save, system.currentTick);
+         const probe = bodyProbe(t.kind);
+         if (gorilla.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), (x, z, h, lift) => {
++            // The same probe checks the warning path and each landing, even
++            // for successive charges that do not debit manualTravel.
++            if (riftBusy() && riftBlocksRoute('gorilla', { x, z })) return;
+             const ground = probe(x, z, h, 0, lift);
+             return 'reason' in ground ? undefined : { x, y: ground.y, z };
+         }, combat, attackers, combat.enraged))
+@@ -1122,7 +1220,7 @@ function advanceEncounter(t, mob, combat, attackers, health, stage) {
+         const stone = ownedCoastStones(t)[0];
+         if (stone && !t.coastLanding && Math.hypot(t.position.x - stone.x, t.position.z - stone.z) > 9)
+             releaseCoastStone(t);
+-        coastal ??= new CoastalEncounter(excluded, allowed, save);
++        coastal ??= new CoastalEncounter(coastExcluded, allowed, save, releaseLot);
+         if (coastal.tick(t, mob, system.currentTick, combat, attackers, health))
+             finish(t, true);
+         return;
+@@ -1336,7 +1434,7 @@ async function prepareOrigin(kind, at, forward, quick, current) {
+     if (!current())
+         throw Error('[Venue] Búsqueda cancelada.');
+     if (kind === 'coastal_crab') {
+-        const coast = await findCoastalSite(dim(), at, forward, excluded, current, checkNeighbors());
++        const coast = await findCoastalSite(dim(), at, forward, coastExcluded, current, checkNeighbors());
+         await load(coast.origin);
+         return { kind, origin: coast.origin, coast };
+     }
+@@ -1364,15 +1462,16 @@ function naturalOrigin(spot) {
+ }
+ async function remoteOrigin(choice, players, current) {
+     const d = dim();
+-    return findRemoteColossus(choice, {
++    // Attach a handler immediately, even if the last player already left.
++    return await findRemoteColossus(choice, {
+         players, current, wait, tick: () => system.currentTick,
+         locate: ({ at, biome }) => d.calculateClosestBiomeFromSeed(at, biome, { boundingSize: { x: 2048, y: 128, z: 2048 } }),
+         prepare: async (kind, center, valid) => {
+-            if (excluded(center.x, center.z, 5))
++            if (riftBlocksRoute(kind, center, C.routeDistanceBlocks) || excluded(center.x, center.z, 5))
+                 return;
+             const angle = Math.random() * Math.PI * 2;
+             const spot = await prepareOrigin(kind, center, { dx: Math.cos(angle), dz: Math.sin(angle) }, false, valid);
+-            if (valid() && naturalOrigin(spot))
++            if (valid() && !riftBlocksRoute(spot.kind, spot.origin, C.routeDistanceBlocks) && naturalOrigin(spot))
+                 return spot;
+         }
+     });
+@@ -1384,7 +1483,7 @@ export async function startColossus(from, choice, trial, mode = 'manual', stillS
+         throw Error('[Venue] Elige una criatura para la prueba.');
+     if (forceExceptional && (!quick || choice !== 'geode_colossus'))
+         throw Error('[Venue] Solo puedes forzar la variante en la prueba de 1 minuto de Geoda.');
+-    if (riftBusy() || busy() || venue.fault || venue.state.event || venue.isSearching() || smithBusy() || eventSearchBusy())
++    if (riftBlocksRoute(choice) || busy() || venue.fault || venue.state.event || venue.isSearching() || smithBlocksEvents() || eventSearchBusy())
+         throw Error('[Venue] Ya hay un evento o una búsqueda en curso.');
+     if (quick && choice === 'geode_colossus' && record.formation?.length)
+         throw Error('[Venue] Limpia la formación de prueba anterior desde Colosos errantes.');
+@@ -1408,6 +1507,10 @@ export async function startColossus(from, choice, trial, mode = 'manual', stillS
+             throw Error('[Venue] Búsqueda cancelada.');
+         if (mode === 'manual' && from instanceof Player)
+             requireVenueOperator(from);
++        if (riftBlocksRoute(spot.kind, spot.origin, quick ? C.shortDistance : C.routeDistanceBlocks) ||
++            (spot.kind === 'coastal_crab' && coastReserved(spot.coast.landing, spot.coast.anchor, spot.coast.stone ? [spot.coast.stone] : [])) ||
++            smithBlocksEvents() || smithExcludes(spot.origin.x, spot.origin.z, 8))
++            throw Error('[Venue] El sitio ya no es seguro para el recorrido.');
+         const { kind } = spot;
+         if (!quick) {
+             const live = players();
+@@ -1506,7 +1609,7 @@ export async function startColossus(from, choice, trial, mode = 'manual', stillS
+                 save();
+                 throw error;
+             }
+-            coastal = new CoastalEncounter(excluded, allowed, save);
++            coastal = new CoastalEncounter(coastExcluded, allowed, save, releaseLot);
+             startCoastalCamera(trip.token, mob, anchor, trip.duel === true);
+             recordVenueEventStart('colossi', trip.token, kind);
+             announce(COAST.name + ' está saliendo del agua.' + guide);
+@@ -1593,6 +1696,10 @@ export async function clearColossus() {
+         if (record.trip) {
+             stopColossusExit(record.trip.token);
+             stopCoastalCamera(record.trip.token);
++            if (record.trip.kind === 'coastal_crab') {
++                record.trip.coastCancelled = true;
++                save();
++            }
+         }
+         return;
+     }
+@@ -1604,6 +1711,8 @@ export async function clearColossus() {
+         await load(cells[0].p);
+         // Player block events replace the ownership list while load waits.
+         // Use only the entries still owned at the time of the actual write.
++        if (riftBusy() && record.formation?.some(cell => !cell.p || riftBlocksRoute('geode_colossus', cell.p)))
++            throw Error('[Venue] Espera a que se restaure la grieta antes de limpiar esa formación.');
+         for (const c of record.formation ?? []) {
+             const b = dim().getBlock(c.p);
+             if (!b)
+@@ -1629,6 +1738,7 @@ export async function colossiMenu(p, back) {
+     const form = new ActionFormData().title('WL / Colosos errantes').body(body);
+     const choices = [];
+     function option(label, action) { form.button(label); choices.push(action); }
++    if (fault) option('Reintentar lectura', 'journal');
+     if (idle)
+         for (const kind of ['geode_colossus', 'astral_centipede', 'coastal_crab', 'golden_owl', 'gorilla']) {
+             option(creatures[kind].name, kind);
+@@ -1643,6 +1753,11 @@ export async function colossiMenu(p, back) {
+         return;
+     requireVenueOperator(p);
+     const action = choices[r.selection];
++    if (action === 'journal') {
++        if (fault && !working) retryStartup?.();
++        p.sendMessage(fault ? 'El registro de colosos sigue pendiente.' : 'Registro de colosos recuperado.');
++        return;
++    }
+     if (!action)
+         return;
+     if (action === 'back')
+@@ -1772,8 +1887,9 @@ export function registerColossi(v, otherEvent) {
+     registerCoastalCamera();
+     // Observers arm once, even if the persistent state is briefly unavailable.
+     // Only a confirmed read may resume the trip or register its farewell.
+-    journalStartup(() => journal.read(), saved => {
++    retryStartup = journalStartup(() => journal.read(), saved => {
+         record = saved ?? { schema: 1 };
++        reportUncertainLot(record.trip);
+         fault = false;
+         try { unload(); } catch (error) { console.warn('[Venue/zonas] ' + String(error)); }
+         registerColossusExits(record.trip?.phase === 'ending' ? record.trip.token : undefined, p => score.suspend(p));
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusCues.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusCues.js
+index 0c7170e1a7fdce8c1cd5d2c2ef5450e8e6904ac1..e06f783c93f9c65af966dfa1028d3061e32b25d8 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusCues.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusCues.js
+@@ -46,17 +46,21 @@ function terrainDebris(id) {
+         return 'impact_wood';
+     return 'impact_stone';
+ }
+-// Use the actual surface (including slabs and shallow water). One short ray,
++// Include passable blocks to see liquids. Skip vegetation with a second ray,
+ // two emitters at most. An unloaded edge or a miss must not create a cloud in air.
+ export function impactDust(mob, at, kind) {
+     try {
+         const d = mob.dimension, from = { x: at.x, y: at.y + .65, z: at.z };
+         if (!d.isChunkLoaded(from))
+             return;
+-        const hit = d.getBlockFromRay(from, { x: 0, y: -1, z: 0 }, { maxDistance: 3, includeLiquidBlocks: true, includePassableBlocks: false });
++        const down = { x: 0, y: -1, z: 0 };
++        let hit = d.getBlockFromRay(from, down, { maxDistance: 3, includeLiquidBlocks: true, includePassableBlocks: true });
++        if (hit && !hit.block.isLiquid && !hit.block.isSolid)
++            hit = d.getBlockFromRay(from, down, { maxDistance: 3, includeLiquidBlocks: false, includePassableBlocks: false });
+         if (!hit)
+             return;
+-        const y = hit.block.y + hit.faceLocation.y;
++        const offset = hit.faceLocation.y;
++        const y = hit.block.y + (hit.face === 'Up' && offset === 0 ? 1 : offset);
+         if (!Number.isFinite(y) || y > at.y + .55 || y < at.y - 2)
+             return;
+         const point = { x: at.x, y: y + .1, z: at.z };
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusGear.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusGear.js
+index 88c69cc70fe9412f77a5c76758f79145c37c40a1..9c02ea7484dd82cef03fe850e367bdde4161d8ec 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusGear.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusGear.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { tickPlayers } from './TickPlayers.js';
+ import { venuePreferences } from './VenuePreferences.js';
+ import { actionBar } from './ActionBar.js';
+@@ -77,8 +78,10 @@ function bodyContact(e, from) {
+     return { x: clamp('x'), y: clamp('y'), z: clamp('z') };
+ }
+ function unobstructed(d, from, to) {
+-    const x = to.x - from.x, y = to.y - from.y, z = to.z - from.z, n = Math.hypot(x, y, z);
+-    return n < .05 || !d.getBlockFromRay(from, { x: x / n, y: y / n, z: z / n }, { maxDistance: n, includePassableBlocks: false, includeLiquidBlocks: false });
++    try {
++        return Math.hypot(to.x - from.x, to.y - from.y, to.z - from.z) < .05 || !traceColossusPath(d, from, to);
++    }
++    catch { return false; }
+ }
+ function strike(p, e, damage, origin, force, lift, effect, ticks = 0, cause = EntityDamageCause.magic) {
+     // Separate scripted damage from ordinary melee events and their combo/cadence handlers.
+@@ -355,8 +358,11 @@ export function registerColossusGear(v) {
+         e.cancel = true; });
+     world.beforeEvents.playerBreakBlock.subscribe(e => { if (dives.has(e.player.id))
+         e.cancel = true; });
+-    world.beforeEvents.effectAdd.subscribe(e => { if (e.entity instanceof Player && e.effectType.replace('minecraft:', '') === 'slowness' && suit(e.entity) === 'geode')
+-        e.cancel = true; });
++    world.beforeEvents.effectAdd.subscribe(e => {
++        // Bedrock 26.70 also reports display names such as "Slowness III" here.
++        if (e.entity instanceof Player && /^(?:minecraft:slowness|(?:slowness|lentitud)(?: [IVX]+)?)$/i.test(e.effectType) && suit(e.entity) === 'geode')
++            e.cancel = true;
++    });
+     world.beforeEvents.entityHurt.subscribe(e => {
+         if (e.cancel || e.damage <= 0)
+             return;
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusObservation.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusObservation.js
+index 1a44f8f721cf764bf7433fc0d1746eda83ca8729..ada13659b037ccbdbfca0be449f4a0856a8bcef3 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusObservation.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusObservation.js
+@@ -4,7 +4,7 @@ import { observationKey } from '../core/BestiaryProgress.js';
+ import { recordColossusObservation } from './BestiaryProgress.js';
+ import { colossusCameraView } from './ColossusExit.js';
+ import { coastalCameraView } from './CoastalCamera.js';
+-import { isColossusTarget } from './ColossusReach.js';
++import { isColossusTarget, traceColossusPath } from './ColossusReach.js';
+ let nextSample = 0;
+ let nextWarning = 0;
+ let observedVisit;
+@@ -53,6 +53,10 @@ export function observeColossus(kind, mob, target, tick) {
+                     visit?.notes.add(id);
+                 if (noteKnown && (!track || (!shared && visit?.seen.has(id))))
+                     continue;
++                // Bedrock returns dead players from getPlayers until they respawn.
++                // Tracked witnesses already passed the health check above.
++                if (!track && !(p.getComponent('minecraft:health')?.currentValue > 0))
++                    continue;
+                 const shot = coastalCameraView(p, mob) ?? colossusCameraView(p, mob);
+                 const eye = shot?.location ?? p.getHeadLocation();
+                 const aim = shot?.facingLocation;
+@@ -60,7 +64,10 @@ export function observeColossus(kind, mob, target, tick) {
+                 const x = target.x - eye.x, y = target.y - eye.y, z = target.z - eye.z, n = Math.hypot(x, y, z);
+                 if (n < .1 || x * look.x + y * look.y + z * look.z < .82 * n * Math.hypot(look.x, look.y, look.z))
+                     continue;
+-                if (d.getBlockFromRay(eye, { x: x / n, y: y / n, z: z / n }, { maxDistance: Math.max(.05, n - .25), includePassableBlocks: false, includeLiquidBlocks: false }))
++                // Use the same fractional-ray guard as contact checks, keeping the
++                // sight margin at the action so the target's own surface is ignored.
++                const reach = Math.max(.05, n - .25) / n;
++                if (traceColossusPath(d, eye, { x: eye.x + x * reach, y: eye.y + y * reach, z: eye.z + z * reach }))
+                     continue;
+                 if (track)
+                     visible.set(id, p);
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusReach.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusReach.js
+index 0a7f64bdb91c622b180bb42173610b14ad59c370..9b830e718a22d887becdda342ede8b9bf04db9dc 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusReach.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/ColossusReach.js
+@@ -6,19 +6,34 @@ export function isColossusTarget(p) {
+     const mode = p.getGameMode();
+     return (mode === GameMode.Survival || mode === GameMode.Adventure) && (p.getComponent('minecraft:health')?.currentValue ?? 0) > 0;
+ }
+-export function traceColossusPath(d, from, to) {
++// At full cube edges Bedrock can report the exit face, or wrap both offsets to zero.
++function rayPoint(hit, from, dir) {
++    const { block, faceLocation: f, face } = hit;
++    if ((f.x === 0 && (f.y === 0 || f.z === 0) || f.y === 0 && f.z === 0) && block.isSolid) {
++        const near = (b, p, v) => v === 0 ? 0 : (b + (v < 0 ? 1 : 0) - p) / v;
++        const t = Math.max(near(block.x, from.x, dir.x), near(block.y, from.y, dir.y), near(block.z, from.z, dir.z));
++        if (t > 0) {
++            const clamp = n => Math.min(1, Math.max(0, n));
++            return { x: clamp(from.x + t * dir.x - block.x), y: clamp(from.y + t * dir.y - block.y), z: clamp(from.z + t * dir.z - block.z) };
++        }
++    }
++    const axis = face === 'East' ? 'x' : face === 'Up' ? 'y' : face === 'South' ? 'z' : undefined;
++    return axis && f[axis] === 0 ? { x: f.x, y: f.y, z: f.z, [axis]: 1 } : f;
++}
++export function traceColossusPath(d, from, to, includePassableBlocks = false) {
+     const x = to.x - from.x, y = to.y - from.y, z = to.z - from.z, length = Math.hypot(x, y, z);
+     if (length <= .01)
+         return;
+-    // Bedrock 1.26.70 can miss sub-block rays. Query whole blocks, then clip to the true endpoint.
+-    const hit = d.getBlockFromRay(from, { x: x / length, y: y / length, z: z / length }, {
+-        maxDistance: Math.ceil(length), includeLiquidBlocks: false, includePassableBlocks: false,
+-    });
++    // Bedrock counts cell crossings, including the axes of a diagonal.
++    // At most floor(abs(delta)) + 1 planes per axis, then clip in blocks.
++    const maxDistance = Math.floor(Math.abs(x)) + Math.floor(Math.abs(y)) + Math.floor(Math.abs(z)) + 3;
++    const dir = { x: x / length, y: y / length, z: z / length };
++    const hit = d.getBlockFromRay(from, dir, { maxDistance, includeLiquidBlocks: false, includePassableBlocks });
+     if (!hit)
+         return;
+-    const { block, faceLocation: face } = hit;
+-    if (Math.hypot(block.x + face.x - from.x, block.y + face.y - from.y, block.z + face.z - from.z) <= length + .0001)
+-        return hit;
++    const { block, face } = hit, point = rayPoint(hit, from, dir);
++    if (Math.hypot(block.x + point.x - from.x, block.y + point.y - from.y, block.z + point.z - from.z) <= length + .0001)
++        return point === hit.faceLocation ? hit : { block, face, faceLocation: point };
+ }
+ export function colossusContactClear(d, from, p, at = p.location) {
+     const pos = p.location, head = p.getHeadLocation();
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/GoldenOwl.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/GoldenOwl.js
+index 6ee76f0176ba03b6c670867a42d82bdb0c2a48b1..263b00f30f7438b27ceca0c9736312463b709ede 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/GoldenOwl.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/GoldenOwl.js
+@@ -1,3 +1,4 @@
++import { riftBusy, riftBlocksRoute } from '../core/RiftActivity.js';
+ import { habitatWindow } from './ColossusHabitat.js';
+ import { ColossusAttackMemory } from '../core/ColossusAttackMemory.js';
+ import { ColossusPursuit } from '../core/ColossusPursuit.js';
+@@ -28,6 +29,9 @@ function diveLaneClear(d, from, to) {
+ }
+ const range = (a, b) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+ const flat = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
++// A held rift can coexist with a distant flight. A dive, bank or lift
++// may bypass manualTravel, so use the live clearance at the time of contact.
++const reserved = (p, radius = 0) => riftBusy() && riftBlocksRoute('golden_owl', p, radius);
+ const gripKey = 'warland_venue:interrupted_owl_lift';
+ // Consume once, including stale or unrelated spawns. Only a technical
+ // cancellation in the same vertical column can cushion a fall.
+@@ -133,8 +137,9 @@ export class OwlEncounter {
+     profile;
+     get bodyProfile() { return this.profile; }
+     constructor(excluded, allowed, save) {
+-        this.excluded = excluded;
+-        this.allowed = allowed;
++        this.excluded = (x, z, margin) => excluded(x, z, margin) ||
++            (riftBusy() && riftBlocksRoute('golden_owl', { x, z }, margin));
++        this.allowed = (mob, player) => allowed(mob, player) && !reserved(player.location);
+         this.save = save;
+     }
+     ranged(tick) { this.volleyHits = tick - this.lastRanged <= 120 ? this.volleyHits + 1 : 1; this.lastRanged = tick; }
+@@ -279,11 +284,16 @@ export class OwlEncounter {
+             return false;
+         }
+         // Track actual movement instead of teleporting players. Lateral escape stays possible.
++        const u = smooth(age / 5);
++        const next = { x: mix(c.target.x, pos.x, u), y: Math.max(c.target.y, pos.y + 1.36 * u), z: mix(c.target.z, pos.z, u) };
++        if (reserved(next) || reserved(base, Z.talons.escapeDrift)) {
++            this.cancelGrip();
++            return false;
++        }
+         const speed = freeFall ? clamp((height - up) * .33, .1, .48) : clamp((height - up) * .25, .08, .38);
+         if (velocity < speed)
+             p.applyImpulse({ x: 0, y: Math.min(.48, speed - velocity), z: 0 });
+-        const u = smooth(age / 5);
+-        this.move(t, mob, { x: mix(c.target.x, pos.x, u), y: Math.max(c.target.y, pos.y + 1.36 * u), z: mix(c.target.z, pos.z, u) });
++        this.move(t, mob, next);
+         if (age % 4 < 2)
+             frost(d, { ...pos, y: pos.y + 1.25 });
+         return true;
+@@ -326,7 +336,8 @@ export class OwlEncounter {
+         const d = mob.dimension;
+         this.shots = this.shots.filter(s => {
+             const step = Math.min(owlReach.feathers.step, s.left);
+-            if (!d.isChunkLoaded(s.p))
++            // Even an ordinary volley can cross a corner between samples.
++            if (reserved(s.p, step) || !d.isChunkLoaded(s.p))
+                 return false;
+             const end = { x: s.p.x + s.v.x * step, y: s.p.y + s.v.y * step, z: s.p.z + s.v.z * step };
+             const guarded = this.talonPhase || !!s.owner.frenzy;
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Gorilla.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Gorilla.js
+index 002193e4d37b7a3a52c4ead9156b8ed887f80568..1fece48edfc1c93ebeb9e5bc17cc7d7efc780059 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Gorilla.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/Gorilla.js
+@@ -515,11 +515,13 @@ export class GorillaEncounter {
+                 cache.set(key, check(x, z, h, lift));
+             return cache.get(key);
+         };
+-        if (stage >= G.rewardStage && t.paid === 0) {
++        if (stage >= G.rewardStage && !t.owed && t.paid === 0) {
+             t.owed = 1;
+             this.save();
+-            pay();
+         }
++        // A previously earned totem is still due after healing or a reload.
++        if (t.paid < (t.owed ?? 0))
++            pay();
+         if (Date.now() >= t.due || stage === 10) {
+             this.spring = undefined;
+             this.cast = undefined;
+diff --git a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/HeraldDuel.js b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/HeraldDuel.js
+index eac8463a9f2abdb4062e31284ad8460f2392cc07..04a46572e76a0e973a478ccb8d351ba3a04107ab 100644
+--- a/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/HeraldDuel.js
++++ b/packs/behavior_packs/WARLAND_Venue_BP/scripts/bedrock/HeraldDuel.js
+@@ -1,3 +1,4 @@
++import { traceColossusPath } from './ColossusReach.js';
+ import { colossusImpactDamage } from '../core/ColossusAbilities.js';
+ import { facingRaisedShield } from './RaisedShield.js';
+ import { system, world, EntityDamageCause, GameMode } from '@minecraft/server';
+@@ -90,7 +91,7 @@ function visible(boss, target) {
+     const a = boss.location, b = target.location;
+     const from = { x: a.x, y: a.y + 1.8, z: a.z }, to = { x: b.x, y: b.y + (target.typeId === 'minecraft:player' ? 1 : 0), z: b.z };
+     const x = to.x - from.x, y = to.y - from.y, z = to.z - from.z, d = Math.hypot(x, y, z);
+-    return d < .1 || !boss.dimension.getBlockFromRay(from, { x: x / d, y: y / d, z: z / d }, { maxDistance: d, includePassableBlocks: false });
++    return d < .1 || !traceColossusPath(boss.dimension, from, to);
+ }
+ function face(boss, dir) {
+     boss.setRotation({ x: 0, y: -Math.atan2(dir.x, dir.z) * 180 / Math.PI });
