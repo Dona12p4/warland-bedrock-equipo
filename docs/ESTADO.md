@@ -1,3 +1,7 @@
+## Mapa del equipo · Beta 0.8.127 · 22 de diciembre de 2026
+
+La [descarga del día 1](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261222-083110) corresponde a los [37 módulos de la beta](https://github.com/Dona12p4/warland-bedrock-equipo/tree/6eeda99b3f759a1a7cbeabb926fa6b213e73f6ce/packs). El ZIP contiene 3.794 archivos de los paquetes, dos referencias de carga y los seis archivos originales del mundo de laboratorio. Conserva el lobby y El Pasado sin incluir perfiles, inventarios ni progreso personal.
+
 ## WARLAND 3 BETA · 0.8.127 · 22 de diciembre de 2026
 
 [Resumen de la entrega y 36 fichas de aportes](APORTES-DONA12P4-08127.md). Una compilación conjunta reproduce los 6.159 archivos de la beta con sus recursos locales. Se mantienen separados los datos del jugador y las propuestas en revisión.
