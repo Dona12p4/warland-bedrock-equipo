@@ -3,7 +3,7 @@ export { observationKey } from './BestiaryProgress.js';
 export const chapters = [
     { id: 'meteor', title: 'Meteorito', activity: 'Explora la zona del impacto y busca las vetas lilas entre la corteza.' },
     { id: 'smith', title: 'Herrero Nómada', activity: 'Visita el campamento. Lleva tu equipo, los materiales de mejora y polvo de blaze.' },
-    { id: 'colossi', title: 'Colosos errantes', activity: 'Fabrica el bestiario con libro y pluma.\nÁbrelo agachado para ver tu progreso.' },
+    { id: 'colossi', title: 'Colosos errantes', activity: 'Bestiario: libro + pluma\nAvance: lee agachado' },
     { id: 'rift', title: 'Grietas del Vacío', activity: 'Durante la defensa, agáchate junto al cristal dañado para repararlo.' },
 ];
 export const journalTitle = 'Agenda de Warland · ';
