@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:forjar_aleacion_corona"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:ala_nacar"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "BCB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "warland:bloque_nacar_refinado"
+      },
+      "C": {
+        "item": "warland:ala_nacar"
+      }
+    },
+    "result": {
+      "item": "warland:aleacion_corona",
+      "count": 6
+    }
+  }
+}

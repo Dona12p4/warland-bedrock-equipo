@@ -1,4 +1,4 @@
-import { tickPlayers } from './TickPlayers.js';
+import { tickPlayers } from "./TickPlayers.js";
 import { EquipmentSlot, ItemLockMode, ItemStack, system, world } from "@minecraft/server";
 import { sameMatchField } from "../core/MatchContracts.js";
 import { teamOf } from "../core/Teams.js";

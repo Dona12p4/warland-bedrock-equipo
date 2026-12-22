@@ -32,11 +32,13 @@ test('New palette has no gold and still understands previous saves',()=>{
 });
 test('A new discovery belongs to each viewer; repeats stay quiet',()=>{
  const file=bp+'WARLAND_Venue_BP/scripts/bedrock/ColossusObservation.js';
- const context=vm.createContext({console,creatures:{owl:{name:'Owl'}},observationKey:k=>k,coastalCameraView(){},colossusCameraView(){},isColossusTarget(){return false}});
+ const context=vm.createContext({console,GameMode:{Spectator:'spectator'},creatures:{owl:{name:'Owl'}},observationKey:k=>k,coastalCameraView(){},colossusCameraView(){},isColossusTarget(){return false}});
+ const reach=load(bp+'WARLAND_Venue_BP/scripts/bedrock/ColossusReach.js').replace(/^import .*$/gm,'').replace(/export /g,'');
+ context.traceColossusPath=vm.runInNewContext(reach+'\ntraceColossusPath;');
  vm.runInContext(load(file).replace(/^import .*$/gm,'').replace(/export /g,''),context);
  const make=id=>{
   const found=new Map(),visible=[];
-  return {id,visible,onScreenDisplay:{setActionBar:m=>visible.push(m)},playSound(){},sendMessage(){},getDynamicProperty:k=>found.get(k),setDynamicProperty:(k,v)=>found.set(k,v),getHeadLocation:()=>({x:0,y:1,z:0}),getViewDirection:()=>({x:0,y:0,z:1})};
+  return {id,visible,getComponent:()=>({currentValue:20}),getGameMode:()=>'survival',onScreenDisplay:{setActionBar:m=>visible.push(m)},playSound(){},sendMessage(){},getDynamicProperty:k=>found.get(k),setDynamicProperty:(k,v)=>found.set(k,v),getHeadLocation:()=>({x:0,y:1,z:0}),getViewDirection:()=>({x:0,y:0,z:1})};
  };
  const a=make('a'),b=make('b'),players=[a];
  const mob={dimension:{getPlayers:()=>players,getBlockFromRay(){}},getDynamicProperty:()=>undefined};

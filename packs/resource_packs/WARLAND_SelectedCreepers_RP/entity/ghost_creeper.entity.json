@@ -17,8 +17,8 @@
         "charged": "geometry.eu.nec.charged.ghost_creeper"
       },
       "spawn_egg": {
-        "base_color": "#BEDDE6",
-        "overlay_color": "#8FF0F7"
+        "texture": "wl_egg_ghost_creeper",
+        "texture_index": 0
       },
       "scripts": {
         "pre_animation": [

@@ -1,4 +1,5 @@
 import './siren.js';
+import {gateInView} from './lobby-gates.js';
 import {previewArrival} from './past-return.js';
 import {world,system,MolangVariableMap,Player,CommandPermissionLevel,CustomCommandStatus} from '@minecraft/server';
 import {ActionFormData} from '@minecraft/server-ui';
@@ -8,7 +9,13 @@ import {lightVariant,lightTints} from './lobby-timeline-policy.js';
 import {beamDay,ensureTimelineLight,lightFrame} from './lobby-timeline-runtime.js';
 import {clearArrivalSky,queueArrival,observeArrivalSpawn,arrivalActive,selectArrivalVariant} from './arrival-runtime.js';
 const pending=new Map(),sneaking=new Map(),forms=new Set(),visits=new Set();let pulse=0;
-const admin=p=>['danielgamersc','hatsudemiku'].includes(p.name.toLowerCase())||typeof world.getDynamicProperty('warland:operator_'+p.id)==='string';
+const legacyAdmins=['danielgamersc','hatsudemiku'];
+const visitArea='wl_lobby_admin_preview';
+function endVisit(d,id){
+ visits.delete(id);
+ if(!visits.size)try{d.runCommand('tickingarea remove '+visitArea);}catch{}
+}
+const admin=p=>legacyAdmins.includes(p.name.toLowerCase())||typeof world.getDynamicProperty('warland:operator_'+p.id)==='string';
 function audit(action,p,extra={}){console.warn('[WARLAND_LOBBY] '+JSON.stringify({action,gamertag:p?.name,displayName:p?.nameTag,at:new Date().toISOString(),dimension:p?.dimension.id,position:p?.location,...extra}));}
 let firstJourney=null;
 export function registerFirstJourney(handler){firstJourney=handler}
@@ -55,9 +62,14 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>{
    if(!admin(p)){p.sendMessage('§cEsta visita de revisión es solo para administradores.');return;}
    const d=world.getDimension('overworld');
    // Admin inspection only. The ordinary return/travel mechanic remains undecided.
-   if(visits.has(p.id))return;visits.add(p.id);
-   const name='wl_lobby_visit_'+p.name.toLowerCase();try{d.runCommand(`tickingarea add circle ${cfg.spawn.x} ${cfg.spawn.y} ${cfg.spawn.z} 1 ${name} true`);}catch{}
-   system.runTimeout(()=>{try{if(p.isValid&&safeArrival(d,cfg.spawn)){p.teleport(cfg.spawn,{dimension:d,rotation:{x:-5,y:180}});audit('admin_visit',p);}}finally{visits.delete(p.id);try{d.runCommand('tickingarea remove '+name);}catch{}}},30);
+   const id=p.id;
+   if(visits.has(id))return;
+   if(!visits.size){
+    try{d.runCommand('tickingarea remove '+visitArea);}catch{}
+    try{d.runCommand(`tickingarea add circle ${cfg.spawn.x} ${cfg.spawn.y} ${cfg.spawn.z} 1 ${visitArea} true`);}catch{}
+   }
+   visits.add(id);
+   system.runTimeout(()=>{try{if(p.isValid&&admin(p)&&safeArrival(d,cfg.spawn)){p.teleport(cfg.spawn,{dimension:d,rotation:{x:-5,y:180}});audit('admin_visit',p);}}finally{endVisit(d,id);}},30);
   }]
  ])r.registerCommand({name:'warland:'+name,description,permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},o=>{
   if(!(o.sourceEntity instanceof Player))return{status:CustomCommandStatus.Failure,message:'Requiere un jugador.'};
@@ -67,7 +79,9 @@ system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>{
 world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>{observeArrivalSpawn(player,initialSpawn);system.run(()=>arrive(player,initialSpawn,initialSpawn));});
 world.afterEvents.playerLeave.subscribe(({playerId})=>{pending.delete(playerId);sneaking.delete(playerId);forms.delete(playerId);});
 world.afterEvents.worldLoad.subscribe(()=>system.run(()=>{
- const d=world.getDimension('overworld');for(const n of ['danielgamersc','hatsudemiku'])try{d.runCommand('tickingarea remove wl_lobby_visit_'+n);}catch{}
+ const d=world.getDimension('overworld');
+ if(!visits.size)try{d.runCommand('tickingarea remove '+visitArea);}catch{}
+ for(const n of legacyAdmins)try{d.runCommand('tickingarea remove wl_lobby_visit_'+n);}catch{}
  console.warn('[WARLAND_LOBBY_READY] '+JSON.stringify({version:cfg.version,spawn:cfg.spawn,realGiftsConfigured:false}));
  for(const p of world.getAllPlayers()){observeArrivalSpawn(p,true);arrive(p,true);}
 }));
@@ -102,6 +116,9 @@ system.runInterval(()=>{
    ensureTimelineLight();
    try{beacon(p,inside,change);}catch{}
   }
-  if(inside&&!forms.has(p.id))try{p.onScreenDisplay.setActionBar('§eAgáchate');}catch{}
+  if(!forms.has(p.id))try{
+   const destination=gateInView(p);
+   if(destination||inside)p.onScreenDisplay.setActionBar(destination?destination+(inside?' §8· §eAgáchate':''):'§eAgáchate');
+  }catch{}
  }
 },5);

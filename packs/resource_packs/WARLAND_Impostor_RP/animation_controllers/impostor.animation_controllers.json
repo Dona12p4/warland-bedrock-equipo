@@ -5,51 +5,19 @@
       "initial_state": "rest",
       "states": {
         "rest": {
-          "animations": [],
-          "blend_transition": 0.12,
-          "transitions": [
-            {
-              "air": "!query.is_on_ground && !query.is_in_water"
-            },
-            {
-              "run": "query.modified_move_speed > 0.01 && query.property('warland:running')"
-            },
-            {
-              "walk": "query.modified_move_speed > 0.01"
-            }
-          ]
-        },
-        "walk": {
           "animations": [
-            "walk"
-          ],
-          "blend_transition": 0.12,
-          "transitions": [
+            "idle",
             {
-              "air": "!query.is_on_ground && !query.is_in_water"
-            },
-            {
-              "rest": "!(query.modified_move_speed > 0.01)"
-            },
-            {
-              "run": "query.property('warland:running')"
+              "look": "1.0 - variable.wl_weight"
             }
-          ]
-        },
-        "run": {
-          "animations": [
-            "run"
           ],
-          "blend_transition": 0.12,
+          "blend_transition": 0.085,
           "transitions": [
             {
-              "air": "!query.is_on_ground && !query.is_in_water"
+              "air": "variable.wl_air"
             },
             {
-              "rest": "!(query.modified_move_speed > 0.01)"
-            },
-            {
-              "walk": "!query.property('warland:running')"
+              "inspect": "!variable.wl_air && variable.wl_inspect"
             }
           ]
         },
@@ -57,16 +25,27 @@
           "animations": [
             "jump"
           ],
-          "blend_transition": 0.12,
+          "blend_transition": 0.085,
           "transitions": [
             {
-              "run": "query.is_on_ground && query.property('warland:running') && query.modified_move_speed > 0.01"
+              "inspect": "!variable.wl_air && variable.wl_inspect"
             },
             {
-              "walk": "query.is_on_ground && query.modified_move_speed > 0.01"
+              "rest": "!variable.wl_air && !variable.wl_inspect"
+            }
+          ]
+        },
+        "inspect": {
+          "animations": [
+            "inspect"
+          ],
+          "blend_transition": 0.085,
+          "transitions": [
+            {
+              "air": "variable.wl_air"
             },
             {
-              "rest": "query.is_on_ground || query.is_in_water"
+              "rest": "!variable.wl_air && !variable.wl_inspect"
             }
           ]
         }

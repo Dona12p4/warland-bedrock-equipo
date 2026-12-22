@@ -1,6 +1,7 @@
 import { operator } from './operators.js';
 import { world, system, Player, GameMode, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus } from "@minecraft/server";
-import { CONFIG, teamFor, plotZones, sameChunk, leaveTeam, releaseZone, acceptInvite } from "./core.js";
+import { W3 } from './warland3/domain.js';
+import { teamFor, plotZones, sameChunk, leaveTeam, releaseZone, acceptInvite } from "./core.js";
 import { registerAction, performAction } from './actions.js';
 import { validateTeamName, teamNameKey } from './team-style.js';
 import { createTerritorySelector } from './territory-selector.js';
@@ -32,7 +33,7 @@ export function registerCommands(ctx) {
         register("ayuda", "Ver comandos de WARLAND", p => message(p, "Menú: /warland:menu\n/warland:stats · /warland:misiones · /warland:temporada\nEquipo: /warland:equipo · /warland:crear Nombre · /warland:invitar Gamertag · /warland:aceptar Equipo\nTerrenos: /warland:reclamar · /warland:liberar · /warland:salir"));
         register("stats", "Ver estadísticas y Warcoins", p => {
             const r = recordFor(p);
-            message(p, `${r.coins} Warcoins · ${Math.floor(r.playMs / 60000)} min · Próxima moneda: ${Math.ceil((CONFIG.coinsEveryMs - r.playMs % CONFIG.coinsEveryMs) / 60000)} min.\nMuertes: ${r.deaths} · Bajas: ${r.kills} · Mobs: ${r.mobs}\nBloques survival: ${r.broken} rotos / ${r.placed} colocados.`);
+            message(p, `${r.coins} Warcoins · ${Math.floor(r.playMs / 60000)} min · Próxima moneda: ${Math.ceil((W3.timeRewardMs - r.playMs % W3.timeRewardMs) / 60000)} min.\nMuertes: ${r.deaths} · Bajas: ${r.kills} · Mobs: ${r.mobs}\nBloques survival: ${r.broken} rotos / ${r.placed} colocados.`);
         });
         register("modo", "Administradores: creativo o survival", (p, mode) => {
             if (!operator(p))
@@ -70,7 +71,9 @@ export function registerCommands(ctx) {
             message(p, "Invitación enviada.");
         }, "jugador");
         register("aceptar", "Aceptar invitación", (p, name) => {
-            const t = teams.find(t => teamNameKey(t.name) === teamNameKey(name ?? ''));
+            // UI actions pass the original record. Commands still accept a typed team name.
+            const t = typeof name === 'object' ? teams.find(t => t === name)
+                : teams.find(t => teamNameKey(t.name) === teamNameKey(name ?? ''));
             if (!t)
                 throw new Error("Equipo inexistente.");
             acceptInvite(teams, t, recordFor(p).id, Date.now());
@@ -88,7 +91,11 @@ export function registerCommands(ctx) {
             message(p, released.length ? "Saliste del equipo. Tu parcela quedó libre. Las construcciones se conservan." : "Saliste del equipo.");
         });
         register('disolver', 'Disolver tu equipo; admins pueden elegir cualquiera', (p, name) => {
-            const t = teams.find(t => t.id === name || teamNameKey(t.name) === teamNameKey(name ?? ''));
+            const matches = typeof name === 'object' ? teams.filter(t => t === name)
+                : teams.filter(t => t.id === name || teamNameKey(t.name) === teamNameKey(name ?? ''));
+            if (matches.length > 1)
+                throw Error('Coinciden varios equipos. Usa la Bitácora o elige otro identificador.');
+            const t = matches[0];
             if (!t)
                 throw Error('Equipo inexistente.');
             if (t.owner !== recordFor(p).id && !operator(p))

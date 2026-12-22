@@ -1,0 +1,58 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:astado",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/astado"
+      },
+      "geometry": {
+        "default": "geometry.warland.astado"
+      },
+      "render_controllers": [
+        "controller.render.warland_guardian"
+      ],
+      "animations": {
+        "sueno": "animation.warland.astado.sueno",
+        "despertar": "animation.warland.astado.despertar",
+        "marcha": "animation.warland.astado.marcha",
+        "cornamenta": "animation.warland.astado.cornamenta",
+        "polen": "animation.warland.astado.polen",
+        "agotamiento": "animation.warland.astado.agotamiento",
+        "caida": "animation.warland.astado.caida",
+        "alerta": "animation.warland.astado.alerta",
+        "acecho": "animation.warland.astado.acecho",
+        "embestida": "animation.warland.astado.embestida",
+        "pisoton": "animation.warland.astado.pisoton",
+        "mordisco": "animation.warland.astado.mordisco",
+        "coz": "animation.warland.astado.coz",
+        "gestos": "controller.animation.warland.astado.gestos"
+      },
+      "scripts": {
+        "animate": [
+          "gestos"
+        ],
+        "should_update_bones_and_effects_offscreen": "1.0"
+      },
+      "sound_effects": {
+        "despertar": "warland.guardian.astado.despertar",
+        "marcha": "warland.guardian.astado.marcha",
+        "cornamenta": "warland.guardian.astado.cornamenta",
+        "polen": "warland.guardian.astado.polen",
+        "agotamiento": "warland.guardian.astado.agotamiento",
+        "caida": "warland.guardian.astado.caida"
+      },
+      "particle_effects": {
+        "recompensa": "warland_guardian:recompensa_astado",
+        "polen": "warland_guardian:polen"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_astado",
+        "texture_index": 0
+      }
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import './fundidor.js';
+import {installGuardians} from './guardianes.js';
 import {caveTrails,spectatorSupport} from './cave-trails.js';
 import {caveHabitats} from './umbral-caverns.js';
 import {installUnderground} from './cave-life.js';
@@ -21,7 +23,7 @@ import './shriekers.js';
 import {world,system,ItemStack,ItemTypes,CommandPermissionLevel,CustomCommandStatus} from '@minecraft/server';
 import {ActionFormData} from '@minecraft/server-ui';
 import {cfg} from './void-config.js';
-import {caverns,biomeAt,terrainAt,surfaceAt,generatedBiomeAt,naturalGround,prepareSilentBiome,prepareBiome,prepareCavern,isGenerated,prepareArrival,requestAround} from './terrain.js';
+import {setTerrainArrivalGuard,caverns,biomeAt,terrainAt,surfaceAt,generatedBiomeAt,naturalGround,prepareSilentBiome,prepareBiome,prepareCavern,isGenerated,prepareArrival,requestAround} from './terrain.js';
 import {installDevour} from './devour.js';
 import {POTION} from './atmosphere.js';
 import {remainingVision,reconcileNightVision,drinkUmbralVision,clearUmbralVision} from './vision.js';
@@ -35,6 +37,7 @@ const FOG='warland_dark_zone',RETURN='warland:dark_return',fog=new Map();let rea
 const arriving=new Map(),distantNatural=new Map();
 setUmbralMusicLoading(p=>arriving.has(p.id));
 const deathSpectator=p=>p.hasTag('warland_heart_spectator')||String(p.getGameMode()).toLowerCase()==='spectator';
+setTerrainArrivalGuard(p=>arriving.has(p.id)&&!deathSpectator(p));
 function protectArrival(p){
  if(deathSpectator(p)||arriving.has(p.id))return;
  arriving.set(p.id,p);
@@ -43,7 +46,12 @@ function protectArrival(p){
 world.beforeEvents.entityHurt.subscribe(e=>{if(arriving.has(e.hurtEntity.id))e.cancel=true;});
 system.runInterval(()=>{for(const [id,p]of arriving){if(!p.isValid||!inUmbral(p)||deathSpectator(p)){arriving.delete(id);continue;}p.teleport({x:cfg.arrival.x,y:53,z:cfg.arrival.z});}},1);
 const admin=p=>cfg.admins.some(n=>n.toLowerCase()===p.name.toLowerCase())||typeof world.getDynamicProperty('warland:operator_'+p.id)==='string';
-export function ensureRealm(){if(!ready)ready=prepareArrival().then(prepareRiftArrival).catch(e=>{ready=null;throw e;});return ready;}
+// Share work only while in progress. A previous visit does not keep the
+// destination loaded or guarantee that the next landing is still clear.
+export function ensureRealm(){
+ if(!ready)ready=prepareArrival(prepareRiftArrival).finally(()=>{ready=null;});
+ return ready;
+}
 function clearFog(p){try{p.runCommand(`fog @s remove ${FOG}`);}catch{}fog.delete(p.id);}
 function applyGenerationFog(p){if(!inUmbral(p)){if(fog.has(p.id))clearFog(p);return;}const mode=generationFogFor(p);if(fog.get(p.id)!==mode){clearFog(p);p.runCommand(`fog @s push warland:dark_${mode} ${FOG}`);fog.set(p.id,mode);}}
 export async function enter(p,returnPoint,stillValid=()=>true){
@@ -86,6 +94,7 @@ export function retireDistantNatural(players,tick,entities=world.getDimension('t
  for(const id of distantNatural.keys())if(!seen.has(id))distantNatural.delete(id);return removed;
 }
 const trail=caveTrails(caverns,isGenerated,spectatorSupport(world,system));
+const guardians=installGuardians({caverns,isGenerated});
 const caveUpdate=installUnderground({caverns,isGenerated});
 const populationClocks=new Map();
 let nextAnchor=0;
@@ -144,32 +153,86 @@ export function spawnPopulation(players,tick,random=Math.random,entities){
  }
  return null;
 }
-async function menu(p){
- if(!inUmbral(p)&&!admin(p))return;
- const here=inUmbral(p),f=new ActionFormData().title('El Umbral').body(here?`${generatedBiomeAt(p.location.x,p.location.z).name}\nMobs: ${nearbyPopulation([p]).length}\nEcolocalizador: clic derecho para emitir un pulso\nClaridad ${clarityLevel(p)===2?'II':clarityLevel(p)===1?'I':'—'}: ${Math.ceil((clarityLevel(p)===2?remainingClearSight(p):remainingBasicSight(p))/20)} s`:'Viajar al Umbral.');
- const icons={'Entrar al Umbral':'mob_shadow','Salir · Prueba':'back','Brújula · Prueba':'plot',
-  'Ver grieta · Prueba':'sanctuary','Explorar biomas':'guide','Probar pulso de ecolocalización':'mob_sculk',
-  'Claridad I · Prueba':'potion1','Claridad II · Prueba':'potion2','Ecolocalizador · Reutilizable':'mob_beetle'};
- const actions=[],button=(label,action,glyph=icons[label])=>{f.button(label,'textures/ui/bitacora/'+glyph);actions.push(action);};
- if(!here&&admin(p))button('Entrar al Umbral',()=>admin(p)&&!inUmbral(p)&&enter(p));
- else if(admin(p))button('Salir · Prueba',()=>leave(p));
- if(here)button('Brújula · Prueba',()=>compass.provide(p,true));
- if(admin(p)&&here){
-  button('Ver grieta · Prueba',()=>rift.preview(p));
-  button('Explorar biomas',()=>biomeMenu(p));
-  button('Probar pulso de ecolocalización',()=>remainingVision(p)>0?clearUmbralVision(p):drinkUmbralVision(p));
-  for(const [i,name]of ['Sombra','Creeper térmico','Palpador','Cucaracha Umbral','Espectro','Aullador'].entries())button('Invocar '+name,()=>{const v=p.getViewDirection(),x=p.location.x+v.x*8,z=p.location.z+v.z*8,t=surfaceAt(x,z);if(!t.solid)p.dimension.spawnEntity(mobs[i],{x,y:t.floor+1,z});},['mob_shadow','mob_thermal','mob_tendrils','mob_beetle','mob_ghost','mob_jaw'][i]);
+// The journal, legacy item and command all use the same native action indices.
+export async function menu(p,backToDimensions){
+ if(!p?.isValid)return;
+ const dimension=p.dimension.id,here=inUmbral(p),privileged=admin(p);
+ if(!here&&!privileged)return;
+ const allowed=()=>p.isValid&&p.dimension.id===dimension&&(!privileged||admin(p));
+ const art='textures/ui/bitacora/',items='textures/items/';
+ let page='main';
+ while(allowed()){
+  const f=new ActionFormData(),actions=[];
+  const button=(label,icon,action)=>{
+   f.button(label,icon.startsWith('textures/')?icon:art+icon);
+   actions.push(action);
+  };
+  const back=parent=>button('Volver','back',()=>{page=parent});
+  if(page==='main'){
+   let status='Viaje y objetos\nde prueba';
+   if(here){
+    const level=clarityLevel(p),seconds=Math.ceil((level===2?remainingClearSight(p):remainingBasicSight(p))/20);
+    const vision=level?'Claridad '+(level===2?'II':'I')+' · '+seconds+' s':'Sin claridad';
+    status=generatedBiomeAt(p.location.x,p.location.z).name+'\nCriaturas · '+nearbyPopulation([p]).length+'\n'+vision;
+   }
+   f.title('WL > El Umbral').body(status);
+   if(privileged){
+    if(!here)button('Entrar al Umbral','viaje_umbral',()=>enter(p));
+    else button('Salir · Prueba','back',()=>leave(p));
+   }
+   if(here)button('Brújula · Prueba',items+'brujula_umbral_prueba_00',()=>compass.provide(p,true));
+   if(privileged&&here){
+    button('Ver grieta · Prueba','sanctuary',()=>rift.preview(p));
+    button('Explorar biomas','viaje_umbral',()=>{page='biomes'});
+    button('Probar pulso','sensor',()=>remainingVision(p)>0?clearUmbralVision(p):drinkUmbralVision(p));
+    button('Invocar criaturas','creature',()=>{page='creatures'});
+   }
+   if(privileged){
+    for(const [label,icon,item] of [['Claridad I · Prueba','claridad_i',BASIC_POTION],['Claridad II · Prueba','claridad_ii',CLEAR_POTION],['Ecolocalizador · Reutilizable','vision_umbral',POTION]]){
+     button(label,items+icon,()=>{
+      const left=p.getComponent('inventory').container.addItem(new ItemStack(item));
+      if(left)p.sendMessage('§7Libera un hueco del inventario.');
+      else if(item===POTION)p.sendMessage('§3Ecolocalizador entregado. Úsalo para emitir un pulso.');
+     });
+    }
+   }
+   if(here)button('Reanudar música','alarma',()=>{
+    try{
+     if(umbralMusic.restart(p))p.sendMessage('§7Música reiniciada solo para ti. Revisa el volumen de ambiente.');
+     else p.sendMessage('§7La pista se iniciará al terminar la carga.');
+    }catch{p.sendMessage('§7Reintentando la reproducción en unos segundos.');}
+   });
+   if(backToDimensions&&privileged)button('Volver','back',backToDimensions);
+   else button('Cerrar','close',()=>{});
+  }else if(page==='creatures'){
+   f.title('WL > Criaturas del Umbral').body('Invocar a\n8 bloques');
+   for(const [i,[name,icon]] of [['Sombra','shadow'],['Creeper térmico','thermal'],['Palpador','tendrils'],['Cucaracha Umbral','beetle'],['Espectro','ghost'],['Aullador','jaw']].entries()){
+    button(name,'mob_'+icon,()=>{
+     const v=p.getViewDirection(),x=p.location.x+v.x*8,z=p.location.z+v.z*8,t=surfaceAt(x,z);
+     if(!t.solid)p.dimension.spawnEntity(mobs[i],{x,y:t.floor+1,z});
+    });
+   }
+   back('main');
+  }else{
+   const caves=page==='caves';
+   f.title(caves?'WL > Cuevas del Vacío':'WL > Biomas del Umbral').body('Elige un destino');
+   for(const b of caves?caveHabitats:cfg.biomes.catalog){
+    button(b.name,'viaje_'+b.id,async()=>{
+     if(!caves)p.sendMessage('§7Preparando '+b.name+'…');
+     const pos=await adminBiomeTrip(p,b.id,caves);
+     if(!caves&&pos&&allowed())p.sendMessage('§7'+b.name+' · '+Math.floor(pos.x)+', '+pos.y+', '+Math.floor(pos.z));
+    });
+   }
+   if(!caves)button('Cuevas del Vacío','viaje_cuevas',()=>{page='caves'});
+   back(caves?'biomes':'main');
+  }
+  const a=await f.show(p);
+  if(a.canceled||!allowed()||!Number.isInteger(a.selection))return;
+  // Only explicit navigation selects a next page. X and gameplay actions close.
+  page=null;
+  await actions[a.selection]?.();
+  if(!page)return;
  }
- if(admin(p))for(const [label,item]of [['Claridad I · Prueba',BASIC_POTION],['Claridad II · Prueba',CLEAR_POTION]])button(label,()=>{const left=p.getComponent('inventory').container.addItem(new ItemStack(item));if(left)p.sendMessage('§7Libera un hueco.');});
- if(admin(p))button('Ecolocalizador · Reutilizable',()=>{const left=p.getComponent('inventory').container.addItem(new ItemStack(POTION));p.sendMessage(left?'§7Libera un hueco del inventario.':'§3Ecolocalizador entregado. Clic derecho: pulso hacia delante.');});
- if(here)button('Reanudar música',()=>{
-  if(!inUmbral(p))return;
-  try{
-   if(umbralMusic.restart(p))p.sendMessage('§7Música reiniciada solo para ti. Revisa el volumen de ambiente.');
-   else p.sendMessage('§7La pista se iniciará al terminar la carga.');
-  }catch{p.sendMessage('§7Reintentando la reproducción en unos segundos.');}
- },'alarma');
- const privileged=admin(p),a=await f.show(p);if(!a.canceled&&p.isValid&&(!privileged||admin(p)))await actions[a.selection]?.();
 }
 // After the construction ticket closes a long jump can lose its chunk before
 // the client starts streaming it. Hand over only a small landing area.
@@ -224,24 +287,6 @@ async function travelDark(p,id,cave){
  applyGenerationFog(p);
  return location;
 }
-async function biomeMenu(p){
- if(!admin(p)||!inUmbral(p))return;
- const f=new ActionFormData().title('Biomas del Umbral').body('Elige una zona nueva.');
- for(const b of cfg.biomes.catalog)f.button(b.name,'textures/ui/bitacora/plot');
- f.button('Cuevas del Vacío','textures/ui/bitacora/plot');f.button('Volver','textures/ui/bitacora/back');
- const a=await f.show(p);if(a.canceled||!p.isValid||!admin(p))return;
- if(a.selection===cfg.biomes.catalog.length+1)return menu(p);
- if(a.selection===cfg.biomes.catalog.length&&inUmbral(p)){
-  const picker=new ActionFormData().title('Cuevas del Vacío');
-  for(const h of caveHabitats)picker.button(h.name);
-  const choice=await picker.show(p);
-  if(choice.canceled||!p.isValid||!admin(p)||!inUmbral(p))return;
-  await adminBiomeTrip(p,caveHabitats[choice.selection].id,true);
-  return;
- }
- const b=cfg.biomes.catalog[a.selection];if(!b||!p.isValid||!inUmbral(p))return;p.sendMessage('§7Preparando '+b.name+'…');
- const pos=await adminBiomeTrip(p,b.id,false);if(p.isValid&&inUmbral(p)){p.sendMessage('§7'+b.name+' · '+Math.floor(pos.x)+', '+pos.y+', '+Math.floor(pos.z));}
-}
 system.beforeEvents.startup.subscribe(e=>e.customCommandRegistry.registerCommand({name:'warland:umbral',description:'Viajar a la dimensión oscura o regresar',permissionLevel:CommandPermissionLevel.Any,cheatsRequired:false},o=>{if(o.sourceEntity?.typeId==='minecraft:player')system.run(()=>menu(o.sourceEntity).catch(err=>o.sourceEntity.sendMessage('§c'+err)));return {status:CustomCommandStatus.Success};}));
 world.afterEvents.itemUse.subscribe(e=>{if(e.itemStack.typeId==='warland:umbral')menu(e.source).catch(console.warn);});
 world.afterEvents.worldLoad.subscribe(()=>ensureRealm().catch(e=>console.warn('[UMBRAL] Preparación: '+e)));
@@ -273,6 +318,7 @@ world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{
     (q.y<terrainAt(q.x,q.z).floor+1&&!safeUnderground(p)))protectArrival(p);
 });
 world.afterEvents.playerSpawn.subscribe(({player:p})=>system.run(()=>{
+ if(!p.isValid)return;
  clearFog(p);applyGenerationFog(p);if(inUmbral(p)&&(!isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))||belowMap(p)))protectArrival(p);
  if(!ItemTypes.get('warland:administracion')&&admin(p)&&!p.getDynamicProperty('warland:umbral_book')){const left=p.getComponent('inventory').container.addItem(new ItemStack('warland:umbral'));if(!left)p.setDynamicProperty('warland:umbral_book',true);}
 }));
@@ -282,12 +328,13 @@ system.runInterval(()=>{
   if(!inUmbral(p)){if(fog.has(p.id))clearFog(p);continue;}
   if(arriving.has(p.id))continue;
   requestAround(p);
-  if(belowMap(p)&&!deathSpectator(p)){const t=terrainAt(p.location.x,p.location.z);if(isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))&&!t.solid)p.teleport({...p.location,y:t.floor+1});else ensureRealm().then(pos=>{if(p.isValid&&inUmbral(p)&&!deathSpectator(p))p.teleport(pos);});}
+  if(belowMap(p)&&!deathSpectator(p)){const t=terrainAt(p.location.x,p.location.z);if(isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))&&!t.solid)p.teleport({...p.location,y:t.floor+1});else protectArrival(p);}
   applyGenerationFog(p);
   if(system.currentTick%20<10&&!p.hasTag('warland_heart_spectator')&&!p.getDynamicProperty('warland:devour_recovery'))
    trail(p,system.currentTick,admin(p)&&String(p.getGameMode()).toLowerCase()==='spectator');
  }catch(e){console.warn('[UMBRAL] '+e);}
  caveUpdate(players,entities,system.currentTick);
+ guardians(players,entities,system.currentTick);
  retireDistantNatural(players,system.currentTick,entities);spawnPopulation(players,system.currentTick,Math.random,entities.filter(e=>e.isValid));
 },10);
 const rift=installRift({leave,canJoin:p=>!arriving.has(p.id)});

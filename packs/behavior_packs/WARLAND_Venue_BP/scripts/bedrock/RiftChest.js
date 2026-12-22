@@ -27,7 +27,7 @@ function describe(drop) {
         const { id, level } = drop.vanilla;
         name = (enchants[id] ?? id) + ' ' + (['', 'I', 'II', 'III', 'IV', 'V'][level] ?? level);
     }
-    return { label: name + ' ×' + drop.quantity, icon: path ? 'textures/' + path : undefined };
+    return { label: name + ' ×' + drop.quantity, icon: drop.book ? 'textures/ui/warland_venue/events/' + drop.book : path ? 'textures/' + path : undefined };
 }
 const sessions = new Map();
 function chestSound(p, sound) {
@@ -60,7 +60,9 @@ export async function openRiftChest(p, eventId, source, canUse) {
             const rows = view.status === 'ready' ? view.rows : [];
             const free = p.getComponent('minecraft:inventory')?.container?.emptySlotsCount;
             const hint = notice || (rows.length ? 'Toca una pila para recogerla.' : 'Ya recogiste todo el botín de este cofre.');
-            const form = new ActionFormData().title(titles[source]).body(free === undefined ? hint : hint + '\nEspacios libres en tu mochila: ' + free);
+            const deadline = rows.length ? '\nAl cerrar la grieta se pierde lo que dejes en el cofre.' : '';
+            const form = new ActionFormData().title('WL / ' + titles[source]).body(hint + deadline +
+                (free === undefined ? '' : '\nEspacios libres en tu mochila: ' + free));
             for (const { drop } of rows) {
                 const item = describe(drop);
                 form.button(item.label, item.icon);

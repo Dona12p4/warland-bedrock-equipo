@@ -61,8 +61,8 @@ test('a failed start never suppresses the next 20 minutes',()=>{
 });
 function fixture(){
  const a=player('a'),b=player('b'),players=[a,b],calls=[];
- const ctx=vm.createContext({world:{getAllPlayers:()=>players,afterEvents:{playerLeave:{subscribe(){}}}},
-  system:{runInterval(){}},InputPermissionCategory:{},PAST:{filmTag:'film'},
+ const ctx=vm.createContext({originReturnState:()=>1,world:{getAllPlayers:()=>players,afterEvents:{playerLeave:{subscribe(){}},playerSpawn:{subscribe(){}}}},
+  registerPastFilmRecovery(){},system:{runInterval(){}},InputPermissionCategory:{},PAST:{filmTag:'film'},
   requireAccess(p){if(!p.isValid||!p.admin)throw Error('denied')},pastDebug:()=>({film:null}),releaseRoom(){},restoreLoading(){},
   async startPastFilm(p,first){calls.push([p.id,first]);return true}
  });
@@ -109,12 +109,13 @@ test('failed preparation restores only the previous checkpoint and releases the 
  release(true);await first;
 });
 
-test('new connection replays only the named account, never a display name or a load sweep',()=>{
+test('after the welcome round, a new connection replays only the named account, never a display name or a load sweep',()=>{
  for(const previous of [undefined,'guide','complete','film']){
   const {ctx,a,b,key}=fixture();
   ctx.world.getDynamicProperty=k=>k==='warland:beta_fresh_start_v1';
   ctx.system.currentTick=20;
   let fades=0;a.camera={fade(){fades++}};
+  for(const p of [a,b])p.setDynamicProperty('warland:welcome_hud_107',true);
   a.name='HaTsUdEmIkU';b.name='DanielGamerSC';b.nameTag='Hatsudemiku';
   a.setDynamicProperty('warland:lobby_arrived_v1',true);
   assert.equal(ctx.requestFirstJourney(a),false);
@@ -213,4 +214,15 @@ test('Seal free water only at the bottom of new Umbral chunks and preserve recor
   for(const y of [0,1,54])repair.dimension.fillBlocks({getMin:()=>pos(0,y),getMax:()=>pos(3,y)},'minecraft:bedrock');
   for(const [x,y,b]of examples)assert.equal(cells.get(id(pos(x,y))),'minecraft:'+(!recorded&&!y&&x<2?'bedrock':b));
  }
+});
+
+test('Administrator restart of a paused walk clears the pause only if it actually starts',async()=>{
+ const {ctx,a,b,key}=fixture(),pause='warland:journey_paused_v1';
+ b.setDynamicProperty(key,'guide');b.setDynamicProperty(pause,true);
+ ctx.startPastFilm=async()=>false;
+ await assert.rejects(ctx.restartFirstJourney(a,b.id,b.name),/No se pudo/);
+ assert.equal(b.getDynamicProperty(key),'guide');assert.equal(b.getDynamicProperty(pause),true);
+ ctx.startPastFilm=async()=>true;
+ await ctx.restartFirstJourney(a,b.id,b.name);
+ assert.equal(b.getDynamicProperty(key),'film');assert.equal(b.getDynamicProperty(pause),undefined);
 });

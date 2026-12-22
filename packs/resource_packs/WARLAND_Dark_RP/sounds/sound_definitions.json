@@ -395,6 +395,126 @@
           "is3D": true
         }
       ]
+    },
+    "warland.guardian.astado.despertar": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/astado_despertar",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.astado.marcha": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/astado_marcha",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.astado.cornamenta": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/astado_cornamenta",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.astado.polen": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/astado_polen",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.astado.agotamiento": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/astado_agotamiento",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.astado.caida": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/astado_caida",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.quebramareas.emerger": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/quebramareas_emerger",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.quebramareas.vuelo": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/quebramareas_vuelo",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.quebramareas.descarga": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/quebramareas_descarga",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.quebramareas.rasante": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/quebramareas_rasante",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.quebramareas.agotamiento": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/quebramareas_agotamiento",
+          "volume": 0.82
+        }
+      ]
+    },
+    "warland.guardian.quebramareas.inmersion": {
+      "category": "hostile",
+      "max_distance": 24,
+      "sounds": [
+        {
+          "name": "sounds/guardianes/quebramareas_inmersion",
+          "volume": 0.82
+        }
+      ]
     }
   }
 }

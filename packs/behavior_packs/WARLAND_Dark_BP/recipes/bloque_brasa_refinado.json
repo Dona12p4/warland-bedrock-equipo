@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:forjar_bloque_brasa_refinado"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:lingote_brasa"
+      }
+    ],
+    "pattern": [
+      "BBB",
+      "BBB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "warland:lingote_brasa"
+      }
+    },
+    "result": {
+      "item": "warland:bloque_brasa_refinado",
+      "count": 1
+    }
+  }
+}

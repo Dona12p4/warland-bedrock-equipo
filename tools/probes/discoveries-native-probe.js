@@ -18,7 +18,7 @@ system.runTimeout(async()=>{
     const cases=['warland:exp_med_plains_ground','warland:exp_rpg_plains_not_frozen_site_ground_m2','skytown:skytown','voxen:town_plains'];
     // Coordinates returned by /locate on a fresh lab using the WARLAND seed.
     // Check unmodified terrain first. No /place, fill, cloning or player at these sites.
-    const sites=[[0,-13734,16087],[1,759,14025],[1,17038,7918],[1,7176,20008],[2,6438,11018],[3,1288,3736]];
+    const sites=[[0, 3637, -3621], [1, 4628, -8004], [1, 16637, 12142], [1, -21880, -18760], [2, 458, 438], [3, -2968, -1960]];
     const materials=['stone_bricks','cobblestone','spruce_planks','oak_planks','cobblestone_wall','hay_block',
       'oak_fence','lantern','mossy_cobblestone','mossy_stone_bricks','polished_andesite','stone_brick_stairs',
       'barrel','chest','campfire','chiseled_stone_bricks','spruce_stairs','oak_stairs','smooth_stone','glass_pane',

@@ -15,20 +15,13 @@
       "animations": {
         "reposo": "animation.warland.sierpe.reposo",
         "embestida": "animation.warland.sierpe.embestida",
-        "reptar": "animation.warland.sierpe.reptar"
+        "reptar": "animation.warland.sierpe.reptar",
+        "gestos": "controller.animation.warland.sierpe.gestos"
       },
       "scripts": {
         "scale": "1.52",
         "animate": [
-          {
-            "reposo": "(query.property('warland:maniobra') == 0) && !v.wl_moving"
-          },
-          {
-            "embestida": "query.property('warland:maniobra') == 1"
-          },
-          {
-            "reptar": "v.wl_moving"
-          }
+          "gestos"
         ],
         "pre_animation": [
           "v.wl_moving = query.property('warland:maniobra') == 2 || ((query.property('warland:maniobra') == 0) && q.ground_speed > 0.06);"
@@ -36,7 +29,11 @@
       },
       "render_controllers": [
         "controller.render.warland.regente"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_sierpe",
+        "texture_index": 0
+      }
     }
   }
 }

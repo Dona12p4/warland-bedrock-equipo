@@ -37,7 +37,11 @@
       },
       "render_controllers": [
         "controller.render.default"
-      ]
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_rift_invoker",
+        "texture_index": 0
+      }
     }
   }
 }

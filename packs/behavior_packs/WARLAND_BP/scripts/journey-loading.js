@@ -11,6 +11,14 @@ function stopTrack(p,handle){
  try{if(handle){handle.stop();return}}catch{}
  if(p.isValid&&LOCAL_CUE)try{p.runCommand('stopsound @s '+LOAD_SOUND)}catch{}
 }
+// A preview plays the same private sound, without a waiting room, camera,
+// game-mode switch, global audio command or checkpoint mutation.
+export function previewTrack(p){
+ if(!LOCAL_CUE)return ()=>{};
+ let sound;
+ try{sound=p.playSound(LOAD_SOUND,{volume:.8,pitch:1,loopCount:-1})}catch{}
+ return ()=>{if(sound)stopTrack(p,sound)};
+}
 export function openLoading(p){
  const saved={mode:p.getGameMode(),hidden:p.onScreenDisplay.getHiddenHudElements(),
   permissions:[InputPermissionCategory.Camera,movement].map(c=>[c,p.inputPermissions.isPermissionCategoryEnabled(c)])};

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:espina_marea",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Espina de marea"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "wl_espina_marea"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

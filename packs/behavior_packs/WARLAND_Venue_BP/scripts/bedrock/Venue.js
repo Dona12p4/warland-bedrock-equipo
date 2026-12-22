@@ -1,4 +1,3 @@
-import {eventNotice} from './EventNotice.js';
 import { riftBlocksCombat } from '../core/RiftActivity.js';
 import { naturalAquaticChange } from '../core/AquaticPlants.js';
 import { SMITH_VISIT_TEXT } from '../config/SmithVisit.js';
@@ -43,6 +42,7 @@ import { impactTick, presentationOrder, elapsedForEvent } from "../events/meteor
 import { WorkSlice } from '../core/WorkSlice.js';
 import { advancePlan } from '../core/PlanSlice.js';
 import { prepareFracturedSceneSteps, finishFracturedSceneSteps } from '../events/meteor/FracturedScenePlan.js';
+import { eventNotice } from './EventNotice.js';
 export class Venue {
     canStart;
     workSlice = new WorkSlice();

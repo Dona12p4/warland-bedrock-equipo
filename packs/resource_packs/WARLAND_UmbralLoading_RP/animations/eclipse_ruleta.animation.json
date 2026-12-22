@@ -1,1 +1,1 @@
-{"format_version":"1.8.0","animations":{"animation.warland.eclipse_ruleta":{"loop":true,"bones":{"bola":{"rotation":[0,"q.property('warland:stop') * -30.0",0]}}}}}
+{"format_version":"1.8.0","animations":{"animation.warland.eclipse_ruleta":{"loop":true,"bones":{"bola":{"position":["16.45 * math.sin(v.ring * 30.0)",0,"16.45 * (1.0 - math.cos(v.ring * 30.0))"]}}}}}

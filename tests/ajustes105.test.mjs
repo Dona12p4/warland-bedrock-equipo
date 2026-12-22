@@ -1,3 +1,4 @@
+import {motionMap} from './support/gestures.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -7,7 +8,7 @@ const source=path=>fs.readFileSync(path,'utf8');
 const json=path=>JSON.parse(source(path));
 const bp='packs/behavior_packs/',rp='packs/resource_packs/';
 const game=bp+'WARLAND_BP/scripts/',art=rp+'WARLAND_UmbralLoading_RP/';
-const cave=source(bp+'WARLAND_Dark_BP/scripts/cave-life.js');
+const cave=source(bp+'WARLAND_Dark_BP/scripts/cave-impact.js')+'\n'+source(bp+'WARLAND_Dark_BP/scripts/cave-life.js');
 function sandbox(){
  const ctx=vm.createContext({world:{beforeEvents:new Proxy({},{get:()=>({subscribe(){}})}),afterEvents:new Proxy({},{get:()=>({subscribe(){}})})},system:{currentTick:100},EntityDamageCause:{entityAttack:'hit'}});
  vm.runInContext(cave.replace(/^import .*$/gm,'').replace(/\bexport /g,''),ctx);
@@ -41,12 +42,15 @@ test('Las patas y el movimiento real comparten un reloj de marcha válido',()=>{
  for(const [name,walk] of [['candil','caminar'],['mordebrote','carrera'],['sierpe','reptar'],['cascajo','lateral']]){
   const {scripts,animations}=json(root+'entity/'+name+'.entity.json')['minecraft:client_entity'].description;
   assert.match(scripts.pre_animation.join(''),/ground_speed/);
-  assert(scripts.animate.some(x=>x[walk]==='v.wl_moving'));
+  if(name==='sierpe'){
+   const m=motionMap(name);assert.ok(m.conditions[walk].includes('v.wl_moving'));
+   assert.match(scripts.pre_animation[0],/== 2.*== 0.*ground_speed/);
+  }else assert(scripts.animate.some(x=>x[walk]==='v.wl_moving'));
   const clip=json(root+'animations/'+name+'.animation.json').animations[animations[walk]];
   const skeleton=new Set(json(root+'models/entity/'+name+'.geo.json')['minecraft:geometry'][0].bones.map(b=>b.name));
   assert(clip.loop&&clip.anim_time_update.includes('q.delta_time'));
   assert(Object.keys(clip.bones).every(k=>skeleton.has(k)));
-  assert(Object.keys(clip.bones).some(k=>/pata_|pie_|raicilla_/.test(k)));
+  assert(Object.keys(clip.bones).some(k=>/pata_|pata[ID][01]$|pie_|raicilla_/.test(k)));
  }
 });
 test('Las puertas del arco son continuas en X y conservan la orientación del lobby',()=>{
@@ -64,11 +68,11 @@ test('Tres joyas · altura y los cinco símbolos coinciden en los tres rodillos'
  const {scripts}=json(art+'entity/eclipse_rodillos.entity.json')['minecraft:client_entity'].description;
  const all=[];
  for(let i=0;i<3;i++){
-  const bone=model.bones.find(b=>b.name==='rodillo'+i);
+  const bone=model.bones.find(b=>b.name==='cinta'+i+'_0');
   assert(Math.abs(bone.pivot[1]*Number(scripts.scale)/16-1.52)<.03);
   assert(scripts.pre_animation[i].includes('q.delta_time'));
-  const face=n=>bone.cubes.filter(c=>-(c.rotation?.[0]||0)===72*n).map(c=>c.uv.north.uv.join(',')).sort();
-  all.push(Array.from({length:5},(_,n)=>face((n+(i===1?4:0))%5)));
+  const face=n=>model.bones.find(b=>b.name==='cinta'+i+'_'+n).cubes.map(c=>c.uv.north.uv.join(',')).sort();
+  all.push(Array.from({length:5},(_,n)=>face(n)));
  }
  assert.deepEqual(all[0],all[1]);assert.deepEqual(all[1],all[2]);
  assert.equal(new Set(all[0].map(row=>row.join('|'))).size,5);

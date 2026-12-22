@@ -13,6 +13,9 @@
     },
     "warland_delimitador": {
       "textures": "textures/ui/bitacora/delimitador"
+    },
+    "wl_egg_cajero": {
+      "textures": "textures/items/warland_eggs/cajero"
     }
   }
 }

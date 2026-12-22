@@ -36,11 +36,14 @@ class BetaReadyTests(unittest.TestCase):
     def test_arrival_title_and_hud_ownership(self):
         policy=(ROOT/'packs/behavior_packs/WARLAND_Lobby_BP/scripts/arrival-policy.js').read_text()
         self.assertIn("text:'WARLAND 3'",policy)
-        for name in ('personal-hud.js','java-combat-visuals.js'):
-            script=(ROOT/'packs/behavior_packs/WARLAND_BP/scripts'/name).read_text()
-            if name=='personal-hud.js':
-                self.assertIn("p.hasTag('warland_lobby_cinematic')",script)
-            else:
-                self.assertRegex(script,r"\[[^\]]*'warland_lobby_cinematic'[^\]]*\]\.some\(t=>p\.hasTag\(t\)\)")
+        scripts=ROOT/'packs/behavior_packs/WARLAND_BP/scripts'
+        guard=(scripts/'hud-timing.js').read_text()
+        self.assertIn("cinematicTags.some(t=>p.hasTag(t))",guard)
+        for tag in ('warland_lobby_cinematic','warland_lobby_gate','warland_lobby_arrival','warland_past_arrival','warland_past_film'):
+            self.assertIn("'"+tag+"'",guard)
+        for name in ('personal-hud.js','java-combat-visuals.js','discovery-hud.js','eclipse-hud.js'):
+            script=(scripts/name).read_text()
+            self.assertIn("inHudFilm(p)",script)
+            self.assertIn("badgeSlot(",script)
 
 if __name__=='__main__':unittest.main()

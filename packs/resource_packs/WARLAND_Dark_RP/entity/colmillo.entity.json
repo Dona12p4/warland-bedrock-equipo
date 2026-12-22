@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:colmillo",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/colmillo"
+      },
+      "geometry": {
+        "default": "geometry.warland.colmillo"
+      },
+      "animations": {
+        "colgado": "animation.warland.colmillo.colgado",
+        "tajo": "animation.warland.colmillo.tajo",
+        "descenso": "animation.warland.colmillo.descenso",
+        "correr": "animation.warland.colmillo.correr",
+        "colmillazo": "animation.warland.colmillo.colmillazo",
+        "trepar": "animation.warland.colmillo.trepar",
+        "techo": "animation.warland.colmillo.techo",
+        "colgarse": "animation.warland.colmillo.colgarse",
+        "gestos": "controller.animation.warland.colmillo.gestos"
+      },
+      "scripts": {
+        "animate": [
+          "gestos"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_colmillo",
+        "texture_index": 0
+      }
+    }
+  }
+}

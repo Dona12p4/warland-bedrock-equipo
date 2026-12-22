@@ -19,3 +19,5 @@ pack-order/** -text
 catalogo/coloso-reposo/viewer.js linguist-generated=true
 catalogo/coloso-reposo/model.json linguist-generated=true
 packs/resource_packs/WARLAND_Cajero_RP/ui/warland_book.json linguist-generated=true
+# The build copies this interface verbatim.
+tools/warland_api/integrado/equipos/ui/warland_team_palette.json -text

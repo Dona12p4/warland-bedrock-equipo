@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "warland_colosopasivo_rp",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "wl_egg_coloso_pasivo": {
+      "textures": "textures/items/warland_eggs/coloso_pasivo"
+    }
+  }
+}

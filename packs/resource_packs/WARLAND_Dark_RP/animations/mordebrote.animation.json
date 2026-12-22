@@ -399,7 +399,8 @@
             0.001
           ]
         }
-      }
+      },
+      "anim_time_update": "return q.anim_time + q.delta_time * 1.45;"
     },
     "animation.warland.mordebrote.morder": {
       "loop": "hold_on_last_frame",
@@ -3778,9 +3779,78 @@
             1,
             1
           ]
+        },
+        "ancla": {
+          "scale": [
+            0.67,
+            0.46,
+            0.67
+          ],
+          "position": [
+            0,
+            -1.7,
+            0
+          ]
+        },
+        "raicilla_izq0": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_izq1": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_izq2": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_izq3": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_der0": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_der1": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_der2": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
+        },
+        "raicilla_der3": {
+          "scale": [
+            0.001,
+            0.001,
+            0.001
+          ]
         }
       },
-      "blend_transition": 0.15
+      "blend_transition": 0.15,
+      "anim_time_update": "return q.anim_time + q.delta_time * 1.45;"
     }
   }
 }

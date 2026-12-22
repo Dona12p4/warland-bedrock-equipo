@@ -1,0 +1,114 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:fundidor",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "warland:martillo": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "fundidor",
+          "monster",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 180,
+        "max": 180
+      },
+      "minecraft:boss": {
+        "name": "El Fundidor",
+        "hud_range": 32,
+        "should_darken_sky": false
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:collision_box": {
+        "width": 1.55,
+        "height": 2.64
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.9
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:movement": {
+        "value": 0.235
+      },
+      "minecraft:jump.static": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true,
+        "can_walk": true
+      },
+      "minecraft:follow_range": {
+        "value": 28
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 1,
+        "must_see": true,
+        "reselect_targets": true,
+        "entity_types": [
+          {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "value": "player"
+            },
+            "max_dist": 26
+          }
+        ]
+      },
+      "minecraft:behavior.move_towards_target": {
+        "priority": 2,
+        "speed_multiplier": 1,
+        "within_radius": 27
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 3,
+        "look_distance": 24,
+        "probability": 1
+      }
+    },
+    "component_groups": {
+      "warland:plantado": {
+        "minecraft:movement": {
+          "value": 0
+        }
+      }
+    },
+    "events": {
+      "warland:fijar": {
+        "add": {
+          "component_groups": [
+            "warland:plantado"
+          ]
+        }
+      },
+      "warland:andar": {
+        "remove": {
+          "component_groups": [
+            "warland:plantado"
+          ]
+        }
+      }
+    }
+  }
+}

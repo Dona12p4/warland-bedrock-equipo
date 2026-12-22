@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "warland:ala_nacar",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Ala de nácar"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "wl_ala_nacar"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

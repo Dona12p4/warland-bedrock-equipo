@@ -95,7 +95,20 @@ transactionsSheet.getRange('A6:L6').values=[['Fecha Colombia','ID operación','J
 const accountRows=Object.values(economy?.accounts??{}).map(a=>[text(a.name),text(data.teams.find(t=>t.id===a.teamId)?.name??'Sin equipo'),a.admin?'Sí':'No',a.balance,a.openingBalance,a.generatedTime,a.generatedMissions,a.spentShop,a.maximumHealth/2,a.insurance?'Activo':'Sin seguro']);
 const transactions=Object.values(economy?.transactions??{}).sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id));
 const concepts={opening:'Saldo anterior',time:'Tiempo conectado',mission:'Misión diaria',insurance_purchase:'Compra de seguro',heart_purchase:'Compra de corazón',cash_withdraw:'Retiro a Warcoins físicos',cash_deposit:'Consignación de Warcoins físicos',cash_exchange:'Separar/reunir Warcoins físicos'};
-const transactionRows=transactions.map(t=>[localDate(t.at),text(t.id),text(t.player),t.admin?'Sí':'No',text(data.teams.find(x=>x.id===t.teamId)?.name??t.teamId??'Sin equipo'),concepts[t.kind]??text(t.kind),t.delta,t.balanceAfter,text(t.product??''),t.quantity??null,t.unitPrice??null,text(t.reference??'')]);
+function movementLabel(t){
+  if(t.kind==='heart_purchase'){
+    if(t.healthPoints===1)return 'Medio corazón';
+    if(t.healthPoints===2)return 'Un corazón';
+  }
+  return concepts[t.kind]??text(t.kind);
+}
+function rateLabel(prices){
+  const parts=[['insurance','seguro'],['heart','corazón'],['halfHeart','medio corazón']]
+    .filter(([key])=>Number.isSafeInteger(prices?.[key])&&prices[key]>=0)
+    .map(([key,name])=>name+' '+prices[key]+' WC');
+  return parts.length?'Precios base de '+parts.join(' · '):'Consulta las compras en Movimientos. La partida no registró las tarifas base.';
+}
+const transactionRows=transactions.map(t=>[localDate(t.at),text(t.id),text(t.player),t.admin?'Sí':'No',text(data.teams.find(x=>x.id===t.teamId)?.name??t.teamId??'Sin equipo'),movementLabel(t),t.delta,t.balanceAfter,text(t.product??''),t.quantity??null,t.unitPrice??null,text(t.reference??'')]);
 table(transactionsSheet,transactionRows,'L','WarlandMovimientos','Aún no hay transacciones exportadas.');
 if(transactionRows.length){transactionsSheet.getRange(`A7:A${transactionRows.length+6}`).setNumberFormat('dd/mm/yyyy hh:mm:ss');transactionsSheet.getRange(`G7:K${transactionRows.length+6}`).setNumberFormat('#,##0');}
 transactionsSheet.getRange('A:A').format.columnWidth=24;transactionsSheet.getRange('B:F').format.columnWidth=24;transactionsSheet.getRange('L:L').format.columnWidth=64;
@@ -112,7 +125,8 @@ if(economy){
   economySheet.getRange('B7:B11').formulas=['D','E','F','G','H'].map(c=>[`=SUMIFS(${c}${firstAccount}:${c}${lastAccount},C${firstAccount}:C${lastAccount},"No")`]);
   economySheet.getRange('B12').formulas=[[`=COUNTIFS(C${firstAccount}:C${lastAccount},"No")`]];
   for(let i=0;i<teamNames.length;i++){const row=i+7;economySheet.getRange(`D${row}`).values=[[teamNames[i]]];economySheet.getRange(`E${row}`).formulas=[[`=SUMIFS(D${firstAccount}:D${lastAccount},B${firstAccount}:B${lastAccount},D${row},C${firstAccount}:C${lastAccount},"No")`]];}
-  economySheet.getRange('A14').values=[[`Precios de prueba: seguro ${economy.prices.insurance} WC; corazón ${economy.prices.heart} WC. Tienda pendiente de validación en Minecraft.`]];
+  economySheet.getRange('A14:J14').merge();
+  economySheet.getRange('A14').values=[[rateLabel(economy.prices)]];
 }else economySheet.getRange('B7:B12').values=[['Pendiente']];
 economySheet.getRange('A:A').format.columnWidth=31;economySheet.getRange('B:B').format.columnWidth=23;economySheet.getRange('C:C').format.columnWidth=9;economySheet.getRange('D:J').format.columnWidth=20;
 economySheet.getRange('B7:B12').setNumberFormat('#,##0');economySheet.getRange(`D${firstAccount}:H${lastAccount}`).setNumberFormat('#,##0');economySheet.getRange(`I${firstAccount}:I${lastAccount}`).setNumberFormat('0.0');
@@ -127,7 +141,7 @@ if(data.localWorld){
   totals.getRange('A2').values=[[data.localWorld+' · Estadísticas de jugadores']];
   days.getRange('A4').values=[['Hora de Colombia. Una fila por jugador y día. El día actual sigue en curso.']];
   economySheet.getRange('A4').values=[['Cuentas del mundo local. Los indicadores excluyen las cuentas de administración.']];
-  economySheet.getRange('A14').values=[['El saldo procede de la partida guardada. La hoja no modifica el juego.']];
+  if(!economy) economySheet.getRange('A14').values=[['El saldo procede de la partida guardada. La hoja no modifica el juego.']];
 }
 wb.recalculate();
 if(process.argv.includes('--verify')) {

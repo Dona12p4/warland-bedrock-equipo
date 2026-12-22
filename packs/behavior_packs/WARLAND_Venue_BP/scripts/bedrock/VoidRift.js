@@ -1,4 +1,5 @@
-import {eventNotice} from './EventNotice.js';
+import { journalStartup } from './JournalStartup.js';
+import { currentVenueSlot, nextVenueSlot, createVenueArea, venueAreaReady } from './AreaRecovery.js';
 import { actionBar } from './ActionBar.js';
 import { isProtectedTerrainBlock } from '../events/meteor/TerrainPlan.js';
 import { checkPreviewPlayer, confirmPlacement, coords, outline } from './PlacementPreview.js';
@@ -11,7 +12,8 @@ import { world, system, Player, BlockTypes, BlockVolume, StructureSaveMode, Dire
 import { ActionFormData } from '@minecraft/server-ui';
 import { requireVenueOperator } from './Permissions.js';
 import { showForm } from './Forms.js';
-import { writeConfirmed } from '../core/Persistence.js';
+import { MSG } from '../config/Messages.js';
+import { readGuarded, writeConfirmed } from '../core/Persistence.js';
 import { journalTime } from '../core/JournalPages.js';
 import { recordVenueEventStart } from './RecentVenueEvents.js';
 import { onRiftReturnPad, withinRepairRadius, VOID_RIFT_CONFIG as C, offset, contains, chamberBounds, surfaceBounds, landing, floorCenter, candidates, surveyRiftSurface, findRiftExit } from '../core/RiftLayout.js';
@@ -22,7 +24,10 @@ import { giveKineticTestBoots } from './KineticLeap.js';
 import { qualifies, registerRiftParticipation } from './RiftParticipation.js';
 import { openRiftChest, closeRiftChest, forgetRiftChest } from './RiftChest.js';
 import { recoverPendingRiftLoot } from './RiftLoot.js';
+import { eventNotice } from './EventNotice.js';
 let active, working = false, fault = false;
+let checkingVisits = false;
+const deferredVisits = new WeakMap();
 const dim = () => world.getDimension('overworld');
 const inWorld = (id) => id === 'minecraft:overworld';
 const manager = () => world.structureManager;
@@ -34,9 +39,9 @@ export function riftJournalStatus(now = Date.now()) {
     if (fault)
         return 'Estado no disponible.';
     if (active?.phase === 'open')
-        return 'Fisura abierta. Cierre en ' + journalTime(active.ends, now) + '.';
+        return now >= active.ends ? 'Fisura cerrándose.' : 'Fisura abierta. Cierre en ' + journalTime(active.ends, now) + '.';
     if (active?.phase === 'reward')
-        return 'Reparto de botín. Regreso en ' + journalTime(active.ends, now) + '.';
+        return now >= active.ends ? 'Regreso en curso.' : 'Reparto de botín. Regreso en ' + journalTime(active.ends, now) + '.';
     if (active)
         return active.phase === 'building' || active.phase === 'saving' ? 'Apertura en curso.' : 'Fisura cerrándose.';
     if (working)
@@ -50,21 +55,23 @@ export function riftBlocksCombat(target, source) {
     return target instanceof Player && source instanceof Player && inWorld(target.dimension.id) &&
         (inside(target.location) || inWorld(source.dimension.id) && inside(source.location));
 }
+const closeBackoff = new WeakMap();
 function unload() {
     const m = world.tickingAreaManager;
-    if (m.hasTickingArea(C.area))
-        m.removeTickingArea(C.area);
+    if (m.hasTickingArea(currentVenueSlot(C.area)))
+        m.removeTickingArea(currentVenueSlot(C.area));
 }
 async function load(s, searching = false) {
     const m = world.tickingAreaManager;
-    if (!m.hasTickingArea(C.area)) {
+    const slot = nextVenueSlot(m, C.area);
+    if (!venueAreaReady(m, slot)) {
         const b = chamberBounds(s), options = { dimension: dim(), from: b.min, to: { ...b.max, y: Math.max(70, s.y + 4) } };
         if (!m.hasCapacity(options)) {
             if (searching)
                 return false;
             throw Error('Sin capacidad para cargar la cámara.');
         }
-        await m.createTickingArea(C.area, options);
+        await createVenueArea(m, slot, options);
     }
     await pause();
     return true;
@@ -254,20 +261,130 @@ function revealSeal(center) {
     present(() => d.playSound('tile.piston.out', base, { volume: .9, pitch: .72 }));
 }
 function ticket(p) {
-    const t = p.getDynamicProperty(C.returnKey);
-    return typeof t === 'string' ? JSON.parse(t) : undefined;
+    return readGuarded('Grieta/boleto', () => {
+        const t = p.getDynamicProperty(C.returnKey);
+        if (t === undefined)
+            return undefined;
+        if (typeof t !== 'string')
+            throw Error('Boleto incompatible');
+        const v = JSON.parse(t);
+        if (v === null)
+            return undefined;
+        const point = (q) => !!q && typeof q === 'object' && ['x', 'y', 'z'].every(k => Number.isFinite(q[k]));
+        if (!v || typeof v !== 'object' || !point(v.s) || !point(v.exit) || typeof v.id !== 'string')
+            throw Error('Boleto no válido');
+        // Only a generated exit may be used. Keep unreadable tickets for review.
+        const { s, exit } = v;
+        if (!v.id || ![s.x, s.y, s.z, exit.y].every(Number.isSafeInteger) || s.y < 8 || s.y >= dim().heightRange.max ||
+            !findRiftExit(s, (x, z) => x + .5 === exit.x && z + .5 === exit.z ? { x, y: exit.y, z } : undefined))
+            throw Error('Salida del boleto no válida');
+        return v;
+    });
 }
-function returnPlayer(p, site) {
-    present(() => closeRiftChest(p));
-    present(() => releaseEntrance(p));
+// Last resort for a visitor buried by a restored backup. Never move terrain.
+function restoredExit(p, site, localGround, travel) {
+    if (fault || active?.id === site.id || (active && contains(p.location, chamberBounds(active.s), 1)))
+        return false;
+    const d = dim(), x = Math.floor(p.location.x), y = Math.floor(p.location.y), z = Math.floor(p.location.z);
+    const surface = localGround(x, z);
+    if (!surface || Math.abs(surface.y - site.s.y) > 4)
+        return false;
+    return (d.getBlock({ x, y, z })?.isSolid || d.getBlock({ x, y: y + 1, z })?.isSolid) &&
+        d.getBlock(offset(surface, 0, -1, 0))?.isSolid && d.getBlock(surface)?.isAir &&
+        d.getBlock(offset(surface, 0, 1, 0))?.isAir && travel(offset(surface, .5, 0, .5));
+}
+function returnPlayer(p, site, reconnect = false) {
+    if (!reconnect) {
+        present(() => closeRiftChest(p));
+        present(() => releaseEntrance(p));
+    }
     const d = dim();
-    const localGround = (x, z) => d.isChunkLoaded({ x, y: site.s.y, z }) ? exitGround(x, z) : undefined;
+    const localGround = (x, z) => {
+        try { return d.isChunkLoaded({ x, y: site.s.y, z }) ? exitGround(x, z) : undefined; }
+        catch { return undefined; } // An adjacent chunk can unload during the probe.
+    };
     const exit = site.exit, recorded = localGround(Math.floor(exit.x), Math.floor(exit.z));
-    const travel = (to) => p.tryTeleport(to, { dimension: d, checkForBlocks: true });
+    const travel = (to) => {
+        if (reconnect && active && active.id !== site.id && contains(to, surfaceBounds(active.s, active.band), 1))
+            return false;
+        return p.tryTeleport(to, { dimension: d, checkForBlocks: true });
+    };
     const returned = recorded && Math.abs(recorded.y - site.s.y) <= 4 && travel(offset(recorded, .5, 0, .5));
-    if (!returned && !findRiftExit(site.s, localGround, travel))
+    if (!returned && !findRiftExit(site.s, localGround, travel) &&
+        !(reconnect && restoredExit(p, site, localGround, travel)))
         throw Error('La salida está obstruida.');
     p.setDynamicProperty(C.returnKey, undefined);
+}
+const retryVisitors = new WeakMap();
+function insideOldRoom(p, t) {
+    return inWorld(p.dimension.id) && contains(p.location, chamberBounds(t.s), 1);
+}
+function shouldLeave(t) {
+    return active?.id !== t.id || !visitOpen(active) || Date.now() >= active.ends;
+}
+function waitingVisitor(p) {
+    const pending = retryVisitors.get(p);
+    if (!pending || !p.isValid || !insideOldRoom(p, pending.site) || !shouldLeave(pending.site) ||
+        p.getComponent('minecraft:health')?.currentValue <= 0)
+        return;
+    const rt = ticket(p);
+    if (rt.ok && rt.value && JSON.stringify(rt.value) === pending.key)
+        return pending;
+}
+function scheduleExit(p, pending) {
+    if (pending.scheduled) return;
+    pending.scheduled = true;
+    system.runTimeout(() => {
+        if (retryVisitors.get(p) !== pending) return;
+        pending.scheduled = false;
+        if (!waitingVisitor(p)) {
+            retryVisitors.delete(p);
+            return;
+        }
+        resumeVisitor(p, pending.site, pending);
+    }, pending.attempts <= 10 ? 4 : 40);
+}
+function resumeVisitor(p, site, pending) {
+    try {
+        returnPlayer(p, site, true);
+        retryVisitors.delete(p);
+    }
+    catch (error) {
+        if (!pending) {
+            pending = { site, key: JSON.stringify(site), attempts: 0, scheduled: false };
+            retryVisitors.set(p, pending);
+            present(() => actionBar(p, 'exit', 'Buscando una salida segura…'));
+        }
+        // After the initial burst only renewed suffocation or a fresh spawn wakes us.
+        if (++pending.attempts <= 16)
+            scheduleExit(p, pending);
+        else if (pending.attempts === 17)
+            report(error);
+    }
+}
+function restoreVisit(p, spawned) {
+    if (checkingVisits) {
+        deferredVisits.set(p, spawned || deferredVisits.get(p) === true);
+        return;
+    }
+    if (!p.isValid || p.getComponent('minecraft:health')?.currentValue <= 0)
+        return;
+    const rt = ticket(p);
+    if (!rt.ok) {
+        p.sendMessage(MSG.riftTicketUnreadable);
+        return;
+    }
+    const t = rt.value;
+    if (!t) return;
+    if (!insideOldRoom(p, t)) {
+        // Only a real respawn is enough to discard a visitor's ticket here.
+        if (spawned) p.setDynamicProperty(C.returnKey, undefined);
+        return;
+    }
+    if (shouldLeave(t) && !waitingVisitor(p)) {
+        present(() => closeRiftChest(p));
+        resumeVisitor(p, t);
+    }
 }
 function recoverLoot(p) {
     try {
@@ -296,10 +413,10 @@ function startRewards(r, players) {
     save(r);
     prepareRewardChest(r);
     say((r.wave.heraldKilled ? 'Heraldo derrotado.' : 'Purificación completada.') +
-        ' Cofre Astral Sellado junto al núcleo. Regreso en ' + C.rewardSeconds + ' s.');
+        ' Cofre Astral Sellado junto al cristal. Regreso en ' + C.rewardSeconds + ' s.');
     for (const p of players)
         present(() => p.sendMessage(qualifies(r, p)
-            ? '[Grieta] Toca el cofre junto al núcleo para recoger tu botín personal.'
+            ? '[Grieta] Toca el cofre junto al cristal para recoger tu botín personal.'
             : '[Grieta] Este cofre requiere ' + C.participationMinDamage + ' PV de daño a enemigos de la grieta.'));
 }
 function enter(p, r) {
@@ -314,13 +431,13 @@ function enter(p, r) {
         return;
     }
     if (r.phase === 'reward') {
-        p.sendMessage('[Grieta] El cofre personal está junto al núcleo.');
+        p.sendMessage('[Grieta] El cofre personal está junto al cristal.');
         return;
     }
     enterRiftWave(r.wave);
     save(r);
     present(() => p.playSound('warland_venue.rift_cross', { volume: .75 }));
-    p.sendMessage('[Grieta] Estás en la galería. Para salir, vuelve a esta plataforma y agáchate. Toca el núcleo para adelantar la oleada. Durante la defensa, agáchate junto al cristal para repararlo.');
+    p.sendMessage('[Grieta] Estás en la galería. Para salir, vuelve a esta plataforma y agáchate. Toca el cristal para adelantar la oleada. Durante la defensa, agáchate junto al cristal para repararlo.');
 }
 function finish(r) {
     const d = dim();
@@ -335,17 +452,21 @@ function finish(r) {
         for (const p of d.getPlayers())
             if (inside(p.location) || contains(p.location, surfaceBounds(r.s, r.band), 1))
                 returnPlayer(p, r);
-        clearRiftWave(d, floorCenter(r.s), r.id);
+        // A partial backup must never trigger a partial terrain rewrite.
+        // Evacuation above stays available even when restoration must wait.
         const c = chamberBounds(r.s);
-        for (const e of d.getEntities({ location: c.min, volume: { x: 32, y: 25, z: 37 } }))
-            if (!(e instanceof Player))
-                e.teleport(r.exit);
-        for (const [key, bounds] of [['chamber', c], ['surface', surfaceBounds(r.s, r.band)]]) {
+        const parts = [['chamber', c], ['surface', surfaceBounds(r.s, r.band)]].map(([key, bounds]) => {
             const structure = manager().get(backup(r, key));
             if (!structure)
                 throw Error('Falta el respaldo ' + key);
+            return { structure, bounds };
+        });
+        clearRiftWave(d, floorCenter(r.s), r.id);
+        for (const e of d.getEntities({ location: c.min, volume: { x: 32, y: 25, z: 37 } }))
+            if (!(e instanceof Player))
+                e.teleport(r.exit);
+        for (const { structure, bounds } of parts)
             manager().place(structure, d, bounds.min, { includeEntities: false });
-        }
         r.phase = 'discard';
         save(r);
     }
@@ -518,7 +639,7 @@ async function closeRift(p) {
 }
 export async function riftMenu(p, back) {
     requireVenueOperator(p);
-    const current = active, form = new ActionFormData().title('Grietas del Vacío');
+    const current = active, form = new ActionFormData().title('WL / Grietas del Vacío');
     const actions = [];
     const add = (label, action) => { form.button(label); actions.push(action); };
     const checkSession = () => { if (active !== current)
@@ -532,7 +653,7 @@ export async function riftMenu(p, back) {
         add('Previsualizar aquí', async () => { checkSession(); await previewRiftParcel(p); });
         add('Ensayar oleadas', async () => {
             const modes = [['first', 'Oleada 1'], ['second', 'Oleada 2'], ['third', 'Oleada 3'], ['fourth', 'Heraldo · oleada 4'], ['firstThree', 'Recorrido · oleadas 1–3']];
-            const trial = new ActionFormData().title('Ensayar oleadas');
+            const trial = new ActionFormData().title('WL / Ensayar oleadas');
             for (const [, label] of modes)
                 trial.button(label);
             trial.button('Volver');
@@ -561,40 +682,69 @@ export async function riftMenu(p, back) {
 }
 function report(e) { console.warn('[Venue/grieta] ' + String(e)); }
 const adjacent = { [Direction.Up]: [0, 1, 0], [Direction.Down]: [0, -1, 0], [Direction.North]: [0, 0, -1], [Direction.South]: [0, 0, 1], [Direction.East]: [1, 0, 0], [Direction.West]: [-1, 0, 0] };
+function releaseDeferredVisits() {
+    if (!checkingVisits) return;
+    checkingVisits = false;
+    const players = world.getAllPlayers();
+    for (const p of players) {
+        if (!deferredVisits.has(p)) continue;
+        const spawned = deferredVisits.get(p);
+        deferredVisits.delete(p);
+        system.run(() => restoreVisit(p, spawned));
+    }
+}
+function readRiftStartup() {
+    const raw = world.getDynamicProperty(C.journal);
+    if (raw === undefined) return;
+    const r = typeof raw === 'string' && JSON.parse(raw);
+    const point = p => p && [p.x, p.y, p.z].every(Number.isFinite);
+    if (!point(r?.s) || !point(r.exit) || typeof r.id !== 'string' || !r.id ||
+        !['saving', 'building', 'open', 'reward', 'closing', 'discard'].includes(r.phase))
+        throw Error('Diario de grieta incompatible.');
+    if (r.band !== undefined && (!r.band || !Number.isInteger(r.band.below) || !Number.isInteger(r.band.above) ||
+        r.band.below < 3 || r.band.below > 7 || r.band.above < 3 || r.band.above > 8))
+        throw Error('Límites de respaldo de grieta incompatibles.');
+    // A failed confirmation may already have committed. Read the persisted
+    // phase again on retry instead of writing an old snapshot twice.
+    if (r.phase === 'open' || (r.phase === 'reward' && !(Number.isFinite(r.ends) && Date.now() < r.ends))) {
+        r.phase = 'closing';
+        save(r);
+    }
+    return r;
+}
+function resumeRift(r) {
+    active = r;
+    fault = false;
+    releaseDeferredVisits();
+    if (!r) {
+        try { unload(); } catch (error) { report(error); }
+        return;
+    }
+    if (r.phase !== 'reward') return;
+    working = true;
+    const close = () => {
+        r.phase = 'closing';
+        try { save(r); } catch (error) { report(error); }
+    };
+    void load(r.s).then(() => {
+        if (active !== r || r.phase !== 'reward') return;
+        if (Date.now() >= r.ends) close();
+        else prepareRewardChest(r);
+    }).catch(error => {
+        report(error);
+        if (active === r && r.phase === 'reward') close();
+    }).finally(() => { working = false; });
+}
 export function registerVoidRift(isAvailable, isExcluded) {
     available = isAvailable;
     excluded = isExcluded;
     bindRiftActivity(riftBusy, riftBlocksCombat);
-    try {
-        const raw = world.getDynamicProperty(C.journal);
-        if (typeof raw === 'string') {
-            const r = JSON.parse(raw);
-            if (!r?.s || !r.exit || !r.id || !['saving', 'building', 'open', 'reward', 'closing', 'discard'].includes(r.phase))
-                throw Error('Diario de grieta incompatible.');
-            if (r.band !== undefined && (!r.band || !Number.isInteger(r.band.below) || !Number.isInteger(r.band.above) ||
-                r.band.below < 3 || r.band.below > 7 || r.band.above < 3 || r.band.above > 8))
-                throw Error('Límites de respaldo de grieta incompatibles.');
-            active = r;
-            if (r.phase === 'reward' && Number.isFinite(r.ends) && Date.now() < r.ends) {
-                working = true;
-                void load(r.s).then(() => prepareRewardChest(r)).catch(e => {
-                    report(e);
-                    r.phase = 'closing';
-                    save(r);
-                }).finally(() => { working = false; });
-            }
-            else if (r.phase === 'open' || r.phase === 'reward') {
-                r.phase = 'closing';
-                save(r);
-            }
-        }
-        else
-            unload();
-    }
-    catch (e) {
+    journalStartup(readRiftStartup, resumeRift, (error, retrying) => {
+        if (!fault || !retrying) report(error);
         fault = true;
-        report(e);
-    }
+        if (retrying) checkingVisits = true;
+        else releaseDeferredVisits();
+    });
     // BDS projects health using the incoming damage before the Heraldo's group resistance.
     // Capture that pair first so a finishing hit credits only the health actually lost.
     registerRiftParticipation(() => active?.phase === 'open' && active.wave.phase === 'defending' ? active : undefined, save);
@@ -602,6 +752,8 @@ export function registerVoidRift(isAvailable, isExcluded) {
     for (const p of world.getAllPlayers()) {
         present(() => releaseEntrance(p));
         recoverLoot(p);
+        // A script reload can leave visitors connected without another spawn event.
+        system.run(() => restoreVisit(p, false));
     }
     world.afterEvents.playerDimensionChange.subscribe(({ player }) => present(() => releaseEntrance(player)));
     world.afterEvents.entityHurt.subscribe(({ hurtEntity }) => {
@@ -620,6 +772,21 @@ export function registerVoidRift(isAvailable, isExcluded) {
         }
     });
     world.beforeEvents.entityHurt.subscribe(e => {
+        if (e.damageSource.cause === 'suffocation' && e.hurtEntity instanceof Player) {
+            if (checkingVisits) {
+                const rt = ticket(e.hurtEntity);
+                if (rt.ok && rt.value && insideOldRoom(e.hurtEntity, rt.value)) {
+                    e.cancel = true;
+                    return;
+                }
+            }
+            const pending = waitingVisitor(e.hurtEntity);
+            if (pending) {
+                e.cancel = true;
+                scheduleExit(e.hurtEntity, pending);
+                return;
+            }
+        }
         if (!active || !(e.hurtEntity instanceof Player))
             return;
         const source = e.damageSource;
@@ -715,16 +882,8 @@ export function registerVoidRift(isAvailable, isExcluded) {
             return;
         present(() => releaseEntrance(p));
         recoverLoot(p);
-        const t = ticket(p);
-        if (!t)
-            return;
-        // A death followed by vanilla respawn already put the player outside.
-        if (inWorld(p.dimension.id) && contains(p.location, chamberBounds(t.s), 1)) {
-            if (active?.id !== t.id || !visitOpen(active) || Date.now() >= active.ends)
-                returnPlayer(p, t);
-        }
-        else
-            p.setDynamicProperty(C.returnKey, undefined);
+        retryVisitors.delete(p);
+        restoreVisit(p, true);
     }));
     let ambienceStep = 0;
     const canLeavePad = new Set();
@@ -753,8 +912,21 @@ export function registerVoidRift(isAvailable, isExcluded) {
         if (!r || working || fault)
             return;
         if (!visitOpen(r) || Date.now() >= r.ends) {
+            const previous = closeBackoff.get(r);
+            if (previous && system.currentTick < previous.next) return;
             working = true;
-            void load(r.s).then(() => { finish(r); say('La grieta se ha cerrado.'); }).catch(report).finally(() => { working = false; });
+            void load(r.s).then(() => {
+                finish(r);
+                closeBackoff.delete(r);
+                say('La grieta se ha cerrado.');
+            }).catch(error => {
+                const count = (previous?.count ?? 0) + 1;
+                closeBackoff.set(r, {count, next: system.currentTick + Math.min(1200, 40 * 2 ** Math.min(count - 1, 5))});
+                if (count === 1 || count % 10 === 0) report(error);
+                // No backup is deleted on failure. Players keep their return
+                // record and occupied chunks stay loaded by their occupants.
+                try { unload(); } catch (failure) { report(failure); }
+            }).finally(() => { working = false; });
             return;
         }
         try {
@@ -815,7 +987,7 @@ export function registerVoidRift(isAvailable, isExcluded) {
                 else {
                     r.phase = 'closing';
                     save(r);
-                    say(result === 'victory' ? 'Núcleo defendido. Regreso a la superficie.' : 'El núcleo colapsó. Regreso a la superficie.');
+                    say(result === 'victory' ? 'Cristal defendido. Regreso a la superficie.' : 'El cristal colapsó. Regreso a la superficie.');
                 }
             }
         }

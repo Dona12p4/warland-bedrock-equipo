@@ -102,16 +102,18 @@ export function goldCurrent(p,center){
 const tag='warland_lobby_gate';
 const cinematic=p=>p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_past_film')||
  p.hasTag('warland_past_arrival')||!!p.getDynamicProperty('warland:heart_death_v1')||!!p.getDynamicProperty('warland:devour_recovery');
+// A different source can extend nausea by just one tick during contact.
+const gateNausea=(state,fx)=>state.until>0&&fx?.amplifier===0&&fx.duration+system.currentTick===state.until;
 function leave(p){
  const state=inside.get(p.id);
  if(!state&&!p.hasTag(tag))return;
  inside.delete(p.id);p.removeTag(tag);p.removeTag('warland_green_charge');
  if(state){
   const fx=p.getEffect('nausea');
-  if(state.until&&fx?.amplifier===0&&Math.abs(fx.duration+system.currentTick-state.until)<=3)p.removeEffect('nausea');
+  if(gateNausea(state,fx))p.removeEffect('nausea');
   try{p.runCommand('stopsound @s portal.trigger')}catch{}
  }
- if(!cinematic(p))p.onScreenDisplay.setTitle(' ',{fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
+ if(!cinematic(p)&&world.getDynamicProperty('warland:heart_overlay_v1')!==true)p.onScreenDisplay.setTitle(' ',{fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
 }
 function contact(p,g,returning=false){
  let s=inside.get(p.id);
@@ -123,12 +125,14 @@ function contact(p,g,returning=false){
   p.spawnParticle('warland:gate_'+g.key,p.getHeadLocation());
  }
  const t=system.currentTick-s.start,level=t<6?0:t<18?1:2;
- if(s.level!==level||system.currentTick>=s.refresh){
+ // A remote death takes the title channel, never the portal timer.
+ if(world.getDynamicProperty('warland:heart_overlay_v1')===true)s.refresh=0;
+ else if(s.level!==level||system.currentTick>=s.refresh){
   p.onScreenDisplay.setTitle('WL_GATE|'+g.key+level,{fadeInDuration:0,stayDuration:45,fadeOutDuration:0});
   s.level=level;s.refresh=system.currentTick+36;
  }
  const fx=p.getEffect('nausea');
- if(!fx||(s.until&&fx.amplifier===0&&fx.duration<90&&Math.abs(fx.duration+system.currentTick-s.until)<=3)){
+ if(!fx||(gateNausea(s,fx)&&fx.duration<90)){
   p.addEffect('nausea',150,{amplifier:0,showParticles:false});s.until=system.currentTick+150;
  }
  // Keep the charge tied to this continuous contact, including while chunks load.
@@ -142,7 +146,7 @@ function contact(p,g,returning=false){
   marketGate(p,returning,()=>leave(p),()=>inside.get(p.id)===s);
 }
 world.afterEvents.playerLeave.subscribe(({playerId})=>inside.delete(playerId));
-world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(p.hasTag(tag))leave(p);else if(p.hasTag('warland_green_charge'))p.removeTag('warland_green_charge')});
+world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(!p.isValid)return;if(p.hasTag(tag))leave(p);else if(p.hasTag('warland_green_charge'))p.removeTag('warland_green_charge')});
 function pulse(p){
  if(atReturn&&p.dimension.id!=='minecraft:overworld'&&!cinematic(p)&&atReturn(p)){
   contact(p,plans[0],true);return;
@@ -164,6 +168,21 @@ function pulse(p){
     return}
  }
  if(inside.has(p.id)||p.hasTag(tag))leave(p);
+}
+// The same line is shared with the light prompt, so it cannot flicker.
+// At minimum render distance the arch may be unloaded. Aim still works.
+export function gateInView(p){
+ if(!close(p)||cinematic(p)||inside.has(p.id)||p.hasTag(tag))return;
+ const {x,y,z}=p.location;
+ if(y<68||y>96||Math.hypot(x-origin.x-.5,z-origin.z-.5)>=27)return;
+ const v=p.getViewDirection();
+ let best=.94*Math.max(.65,Math.hypot(v.x,v.z)),label;
+ for(const g of plans){
+  const c=atGate(g.side,0,37,80),dx=c.x+.5-x,dz=c.z+.5-z;
+  const dot=(dx*v.x+dz*v.z)/Math.hypot(dx,dz);
+  if(dot>best){best=dot;label=gateTitles[g.side]}
+ }
+ return label;
 }
 system.runInterval(()=>{
  for(const p of world.getAllPlayers())try{pulse(p)}catch(e){
@@ -191,13 +210,19 @@ world.afterEvents.playerBreakBlock.subscribe(markEdited);
 
 const marker='warland:rotulo_portal';
 function ensureTitle(d,g){
- const center=atGate(g.side,0,37,86);
- const location={x:center.x+.5,y:86.35,z:center.z+.5};
+ const center=atGate(g.side,0,35,88);
  if(!d.isChunkLoaded(center))return;
- const found=d.getEntities({location,maxDistance:1,type:marker});
- const name=gateTitles[g.side];
+ const location={x:center.x+.5,y:88.05,z:center.z+.5};
+ // Also find and reuse the previous small floating name in a saved lobby.
+ const found=d.getEntities({location,maxDistance:4,type:marker});
  const entity=found[0]??d.spawnEntity(marker,location);
- if(entity.nameTag!==name)entity.nameTag=name;
+ const yaw=[0,90,180,-90][g.side],pos=entity.location;
+ if(Math.hypot(location.x-pos.x,location.z-pos.z,location.y-pos.y)>.01||
+    Math.abs(Math.sin((entity.getRotation().y-yaw)*Math.PI/360))>.001){
+  entity.teleport(location,{rotation:{x:0,y:yaw}});
+ }
+ if(entity.nameTag)entity.nameTag='';
+ if(entity.getProperty('warland:lado')!==g.side)entity.setProperty('warland:lado',g.side);
  for(const extra of found.slice(1))extra.remove();
 }
 export function maintainGates(day){
@@ -214,6 +239,7 @@ export function maintainGates(day){
  if(!world.getAllPlayers().some(close)){nextGate=system.currentTick+40;return;}
  const d=world.getDimension('overworld');
  try{
+  ensureTitle(d,g);
   if(g.done!==day){
    const list=frames[g.side],skip=gateEdits();
    for(let n=0;g.index<list.length&&n<24;n++,g.index++){
@@ -228,7 +254,6 @@ export function maintainGates(day){
    if(g.index<list.length)return;
    g.done=day;
   }
-  ensureTitle(d,g);
  }catch(e){
   // A partial arch will finish the next time both sides are loaded.
   if(!String(e).toLowerCase().includes('unloaded')&&!g.warned){

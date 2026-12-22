@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:zancuda",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/zancuda"
+      },
+      "geometry": {
+        "default": "geometry.warland.zancuda"
+      },
+      "animations": {
+        "reposo": "animation.warland.zancuda.reposo",
+        "arponazo": "animation.warland.zancuda.arponazo",
+        "planear": "animation.warland.zancuda.planear",
+        "gestos": "controller.animation.warland.zancuda.gestos"
+      },
+      "scripts": {
+        "animate": [
+          "gestos"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_zancuda",
+        "texture_index": 0
+      }
+    }
+  }
+}

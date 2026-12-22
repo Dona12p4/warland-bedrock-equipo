@@ -8,14 +8,26 @@ const cells=new Map(),solid='minecraft:black_concrete';
 const corner=(x,y,z)=>({x:10240+x,y:120+y,z:8192+z});
 const area='wl_notice_cells';
 let cleaned=false;
+function sweep(){
+ try{world.getDimension(PAST.dimension).runCommand('tickingarea remove '+area);cleaned=true}catch{}
+}
+world.afterEvents.worldLoad.subscribe(sweep);
 function cell(i){
  const low=corner(1+(i%2)*7,Math.floor(i/4)*7,1+(Math.floor(i/2)%2)*7);
  return {low,high:{x:low.x+6,y:low.y+6,z:low.z+6},center:{x:low.x+3.5,y:low.y+1,z:low.z+3.5}};
 }
 export async function waitingRoom(p,valid,remember){
  const d=world.getDimension(PAST.dimension);
- if(!cleaned){cleaned=true;try{d.runCommand('tickingarea remove '+area)}catch{}}
+ if(!cleaned){sweep();cleaned=true}
+ // A restored occupant may predate the in-memory reservations. Also count
+ // bodies already inside, even if their previous form failed mid-handoff.
  const active=new Set(cells.values());
+ for(const other of world.getAllPlayers()){
+  if(other.id===p.id||!waitingInPast(other))continue;
+  const {x,y,z}=other.location;
+  const col=Math.floor((x-10241)/7),row=Math.floor((z-8193)/7),level=Math.floor((y-120)/7);
+  if(col>=0&&col<2&&row>=0&&row<2&&level>=0&&level<32)active.add(4*level+2*row+col);
+ }
  let i=cells.get(p.id)??0;
  if(!cells.has(p.id)){
   while(active.has(i))i++;

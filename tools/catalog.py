@@ -182,6 +182,8 @@ def build(root=ROOT):
     for target in entries:
         if target['category']=='mobs':
             target.update(guides.get('entities',{}).get(target['id'],{}))
+            # Creative eggs are available to builders. Keep event guide cards free of admin commands.
+            if 'venue' in target.get('topics',[]):target['commands']=[]
             portrait=target.pop('portrait',None)
             if portrait:
                 target['image']=image(texture(packs/'resource_packs'/'WARLAND_Cajero_RP',portrait))

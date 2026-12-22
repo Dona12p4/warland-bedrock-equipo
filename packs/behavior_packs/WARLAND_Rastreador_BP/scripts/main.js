@@ -21,7 +21,10 @@ system.runInterval(() => {
       const pos = p.location, last = positions.get(p.id), v = p.getVelocity(), moved = last && last.dimension === d.id && (Math.hypot(pos.x - last.x, pos.y - last.y, pos.z - last.z) > 6e-3 || Math.hypot(v.x, v.y, v.z) > 0.012);
       const permitted = p.typeId !== "minecraft:player" || !["Creative", "Spectator", "creative", "spectator"].includes(p.getGameMode());
       const echo = permitted && p.getProperty?.('warland:echo_worn') === true;
-      const lightStep = p.isSneaking || echo;
+      // Light walking is the boot effect. Jumping, swimming, sprinting and
+      // working blocks still make noise. Eco is the only suit that muffles work.
+      const lightStep = p.isSneaking || echo || (permitted && moved && p.isOnGround && !p.isSprinting && !p.isSwimming &&
+        p.getComponent('minecraft:equippable')?.getEquipment('Feet')?.typeId === 'warland:botas_raiz');
       const noisy = tick < (noises.get(p.id) ?? 0);
       const loud = permitted && (moved && !lightStep || noisy && !echo), soft = permitted && (moved && lightStep || noisy && echo);
       for (const [tag, value] of [["wl_rastreador_loud", loud], ["wl_rastreador_soft", soft]]) if (value) p.addTag(tag);

@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "warland:fundir_fulgor"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
+    "input": "warland:fulgor_crudo",
+    "output": "warland:lingote_fulgor"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:trepabasalto",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/trepabasalto"
+      },
+      "geometry": {
+        "default": "geometry.warland.trepabasalto"
+      },
+      "animations": {
+        "reposo": "animation.warland.trepabasalto.reposo",
+        "lamer": "animation.warland.trepabasalto.lamer",
+        "escupir": "animation.warland.trepabasalto.escupir",
+        "trepar": "animation.warland.trepabasalto.trepar",
+        "gestos": "controller.animation.warland.trepabasalto.gestos"
+      },
+      "scripts": {
+        "animate": [
+          "gestos"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_trepabasalto",
+        "texture_index": 0
+      }
+    }
+  }
+}

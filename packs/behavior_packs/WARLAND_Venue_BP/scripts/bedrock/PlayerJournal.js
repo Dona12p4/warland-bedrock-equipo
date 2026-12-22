@@ -11,7 +11,7 @@ import { openCameraOptions } from './CameraOptions.js';
 import { readBestiaryProgress, readBestiarySummary } from './BestiaryProgress.js';
 import { openBestiaryProgress } from './BestiaryMenu.js';
 let calendar;
-export function registerAgenda(fn){calendar=fn}
+export function registerAgenda(fn) { calendar = fn; }
 const reading = new Set();
 const nextTick = (ticks = 1) => new Promise(done => system.runTimeout(done, ticks));
 function currentEvent(v, id, now) {
@@ -52,7 +52,8 @@ export async function openJournal(p, v, section) {
     const id = p.id;
     reading.add(id);
     try {
-        if(section==='agenda'&&calendar&&!await calendar(p))return;
+        if (section === 'agenda' && calendar && !await calendar(p))
+            return;
         let page = { section, index: 0 }, attempts = 0;
         let turnMark = '';
         let mastery = [];

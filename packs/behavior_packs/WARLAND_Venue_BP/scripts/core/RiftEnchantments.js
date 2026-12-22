@@ -13,7 +13,10 @@ export const ENCHANT_COST = { apply: [5, 10], merge: 6 };
 export const rankKey = (id) => 'warland_venue:' + id;
 export const HOOK_BOOKS = ['hook_reach', 'hook_reel'];
 export const CLOAK_BOOKS = ['zephyr_current', 'zephyr_burst'];
-const equipmentBooks = new Set([...HOOK_BOOKS, ...CLOAK_BOOKS]);
+// Only these three were issued with two lines of lore in older seasons.
+const oldBooks = new Set(['astral_siphon','kinetic_leap','counter_aegis']);
+export const hadShortLore = id => oldBooks.has(id);
+const equipmentBooks = new Set([...oldBooks, ...HOOK_BOOKS, ...CLOAK_BOOKS]);
 export const equipmentBookLore = (id) => equipmentBooks.has(id) ? 'warland_venue.book.' + id : undefined;
 export const enchantLabel = (id, rank) => RIFT_ENCHANTMENTS[id] + ' ' + (rank === 1 ? 'I' : 'II');
 const venueEquipment = new Set([...Object.values(FORGE_RECIPES), ...Object.values(ASSEMBLY_RECIPES)].map(r => r.outputId));

@@ -19,7 +19,7 @@ export async function openCameraOptions(p) {
     try {
         for (let attempt = 0; attempt < 8 && p.isValid; attempt++) {
             const active = hasOwnedCamera(p), lease = cameraLease(p), reduced = usesReducedCameraMotion(p);
-            const form = new ActionFormData().title('Cámara de Venue')
+            const form = new ActionFormData().title('WL / Cámara de Venue')
                 .body('Movimiento reducido suaviza el planeo y evita sacudidas y fundidos del meteorito. Los avisos de peligro permanecen visibles.');
             form.button(reduced ? 'Movimiento reducido: activado' : 'Movimiento reducido: desactivado');
             if (active)

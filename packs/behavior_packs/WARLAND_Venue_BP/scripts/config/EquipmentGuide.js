@@ -26,8 +26,8 @@ export const equipmentGuide = [
         ] },
     { title: 'Encantamientos', entries: [
             enchant('astral_siphon', 'En espadas, hachas, arcos y armas compatibles de Venue. Cura 1 o 2 puntos de vida al matar un objetivo válido con el arma. Recarga de 4 s.'),
-            enchant('kinetic_leap', 'En botas compatibles. Esprinta y salta para elevarte más. Amortigua la caída causada por ese salto.'),
-            enchant('counter_aegis', 'En petos compatibles. El quinto golpe de combate válido concede Absorción I y devuelve daño a enemigos cercanos.'),
+            enchant('kinetic_leap', 'En botas compatibles. Esprinta y salta para elevarte más. Amortigua hasta 2,5 o 3,5 bloques extra de caída. Recarga de 5 s.'),
+            enchant('counter_aegis', 'En petos compatibles. Al quinto golpe válido obtienes Absorción I durante 4 o 6 s y devuelves 2 o 3 de daño a enemigos a 3 bloques. Recarga de 10 s.'),
             enchant('hook_reach', `En el Gancho de muda. Aumenta el alcance de ${hookReach(0)} a ${hookReach(1)} o ${hookReach(2)} bloques.`),
             enchant('hook_reel', 'En el Gancho de muda. Acorta el lanzamiento, el tirón y la recogida.'),
             enchant('zephyr_current', 'En la Capa de los Céfiros o sus élitras marcadas. La Capa mantiene mejor la altura y gana velocidad de planeo.'),

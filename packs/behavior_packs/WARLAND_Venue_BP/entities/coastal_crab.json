@@ -3,7 +3,7 @@
   "minecraft:entity": {
     "description": {
       "identifier": "warland_venue:coastal_crab",
-      "is_spawnable": false,
+      "is_spawnable": true,
       "is_summonable": true,
       "properties": {
         "warland_venue:leg_0": {

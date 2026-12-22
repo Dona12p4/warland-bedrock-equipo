@@ -1,6 +1,6 @@
 import { ItemLockMode } from '@minecraft/server';
 import { writeConfirmed } from '../core/Persistence.js';
-import { ENCHANT_COST, acceptsEnchant, rankKey } from '../core/RiftEnchantments.js';
+import { ENCHANT_COST, acceptsEnchant, rankKey, hadShortLore } from '../core/RiftEnchantments.js';
 import { canonical } from '../equipment/ForgePlan.js';
 import { snapshotForgeItem } from './Forge.js';
 import { anvilLore, applyRiftEnchant, makeRiftBook, readRiftBook } from './RiftBooks.js';
@@ -71,10 +71,41 @@ function read(p) {
         typeof r.token !== 'string' || !r.token || r.targetSlot === r.ingredientSlot ||
         ![r.targetSlot, r.ingredientSlot].every(s => Number.isInteger(s) && s >= 0 && s < 36) ||
         ![r.levels, r.level, r.xp, r.progress, r.capacity].every(n => Number.isInteger(n) && n >= 0) ||
+        (r.debitStarted !== undefined && typeof r.debitStarted !== 'boolean') ||
+        (r.xpReview !== undefined && (r.phase !== 'pay' || !r.levels ||
+            ![r.xpReview?.level, r.xpReview?.xp].every(n => Number.isInteger(n) && n >= 0))) ||
         ![r.targetSignature, r.ingredientSignature, r.outputSignature].every(s => typeof s === 'string' && s.length > 0) ||
         ![r.targetKeep, r.ingredientKeep, r.outputKeep].every(b => typeof b === 'boolean'))
         throw Error('Registro incompleto.');
     return r;
+}
+const experience = p => ({ level: p.level, xp: p.getTotalXp(), progress: p.xpEarnedAtCurrentLevel, capacity: p.totalXpNeededForNextLevel });
+function paymentState(r, now, chargedHere = false) {
+    if (r.xpReview !== undefined || !r.capacity || r.levels > r.level) return 'review';
+    if (r.debitStarted === false && now.level === r.level && now.xp === r.xp && now.progress === r.progress && now.capacity === r.capacity)
+        return 'before';
+    // Neither a legacy pay record nor an interrupted debit proves who changed XP.
+    // Only the synchronous call that just removed the levels can confirm payment.
+    if (!chargedHere || r.debitStarted !== true) return 'review';
+    if (now.level === r.level - r.levels && now.xp < r.xp && now.capacity > 0 &&
+        Math.abs(now.progress - r.progress * now.capacity / r.capacity) <= 1.5)
+        return 'paid';
+    return 'review';
+}
+// Looking at the report must never resume an operation or charge a player.
+export function inspectRiftAnvilIssues(p) {
+    try {
+        const r = read(p);
+        if (!r || r.phase !== 'pay' || !r.levels) return [];
+        const now = experience(p);
+        if (paymentState(r, now) !== 'review') return [];
+        const describe = x => 'nivel ' + x.level + ' · ' + x.xp + ' XP';
+        return ['Yunque · Cobro sin confirmar · coste ' + r.levels + ' niveles · ranuras ' +
+            (r.targetSlot + 1) + ' y ' + (r.ingredientSlot + 1) + '.\nGuardado · ' + describe(r) +
+            (r.xpReview ? '\nAl detectar el cambio · ' + describe(r.xpReview) : '') +
+            '\nActual · ' + describe(now) + '. No repitas el cobro. Los objetos siguen reservados.'];
+    }
+    catch { return ['Yunque · No se pudo verificar la operación pendiente.']; }
 }
 function resume(p, r) {
     const c = inventory(p), tmark = PREFIX + r.token + ':t', mmark = PREFIX + r.token + ':m';
@@ -97,19 +128,32 @@ function resume(p, r) {
             if (signature(original) !== r.targetSignature)
                 throw Error('La pieza reservada cambió.');
             if (r.levels) {
-                if (p.level === r.level && p.getTotalXp() === r.xp)
+                let now = experience(p), chargedHere = false;
+                if (paymentState(r, now) === 'before') {
+                    // If the next save fails after addLevels, earning those levels
+                    // again must not allow a second debit on the next login.
+                    r = { ...r, debitStarted: true };
+                    save(p, r);
                     p.addLevels(-r.levels);
-                // Bedrock keeps fractional level progress on addLevels. Both exposed
-                // point counts are rounded, so a debit interrupted after the native
-                // call can differ from their ratio by one point.
-                if (p.level !== r.level - r.levels || Math.abs(p.xpEarnedAtCurrentLevel - r.progress * p.totalXpNeededForNextLevel / r.capacity) > 1.5)
-                    throw Error('La experiencia cambió durante la operación.');
+                    chargedHere = true;
+                    now = experience(p);
+                }
+                if (paymentState(r, now, chargedHere) !== 'paid') {
+                    // A later return to either XP value is not evidence of payment.
+                    if (r.xpReview === undefined)
+                        save(p, { ...r, xpReview: { level: now.level, xp: now.xp } });
+                    return failure('No se pudo confirmar el cobro del yunque. Pide revisión a un administrador.');
+                }
             }
             r = { ...r, phase: 'transform' };
             save(p, r);
         }
         if (signature(original) === r.targetSignature) {
             const out = transform(original, r);
+            // A pre-update merge journal expects exactly the old two-line result.
+            // The saved signature must still match before anything is released.
+            if (r.kind === 'combine' && hadShortLore(r.id) && signature(out) !== r.outputSignature)
+                out.setLore(anvilLore(out).slice(0, 2));
             if (signature(out) !== r.outputSignature)
                 throw Error('El resultado cambió.');
             writeSlot(c, r.targetSlot, seal(out, tmark));
@@ -175,7 +219,8 @@ function standardBook(item) {
     if (isBookSample(item))
         markBookSample(expected);
     const lines = expected.getRawLore(), raw = item.getRawLore();
-    if (raw.length !== lines.length || !raw.every((line, i) => canonical(unwrapped(line)) === canonical(unwrapped(lines[i]))))
+    const legacy = hadShortLore(book.id) && raw.length === 2 && lines.length === 3;
+    if ((!legacy && raw.length !== lines.length) || !raw.every((line, i) => canonical(unwrapped(line)) === canonical(unwrapped(lines[i]))))
         return;
     const comparable = item.clone();
     comparable.setLore([]);
@@ -234,6 +279,7 @@ export function executeBookChoice(p, op, samplesOnly = false) {
         writeSlot(bag, r.targetSlot, heldTarget);
         writeSlot(bag, r.ingredientSlot, heldIngredient);
         r.phase = 'pay';
+        r.debitStarted = false;
         save(p, r);
         const result = resume(p, r);
         if (!result.ok)

@@ -7,6 +7,9 @@
     },
     "peto_del_osario": {
       "textures": "textures/items/peto_del_osario"
+    },
+    "wl_egg_apagavelas_prototype": {
+      "textures": "textures/items/warland_eggs/apagavelas_prototype"
     }
   }
 }

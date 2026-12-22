@@ -1,3 +1,4 @@
+import {plainTeamName, validateTeamName, teamColorRanges, paintTeamName} from './team-style.js';
 import {goalsPage} from './global-goals.js';
 import { roster } from './admin-inspector.js';
 import { operator, owner } from './operators.js';
@@ -5,7 +6,11 @@ import { world, system, Player, ItemStack, ItemTypes, ItemLockMode, CommandPermi
 import { ActionFormData, ModalFormData, FormCancelationReason } from '@minecraft/server-ui';
 import { teamFor } from './core.js';
 import { registerAction, performAction } from './actions.js';
+import { heartQuote, heartCount, W3 } from './warland3/domain.js';
 import { freeBetaShop } from './beta-policy.js';
+import {continueFirstJourney} from './first-journey.js';
+import {originReturnState} from './past.js';
+import { previewNotice } from './journey-notice.js';
 import { pastAdminPage,journeyPlayers } from './past-admin-menu.js';
 import { registerMenuInput } from './menu-input.js';
 import { journal,paginate } from './bitacora.js';
@@ -16,7 +21,7 @@ export const MENU_ITEMS = [
 const legacyMenus = new Set(['warland:menu', 'warland:misiones', 'warland:territorios', 'warland:corazones']);
 const accessItems = new Set([...legacyMenus, 'warland:administracion', 'warland:umbral']);
 export function createInventoryMenu(ctx) {
-    const busy = new Set();
+    const busy = new Map();
     const admin = (p) => operator(p);
     const beta = () => world.getDynamicProperty('warland:beta') === true;
     function giveItems(p) {
@@ -38,7 +43,7 @@ export function createInventoryMenu(ctx) {
         // and never replace a real item acquired while following the light.
         const stage=p.getDynamicProperty('warland:first_journey_v1');
         const saved='warland:journal_slot_v1';
-        if ((world.getDynamicProperty('warland:beta_fresh_start_v1')===true && stage!=='complete') ||
+        if ((world.getDynamicProperty('warland:beta_fresh_start_v1')===true && stage!=='complete' && p.getDynamicProperty('warland:journey_paused_v1')!==true) ||
             p.hasTag('warland_lobby_cinematic') && p.getDynamicProperty(saved)!==undefined) {
             if (slot>=0) p.setDynamicProperty(saved,slot);
             for (const i of oldSlots) inv.setItem(i,undefined);
@@ -74,29 +79,96 @@ export function createInventoryMenu(ctx) {
         return new ActionFormData().title('WL * '+title).body(text).button('Volver',art+icon);
     }
     async function info(p,title,text,icon){await card(title,text,icon).show(p);}
-    async function confirm(p,text,fn){
-        const response=await new ActionFormData().title('WL * Confirmar').body(text).button('Cancelar',art+'quest').button('Confirmar',art+'quest').show(p);
-        if(!response.canceled && response.selection===1)return await fn();
+    function buyHeartRow(p,a){
+        const q=heartQuote(a,freeBetaShop());
+        if(!q.points)return {icon:art+'life',text:'Vida completa',run:()=>info(p,'Vida completa','Ya tienes los diez corazones.')};
+        const price=q.cost?q.cost+' WC':'Gratis en beta';
+        const quote={hp:q.hp,cost:q.cost,balance:a.balance};
+        return {icon:art+'life',text:'Recuperar '+q.amount+' · '+price,
+            run:()=>confirm(p,'Recuperar '+q.amount+' de vida máxima. '+price+'.',()=>performAction('corazon',p,quote))};
     }
-    // Keep the existing names in storage. Only a confirmed edit writes a plain name.
+    function buyInsuranceRow(p,a){
+        const free=freeBetaShop(),icon='textures/items/totem';
+        if(a.insurance)return {icon,text:'Seguro activo · 1 muerte',run:()=>info(p,'Seguro activo','Inventario, armadura y mano secundaria. Una muerte. No conserva experiencia ni evita perder corazones.')};
+        const blocked=ctx.w3.insurance.unavailable();
+        if(blocked)return {icon,text:'Seguro · '+blocked.title,run:()=>info(p,'Seguro',blocked.reason)};
+        const price=free?'Gratis en beta':W3.insurancePrice+' WC';
+        return {icon,text:'Seguro · '+price,run:()=>confirm(p,price+'. Conserva tus objetos durante una muerte. No protege experiencia ni corazones.',()=>{
+            if(free!==freeBetaShop())throw Error('El precio cambió. Revisa la compra.');
+            return performAction('seguro',p);
+        })};
+    }
+    async function confirm(p,text,fn){
+        const live = watchMenu(p);
+        const response=await new ActionFormData().title('WL * Confirmar').body(text).button('Cancelar',art+'quest').button('Confirmar',art+'quest').show(p);
+        if(live() && !response.canceled && response.selection===1)return await fn();
+    }
+    // A form may finish after the player has left and rejoined with the same id.
+    function watchMenu(p){
+        const id=p.id, ticket=busy.get(id);
+        return ()=>!!ticket && p.isValid && busy.get(id)===ticket;
+    }
+    // A modal keyboard and an isolated long_form route never share a frame or a collection.
+    async function teamInput(p,build){
+        const live=watchMenu(p);
+        for(let attempt=0;attempt<5 && live();attempt++){
+            await new Promise(resolve=>system.runTimeout(resolve,2));
+            if(!live())return;
+            const response=await build().show(p);
+            if(!live())return;
+            if(!response.canceled)return response;
+            if(response.cancelationReason!==FormCancelationReason.UserBusy)return;
+        }
+        if(live())throw Error('No se pudo abrir el editor. Vuelve a intentarlo.');
+    }
+    // A displayed name or even the same id can refer to a new team after a form closes.
+    function teamGuard(p){
+        const id=ctx.recordFor(p).id, team=teamFor(ctx.teams,id);
+        const name=team?.name, owner=team?.owner, key=team?.id;
+        return ()=>{
+            if(!p.isValid || ctx.recordFor(p).id!==id || teamFor(ctx.teams,id)!==team ||
+               team?.name!==name || team?.owner!==owner || team?.id!==key)
+                throw Error('Tu equipo cambió. Abre de nuevo la Bitácora.');
+            return team;
+        };
+    }
     async function editTeam(p,action,draft=''){
         const title=action==='crear'?'Nuevo equipo':'Renombrar equipo';
-        const initial=draft.replace(/§./gu,'');
-        for(let attempt=0;attempt<5 && p.isValid;attempt++){
-            await new Promise(resolve=>system.runTimeout(resolve,2));
-            if(!p.isValid)return;
-            const result=await new ModalFormData().title('WL_TEAM|'+title)
-                .textField('Nombre del equipo · 3 a 20 caracteres','Ej. Los guardianes',{defaultValue:initial})
-                .submitButton('Guardar').show(p);
-            if(result.canceled){
-                if(result.cancelationReason===FormCancelationReason.UserBusy)continue;
-                return;
+        const check=teamGuard(p);
+        let keyboard=true,scope=0,name=draft;
+        while(p.isValid){
+            if(keyboard){
+                const initial=plainTeamName(name);
+                const form=await teamInput(p,()=>new ModalFormData().title('WL_TEAM|'+title)
+                    .textField('Nombre del equipo · 3 a 20 caracteres','Ej. Los guardianes',{defaultValue:initial})
+                    .submitButton('Elegir color'));
+                const answer=form?.formValues?.[0];
+                if(typeof answer!=='string')return;
+                const entered=validateTeamName(answer.trim());
+                if(entered!==initial)name=entered;
+                else {try{validateTeamName(name);}catch{name=entered;}}
+                keyboard=false;scope=0;
             }
-            const name=result.formValues?.[0];
-            if(typeof name==='string')performAction(action,p,name.trim());
-            return;
+            const targets=teamColorRanges(name),range=targets[scope];
+            const result=await teamInput(p,()=>{
+                const palette=new ActionFormData().title('[WLUI1|equipos|paleta]Colores del equipo').body(name+'§r');
+                for(const code of '0123456789ABCDEF')palette.button(code);
+                return palette.button('Pintar · '+range.label+'  >').button('Sin color').button('Editar nombre').button('Guardar');
+            });
+            const pick=result?.selection;
+            if(!Number.isInteger(pick)||pick<0||pick>19)return;
+            if(pick===19){
+                check();
+                return performAction(action,p,validateTeamName(name));
+            }
+            if(pick===18)keyboard=true;
+            else if(pick===17){name=plainTeamName(name);scope=0;}
+            else if(pick===16)scope=(scope+1)%targets.length;
+            else {
+                name=paintTeamName(name,range,pick);
+                if(range.letter)scope=(scope+1)%targets.length;
+            }
         }
-        throw Error('No se pudo abrir el editor. Vuelve a intentarlo.');
     }
     function render(data){
         const home=data.title.startsWith('WARLAND | ');
@@ -110,16 +182,29 @@ export function createInventoryMenu(ctx) {
     }
     async function choose(p,title,names,action){
         if(!names.length)return info(p,title,'Sin opciones disponibles.','team');
+        const live=watchMenu(p);
         let index=0;
-        while(p.isValid){
+        while(live()){
             const data=paginate({title,symbol:'team',body:'Elige un nombre',rows:[...names.map(text=>({text})),{text:'Cancelar',back:true}]},index);
             const r=await render(data).show(p);
             const row=data.rows[r.selection??-1];
-            if(r.canceled||!row||row.back)return;
+            if(!live()||r.canceled||!row||row.back)return;
             if(row.empty)continue;
             if(row.offset){index=data.index+row.offset;continue;}
             return typeof action==='function'?action(row.text):performAction(action,p,row.text);
         }
+    }
+    function invitations(p,id){
+        const now=Date.now();
+        const choices=ctx.teams.filter(t=>(t.invites[id]??0)>now)
+            .map(t=>({team:t,name:t.name,expires:t.invites[id]}));
+        return choose(p,'Invitaciones',choices.map(c=>c.name),name=>{
+            const selected=choices.find(c=>c.name===name);
+            if(!selected || ctx.recordFor(p).id!==id || !ctx.teams.includes(selected.team) ||
+               selected.team.name!==name || selected.team.invites[id]!==selected.expires ||
+               selected.expires<=Date.now())throw Error('La invitación cambió. Abre la lista de nuevo.');
+            return performAction('aceptar',p,selected.team);
+        });
     }
     const restricted=new Set(['admin','dimensions','events','powers','inventories','operators','past','past-restart','health']);
     function pageData(p, page) {
@@ -129,27 +214,32 @@ export function createInventoryMenu(ctx) {
         const run = (name, arg) => () => performAction(name, p, arg);
         const back = {text:'Volver',page:page==='admin'?'profile':'admin'};
         if(page==='goals'||page==='wildlife')return goalsPage(ctx,p,r,a,page,info);
+        const check=page==='team-manage'?teamGuard(p):undefined;
         const book = journal(ctx,p,r,a,page,admin(p),{
-            action:(name,arg)=>performAction(name,p,arg), info:(title,text,icon)=>info(p,title,text,icon),
+            action:(name,arg)=>{
+                const team=check?.();
+                return performAction(name,p,name==='disolver'&&team?team:arg);
+            }, info:(title,text,icon)=>info(p,title,text,icon),
             confirm:(text,fn)=>confirm(p,text,fn),
             personal:()=>{performAction('crear',p,'Solar'+Date.now().toString(36));performAction('reclamar',p);},
-            rename:name=>editTeam(p,'nombre',name),
-            invite:()=>choose(p,'Invitar',world.getAllPlayers().filter(q=>q.id!==p.id&&!teamFor(ctx.teams,ctx.recordFor(q).id)).map(q=>q.name),'invitar'),
+            rename:name=>{check?.();return editTeam(p,'nombre',name);},
+            invite:()=>{
+                check?.();
+                const names=world.getAllPlayers().filter(q=>q.id!==p.id&&!teamFor(ctx.teams,ctx.recordFor(q).id)).map(q=>q.name);
+                return choose(p,'Invitar',names,name=>{check?.();return performAction('invitar',p,name);});
+            },
             create:()=>editTeam(p,'crear'),
-            invites:()=>choose(p,'Invitaciones',ctx.teams.filter(t=>(t.invites[r.id]??0)>Date.now()).map(t=>t.name),'aceptar')
+            invites:()=>invitations(p,r.id)
         });
         if(book)return book;
         if (page === 'inventories' || page === 'operators') return roster(p,page,(text,fn)=>confirm(p,text,fn));
         if (page === 'past') return pastAdminPage(p);
         if (page === 'past-restart') return journeyPlayers(p,(text,fn)=>confirm(p,text,fn));
         if (page === 'health' && admin(p))
-            return { title: 'Corazones', body: `Vida máxima: ${a.maximumHealth / 2} corazones\n${a.balance} Warcoins\nMandato: ${season.firstMandateAt === null ? 'inactivo' : 'activo'}\nCon Mandato: −1 corazón al morir. Mínimo: ½.`, rows: [
-                    ...(beta() ? [{ icon:art+'life', text: freeBetaShop() ? 'Recuperar corazón · Gratis' : 'Comprar 1 corazón · 100 WC', run: () => confirm(p, freeBetaShop() ? 'Recuperar 1 corazón gratis. Límite: 10 corazones.' : 'Recuperar 1 corazón máximo por 100 WC. Límite: 10 corazones.', run('corazon')) }] : []),
-                    ...(ctx.w3.insurance.enabled() ? [
-                        { icon:'textures/items/totem', text: a.insurance ? 'Seguro activo · 1 muerte' : freeBetaShop() ? 'Seguro · Gratis en beta' : 'Seguro · 40 WC', run: () => a.insurance ? info(p, 'Seguro activo', 'Inventario, armadura y mano secundaria. Una muerte. No conserva experiencia ni evita perder corazones.') :
-                                (ctx.w3.insurance.saleAvailable() || freeBetaShop()) ? confirm(p, freeBetaShop() ? 'Seguro gratuito de prueba para una muerte. No protege experiencia ni corazones.' : '40 WC para conservar tus objetos durante una muerte. No protege experiencia ni corazones.', run('seguro')) : info(p, 'Seguro · En prueba', 'Falta comprobar una muerte real antes de cobrar los 40 WC.') },
-                        ...(!ctx.w3.insurance.saleAvailable() && !freeBetaShop() && admin(p) ? [{ text: 'Probar seguro · Gratis', icon: 'textures/items/totem', run: () => confirm(p, 'Activar para tu próxima muerte. Sin coste. Usa objetos de prueba; falta validar el resultado en Minecraft.', run('seguroprueba')) }] : []),
-                    ] : [{ text: 'Seguro · Pendiente', icon: 'textures/ui/bitacora/locked_help', run: () => info(p, 'Seguro pendiente', '40 WC · Una muerte. En validación.') }]),
+            return { title: 'Corazones', body: `Vida máxima: ${heartCount(a.maximumHealth)}\n${a.balance} Warcoins\nMandato: ${season.firstMandateAt === null ? 'inactivo' : 'activo'}\nCon Mandato: −1 corazón al morir. Mínimo: ½.`, rows: [
+                    ...(beta() ? [buyHeartRow(p,a)] : []),
+                    buyInsuranceRow(p,a),
+                    ...(ctx.w3.insurance.enabled() && !a.insurance && !world.gameRules.keepInventory && !ctx.w3.insurance.saleAvailable() && !freeBetaShop() && admin(p) ? [{ text: 'Probar seguro · Gratis', icon: 'textures/items/totem', run: () => confirm(p, 'Activar para tu próxima muerte. Sin coste. Usa objetos de prueba; falta validar el resultado en Minecraft.', run('seguroprueba')) }] : []),
                     ...(beta()?[
                      {text:season.firstMandateAt===null?'Activar pérdida al morir':'Desactivar pérdida al morir',icon:art+'life',run:()=>confirm(p,season.firstMandateAt===null?'Activar el Mandato de prueba y situar el calendario real en el día 7.':'Desactivar la pérdida de corazones.',run('betaprueba',season.firstMandateAt===null?'mandato_on':'mandato_off'))},
                      {text:'Restaurar 10 corazones',icon:'textures/items/apple_golden',run:run('betaprueba','vida20')},
@@ -165,11 +255,12 @@ export function createInventoryMenu(ctx) {
             item('Dimensiones','sanctuary','dimensions'),
             item('Eventos','gift','events'),
             item('Salud y seguro','life','health'),
-            item('Poderes de admin','crown','powers')
+            item('Poderes de admin','crown','powers'),
+            {text:'Ver aviso inicial',icon:art+'guide',close:true,run:()=>previewNotice(p)}
         ]);
         if(page==='dimensions')return section('Dimensiones',[
             item('El Pasado y llegadas','sanctuary','past'),
-            command('El Umbral','textures/items/ender_eye','umbral'),
+            {text:'El Umbral',icon:art+'viaje_umbral',run:run('umbral_menu'),close:true},
             {text:'Biomas',icon:art+'plot',run:run('biomas'),close:true}
         ]);
         if(page==='events')return section('Eventos',[
@@ -193,12 +284,32 @@ export function createInventoryMenu(ctx) {
         throw Error('Página no disponible.');
     }
     async function open(p, page = 'profile') {
-        if (busy.has(p.id))
+        if (!p.isValid || busy.has(p.id))
             return;
-        busy.add(p.id);
+        const id=p.id, ticket={};
+        busy.set(id,ticket);
+        const live=watchMenu(p);
         try {
             if (!ctx.ready())
                 throw Error('WARLAND está iniciando.');
+            const stage=p.getDynamicProperty('warland:first_journey_v1');
+            const paused=p.getDynamicProperty('warland:journey_paused_v1')===true;
+            if(world.getDynamicProperty('warland:beta_fresh_start_v1')===true&&stage!=='complete'&&!admin(p)){
+                if(!paused){ctx.message(p,'Termina la introducción para abrir la Bitácora.');return}
+                const stamp=originReturnState(p);
+                if(stamp===false){ctx.message(p,'Espera a que termine el regreso.');return}
+                const current=()=>live()&&originReturnState(p)===stamp&&
+                    p.getDynamicProperty('warland:journey_paused_v1')===true&&p.getDynamicProperty('warland:first_journey_v1')===stage;
+                const resume=new ActionFormData().title('El Pasado').button(stage==='guide'?'Continuar el recorrido':'Continuar la introducción','textures/ui/bitacora/guide');
+                let r=await resume.show(p);
+                for(let retry=0;live()&&r.canceled&&r.cancelationReason===FormCancelationReason.UserBusy&&retry<5;retry++){
+                    await new Promise(done=>system.runTimeout(done,2));
+                    if(!current())return;
+                    r=await resume.show(p);
+                }
+                if(!r.canceled&&r.selection===0&&current())continueFirstJourney(p);
+                return;
+            }
             ctx.w3.ensure(p);
             const pages=new Map(),trail=[];
             let opening = true, position = 0;
@@ -208,11 +319,12 @@ export function createInventoryMenu(ctx) {
                 // A click/touch can briefly leave the client busy. Retry only the
                 // initial opening, for at most half a second; never reopen a
                 // form the player deliberately closed.
-                for (let retry = 0; opening && response.canceled && response.cancelationReason === FormCancelationReason.UserBusy && retry < 5; retry++) {
+                for (let retry = 0; live() && opening && response.canceled && response.cancelationReason === FormCancelationReason.UserBusy && retry < 5; retry++) {
                     await new Promise(resolve => system.runTimeout(resolve, 2));
-                    if (!p.isValid) return;
+                    if (!live() || (restricted.has(page) && !admin(p))) return;
                     response = await form.show(p);
                 }
+                if (!live()) return;
                 opening = false;
                 if (response.canceled) {
                     if (response.cancelationReason === FormCancelationReason.UserBusy)
@@ -243,24 +355,28 @@ export function createInventoryMenu(ctx) {
                         return;
                 }
                 catch (e) {
+                    if (!live()) return;
                     await info(p, 'WARLAND', e instanceof Error ? e.message : String(e));
                 }
+                // An action or its notice can outlive the operator's session.
+                // Never rebuild a restricted page after the first denial.
+                if (!live() || (restricted.has(page) && !admin(p))) return;
                 if (p.getComponent('minecraft:health')?.currentValue === 0)
                     return;
             }
         }
         catch (e) {
-            ctx.message(p, String(e));
+            if (live()) ctx.message(p, String(e));
         }
         finally {
-            busy.delete(p.id);
+            if(busy.get(id)===ticket)busy.delete(id);
         }
     }
-    registerMenuInput(open);
+    registerMenuInput(open,id=>busy.delete(id));
     world.afterEvents.playerSpawn.subscribe(({ player }) => system.runTimeout(() => { if (ctx.ready() && player.isValid)
         giveItems(player); }, 12));
     system.beforeEvents.startup.subscribe(({ customCommandRegistry: r }) => {
-        registerAction('menu', (p,tab) => { void open(p,tab==='main'?'main':'profile'); });
+        registerAction('menu', (p,tab) => { void open(p,tab==='dimensions'&&admin(p)?'dimensions':tab==='main'?'main':'profile'); });
         r.registerCommand({ name: 'warland:menu', description: 'Abrir WARLAND: misiones y asegurar zona', permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, origin => {
             if (origin.sourceEntity instanceof Player) {
                 const p = origin.sourceEntity;

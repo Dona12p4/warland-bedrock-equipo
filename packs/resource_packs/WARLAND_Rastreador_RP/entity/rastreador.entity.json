@@ -38,8 +38,8 @@
         }
       ],
       "spawn_egg": {
-        "base_color": "#28211b",
-        "overlay_color": "#efc171"
+        "texture": "wl_egg_rastreador_prototype",
+        "texture_index": 0
       }
     }
   }

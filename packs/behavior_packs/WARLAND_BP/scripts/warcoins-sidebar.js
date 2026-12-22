@@ -2,15 +2,15 @@ import { world, DisplaySlotId, ObjectiveSortOrder } from '@minecraft/server';
 const published = new Map();
 const identities = new Map();
 const playerFor = (row) => world.getAllPlayers().find(p => p.getDynamicProperty('warland:player_id') === row.id);
-export function pendingWarcoinChange(row) {
-    const p = playerFor(row), baseline = published.get(row.id), obj = world.scoreboard.getObjective('warcoins');
+export function pendingWarcoinChange(row, player) {
+    const p = player ?? playerFor(row), baseline = published.get(row.id), obj = world.scoreboard.getObjective('warcoins');
     if (!p || baseline === undefined || !obj)
         return 0;
     const score = obj.getScore(p);
     return score === undefined ? 0 : score - baseline;
 }
-export function updateWarcoinSidebar(row) {
-    const p = playerFor(row), obj = world.scoreboard.getObjective('warcoins');
+export function updateWarcoinSidebar(row, player) {
+    const p = player ?? playerFor(row), obj = world.scoreboard.getObjective('warcoins');
     if (!p || !obj)
         return;
     obj.setScore(p, row.coins);

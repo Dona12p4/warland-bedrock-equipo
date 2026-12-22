@@ -75,3 +75,90 @@ assert.equal(api.itemIcon('warland:claridad_umbral'),'textures/items/claridad_ii
 assert.equal(api.itemIcon('warland:alarma'),'textures/blocks/wl_siren_base');
 assert.equal(api.itemIcon('warland:umbral_glowcap'),'textures/blocks/umbral_fungus_cap');
 console.log('PASS · privileges, stale dialogs, player IDs, offline revocation, slots and Ender');
+
+// El registro usa spawn_egg_<especie>, los ItemStack usan <especie>_spawn_egg.
+const icons=vm.runInContext('cashInventoryIcons',ctx);
+const eggKeys=Object.keys(icons).filter(k=>k.startsWith('minecraft:spawn_egg_'));
+assert(eggKeys.includes('minecraft:spawn_egg_warden'));
+for(const key of eggKeys){
+  const type='minecraft:'+key.slice('minecraft:spawn_egg_'.length)+'_spawn_egg';
+  assert.equal(api.itemIcon(type),icons[type]??icons[key],type);
+}
+assert.equal(api.itemIcon('minecraft:bee_spawn_egg'),'textures/items/spawn_eggs/spawn_egg_bee');
+assert.equal(api.itemIcon('minecraft:tropical_fish_spawn_egg'),icons['minecraft:spawn_egg_tropicalfish']);
+assert.equal(api.itemIcon('minecraft:zombie_pigman_spawn_egg'),icons['minecraft:spawn_egg_zombified_piglin']);
+assert.equal(api.itemIcon('minecraft:evocation_illager_spawn_egg'),icons['minecraft:spawn_egg_evoker']);
+assert.equal(api.itemIcon('minecraft:egg'),'textures/items/egg');
+assert.equal(api.itemIcon('minecraft:nonexistent_spawn_egg'),'textures/items/egg');
+assert.equal(api.itemIcon('example:warden_spawn_egg'),'textures/items/egg');
+icons['example:warden_spawn_egg']='textures/items/test_own_egg';
+icons['minecraft:egg_example']='textures/items/test_legacy_egg';
+try {
+  assert.equal(api.itemIcon('example:warden_spawn_egg'),'textures/items/test_own_egg');
+  assert.equal(api.itemIcon('minecraft:example_spawn_egg'),'textures/items/test_legacy_egg');
+} finally {
+  delete icons['example:warden_spawn_egg'];
+  delete icons['minecraft:egg_example'];
+}
+
+// Registro de Bedrock 1.26.70.3. Los iconos dependen de la clave de atlas real.
+for (const [name,path] of Object.entries({
+  frostbite_spawn_egg:'items/spawn_eggs/spawn_egg_frostbite',dark_oak_sign:'items/sign_darkoak',
+  light_gray_harness:'items/harness/harness_light_gray',red_bundle:'items/bundle_red',
+  music_disc_flurry:'items/music_disc_flurry',music_disc_cat:'items/record_cat',
+  melon_seeds:'items/seeds_melon',light_block_15:'items/light_block_15',
+  snow_brick_wall:'blocks/snow_bricks',cooked_rabbit:'items/rabbit_cooked'
+})) assert.equal(api.itemIcon('minecraft:'+name),'textures/'+path,name);
+assert.equal(api.itemIcon('minecraft:banner'),'textures/ui/loom_banner_empty');
+assert.equal(api.itemIcon('minecraft:sea_lantern'),'textures/blocks/sea_lantern');
+assert.equal(api.itemIcon('minecraft:seaLantern'),api.itemIcon('minecraft:sea_lantern'));
+
+// Bedrock también registra el objeto implícito del bloque. Solo comparte imagen.
+for (const animal of ['caballo','conejo','gato','hamster','perro','rata']) {
+  const real='warland:peluche_'+animal,implicit='warland:item.peluche_'+animal;
+  assert.equal(api.itemIcon(implicit),api.itemIcon(real),implicit);
+  assert.notEqual(api.itemIcon(implicit),api.itemIcon(real+'_spawn_egg'));
+}
+assert.equal(api.itemIcon('warland:item.peluche_inexistente'),'textures/ui/warland_cajero/unknown');
+assert.equal(api.itemIcon('otro:item.peluche_gato'),'textures/ui/warland_cajero/unknown');
+assert.equal(api.itemIcon('warland:item.peluche_gato_spawn_egg'),'textures/items/egg');
+icons['warland:item.peluche_gato']='textures/items/gato_alternativo';
+try {
+  assert.equal(api.itemIcon('warland:item.peluche_gato'),'textures/items/gato_alternativo');
+} finally {
+  delete icons['warland:item.peluche_gato'];
+}
+
+// La selección no puede enseñar el objeto anterior tras actualizar o volver.
+{
+ const target=create('stale','Probe');
+ const original=target.getComponent;
+ const baseItem={typeId:'minecraft:apple',amount:4,getLore:()=>['antes'],getComponent(){}};
+ let live;
+ target.getComponent=k=>{
+  const c=original(k);
+  if(c?.container)c.container.getItem=()=>live;
+  if(c?.getEquipment)c.getEquipment=()=>live;
+  if(k==='minecraft:cursor_inventory')c.item=live;
+  return c;
+ };
+ const mode=a.mode;
+ a.mode='creative';
+ const change=i=>()=>{live={...live,amount:3,getLore:()=>['después']};return {selection:i}};
+ for(const [prefix,pos] of [[[],0], [[],35], [[],36], [[],40], [[44],26]]){
+  for(const seq of [[change(pos)],[pos,change(43)],[pos,change(44)],[pos,44,change(0)]]){
+   live=baseItem;
+   picks.push(...prefix,...seq);
+   await assert.rejects(()=>api.inspectPlayer(a,target.id),/El objeto cambió/);
+   assert.equal(live.amount,3);
+   assert.equal(picks.length,0);
+  }
+ }
+ for(const pos of [41,0]){
+  live=pos===41?baseItem:{...baseItem,lockMode:'slot'};
+  picks.push(change(pos));
+  await assert.rejects(()=>api.inspectPlayer(a,target.id),/El objeto cambió/);
+ }
+ a.mode=mode;
+ target.isValid=false;
+}

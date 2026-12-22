@@ -24,6 +24,8 @@ export function assertPurchase(value) {
     const r = value;
     if (!r || r.schema !== 2 || typeof r.sample !== 'boolean' || !r.plan || !Array.isArray(r.plan.changes) || !Number.isInteger(r.applied) || r.applied < 0 || r.applied > r.plan.changes.length)
         throw Error('Recibo de compra incompatible.');
+    if (r.cursorState !== undefined && (r.stage !== 'conflict' || r.applied >= r.plan.changes.length || !['before','after','unknown'].includes(r.cursorState)))
+        throw Error('Estado de cobro incompatible.');
     if (r.visitId !== undefined && (typeof r.visitId !== 'string' || !r.visitId || r.visitId.length > 160))
         throw Error('Visita de compra incompatible.');
     const slots = new Set();
@@ -59,7 +61,9 @@ const terminal = (r) => ['committed', 'aborted', 'conflict'].includes(r.stage);
 function finish(record, io) {
     let current = { ...record, stage: 'applying' };
     io.save(current);
-    for (let i = 0; i < current.plan.changes.length; i++) {
+    // Recovery has already confirmed the paid prefix. Replaying it would
+    // lower the saved cursor if another interruption happens during recovery.
+    for (let i = current.applied; i < current.plan.changes.length; i++) {
         const change = current.plan.changes[i], now = io.read(change.slot);
         if (!sameItem(now, change.after)) {
             if (!sameItem(now, change.before))
@@ -95,16 +99,34 @@ export function recoverPurchase(record, io) {
     assertPurchase(record);
     if (terminal(record))
         return record;
-    const states = record.plan.changes.map(c => ({ before: sameItem(io.read(c.slot), c.before), after: sameItem(io.read(c.slot), c.after) }));
+    const states = record.plan.changes.map(c => {
+        const item = io.read(c.slot);
+        return { before: sameItem(item, c.before), after: sameItem(item, c.after) };
+    });
     let stage;
-    if (states.some(s => !s.before && !s.after))
+    // A crash between write and save can leave just one unconfirmed slot.
+    // Empty or reduced stacks further ahead are not evidence of payment.
+    // Likewise, never collect a confirmed charge from a replenished slot.
+    if (states.every(s => s.before))
+        stage = 'aborted';
+    else if (states.some((s, index) => {
+        if (index < record.applied) return !s.after;
+        if (index === record.applied && record.stage === 'applying') return !s.before && !s.after;
+        return !s.before;
+    }))
         stage = 'conflict';
     else if (states.every(s => s.after))
         stage = 'committed';
-    else if (states.every(s => s.before))
-        stage = 'aborted';
     if (stage) {
         const result = { ...record, stage, applied: stage === 'committed' ? record.plan.changes.length : stage === 'aborted' ? 0 : record.applied };
+        // The first conflict is the last trustworthy observation of the
+        // in-flight slot. Do not reinterpret a later edit as a payment.
+        if (stage === 'conflict' && states[record.applied]) {
+            const s = states[record.applied];
+            // A third stack size cannot establish whether payment occurred.
+            // A prepared record, on the other hand, has never begun writing.
+            result.cursorState = record.stage === 'prepared' || s.before ? 'before' : s.after ? 'after' : 'unknown';
+        }
         io.save(result);
         return result;
     }
@@ -117,5 +139,11 @@ export function retryPurchase(record, io) {
         return recoverPurchase(record, io);
     if (!record.plan.changes.every(c => sameItem(io.read(c.slot), c.before) || sameItem(io.read(c.slot), c.after)))
         return record;
-    return recoverPurchase({ ...record, stage: 'applying' }, io);
+    const change = record.plan.changes[record.applied];
+    const { cursorState, ...receipt } = record;
+    // Receipts predating the observation also lack proof. Keep the original
+    // record and all items untouched for a separate, evidenced review.
+    if (change && (!cursorState || cursorState === 'unknown' || !sameItem(io.read(change.slot), change[cursorState])))
+        return record;
+    return recoverPurchase({ ...receipt, stage: 'applying' }, io);
 }

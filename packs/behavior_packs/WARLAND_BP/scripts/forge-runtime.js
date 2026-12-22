@@ -12,13 +12,14 @@ const feedback=new Map();
 export function protectDeposit(e,day){
  const id=e.block.typeId,tier=needs.get(id);
  if(tier===undefined)return;
- const open=day()>=START&&(tier===0||e.block.dimension.id!==HOME);
+ const when=day(),open=when>=START&&(tier===0||e.block.dimension.id!==HOME);
  if(open&&picks.indexOf(e.itemStack?.typeId)>=tier)return;
  e.cancel=true;
  const p=e.player;
- if(!open||system.currentTick<(feedback.get(p.id)??-1))return;
+ if(system.currentTick<(feedback.get(p.id)??-1))return;
  feedback.set(p.id,system.currentTick+25);
- system.run(()=>{if(p.isValid)p.onScreenDisplay.setActionBar('§fPico de '+names[tier]+' o superior');});
+ const note=when<START?'Las vetas se abren el día '+START+'.':!open?'Extrae esta veta en '+(tier===1?'el Nether.':'el Umbral.'):'Pico de '+names[tier]+' o superior';
+ system.run(()=>{if(p.isValid)p.onScreenDisplay.setActionBar('§f'+note);});
 }
 
 // This engine does not consume custom pick durability for our ore blocks.

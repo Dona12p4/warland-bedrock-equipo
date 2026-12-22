@@ -3,8 +3,9 @@ import { world, system, Player, GameMode, CommandPermissionLevel, CustomCommandP
 import { ADMIN_NAMES, teamFor, count } from '../core.js';
 import { SeasonRepository } from './repository.js';
 import { bedrockSeasonStore } from './bedrock-store.js';
-import { newSeason, startSeason, activateFirstMandate, phaseAt, seasonDay, localDay, createAccount, recordOpening, creditConnectedTime, assignDailyMissions, advanceMission, rewardCompletedMissions, purchase, W3 } from './domain.js';
+import { newSeason, startSeason, activateFirstMandate, phaseAt, seasonDay, localDay, createAccount, recordOpening, creditConnectedTime, assignDailyMissions, advanceMission, rewardCompletedMissions, purchase, heartQuote, heartCount, shopPrices, W3 } from './domain.js';
 import { registerReflectedPvp } from './pvp.js';
+import {recordHeartLoss,queueHeartNotice} from '../heart-death.js';
 import { registerPlayerHealth } from './health.js';
 import { registerAction, performAction } from '../actions.js';
 import { isBeta, freeBetaShop } from '../beta-policy.js';
@@ -21,18 +22,20 @@ export function registerWeekControl(source){ calendar=source; }
 export function createWarland3(ctx) {
     const repo = new SeasonRepository(bedrockSeasonStore);
     let season = newSeason();
-    function importScoreboard(r, delta = pendingWarcoinChange(r)) {
-        if (!delta || !isBeta() || !repo.get(r.id))
-            return;
-        const a = repo.get(r.id);
+    function importScoreboard(r, delta = pendingWarcoinChange(r), account, player) {
+        if (!delta || !isBeta()) return account;
+        const a = account ?? repo.get(r.id);
+        if (!a) return;
         const bounded = Math.max(0, Math.min(2147483647, a.balance + delta)) - a.balance;
         if (bounded) {
             repo.mutate(r.id, d => adjustBetaBalance(d, bounded, Date.now()));
             ctx.audit('beta_scoreboard', r.name, JSON.stringify({ delta: bounded }));
         }
-        r.coins = repo.get(r.id).balance;
+        const latest = bounded ? repo.get(r.id) : a;
+        r.coins = latest.balance;
         ctx.persistPlayer(r);
-        updateWarcoinSidebar(r);
+        updateWarcoinSidebar(r, player);
+        return latest;
     }
     const getPlayDay=(at=Date.now())=>calendar?.manualDay()||seasonDay(season,at);
     let lastManualDay=0;
@@ -55,8 +58,8 @@ export function createWarland3(ctx) {
             recordOpening(a, Date.now());
             repo.saveInitial(a);
         }
-        importScoreboard(r);
-        a = repo.get(r.id);
+        // recordFor just resolved this exact player. Avoid a per-player scan of the lobby.
+        a = importScoreboard(r, pendingWarcoinChange(r, p), a, p);
         r.coins = a.balance;
         r.playMs = Math.max(r.playMs, a.playMs);
         return r;
@@ -106,6 +109,10 @@ export function createWarland3(ctx) {
     }
     function initialize() {
         repo.recover();
+        // Keep the offline reader in sync with the last version run here.
+        const rates = JSON.stringify(shopPrices());
+        if (world.getDynamicProperty('warland3:shop_prices_v1') !== rates)
+            world.setDynamicProperty('warland3:shop_prices_v1', rates);
         const raw = (isBeta() ? world.getDynamicProperty('warland:beta_season') : undefined) ?? world.getDynamicProperty('warland3:season');
         if (typeof raw === 'string')
             season = JSON.parse(raw);
@@ -131,7 +138,7 @@ export function createWarland3(ctx) {
     }
     function exportEconomy() {
         const accounts = repo.allAccounts().map(a => ({ ...a, teamId: teamFor(ctx.teams, a.id)?.id ?? null }));
-        console.warn('[WARLAND_ECONOMY] ' + JSON.stringify({ schema: 1, kind: 'begin', at: Date.now(), season, prices: { insurance: W3.insurancePrice, heart: W3.heartPrice } }));
+        console.warn('[WARLAND_ECONOMY] ' + JSON.stringify({ schema: 1, kind: 'begin', at: Date.now(), season, prices: shopPrices() }));
         for (const a of accounts)
             console.warn('[WARLAND_ECONOMY] ' + JSON.stringify({ schema: 1, kind: 'account', account: a }));
         const ledger = repo.ledger();
@@ -140,8 +147,11 @@ export function createWarland3(ctx) {
         console.warn('[WARLAND_ECONOMY] ' + JSON.stringify({ schema: 1, kind: 'end', accounts: accounts.length, transactions: ledger.length }));
     }
     registerReflectedPvp(() => ctx.ready());
-    const insurance = createInventoryInsurance({ ready: ctx.ready, ensure, repo, message: ctx.message, audit: ctx.audit });
-    const health = registerPlayerHealth({ ready: ctx.ready, ensure, repo, season: () => season, message: ctx.message, audit: ctx.audit, onDeath: insurance.died });
+    const deathMessage = kind => (p,text,priority) => priority === 'important'
+        ? queueHeartNotice(p,kind,text) : ctx.message(p,text,priority);
+    const insurance = createInventoryInsurance({ ready: ctx.ready, ensure, repo, message: deathMessage('insurance'), audit: ctx.audit });
+    const health = registerPlayerHealth({ ready: ctx.ready, ensure, repo, season: () => season, message: deathMessage('health'), audit: ctx.audit,
+        onDeath(p, insured, result) { recordHeartLoss(p, result); insurance.died(p, insured); } });
     world.afterEvents.entityDie.subscribe(e => {
         if (!ctx.ready() || !hostile.has(e.deadEntity.typeId))
             return;
@@ -183,17 +193,22 @@ export function createWarland3(ctx) {
             ctx.message(p, m?.paid ? `Misión ${labels[tier]} ya pagada · Saldo: ${r.coins} WC.` : 'En progreso. Pago automático al completar.');
         }, 'dificultad');
         command('temporada', 'Ver estado de WARLAND 3', p => ctx.message(p, calendar?.manualDay()? `Semana ${Math.ceil(getPlayDay()/7)} · Día ${getPlayDay()}/30 · Selección manual. Primer Mandato: ${season.firstMandateAt===null?'pendiente':'activo'}.` : season.startedAt === null ? 'Temporada en preparación · 30 días sin iniciar.' : `Día ${seasonDay(season, Date.now())}/30 · ${phaseAt(season, Date.now())}. Primer Mandato: ${season.firstMandateAt === null ? 'pendiente' : 'activo'}.`));
-        command('vida', 'Consultar corazones máximos y regla de muerte', p => ctx.message(p, `Vida máxima: ${repo.get(ctx.recordFor(p).id).maximumHealth / 2} corazones. ${season.firstMandateAt === null ? 'Sin pérdida hasta el Primer Mandato.' : '−1 corazón al morir. Mínimo: ½.'}`));
-        command('corazon', 'Beta: recuperar un corazón por 100 Warcoins', p => {
+        command('vida', 'Consultar corazones máximos y regla de muerte', p => ctx.message(p, `Vida máxima: ${heartCount(repo.get(ctx.recordFor(p).id).maximumHealth)}. ${season.firstMandateAt === null ? 'Sin pérdida hasta el Primer Mandato.' : '−1 corazón al morir. Mínimo: ½.'}`));
+        command('corazon', 'Beta · Recuperar vida máxima · 50 WC por medio corazón', (p, quoted) => {
             if (world.getDynamicProperty('warland:beta') !== true)
                 throw Error('Compra en validación en la beta.');
             const r = ctx.recordFor(p);
-            repo.mutate(r.id, a => purchase(a, 'heart', Date.now(), 'heart:' + String(a.sequence + 1), freeBetaShop() ? 0 : undefined));
+            const a = repo.get(r.id), q = heartQuote(a, freeBetaShop());
+            // The menu passes a snapshot only. The command recalculates the
+            // price from the authoritative account in this tick.
+            if (quoted && (quoted.hp !== q.hp || quoted.cost !== q.cost || quoted.balance !== a.balance))
+                throw Error('Tu saldo, tu vida o el precio cambió. Revisa la compra.');
+            repo.mutate(r.id, draft => purchase(draft, 'heart', Date.now(), 'heart:' + String(draft.sequence + 1), q.cost));
             r.coins = repo.get(r.id).balance;
             ctx.persistPlayer(r);
             updateWarcoinSidebar(r);
-            health.restore(p, true, 2);
-            ctx.message(p, `+1 corazón · ${freeBetaShop() ? "Gratis en beta" : "−" + W3.heartPrice + " WC"} · Saldo: ${r.coins}.`);
+            health.restore(p, true, q.points);
+            ctx.message(p, 'Recuperaste ' + q.amount + ' · ' + (q.cost ? '−' + q.cost + ' WC' : 'Gratis en beta') + ' · Saldo ' + r.coins + ' WC.');
         });
         command('seguro', 'Seguro individual · 40 WC', p => {
             insurance.activate(p, freeBetaShop());

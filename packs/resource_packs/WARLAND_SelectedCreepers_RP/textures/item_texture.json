@@ -1,0 +1,24 @@
+{
+  "resource_pack_name": "warland_selectedcreepers_rp",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "wl_egg_ender_creeper": {
+      "textures": "textures/items/warland_eggs/ender_creeper"
+    },
+    "wl_egg_ghost_creeper": {
+      "textures": "textures/items/warland_eggs/ghost_creeper"
+    },
+    "wl_egg_magma_creeper": {
+      "textures": "textures/items/warland_eggs/magma_creeper"
+    },
+    "wl_egg_mummy_creeper": {
+      "textures": "textures/items/warland_eggs/mummy_creeper"
+    },
+    "wl_egg_sculk_creeper": {
+      "textures": "textures/items/warland_eggs/sculk_creeper"
+    },
+    "wl_egg_skeleton_creeper": {
+      "textures": "textures/items/warland_eggs/skeleton_creeper"
+    }
+  }
+}

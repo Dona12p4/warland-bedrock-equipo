@@ -1,11 +1,11 @@
-import { CommandPermissionLevel, CustomCommandSource, Player } from "@minecraft/server";
+import { CommandPermissionLevel, CustomCommandSource, Player, PlayerPermissionLevel } from "@minecraft/server";
 import { MSG } from "../config/Messages.js";
 // El nivel de operadores para comandos es GameDirectors. Admin no es un
 // equivalente numérico universal de «jugador operador» en un servidor dedicado.
 export const VENUE_PERMISSION = CommandPermissionLevel.GameDirectors;
 export function isVenueOperator(player) {
     try {
-        return player.isValid && player.commandPermissionLevel >= VENUE_PERMISSION;
+        return player.isValid && player.playerPermissionLevel === PlayerPermissionLevel.Operator && player.commandPermissionLevel >= VENUE_PERMISSION;
     }
     catch {
         return false;

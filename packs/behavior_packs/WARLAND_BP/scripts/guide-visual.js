@@ -3,7 +3,7 @@ import {guidePatterns} from './guide-recipes.js';
 // Vanilla items are illustration only. Only the actual pack recipes have pages.
 const ui='textures/ui/bitacora/',art=ui+'diagram/',mc='minecraft:';
 const icons={
- bow:'bow_standby',
+ bow:'bow_standby',netherite_spear:'spear/netherite_spear',
  crafting_table:'@bench',furnace:'@furnace',blast_furnace:'@blast_icon',
  book:'book_normal',redstone:'redstone_dust',compass:'compass_item',glass_bottle:'potion_bottle_empty',
  golden_carrot:'carrot_golden',red_dye:'dye_powder_red',green_dye:'dye_powder_green',blue_dye:'dye_powder_blue_new',
@@ -46,9 +46,18 @@ const vanillaNames={
 // Source picture and method. A discovered creature opens its existing entry.
 // An undiscovered one stays hidden even when the drop is already public.
 const sources={
- 'warland:resina_lucida':['/gruta/resina','diamond_pickaxe'],
- 'warland:fulgor_crudo':['/gruta/fulgurita','diamond_pickaxe'],
- 'warland_meteor:fragment':['warland_meteor:core','diamond_pickaxe'],
+ plush:['guide:arcade','@hand'],
+ 'warland:corazon_fragua':['warland:fundidor','@drop'],
+ 'warland:asta_dorada':['warland:astado','@drop'],
+ 'warland:espina_marea':['warland:quebramareas','@drop'],
+ 'warland:ala_nacar':['warland:regente','@drop'],
+ 'warland:nacar_cuarzo':['/nacar/cuarzo','@hand'],
+ 'warland:corona_resina':['warland:astado','@drop'],
+ 'warland:perla_tormenta':['warland:quebramareas','@drop'],
+ 'warland:resina_lucida':['/gruta/resina','@hand'],
+ 'warland:fulgor_crudo':['/gruta/fulgurita','@hand'],
+ 'warland_meteor:fragment':['warland_meteor:core','@meteor_picks'],
+ 'warland_meteor:primordial_totem':['warland_meteor:gorilla','@drop'],
  'warland_meteor:colossus_fragment':['warland_meteor:geode_colossus','@drop'],
  'warland_meteor:centipede_fragment':['warland_meteor:astral_centipede','@drop'],
  'warland_venue:molt_claw':['warland_venue:coastal_crab','@drop'],
@@ -59,6 +68,7 @@ const sources={
  'warland:opalo_corona':['/veta_corona','pico_eco']
 };
 function pathFor(code){
+ if(code==='@meteor_picks')return 'textures/ui/warland_venue/events/meteor_picks';
  return code[0]==='@'?art+code.slice(1):code[0]==='#'?ui+code.slice(1):
   code[0]==='/'?'textures/blocks/'+code.slice(1):'textures/items/'+code;
 }
@@ -67,7 +77,7 @@ const stationIds={grid:'crafting_table',heat:'furnace',both:'furnace',blast:'bla
 // second is the alloy, the third is the two powders charged by the smith.
 const forge=new Map();
 const pieceTypes=['helmet','chestplate','leggings','boots'];
-for(const [set,head,unit] of [['raiz','capucha','ambar_ancestral'],['brasa','casco','lingote_brasa'],['eco','yelmo','prisma_eco'],['corona','diadema','sello_corona']]){
+for(const [set,head,unit] of [['raiz','capucha','ambar_ancestral'],['brasa','casco','aleacion_brasa'],['eco','yelmo','aleacion_eco'],['corona','diadema','aleacion_corona']]){
  [head,'coraza','grebas','botas'].forEach((part,i)=>forge.set('warland:'+part+'_'+set,['netherite_'+pieceTypes[i],unit,[1,2,2,1][i]]));
 }
 for(const [set,unit] of [['astral_light','light_ingot'],['astral_dark','dark_ingot'],['geode','resonant_geode_ingot'],['chitin','tempered_chitin_ingot']]){
@@ -106,8 +116,10 @@ export function guideDiagram(id,byId,allowed,asInput=false){
  if(type==='source'){
   const [from,method]=source;
   const pick='warland:'+method;
-  if(method.startsWith('pico_')&&known(pick))add('pick',item(pick),'build');
-  else add('method',{icon:pathFor(method)},'fixed');
+  if(method.startsWith('pico_')){
+   if(known(pick))add('pick',item(pick),'build');
+   else add('method',{icon:ui+'locked_help'},'fixed');
+  }else add('method',{icon:pathFor(method)},'fixed');
   if(!from.includes(':'))add('origin',{icon:pathFor(from)},'fixed');
   else if(known(from))add('origin',item(from),'info');
   else add('origin',{icon:ui+'locked_help'},'fixed');

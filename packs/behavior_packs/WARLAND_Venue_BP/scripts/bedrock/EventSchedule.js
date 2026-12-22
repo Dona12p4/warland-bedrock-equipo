@@ -1,3 +1,4 @@
+import { currentVenueSlot, nextVenueSlot, createVenueArea } from './AreaRecovery.js';
 import { tickPlayers } from './TickPlayers.js';
 import { riftBusy } from '../core/RiftActivity.js';
 import { colossiBusy } from '../core/ColossusActivity.js';
@@ -14,8 +15,8 @@ export const eventSearchBusy = () => searching;
 export function cancelSmithSearch() { cancelled = true; }
 const dimension = () => world.getDimension('overworld');
 function removeArea() { try {
-    if (world.tickingAreaManager.hasTickingArea(C.searchArea))
-        world.tickingAreaManager.removeTickingArea(C.searchArea);
+    if (world.tickingAreaManager.hasTickingArea(currentVenueSlot(C.searchArea)))
+        world.tickingAreaManager.removeTickingArea(currentVenueSlot(C.searchArea));
 }
 catch { } }
 let marginTypes;
@@ -60,7 +61,8 @@ export async function searchSmith(v, short = false) {
             const options = { dimension: d, from: { x: x - 17, y: 0, z: z - 17 }, to: { x: x + 17, y: 0, z: z + 17 } };
             if (!world.tickingAreaManager.hasCapacity(options))
                 throw Error('[Venue] Sin capacidad de carga para buscar al Herrero.');
-            await world.tickingAreaManager.createTickingArea(C.searchArea, options);
+            const slot = nextVenueSlot(world.tickingAreaManager, C.searchArea);
+            await createVenueArea(world.tickingAreaManager, slot, options);
             await wait();
             let top;
             try {

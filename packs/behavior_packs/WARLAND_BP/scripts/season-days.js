@@ -12,11 +12,11 @@ export const days=[
  ['Visitante del Umbral','dark',3,'Explora el Umbral durante 3 minutos','golden_carrot',12],
  ['Flor de resina','resin',2,'Recolecta 2 nódulos de resina solar','glow_ink_sac',6],
  ['Piedra y sal','rock',32,'Excava 32 bloques de roca del Umbral','amethyst_shard',10],
- ['El primer saque','futbol',3,'Entrena 3 minutos en el estadio Brasa','cooked_chicken',10],
+ ['El primer saque','futbol',3,'Pasa 3 minutos en el estadio Brasa','cooked_chicken',10],
  ['Feria del Eclipse','arcade',3,'Termina 3 partidas en el salón','firework_rocket',8],
  ['Al rojo vivo','nether',48,'Pica 48 bloques de netherrack','gold_ingot',10],
  ['La veta escondida','metal',1,'Extrae Brasa, Eco o Corona','diamond',3],
- ['El vuelo del disco','disco',3,'Entrena 3 minutos en el estadio Fulgor','golden_carrot',10],
+ ['El vuelo del disco','disco',3,'Pasa 3 minutos en el estadio Fulgor','golden_carrot',10],
  ['Guardianes del nácar','den',2,'Derrota 2 habitantes hostiles de las cuevas','prismarine_crystals',8],
  ['Caminos de luz','light',16,'Coloca 16 antorchas o faroles','lantern',6],
  ['Banco de pruebas','score',8,'Suma 8 puntos en el salón','emerald',6],
@@ -32,7 +32,7 @@ export const days=[
  ['El último amanecer','minute',30,'Juega 30 minutos','enchanted_golden_apple',1]
 ];
 export const labels={bread:'Pan',totem_of_undying:'Tótem de inmortalidad',cooked_beef:'Filete',torch:'Antorcha',iron_ingot:'Hierro',golden_apple:'Manzana dorada',diamond:'Diamante',ender_pearl:'Perla de Ender',golden_carrot:'Zanahoria dorada',glow_ink_sac:'Saco de tinta brillante',amethyst_shard:'Fragmento de amatista',cooked_chicken:'Pollo cocido',firework_rocket:'Cohete',gold_ingot:'Oro',prismarine_crystals:'Cristales de prismarina',lantern:'Farol',emerald:'Esmeralda',prismarine_shard:'Fragmento de prismarina',redstone:'Redstone',bone_meal:'Polvo de hueso',enchanted_golden_apple:'Manzana dorada encantada'};
-export const denizens=new Set(['pescador','sierpe','cascajo','mordebrote','voltaica','regente'].map(n=>'warland:'+n));
+export const denizens=new Set(['pescador','sierpe','cascajo','mordebrote','voltaica','regente','sapo_voltio','zancuda','colmillo'].map(n=>'warland:'+n));
 export function mining(id){
  if(/^warland:veta_(eco|brasa|corona)$/.test(id))return 'metal';
  if(id==='warland:umbral_resina')return 'resin';

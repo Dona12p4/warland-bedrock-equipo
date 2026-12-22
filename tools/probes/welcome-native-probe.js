@@ -2,7 +2,9 @@
 import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraft/server';
 import {ActionFormData,FormCancelationReason} from '@minecraft/server-ui';
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
-import {FIRST_JOURNEY,requestFirstJourney,loadingDebug} from './components/warland_bp/first-journey.js';
+import {performAction} from './components/warland_bp/actions.js';
+import {previewNotice} from './components/warland_bp/journey-notice.js';
+import {FIRST_JOURNEY,requestFirstJourney,loadingDebug,WELCOME_ROUND} from './components/warland_bp/first-journey.js';
 import {pastDebug,pastMusicDebug} from './components/warland_bp/past.js';
 import {PAST} from './components/warland_bp/past-policy.js';
 import {lobbyConfig} from './components/warland_lobby_bp/lobby-config.js';
@@ -15,32 +17,56 @@ async function until(fn,limit=450){
  throw Error('Timeout '+String(fn));
 }
 system.runTimeout(async()=>{
- const ap=ActionFormData.prototype,{title,button,show}=ap;
+ const ap=ActionFormData.prototype,{title,body,button,show}=ap;
  const d=world.getDimension('overworld'),spawn=lobbyConfig.spawn;
  const key='warland:beta_fresh_start_v1',previous=world.getDynamicProperty(key);
- let release;
+ let release,preview=false,previewed=false,adminKey;
+ const steps=['Administración','Ver aviso inicial'];
  try{
   world.setDynamicProperty(key,true);
   d.runCommand('tickingarea add circle '+spawn.x+' '+spawn.y+' '+spawn.z+' 2 welcome_local true');
   await wait(45);
   ap.title=function(text){forms.set(this,{text,options:[]});return title.call(this,text)};
+  ap.body=function(text){
+   const info=forms.get(this);
+   if(info?.text==='WARLAND · Antes de empezar')info.review=String(text).startsWith('Revisa tus ajustes.');
+   return body.call(this,text);
+  };
   ap.button=function(...args){forms.get(this)?.options.push(args[0]);return button.apply(this,args)};
   ap.show=async function(p){
    const data=forms.get(this);
+   if(preview){
+    if(data?.text==='WARLAND · Antes de empezar'){
+     previewed=!data.review&&steps.length===0&&data.options.join('|')==='Empezar|Ajustar primero';
+     await wait(20);return {canceled:false,selection:0};
+    }
+    const index=data?.options.findIndex(text=>text.endsWith(steps[0]))??-1;
+    if(index<0)return {canceled:true};
+    steps.shift();return {canceled:false,selection:index};
+   }
    if(data?.text!=='WARLAND · Antes de empezar')return {canceled:true};
    trace.push({player:p.name,tick:system.currentTick,...data});
    if(trace.length===1)return {canceled:true,cancelationReason:FormCancelationReason.UserBusy};
-   if(trace.length===2)return {canceled:false,selection:1};
+   if(trace.length===2){
+    // Let the real soundtrack and input lock run for the entire 15 s UI.
+    await wait(310);
+    return {canceled:false,selection:1};
+   }
    return new Promise(done=>{release=()=>done({canceled:false,selection:0})});
   };
   const create=name=>{const p=spawnSimulatedPlayer({dimension:d,...spawn},name,GameMode.Survival);players.push(p);return p};
   const q=create('WlReadyGuest');
+  q.setDynamicProperty(WELCOME_ROUND,true);
   q.setDynamicProperty(FIRST_JOURNEY,'complete');
   q.setDynamicProperty('warland:lobby_arrived_v1',true);
-  const p=create('WlNewGuest');
+  const p=create('WlReturningGuest');
+  p.setDynamicProperty(FIRST_JOURNEY,'complete');
+  p.setDynamicProperty('warland:lobby_arrived_v1',true);
+  p.setDynamicProperty('warland:notice_fixture',123);
   const inv=p.getComponent('inventory').container;
   inv.setItem(21,new ItemStack('minecraft:emerald',7));
   await until(()=>trace.length>=1);
+  check('old account rearmed on its first login',p.getDynamicProperty(WELCOME_ROUND)===true&&p.getDynamicProperty(FIRST_JOURNEY)===undefined&&p.getDynamicProperty('warland:notice_fixture')===123);
   check('first prompt in a dark cell',p.dimension.id==='warland:el_pasado'&&!pastDebug(p).film&&!pastMusicDebug(p));
   const stream=loadingDebug(p);
   check('spectator already in the Past at the notice',p.getGameMode()===GameMode.Spectator&&p.dimension.id===PAST.dimension);
@@ -58,7 +84,11 @@ system.runTimeout(async()=>{
   check('one private stream on adjustment',audible?.phase==='notice'&&typeof audible.soundId==='string'&&audible.attempts===1&&!loadingDebug(q),audible);
   check('settings leave the movie paused',trace.length===2&&p.getDynamicProperty(FIRST_JOURNEY)===undefined&&!pastDebug(p).film);
   check('camera free for settings but spectator cannot fly out',!p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Movement)&&p.inputPermissions.isPermissionCategoryEnabled(InputPermissionCategory.Camera));
+  await wait(212);
+  check('one loading handle during all fifteen seconds',loadingDebug(p)?.soundId===audible.soundId&&!pastDebug(p).film&&!loadingDebug(q));
   await until(()=>!!release);
+  check('animation on first view, direct review after settings',trace[0].review===false&&trace[1].review===false&&trace[2].review===true);
+  check('settings clock starts after the animated reading',trace[2].tick-trace[1].tick>=470);
   check('personal notice returns after grace period',trace[2].tick-trace[1].tick>=160&&trace.every(e=>e.player===p.name));
   await wait(46);
   check('no timeout while reading',trace.length===3&&!pastDebug(p).film&&!pastMusicDebug(p));
@@ -103,10 +133,23 @@ system.runTimeout(async()=>{
   check('walk resumes',requestFirstJourney(p));
   await wait(60);
   check('walk has no repeated setup',trace.length===3&&!pastDebug(p).film&&p.getDynamicProperty(FIRST_JOURNEY)==='guide');
+  check('completed guest keeps progress on next login',!requestFirstJourney(q,true)&&q.getDynamicProperty(FIRST_JOURNEY)==='complete');
+  let denied=false;
+  try{await previewNotice(p)}catch(e){denied=String(e).includes('administradores')}
+  check('ordinary player cannot preview',denied);
+  preview=true;adminKey='warland:operator_'+q.id;
+  world.setDynamicProperty(adminKey,q.name);
+  const pos=q.location,mode=q.getGameMode();
+  performAction('menu',q);
+  await until(()=>previewed,120);await wait(32);
+  check('admin opens the animated notice via the real journal',previewed);
+  check('preview isolated from both stories',q.dimension.id===d.id&&Math.hypot(q.location.x-pos.x,q.location.z-pos.z)<1&&q.getGameMode()===mode&&
+   q.getDynamicProperty(FIRST_JOURNEY)==='complete'&&!loadingDebug(q)&&!pastDebug(q).film&&!q.getDynamicProperty('warland:first_journey_wait_v1')&&p.getDynamicProperty(FIRST_JOURNEY)==='guide');
   console.warn('[MENU_RESULT] '+JSON.stringify({passed:true,checks,trace,simulatedForm:true,visualVerified:false}));
  }catch(e){console.warn('[MENU_RESULT] '+JSON.stringify({passed:false,error:String(e),stack:e.stack,trace,checks}));}
  finally{
-  ap.show=show;ap.title=title;ap.button=button;
+  if(adminKey)world.setDynamicProperty(adminKey,undefined);
+  ap.show=show;ap.title=title;ap.body=body;ap.button=button;
   for(const p of players)if(p.isValid)p.disconnect();
   world.setDynamicProperty(key,previous);
   try{d.runCommand('tickingarea remove welcome_local')}catch{}

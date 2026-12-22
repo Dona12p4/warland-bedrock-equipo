@@ -1,4 +1,4 @@
-import { tickPlayers } from './TickPlayers.js';
+import { tickPlayers } from "./TickPlayers.js";
 import { system, world } from "@minecraft/server";
 import { ActionBar } from "../core/ActionBar.js";
 import { selectedDiscState } from "../ultimate/DiscHolder.js";

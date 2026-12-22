@@ -4,6 +4,10 @@ import { cashInventoryIcons } from './cajero-inventory-icons.js';
 import { requireAccess, owner, delegated, listOperators, setOperator } from './operators.js';
 
 const art='textures/ui/bitacora/', cash='textures/ui/warland_cajero/';
+// Algunos nombres de entidad de Bedrock difieren de las claves del atlas.
+const eggAliases={
+    tropical_fish:'tropicalfish', zombie_pigman:'zombified_piglin', evocation_illager:'evoker'
+};
 const aliases={
     water_bucket:'bucket_water',lava_bucket:'bucket_lava',milk_bucket:'bucket_milk',bucket:'bucket_empty',
     cod_bucket:'bucket_cod',salmon_bucket:'bucket_salmon',tropical_fish_bucket:'bucket_tropical',
@@ -38,14 +42,29 @@ const special={
     'minecraft:recovery_compass':'textures/items/recovery_compass_item'
 };
 export function itemIcon(type) {
-    if (/^warland:(pico_(?:raiz|brasa|eco|corona)|brasa_en_bruto|geoda_eco|opalo_corona|lingote_brasa|prisma_eco|sello_corona|casco_brasa|yelmo_eco|diadema_corona|(?:coraza|grebas|botas)_(?:brasa|eco|corona)|ambar_ancestral|(?:capucha|coraza|grebas|botas)_raiz)$/.test(type)) return 'textures/items/'+type.slice(8);
+    // Pack atlas wins over guessed paths, including animated portal previews.
+    if (type && !type.startsWith('minecraft:') && cashInventoryIcons[type]) return cashInventoryIcons[type];
+    // El bloque y su objeto colocable comparten icono, pero conservan su ID de inventario.
+    if (/^warland:item\.peluche_(caballo|conejo|gato|hamster|perro|rata)$/.test(type))
+        return itemIcon(type.replace('warland:item.', 'warland:'));
+    if (/^warland:(aleacion_(?:brasa|eco|corona)|asta_dorada|remache_asta|corazon_fragua|espina_marea|ala_nacar|lingote_(?:fulgor|nacar)|pico_(?:raiz|brasa|eco|corona)|brasa_en_bruto|geoda_eco|opalo_corona|lingote_brasa|prisma_eco|sello_corona|casco_brasa|yelmo_eco|diadema_corona|(?:coraza|grebas|botas)_(?:brasa|eco|corona)|ambar_ancestral|(?:capucha|coraza|grebas|botas)_raiz)$/.test(type)) return 'textures/items/'+type.slice(8);
+    if (/^warland:bloque_(?:brasa|fulgor|nacar)_refinado$/.test(type)) return 'textures/blocks/forja/'+type.slice(8);
+    if (type==='warland:nacar_cuarzo') return 'textures/blocks/nacar/cuarzo';
     if (!type) return cash+'empty';
     if (special[type]) return special[type];
     const name=type.split(':')[1];
     if (/^warland:(peluche_\w+|claw_machine|espada_espectral_prueba|peto_del_osario)$/.test(type))
         return 'textures/items/'+name;
     if (/^warland:umbral_[a-z_]+$/.test(type)) return 'textures/blocks/'+name;
-    if (type.endsWith('_spawn_egg')) return cashInventoryIcons[type]??cashInventoryIcons['minecraft:egg_'+name.slice(0,-10)]??'textures/items/egg';
+    if (type.endsWith('_spawn_egg')) {
+        if (cashInventoryIcons[type]) return cashInventoryIcons[type];
+        if (!type.startsWith('minecraft:')) return 'textures/items/egg';
+        const mob=name.slice(0,-'_spawn_egg'.length);
+        return cashInventoryIcons['minecraft:spawn_egg_'+mob]
+            ?? (eggAliases[mob] && cashInventoryIcons['minecraft:spawn_egg_'+eggAliases[mob]])
+            ?? cashInventoryIcons['minecraft:egg_'+mob]
+            ?? 'textures/items/egg';
+    }
     const alias=aliases[name]??name.replace(/^(.+)_(boat|door|bucket)$/,'$2_$1').replace(/^(.*)_dye$/,'dye_powder_$1');
     return cashInventoryIcons[type]??cashInventoryIcons['minecraft:'+alias]??cash+'unknown';
 }
@@ -81,7 +100,7 @@ function inspectItem(viewer,{label,item,icon}) {
     for(const ench of enchants) lines.push(ench.type.id+' '+ench.level);
     lines.push(...item.getLore());
     const title=item.nameTag?{text:item.nameTag+'§r'}:item.localizationKey?{translate:item.localizationKey}:{text:label};
-    return new ActionFormData().title(label).body({rawtext:[title,{text:'\n'+lines.join('\n')}]})
+    return new ActionFormData().title('WL / '+label).body({rawtext:[title,{text:'\n'+lines.join('\n')}]})
         .button('Volver al inventario',icon).show(viewer);
 }
 // The server commits the move only after both selections. An open form never
@@ -97,6 +116,19 @@ function signature(item) {
         item.getComponent('minecraft:enchantable')?.getEnchantments().map(e=>[e.type.id,e.level]).sort(),
         item.getDynamicPropertyIds?.().sort().map(key=>[key,item.getDynamicProperty(key)])]);
 }
+// Revalidate the selected slot on every redraw, including read-only details.
+// Keep the initial signature even when the viewer requests a refresh.
+function readSelection(target,ender,index,expected) {
+    if(!target.isValid)throw Error('El jugador salió del mundo.');
+    const equipment=index>=36&&index<41;
+    const bag=index>=36?undefined:target.getComponent(ender?'minecraft:ender_inventory':'minecraft:inventory').container;
+    const from=ender?index:bagIndex(index),key=equipment?gearKeys()[index-36]:undefined;
+    const equip=equipment?target.getComponent('minecraft:equippable'):undefined;
+    const current=index===41?target.getComponent('minecraft:cursor_inventory')?.item:
+        equipment?equip.getEquipment(key):bag.getItem(from);
+    if(!current||signature(current)!==expected)throw Error('El objeto cambió. Vuelve a seleccionarlo.');
+    return {current,equipment,bag,from,equip,key};
+}
 export function transferSlot(viewer,target,ender,index,expected,destination){
     requireAccess(viewer);
     if(!target?.isValid||target.id===viewer.id||!world.getAllPlayers().some(q=>q.id===target.id&&q.isValid))
@@ -105,12 +137,8 @@ export function transferSlot(viewer,target,ender,index,expected,destination){
        !Number.isInteger(index)||index<0||index>=(ender?27:41))throw Error('Casilla inválida.');
     const dest=viewer.getComponent('minecraft:inventory').container, to=bagIndex(destination);
     if(dest.getItem(to))throw Error('Elige una casilla vacía.');
-    const equipment=index>=36;
-    const bag=equipment?undefined:target.getComponent(ender?'minecraft:ender_inventory':'minecraft:inventory').container;
-    const from=ender?index:bagIndex(index),key=equipment?gearKeys()[index-36]:undefined;
-    const equip=equipment?target.getComponent('minecraft:equippable'):undefined;
-    const current=equipment?equip.getEquipment(key):bag.getItem(from);
-    if(!selectable(current)||signature(current)!==expected)throw Error('El objeto cambió. Vuelve a seleccionarlo.');
+    const {current,equipment,bag,from,equip,key}=readSelection(target,ender,index,expected);
+    if(!selectable(current))throw Error('El objeto cambió. Vuelve a seleccionarlo.');
     // No await, command or inventory copy between the final check and move.
     if(!equipment)bag.swapItems(from,to,dest);
     else {
@@ -137,11 +165,16 @@ async function placeInBag(viewer,target,ender,index,source){
     for(;;){
         requireAccess(viewer);
         if(!target.isValid)throw Error('El jugador salió del mundo.');
+        readSelection(target,ender,index,expected);
         const mine=inventorySnapshot(viewer,viewer,false).slice(0,36);
         const r=await grid(viewer,'Mi mochila',hint,mine,'Detalles',source.icon);
         requireAccess(viewer);
         if(r.canceled||r.selection===42)return;
-        if(r.selection===44){await inspectItem(viewer,source);continue}
+        if(r.selection===44){
+            const {current}=readSelection(target,ender,index,expected);
+            await inspectItem(viewer,{...source,item:current});
+            continue;
+        }
         if(r.selection===43)continue;
         if(!mine[r.selection]||mine[r.selection].item){hint='Busca una casilla vacía';continue}
         transferSlot(viewer,target,ender,index,expected,r.selection);
@@ -162,7 +195,10 @@ export async function inspectPlayer(viewer,id) {
         if(r.selection===44)ender=!ender;
         else if(slots[r.selection]?.item){
             const source=slots[r.selection];
-            if(player.id===viewer.id||r.selection===41||!selectable(source.item))await inspectItem(viewer,source);
+            if(player.id===viewer.id||r.selection===41||!selectable(source.item)){
+                const {current}=readSelection(player,ender,r.selection,signature(source.item));
+                await inspectItem(viewer,{...source,item:current});
+            }
             else await placeInBag(viewer,player,ender,r.selection,source);
         }
     }

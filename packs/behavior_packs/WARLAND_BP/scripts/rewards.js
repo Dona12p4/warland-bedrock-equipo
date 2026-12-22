@@ -36,16 +36,18 @@ export function collectPrize(p){
  try{
   repo.mutate(r.id,d=>{
    if(d.eclipseItem?.op!==gift.op)throw Error('El premio cambió.');
-   delete d.eclipseItem;
+   if(d.eclipseQueue?.length){
+    d.eclipseItem=d.eclipseQueue.shift();if(!d.eclipseQueue.length)delete d.eclipseQueue;
+   }else delete d.eclipseItem;
   });
  }catch(e){if(repo.get(r.id)?.eclipseItem?.op===gift.op){inv.setItem(slot,undefined);throw e}}
  p.sendMessage('§aPremio · '+names[gift.item]);
  return true;
 }
 export function balance(p){return account(p).a.balance}
-export function startRound(p,kind,roll){
+export function startRound(p,kind,roll,parallel=false){
  const data=account(p),op='eclipse:'+(data.a.sequence+1);
- return write(data,op,a=>buyRound(a,kind,Date.now(),op,roll));
+ return write(data,op,a=>buyRound(a,kind,Date.now(),op,roll,parallel));
 }
 export function finishSkill(p,kind,score,op){
  return write(account(p),'win:'+op,a=>skillResult(a,kind,score,Date.now(),op));
@@ -59,5 +61,5 @@ export const terms={
 export function offer(kind,coins){
  const skill=kind==='reflejos';
  return 'Saldo · '+coins+' WC\n'+terms[kind]+(skill?'\nPrimer acierto perfecto del día · 4 WC y una manzana dorada. Luego · 2 WC por acierto perfecto.':'')+
-  '\n\nLa entrada cuesta '+FEE+' WC. Si fallas o abandonas, pierdes la entrada.';
+  '\n\nLa entrada cuesta '+FEE+' WC. La tirada continúa aunque te alejes.';
 }

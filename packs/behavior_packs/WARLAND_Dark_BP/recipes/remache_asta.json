@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "warland:remache_asta"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": [
+      {
+        "item": "warland:asta_dorada"
+      }
+    ],
+    "pattern": [
+      " R ",
+      "RAR",
+      " R "
+    ],
+    "key": {
+      "R": {
+        "item": "warland:resina_lucida"
+      },
+      "A": {
+        "item": "warland:asta_dorada"
+      }
+    },
+    "result": {
+      "item": "warland:remache_asta",
+      "count": 3
+    }
+  }
+}

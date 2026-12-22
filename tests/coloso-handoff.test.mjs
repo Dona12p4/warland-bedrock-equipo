@@ -1,7 +1,8 @@
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {bridgePath,HANDOFF_TICKS} from '../packs/behavior_packs/WARLAND_BP/scripts/past-bridge-path.js';
-import {BRIDGE,bridgeFrame} from '../packs/behavior_packs/WARLAND_BP/scripts/past-encounter.js';
+import {BRIDGE,bridgeFrame,bridgeVisible,createBridgeLook} from '../packs/behavior_packs/WARLAND_BP/scripts/past-encounter.js';
 
 const first=bridgeFrame(0),sub=(a,b)=>a.map((v,i)=>v-b[i]),len=a=>Math.hypot(...a);
 const unit=a=>a.map(v=>v/len(a));
@@ -75,3 +76,61 @@ for(const radius of [3,6,17,26])for(let angle=-180;angle<180;angle+=5){
  paths++;
 }
 console.log(JSON.stringify({paths,bones:Object.keys(incoming.bones).length,stats}));
+
+// Real Bedrock reports a zero fractional offset on the positive face of a full cube.
+const bridgeEye={x:287.553,y:67.25,z:-782};
+function sightAt(wall,onlyHeight=0){
+ const calls=[];
+ const p={id:'eye',location:bridgeEye,getDynamicProperty:()=>false,getHeadLocation:()=>bridgeEye,getViewDirection:()=>({x:-1,y:0,z:0}),
+  dimension:{id:'warland:el_pasado',getBlockFromRay(eye,dir,opts){
+   calls.push(opts);
+   if(!wall||onlyHeight&&Math.sign(dir.y)!==onlyHeight)return;
+   const [x,offset]=wall;
+   const d=(x+(offset||1)-eye.x)/dir.x;
+   // Bedrock can miss an East entry within the final block of a short query.
+   if(d+(offset?0:1)>Math.floor(opts.maxDistance))return;
+   const y=eye.y+dir.y*d;
+   return {block:{x,y:Math.floor(y),z:-782},face:'East',faceLocation:{x:offset,y:y-Math.floor(y),z:0}};
+  }}};
+ return {p,calls};
+}
+test('Bridge sight samples both heights up to the fractional limit',()=>{
+ const {p,calls}=sightAt([276,.5625]);
+ assert.equal(bridgeVisible(p),false);
+ assert.equal(calls.length,2);
+ assert.ok(calls.every(x=>x.maxDistance===14&&x.includeLiquidBlocks===false&&x.includePassableBlocks===false));
+ for(const dy of [-1,1])assert.equal(bridgeVisible(sightAt([276,0],dy).p),true);
+});
+test('Bridge sight distinguishes the positive face from a bar in the 0.6 allowance',()=>{
+ assert.equal(bridgeVisible(sightAt([275,0]).p),false);
+ assert.equal(bridgeVisible(sightAt([275,.5625]).p),true);
+ assert.equal(bridgeVisible(sightAt([274,0]).p),true);
+});
+test('Bridge sight starts the 30 ticks again after a blocked glance',()=>{
+ const look=createBridgeLook(),{p}=sightAt();
+ assert.equal(look.ready(p,0,true),false);
+ assert.equal(look.ready(p,29,true),false);
+ assert.equal(look.ready(sightAt([276,.5625]).p,30,true),false);
+ assert.equal(look.ready(p,31,true),false);
+ assert.equal(look.ready(p,60,true),false);
+ assert.equal(look.ready(p,61,true),true);
+ p.dimension.getBlockFromRay=()=>{throw Error('unloaded')};
+ assert.equal(look.ready(p,62,true),false);
+});
+
+test('Bridge cannot start through an oblique wall near both sampled heights',()=>{
+ const eye={x:290.29,y:67.25,z:-766.71};
+ let clear=false;
+ const p={id:'side',dimension:{id:'warland:el_pasado',getBlockFromRay:(v,dir,opts)=>{
+  if(clear||opts.maxDistance<29)return;
+  const t=(277-eye.x)/dir.x,y=eye.y+t*dir.y;
+  return {face:'East',faceLocation:{x:0,y:y-Math.floor(y),z:0},block:{x:276,y:Math.floor(y),z:-780,isSolid:true}};
+ }},location:eye,getHeadLocation:()=>eye,getDynamicProperty:()=>false,getViewDirection:()=>({x:-Math.SQRT1_2,y:0,z:-Math.SQRT1_2})};
+ const f=createBridgeLook();
+ assert.equal(bridgeVisible(p),false);
+ assert.equal(f.ready(p,0,true),false);
+ assert.equal(f.ready(p,30,true),false);
+ clear=true;
+ assert.equal(f.ready(p,31,true),false);
+ assert.equal(f.ready(p,61,true),true);
+});

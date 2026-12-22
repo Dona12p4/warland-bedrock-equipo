@@ -52,7 +52,7 @@ function sheet(mode){
  if(mode!=='both'){for(let x of [165,172,179])r(x,130,2,2,x===172?gold:'6a4934')}
  for(let x of [218,266])for(let y of [57,128])r(x,y,2,2,'a5713c');
  star(242,53,gold);star(242,134,gold);
- const digits={2:'111101111100111',3:'111001111001111',4:'101101111001001',9:'111101111001111'};
+ const digits={2:'111101111100111',3:'111001111001111',4:'101101111001001',6:'111100111101111',9:'111101111001111'};
  const glyph=digits[mode[4]];
  if(glyph){rim(262,112,14,15,ink,mid);[...glyph].forEach((v,i)=>{if(v==='1')r(266+i%3*2,114+Math.floor(i/3)*2,2,2,white)})}
  save(mode)
@@ -126,7 +126,7 @@ function pict(n){
 function generate(){
  fs.mkdirSync(out,{recursive:true});
  blank(8);save('clear');r(0,0,8,8,'f4ad4c3a');save('hover');r(0,0,8,8,'902f175e');save('pressed');r(0,0,8,8,'372e2b');save('slot');
- for(let t of ['grid','grid2','grid3','grid4','grid9','source','heat','blast','both'])sheet(t);
+ for(let t of ['grid','grid2','grid3','grid4','grid6','grid9','source','heat','blast','both'])sheet(t);
  for(let t of ['bench','furnace','blast'])station(t==='blast'?'blast_icon':t);
  for(let t of ['skeleton','spider','creeper','enderman','phantom','blaze','chicken','cow','wither'])portrait(t);
  for(let t of ['hand','silk','drop','crystal','tree','meadow','dunes','reeds','cactus','crop','ancient','chest'])pict(t)

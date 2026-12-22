@@ -6,7 +6,15 @@ Para conocer lo instalado, empieza por la primera entrada de **Estado**. Las fic
 
 ## Versión y colaboración
 
+- [Aportes hasta la beta 0.8.127](APORTES-DONA12P4-08127.md)
+
 - [Estado de las entregas](ESTADO.md)
+- [Beta 0.8.124 y aportes de Sports y Venue](BETA-08124.md)
+- [Aviso inicial](AVISO-HUD.md)
+- [Recuperación del cajero](CAJERO-RECUPERACION-MESA120.md)
+- [Observatorio y portales](OBSERVATORIO-08110.md)
+- [Prevención de ciudades del End](PREVENCION-CIUDADES-08114.md)
+- [Siluetas de la Guía](SILUETAS-VACIO-08112.md)
 - [Picos, minerales y portales de la 0.8.106](PICOS-Y-PORTALES.md)
 - [Revisión de juego 0.8.105](AJUSTES-08105.md)
 - [Criterios de juego](CRITERIOS-JUGABLES.md)

@@ -176,6 +176,7 @@ world.afterEvents.itemCompleteUse.subscribe(({source,itemStack})=>{
  }
 });
 world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>system.run(()=>{
+ if(!player.isValid)return;
  if(!initialSpawn){echoFades.delete(player.id);echoViews.delete(player.id);player.setDynamicProperty(ECHO_NATIVE_FADE,undefined);player.setDynamicProperty(ECHO_BLIND_KEY,undefined);player.setDynamicProperty(SUSPENDED_KEY,undefined);clearClearSight(player);}
  else reconcileNightVision(player);
 }));

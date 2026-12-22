@@ -149,6 +149,10 @@
         "duel_accent": "warland_venue:duel_geode_colossus",
         "frenzy_heat": "warland_venue:frenzy_heat_geode_colossus",
         "frenzy_open": "warland_venue:frenzy_open_geode_colossus"
+      },
+      "spawn_egg": {
+        "texture": "wl_egg_geode_colossus",
+        "texture_index": 0
       }
     }
   }

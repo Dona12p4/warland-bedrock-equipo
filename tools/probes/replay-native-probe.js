@@ -30,7 +30,7 @@ system.runTimeout(async()=>{
   for(const [i,name] of ['ReplayOwner','ReplayGuest'].entries()){
    const p=spawnSimulatedPlayer({dimension:d,x:10004.5+i*3,y:151,z:10008.5},name,GameMode.Survival);
    players.push(p);
-   p.setDynamicProperty(FIRST_JOURNEY,'complete');
+   p.setDynamicProperty('warland:welcome_hud_107',true);p.setDynamicProperty(FIRST_JOURNEY,'complete');
    p.setDynamicProperty('warland:lobby_arrived_v1',true);
    p.setDynamicProperty(BRIDGE.key,true);
   }

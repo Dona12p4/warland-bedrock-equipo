@@ -41,8 +41,8 @@ export function createCaverns({store,recorded,surfaceAt,hash,arrival}){
   const x=Math.floor(cx/9),z=Math.floor(cz/9),key=province(x,z);
   if(!cache.has(key)){
    const v=store.getDynamicProperty(key);
-   const [r,h,y,ver,lip,spire]=typeof v==='string'?v.split(',').map(Number):[];
-   remember(key,Number.isInteger(r)&&r>=0&&r<4&&ver===3&&lip>y&&lip<h&&y>=9&&h>y&&h<=112?{...wide(x,z,r,h,y,hash,lip),spire:spire===1}:null);
+   const [r,h,y,ver,lip,spire,clearMouth]=typeof v==='string'?v.split(',').map(Number):[];
+   remember(key,Number.isInteger(r)&&r>=0&&r<4&&ver===3&&lip>y&&lip<h&&y>=9&&h>y&&h<=112?{...wide(x,z,r,h,y,hash,lip),spire:spire===1,clearMouth:clearMouth===1}:null);
   }
   if(cache.get(key))return cache.get(key);
   const gx=Math.floor(cx/3),gz=Math.floor(cz/3),k=tag(gx,gz);
@@ -81,7 +81,7 @@ export function createCaverns({store,recorded,surfaceAt,hash,arrival}){
     const t=sample(u,7),h=top-Math.round((top-y)*(u-5)/31);
     if(t.floor<h-1||(u<=12&&t.solid)||(u>=19&&t.floor<h+6))clear=false;
    }
-   if(clear)return {...wide(gx,gz,r,top,Math.max(9,Math.min(14,top-35)),hash,y),spire:true};
+   if(clear)return {...wide(gx,gz,r,top,Math.max(9,Math.min(14,top-35)),hash,y),spire:true,clearMouth:true};
   }
   return null;
  }
@@ -90,7 +90,7 @@ export function createCaverns({store,recorded,surfaceAt,hash,arrival}){
   const gx=Math.floor(cx/9),gz=Math.floor(cz/9),site=plan(gx,gz);
   if(!site)return null;
   const k=province(gx,gz);
-  store.setDynamicProperty(k,[site.r,site.top,site.y,site.version,site.lip,1].join(','));
+  store.setDynamicProperty(k,[site.r,site.top,site.y,site.version,site.lip,1,1].join(','));
   return remember(k,site);
  }
  function column(site,x,z){
@@ -417,5 +417,13 @@ export function createCaverns({store,recorded,surfaceAt,hash,arrival}){
    }
   }
  }
- return {plan,saved,admit,column,pockets,draw};
+ function entryOverlap(site){
+  if(!site?.clearMouth)return;
+  return (p,q)=>{
+   const [a,b]=worldToLocal(site,p.x,p.z),[c,d]=worldToLocal(site,q.x,q.z);
+   const touches=(x0,x1,z0,z1)=>Math.min(a,c)<=x1&&Math.max(a,c)>=x0&&Math.min(b,d)<=z1&&Math.max(b,d)>=z0;
+   return touches(3,18,4,11)||(site.spire&&touches(3,8,1,13));
+  };
+ }
+ return {plan,saved,admit,column,pockets,draw,entryOverlap};
 }

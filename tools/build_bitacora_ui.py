@@ -68,6 +68,8 @@ def skin_button(w,h):
  icon.update(keep_ratio=True)
  icon['bindings']=[bind('#form_button_texture','#texture'),bind('#form_button_texture_file_system','#texture_file_system')]
  t={**label('#form_button_text',23,(h-9)//2,w-26,11),'bindings':[bind('#form_button_text')],'font_scale_factor':.90}
+ # Reserve two 9 px lines inside the same hit target for longer material names.
+ if h==19:t.update(offset=[23,0],size=[w-26,h])
  hit['controls']+=[ctrl('glyph',icon),ctrl('caption',t)]
  return hit
 def panel(children):return dict(type='panel',size=[306,174],layer=3,controls=children)
@@ -75,12 +77,35 @@ def centered(t,x,y,w,h):return {**label(t,x,y,w,h),'text_alignment':'center'}
 book_icons={'Guía':'help','Catálogo':'help','Fundamentos':'quest','Criaturas':'creature','Mis zonas':'plot','Armaduras':'textures/items/coraza_corona','Armas':'textures/items/warland_meteor_astral_spear','Materiales':'textures/items/lingote_brasa','Objetos':'craft','Mundos':'sanctuary','Progreso':'face','Miembros':'team','Equipo':'team','Parcelas':'plot','Invitar':'team','Invitaciones':'team','El Pasado':'sanctuary'}
 book_icons.update({'Inventarios':'face','Administrar OP':'crown','Corazones':'life','Dimensiones':'sanctuary','Poderes de admin':'crown','Globales':'quest','Por descubrir':'help','Eliminar equipo':'team','Reiniciar ciclo':'team'})
 book_icons.update({'Eventos': 'textures/ui/warland_venue/agenda/book', 'Forja astral': 'textures/ui/bitacora/event_smith_preview_npc', 'Deportes': 'textures/items/soccer_ball_classic'})
-book_icons.update({'Línea del tiempo':'textures/items/clock_item','Biomas':'plot','WARLAND':'plot','Umbral':'sanctuary','Cuevas':'sanctuary','Ventajas':'gift','Guardia':'life','Cosecha':'gift','Activar eventos':'quest'})
+book_icons.update({'Línea del tiempo':'textures/items/clock_item','Biomas':'plot','WARLAND':'plot','Umbral':'viaje_umbral','Cuevas':'viaje_cuevas','Ventajas':'gift','Guardia':'life','Cosecha':'gift','Activar eventos':'quest'})
+book_icons.update({'El Umbral':'viaje_umbral','Biomas del Umbral':'viaje_roots',
+                   'Cuevas del Vacío':'viaje_cuevas','Criaturas del Umbral':'mob_jaw',
+                   'Cajero':'textures/items/warcoins','Remache de asta':'textures/items/remache_asta',
+                   'Plaza de los Dos Soles':'textures/items/soccer_ball_classic'})
+
+def health_stall(data):
+ # Salud has four products and an exit. Keep the full size buttons elsewhere.
+ c=data['shop']['controls']
+ offers=next(line['offers'] for line in c if 'offers' in line)
+ health="(#title_text = 'WL $ Salud')"
+ offers['bindings']+=gate("(not "+health+")")
+ sales=actions(119,37,171,130,'health_offer')
+ sales['bindings']+=gate(health)
+ c.append(ctrl('health_offers',sales))
+ title=next(line['title'] for line in c if 'title' in line)
+ title['bindings']=gate("(not "+health+")")
+ row=button(0,0,171,25,9)
+ row['controls'].pop()
+ row['controls']+=[ctrl('art',{**image('gift',5,3,19,19,4),'bindings':[bind('#form_button_texture','#texture'),bind('#form_button_texture_file_system','#texture_file_system')]}),
+   ctrl('text',{**label('#form_button_text',29,4,139,19),'font_scale_factor':.80,'bindings':[bind('#form_button_text')]})]
+ data['health_offer']={**box(0,0,171,26),'controls':[
+   ctrl('item',{**row,'bindings':row['bindings']+[bind('#form_button_text'),view("(not (#form_button_text = 'Cerrar'))")]}),
+   ctrl('exit',{**button(0,1,171,23,7),'bindings':[dict(binding_type='collection_details',binding_collection_name=collection),bind('#form_button_text'),view("(#form_button_text = 'Cerrar')")]})]}
 def extend(data,base,slots):
  original=data['route']['controls']
  normal=original[0]['normal@server_form.long_form']
  expr=normal['bindings'][1]['source_property_name']
- for tag,kind in [('WL > ','list'),('WL * ','card'),('WL ~ ','reference'),('WL ^ ','illustrated'),('WL % ','recipe'),('WL $ ','shop'),('WL ! ','purchase')]:
+ for tag,kind in [('WL > ','list'),('WL / ','reader'),('WL * ','card'),('WL ~ ','reference'),('WL ^ ','illustrated'),('WL % ','recipe'),('WL $ ','shop'),('WL ! ','purchase')]:
   plain="((#title_text - '"+tag+"') = #title_text)"
   expr='('+expr+' and '+plain+')'
   original.append(ctrl(kind+'@warland_book.'+kind,{'bindings':gate('(not '+plain+')')}))
@@ -112,6 +137,33 @@ def extend(data,base,slots):
                  ctrl('hit',button(206,137,84,23,6))]}),
     ctrl('cancel',{**box(0,-1,306,174),'bindings':[bind('#form_button_text'),view("(#form_button_text = 'Cancelar')")],
                    'controls':[ctrl('hit',button(119,137,83,23,7))]})]}
+  elif kind=='reader':
+   # Long reports and two-line choices do not fit the small list sidebar.
+   # Keep the title pinned. Both text and buttons live in one vertical flow,
+   # so scrolling never inserts a fake button or changes a response index.
+   # The desktop scrollbar leaves 265 units for the content.
+   width=265
+   body={**label('#form_text',0,0,width,'default'),'font_scale_factor':.9,
+         'bindings':[dict(binding_name='#form_text')]}
+   data['reader_body']={**box(0,0,width,'100%c','stack_panel'),'orientation':'vertical',
+        'controls':[ctrl('text',body),ctrl('gap',box(0,0,width,5)),
+                    ctrl('options',actions(0,0,width,'100%c','reader_option'))]}
+   hit=skin_button(width,30)
+   glyph=hit['controls'][-2]['glyph']
+   glyph['bindings']+=[bind('#form_button_texture'),view("(not (#form_button_texture = ''))")]
+   hit['controls'][-1]['caption'].update(offset=[24,2],size=[238,27],font_scale_factor=.84,
+                                      text_alignment='left')
+   data['reader_option']={**box(0,0,width,32),'controls':[ctrl('hit',hit)]}
+   # Use the paper colour already on the inside of the journal.
+   paper={**image('frame',6,25,294,143,2),'uv':[124,45],'uv_size':[1,1]}
+   c=base+[ctrl('paper',paper),ctrl('mark',image('guide',14,28,16,16,4)),
+        ctrl('title',{**centered('#text',32,26,245,20),'font_scale_factor':.91,
+              'color':[1,.81,.46],'bindings':linked("(#title_text - 'WL / ')")}),
+        ctrl('reader@common.scrolling_panel',{
+         'anchor_from':'top_left','anchor_to':'top_left','offset':[16,48],'size':[276,115],
+         'layer':5,'$show_background':False,'$scrolling_content':'warland_book.reader_body',
+         '$scroll_size':[5,'100% - 4px'],'$scrolling_pane_size':['100% - 4px','100% - 2px'],
+         '$scrolling_pane_offset':[2,0],'$scroll_bar_right_padding_size':[0,0]})]
   elif kind=='list':
    badge=[ctrl('symbol_'+str(i),{**image(glyph,37,36,42,42,3),'bindings':gate("(#title_text = 'WL > "+title+"')")}) for i,(title,glyph) in enumerate(book_icons.items())]
    rest="(not (#title_text = 'WL > Guía'))"
@@ -133,6 +185,7 @@ def extend(data,base,slots):
    c=[v for v in c if 'stick' not in v and 'heading' not in v]
    sheet=kind=='illustrated'
    title={**heading,'offset':[9,59 if sheet else 123],'size':[98,25]}
+   if sheet:title['font_scale_factor']=.82
    c.append(ctrl('name_sheet' if sheet else 'name_plain',title))
    c+=[ctrl('artwork',actions(0,0,306,174,'sheet_art' if sheet else 'reference_art')),
        ctrl('reading@common.scrolling_panel',{
@@ -291,6 +344,7 @@ def build():
  # tests with and/or: an unresolved binding can leave the gray form visible.
  # Non-team forms live on the opposite side of the same comparison.
  other="((#title_text - 'WL_TEAM|') = #title_text)"
+ nonnumber="((#title_text - 'WL_VALUE|') = #title_text)"
  ordinary="((#title_text - 'WL_CASH_WITHDRAW') = #title_text)"
  cash=json.loads((UI/'warland_cash.json').read_text(encoding='utf8'))
  forms=cash['dispatch']['controls']
@@ -298,10 +352,14 @@ def build():
   return {'visible':False,'bindings':gate(expr)}
  forms[:]=[
    ctrl('other',{'type':'panel','size':[0,0],**branch(other),'controls':[
-    ctrl('standard@server_form.custom_form',branch(ordinary)),
+    ctrl('input_choice',{'type':'panel','size':[0,0],**branch(ordinary),'controls':[
+     ctrl('standard@server_form.custom_form',branch(nonnumber)),
+     ctrl('amount@warland_book.value_editor',branch('(not '+nonnumber+')'))]}),
     ctrl('cash@warland_cash.withdraw',{'ignored':'$pocket_screen'}),
     ctrl('cash_compact@warland_cash.withdraw_compact',{'ignored':'(not $pocket_screen)'})]}),
    ctrl('team@warland_book.name_editor',branch('(not '+other+')'))]
+ from inventory_sprites import inventory_images
+ inventory_images(data,cash)
  write('warland_cash.json',cash)
  field=dict(cash['quantity_input@common.text_edit_box'])
  field.pop('$text_edit_box_text_type',None)
@@ -309,7 +367,7 @@ def build():
  data['team_field@common.text_edit_box']=field
  accept=button(119,137,171,22,-1)
  for mapping in accept['button_mappings']:mapping['to_button_id']='button.submit_custom_form'
- accept['controls'][-1]=ctrl('submit',centered('Guardar',0,7,171,11))
+ accept['controls'][-1]=ctrl('submit',centered('Elegir color',0,7,171,11))
  # Modal keyboard and action buttons use separate native collections.
  data['name_editor']=panel(children[:4]+[
   ctrl('team',image('team',42,29,32,32,4)),
@@ -319,8 +377,20 @@ def build():
   ctrl('field',{**box(119,96,171,27,'stack_panel',7),'orientation':'vertical','collection_name':'custom_form',
      'controls':[ctrl('input@warland_book.team_field',{'collection_index':0})]}),
   ctrl('submit',accept)])
+ # One numeric field, one collection index. Keep native keyboard and submit.
+ from copy import deepcopy
+ apply=deepcopy(accept)
+ apply['controls'][-1]=ctrl('submit',centered('Aplicar',0,7,171,11))
+ data['value_editor']=panel(children[:4]+[
+  ctrl('dial',image('clock',37,47,42,42,4)),
+  ctrl('heading',centered('Programación',9,97,98,14)),
+  ctrl('hint',{**centered('#text',119,40,171,28),'bindings':linked("(#title_text - 'WL_VALUE|')")}),
+  ctrl('field',{**box(119,79,171,27,'stack_panel',7),'orientation':'vertical','collection_name':'custom_form',
+     'controls':[ctrl('input@warland_book.team_field',{'collection_index':0,'max_length':9})]}),
+  ctrl('submit',apply)])
  from journey_notice_ui import add_notice
  add_notice(data,globals())
+ health_stall(data)
  write('warland_book.json',data)
 if __name__=='__main__':
  from bitacora_sprites import build as sprites

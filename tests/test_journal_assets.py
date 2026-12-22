@@ -60,6 +60,116 @@ class JournalResources(unittest.TestCase):
             self.assertIn('button.form_button_click',str(control))
         self.assertIn('Saldo final', (BP/'WARLAND_BP/scripts/market-sales.js').read_text(encoding='utf8'))
 
+    def test_withdrawal_on_short_screens(self):
+        cash = load(ART / 'ui/warland_cash.json')
+
+        def children(node):
+            return {name: value for entry in node['controls'] for name, value in entry.items()}
+
+        for variant in ('withdraw', 'withdraw_compact'):
+            with self.subTest(variant=variant):
+                panel = cash[variant]
+                width, height = panel['size']
+                self.assertLessEqual(width, 320)
+                self.assertLessEqual(height, 180)
+                controls = children(panel)
+                for name, part in controls.items():
+                    x, y = part['offset']
+                    w, h = part['size']
+                    self.assertTrue(0 <= x < x+w <= width and 0 <= y < y+h <= height, name)
+                field = first(controls['form_input']['controls'][0])
+                self.assertEqual(field['collection_index'], 0)
+                self.assertEqual(children(controls['balance'])['text']['collection_index'], 1)
+                occupied = []
+                for name in ['close', 'deposit_tab', 'withdraw_tab', 'form_input', 'confirm'] + [
+                        'snapshot_' + str(i) for i in range(36)]:
+                    item = controls[name]
+                    x, y = item['offset']
+                    w, h = item['size']
+                    for a, b, c, d in occupied:
+                        self.assertTrue(x+w <= a or x >= c or y+h <= b or y >= d, name)
+                    occupied.append((x, y, x+w, y+h))
+                for i in range(36):
+                    slot = children(controls['snapshot_' + str(i)])
+                    image, = slot['icon']['controls']
+                    self.assertEqual(list(image), ['image@warland_cash.snapshot_sprite'])
+                    icon = first(image)
+                    self.assertEqual(icon['$snapshot_index'], 2 + 3*i)
+                    count = children(slot['count'])['quantity']
+                    # The third label is reserved for the localized name.
+                    self.assertEqual(icon['collection_index'], 2 + 3*i)
+                    self.assertEqual(count['collection_index'], 3 + 3*i)
+                    self.assertGreaterEqual(count['size'][0], 12)
+                    self.assertGreaterEqual(count['size'][1], 10)
+
+    def test_inventory_sprite_layers(self):
+        cash = load(ART / 'ui/warland_cash.json')
+        book = load(ART / 'ui/warland_book.json')
+        cell = next(c['item'] for c in book['inspect_slot']['controls'] if 'item' in c)
+        for panel, collection in ((cell, 'form_buttons'), (cash['snapshot_sprite'], 'custom_form')):
+            images = {k: v for row in panel['controls'] for k, v in row.items()}
+            self.assertEqual(set(images), {'paper', 'frame', 'still'})
+            for image in images.values():
+                self.assertEqual(image['bindings'][0]['binding_collection_name'], collection)
+                if collection == 'custom_form':
+                    self.assertEqual(image['collection_index'], '$snapshot_index')
+                else:
+                    self.assertNotIn('collection_index', image)
+            self.assertNotIn('uv_size', images['still'])
+            self.assertEqual(images['frame']['uv'], [0, 0])
+            self.assertEqual(images['frame']['uv_size'], [16, 16])
+            match = images['frame']['bindings'][-1]['source_property_name']
+            self.assertIn('textures/blocks/sea_lantern', match)
+            self.assertIn('textures/blocks/portal', match)
+            self.assertEqual(images['still']['bindings'][-1]['source_property_name'], '(not ' + match + ')')
+            self.assertIn('textures/ui/loom_banner_empty', str(images['paper']['bindings']))
+            self.assertLess(images['paper']['layer'], images['still']['layer'])
+            self.assertTrue((ART / (images['paper']['texture'] + '.png')).is_file())
+
+    def test_deposit_slot_mapping_and_short_screen(self):
+        cash = load(ART / 'ui/warland_cash.json')
+
+        def children(node):
+            return {name: value for entry in node['controls'] for name, value in entry.items()}
+
+        for variant in ('deposit', 'deposit_compact'):
+            with self.subTest(variant=variant):
+                panel = cash[variant]
+                width, height = panel['size']
+                self.assertLessEqual(width, 320)
+                self.assertLessEqual(height, 180)
+                parts = children(panel)
+                occupied = []
+                for name, part in parts.items():
+                    x, y = part['offset']
+                    w, h = part['size']
+                    self.assertTrue(0 <= x < x+w <= width and 0 <= y < y+h <= height, name)
+                    if name in ('bg', 'header', 'balance_frame'):
+                        continue
+                    for a, b, c, d in occupied:
+                        self.assertTrue(x+w <= a or x >= c or y+h <= b or y >= d, name)
+                    occupied.append((x, y, x+w, y+h))
+                for section, collection, cols, rows in (
+                        ('deposit_grid', 'container_items', 4, 4),
+                        ('player_grid', 'inventory_items', 9, 3),
+                        ('hotbar', 'hotbar_items', 9, 1)):
+                    grid = parts[section]
+                    template = cash[grid['grid_item_template'].split('.')[-1] + '@common.container_item']
+                    self.assertEqual(grid['collection_name'], collection)
+                    self.assertEqual(template['$item_collection_name'], collection)
+                    self.assertEqual(grid['grid_dimensions'], [cols, rows])
+                    a, b = template.get('size', [18, 18])
+                    self.assertEqual(grid['size'], [cols*a, rows*b])
+                for name, slot in (('confirm', 16), ('withdraw_tab', 17),
+                                   ('instruction', 24), ('balance', 25)):
+                    item = first(parts[name]['controls'][0])
+                    self.assertEqual(item['collection_index'], slot)
+                    self.assertEqual(item['size'][0], parts[name]['size'][0])
+                    if slot < 24:
+                        self.assertEqual(item['size'], parts[name]['size'])
+                tab = children(parts['withdraw_tab'])['action']
+                self.assertEqual(children(tab)['press']['size'], tab['size'])
+
     def test_modal_routing_excludes_vanilla_and_cash_from_team(self):
         # Evaluate the actual simple subtraction bindings in the generated RP.
         cash=load(ART/'ui/warland_cash.json')
@@ -75,17 +185,45 @@ class JournalResources(unittest.TestCase):
         for pocket in (False,True):
             for title,want in [('WL_TEAM|Nuevo equipo','team'),('WL_TEAM|Renombrar equipo','team'),
                     ('WL_TEAM|Añadir color','team'),('WL_CASH_WITHDRAW','cash_compact' if pocket else 'cash'),
-                    ('Programación · Meteorito','standard'),('Nuevo equipo','standard'),('Otra ventana','standard')]:
+                    ('WL_VALUE|Intervalo en horas · 1–720','amount'),('Programación · Meteorito','standard'),('Nuevo equipo','standard'),('Otra ventana','standard')]:
                 visible=[]
                 if allows(b['team@warland_book.name_editor'],title):visible.append('team')
                 if allows(other,title):
                     for row in other['controls']:
                         key,definition=next(iter(row.items()))
+                        if key=='input_choice':
+                            if allows(definition,title):
+                                for option in definition['controls']:
+                                    branch,node=next(iter(option.items()))
+                                    if allows(node,title):visible.append(branch.split('@')[0])
+                            continue
                         name,target=key.split('@')
                         if definition.get('ignored')==('$pocket_screen' if pocket else '(not $pocket_screen)'):continue
                         node=definition if name=='standard' else cash[target.split('.')[-1]]
                         if allows(node,title):visible.append(name)
                 self.assertEqual(visible,[want],(title,pocket))
+
+    def test_reader_offer_three_lines(self):
+        # A title and a wrapped price occupy three 10-unit Mojangles lines.
+        ui=load(ART/'ui/warland_book.json')
+        hit=first(ui['reader_option']['controls'][0])
+        caption=next(c['caption'] for c in hit['controls'] if 'caption' in c)
+        self.assertGreaterEqual(caption['size'][1],3*10*caption['font_scale_factor'])
+        self.assertGreaterEqual(caption['offset'][1],0)
+        self.assertLessEqual(caption['offset'][1]+caption['size'][1],hit['size'][1])
+
+    def test_reader_fits_desktop_scroll(self):
+        # On desktop the 276 unit panel leaves 265 for the scrolling content.
+        ui=load(ART/'ui/warland_book.json')
+        fields={k:v for row in ui['reader_body']['controls'] for k,v in row.items()}
+        wrapper=ui['reader_option']
+        hit=first(wrapper['controls'][0])
+        for part in [hit,wrapper,ui['reader_body'],*fields.values()]:
+            self.assertLessEqual(part['offset'][0]+part['size'][0],265)
+        for child in hit['controls']:
+            obj=first(child)
+            self.assertLessEqual(obj['offset'][0]+obj['size'][0],hit['size'][0])
+        self.assertEqual(fields['options']['factory']['control_ids']['button'],'warland_book.reader_option')
 
     def test_layout(self):
         ui = load(ART / 'ui/warland_book.json')
@@ -96,7 +234,7 @@ class JournalResources(unittest.TestCase):
         self.assertNotIn('swatch',ui)
         self.assertNotIn('Elige el color',str(ui))
         self.assertNotIn('Tinta ',str(ui))
-        self.assertIn('Guardar',str(ui['name_editor']))
+        self.assertIn('Elegir color',str(ui['name_editor']))
         stats = [first(s) for s in ui['action']['controls'] if next(iter(s)).startswith('stat')]
         self.assertEqual(len(stats), 6)
         positions = [(s['offset'][0], s['offset'][1]+i+9) for i,s in enumerate(stats)]
@@ -125,7 +263,15 @@ class JournalResources(unittest.TestCase):
         self.assertEqual(team['bindings'][-1]['source_property_name'],'(not '+match+')')
         self.assertNotIn('server_form.custom_form',str(ui['name_editor']))
         self.assertEqual(str(routes).count('standard@server_form.custom_form'),1)
-        generic=fallback['controls'][0]['standard@server_form.custom_form']
+        generic=fallback['controls'][0]['input_choice']
+        standard=generic['controls'][0]['standard@server_form.custom_form']
+        amount=generic['controls'][1]['amount@warland_book.value_editor']
+        self.assertFalse(standard['visible'])
+        self.assertFalse(amount['visible'])
+        rule=standard['bindings'][-1]['source_property_name']
+        self.assertEqual(rule,"((#title_text - 'WL_VALUE|') = #title_text)")
+        self.assertEqual(amount['bindings'][-1]['source_property_name'],'(not '+rule+')')
+        self.assertEqual(str(ui['value_editor']).count('button.submit_custom_form'),2)
         self.assertFalse(generic['visible'])
         self.assertEqual(generic['bindings'][-1]['source_property_name'],"((#title_text - 'WL_CASH_WITHDRAW') = #title_text)")
         self.assertIn("(#title_text - 'WL_TEAM|')",str(ui['name_editor']))
@@ -171,7 +317,7 @@ class JournalResources(unittest.TestCase):
         art=ART / 'textures/ui/bitacora'
         frames=load(ART/'ui/warland_book.json')['motion']
         strips=list(art.glob('motion_*.png'))
-        self.assertEqual(len(strips),25)
+        self.assertEqual(len(strips),26)
         for strip in strips:
             for prefix in ['mob_', 'locked_mob_']:
                 with Image.open(art / strip.name.replace('motion_',prefix)) as poster:
@@ -186,6 +332,7 @@ class JournalResources(unittest.TestCase):
                 a=[im.crop((x,0,x+w,w)) for x in range(0,im.width,w)]
                 self.assertTrue(all(p.getbbox() for p in a),file)
                 self.assertGreater(len(set(p.tobytes() for p in a)),4,file)
+
     def test_mob_hurt(self):
         table={k:t['events'] for f in RP.glob('*/sounds.json') for k,t in load(f)['entity_sounds']['entities'].items()}
         self.assertEqual(table['warland:thermal_creeper_prototype']['hurt']['sound'],'mob.creeper.say')

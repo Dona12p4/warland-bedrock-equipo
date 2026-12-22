@@ -3,6 +3,8 @@ import {world,system,GameMode,InputPermissionCategory,ItemStack} from '@minecraf
 import {spawnSimulatedPlayer} from '@minecraft/server-gametest';
 import {enterPast,pastDebug,stopPastFilm} from './components/warland_bp/past.js';
 import {pastAdminPage} from './components/warland_bp/past-admin-menu.js';
+import {createPastLighting} from './components/warland_bp/past-lighting.js';
+import {BRIDGE_LIGHTS} from './components/warland_bp/past-path-lighting.js';
 import {BRIDGE} from './components/warland_bp/past-encounter.js';
 import {PAST} from './components/warland_bp/past-policy.js';
 const checks=[],wait=t=>new Promise(r=>system.runTimeout(r,t));
@@ -17,13 +19,15 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   od.runCommand('tickingarea add circle 10000 150 10000 1 rise_fixture true');await wait(30);
   od.runCommand('fill 9998 149 9998 10002 149 10002 stone');
   p=spawnSimulatedPlayer({dimension:od,x:10000.5,y:150,z:10000.5},'DanielGamerSC',GameMode.Creative);
+  p.setDynamicProperty('warland:welcome_hud_107',true);
   p.setDynamicProperty('warland:first_journey_v1','complete');p.setDynamicProperty('warland:lobby_arrived_v1',true);
   await wait(20);p.setDynamicProperty(BRIDGE.key,true);
   const menu=pastAdminPage(p);
   check('main entry offers the intro',menu.rows[0].id==='past-film');
   check('real cave entry after previous completion',await enterPast(p,false));await wait(30);
   check('previous completion no longer suppresses the actor',p.getDynamicProperty(BRIDGE.key)===undefined&&!pastDebug().film);
-  const a=d.getEntities({type:PAST.actor})[0];check('bridge actor exists',a?.isValid);
+  for(let i=0;i<40&&!pastDebug(p).actorId;i++)await wait(2);
+  const a=d.getEntities({type:PAST.actor}).find(ent=>ent.id===pastDebug(p).actorId);check('bridge actor exists',a?.isValid,pastDebug(p));
   check('kneeling at the start of the walk',a.getProperty('warland:rest_state')===1);
   // Sample the original marked route before preparing the flat boundary fixture.
   p.teleport({x:307.5,y:64,z:-766.5},{rotation:{x:0,y:90}});await wait(10);
@@ -47,14 +51,17 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
   check('starts at 35 blocks while looking away',started!==null&&Math.abs(p.location.x-310)<.01,pastDebug());
   await wait(30);
   check('native phase advances',a.getProperty('warland:rest_time')>=1.4,a.getProperty('warland:rest_time'));
+  const lightTypes=BRIDGE_LIGHTS.map(point=>d.getBlock(point)?.typeId);
+  check('actor fill present during rise',lightTypes.filter(k=>k==='minecraft:light_block_15').length>=2,lightTypes);
   check('no camera call during rising',cameraCalls===0,cameraCalls);
   check('no automatic teleport or rotation during rising',Math.hypot(p.location.x-310,p.location.y-62,p.location.z+782)<.05&&Math.abs(p.getRotation().y)<.05,p.location);
   p.teleport({x:312,y:62,z:-782});await wait(15);
   check('walking away does not rewind',pastDebug().bridgeRest.start===started&&a.getProperty('warland:rest_time')>=2);
   q=spawnSimulatedPlayer({dimension:od,x:10000.5,y:150,z:10000.5},'Rise companion',GameMode.Creative);
+  q.setDynamicProperty('warland:welcome_hud_107',true);
   q.setDynamicProperty('warland:first_journey_v1','complete');q.setDynamicProperty('warland:lobby_arrived_v1',true);
-  q.teleport({x:310,y:62,z:-782},{dimension:d,rotation:{x:0,y:0}});await wait(10);
-  check('second viewer shares existing entity and phase',d.getEntities({type:PAST.actor}).length===1&&pastDebug().bridgeRest.start===started);
+  await wait(20);q.teleport({x:312,y:62,z:-782},{dimension:d,rotation:{x:0,y:0}});await wait(16);
+  check('second viewer has independent kneeling actor',d.getEntities({type:PAST.actor}).length===2&&pastDebug(p).bridgeRest.start===started&&pastDebug(q).bridgeRest.state===1&&pastDebug(q).actorId!==a.id,[pastDebug(p),pastDebug(q)]);
   p.teleport({x:292.5,y:62,z:-781.5},{rotation:{x:-9,y:90}});await wait(30);
   check('nearby cinematic waits for standing',!pastDebug().film&&a.getProperty('warland:rest_state')===2);
   check('both players retain camera and movement',free(p)&&free(q)&&cameraCalls===0,{cameraCalls});
@@ -87,6 +94,13 @@ world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(async()=>{
    check('continuous movie playback at '+seconds+' s',a.getProperty('warland:performance')&&Math.abs(t-seconds)<.25,{t});
   }
   check('nothing masks the glance, lift or purple particles',fades.length===0,fades);
+  const cell={x:10000,y:158,z:10000},type=()=>od.getBlock(cell).typeId,transform=()=>[cell.x,cell.y,cell.z];
+  const palm=createPastLighting();palm.update(od,1,transform);
+  check('early hand fill before the power appears',type()==='minecraft:light_block_12',type());
+  palm.update(od,8,transform);check('hand full light during gesture',type()==='minecraft:light_block_15',type());
+  palm.update(od,14.54,transform);check('gesture cleanup',type()==='minecraft:air',type());
+  od.getBlock(cell).setType('minecraft:stone');palm.update(od,8,transform);palm.clear();
+  check('fill does not replace solid cell',type()==='minecraft:stone',type());
   console.warn('[COLOSO_RISE_RESULT] '+JSON.stringify({passed:true,checks,clientVisualVerified:false}));
  }catch(e){console.warn('[COLOSO_RISE_RESULT] '+JSON.stringify({passed:false,error:String(e),stack:e.stack,checks}));}
  finally{

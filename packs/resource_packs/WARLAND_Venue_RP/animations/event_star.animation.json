@@ -15,15 +15,17 @@
             "v.yaw",
             0
           ],
-          "scale": "v.detail ? 0.048 : 0.039"
+          "scale": "0.048*v.e"
         },
         "digits": {
           "position": [
             "3*(v.digits-1)",
-            0,
+            -2,
             0
-          ],
-          "scale": "v.detail"
+          ]
+        },
+        "star": {
+          "scale": 1.21
         }
       }
     }

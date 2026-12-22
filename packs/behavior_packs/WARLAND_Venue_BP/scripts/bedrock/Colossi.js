@@ -1,7 +1,9 @@
+import { journalStartup } from './JournalStartup.js';
+import { currentVenueSlot, nextVenueSlot, createVenueArea } from './AreaRecovery.js';
 import {eventNotice} from './EventNotice.js';
 import { tickPlayers } from './TickPlayers.js';
 import { COLOSSUS_TOKEN as OWNER } from '../core/ColossusBeacon.js';
-import { registerColossusBeacon } from './ColossusBeacon.js';
+import { registerEventGuide } from './EventGuide.js';
 import { eligibleSpecies } from '../core/EventSchedule.js';
 import { findRemoteColossus, remoteDistance } from '../core/RemoteColossus.js';
 import { recordPerfectDodge } from './BestiaryProgress.js';
@@ -16,7 +18,7 @@ import { ColossusAudit } from '../core/ColossusAudit.js';
 import { monitorEncounter } from './ColossusAudit.js';
 import { ColossusPursuit, footworkTicks } from '../core/ColossusPursuit.js';
 import { duelProperty } from '../core/DuelPhase.js';
-import { holdDiscovery, watchingColossus, isColossusExitPlaying, maxColossusFarewellMs, discoverColossus, discoveringColossus, trackColossusExitCombat, registerColossusExits, beginColossusExit, holdColossusExit, stopColossusExit, tickColossusExit } from './ColossusExit.js';
+import { holdDiscovery, watchingColossus, isColossusExitPlaying, maxColossusFarewellMs, discoverColossus, discoveringColossus, holdingDiscovery, trackColossusExitCombat, registerColossusExits, beginColossusExit, holdColossusExit, stopColossusExit, tickColossusExit } from './ColossusExit.js';
 import { trialSignals } from './TrialSignals.js';
 import { ColossusScore } from './ColossusScore.js';
 import { journalTime } from '../core/JournalPages.js';
@@ -113,23 +115,23 @@ const wait = () => new Promise(resolve => system.runTimeout(resolve, 1));
 function unload() {
     owl?.cancelGrip();
     for (const key of areas)
-        if (world.tickingAreaManager.hasTickingArea(key))
-            world.tickingAreaManager.removeTickingArea(key);
+        if (world.tickingAreaManager.hasTickingArea(currentVenueSlot(key)))
+            world.tickingAreaManager.removeTickingArea(currentVenueSlot(key));
     tile = '';
 }
 async function load(p) {
     const x = Math.floor(p.x / 16), z = Math.floor(p.z / 16), key = x + ',' + z;
-    if (key === tile && world.tickingAreaManager.hasTickingArea(areas[areaSlot]))
+    if (key === tile && world.tickingAreaManager.hasTickingArea(currentVenueSlot(areas[areaSlot])))
         return;
-    const m = world.tickingAreaManager, next = 1 - areaSlot, name = areas[next];
+    const m = world.tickingAreaManager, next = 1 - areaSlot, name = nextVenueSlot(m, areas[next]);
     if (m.hasTickingArea(name))
         m.removeTickingArea(name);
     const options = { dimension: dim(), from: { x: (x - 1) * 16, y: 0, z: (z - 1) * 16 }, to: { x: (x + 2) * 16 - 1, y: 0, z: (z + 2) * 16 - 1 } };
     if (!m.hasCapacity(options))
         throw Error('Sin capacidad para cargar el tramo.');
-    await m.createTickingArea(name, options);
+    await createVenueArea(m, name, options);
     await wait();
-    const old = areas[areaSlot];
+    const old = currentVenueSlot(areas[areaSlot]);
     if (m.hasTickingArea(old))
         m.removeTickingArea(old);
     areaSlot = next;
@@ -1106,7 +1108,7 @@ function advanceEncounter(t, mob, combat, attackers, health, stage) {
     if (t.kind === 'golden_owl') {
         owl ??= new OwlEncounter(excluded, allowed, save);
         const wasWalking = t.phase === 'walk';
-        if (owl.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), combat, attackers, discoveringColossus(t.token)))
+        if (owl.tick(t, mob, system.currentTick, stage, () => releaseLot(t, mob), combat, attackers, holdingDiscovery(t.token)))
             finish(t, true);
         else if (t.phase === 'ending') {
             if (wasWalking)
@@ -1377,7 +1379,7 @@ async function remoteOrigin(choice, players, current) {
 }
 export async function startColossus(from, choice, trial, mode = 'manual', stillScheduled = () => true, forceExceptional = false) {
     const quick = trial === true && mode === 'manual', duel = true, frenzy = true;
-    const guide = quick ? '' : ' Busca la estrella en el horizonte. De cerca aparecerá la guía local.';
+    const guide = quick ? '' : ' Busca su emblema al mirar hacia el coloso.';
     if (quick && choice === 'biome')
         throw Error('[Venue] Elige una criatura para la prueba.');
     if (forceExceptional && (!quick || choice !== 'geode_colossus'))
@@ -1600,7 +1602,9 @@ export async function clearColossus() {
     working = true;
     try {
         await load(cells[0].p);
-        for (const c of cells) {
+        // Player block events replace the ownership list while load waits.
+        // Use only the entries still owned at the time of the actual write.
+        for (const c of record.formation ?? []) {
             const b = dim().getBlock(c.p);
             if (!b)
                 throw Error('[Venue] La formación sigue registrada. Reintenta la limpieza.');
@@ -1622,7 +1626,7 @@ export async function colossiMenu(p, back) {
     const body = fault ? 'Registro pendiente de revisión.' : record.trip ? 'Activo · ' + creatures[record.trip.kind].name +
         (record.trip.quick ? ' · Prueba de 1 minuto' : ' · Recorrido completo') + (record.trip.exceptional ? ' · Excepcional' : '') :
         wasSearching ? 'Buscando un recorrido…' : 'Invocación manual en el Overworld. Prueba de 1 min o recorrido completo de ' + C.minDurationMinutes + '–' + C.maxDurationMinutes + ' min.';
-    const form = new ActionFormData().title('Colosos errantes').body(body);
+    const form = new ActionFormData().title('WL / Colosos errantes').body(body);
     const choices = [];
     function option(label, action) { form.button(label); choices.push(action); }
     if (idle)
@@ -1651,7 +1655,7 @@ export async function colossiMenu(p, back) {
             return;
         if (trip.kind === 'gorilla') {
             const names = ['manotazo', 'carga', 'salto'];
-            const choice = await showForm(p, new ActionFormData().title('Ensayar ataque del gorila')
+            const choice = await showForm(p, new ActionFormData().title('WL / Ensayar ataque del gorila')
                 .button('Manotazo lateral').button('Carga de hombro').button('Salto a dos puños'));
             if (!choice || choice.canceled || choice.selection === undefined)
                 return;
@@ -1666,7 +1670,7 @@ export async function colossiMenu(p, back) {
         }
         if (trip.kind === 'coastal_crab') {
             const names = ['sweep', 'charge', 'brine'];
-            const choice = await showForm(p, new ActionFormData().title('Ensayar ataque costero')
+            const choice = await showForm(p, new ActionFormData().title('WL / Ensayar ataque costero')
                 .button('Barrido de pinza').button('Carga de costado').button('Chorro de salmuera'));
             if (!choice || choice.canceled || choice.selection === undefined)
                 return;
@@ -1681,7 +1685,7 @@ export async function colossiMenu(p, back) {
         }
         const cent = trip.kind === 'astral_centipede';
         const options = cent ? ['latigazo', 'emboscada'] : ['desplome', 'mortero'];
-        const choice = await showForm(p, new ActionFormData().title('Ensayar ataque').body('El ataque respeta la pausa de combate. Puedes esquivarlo.').button(cent ? 'Latigazo espiral' : 'Desplome lateral').button(cent ? 'Emboscada de arena' : 'Mortero de geoda'));
+        const choice = await showForm(p, new ActionFormData().title('WL / Ensayar ataque').body('El ataque respeta la pausa de combate. Puedes esquivarlo.').button(cent ? 'Latigazo espiral' : 'Desplome lateral').button(cent ? 'Emboscada de arena' : 'Mortero de geoda'));
         if (!choice || choice.canceled || choice.selection === undefined)
             return;
         requireVenueOperator(p);
@@ -1704,7 +1708,7 @@ export async function colossiMenu(p, back) {
         return;
     }
     const cleanup = action === 'geode_colossus' && !!shownFormation?.length;
-    const lengths = new ActionFormData().title(creatures[action].name);
+    const lengths = new ActionFormData().title('WL / ' + creatures[action].name);
     lengths.body((cleanup ? 'La prueba corta limpiará la formación anterior.\n' : '') + 'Prueba cercana. Recorrido completo en su hábitat, a 256–2048 bloques del jugador más cercano.\nDorado · fase II. Rojo · frenesí. Verde · contraataca.')
         .button('Prueba de 1 minuto').button('Recorrido completo').button('Volver');
     const length = await showForm(p, lengths);
@@ -1761,21 +1765,22 @@ export function registerColossusHealth() {
     });
 }
 export function registerColossi(v, otherEvent) {
-    registerColossusBeacon(() => fault ? undefined : record.trip, otherEvent);
+    registerEventGuide(() => fault ? undefined : record.trip, otherEvent);
     bindTrophyDelivery(p => !v.fault && !v.state.event && !hasPendingRiftAnvil(p) && !hasPendingImpact(p) && !hasRiftLootTransaction(p) && canDescribeArmor(p));
     venue = v;
     bindColossusActivity(busy);
     registerCoastalCamera();
-    try {
-        record = journal.read() ?? { schema: 1 };
-        unload();
-    }
-    catch (error) {
+    // Observers arm once, even if the persistent state is briefly unavailable.
+    // Only a confirmed read may resume the trip or register its farewell.
+    journalStartup(() => journal.read(), saved => {
+        record = saved ?? { schema: 1 };
+        fault = false;
+        try { unload(); } catch (error) { console.warn('[Venue/zonas] ' + String(error)); }
+        registerColossusExits(record.trip?.phase === 'ending' ? record.trip.token : undefined, p => score.suspend(p));
+    }, (error, retrying) => {
+        if (!fault || !retrying) console.warn('[Venue/colosos] ' + String(error));
         fault = true;
-        console.error('[Venue/colosos] ' + String(error));
-        return;
-    }
-    registerColossusExits(record.trip?.phase === 'ending' ? record.trip.token : undefined, p => score.suspend(p));
+    });
     const recover = (p) => {
         try {
             recoverOwlGrip(p);
@@ -1800,6 +1805,12 @@ export function registerColossi(v, otherEvent) {
             return;
         capColossusContact(e);
         const mob = e.hurtEntity;
+        // Unknown health and ownership must not turn a reload into a free kill.
+        if (fault && (mob.typeId.startsWith('warland_meteor:') || mob.typeId === COAST.id) &&
+            mob.getDynamicProperty(OWNER)) {
+            e.cancel = true;
+            return;
+        }
         if (mob.typeId === 'minecraft:item' && Number(mob.getDynamicProperty(GUARD)) > Date.now()) {
             e.cancel = true;
             return;
@@ -1864,6 +1875,25 @@ export function registerColossi(v, otherEvent) {
             return;
         const journey = record.trip;
         if (journey) {
+            // During petrification, completed cells have not yet moved into
+            // record.formation. Drop the edited cell and any unwritten cap
+            // above it, without moving the cursor past an unprocessed rock.
+            if (journey.phase === 'forming' && journey.rocks.some(({ p: at }) => at.x === p.x && at.y === p.y && at.z === p.z)) {
+                const cursor = journey.cursor;
+                let released = 0;
+                const rocks = journey.rocks.filter(({ p: at }, index) => {
+                    if (at.x !== p.x || at.z !== p.z || at.y < p.y) return true;
+                    if (index >= cursor) return false;
+                    if (at.y !== p.y) return true;
+                    released++;
+                    return false;
+                });
+                if (rocks.length !== journey.rocks.length) {
+                    journey.rocks = rocks;
+                    journey.cursor -= released;
+                    save();
+                }
+            }
             const owned = ownedCoastStones(journey), keep = owned.filter(cell => cell.x !== p.x || cell.y !== p.y || cell.z !== p.z);
             if (keep.length !== owned.length) {
                 delete journey.coastStone;

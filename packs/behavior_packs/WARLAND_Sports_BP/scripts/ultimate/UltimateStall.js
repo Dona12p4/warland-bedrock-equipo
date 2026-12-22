@@ -1,8 +1,8 @@
-import { tickPlayers } from '../bedrock/TickPlayers.js';
+import { tickPlayers } from "../bedrock/TickPlayers.js";
 import { ultimateByFieldEnabled, ultimateModeGeneration } from "./UltimateMode.js";
 import { inUltimateCourt, readUltimateFieldMatch, sameUltimateMatch, ultimateMember } from "./UltimateFieldData.js";
 import { establishFieldPivot, fieldHeldDiscSlot } from "./UltimateFieldPivot.js";
-import { system, world } from "@minecraft/server";
+import { system } from "@minecraft/server";
 import { teamOf } from "../core/Teams.js";
 import { DISC_POSSESSION, hasSelectedDisc } from "./DiscHolder.js";
 import { inUltimateMatch, ultimateMatchId } from "./UltimateMatch.js";
@@ -64,7 +64,7 @@ export function tickUltimateStall() {
     if (!fieldMode && !ultimateMatchId()) {
         counts.clear();
         return;
-    }
+    } // Sin partido no hay cuentas que conservar.
     const seen = new Set();
     for (const player of tickPlayers()) {
         try {

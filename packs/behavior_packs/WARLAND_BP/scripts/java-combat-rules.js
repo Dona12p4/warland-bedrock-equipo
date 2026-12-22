@@ -31,3 +31,27 @@ export function nativeBase(item){
  if(v.tool==='trident')return 9;
  return 6;
 }
+
+// Bedrock budgets ray traversal by cell crossings. Use a safe traversal bound,
+// then clip the actual contact to the segment so walls behind a target do not count.
+export function combatLineClear(dimension, from, to) {
+ const x=to.x-from.x,y=to.y-from.y,z=to.z-from.z,length=Math.hypot(x,y,z);
+ if(length<.01)return true;
+ const dir={x:x/length,y:y/length,z:z/length};
+ const maxDistance=Math.floor(Math.abs(x))+Math.floor(Math.abs(y))+Math.floor(Math.abs(z))+3;
+ try{
+  const hit=dimension.getBlockFromRay(from,dir,{maxDistance,includeLiquidBlocks:false,includePassableBlocks:false});
+  if(!hit)return true;
+  const {block,faceLocation:f,face}=hit;
+  // Full cubes at an edge may report their exit face with two offsets wrapped to 0.
+  if((f.x===0&&(f.y===0||f.z===0)||f.y===0&&f.z===0)&&block.isSolid){
+   const near=(b,p,v)=>v===0?0:(b+(v<0?1:0)-p)/v;
+   const entry=Math.max(near(block.x,from.x,dir.x),near(block.y,from.y,dir.y),near(block.z,from.z,dir.z));
+   if(entry>0)return entry>length+.0001;
+  }
+  const dx=block.x+(face==='East'&&f.x===0?1:f.x)-from.x;
+  const dy=block.y+(face==='Up'&&f.y===0?1:f.y)-from.y;
+  const dz=block.z+(face==='South'&&f.z===0?1:f.z)-from.z;
+  return Math.hypot(dx,dy,dz)>length+.0001;
+ }catch{return false;}
+}

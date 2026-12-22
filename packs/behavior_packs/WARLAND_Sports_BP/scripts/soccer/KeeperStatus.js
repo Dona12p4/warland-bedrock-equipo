@@ -1,6 +1,6 @@
-import { tickPlayers } from '../bedrock/TickPlayers.js';
+import { tickPlayers } from "../bedrock/TickPlayers.js";
 import { ActionBar } from "../core/ActionBar.js";
-import { system, world } from "@minecraft/server";
+import { system } from "@minecraft/server";
 import { hasActiveGloves, hasGloves } from "./GoalkeeperSystem.js";
 // Track transitions only; a reminder every tick would obscure the power bar.
 const lastArea = new Map();

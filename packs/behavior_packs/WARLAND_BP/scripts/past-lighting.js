@@ -10,8 +10,8 @@ export function createPastLighting(){
  }
  function update(d,time,transform=p=>p){
   const row=PALM_LIGHT[Math.min(PALM_LIGHT.length-1,Math.max(0,Math.floor(time*5)))];
-  if(time<0||time>=14.534||!row[4]){clear();return}
-  const point=transform(row.slice(1,4)),at={x:Math.floor(point[0]),y:Math.floor(point[1]),z:Math.floor(point[2])},type='minecraft:light_block_'+row[4],key=JSON.stringify([at,type]);
+  if(time<0||time>=14.534){clear();return}
+  const point=transform(row.slice(1,4)),at={x:Math.floor(point[0]),y:Math.floor(point[1]),z:Math.floor(point[2])},type='minecraft:light_block_'+(row[4]?15:12),key=JSON.stringify([at,type]);
   if(key===last)return;clear();last=key;
   try{const b=d.getBlock(at);if(!b?.isAir)return;active={dimension:d,at,before:b.permutation,placed:type};b.setPermutation(BlockPermutation.resolve(type))}catch{active=null}
  }

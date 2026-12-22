@@ -18,8 +18,8 @@ export const FORGE_CATALOG = {
     back: 'Volver a las ofertas', close: 'Cerrar',
 };
 export const offerLabel = (id) => (isAssembly(id) ? ASSEMBLY_RECIPES[id] : FORGE_RECIPES[id]).label;
-const bases = { bow: 'Arco', netherite_spear: 'Lanza de netherite', netherite_axe: 'Hacha de netherite',
-    netherite_helmet: 'Casco de netherite', netherite_chestplate: 'Peto de netherite', netherite_leggings: 'Pantalones de netherite', netherite_boots: 'Botas de netherite' };
+const bases = { bow: 'Arco', netherite_spear: 'Lanza de netherita', netherite_axe: 'Hacha de netherita',
+    netherite_helmet: 'Casco de netherita', netherite_chestplate: 'Peto de netherita', netherite_leggings: 'Pantalones de netherita', netherite_boots: 'Botas de netherita' };
 const ingots = { dark_ingot: 'Oscuridad', light_ingot: 'Luz', resonant_geode_ingot: 'Geoda Resonante', tempered_chitin_ingot: 'Quitina Templada' };
 export function offerCost(id) {
     const fuel = ` + ${FORGE_FUEL.count} polvos de blaze`;
