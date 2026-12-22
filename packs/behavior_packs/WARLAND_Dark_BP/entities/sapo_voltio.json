@@ -1,0 +1,59 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "warland:sapo_voltio",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "properties": {
+        "warland:maniobra": {
+          "type": "int",
+          "range": [
+            0,
+            3
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "sapo_voltio",
+          "cave_fauna",
+          "mob",
+          "monster"
+        ]
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:collision_box": {
+        "width": 1.2,
+        "height": 0.85
+      },
+      "minecraft:health": {
+        "max": 40,
+        "value": 40
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.4
+      },
+      "minecraft:movement": {
+        "value": 0.17
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": false,
+        "avoid_water": true
+      },
+      "minecraft:jump.static": {}
+    }
+  }
+}

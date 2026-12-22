@@ -10,15 +10,15 @@
         }
       ],
       "textures": [
-        "Texture.default"
+        "Array.emblems[math.clamp(math.floor(v.sp),0,7)]"
       ],
       "uv_anim": {
         "scale": [
-          0.0625,
+          1,
           1
         ],
         "offset": [
-          "(9+v.style)/16",
+          0,
           0
         ]
       },
@@ -29,7 +29,21 @@
         {
           "star": true
         }
-      ]
+      ],
+      "arrays": {
+        "textures": {
+          "Array.emblems": [
+            "Texture.gorilla",
+            "Texture.golden_owl",
+            "Texture.coastal_crab",
+            "Texture.geode_colossus",
+            "Texture.astral_centipede",
+            "Texture.meteor",
+            "Texture.smith",
+            "Texture.rift"
+          ]
+        }
+      }
     },
     "controller.render.warland_venue.d0": {
       "ignore_lighting": true,

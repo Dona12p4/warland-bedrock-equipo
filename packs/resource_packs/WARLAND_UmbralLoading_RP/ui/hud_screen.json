@@ -3662,6 +3662,498 @@
             }
           },
           {
+            "wl_discovery_sapo_voltio": {
+              "type": "panel",
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "size": [
+                154,
+                34
+              ],
+              "offset": [
+                -6,
+                25
+              ],
+              "layer": 45,
+              "controls": [
+                {
+                  "plate": {
+                    "type": "panel",
+                    "size": [
+                      "100%",
+                      "100%"
+                    ],
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_title_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(((((((((((#hud_title_text_string - 'WL_GATE|') - 'WL_PAST|FILM') - 'WL_PAST|VIDEO') - 'WL_PAST|ARRIVAL') - 'WL_ARRIVAL|INTRO') - 'WL_ARRIVAL|SCENE') - 'WL_ARRIVAL|BETA') - 'WL_DEVOUR|ON') - 'WL_HEART|F') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_SALA') = #hud_title_text_string) and (not (#hud_title_text_string = '§6FASE II')))",
+                        "target_property_name": "#visible"
+                      }
+                    ],
+                    "controls": [
+                      {
+                        "frame": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "size": [
+                            154,
+                            34
+                          ],
+                          "texture": "textures/ui/warland_personal/discovery",
+                          "layer": 1,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "portrait": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "texture": "textures/ui/grutas/sapo_voltio",
+                          "offset": [
+                            6,
+                            6
+                          ],
+                          "size": [
+                            22,
+                            22
+                          ],
+                          "layer": 2,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "headline": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.9,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            6
+                          ],
+                          "text": "¡Logro desbloqueado!",
+                          "color": [
+                            1,
+                            1,
+                            0.33
+                          ]
+                        }
+                      },
+                      {
+                        "species": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.84,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            19
+                          ],
+                          "text": "Sapo Voltio",
+                          "color": [
+                            1,
+                            1,
+                            1
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "bindings": [
+                {
+                  "binding_type": "view",
+                  "source_control_name": "warland_badge_data",
+                  "source_property_name": "(#wl_badge_saved = 'WL_BADGE|Sapo Voltio')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_discovery_trepabasalto": {
+              "type": "panel",
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "size": [
+                154,
+                34
+              ],
+              "offset": [
+                -6,
+                25
+              ],
+              "layer": 45,
+              "controls": [
+                {
+                  "plate": {
+                    "type": "panel",
+                    "size": [
+                      "100%",
+                      "100%"
+                    ],
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_title_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(((((((((((#hud_title_text_string - 'WL_GATE|') - 'WL_PAST|FILM') - 'WL_PAST|VIDEO') - 'WL_PAST|ARRIVAL') - 'WL_ARRIVAL|INTRO') - 'WL_ARRIVAL|SCENE') - 'WL_ARRIVAL|BETA') - 'WL_DEVOUR|ON') - 'WL_HEART|F') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_SALA') = #hud_title_text_string) and (not (#hud_title_text_string = '§6FASE II')))",
+                        "target_property_name": "#visible"
+                      }
+                    ],
+                    "controls": [
+                      {
+                        "frame": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "size": [
+                            154,
+                            34
+                          ],
+                          "texture": "textures/ui/warland_personal/discovery",
+                          "layer": 1,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "portrait": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "texture": "textures/ui/grutas/trepabasalto",
+                          "offset": [
+                            6,
+                            6
+                          ],
+                          "size": [
+                            22,
+                            22
+                          ],
+                          "layer": 2,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "headline": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.9,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            6
+                          ],
+                          "text": "¡Logro desbloqueado!",
+                          "color": [
+                            1,
+                            1,
+                            0.33
+                          ]
+                        }
+                      },
+                      {
+                        "species": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.84,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            19
+                          ],
+                          "text": "Trepabasalto",
+                          "color": [
+                            1,
+                            1,
+                            1
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "bindings": [
+                {
+                  "binding_type": "view",
+                  "source_control_name": "warland_badge_data",
+                  "source_property_name": "(#wl_badge_saved = 'WL_BADGE|Trepabasalto')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_discovery_zancuda": {
+              "type": "panel",
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "size": [
+                154,
+                34
+              ],
+              "offset": [
+                -6,
+                25
+              ],
+              "layer": 45,
+              "controls": [
+                {
+                  "plate": {
+                    "type": "panel",
+                    "size": [
+                      "100%",
+                      "100%"
+                    ],
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_title_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(((((((((((#hud_title_text_string - 'WL_GATE|') - 'WL_PAST|FILM') - 'WL_PAST|VIDEO') - 'WL_PAST|ARRIVAL') - 'WL_ARRIVAL|INTRO') - 'WL_ARRIVAL|SCENE') - 'WL_ARRIVAL|BETA') - 'WL_DEVOUR|ON') - 'WL_HEART|F') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_SALA') = #hud_title_text_string) and (not (#hud_title_text_string = '§6FASE II')))",
+                        "target_property_name": "#visible"
+                      }
+                    ],
+                    "controls": [
+                      {
+                        "frame": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "size": [
+                            154,
+                            34
+                          ],
+                          "texture": "textures/ui/warland_personal/discovery",
+                          "layer": 1,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "portrait": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "texture": "textures/ui/grutas/zancuda",
+                          "offset": [
+                            6,
+                            6
+                          ],
+                          "size": [
+                            22,
+                            22
+                          ],
+                          "layer": 2,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "headline": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.9,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            6
+                          ],
+                          "text": "¡Logro desbloqueado!",
+                          "color": [
+                            1,
+                            1,
+                            0.33
+                          ]
+                        }
+                      },
+                      {
+                        "species": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.84,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            19
+                          ],
+                          "text": "Zancuda de las Pozas",
+                          "color": [
+                            1,
+                            1,
+                            1
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "bindings": [
+                {
+                  "binding_type": "view",
+                  "source_control_name": "warland_badge_data",
+                  "source_property_name": "(#wl_badge_saved = 'WL_BADGE|Zancuda de las Pozas')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
+            "wl_discovery_colmillo": {
+              "type": "panel",
+              "anchor_from": "top_right",
+              "anchor_to": "top_right",
+              "size": [
+                154,
+                34
+              ],
+              "offset": [
+                -6,
+                25
+              ],
+              "layer": 45,
+              "controls": [
+                {
+                  "plate": {
+                    "type": "panel",
+                    "size": [
+                      "100%",
+                      "100%"
+                    ],
+                    "bindings": [
+                      {
+                        "binding_name": "#hud_title_text_string"
+                      },
+                      {
+                        "binding_type": "view",
+                        "source_property_name": "(((((((((((#hud_title_text_string - 'WL_GATE|') - 'WL_PAST|FILM') - 'WL_PAST|VIDEO') - 'WL_PAST|ARRIVAL') - 'WL_ARRIVAL|INTRO') - 'WL_ARRIVAL|SCENE') - 'WL_ARRIVAL|BETA') - 'WL_DEVOUR|ON') - 'WL_HEART|F') = #hud_title_text_string) and ((#hud_title_text_string - 'WL_SALA') = #hud_title_text_string) and (not (#hud_title_text_string = '§6FASE II')))",
+                        "target_property_name": "#visible"
+                      }
+                    ],
+                    "controls": [
+                      {
+                        "frame": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "size": [
+                            154,
+                            34
+                          ],
+                          "texture": "textures/ui/warland_personal/discovery",
+                          "layer": 1,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "portrait": {
+                          "type": "image",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "texture": "textures/ui/grutas/colmillo",
+                          "offset": [
+                            6,
+                            6
+                          ],
+                          "size": [
+                            22,
+                            22
+                          ],
+                          "layer": 2,
+                          "bilinear": false
+                        }
+                      },
+                      {
+                        "headline": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.9,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            6
+                          ],
+                          "text": "¡Logro desbloqueado!",
+                          "color": [
+                            1,
+                            1,
+                            0.33
+                          ]
+                        }
+                      },
+                      {
+                        "species": {
+                          "type": "label",
+                          "anchor_from": "top_left",
+                          "anchor_to": "top_left",
+                          "localize": false,
+                          "shadow": true,
+                          "font_size": "normal",
+                          "font_scale_factor": 0.84,
+                          "layer": 3,
+                          "offset": [
+                            34,
+                            19
+                          ],
+                          "text": "Colmillo Falso",
+                          "color": [
+                            1,
+                            1,
+                            1
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "bindings": [
+                {
+                  "binding_type": "view",
+                  "source_control_name": "warland_badge_data",
+                  "source_property_name": "(#wl_badge_saved = 'WL_BADGE|Colmillo Falso')",
+                  "target_property_name": "#visible"
+                }
+              ]
+            }
+          },
+          {
             "wl_discovery_astado": {
               "type": "panel",
               "anchor_from": "top_right",

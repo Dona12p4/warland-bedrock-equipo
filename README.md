@@ -1,5 +1,7 @@
 # WARLAND 3 · Bedrock
 
+**[Beta 0.8.127 y aportes por sistema](docs/APORTES-DONA12P4-08127.md)** · El mapa descargable y el código de juego se versionan por separado.
+
 **[Versión jugable 0.8.124](docs/BETA-08124.md)** · [Picos y portales](docs/PICOS-Y-PORTALES.md) · [Revisión 0.8.105](docs/AJUSTES-08105.md) · [Ramas del equipo](docs/FLUJO-EQUIPO.md) · [Criterios de juego](docs/CRITERIOS-JUGABLES.md) · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
 
 **[Mapa del equipo · WARLAND 0.8.106](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-223016)** · El día 1 conserva el lobby y El Pasado. Incluye los picos, los portales y los cambios de la Guía. Ejecuta PREPARAR-EQUIPO en un clon independiente para verificar el ZIP y preparar los recursos locales.

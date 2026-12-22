@@ -55,6 +55,11 @@ add('peluche_rata','Peluche de rata','Rat Plush','786679','ffafbf','.222../.2422
 add('peluche_conejo','Peluche de conejo','Bunny Plush','a47b8c','ffeae3','..44../..43../..43../..4422/.44444/.40044/.44442/..4444/...111')
 add('peluche_hamster','Peluche de hámster','Hamster Plush','b57033','fffacc','..22../.24422/.23233/.22002/.24444/244444/244334/.24444/..1111')
 
+add('sapo_voltio','Sapo Voltio','Volt Toad','2f4f3a','7dffef','..444./.45342/.40242/.22223/233333/200000/.14444/..4554/...44.')
+add('trepabasalto','Trepabasalto','Basalt Creeper','26262e','6ff3ff','4...32/34.322/.32224/..2402/...323/.33.12/332.44/4.3.22/....11')
+add('zancuda','Zancuda de las Pozas','Pool Stilt','3a3446','ffb84d','....33/...304/...224/3...14/43..12/.43432/..1433/...1.2/...4.4')
+add('colmillo','Colmillo Falso','False Fang','1d1b22','6ff3ff','.4..../..4.23/...422/..2232/.24402/..2121/..4..1/..54../...4..')
+
 def rgb(s):return tuple(bytes.fromhex(s))
 def mix(a,b,t):return tuple(round(i*(1-t)+j*t) for i,j in zip(a,b))
 def draw(key):

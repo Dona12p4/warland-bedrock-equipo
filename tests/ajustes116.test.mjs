@@ -40,10 +40,10 @@ test('Caminata sincronizada por distancia, sin envíos quieto ni paso falso tras
  e.isOnGround=false;sample(e,state,102);assert.equal(sent['warland:airborne'],true);
  e.isOnGround=true;e.location.x=60;sample(e,state,104);assert.equal(sent['warland:stride_speed'],0);assert.equal(sent['warland:airborne'],false);
 });
-test('Los 53 retratos de los logros existen y tienen un PNG con dimensiones válidas',()=>{
+test('Los 57 retratos de los logros existen y tienen un PNG con dimensiones válidas',()=>{
  const doc=JSON.parse(fs.readFileSync('packs/resource_packs/WARLAND_UmbralLoading_RP/ui/hud_screen.json'));
  const cards=Object.entries(Object.assign({},...doc.root_panel.modifications[0].value)).filter(([key])=>key.startsWith('wl_discovery_')).map(([,a])=>Object.assign({},...a.controls[0].plate.controls).portrait);
- assert.equal(cards.length,53);
+ assert.equal(cards.length,57);
  const packs='packs/resource_packs/';
  for(const c of cards){
   const png=fs.readdirSync(packs).map(f=>packs+f+'/'+c.texture+'.png').find(f=>fs.existsSync(f));

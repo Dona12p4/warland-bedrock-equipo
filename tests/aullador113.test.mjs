@@ -55,6 +55,7 @@ test('Called ally retains its own range until expiry, distant blocked hunt can s
 test('Wall guard distinguishes a sonic alarm from a melee hit and respects other cancellations',()=>{
  let guard;
  const ctx=vm.createContext({world:{beforeEvents:{entityHurt:{subscribe(fn){guard=fn}}}}});
+ vm.runInContext(read('packs/behavior_packs/WARLAND_BP/scripts/java-combat-rules.js').replace(/\bexport /g,''),ctx);
  vm.runInContext(read('packs/behavior_packs/WARLAND_BP/scripts/mob-hit-guard.js').replace(/^import .*$/gm,''),ctx);
  const {e,p,dimension}=testMob();dimension.cover=true;
  const event={cancel:false,damageSource:{cause:'entityAttack',damagingEntity:e},hurtEntity:p};
@@ -109,7 +110,7 @@ test('Every species has a distinct portrait, a dark plate, a label and an explic
  const panels=Object.assign({},...ui.root_panel.modifications[0].value);
  assert.equal(panels.warland_badge_data.property_bag['#wl_badge_saved'],'WL_BADGE|OFF');
  const cards=Object.entries(panels).filter(([key])=>key.startsWith('wl_discovery_'));
- assert.equal(cards.length,53);
+ assert.equal(cards.length,57);
  const names=new Set(),images=new Set();
  for(const [key,b] of cards){
   const [id,name,,texture]=entries.find(([id])=>id.split(':').at(-1)===key.slice(13));
@@ -127,5 +128,58 @@ test('Every species has a distinct portrait, a dark plate, a label and an explic
   assert.equal(b.bindings[0].source_property_name,"(#wl_badge_saved = 'WL_BADGE|"+name+"')");
   names.add(name);images.add(texture);
  }
- assert.equal(names.size,53);assert.equal(images.size,53);
+ assert.equal(names.size,57);assert.equal(images.size,57);
+});
+
+function combatSightHarness(getBlockFromRay){
+ const readCombat=name=>read('packs/behavior_packs/WARLAND_BP/scripts/'+name+'.js').replace(/^import .*$/gm,'').replace(/\bexport /g,'');
+ let guard;
+ const ctx=vm.createContext({world:{beforeEvents:{entityHurt:{subscribe(fn){guard=fn}}}}});
+ const line=readCombat('java-combat').split('\n').find(s=>s.includes('function visible(p,e)'));
+ const visible=vm.runInContext(readCombat('java-combat-rules')+'\n'+readCombat('mob-hit-guard')+'\n'+line+'\nvisible',ctx);
+ const dimension={id:'overworld',getBlockFromRay};
+ const make=(x,z)=>({dimension,location:{x,y:203,z},getHeadLocation(){return {...this.location,y:204.62}}});
+ const attacker=make(200.88,200.74),target=make(203.43,199.45);
+ function canceled(typeId='warland:rastreador_prototype',phase=0,initial=false){
+  const event={cancel:initial,damageSource:{cause:'entityAttack',damagingEntity:{...attacker,typeId,getProperty:()=>phase}},hurtEntity:target};
+  guard(event);return event.cancel;
+ }
+ return {visible:()=>visible(attacker,target),attacker,target,canceled};
+}
+test('sweep and axe cannot reach a diagonal target through narrow bars',()=>{
+ const {visible}=combatSightHarness((a,d,o)=>Math.floor(o.maxDistance)<3?undefined:{
+  block:{x:202,y:204,z:199},face:'West',faceLocation:{x:.45,y:.62,z:.95}});
+ assert.equal(visible(),false);
+});
+test('both melee traces must account for diagonal crossings, except the committed sonic pulse',()=>{
+ const {canceled}=combatSightHarness((a,d,o)=>Math.floor(o.maxDistance)<4?undefined:{
+  block:{x:202,y:204,z:200},face:'West',faceLocation:{x:0,y:.14,z:.17}});
+ for(const id of ['palpador','rastreador','shadow_boss','garganta_abierta']){
+  assert.equal(canceled('warland:'+id+'_prototype'),true,id);
+ }
+ assert.equal(canceled('warland:garganta_abierta_prototype',2),false);
+ assert.equal(canceled('warland:garganta_abierta_prototype',2,true),true);
+ assert.equal(canceled('minecraft:husk'),false);
+});
+test('an intersection beyond the target does not cancel a sweep or a melee attack',()=>{
+ const {visible,canceled}=combatSightHarness(()=>({block:{x:204,y:204,z:199},face:'West',faceLocation:{x:0,y:.62,z:.14}}));
+ assert.equal(visible(),true);
+ assert.equal(canceled(),false);
+});
+test('high and low lines stay independent and an unloaded ray fails closed',()=>{
+ const one=combatSightHarness((a,d)=>d.y>0?{block:{x:202,y:204,z:200},face:'West',faceLocation:{x:0,y:.1,z:.17}}:undefined);
+ assert.equal(one.canceled(),false);
+ const bad=combatSightHarness(()=>{throw Error('unloaded')});
+ assert.equal(bad.canceled(),true);
+ assert.equal(bad.visible(),false);
+});
+test('wrapped positive face and full cube edge keep the correct segment boundary',()=>{
+ const far=combatSightHarness(()=>({block:{x:202,y:204,z:199},face:'East',faceLocation:{x:0,y:.6,z:.45}}));
+ far.attacker.location={x:205.90,y:203,z:199.45};
+ far.target.location={x:203.43,y:203,z:199.45};
+ assert.equal(far.visible(),true);
+ const edge=combatSightHarness(()=>({block:{x:202,y:204,z:199,isSolid:true},face:'West',faceLocation:{x:0,y:0,z:0}}));
+ edge.attacker.location={x:204.6,y:203,z:199.45};
+ edge.target.location={x:202.9,y:203,z:199.45};
+ assert.equal(edge.visible(),false);
 });

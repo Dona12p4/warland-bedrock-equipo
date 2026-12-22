@@ -10,7 +10,7 @@ function simulate(failAdd=false){
  const system={currentTick:0,runTimeout(f,t){timers.push({f,t:this.currentTick+t})},run(f){this.runTimeout(f,1)},runInterval(f,n){intervals.push({f,n})}};
  const d={id:'warland:el_pasado',runCommand(c){commands.push([system.currentTick,c]);return {successCount:failAdd&&c.startsWith('tickingarea add')?0:1}},getBlock(){return {typeId:'minecraft:black_concrete'}},fillBlocks(){}};
  const world={getDimension:()=>d,getAllPlayers:()=>visitors,getDynamicProperty:k=>k==='warland:beta_fresh_start_v1',afterEvents:after,beforeEvents:before};
- const c=vm.createContext({world,system,console:{warn:(...s)=>errors.push(s.join(' ').slice(0,96))},BlockPermutation:{resolve:s=>s},BlockVolume:class{},restoreLoading(){},saveOrigin(){},registerPastFilmRecovery(){},openLoading(){throw Error('synthetic post-entry fault')},warmPastIntro(){}});
+ const c=vm.createContext({originReturnState:()=>1,world,system,console:{warn:(...s)=>errors.push(s.join(' ').slice(0,96))},BlockPermutation:{resolve:s=>s},BlockVolume:class{},restoreLoading(){},saveOrigin(){},registerPastFilmRecovery(){},openLoading(){throw Error('synthetic post-entry fault')},warmPastIntro(){}});
  const market=src('market');
  vm.runInContext('const wait=n=>new Promise(resolve=>system.runTimeout(resolve,n));\n'+market.slice(market.indexOf('function clear(d,key)'),market.indexOf('function dry(')),c);
  for(const k of ['past-policy','journey-room','first-journey'])vm.runInContext(src(k),c);

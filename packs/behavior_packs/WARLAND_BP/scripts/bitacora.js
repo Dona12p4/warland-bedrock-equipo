@@ -239,7 +239,15 @@ export function journal(ctx,p,r,a,page,isAdmin,execute){
    const task=missions[k],scale=k==='easy'?60000:1,pin=today+':'+k,active=p.getDynamicProperty(PIN)===pin;
    body=lines('Misión diaria   ·   '+W3.missionRewards[k]+' WC',TASKS[k],(k==='easy'?connectedLabel(task.progress):Math.floor(task.progress/scale)+' / '+task.target/scale)+'   §7Pago automático');
    art='missions_'+k;
-   primary={text:active?'Ocultar avance':'Ver en HUD',run:()=>p.setDynamicProperty(PIN,active?undefined:pin),close:true};
+   const missionId=task.id;
+   primary={text:active?'Ocultar avance':'Ver en HUD',run:()=>{
+    // The player can finish a tier or cross midnight while the form stays open.
+    const latest=ctx.w3.repo.get(r.id)?.days?.[today];
+    if(localDay(Date.now())!==today||activeMission(latest)!==k||latest[k].id!==missionId)
+     throw Error('La misión cambió.');
+    if((p.getDynamicProperty(PIN)===pin)!==active)return;
+    p.setDynamicProperty(PIN,active?undefined:pin);
+   },close:true};
   }
  }else if(index===1){
   const zones=plotZones(team),owned=zones.find(zone=>zone[0].contributor===r.id);

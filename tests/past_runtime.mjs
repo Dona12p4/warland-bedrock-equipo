@@ -704,3 +704,29 @@ console.log('PASS: blocked cave, unsafe origin, verified refuge, manual continua
  assert.equal(fallback.mode,'survival');assert.equal(fallback.getDynamicProperty(stage),'complete');
  props.delete(beta);
 }
+
+// The transfer callback may cross dimensions after the personal busy lock is acquired.
+// Exercise the actual patrol and music, including the tick after a cancelled handoff.
+{
+ const p=new Player('r117'),outside={x:352.5,y:340,z:-743.5};
+ p.dimension=dims.get(policy.PAST.dimension);p.location={...outside};p.setGameMode('adventure');
+ const ctl=vm.runInContext('({music,busy})',ctx);
+ const prior=vm.runInContext('lobbyTransfer',ctx);
+ const stage='warland:first_journey_v1';p.setDynamicProperty(stage,'guide');
+ players.push(p);let moves=0,phase='',locked=false;
+ const realMove=p.teleport.bind(p);p.teleport=(...args)=>{moves++;realMove(...args)};
+ try{
+  api.registerPastLobbyTransfer(async actor=>{
+   locked=ctl.busy.has(actor.id);phase=ctl.music.debug(actor)?.phase;
+   patrol();
+   actor.dimension=dims.get('minecraft:overworld');
+   return false;
+  });
+  assert.equal(await pump(api.exitPast(p,true)),false);
+  assert(locked);assert.equal(phase,'transfer');
+  assert.equal(moves,0);assert.deepEqual(p.location,outside);
+  assert.equal(ctl.music.debug(p),null);
+  assert.equal(ctl.busy.has(p.id),false);assert.equal(p.getDynamicProperty(stage),'guide');
+  console.log('PASS RB-3 RB-5: patrol left transfer alone and failed arrival outside released music.');
+ }finally{players.pop();api.registerPastLobbyTransfer(prior)}
+}

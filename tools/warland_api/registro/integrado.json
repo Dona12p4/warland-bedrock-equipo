@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "consumers": [
+    {
+      "addonId": "venue",
+      "contractVersion": 1,
+      "rpPath": "../venue/addon/resource_packs",
+      "interfaces": [
+        {
+          "interfaceId": "agenda",
+          "design": {"kind": "inline", "prefix": "warland_venue_", "panel": "warland_venue_agenda"},
+          "legacyTitlePrefixes": ["Agenda de Warland · ", "Bestiario de Warland · ", "Maestría de Warland · "]
+        }
+      ]
+    },
+    {
+      "addonId": "cajero",
+      "contractVersion": 1,
+      "rpPath": "../servidor_pruebas_bedrock/resource_packs/WARLAND_Cajero_RP",
+      "interfaces": [],
+      "legacyFactory": {"routes": {"long_form": "@warland_book.route", "custom_form": "@warland_cash.dispatch"}}
+    },
+    {
+      "addonId": "warland_ui",
+      "contractVersion": 1,
+      "rpPath": "addon/resource_packs",
+      "interfaces": [
+        {
+          "interfaceId": "demo",
+          "design": {"kind": "namespace", "control": "warland_ui_demo.demo"}
+        }
+      ]
+    },
+    {
+      "addonId": "equipos",
+      "contractVersion": 1,
+      "rpPath": "integrado/equipos",
+      "interfaces": [
+        {
+          "interfaceId": "paleta",
+          "design": {"kind": "namespace", "control": "warland_team_palette.warland_team_palette"}
+        }
+      ]
+    }
+  ]
+}

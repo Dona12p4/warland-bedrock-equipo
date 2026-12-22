@@ -44,7 +44,8 @@ class ColosoNativeRiseTests(unittest.TestCase):
         self.assertEqual(digest(effects['14.533333333']),'3985be19c8a77ba987aaeff71797cb47be2e6103a91692beec4e7fa76b540ccd')
         self.assertEqual(digest(shot),'f75df487397eaea85eee65cb5f89b066c9e8e681838f6cb4568e69c64b92a212')
         scripts={
-            'past-encounter.js':'fe8de2de31e72df369bbe17892c70ff8a665beca38b99b14324768bf6a411f1d',
+            # 0.8.127 adjusts ray entry at diagonal faces only. Keep the 0.6-block margin.
+            'past-encounter.js':'66ed86c24343b643a1628963f1153c53ba49ab64ef52a8c17ce2a42b4e671ff1',
             'past-policy.js':'88bb91aedeb1919237cece273411a657216a274261f8fbe0c557fe3a3e68aa01',
             'past-music.js':'1a174ff52a079dab292b1d3a9dafb0f5c36814457012365625add1294c75e044',
         }

@@ -46,7 +46,7 @@ assert(!buttons(page('library/preview')).includes('Vista de administrador'));
 assert(!buttons(page('library/preview/1')).includes('Impostor'));
 assert(buttons(page('library/preview/1',true)).includes('Impostor'));
 const creatureIcons=page('library/preview/1',true).rows.slice(0,-1).map(r=>r.icon);
-assert.equal(creatureIcons.length,35);
+assert.equal(creatureIcons.length,39);
 for(const r of page('library/preview/1',true).rows.slice(0,-1)){
  const art=page(r.page,true).rows[0].icon;
  assert.equal(art,r.icon.replace('/mob_','/motion_'));
@@ -145,7 +145,7 @@ const unlocked=()=>buttons(page('library/open/1')).filter(t=>t!=='???'&&t!=='Vol
 assert.deepEqual(unlocked(),[]);
 const sealedCreatures=page('library/open/1').rows.slice(0,-1);
 const recordsForSeal=[...context.guideIndex().byId.values()].filter(r=>r.chapter===1);
-assert.equal(sealedCreatures.length,35);
+assert.equal(sealedCreatures.length,39);
 const reasons={};
 for(const [i,row] of sealedCreatures.entries()){
  const key=recordsForSeal[i].id,route=context.lockedRoute(1,key);
@@ -154,7 +154,7 @@ for(const [i,row] of sealedCreatures.entries()){
  assert.ok(hint&&!hint.includes('avanzar la línea'),key);
  reasons[route]=(reasons[route]||0)+1;
 }
-assert.deepEqual(reasons,{'locked-week':8,'locked-guardian':2,'locked-beast':5,'locked-rift':6,'locked-sighting':12,'locked-future':2});
+assert.deepEqual(reasons,{'locked-week':12,'locked-guardian':2,'locked-beast':5,'locked-rift':6,'locked-sighting':12,'locked-future':2});
 assert.ok(!context.guideIndex().read('warland:thermal_creeper_prototype').runs.some(([msg,id])=>msg==='calor'&&id==='warland:coraza_eco'));
 const props=new Map();
 p.getDynamicProperty=k=>props.get(k);
@@ -277,7 +277,14 @@ assert.match(page('members').body,/1 miembro$/);
 assert.match(page('members').rows[0].icon,/crown$/);
 vm.runInContext(source('team-style'),context);
 assert.equal(vm.runInContext('teamNameKey',context)('§6Dona §bAmiguitos'),'dona amiguitos');
-assert.throws(()=>context.validateTeamName('§6Dona §bAmiguitos'));
+assert.equal(context.validateTeamName('§6Dona §bAmiguitos'),'§6Dona §bAmiguitos');
+for(const bad of ['§kTest','§rTest','§a§bTest','Test§','Test§a','§a Test','Test§gA','A§rBc','§0Ab','A'.repeat(21)])assert.throws(()=>context.validateTeamName(bad));
+assert.equal(context.validateTeamName('§6a'.repeat(20)).length,60);
+const strokes=context.teamColorRanges('Dona Amiguitos');
+let colored=context.paintTeamName('Dona Amiguitos',strokes[0],6);
+colored=context.paintTeamName(colored,strokes[2],11);
+assert.equal(colored,'§6Dona §bAmiguitos');
+assert.equal(context.paintTeamName(colored,strokes[3],12),'§cD§6ona §bAmiguitos');
 assert.throws(()=>context.validateTeamName('&4Dona'));
 assert.throws(()=>context.validateTeamName('§6A §b'));
 assert.throws(()=>context.validateTeamName('D o  ble'));
@@ -327,6 +334,33 @@ for(const [sport,stadium,day] of [['soccer_ball','Brasa',13],['frisbee','Fulgor'
  textLink('warland:'+sport,'Reto del día '+day,'warland_venue:agenda');
 }
 for(const prefix of ['light','dark'])textLink('warland_meteor:'+prefix+'_ingot','lingote sin refinar','warland_meteor:raw_'+prefix+'_ingot');
+// R251. Test advances from the Windows client's Mojangles and the space available in the real controls.
+{
+ const measure=context.textWidth;
+ assert.equal(measure(' '),5);
+ assert.equal(measure('su fondo sin perder de vista el'),168);
+ assert.equal(measure('flkí'),19);
+ const header=book.illustrated.controls.find(x=>x.name_sheet).name_sheet;
+ const ordinary=book.entry.controls.find(x=>x.ordinary).ordinary;
+ const caption=ordinary.controls.find(x=>x.hit).hit.controls.find(x=>x.caption).caption;
+ const fits=(text,box)=>{
+  const scale=box.font_scale_factor??1;let lines=1,row='';
+  for(const word of text.split(' ')){
+   assert(measure(word)*scale<=box.size[0],text);
+   const next=row?row+' '+word:word;
+   if(measure(next)*scale>box.size[0]){lines++;row=word}else row=next;
+  }
+  assert(lines*10*scale<=box.size[1],text+' needs '+lines+' lines');
+ };
+ for(const card of graph.byId.values())fits(card.title,caption);
+ for(const id of ['warland_meteor:raw_dark_ingot','warland_meteor:centipede_fragment'])fits(graph.byId.get(id).title,header);
+ assert(caption.offset[1]+caption.size[1]<=ordinary.size[1]);
+ const sample=context.inlinePage({rows:[{}],runs:[['su fondo sin perder de vista el']]}).rows;
+ assert.equal(sample.length,3);
+ assert.equal(sample[2].text,'el');
+}
+
+
 const encodedY=(row,i)=>i+decode(row.token,'89abcdefo');
 const synthetic=context.inlinePage({rows:[{}],runs:[['A\nB\r\nC\n\nD']]}).rows;
 assert.deepEqual(Array.from(synthetic,(r,i)=>i&&encodedY(r,i)),[0,4,18,32,53]);
@@ -406,7 +440,7 @@ for(const r of pages){
 }
 assert.deepEqual(orphan,[]);console.log('Reading height',maxHeight);
 assert(!page('library/preview/2/minecraft:diamond/build',true).recipe);
-assert.equal(pages.length,194);
+assert.equal(pages.length,198);
 assert(!context.paginate(page('library/open/4/event_colossi')).rows.some(r=>r.id==='warland_meteor:geode_colossus'));
 assert(!page('library/open/4/event_colossi').rows.some(r=>r.text==='Coloso de Geoda'));
 props.set('warland_venue:observed_geode_colossus',true);
@@ -465,4 +499,50 @@ assert.equal(page('library/preview/5/warland_meteor:colossus_fragment/build',tru
 assert(!page('library/open/2/warland:geoda_eco/build').guide);
 assert.match(JSON.stringify(book.reference_entry),/button.form_button_click/);
 assert.equal(book.reference_body.controls[0].links.factory.control_ids.button,'warland_book.reference_entry');
+// A menu can stay open while the next tier unlocks or a new day starts.
+// An old response must not replace the current pin or hide a newer one.
+{
+ const instant=Date.UTC(2026,11,21,4,59,59,990);
+ let now=instant,marker,writes=0;
+ const clock=context.Date;
+ context.Date=class extends Date{static now(){return now}};
+ try{
+  const account=context.createAccount('p','Prueba',false);
+  const state={teams:[],records:new Map(),w3:{sync(){},repo:{get:()=>account}}};
+  const player={getDynamicProperty:()=>marker,setDynamicProperty:(k,v)=>{assert.equal(k,'warland:book_pin');marker=v;writes++}};
+  const open=()=>context.journal(state,player,{id:'p'},account,'main',false,{}).rows[6];
+  const assign=()=>context.assignDailyMissions(account,now,defs);
+  const stale=row=>{
+   const before=[writes,marker,JSON.stringify(account)];
+   assert.throws(()=>row.run(),/misión cambió/);
+   assert.deepEqual([writes,marker,JSON.stringify(account)],before);
+  };
+  assign();
+  const d=context.localDay(now);
+  const early=open();
+  context.advanceMission(account,now,'easy','e',500);
+  early.run();assert.equal(marker,d+':easy');
+  const hide=open();
+  context.advanceMission(account,now,'easy','e',600000);
+  assert.equal(context.rewardCompletedMissions(account,now).length,1);
+  open().run();assert.equal(marker,d+':medium');
+  stale(hide);
+  const last=open();
+  now+=20;assign();
+  assert.notEqual(context.localDay(now),d);
+  open().run();stale(last);
+  const replaced=open();
+  account.days[context.localDay(now)].easy.id='revision';
+  stale(replaced);
+  open().run();assert.equal(marker,undefined);
+  const late=open();
+  for(const [tier,id,n] of [['easy','revision',600000],['medium','m',8],['hard','h',16]]){
+   context.advanceMission(account,now,tier,id,n);
+   assert.equal(context.rewardCompletedMissions(account,now).length,1);
+  }
+  stale(late);assert.equal(account.balance,7);
+ }finally{
+  if(clock===undefined)delete context.Date;else context.Date=clock;
+ }
+}
 console.log('PASS',pages.length,'guide entries with links and discovery guards');

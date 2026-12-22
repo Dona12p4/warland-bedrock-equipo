@@ -32,7 +32,7 @@ export const days=[
  ['El último amanecer','minute',30,'Juega 30 minutos','enchanted_golden_apple',1]
 ];
 export const labels={bread:'Pan',totem_of_undying:'Tótem de inmortalidad',cooked_beef:'Filete',torch:'Antorcha',iron_ingot:'Hierro',golden_apple:'Manzana dorada',diamond:'Diamante',ender_pearl:'Perla de Ender',golden_carrot:'Zanahoria dorada',glow_ink_sac:'Saco de tinta brillante',amethyst_shard:'Fragmento de amatista',cooked_chicken:'Pollo cocido',firework_rocket:'Cohete',gold_ingot:'Oro',prismarine_crystals:'Cristales de prismarina',lantern:'Farol',emerald:'Esmeralda',prismarine_shard:'Fragmento de prismarina',redstone:'Redstone',bone_meal:'Polvo de hueso',enchanted_golden_apple:'Manzana dorada encantada'};
-export const denizens=new Set(['pescador','sierpe','cascajo','mordebrote','voltaica','regente'].map(n=>'warland:'+n));
+export const denizens=new Set(['pescador','sierpe','cascajo','mordebrote','voltaica','regente','sapo_voltio','zancuda','colmillo'].map(n=>'warland:'+n));
 export function mining(id){
  if(/^warland:veta_(eco|brasa|corona)$/.test(id))return 'metal';
  if(id==='warland:umbral_resina')return 'resin';

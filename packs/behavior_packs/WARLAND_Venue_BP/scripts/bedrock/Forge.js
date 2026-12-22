@@ -618,14 +618,33 @@ export function forgeRecoveryReport(p) {
     if (!r)
         return `${p.name}: sin recibo de compra nuevo.`;
     const c = inventory(p);
-    const disputed = r.stage === 'conflict' && r.plan.changes[r.applied] && (!r.cursorState || r.cursorState === 'unknown');
-    return `${p.name} · ${r.id} · ${r.stage} · ${r.plan.recipe}\n` + r.plan.changes.map(ch => {
-        const now = snapshot(c.getItem(ch.slot));
+    const changes = r.plan.changes, last = changes.length - 1;
+    const delivery = changes[last], slot = delivery.slot + 1;
+    const current = changes.map(ch => snapshot(c.getItem(ch.slot)));
+    // El registro confirma un prefijo. Solo la siguiente escritura puede estar en duda.
+    // La presencia actual de la pieza es un dato separado y limitado a esta ranura.
+    const piece = current[last];
+    const identified = piece?.typeId === delivery.after.typeId && piece.metadata.properties?.[FORGE_RECEIPT] === r.id;
+    const lines = [p.name + ' · ' + r.id + ' · ' + r.stage + ' · ' + r.plan.recipe];
+    if (r.stage === 'aborted')
+        lines.push('Compra cancelada.');
+    else if (r.applied < last)
+        lines.push('Sin llegar al paso de entrega.');
+    else
+        lines.push(r.applied === last ? 'Entrega sin confirmar.' : 'Entrega confirmada en el recibo.');
+    if (identified)
+        lines.push('Pieza con este recibo en la ranura ' + slot + '.');
+    else if (r.applied >= last)
+        lines.push('La pieza no se identifica en la ranura ' + slot + '. Comprueba si se movió.');
+    if (r.stage === 'conflict' && r.applied < last && (!r.cursorState || r.cursorState === 'unknown'))
+        lines.push('No consta si se cobró la ranura ' + (changes[r.applied].slot + 1) + '.');
+    if (r.stage === 'conflict' || r.stage === 'applying')
+        lines.push('Conserva los objetos sin moverlos y revisa el recibo antes de reintentar.');
+    return lines.join('\n') + '\n' + changes.map((ch, i) => {
+        const now = current[i];
         const known = sameItem(now, ch.after) ? 'después' : sameItem(now, ch.before) ? 'antes' : 'AJENA';
         return `Ranura ${ch.slot + 1}: ${known}. Actual: ${now?.typeId ?? 'vacía'} ×${now?.amount ?? 0}; antes ${ch.before?.typeId ?? 'vacía'} ×${ch.before?.amount ?? 0}; después ${ch.after?.typeId ?? 'vacía'} ×${ch.after?.amount ?? 0}.`;
-    }).join('\n') + (disputed
-        ? '\nNo consta si se cobró la ranura ' + (r.plan.changes[r.applied].slot + 1) + '. Conserva los objetos sin moverlos. Se requiere revisar el recibo antes de continuar.'
-        : '\nSi hay AJENA, conserva los objetos y devuelve manualmente la pieza/materiales nativos a su ranura original antes de reintentar. No se fabrican devoluciones.');
+    }).join('\n');
 }
 export function retryForgeRecovery(admin, p) {
     requireVenueOperator(admin);

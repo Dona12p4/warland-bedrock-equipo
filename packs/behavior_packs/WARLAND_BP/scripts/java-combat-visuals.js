@@ -1,4 +1,4 @@
-import {inHudFilm,badgeSlot,phaseSlot} from './hud-timing.js';
+import {inHudFilm,badgeSlot,phaseSlot,roomPanels} from './hud-timing.js';
 import {world,system,GameMode} from '@minecraft/server';
 import {WEAPONS,chargeAt} from './java-combat-rules.js';
 
@@ -13,7 +13,8 @@ export function createCombatVisuals(){
  return {
   update(p,{s,item,weapon},ready){
    let v=views.get(p.id);if(!v){v={last:-1000,visible:false,needsClear:true,count:0,cycles:0};views.set(p.id,v);}
-   if(phaseSlot(p.id,system.currentTick)||p.getDynamicProperty('warland:devour_recovery')){
+   // The arcade owns this player's title until release, including any initial OFF packet.
+   if(roomPanels.has(p.id)||phaseSlot(p.id,system.currentTick)||p.getDynamicProperty('warland:devour_recovery')){
     // Only the indicator yields. Do not touch lastReset or damage readiness.
     v.visible=false;v.needsClear=false;v.last=s.lastReset;v.packet=undefined;return;
    }

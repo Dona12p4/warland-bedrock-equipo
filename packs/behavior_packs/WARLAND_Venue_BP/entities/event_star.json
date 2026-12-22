@@ -5,7 +5,9 @@
       "identifier": "warland_venue:event_star",
       "is_spawnable": false, "is_summonable": true, "is_experimental": false,
       "properties": {
-        "warland_venue:star_view": {"type":"int","range":[0,4],"default":0,"client_sync":true},
+        "warland_venue:star_on": {"type":"int","range":[0,1],"default":0,"client_sync":true},
+        "warland_venue:star_seed": {"type":"int","range":[0,1],"default":0,"client_sync":true},
+        "warland_venue:star_species": {"type":"int","range":[0,7],"default":0,"client_sync":true},
         "warland_venue:star_x": {"type":"int","range":[-4095,4095],"default":0,"client_sync":true},
         "warland_venue:star_z": {"type":"int","range":[-4095,4095],"default":0,"client_sync":true},
         "warland_venue:star_hx": {"type":"int","range":[-7400,7400],"default":0,"client_sync":true},

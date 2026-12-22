@@ -178,7 +178,7 @@ world.afterEvents.worldLoad.subscribe(() => {
     }
 });
 world.afterEvents.playerSpawn.subscribe(({ player, initialSpawn }) => { if (initialSpawn)
-    system.run(() => { if (ready)
+    system.run(() => { if (ready && player.isValid)
         join(player); }); });
 world.beforeEvents.playerLeave.subscribe(({ player }) => {
     const session = sessions.get(player.id);

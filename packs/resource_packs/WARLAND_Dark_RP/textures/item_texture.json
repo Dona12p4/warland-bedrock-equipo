@@ -184,6 +184,18 @@
     },
     "wl_egg_voltaica": {
       "textures": "textures/items/warland_eggs/voltaica"
+    },
+    "wl_egg_sapo_voltio": {
+      "textures": "textures/items/warland_eggs/sapo_voltio"
+    },
+    "wl_egg_trepabasalto": {
+      "textures": "textures/items/warland_eggs/trepabasalto"
+    },
+    "wl_egg_zancuda": {
+      "textures": "textures/items/warland_eggs/zancuda"
+    },
+    "wl_egg_colmillo": {
+      "textures": "textures/items/warland_eggs/colmillo"
     }
   }
 }

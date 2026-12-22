@@ -8,8 +8,32 @@ const wait=t=>new Promise(r=>system.runTimeout(r,t)),active=new Set();
 const area='wl_lobby_past_return';let areaReady=false,warmVisitors=false;
 const alive=p=>p.isValid&&(p.getComponent('minecraft:health')?.currentValue??0)>0;
 const free=p=>alive(p)&&!p.hasTag(HEART_TAG)&&!p.getDynamicProperty('warland:heart_death_v1')&&world.getDynamicProperty('warland:heart_overlay_v1')!==true;
-function reserve(d){if(areaReady)return true;areaReady=!!d.runCommand(`tickingarea add circle ${cfg.spawn.x} ${cfg.spawn.y} ${cfg.spawn.z} 1 ${area} true`).successCount;return areaReady;}
-function release(d,initial=false){if((areaReady||initial)&&!active.size&&!warmVisitors){try{d.runCommand('tickingarea remove '+area)}catch{}areaReady=false;}}
+let pendingRelease=false,retryPolls=0,misses=0,wasAbsent=false;
+function reserve(d){
+ if(areaReady)return true;
+ if(pendingRelease)return false;
+ areaReady=d.runCommand('tickingarea add circle '+cfg.spawn.x+' '+cfg.spawn.y+' '+cfg.spawn.z+' 1 '+area+' true').successCount>0;
+ return areaReady;
+}
+// A rejected remove must not turn an existing area into an untracked one.
+// Retry from the existing one-second poll, without callbacks on a new lease.
+function retire(d){
+ try{
+  const n=d.runCommand('tickingarea remove '+area).successCount;
+  if(n>0||(n===0&&wasAbsent)){
+   pendingRelease=false;wasAbsent=false;misses=0;retryPolls=0;
+   return;
+  }
+  wasAbsent=n===0;
+ }catch{wasAbsent=false;}
+ pendingRelease=true;
+ retryPolls=Math.min(60,2**Math.min(6,misses++));
+}
+function release(d,initial=false){
+ if(!(areaReady||initial)||active.size||warmVisitors)return;
+ areaReady=false;
+ retire(d);
+}
 
 // Wired by the complete-addon entry point. Neither source component imports
 // another pack by a brittle filesystem-relative path.
@@ -63,6 +87,9 @@ export async function returnFromPast(p,mode,canContinue,options={}){
   // Keep the common area until Bedrock acknowledges a cross-dimension move.
   // The old dimension predicate is no longer valid once the gate is crossed.
   for(let i=0;i<120&&alive(p)&&p.dimension.id===back.dimension.id&&p.dimension.id!==d.id;i++)await wait(1);
+  if(back.dimension.id!==d.id&&alive(p)&&p.dimension.id===back.dimension.id&&free(p)&&canContinue()){
+   return fail('El lobby tardó en responder. Si sigues en la luz, vuelve a cruzarla.');
+  }
   // A personal death takes ownership. For a different player's death
   // keep this handoff pending instead of sending the traveller back.
   for(let i=0;i<150&&atGate()&&world.getDynamicProperty('warland:heart_overlay_v1')===true;i++)await wait(1);
@@ -101,6 +128,8 @@ system.runInterval(()=>{
  try{
   // Exploration can warm the exit, but must not affect weather for everyone.
   warmVisitors=world.getAllPlayers().some(p=>p.dimension.id==='warland:el_pasado'&&p.location.x<900&&p.getDynamicProperty('warland:past_bridge_seen_v1')===true);
-  const d=world.getDimension('overworld');if(warmVisitors)reserve(d);else release(d);
+  const d=world.getDimension('overworld');
+  if(pendingRelease&&!active.size&&--retryPolls<=0)retire(d);
+  if(warmVisitors)reserve(d);else release(d);
  }catch{}
 },20);

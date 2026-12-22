@@ -61,7 +61,7 @@ test('a failed start never suppresses the next 20 minutes',()=>{
 });
 function fixture(){
  const a=player('a'),b=player('b'),players=[a,b],calls=[];
- const ctx=vm.createContext({world:{getAllPlayers:()=>players,afterEvents:{playerLeave:{subscribe(){}},playerSpawn:{subscribe(){}}}},
+ const ctx=vm.createContext({originReturnState:()=>1,world:{getAllPlayers:()=>players,afterEvents:{playerLeave:{subscribe(){}},playerSpawn:{subscribe(){}}}},
   registerPastFilmRecovery(){},system:{runInterval(){}},InputPermissionCategory:{},PAST:{filmTag:'film'},
   requireAccess(p){if(!p.isValid||!p.admin)throw Error('denied')},pastDebug:()=>({film:null}),releaseRoom(){},restoreLoading(){},
   async startPastFilm(p,first){calls.push([p.id,first]);return true}

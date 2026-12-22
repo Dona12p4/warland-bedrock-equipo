@@ -101,3 +101,66 @@ test('The combat extension of a badge on the triggering tick cannot swallow the 
  tick(182);c.cards.updateDiscoveries();tick(184);
  assert.equal(tx.filter(([,s])=>s==='§6FASE II').length,1);
 });
+
+test('Arcade keeps its title through a swing and the initial meter cleanup, only for that player',()=>{
+ for(const kind of ['rodillos','ruleta','memoria','reflejos','sala']){
+  for(const first of ['swing','clear']){
+   const {p,c,tx,tick,attack,swing,mission,update}=lab();
+   const visual=c.createCombatVisuals(),other=[];
+   const q={...p,id:'other',onScreenDisplay:{setTitle:t=>other.push(t)}};
+   c.panel(p,kind,'credit');
+   assert.match(tx[0][1],/^WL_SALA/);
+   tick(102);
+   visual.update(q,attack,true);
+   assert.match(other[0],/^WL_ATK\|\d/);
+   if(first==='swing')swing();
+   else visual.update(p,attack,false);
+   mission.progress+=1000;
+   update();
+   assert.equal(tx.length,1,kind+' '+first+' replaced the room');
+   assert.equal(c.combatVisualActive(p.id),false);
+   assert.equal(attack.s.lastReset,99);
+   tick(103);
+   c.releasePanel(p);
+   assert.equal(tx.at(-1)[1],' ');
+   assert.equal(vm.runInContext('inPanel',c)(p.id),false);
+   swing();
+   assert.equal(tx.at(-1)[1],'WL_ATK|'+Math.round(4/12*20)*5);
+   tick(130);swing();update();
+   assert.match(tx.at(-1)[1],/1:02\/10:00/);
+  }
+ }
+});
+
+function gateEffects(){
+ const system={currentTick:100},inside=new Map(),flags=new Set();
+ let effect;
+ const p={id:'p',addTag:k=>flags.add(k),removeTag:k=>flags.delete(k),hasTag:k=>flags.has(k),getDynamicProperty(){},
+  playSound(){},spawnParticle(){},getHeadLocation(){},runCommand(){},onScreenDisplay:{setTitle(){}},
+  getEffect(){return effect&&effect.end>system.currentTick?{amplifier:effect.level,duration:effect.end-system.currentTick}:undefined},
+  addEffect(name,duration,{amplifier}){assert.equal(name,'nausea');effect={end:system.currentTick+duration,level:amplifier}},
+  removeEffect(name){assert.equal(name,'nausea');effect=undefined}};
+ const code=source('lobby-gates','WARLAND_Lobby');
+ const c=vm.createContext({system,inside,world:{getDynamicProperty(){}},MARKET_HOLD:40,marketGate:undefined,funTravel:undefined});
+ vm.runInContext(code.slice(code.indexOf("const tag='warland_lobby_gate'"),code.indexOf('world.afterEvents.playerLeave')),c);
+ return {enter:()=>c.contact(p,{key:'tienda'}),leave:()=>c.leave(p),at:t=>system.currentTick=t,
+  apply:(end,level=0)=>effect={end,level},fx:()=>effect};
+}
+test('Gate nausea clears or refreshes only its own pulse',()=>{
+ const g=gateEffects();g.enter();assert.deepEqual(g.fx(),{end:250,level:0});
+ g.at(162);g.enter();assert.deepEqual(g.fx(),{end:312,level:0});
+ g.at(165);g.leave();assert.equal(g.fx(),undefined);
+ const other=gateEffects();other.apply(250);other.enter();other.leave();assert.equal(other.fx().end,250);
+});
+test('Gate nausea leaves external close renewals intact on departure',()=>{
+ for(const extension of [1,2,3,4,30]){
+  const g=gateEffects();g.enter();g.at(110);g.apply(250+extension);g.at(112);g.leave();
+  assert.deepEqual(g.fx(),{end:250+extension,level:0});
+ }
+});
+test('Gate nausea leaves next external level or expiry intact during a long charge',()=>{
+ for(const [end,level] of [[251,0],[252,0],[253,0],[250,1]]){
+  const g=gateEffects();g.enter();g.at(110);g.apply(end,level);g.at(164);g.enter();
+  assert.deepEqual(g.fx(),{end,level});g.leave();assert.deepEqual(g.fx(),{end,level});
+ }
+});

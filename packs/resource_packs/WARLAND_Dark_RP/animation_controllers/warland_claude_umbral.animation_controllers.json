@@ -1,0 +1,1583 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.warland.sierpe.gestos": {
+   "initial_state": "reposo",
+   "states": {
+    "reposo": {
+     "animations": [
+      "reposo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "embestida": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "reptar": "(q.property('warland:maniobra') ?? 0) != 1 && (v.wl_moving ?? 0)"
+      }
+     ]
+    },
+    "embestida": {
+     "animations": [
+      "embestida"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0 && !(v.wl_moving ?? 0)"
+      },
+      {
+       "reptar": "(q.property('warland:maniobra') ?? 0) != 1 && (v.wl_moving ?? 0)"
+      }
+     ]
+    },
+    "reptar": {
+     "animations": [
+      "reptar"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0 && !(v.wl_moving ?? 0)"
+      },
+      {
+       "embestida": "(q.property('warland:maniobra') ?? 0) == 1"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.pescador.gestos": {
+   "initial_state": "reposo",
+   "states": {
+    "reposo": {
+     "animations": [
+      "reposo"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "recoger": {
+     "animations": [
+      "recoger"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "ocultarse": {
+     "animations": [
+      "ocultarse"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "emboscada": {
+     "animations": [
+      "emboscada"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "trampa": {
+     "animations": [
+      "trampa"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "trepar": {
+     "animations": [
+      "trepar"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "rugido": {
+     "animations": [
+      "rugido"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "salto": {
+     "animations": [
+      "salto"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "agarre": {
+     "animations": [
+      "agarre"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "soltar": {
+     "animations": [
+      "soltar"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "correr": {
+     "animations": [
+      "correr"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "subir": "(q.property('warland:maniobra') ?? 0) == 11"
+      }
+     ]
+    },
+    "subir": {
+     "animations": [
+      "subir"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "recoger": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "ocultarse": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "emboscada": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trampa": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "rugido": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "salto": "(q.property('warland:maniobra') ?? 0) == 7"
+      },
+      {
+       "agarre": "(q.property('warland:maniobra') ?? 0) == 8"
+      },
+      {
+       "soltar": "(q.property('warland:maniobra') ?? 0) == 9"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 10"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.sapo_voltio.gestos": {
+   "initial_state": "reposo",
+   "states": {
+    "reposo": {
+     "animations": [
+      "reposo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "lengua": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "saltar": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "descarga": "(q.property('warland:maniobra') ?? 0) == 3"
+      }
+     ]
+    },
+    "lengua": {
+     "animations": [
+      "lengua"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "saltar": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "descarga": "(q.property('warland:maniobra') ?? 0) == 3"
+      }
+     ]
+    },
+    "saltar": {
+     "animations": [
+      "saltar"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "lengua": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descarga": "(q.property('warland:maniobra') ?? 0) == 3"
+      }
+     ]
+    },
+    "descarga": {
+     "animations": [
+      "descarga"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "lengua": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "saltar": "(q.property('warland:maniobra') ?? 0) == 2"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.zancuda.gestos": {
+   "initial_state": "reposo",
+   "states": {
+    "reposo": {
+     "animations": [
+      "reposo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "arponazo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "planear": "(q.property('warland:maniobra') ?? 0) == 2"
+      }
+     ]
+    },
+    "arponazo": {
+     "animations": [
+      "arponazo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "planear": "(q.property('warland:maniobra') ?? 0) == 2"
+      }
+     ]
+    },
+    "planear": {
+     "animations": [
+      "planear"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "arponazo": "(q.property('warland:maniobra') ?? 0) == 1"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.colmillo.gestos": {
+   "initial_state": "colgado",
+   "states": {
+    "colgado": {
+     "animations": [
+      "colgado"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "tajo": {
+     "animations": [
+      "tajo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "descenso": {
+     "animations": [
+      "descenso"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "correr": {
+     "animations": [
+      "correr"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "colmillazo": {
+     "animations": [
+      "colmillazo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "trepar": {
+     "animations": [
+      "trepar"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "techo": {
+     "animations": [
+      "techo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "colgarse": "(q.property('warland:maniobra') ?? 0) == 7"
+      }
+     ]
+    },
+    "colgarse": {
+     "animations": [
+      "colgarse"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "colgado": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "tajo": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "descenso": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "correr": "(q.property('warland:maniobra') ?? 0) == 3"
+      },
+      {
+       "colmillazo": "(q.property('warland:maniobra') ?? 0) == 4"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 5"
+      },
+      {
+       "techo": "(q.property('warland:maniobra') ?? 0) == 6"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.trepabasalto.gestos": {
+   "initial_state": "reposo",
+   "states": {
+    "reposo": {
+     "animations": [
+      "reposo"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "lamer": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "escupir": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 3"
+      }
+     ]
+    },
+    "lamer": {
+     "animations": [
+      "lamer"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "escupir": "(q.property('warland:maniobra') ?? 0) == 2"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 3"
+      }
+     ]
+    },
+    "escupir": {
+     "animations": [
+      "escupir"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "lamer": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "trepar": "(q.property('warland:maniobra') ?? 0) == 3"
+      }
+     ]
+    },
+    "trepar": {
+     "animations": [
+      "trepar"
+     ],
+     "blend_transition": 0.22,
+     "transitions": [
+      {
+       "reposo": "(q.property('warland:maniobra') ?? 0) == 0"
+      },
+      {
+       "lamer": "(q.property('warland:maniobra') ?? 0) == 1"
+      },
+      {
+       "escupir": "(q.property('warland:maniobra') ?? 0) == 2"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.astado.gestos": {
+   "initial_state": "sueno",
+   "states": {
+    "sueno": {
+     "animations": [
+      "sueno"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "despertar": {
+     "animations": [
+      "despertar"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "marcha": {
+     "animations": [
+      "marcha"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "cornamenta": {
+     "animations": [
+      "cornamenta"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "polen": {
+     "animations": [
+      "polen"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "agotamiento": {
+     "animations": [
+      "agotamiento"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "caida": {
+     "animations": [
+      "caida"
+     ],
+     "blend_transition": 0.35,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "alerta": {
+     "animations": [
+      "alerta"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "acecho": {
+     "animations": [
+      "acecho"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "embestida": {
+     "animations": [
+      "embestida"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "pisoton": {
+     "animations": [
+      "pisoton"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "mordisco": {
+     "animations": [
+      "mordisco"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "coz": "q.property('warland:gesto') == 12"
+      }
+     ]
+    },
+    "coz": {
+     "animations": [
+      "coz"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "sueno": "q.property('warland:gesto') == 0"
+      },
+      {
+       "despertar": "q.property('warland:gesto') == 1"
+      },
+      {
+       "marcha": "q.property('warland:gesto') == 2"
+      },
+      {
+       "cornamenta": "q.property('warland:gesto') == 3"
+      },
+      {
+       "polen": "q.property('warland:gesto') == 4"
+      },
+      {
+       "agotamiento": "q.property('warland:gesto') == 5"
+      },
+      {
+       "caida": "q.property('warland:gesto') == 6"
+      },
+      {
+       "alerta": "q.property('warland:gesto') == 7"
+      },
+      {
+       "acecho": "q.property('warland:gesto') == 8"
+      },
+      {
+       "embestida": "q.property('warland:gesto') == 9"
+      },
+      {
+       "pisoton": "q.property('warland:gesto') == 10"
+      },
+      {
+       "mordisco": "q.property('warland:gesto') == 11"
+      }
+     ]
+    }
+   }
+  },
+  "controller.animation.warland.voltaica.gestos": {
+   "initial_state": "reposo",
+   "states": {
+    "reposo": {
+     "animations": [
+      "reposo"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "pulso": "q.property('warland:maniobra') == 1"
+      }
+     ]
+    },
+    "pulso": {
+     "animations": [
+      "pulso"
+     ],
+     "blend_transition": 0.25,
+     "transitions": [
+      {
+       "reposo": "q.property('warland:maniobra') == 0"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

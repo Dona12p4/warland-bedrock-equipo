@@ -1,4 +1,4 @@
-import { tickPlayers } from './TickPlayers.js';
+import { tickPlayers } from "./TickPlayers.js";
 import { world, system } from "@minecraft/server";
 import { sportsWorldState } from "./WorldStateAdapter.js";
 const KEY = "warland:dummy_test_enabled";

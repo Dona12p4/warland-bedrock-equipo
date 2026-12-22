@@ -1,6 +1,6 @@
+import { actionBar } from './ActionBar.js';
 import { travelBlocked, blockedTravelHint } from './MobilityPolicy.js';
 import { tickPlayers } from './TickPlayers.js';
-import { actionBar } from './ActionBar.js';
 import { world, system, Player, EntityDamageCause, EntitySwingSource } from '@minecraft/server';
 import { SHADOW as C, SHADOW_TEXT as T, shadowHudText, shadowHeading, sweptCells, passableForShadow, shadowMotion, shadowGroundBoost, shadowPhase } from '../equipment/ShadowStep.js';
 import { AbilityClock, readCooldown, reserveCooldown } from '../equipment/Cooldowns.js';
@@ -261,7 +261,7 @@ export function registerShadowDaggers() {
         // Sin daño añadido ni pasiva de escudo: esta requiere la prueba de bloqueo.
     });
     world.afterEvents.playerDimensionChange.subscribe(({ player }) => {
-        // Stop movement without resetting the attack clock or inventory.
+        // Detiene el movimiento sin reiniciar el reloj de ataque ni tocar el inventario.
         dashes.delete(player.id);
         queued.delete(player.id);
         pressed.delete(player.id);

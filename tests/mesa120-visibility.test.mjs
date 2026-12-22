@@ -47,7 +47,7 @@ test('Where discovery permissions hide references, every article fits and links 
  }
  console.log('Visibility',coverage.length,tally,tallest,'issues',bad.length,JSON.stringify(bad.slice(0,6)));
  if(process.env.MESA_PAGE_AUDIT)fs.writeFileSync(process.env.MESA_PAGE_AUDIT,JSON.stringify({coverage,tally,tallest,bad},null,2));
- assert.equal(coverage.length,194);assert.ok(tallest<512);assert.equal(bad.length,0);
+ assert.equal(coverage.length,198);assert.ok(tallest<512);assert.equal(bad.length,0);
 });
 test('Locked event hint uses the actual sight radius for all five creatures and Back preserves region history',()=>{
  const locked=page('library/open/1/locked-beast');
@@ -176,6 +176,12 @@ test('Safari keeps undiscovered names hidden and one ray can look past loose pic
  assert.ok(missing().length>30);assert.ok(missing().every(row=>row.text==='???'));
  gc.registerGoals();
  const see=(...types)=>{ids=types;tasks.get(20)();tasks.get(2)()};
+ p.getComponent=()=>({currentValue:0});
+ see('warland:candil');see('warland_meteor:golden_owl');
+ assert.equal(notices.length,0);
+ assert.equal(props.has('warland:wildlife_1'),false);
+ assert.equal(props.has('warland:colossi_seen_1'),false);
+ p.getComponent=()=>({currentValue:20});
  see('minecraft:player','warland:candil');see('minecraft:cow','warland:candil');assert.equal(notices.length,0);
  see('minecraft:item','minecraft:arrow','warland:candil','warland:cascajo');assert.deepEqual(notices,['warland:candil']);
  see('minecraft:item','warland_meteor:golden_owl');

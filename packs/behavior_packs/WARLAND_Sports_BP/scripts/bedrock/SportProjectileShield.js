@@ -1,4 +1,4 @@
-import { tickPlayers } from './TickPlayers.js';
+import { tickPlayers } from "./TickPlayers.js";
 import { system, world } from "@minecraft/server";
 const targets = new Set(["warland:soccer_ball_entity", "warland:frisbee_projectile", "warland:frisbee_dropped"]);
 const velocity = new Map();
@@ -50,47 +50,59 @@ world.afterEvents.projectileHitEntity.subscribe(event => {
     }
     catch { /* Bedrock may invalidate a projectile immediately after impact. */ }
 });
-// Track drops by entity lifecycle. Do not query each player's surroundings on every tick.
+// Los discos en el suelo se siguen por ciclo de vida de la entidad; no se consulta el entorno de cada jugador en cada tick.
 const drops = new Map();
-const dropped = 'warland:frisbee_dropped';
-function track({entity}) {
-    if (entity.isValid && entity.typeId === dropped) drops.set(entity.id, entity);
+const dropped = "warland:frisbee_dropped";
+function track({ entity }) {
+    if (entity.isValid && entity.typeId === dropped)
+        drops.set(entity.id, entity);
 }
 world.afterEvents.entitySpawn.subscribe(track);
 world.afterEvents.entityLoad.subscribe(track);
-world.afterEvents.entityRemove.subscribe(({removedEntityId}) => {
+world.afterEvents.entityRemove.subscribe(({ removedEntityId }) => {
     velocity.delete(removedEntityId);
     drops.delete(removedEntityId);
 });
 function recoverDrops() {
-    // A script reload can leave already loaded entities without a fresh spawn notification.
+    // Una recarga de scripts puede dejar entidades ya cargadas sin aviso de aparición.
     const visited = new Set();
     for (const player of tickPlayers()) {
         const d = player.dimension;
-        if (visited.has(d.id)) continue;
+        if (visited.has(d.id))
+            continue;
         visited.add(d.id);
         try {
-            for (const entity of d.getEntities({type: dropped})) track({entity});
-        } catch { /* Retry at the next reconciliation. */ }
+            for (const entity of d.getEntities({ type: dropped }))
+                track({ entity });
+        }
+        catch { /* Se reintenta en la siguiente conciliación. */ }
     }
 }
 system.run(recoverDrops);
 system.runInterval(recoverDrops, 100);
 system.runInterval(() => {
-    if (!drops.size) return;
+    if (!drops.size)
+        return;
     const players = tickPlayers();
     for (const [id, disc] of drops) {
-        if (!disc.isValid) { drops.delete(id); velocity.delete(id); continue; }
+        if (!disc.isValid) {
+            drops.delete(id);
+            velocity.delete(id);
+            continue;
+        }
         try {
             const p = disc.location, dim = disc.dimension.id;
             for (const player of players) {
-                if (!player.isValid || player.dimension.id !== dim) continue;
+                if (!player.isValid || player.dimension.id !== dim)
+                    continue;
                 const q = player.location;
-                if ((p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2 > 48*48) continue;
+                if ((p.x - q.x) ** 2 + (p.y - q.y) ** 2 + (p.z - q.z) ** 2 > 48 * 48)
+                    continue;
                 detachNearbyHooks(disc);
                 rememberSportVelocity(disc);
                 break;
             }
-        } catch { /* Entity unload is handled above. */ }
+        }
+        catch { /* La descarga de la entidad se gestiona arriba. */ }
     }
 }, 1);

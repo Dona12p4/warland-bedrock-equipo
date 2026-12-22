@@ -80,7 +80,7 @@ function portrait(key){
  assert.equal(b.toString('hex',0,8),'89504e470d0a1a0a');
  return {digest:createHash('sha256').update(b).digest('hex'),size:[b.readUInt32BE(16),b.readUInt32BE(20)]};
 }
-test('53 ilustraciones propias, 18 paisajes 1:1 y 54 iconos bloqueados distintos',()=>{
+test('57 ilustraciones propias, 18 paisajes 1:1 y 58 iconos bloqueados distintos',()=>{
  const h=JSON.parse(fs.readFileSync(rp+'WARLAND_UmbralLoading_RP/ui/hud_screen.json','utf8'));
  const plates=Object.entries(Object.assign({},...h.root_panel.modifications[0].value)).filter(([key])=>key.startsWith('wl_discovery_'));
  const images=new Set(),locks=new Set();
@@ -100,10 +100,10 @@ test('53 ilustraciones propias, 18 paisajes 1:1 y 54 iconos bloqueados distintos
    assert.deepEqual(hidden.size,source.size);locks.add(hidden.digest);
   }
  }
- assert.equal(images.size,53);assert.equal(regions,18);assert.equal(locks.size,18);
+ assert.equal(images.size,57);assert.equal(regions,18);assert.equal(locks.size,18);
  const dir='textures/ui/bitacora/';
  for(const f of fs.readdirSync(rp+'WARLAND_Cajero_RP/'+dir).filter(f=>f.startsWith('locked_mob_')&&f.endsWith('.png')))locks.add(portrait(dir+f.slice(0,-4)).digest);
- assert.equal(locks.size,54);
+ assert.equal(locks.size,58);
 });
 test('La minería distingue la fecha, el mundo y la herramienta y limita el aviso por persona',()=>{
  const msgs=[],ctx=vm.createContext({AMBER:'warland:ambar',ORES:['warland:veta_brasa','warland:veta_eco','warland:veta_corona'],HOME:'home',START:8,system:{currentTick:2,run:fn=>fn()}});

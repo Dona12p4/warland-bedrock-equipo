@@ -51,7 +51,7 @@ export function echoTick(tick=system.currentTick){
 }
 world.beforeEvents.itemUse.subscribe(e=>{if(e.itemStack.typeId===POTION){e.cancel=true;system.run(()=>{try{fireEcho(e.source);}catch{}});}});
 world.beforeEvents.playerInteractWithBlock.subscribe(e=>{if(e.itemStack?.typeId===POTION){e.cancel=true;if(e.isFirstEvent)system.run(()=>{try{fireEcho(e.player);}catch{}});}});
-world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>system.run(()=>{clearUmbralVision(player,!initialSpawn);if(!initialSpawn)player.setDynamicProperty(SUSPENDED_KEY,undefined);}));
+world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>system.run(()=>{if(!player.isValid)return;clearUmbralVision(player,!initialSpawn);if(!initialSpawn)player.setDynamicProperty(SUSPENDED_KEY,undefined);}));
 world.afterEvents.playerLeave.subscribe(e=>{jobs.delete(e.playerId);lastClick.delete(e.playerId);});
 world.afterEvents.playerDimensionChange.subscribe(({player})=>clearUmbralVision(player));
 world.afterEvents.itemCompleteUse.subscribe(({source,itemStack})=>{if(itemStack.typeId==='minecraft:milk_bucket'){clearUmbralVision(source,true);source.setDynamicProperty(SUSPENDED_KEY,undefined);}});

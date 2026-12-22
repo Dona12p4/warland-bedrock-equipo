@@ -1,4 +1,5 @@
 import {world} from '@minecraft/server';
+import {combatLineClear} from './java-combat-rules.js';
 // Longer native arm reach must never become attacks through solid walls.
 const melee=new Set(['warland:shadow_boss_prototype','warland:palpador_prototype','warland:rastreador_prototype','warland:garganta_abierta_prototype']);
 world.beforeEvents.entityHurt.subscribe(e=>{
@@ -10,8 +11,7 @@ world.beforeEvents.entityHurt.subscribe(e=>{
  const from={x:a.location.x,y:a.location.y+Math.min(1.5,a.typeId.includes('rastreador')?.8:1.5),z:a.location.z};
  try{
   for(const to of [b.getHeadLocation(),{...b.location,y:b.location.y+.6}]){
-   const x=to.x-from.x,y=to.y-from.y,z=to.z-from.z,length=Math.hypot(x,y,z);
-   if(length<.01||!a.dimension.getBlockFromRay(from,{x:x/length,y:y/length,z:z/length},{maxDistance:length,includeLiquidBlocks:false,includePassableBlocks:false}))return;
+   if(combatLineClear(a.dimension,from,to))return;
   }
   e.cancel=true;
  }catch{e.cancel=true;}

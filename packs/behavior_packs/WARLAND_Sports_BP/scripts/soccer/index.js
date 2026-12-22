@@ -71,6 +71,7 @@ world.beforeEvents.playerInteractWithBlock.subscribe(event => {
     if (isProtectedPitchBlock(dim, p) || isProtectedPitchBlock(dim, adjacent))
         event.cancel = true;
 });
+// La resistencia que evita el daño normal entre jugadores en la cancha vive ahora en tickPitchAccess (PitchProtection).
 // Use/interact with an empty main hand to collect an eligible ball.
 function recoverBall(player, target) {
     if (target.typeId !== BALL || !target.isValid)

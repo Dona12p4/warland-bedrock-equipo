@@ -1,5 +1,5 @@
-import { tickPlayers } from '../bedrock/TickPlayers.js';
-import { InputPermissionCategory, world } from "@minecraft/server";
+import { tickPlayers } from "../bedrock/TickPlayers.js";
+import { InputPermissionCategory } from "@minecraft/server";
 import { sameMatchField } from "../core/MatchContracts.js";
 import { discSlot, hasAnyDisc, selectedDiscState } from "./DiscHolder.js";
 import { inUltimateCourt, readUltimateFieldMatch, ultimateMember } from "./UltimateFieldData.js";

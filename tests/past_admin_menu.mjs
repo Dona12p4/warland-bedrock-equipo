@@ -25,6 +25,7 @@ Object.assign(ctx,{activeMission:()=> 'easy',teamFor(){},localDay:()=>'',W3:{mis
 vm.runInContext(read('guide-events.js'),ctx);
 vm.runInContext(read('bitacora.js'),ctx);
 Object.assign(ctx,vm.runInNewContext(read('warland3/domain.js')+'\n({heartQuote,heartCount})'));
+vm.runInContext(read('team-style.js'),ctx);
 vm.runInContext(read('inventory-menu.js'),ctx);const make=vm.runInContext('createInventoryMenu',ctx),messages=[];
 const menu=make({ready:()=>true,recordFor:()=>({id:'a'}),teams:[],w3:{insurance:{enabled:()=>false,unavailable:()=>ctx.world.gameRules.keepInventory?{title:'No necesario',reason:'Ya se conserva el inventario.'}:{title:'No disponible',reason:'Todavía no está activo.'}},ensure(){},sync(){},repo:{get:()=>({days:{'':{easy:{target:600000,progress:0,paid:false}}},balance:0,maximumHealth:20})},getSeason:()=>({startedAt:null,firstMandateAt:null})},message:(p,s)=>messages.push(s)});
 replies.push('Administración','Dimensiones','El Pasado y llegadas','Antes de la ceniza');
@@ -66,14 +67,47 @@ console.log('PASS: Administration/Beta navigation, authorized actions, hidden no
  assert(forms[0].buttons.includes('Inventarios'));assert(!forms[0].buttons.includes('Administrar OP'));
  ctx.world.getDynamicProperty=()=>beta;beta=false;
 }
-// One keyboard form creates the team without an extra colour page.
+// Un cambio de permisos durante una acción no debe generar un segundo aviso
+// al volver a dibujar una página que dejó de estar disponible.
+{
+ const original=ctx.roster;
+ const granted=ctx.world.getDynamicProperty;
+ try{
+  for (const reason of ['revoked','offline','error','revokedAfterInfo']){
+   let authorized=true;
+   const who={...player,name:'Visitante',id:'delegated',isValid:true};
+   ctx.world.getDynamicProperty=k=>k==='warland:operator_delegated'&&authorized?'Visitante':undefined;
+   ctx.roster=()=>({title:'Inventarios',body:'',rows:[{text:'Abrir',run:()=>{
+    if(reason==='revoked')authorized=false;
+    if(reason==='offline')who.isValid=false;
+    throw Error('Selección interrumpida');
+   }},{text:'Volver',page:'powers'}]});
+   const size=messages.length;
+   forms.length=0;replies.push('Abrir');
+   ctx.ActionFormData=class extends Form {
+    async show(){
+     if(this.label==='WL * WARLAND'&&reason==='revokedAfterInfo')authorized=false;
+     return super.show();
+    }
+   };
+   await menu.open(who,'inventories');
+   assert.equal(messages.length,size,reason);
+   assert.deepEqual(forms.map(f=>f.title),['WL > Inventarios',...(reason==='offline'?[]:['WL * WARLAND']),...(reason==='error'?['WL > Inventarios']:[])],reason);
+   who.isValid=authorized=true;
+   forms.length=0;await menu.open(who,'inventories');
+   assert.equal(forms.length,1,'El menú queda libre');
+  }
+ }finally{ctx.world.getDynamicProperty=granted;ctx.roster=original;ctx.ActionFormData=Form}
+}
+// The keyboard closes before a separate, exclusive color route opens.
 const saved=[];
 class Editor extends Form {
  textField(_k,_l,options){this.initial=options.defaultValue;return this;}
- submitButton(label){assert.equal(label,'Guardar');return this;}
+ submitButton(label){assert.equal(label,'Elegir color');return this;}
  async show(){
   if(this.label==='WL > Equipo')return {canceled:true};
   if(this.label==='WARLAND | Equipos')return saved.length?{canceled:true}:{selection:6};
+  if(this.label==='[WLUI1|equipos|paleta]Colores del equipo'){assert.equal(this.buttons.length,20);return {selection:19};}
   assert.equal(this.label,'WL_TEAM|Nuevo equipo');
   return {canceled:false,formValues:[' Dona Amiguitos ']};
  }
@@ -91,7 +125,7 @@ class Rename extends Editor {
  async show(){
   screens.push(this.label);
   if(this.label==='WL > Equipo')return saved.length>1?{canceled:true}:{selection:this.buttons.indexOf('Cambiar nombre')};
-  if(this.label==='WL + Renombrar equipo')return {selection:edits?2:0};
+  if(this.label==='[WLUI1|equipos|paleta]Colores del equipo')return {selection:19};
   if(this.label==='WL_TEAM|Renombrar equipo'){
    assert.equal(this.initial,'Dona');
    return ++edits===1?{canceled:true,cancelationReason:'busy'}:{formValues:['Dona Amigos']};
@@ -103,6 +137,41 @@ Object.assign(ctx,{ActionFormData:Rename,ModalFormData:Rename});
 await menu.open(player,'team-manage');
 assert.deepEqual(saved.at(-1),['nombre','Dona Amigos'],screens.join(' -> '));
 assert.equal(edits,2);
+// A cancelled palette must not create or rename anything. All sessions close before changing the route.
+{
+ const run=async (choices,inputs,mutate)=>{
+  const events=[], savedHere=[];let active=0,peak=0,started=false;
+  class Paint extends Form{
+   textField(_k,_l,opts){this.initial=opts.defaultValue;return this;}
+   submitButton(){return this;}
+   body(s){this.value=s;return this;}
+   async show(){
+    peak=Math.max(peak,++active);await Promise.resolve();active--;
+    if(this.label==='WL > Equipo'){if(started)return {canceled:true};started=true;return {selection:this.buttons.indexOf('Cambiar nombre')};}
+    events.push({label:this.label,initial:this.initial,preview:this.value});
+    if(this.label==='WL_TEAM|Renombrar equipo')return {formValues:[inputs.shift()]};
+    if(this.label==='[WLUI1|equipos|paleta]Colores del equipo'){
+      assert.deepEqual(this.buttons.slice(0,16),Array.from('0123456789ABCDEF'));
+      const n=choices.shift();if(n===19)mutate?.();
+      return n==='busy'?{canceled:true,cancelationReason:'busy'}:n===null?{canceled:true}:{selection:n};
+    }
+    return {canceled:true};
+   }
+  }
+  Object.assign(ctx,{ActionFormData:Paint,ModalFormData:Paint,performAction:(key,p,name)=>savedHere.push([key,name])});
+  await menu.open(player,'team-manage');assert.equal(peak,1);return {savedHere,events};
+ };
+ const cancel=await run([11,null],['Dona']);
+ assert.equal(cancel.events[1].preview,'§6Dona§r');assert.equal(cancel.savedHere.length,0);
+ const multi=await run(['busy',6,16,16,11,18,19],['Dona Amigos','Dona Amigos']);
+ assert.equal(multi.events.at(-1).preview,'§6Dona §bAmigos§r');
+ assert.deepEqual(multi.savedHere,[['nombre','§6Dona §bAmigos']]);
+ assert.deepEqual((await run([17,19],['Dona'])).savedHere,[['nombre','Dona']]);
+ assert.deepEqual((await run([16,12,11,19],['Dona'])).savedHere,[['nombre','§cD§bo§6na']]);
+ assert.equal((await run([19],['Dona'],()=>{team.id='otro';})).savedHere.length,0);
+ team.id='t';
+ Object.assign(ctx,{ActionFormData:Rename,ModalFormData:Rename});
+}
 // A real administrator can enable/disable the public catalog without touching the lobby.
 const toggles={},choices=[],shown=[];
 class TimelineForm extends Form{

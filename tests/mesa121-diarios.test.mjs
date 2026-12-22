@@ -7,11 +7,12 @@ const flush=()=>new Promise(resolve=>setImmediate(resolve));
 const proxy=()=>new Proxy({}, {get:()=>({subscribe(){}})});
 function harness(free){
  const errors=[],timers=[],intervals=[],areas=new Set(),stats={capacity:0,spawn:0,remove:0,created:0};
- const system={currentTick:0,runInterval(f,n){intervals.push({f,n})},runTimeout(f,n){timers.push({f,t:this.currentTick+n})},run(f){this.runTimeout(f,1)}};
+ const system={runJob(job){for(const _ of job){}},currentTick:0,runInterval(f,n){intervals.push({f,n})},runTimeout(f,n){timers.push({f,t:this.currentTick+n})},run(f){this.runTimeout(f,1)}};
  const d={getPlayers:()=>[],getEntities:()=>[],spawnEntity(){stats.spawn++;return {isValid:true,setRotation(){},setDynamicProperty(){}}}};
  const m={hasTickingArea:k=>areas.has(k),removeTickingArea(k){stats.remove++;areas.delete(k)},hasCapacity(){stats.capacity++;return system.currentTick>=free},async createTickingArea(k){areas.add(k);stats.created++}};
  const world={beforeEvents:proxy(),afterEvents:proxy(),getAllPlayers:()=>[],getDimension:()=>d,setDynamicProperty(){},tickingAreaManager:m};
  const c=vm.createContext({system,world,console:{warn:s=>errors.push(String(s))},tickPlayers:()=>[],report:e=>errors.push(String(e))});
+ vm.runInContext(file('AreaRecovery'),c);
  async function step(n){await flush();for(let t=0;t<n;t++){
   system.currentTick++;for(const e of timers.filter(e=>e.t===system.currentTick))e.f();
   for(const e of intervals)if(system.currentTick%e.n===0)e.f();await flush();
@@ -34,8 +35,9 @@ async function rift(missing){
  const cut=s.indexOf('        try {\n            const online',beat);
  assert(from>=0&&end>from&&start>end&&stop>start&&beat>stop&&cut>beat);
  const chamber={min:{x:0,y:52,z:0},max:{x:32,y:65,z:32}};
- Object.assign(h.c,{dim:()=>h.c.world.getDimension(),C:{area:'rift'},chamberBounds:()=>chamber,surfaceBounds:()=>chamber,save:r=>written.push(r.phase),clearRiftWave(){},floorCenter(){},pause:async()=>{},visitOpen:()=>false,
- manager:()=>({get:k=>available.has(k)?k:undefined,place:k=>placements.push(k),delete:k=>{deleted.push(k);available.delete(k)}}),backup:(r,k)=>k,say(){},nextPortalPulse:new Map()});
+ const structures=new Map(['chamber','surface'].map(k=>[k,{id:k,size:{x:33,y:14,z:33},getBlockPermutation:()=>({type:{id:'minecraft:stone'}})}]));
+ Object.assign(h.c,{storedBlock:()=>undefined,dim:()=>h.c.world.getDimension(),C:{area:'rift'},chamberBounds:()=>chamber,surfaceBounds:()=>chamber,save:r=>written.push(r.phase),clearRiftWave(){},floorCenter(){},pause:async()=>{},visitOpen:()=>false,
+ manager:()=>({get:k=>available.has(k)?structures.get(k):undefined,place:k=>placements.push(k.id),delete:k=>{deleted.push(k);available.delete(k)}}),backup:(r,k)=>k,say(){},nextPortalPulse:new Map()});
  vm.runInContext("let working=false,fault=false,active={phase:'closing',s:{x:0,y:12,z:0},id:'test'};\n"+s.slice(from,end)+s.slice(start,stop)+s.slice(beat,cut)+"},10);",h.c);
  await h.step(100);
  return {missing,intervals:10,placementCount:placements.length,firstPlacements:placements.slice(0,3),deletions:deleted,phaseWrites:written,errors:h.errors.length,firstError:h.errors[0],areas:h.areas.size,...h.stats};

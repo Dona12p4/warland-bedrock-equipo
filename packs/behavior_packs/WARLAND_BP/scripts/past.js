@@ -10,7 +10,7 @@ import {ActionFormData} from '@minecraft/server-ui';
 import {waitingInPast,PAST,SHOTS,ACTOR_SHOT,ACTOR_START,ACTOR_VANISH,ACTOR_DESPAWN,pastAdmin,inPast,normalPast,offsetPoint,inPastBounds,shotAt,cameraAt,cameraAnchor,validReturn} from './past-policy.js';
 import {createPastMusic,PAST_MUSIC} from './past-music.js';
 import {BRIDGE_ROUTE} from './past-guide-route.js';
-import {escapeProbe,safeLanding} from './past-travel.js';
+import {escapeProbe,safeLanding,originFootprint,safeOrigin} from './past-travel.js';
 import {shoreProbe} from './past-shore.js';
 import {PAST_INTRO,introFrame,introShot,introPreload,lensPose} from './past-intro-policy.js';
 import {createPastLighting} from './past-lighting.js';
@@ -194,8 +194,8 @@ function escapeLanding(p,manual=false){
  if(safe(entry))return entry;
  if(manual&&safe(prev))return prev;
 }
-export function recoverFirstOrigin(p){
- return returnToOrigin(p,true);
+export function recoverFirstOrigin(p,callerNotifies=false){
+ return returnToOrigin(p,true,callerNotifies);
 }
 // Publish a lease only for missing columns. Share a loaded chunk, never a
 // destination, a player object or the result of another player's safety check.
@@ -221,23 +221,33 @@ world.afterEvents.worldLoad.subscribe(()=>{
   if(typeof id==='string')releaseOrigin(i,world.getDimension(id));
  }catch{}
 });
-const originColumn=(d,at)=>d.id+':'+(Math.floor(at.x)>>4)+':'+(Math.floor(at.z)>>4);
-function holdOrigin(d,loc){
- const x=Math.floor(loc.x),y=Math.floor(loc.y),z=Math.floor(loc.z);
- const key=originColumn(d,loc);
+// A footprint across a chunk boundary needs both sides pinned through the
+// handoff. Equivalent footprints share one lease and independent safety checks.
+const originColumns=(d,b)=>d.id+':'+[b.x>>4,b.z>>4,b.right>>4,b.back>>4].join(':');
+function overlapsLease(d,box){
+ for(const lease of originLoads.values()){
+  const b=lease.box;
+  if(lease.dimension===d.id&&(b.x>>4)<=(box.right>>4)&&(b.right>>4)>=(box.x>>4)&&
+     (b.z>>4)<=(box.back>>4)&&(b.back>>4)>=(box.z>>4))return true;
+ }
+ return false;
+}
+function holdOrigin(d,box){
+ const {x,y,z,right,back}=box;
+ const key=originColumns(d,box);
  let lease=originLoads.get(key);
  if(!lease){
   let i;
   for(const slot of [0,1,2]){
    if(originLocks.has(slot))continue;
    try{
-    if(d.runCommand(['tickingarea add',x,y,z,x,y,z,originArea(slot),'true'].join(' ')).successCount===1){i=slot;break}
+    if(d.runCommand(['tickingarea add',x,y,z,right,y,back,originArea(slot),'true'].join(' ')).successCount===1){i=slot;break}
    }catch{}
   }
   if(i===undefined)return;
   try{world.setDynamicProperty(originOwner(i),d.id)}
   catch(e){releaseOrigin(i,d);throw e}
-  lease={i,refs:0};originLoads.set(key,lease);originLocks.add(i);
+  lease={i,refs:0,box,dimension:d.id};originLoads.set(key,lease);originLocks.add(i);
  }
  lease.refs++;
  return ()=>{
@@ -249,7 +259,15 @@ function holdOrigin(d,loc){
 function invalidateOrigin(id){
  if(originJobs.delete(id))busy.delete(id);
 }
-function clearReturnState(id){originAttempts.delete(id);invalidateOrigin(id)}
+// One token per idle window. A form answered after a return, reconnect or
+// respawn is obsolete even if the visitor is still at the same checkpoint.
+const originWindows=new Map();
+export function originReturnState(p){
+ if(originJobs.has(p.id))return false;
+ if(!originWindows.has(p.id))originWindows.set(p.id,{});
+ return originWindows.get(p.id);
+}
+function clearReturnState(id){originWindows.delete(id);originAttempts.delete(id);invalidateOrigin(id)}
 world.afterEvents.playerSpawn.subscribe(({player})=>clearReturnState(player.id));
 world.afterEvents.playerLeave.subscribe(({playerId})=>clearReturnState(playerId));
 function autoOriginRescue(p){
@@ -269,11 +287,13 @@ function autoOriginRescue(p){
   }
  });
 }
-function originLoaded(d,at){
- try{return !!d.getBlock({x:Math.floor(at.x),y:Math.floor(at.y),z:Math.floor(at.z)})}
- catch{return false}
+function originLoaded(d,{x,y,z,right,back}){
+ try{
+  for(let i=x;i<=right;i++)for(let k=z;k<=back;k++)if(!d.getBlock({x:i,y,z:k}))return false;
+  return true;
+ }catch{return false}
 }
-async function returnToOrigin(p,automatic){
+async function returnToOrigin(p,automatic,callerNotifies=false){
  if(!p.isValid||busy.has(p.id)||(!inPast(p)&&!waitingInPast(p)))return false;
  const id=p.id,stage=p.getDynamicProperty(firstKey),raw=p.getDynamicProperty(PAST.returnKey);
  const s=read(p,PAST.returnKey),at={...p.location},from=p.dimension.id;
@@ -288,33 +308,46 @@ async function returnToOrigin(p,automatic){
   return false;
  };
  const cancelled=()=>stopped('Regreso cancelado. Quédate quieto y vuelve a intentarlo al terminar la escena.');
- busy.add(id);originJobs.set(id,at);
+ busy.add(id);originWindows.delete(id);originJobs.set(id,at);
  let release;
  try{
   if(!active())return cancelled();
   const d=world.getDimension(s.dimension);
-  if(originLoads.has(originColumn(d,s.location))||!originLoaded(d,s.location)){
-   release=holdOrigin(d,s.location);
+  const box=originFootprint(s.location);
+  if(!box)return stopped();
+  if(overlapsLease(d,box)||!originLoaded(d,box)){
+   release=holdOrigin(d,box);
    if(!release)return stopped('Las zonas de viaje están ocupadas. Vuelve a intentarlo en unos segundos.');
    for(let i=0;i<60;i++){
     await wait(2);
     if(!active())return cancelled();
-    if(originLoaded(d,s.location))break;
+    if(originLoaded(d,box))break;
    }
-   if(!originLoaded(d,s.location))return stopped('La carga tardó demasiado. Tu origen sigue guardado.');
+   if(!originLoaded(d,box))return stopped('La carga tardó demasiado. Tu origen sigue guardado.');
   }
-  if(!safeLanding(d,s.location))return stopped();
+  if(!safeOrigin(d,s.location,box))return stopped();
   if(!automatic){
    p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.3,fadeOutTime:.5}});
    await wait(4);
   }
   if(!active())return cancelled();
-  if(!safeLanding(d,s.location)||!p.tryTeleport(s.location,{dimension:d,rotation:s.rotation,checkForBlocks:true}))return stopped();
+  if(!safeOrigin(d,s.location,box)||!p.tryTeleport(s.location,{dimension:d,rotation:s.rotation,checkForBlocks:true}))return stopped();
   // Keep the region and the visitor lock while the engine acknowledges
   // cross-dimensional travel. A replacement session owns its own return.
-  for(let i=0;i<120&&p.isValid&&p.dimension.id===from&&p.dimension.id!==d.id&&originJobs.get(id)===at&&alive(p)&&!ownDeath(p);i++)await wait(1);
-  if(!p.isValid||p.dimension.id!==d.id||originJobs.get(id)!==at||!alive(p)||ownDeath(p)||
-     p.getDynamicProperty(PAST.returnKey)!==raw||p.getDynamicProperty(firstKey)!==stage)return cancelled();
+  const current=()=>p.isValid&&originJobs.get(id)===at&&alive(p)&&!ownDeath(p)&&
+    p.getDynamicProperty(PAST.returnKey)===raw&&p.getDynamicProperty(firstKey)===stage;
+  for(let i=0;i<200&&current()&&p.dimension.id===from;i++)await wait(1);
+  if(!current())return false;
+  if(p.dimension.id===from){
+   // Accepted is not cancelled. Keep the origin for manual recovery and let
+   // the normal outside sweep restore the mode if the engine crosses later.
+   if(stage==='film')originAttempts.set(id,{key:raw,count:3,next:0});
+   if(stage==='film'||stage==='guide'||stage===undefined&&storyEnabled())resumeFirstMovie?.(p,'returned');
+   if(!callerNotifies)notice(p,'El regreso aún no se ha confirmado. Conservas tu punto de origen. Usa /warland:pasado para revisar el viaje.');
+   audit('origin_unconfirmed',p);return false;
+  }
+  // A different transfer can also land in the destination dimension.
+  if(p.dimension.id!==d.id||Math.hypot(p.location.x-s.location.x,p.location.y-s.location.y,p.location.z-s.location.z)>2)return false;
   originAttempts.delete(id);
   p.clearVelocity();p.setGameMode(s.mode);p.setDynamicProperty(PAST.returnKey,undefined);
   if(stage==='film'||stage==='guide'||stage===undefined&&world.getDynamicProperty('warland:beta_fresh_start_v1')===true)resumeFirstMovie?.(p,'returned');
@@ -853,7 +886,7 @@ function walkingPace(p,walking){
  }
  if(Math.abs(movement.currentValue-limit)>.00001)movement.setCurrentValue(limit);
 }
-world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(p.getDynamicProperty(paceKey))paced.add(p.id)});
+world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(p.isValid&&p.getDynamicProperty(paceKey))paced.add(p.id)});
 world.afterEvents.playerLeave.subscribe(({playerId})=>paced.delete(playerId));
 // Contact detection is per tick; environment particles remain at one Hz.
 system.runInterval(()=>{
@@ -924,6 +957,8 @@ export function unstuckPast(p,automatic=false){
  p.teleport(target);travel.delete(p.id);lastSafe.set(p.id,{...target});notice(p,automatic?'Has vuelto al último paso seguro.':'Has vuelto a un punto seguro del recuerdo.');audit('unstuck',p,{automatic,target});return true;
 }
 async function menu(p){
+ const stamp=originReturnState(p);
+ if(stamp===false){notice(p,'Espera a que termine el regreso.');return}
  const f=new ActionFormData().title('WL > El Pasado').body('Viajes y recuerdos');
  const actions=[];
  const stage=p.getDynamicProperty(firstKey),paused=storyPaused(p);
@@ -940,7 +975,7 @@ async function menu(p){
  if(read(p,PAST.returnKey)){f.button('Volver','textures/ui/bitacora/back');actions.push(()=>exitPast(p))}
  if(inPast(p)){f.button('Recuperar cámara','textures/ui/bitacora/face');actions.push(()=>recoverPastCamera(p))}
  if(inPast(p)){f.button('Volver a la entrada','textures/ui/bitacora/sanctuary');actions.push(()=>unstuckPast(p))}
- const r=await f.show(p);if(!r.canceled)await actions[r.selection]?.();
+ const r=await f.show(p);if(p.isValid&&!r.canceled&&originReturnState(p)===stamp)await actions[r.selection]?.();
 }
 system.beforeEvents.startup.subscribe(({customCommandRegistry:r})=>{
  for(const [name,description,action] of [['pasado','Entrar al recuerdo de WARLAND I',p=>menu(p)],['pasado_cenizas','Recorrer las ruinas de WARLAND I',p=>enterPast(p,false)],['pasado_intacto','Vista previa administrativa de WARLAND I',p=>enterPast(p,true)],['pasado_salir','Volver desde El Pasado',p=>exitPast(p)],['camara','Recuperar mi vista al terminar la introducción de El Pasado',p=>recoverPastCamera(p)],['pasado_desatascar','Volver a la entrada de El Pasado',p=>unstuckPast(p)],['cinematica','Ver la cinemática nativa de WARLAND I',p=>startPastFilm(p,false,true)],['cinematica_salir','Salir de la cinemática',p=>stopPastFilm(p)]]){

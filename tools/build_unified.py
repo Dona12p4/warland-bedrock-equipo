@@ -7,7 +7,7 @@ from pathlib import Path
 import argparse, collections, hashlib, json, shutil, uuid, zipfile, struct, zlib, subprocess
 
 ROOT=Path(__file__).resolve().parents[1]
-VERSION=[0,8,124]
+VERSION=[0,8,127]
 BP_ID='0c8a75c4-f955-5e24-bacf-72e9b2cb02ec'
 RP_ID='3493724d-c395-54d4-929c-a229b0398abf'
 def read(p): return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -49,20 +49,51 @@ def combine_flipbooks(current,incoming):
         tiles[tile]=row
     return list(tiles.values())
 
-def route_venue(dst,server,venue):
-    # One server form factory. Venue's own panel has its positive title gate.
-    # Gate only the fallback and leave the book and cash form dispatchers intact.
-    path=dst/'ui/warland_book.json'
-    book=read(path)
-    controls=book['route']['controls']
-    fallback=next(c['normal@server_form.long_form'] for c in controls if 'normal@server_form.long_form' in c)
-    gate=next(b for b in fallback['bindings'] if b.get('target_property_name')=='#visible')
-    exclude=next(b for b in venue['long_form']['modifications'][0]['value'] if b.get('target_property_name')=='#visible')
-    assert all(tag in exclude['source_property_name'] for tag in ['Agenda de Warland','Bestiario de Warland'])
-    gate['source_property_name']='('+gate['source_property_name']+' and '+exclude['source_property_name']+')'
-    controls.append({'venue@server_form.warland_venue_agenda':{}})
-    write(path,book)
-    return merge(server,{k:v for k,v in venue.items() if k not in ('long_form','main_screen_content')})
+def add_team_ui(dst):
+    team=ROOT/'tools/warland_api/integrado/equipos'
+    ui='ui/warland_team_palette.json'
+    defs=dst/'ui/_ui_defs.json'
+    data=read(defs)
+    if ui in data['ui_defs'] or (dst/ui).exists():
+        raise ValueError('Paleta duplicada')
+    shutil.copy2(team/ui,dst/ui)
+    data['ui_defs'].append(ui)
+    write(defs,data)
+
+def route_venue(dst,server,venue,*,register=False):
+    from tempfile import TemporaryDirectory
+    folder=ROOT/'tools/warland_api'
+    rp=ROOT/'packs/resource_packs'
+    cash=rp/'WARLAND_Cajero_RP'
+    output=dst/'ui/server_form.json'
+    # El paquete unificado aloja la demo de la API junto al Cajero.
+    # Para el registro cada interfaz tiene que verse solo en su RP de origen.
+    with TemporaryDirectory(prefix='warland-api-') as tmp:
+        views=Path(tmp)
+        demo='ui/warland_ui_demo.json'
+        defs='ui/_ui_defs.json'
+        if read(cash/demo)!=read(folder/'addon/resource_packs'/demo):
+            raise ValueError('La demo local difiere de la API')
+        shutil.copytree(cash/'ui',views/'cajero/ui',ignore=shutil.ignore_patterns('warland_ui_demo.json'))
+        cashdefs=read(cash/defs)
+        cashdefs['ui_defs'].remove(demo)
+        write(views/'cajero'/defs,cashdefs)
+        write(views/'api'/defs,{'ui_defs':[demo]})
+        shutil.copy2(cash/demo,views/'api'/demo)
+        args=['--registry','registro/integrado.json','--rp','venue='+str(rp/'WARLAND_Venue_RP'),
+              '--rp','cajero='+str(views/'cajero'),'--rp','warland_ui='+str(views/'api')]
+        args+=['--rp','equipos=integrado/equipos']
+        if register:
+            subprocess.run(['node','tools/registro/cli.mjs','--escribir','--out',str(output),*args],cwd=folder,check=True)
+        subprocess.run(['node','tools/registro/cli.mjs','--comprobar',*args],cwd=folder,check=True)
+        subprocess.run(['node','tools/router/cli.mjs',*args,'--out',str(output)],cwd=folder,check=True,stdout=subprocess.PIPE)
+    add_team_ui(dst)
+    resolved=read(output)
+    if not {'warland_venue_agenda','warland_ui_router'} <= resolved.keys():
+        raise ValueError('Falta la agenda o el enrutador común')
+    if str(resolved['warland_ui_router']).count('@warland_team_palette.warland_team_palette')!=1:
+        raise ValueError('Ruta de paleta ausente o ambigua')
+    return resolved
 
 def build(out):
     from prepare_arrival_audio import ensure
@@ -73,7 +104,7 @@ def build(out):
     if out.exists():raise RuntimeError('Use a fresh stage, not an existing output: '+str(out))
     report={'version':VERSION,'modules':[],'files':[],'merged':[],'propertyMigration':{},'requiresWorldMigration':True,'installed':False}
     report['sourceHashes']={p.relative_to(ROOT).as_posix():digest(p) for base in [ROOT/'packs',ROOT/'pack-order'] for p in sorted(base.rglob('*')) if p.is_file()}
-    report['sourceCommit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    report['sourceCommit']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip() if (ROOT/'.git').exists() else 'local'
     stages={}
     for kind,name,ident in [('behavior_packs','WARLAND_BP',BP_ID),('resource_packs','WARLAND_RP',RP_ID)]:
         dst=out/name;dst.mkdir(parents=True);stages[kind]=dst
@@ -155,6 +186,7 @@ import {habitatForSpawn as regionHabitat} from './components/warland_dark_bp/umb
 registerRegionDiscoveries({ready:regionReady,caves:regionCaves,habitat:(x,z)=>regionHabitat(x,z,regionSaved,regionAt)});
 
 """
+            entry="import './components/warland_cajero_bp/warland_ui/src/main.js';\n"+entry
             (dst/'scripts/main.js').write_text(entry,encoding='utf-8')
         write(dst/'manifest.json',manifest)
         (dst/'pack_icon.png').write_bytes(pack_icon())

@@ -8,7 +8,7 @@ const code=file=>readFileSync(new URL('behavior_packs/WARLAND_BP/scripts/'+file+
  .replace(/^import .+;\r?\n/gm,'').replace(/\bexport /g,'');
 function setup(){
  const forms=[],start=[],messages=[],callbacks={},travel=[],fallback=[];
- const ctx=vm.createContext({
+ const ctx=vm.createContext({originReturnState:()=>1,
   registerPastFilmRecovery(){},InputPermissionCategory:{Movement:2,Camera:1},GameMode:{Spectator:'spec'},HudVisibility:{},warmPastIntro(){},FormCancelationReason:{UserBusy:'busy'},PAST:{filmTag:'film'},
   world:{getDynamicProperty:key=>key==='warland:beta_fresh_start_v1',afterEvents:{playerLeave:{subscribe:f=>callbacks.leave=f},playerSpawn:{subscribe:f=>callbacks.spawn=f}}},
   system:{currentTick:0,runInterval(f){callbacks.tick=f}},

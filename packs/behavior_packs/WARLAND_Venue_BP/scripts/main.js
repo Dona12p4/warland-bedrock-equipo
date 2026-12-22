@@ -1,4 +1,5 @@
 import { registerActionBar } from './bedrock/ActionBar.js';
+import { registerCooldownResync } from './bedrock/CooldownResync.js';
 import { registerPrimordialTotem, registerPrimordialTotemComponent } from './bedrock/PrimordialTotem.js';
 import { traceCreativeAscent } from './bedrock/FlightTrace.js';
 import { registerZephyrCloak } from './bedrock/ZephyrCloak.js';
@@ -7,7 +8,7 @@ import { registerJournal } from './bedrock/PlayerJournal.js';
 import { hasPendingRiftAnvil } from './bedrock/RiftAnvilTransaction.js';
 import { registerRiftAnvilRecovery } from './bedrock/RiftAnvil.js';
 import { registerRiftEnchantCombat } from './bedrock/RiftEnchantCombat.js';
-import { registerVoidRift, openRift, openScheduledRift, riftBusy } from './bedrock/VoidRift.js';
+import { registerVoidRift, openRift, openScheduledRift, riftBusy, riftForStar } from './bedrock/VoidRift.js';
 import { registerKineticLeap } from './bedrock/KineticLeap.js';
 import { colossiBusy } from './core/ColossusActivity.js';
 import { startColossus, registerColossi, registerColossusHealth } from './bedrock/Colossi.js';
@@ -18,9 +19,6 @@ import { system, world, Player, CustomCommandStatus, CustomCommandParamType } fr
 import { Venue } from "./bedrock/Venue.js";
 import { menu, inventoryMenu } from "./bedrock/Menu.js";
 import { registerPresentation } from "./bedrock/Presentation.js";
-import { eventStar } from './core/EventStar.js';
-import { smithForStar } from './bedrock/SmithPreview.js';
-import { riftForStar } from './bedrock/VoidRift.js';
 import { registerCameraOptions } from './bedrock/CameraOptions.js';
 import { MSG } from "./config/Messages.js";
 import { VENUE_PERMISSION, requireVenueCommand } from "./bedrock/Permissions.js";
@@ -30,7 +28,8 @@ import { registerShadowDaggers, registerShadowDaggersComponents } from './bedroc
 import { registerEquipment, registerEquipmentComponents } from './bedrock/Equipment.js';
 import { registerForge, isForgeProtected, canDescribeArmor } from './bedrock/Forge.js';
 import { registerArmorLore } from './bedrock/ColossusArmorLore.js';
-import { registerSmithPreview, isSmithPreview, smithBlocksCombat, smithBusy } from './bedrock/SmithPreview.js';
+import { eventStar } from './core/EventStar.js';
+import { registerSmithPreview, isSmithPreview, smithBlocksCombat, smithBusy, smithForStar } from './bedrock/SmithPreview.js';
 let venue;
 const player = (origin) => {
     if (!(origin.sourceEntity instanceof Player))
@@ -58,7 +57,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry: r, itemComponent
                 return { status: CustomCommandStatus.Failure, message: UI.loading };
             const requester = origin.sourceEntity;
             system.run(() => {
-                // The player can leave between command acceptance and execution.
+                // El jugador puede salir entre la aceptación del comando y su ejecución.
                 if (requester instanceof Player && !requester.isValid)
                     return;
                 try {
@@ -116,16 +115,15 @@ world.afterEvents.worldLoad.subscribe(() => {
     registerSmithPreview();
     registerHorizonBow();
     registerShadowDaggers();
-    registerEventSchedule(venue, startColossus, openScheduledRift);
-    // Los cuatro eventos de Venue comparten un turno de aparición.
-    registerColossi(venue, now =>
-        eventStar('meteor', venue.fault ? undefined : venue.state?.event, now) ??
+    registerEventSchedule(venue, startColossus, openScheduledRift); // Los cuatro eventos de Venue comparten un turno de aparición de la estrella.
+    registerColossi(venue, now => eventStar('meteor', venue.fault ? undefined : venue.state?.event, now) ??
         eventStar('rift', riftForStar(), now) ?? eventStar('smith', smithForStar(), now));
     registerVoidRift(() => !venue.fault && !venue.state.event && !venue.isSearching() && !smithBusy() && !eventSearchBusy() && !colossiBusy(), s => venue.state.settings.exclusions.some(a => ['overworld', 'minecraft:overworld'].includes(a.dimension) && s.x + 15 >= a.min.x && s.x - 16 <= a.max.x && s.z + 15 >= a.min.z && s.z - 21 <= a.max.z));
     registerKineticLeap();
     registerZephyrCloak(p => !hasPendingRiftAnvil(p) && canDescribeArmor(p));
     registerMoltHook();
     registerPrimordialTotem();
+    registerCooldownResync();
     registerRiftAnvilRecovery();
     registerRiftEnchantCombat();
     system.runInterval(() => venue?.tick(), 1);

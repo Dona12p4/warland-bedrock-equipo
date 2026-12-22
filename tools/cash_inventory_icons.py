@@ -6,6 +6,24 @@ from PIL import Image
 def read(p):
     return json.loads(p.read_text(encoding='utf-8-sig'))
 
+# Only the inventory index points at these projections. The terrain maps
+# stay on their models, where the engine uses separate UVs for each face.
+MODEL_ICONS = {
+    'ff:dinero1': 'dinero1',
+    'ff:dinero2': 'dinero2',
+    'ff:dinero3': 'dinero3',
+    'ff:disc_stand': 'disc_stand',
+    'ff:esquina1': 'esquina1',
+    'ff:esquina7': 'esquina7',
+}
+
+def preview_path(root, identifier):
+    path = 'textures/ui/warland_cajero/ff_' + MODEL_ICONS[identifier]
+    with Image.open(root / (path + '.png')) as icon:
+        if icon.size != (32, 32) or not icon.convert('RGBA').getbbox():
+            raise ValueError(f'Invalid inventory preview: {identifier}')
+    return path
+
 def icon_map(out):
     bp, rp = out/'WARLAND_BP', out/'WARLAND_RP'
     items = read(rp/'textures/item_texture.json')['texture_data']
@@ -55,6 +73,8 @@ def icon_map(out):
             if not texture:
                 unsupported.append(key)
                 continue
+            if kind == 'block' and key in MODEL_ICONS:
+                texture = preview_path(rp, key)
             icons[key]=texture
             count[kind+'s']+=1
     # Spawn eggs are synthesized by Bedrock, so they have no item JSON to scan.

@@ -6,6 +6,8 @@ Para conocer lo instalado, empieza por la primera entrada de **Estado**. Las fic
 
 ## Versión y colaboración
 
+- [Aportes hasta la beta 0.8.127](APORTES-DONA12P4-08127.md)
+
 - [Estado de las entregas](ESTADO.md)
 - [Beta 0.8.124 y aportes de Sports y Venue](BETA-08124.md)
 - [Aviso inicial](AVISO-HUD.md)

@@ -1,4 +1,4 @@
-import { tickPlayers } from './TickPlayers.js';
+import { tickPlayers } from "./TickPlayers.js";
 import { system, world } from "@minecraft/server";
 import { SoccerClockStore } from "../core/SoccerClock.js";
 import { membership, soccerDiagnostic, soccerMembers, soccerTeamsEnabled, strictSoccerMatches } from "./SoccerMatchData.js";

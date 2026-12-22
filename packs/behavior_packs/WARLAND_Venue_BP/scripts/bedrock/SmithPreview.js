@@ -1,4 +1,4 @@
-import {eventNotice} from './EventNotice.js';
+import { currentVenueSlot, nextVenueSlot, createVenueArea, venueAreaReady } from './AreaRecovery.js';
 import { tickPlayers } from './TickPlayers.js';
 import { confirmPlacement, checkPreviewPlayer, outline } from './PlacementPreview.js';
 import { riftBusy } from '../core/RiftActivity.js';
@@ -16,6 +16,7 @@ import { journalTime } from '../core/JournalPages.js';
 import { recordVenueEventStart } from './RecentVenueEvents.js';
 import { buildCampSlice, cleanCampSlice, validateCamp, sameOwnedCamp } from '../core/SmithCamp.js';
 import { requireVenueOperator } from './Permissions.js';
+import { eventNotice } from './EventNotice.js';
 const journal = new Journal(world, validateCamp, C.journalKey);
 let record, npc, loaded = false, busy = false, fault = false, waiting = false;
 let notify;
@@ -61,17 +62,18 @@ const port = {
 };
 async function load(anchor) {
     const m = world.tickingAreaManager;
-    if (!m.hasTickingArea(C.area)) {
+    const slot = nextVenueSlot(m, C.area);
+    if (!venueAreaReady(m, slot)) {
         const opts = { dimension: dim(), from: { x: anchor.x - 4, y: anchor.y - 1, z: anchor.z - 4 }, to: { x: anchor.x + 4, y: anchor.y + 4, z: anchor.z + 4 } };
         if (!m.hasCapacity(opts))
             throw Error('Sin capacidad de carga temporal');
-        await m.createTickingArea(C.area, opts);
+        await createVenueArea(m, slot, opts);
     }
     loaded = true;
 }
 function unload() { loaded = false; try {
-    if (world.tickingAreaManager.hasTickingArea(C.area))
-        world.tickingAreaManager.removeTickingArea(C.area);
+    if (world.tickingAreaManager.hasTickingArea(currentVenueSlot(C.area)))
+        world.tickingAreaManager.removeTickingArea(currentVenueSlot(C.area));
 }
 catch { } }
 export function clearSmithPreview() {
@@ -231,12 +233,35 @@ function spawnNpc() {
     npc.setRotation({ x: 0, y: 180 });
     npc.setDynamicProperty(C.tokenKey, record.token);
 }
+// A stale entity handle is not proof that the actor disappeared. Only
+// reconcile actors carrying this confirmed visit token, and only on recovery.
+function recoverMerchant(current) {
+    const peers = current.token ? dim().getEntities({ type: C.npc }).filter(e =>
+        e.isValid && e.typeId === C.npc && e.getDynamicProperty(C.tokenKey) === current.token) : [];
+    if (!peers.length) {
+        spawnNpc();
+        return;
+    }
+    let previousId;
+    try { previousId = npc?.id; } catch { /* stale handle */ }
+    const original = peers.find(e => e.id === previousId);
+    if (peers.length > 1 && !original)
+        throw Error('Hay varios Herreros con el mismo registro de visita.');
+    for (const e of peers) {
+        if (original && e.id !== original.id) e.remove();
+    }
+    npc = original ?? peers[0];
+}
 export function smithVisitId(e) { return smithForgeToken(e) ? record?.visit?.id : undefined; }
 export function smithJournalStatus(now = Date.now()) {
     if (fault)
         return 'Estado no disponible.';
-    if (record?.phase === 'open')
+    if (record?.phase === 'open') {
+        if (record.visit && now >= record.visit.endsAt)
+            return 'Visita terminada. Retirando el campamento.';
+        if (busy || !loaded || !npc?.isValid) return 'Esperando al Herrero.';
         return record.visit ? 'Campamento abierto. Cierre en ' + journalTime(record.visit.endsAt, now) + '.' : 'Campamento abierto.';
+    }
     if (record?.phase === 'building')
         return 'Campamento en preparación.';
     if (record?.phase === 'cleaning')
@@ -254,7 +279,7 @@ let cleanupTick = 0, cleanupFailures = 0;
 function restoreVisit() {
     if (!record || record.phase === 'idle' || busy || fault) return;
     busy = true;
-    const current = record;
+    const current = record, previous = npc;
     load(current.anchor).then(() => {
         // Recheck the visit after waiting for capacity. An expired record
         // must go through cleanup without spawning a fresh merchant.
@@ -264,7 +289,7 @@ function restoreVisit() {
         }
         if ((!current.visit || Date.now() < current.visit.endsAt) &&
             current.cells.every(c => sameOwnedCamp(value(dim().getBlock(c.p)), c.after))) {
-            spawnNpc();
+            recoverMerchant(current);
         } else {
             current.phase = 'cleaning';
             port.save(current);
@@ -273,7 +298,10 @@ function restoreVisit() {
     }).catch(error => {
         // A loaded area may still have unreadable cells. An entity might
         // also have spawned just before rotation or token setup failed.
-        if (npc) removeNpc();
+        if (npc && npc !== previous) {
+            remove(npc);
+            npc = previous;
+        }
         if (loaded) unload();
         if (fault) { fail(error); return; }
         recoveryFailures++;

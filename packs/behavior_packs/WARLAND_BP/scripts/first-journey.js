@@ -3,7 +3,7 @@
 import {world,system,HudVisibility} from '@minecraft/server';
 import {openLoading,restoreLoading} from './journey-loading.js';
 import {waitingRoom,releaseRoom} from './journey-room.js';
-import {saveOrigin,enterPast,startPastFilm,pastDebug,warmPastIntro,registerPastFilmRecovery,recoverFirstGuide,recoverFirstOrigin} from './past.js';
+import {saveOrigin,enterPast,startPastFilm,pastDebug,warmPastIntro,registerPastFilmRecovery,recoverFirstGuide,recoverFirstOrigin,originReturnState} from './past.js';
 import {setupNotice,SETUP_BODY} from './journey-notice.js';
 import {away} from './past-passages.js';
 import {requireAccess} from './operators.js';
@@ -46,7 +46,7 @@ function pauseStory(p){
 }
 export function continueFirstJourney(p){
  if(!p.isValid)return false;
- if(restarting.has(p.id)||pending.has(p.id)||p.getDynamicProperty(FIRST_JOURNEY)==='complete'||
+ if(originReturnState(p)===false||restarting.has(p.id)||pending.has(p.id)||p.getDynamicProperty(FIRST_JOURNEY)==='complete'||
     p.hasTag(PAST.filmTag)||p.getDynamicProperty(PAST.filmKey)||p.getDynamicProperty('warland:heart_death_v1')||
     p.hasTag('warland_heart_spectator')||p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_lobby_arrival')||
     world.getDynamicProperty('warland:heart_overlay_v1')===true){
@@ -69,7 +69,7 @@ export async function restartFirstJourney(admin,id,name){
  requireAccess(admin);
  const p=world.getAllPlayers().find(q=>q.isValid&&q.id===id&&q.name===name);
  if(!p)throw Error('El jugador ya no está conectado.');
- if(pending.has(id)||restarting.has(id)||p.hasTag(PAST.filmTag)||pastDebug().film)
+ if(originReturnState(p)===false||pending.has(id)||restarting.has(id)||p.hasTag(PAST.filmTag)||pastDebug().film)
   throw Error('Hay una introducción o una escena en curso. Espera a que termine.');
  if((p.getComponent('minecraft:health')?.currentValue??0)<=0||p.hasTag('warland_heart_spectator')||
     p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_lobby_arrival'))
@@ -207,7 +207,7 @@ async function playFirst(q,loading=null){
 }
 async function pauseAndReturn(p){
  pauseStory(p);
- const back=!p.hasTag(PAST.filmTag)&&!p.getDynamicProperty(PAST.filmKey)&&await recoverFirstOrigin(p);
+ const back=!p.hasTag(PAST.filmTag)&&!p.getDynamicProperty(PAST.filmKey)&&await recoverFirstOrigin(p,true);
  if(p.isValid&&p.getDynamicProperty(pauseKey)===true)
   p.sendMessage('§7'+(back?'Volviste al origen. ':'')+'Introducción en pausa. Usa /warland:pasado para continuar.');
 }
@@ -228,8 +228,20 @@ async function finishWithoutFilm(q){
  await pauseAndReturn(p);
 }
 registerPastFilmRecovery(resumeFirstFilm);
+// A native respawn can move a visitor before the heart overlay is visible.
+// Remember that death only for this connection and a single crossing.
+const pastDeaths=new Map();
+world.afterEvents.entityDie?.subscribe(({deadEntity:p})=>{
+ if(p.typeId!=='minecraft:player'||!p.isValid||p.dimension.id!==PAST.dimension)return;
+ if(pending.has(p.id)||p.getDynamicProperty(FIRST_JOURNEY)==='film')pastDeaths.set(p.id,{});
+});
 world.afterEvents.playerSpawn.subscribe(({player:p,initialSpawn})=>{
- if(initialSpawn===false)resumeFirstFilm(p);
+ if(initialSpawn){pastDeaths.delete(p.id);return}
+ if(initialSpawn!==false)return;
+ const death=pastDeaths.get(p.id);
+ // Dimension change can be emitted on the tick following playerSpawn.
+ if(death&&death.until===undefined)death.until=system.currentTick+1;
+ resumeFirstFilm(p);
 });
 async function advance(q){
  const p=q.p;q.running=true;q.delay=20;q.failedAttempt=false;
@@ -326,13 +338,16 @@ system.runInterval(()=>{for(const [id,q]of pending){
   q.loading.cover();
  }catch{}
  if(q.notice&&!q.room)try{q.p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:0,holdTime:1,fadeOutTime:0}})}catch{}
- if(!q.running&&system.currentTick>=q.ready)advance(q);
+ if(!q.running&&system.currentTick>=q.ready&&originReturnState(q.p)!==false)advance(q);
 }},10);
 // A deliberate transfer away during a pending retry must not pull the
 // visitor back. A death or the expected lobby arrival still owns recovery.
 world.afterEvents.playerDimensionChange?.subscribe(({player:p,fromDimension})=>{
- if(!p.isValid||!pending.has(p.id)||fromDimension?.id!==PAST.dimension||p.dimension.id===PAST.dimension||
-    p.getDynamicProperty(FIRST_JOURNEY)==='complete'||p.hasTag(PAST.filmTag)||p.getDynamicProperty(PAST.filmKey)||
+ if(!p.isValid||fromDimension?.id!==PAST.dimension||p.dimension.id===PAST.dimension)return;
+ const death=pastDeaths.get(p.id);
+ pastDeaths.delete(p.id);
+ if(death&&(death.until===undefined||system.currentTick<=death.until))return;
+ if(!pending.has(p.id)||p.getDynamicProperty(FIRST_JOURNEY)==='complete'||p.hasTag(PAST.filmTag)||p.getDynamicProperty(PAST.filmKey)||
     p.getDynamicProperty('warland:heart_death_v1')||p.hasTag('warland_heart_spectator')||
     p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_lobby_arrival')||
     (p.getComponent('minecraft:health')?.currentValue??0)<=0)return;
@@ -340,6 +355,7 @@ world.afterEvents.playerDimensionChange?.subscribe(({player:p,fromDimension})=>{
  p.sendMessage('§7El recorrido quedó en pausa. Usa /warland:pasado para continuar.');
 });
 world.afterEvents.playerLeave.subscribe(({playerId})=>{
+ pastDeaths.delete(playerId);
  const q=pending.get(playerId);pending.delete(playerId);stopped.delete(playerId);
  q?.loading?.finish(false);
 });

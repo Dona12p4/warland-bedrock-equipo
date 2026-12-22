@@ -71,7 +71,9 @@ export function registerCommands(ctx) {
             message(p, "Invitación enviada.");
         }, "jugador");
         register("aceptar", "Aceptar invitación", (p, name) => {
-            const t = teams.find(t => teamNameKey(t.name) === teamNameKey(name ?? ''));
+            // UI actions pass the original record. Commands still accept a typed team name.
+            const t = typeof name === 'object' ? teams.find(t => t === name)
+                : teams.find(t => teamNameKey(t.name) === teamNameKey(name ?? ''));
             if (!t)
                 throw new Error("Equipo inexistente.");
             acceptInvite(teams, t, recordFor(p).id, Date.now());
@@ -89,7 +91,11 @@ export function registerCommands(ctx) {
             message(p, released.length ? "Saliste del equipo. Tu parcela quedó libre. Las construcciones se conservan." : "Saliste del equipo.");
         });
         register('disolver', 'Disolver tu equipo; admins pueden elegir cualquiera', (p, name) => {
-            const t = teams.find(t => t.id === name || teamNameKey(t.name) === teamNameKey(name ?? ''));
+            const matches = typeof name === 'object' ? teams.filter(t => t === name)
+                : teams.filter(t => t.id === name || teamNameKey(t.name) === teamNameKey(name ?? ''));
+            if (matches.length > 1)
+                throw Error('Coinciden varios equipos. Usa la Bitácora o elige otro identificador.');
+            const t = matches[0];
             if (!t)
                 throw Error('Equipo inexistente.');
             if (t.owner !== recordFor(p).id && !operator(p))

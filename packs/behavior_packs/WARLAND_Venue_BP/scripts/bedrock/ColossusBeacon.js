@@ -1,9 +1,7 @@
-import {world,system} from '@minecraft/server';
+import {world} from '@minecraft/server';
 import {COLOSSUS_TOKEN} from '../core/ColossusBeacon.js';
 import {COAST} from '../core/CoastalCrab.js';
-import {createStarTracker} from './EventStars.js';
-import {eventStar} from '../core/EventStar.js';
-function livePosition(t) {
+export function livePosition(t) {
     if (!t.entityId)
         return;
     try {
@@ -24,11 +22,3 @@ function livePosition(t) {
     catch { /* Unloaded or removed between the read and the position sample. */ }
 }
 
-export function registerColossusBeacon(read,otherEvent){
-    const stars=createStarTracker();
-    system.runInterval(()=>{
-        const t=read(),ms=Date.now(),live=t?.phase==='walk'&&!t.closing&&ms<t.due;
-        const star=live?eventStar('colossus',{...t,position:livePosition(t)},ms):otherEvent?.(ms);
-        if(star)stars.tick(star,world.getAllPlayers());
-    },4);
-}

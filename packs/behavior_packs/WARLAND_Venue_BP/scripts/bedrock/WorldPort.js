@@ -1,3 +1,4 @@
+import { createVenueArea, venueAreaReady } from './AreaRecovery.js';
 import { aquaticPlant } from '../core/AquaticPlants.js';
 import { PRESENTATION_V3 } from '../config/PresentationV3.js';
 import { BlockPermutation, world } from "@minecraft/server";
@@ -121,13 +122,13 @@ export class WorldPort {
     }
     async load(e) {
         const manager = world.tickingAreaManager, id = `warland_venue_${e.id}`;
-        if (manager.hasTickingArea(id))
+        if (venueAreaReady(manager, id))
             return;
         const radius = e.obliqueEntry ? PRESENTATION_V3.obliqueEntry.sceneRadius : e.presentationV2 ? 32 : 10; // Corredor y cámara antes del spawn.
         const options = { dimension: this.dimension(e.dimension), from: { x: e.center.x - radius, y: e.center.y - 9, z: e.center.z - radius }, to: { x: e.center.x + radius, y: Math.min(this.dimension(e.dimension).heightRange.max - 1, e.center.y + (e.impactV3 ? (e.fallHeight ?? 120) + 10 : 60)), z: e.center.z + radius } };
         if (!manager.hasCapacity(options))
             throw Error("Cuota de chunks insuficiente");
-        await manager.createTickingArea(id, options);
+        await createVenueArea(manager, id, options);
     }
     unload(e) {
         const m = world.tickingAreaManager, id = `warland_venue_${e.id}`;

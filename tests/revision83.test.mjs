@@ -1,3 +1,4 @@
+import {motionMap} from './support/gestures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -71,9 +72,12 @@ test('Animaciones completas, huesos existentes y camuflaje independiente del ata
   const rig=read(rp+'models/entity/'+id+'.geo.json')['minecraft:geometry'][0].bones;
   const bones=new Set(rig.map(b=>b.name));assert.equal(bones.size,rig.length);
   const m=read(rp+'animations/'+id+'.animation.json').animations;
-  for(const clip of Object.values(c.animations))for(const n of Object.keys(m[clip].bones))assert(bones.has(n),clip+'/'+n);
+  for(const clip of motionMap(id).clips)for(const n of Object.keys(m[clip].bones))assert(bones.has(n),clip+'/'+n);
   if(id==='regente_visor')for(const a of ['techo','pared'])assert(m[c.animations[a]].bones.cabeza.scale[0]<.1);
-  if(id==='pescador')assert.equal(Object.keys(m[c.animations.trepar].bones).filter(k=>k.startsWith('raiz_')).length,6);
+  if(id==='pescador'){
+   const climb=m[c.animations.trepar].bones;
+   for(const side of ['I','D'])for(let j=0;j<4;j++)for(const part of ['muslo','rodilla','tarso'])assert.ok(climb[part+side+j]);
+  }
   if(id==='mordebrote')assert.equal(Object.keys(m[c.animations.carrera].bones).filter(k=>k.startsWith('raicilla_')).length,8);
  }
 });

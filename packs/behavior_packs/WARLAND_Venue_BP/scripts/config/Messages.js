@@ -44,6 +44,7 @@ export const MSG = {
     recovery: "[Venue] Recuperación pendiente. No se permite iniciar ni extraer hasta resolverla.",
     malformed: "[Venue] Estado persistente incompatible o corrupto. No se ha reiniciado ni borrado.",
     noCamera: "[Venue] Cámara omitida: no hay sesión administrativa segura para este jugador.",
+    riftTicketUnreadable: "[Grieta] No se pudo leer tu boleto de regreso. Un operador debe revisarlo; no se ha borrado.",
     permissions: "[Venue] Se requiere un jugador administrador para esta acción.",
     commandPermissions: "[Venue] Este comando requiere un jugador operador o la consola del servidor.",
     officialSetting: "[Venue] Ese ajuste ya forma parte del meteorito oficial y no se puede cambiar.",

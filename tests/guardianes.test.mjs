@@ -1,3 +1,4 @@
+import {motionMap,stalkTest} from './support/gestures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,14 +49,14 @@ test('los gestos usan huesos, partículas, sonidos y texturas registrados en el 
   const entity=read(bp,'entities/'+id+'.json')['minecraft:entity'];
   const d=read(rp,'entity/'+id+'.entity.json')['minecraft:client_entity'].description;
   const g=read(rp,'models/entity/'+id+'.geo.json')['minecraft:geometry'][0];
-  const anim=read(rp,'animations/guardian_'+id+'.animation.json').animations;
+  const anim=read(rp,'animations/'+(id==='astado'?'':'guardian_')+id+'.animation.json').animations;
   const bones=new Set(g.bones.map(b=>b.name));
   assert.equal(entity.description.identifier,d.identifier);assert.equal(g.description.identifier,d.geometry.default);
-  assert.ok(fs.existsSync(new URL(d.textures.default+'.png',rp)));
+  assert.ok(fs.existsSync(new URL(d.textures.default+(id==='astado'?'.tga':'.png'),rp)));
   assert.ok(entity.description.properties['warland:gesto'].client_sync);
   if(id!=='astado')for(const bone of bones){assert.ok(!signed.has(bone));signed.add(bone)}
-  for(const entry of d.scripts.animate){
-   const name=Object.keys(entry)[0],seq=anim[d.animations[name]];
+  for(const name of motionMap(id).aliases){
+   const seq=anim[d.animations[name]];
    assert.ok(seq,name);assert.ok(seq.animation_length>0);
    for(const b of Object.keys(seq.bones))assert.ok(bones.has(b),b);
    for(const [k,effects]of Object.entries(seq.particle_effects||{})){
@@ -106,6 +107,7 @@ test('las dos salas nuevas admiten el rito en las cuatro orientaciones y las con
 test('guardianes · reinicio por fase, espera animada y pasos de persecución',()=>{
  for(const key of ['astado','quebramareas','oleaje_guardian']){
   const d=read(rp,'entity/'+key+'.entity.json')['minecraft:client_entity'].description;
+  if(key==='astado'){stalkTest();continue;}
   const clips=read(rp,'animations/guardian_'+key+'.animation.json').animations;
   assert.match(d.scripts.pre_animation[0],/warland:gesto.*q\.delta_time : 0/);
   for(const [name,id] of Object.entries(d.animations)){
@@ -123,11 +125,7 @@ test('guardianes · reinicio por fase, espera animada y pasos de persecución',(
     }
    }
   }
-  if(key==='astado'){
-   const b=clips[d.animations.acecho].bones;
-   for(const side of ['i','d'])for(const leg of ['anterior','posterior'])assert.ok(Object.keys(b['muslo_'+leg+'_'+side].rotation).length>10);
-   assert.deepEqual(b.ancla.position,[0,0,-14.56]);
-  }
+
  }
 });
 test('Quebramareas · oferta en la mano, sin coste doble o desde otra sala',()=>{

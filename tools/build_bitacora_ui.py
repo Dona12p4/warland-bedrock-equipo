@@ -68,6 +68,8 @@ def skin_button(w,h):
  icon.update(keep_ratio=True)
  icon['bindings']=[bind('#form_button_texture','#texture'),bind('#form_button_texture_file_system','#texture_file_system')]
  t={**label('#form_button_text',23,(h-9)//2,w-26,11),'bindings':[bind('#form_button_text')],'font_scale_factor':.90}
+ # Reserve two 9 px lines inside the same hit target for longer material names.
+ if h==19:t.update(offset=[23,0],size=[w-26,h])
  hit['controls']+=[ctrl('glyph',icon),ctrl('caption',t)]
  return hit
 def panel(children):return dict(type='panel',size=[306,174],layer=3,controls=children)
@@ -139,17 +141,19 @@ def extend(data,base,slots):
    # Long reports and two-line choices do not fit the small list sidebar.
    # Keep the title pinned. Both text and buttons live in one vertical flow,
    # so scrolling never inserts a fake button or changes a response index.
-   body={**label('#form_text',0,0,265,'default'),'font_scale_factor':.9,
+   # The desktop scrollbar leaves 265 units for the content.
+   width=265
+   body={**label('#form_text',0,0,width,'default'),'font_scale_factor':.9,
          'bindings':[dict(binding_name='#form_text')]}
-   data['reader_body']={**box(0,0,268,'100%c','stack_panel'),'orientation':'vertical',
-        'controls':[ctrl('text',body),ctrl('gap',box(0,0,268,5)),
-                    ctrl('options',actions(0,0,268,'100%c','reader_option'))]}
-   hit=skin_button(266,30)
+   data['reader_body']={**box(0,0,width,'100%c','stack_panel'),'orientation':'vertical',
+        'controls':[ctrl('text',body),ctrl('gap',box(0,0,width,5)),
+                    ctrl('options',actions(0,0,width,'100%c','reader_option'))]}
+   hit=skin_button(width,30)
    glyph=hit['controls'][-2]['glyph']
    glyph['bindings']+=[bind('#form_button_texture'),view("(not (#form_button_texture = ''))")]
-   hit['controls'][-1]['caption'].update(offset=[24,3],size=[238,25],font_scale_factor=.84,
+   hit['controls'][-1]['caption'].update(offset=[24,2],size=[238,27],font_scale_factor=.84,
                                       text_alignment='left')
-   data['reader_option']={**box(0,0,268,32),'controls':[ctrl('hit',hit)]}
+   data['reader_option']={**box(0,0,width,32),'controls':[ctrl('hit',hit)]}
    # Use the paper colour already on the inside of the journal.
    paper={**image('frame',6,25,294,143,2),'uv':[124,45],'uv_size':[1,1]}
    c=base+[ctrl('paper',paper),ctrl('mark',image('guide',14,28,16,16,4)),
@@ -181,6 +185,7 @@ def extend(data,base,slots):
    c=[v for v in c if 'stick' not in v and 'heading' not in v]
    sheet=kind=='illustrated'
    title={**heading,'offset':[9,59 if sheet else 123],'size':[98,25]}
+   if sheet:title['font_scale_factor']=.82
    c.append(ctrl('name_sheet' if sheet else 'name_plain',title))
    c+=[ctrl('artwork',actions(0,0,306,174,'sheet_art' if sheet else 'reference_art')),
        ctrl('reading@common.scrolling_panel',{
@@ -353,6 +358,8 @@ def build():
     ctrl('cash@warland_cash.withdraw',{'ignored':'$pocket_screen'}),
     ctrl('cash_compact@warland_cash.withdraw_compact',{'ignored':'(not $pocket_screen)'})]}),
    ctrl('team@warland_book.name_editor',branch('(not '+other+')'))]
+ from inventory_sprites import inventory_images
+ inventory_images(data,cash)
  write('warland_cash.json',cash)
  field=dict(cash['quantity_input@common.text_edit_box'])
  field.pop('$text_edit_box_text_type',None)
@@ -360,7 +367,7 @@ def build():
  data['team_field@common.text_edit_box']=field
  accept=button(119,137,171,22,-1)
  for mapping in accept['button_mappings']:mapping['to_button_id']='button.submit_custom_form'
- accept['controls'][-1]=ctrl('submit',centered('Guardar',0,7,171,11))
+ accept['controls'][-1]=ctrl('submit',centered('Elegir color',0,7,171,11))
  # Modal keyboard and action buttons use separate native collections.
  data['name_editor']=panel(children[:4]+[
   ctrl('team',image('team',42,29,32,32,4)),

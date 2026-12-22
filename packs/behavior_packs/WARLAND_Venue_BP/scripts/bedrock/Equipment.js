@@ -1,4 +1,3 @@
-import { tickPlayers } from './TickPlayers.js';
 import { actionBar } from './ActionBar.js';
 import { world, system, Player, GameMode, EntityDamageCause, EntitySwingSource } from '@minecraft/server';
 import { EQUIPMENT as C, EQUIPMENT_TEXT as T, EQUIPMENT_UI as UI, equipmentHudText, imbuedText, drainingText, pulseResultText } from '../config/Equipment.js';
@@ -7,6 +6,7 @@ import { AbilityClock, canPayLight, remainingCooldown, reserveCooldown } from '.
 import { AttackCooldown } from '../equipment/AttackCooldown.js';
 import { isCameraActive } from './Presentation.js';
 import { pulseCast, targetEffect, chargeEffect, drainEffect, sacrificeReaction } from './EquipmentEffects.js';
+import { tickPlayers } from './TickPlayers.js';
 const clock = new AbilityClock();
 const imbues = new Map();
 const drains = new Map();
@@ -287,7 +287,8 @@ function onScytheHit(p, principal, item) {
         }
     }
 }
-export const isScytheSecondary=(player,target)=>secondary.has(player.id+':'+target.id);
+// Consulta de solo lectura para complementos superiores: golpe secundario de la Guadaña en curso.
+export const isScytheSecondary = (player, target) => secondary.has(player.id + ':' + target.id);
 export function registerEquipmentComponents(registry) {
     registry.registerCustomComponent('warland_venue:scythe_use', { onUse: () => { } });
 }

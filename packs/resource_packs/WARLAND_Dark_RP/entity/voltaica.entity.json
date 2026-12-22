@@ -14,17 +14,13 @@
       },
       "animations": {
         "reposo": "animation.warland.voltaica.reposo",
-        "pulso": "animation.warland.voltaica.pulso"
+        "pulso": "animation.warland.voltaica.pulso",
+        "gestos": "controller.animation.warland.voltaica.gestos"
       },
       "scripts": {
         "scale": "1.62",
         "animate": [
-          {
-            "reposo": "query.property('warland:maniobra') == 0"
-          },
-          {
-            "pulso": "query.property('warland:maniobra') == 1"
-          }
+          "gestos"
         ]
       },
       "render_controllers": [

@@ -31,16 +31,19 @@ export async function setupNotice(p,review=false){
 // Reuse the full welcome form. Either choice or closing the preview returns
 // control immediately. Only the real entry flow may start the Past film.
 const previews=new Map();
+function previewBlocked(p){
+ return p.getDynamicProperty('warland:first_journey_wait_v1')||
+  ['warland_past_film','warland_lobby_cinematic','warland_lobby_arrival','warland_heart_spectator'].some(tag=>p.hasTag(tag));
+}
 function endPreview(id,session){
  if(!session||previews.get(id)!==session)return;
  previews.delete(id);
- session.stop?.();
+ session.stop?.();session.stop=undefined;
 }
 export async function previewNotice(p){
  requireAccess(p);
  const id=p.id;
- if(previews.has(id)||p.getDynamicProperty('warland:first_journey_wait_v1')||
-    ['warland_past_film','warland_lobby_cinematic','warland_lobby_arrival','warland_heart_spectator'].some(tag=>p.hasTag(tag)))
+ if(previews.has(id)||previewBlocked(p))
   throw Error('Espera a que termine la escena actual.');
  const session={};
  previews.set(id,session);
@@ -49,11 +52,18 @@ export async function previewNotice(p){
    await new Promise(resolve=>system.runTimeout(resolve,2));
    if(!p.isValid||previews.get(id)!==session)return;
    requireAccess(p);
-   if(p.getDynamicProperty('warland:first_journey_wait_v1'))return;
+   if(previewBlocked(p))return;
    const answer=setupNotice(p);
-   session.stop=previewTrack(p);
-   if(await answer!=='busy')return;
-   session.stop();session.stop=undefined;
+   // Give a busy or dismissed form the same six ticks as the real notice.
+   const early=await Promise.race([answer,new Promise(resolve=>system.runTimeout(()=>resolve(null),6))]);
+   if(early===null){
+    if(!p.isValid||previews.get(id)!==session)return;
+    requireAccess(p);
+    if(previewBlocked(p))return;
+    session.stop=previewTrack(p);
+   }
+   if((early??await answer)!=='busy')return;
+   session.stop?.();session.stop=undefined;
   }
   throw Error('Cierra el chat o inventario y vuelve a abrir el aviso.');
  }finally{endPreview(id,session)}

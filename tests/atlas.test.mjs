@@ -1,3 +1,4 @@
+import {motionMap} from './support/gestures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -62,7 +63,7 @@ test('Modelos, poses, materiales y sonidos del subsuelo se resuelven localmente'
   const geo=data('models/entity/'+f+'.geo')['minecraft:geometry'][0];
   assert.equal(geo.description.identifier,a.geometry.default);
   const animations=data('animations/'+f+'.animation').animations;
-  for(const n of Object.values(a.animations))assert(animations[n]?.bones,n);
+  for(const n of motionMap(f).clips)assert(animations[n]?.bones,n);
  }
  const bank=data('sounds/sound_definitions').sound_definitions;
  const files=new Set();

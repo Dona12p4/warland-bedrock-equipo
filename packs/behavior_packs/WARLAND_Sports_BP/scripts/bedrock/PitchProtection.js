@@ -1,4 +1,4 @@
-import { tickPlayers } from './TickPlayers.js';
+import { tickPlayers } from "./TickPlayers.js";
 import { isStadiumExplosionProtected } from "./StadiumManualProtection.js";
 import { EquipmentSlot, system, world } from "@minecraft/server";
 import { FIELD_TILES, isProtectedPitchBlock, pitchExitCandidates } from "../soccer/SoccerField.js";
@@ -65,16 +65,17 @@ export function tickPitchAccess() {
             seen.add(player.id);
             const p = player.location, dim = player.dimension;
             if (!isProtectedPitchBlock(dim, p)) {
-                outside.set(player.id, { dimension: dim.id, location: p });
+                outside.set(player.id, { dimension: dim.id, location: { ...p } });
                 continue;
             }
-            // Use the same pitch decision for protection and entry. An effect failure
-            // must not skip the inventory gate.
+            // La resistencia y la entrada comparten la misma decisión de cancha. Un fallo del
+            // efecto no debe saltarse la comprobación del inventario.
             try {
                 const effect = player.getEffect("resistance");
                 if (!effect || effect.amplifier < 4 || (effect.amplifier === 4 && effect.duration <= 12))
                     player.addEffect("resistance", 25, { amplifier: 4, showParticles: false });
-            } catch { /* Recheck next tick. */ }
+            }
+            catch { /* Se vuelve a comprobar en el siguiente tick. */ }
             const forbidden = forbiddenItem(player);
             if (!forbidden)
                 continue;

@@ -9,8 +9,8 @@ import {installRelics,award} from './guardian-relics.js';
 const dark='minecraft:the_end',fx='warland:oleaje_guardian',byActor=new Map(),rooms=new Map();
 const form='warland:gesto',altar='warland:altar',home='warland:guardian_site';
 const ids=['warland:astado','warland:quebramareas'],cost=['warland:resina_lucida','warland:fulgor_crudo'];
-const start=[0,0,3.4,7,11.7,16.4,19,7,11.7];
-const ticks=[0,68,72,94,94,52,60,30,105];
+const start=[0,0,3.4,7,11.7,16.4,19,7,11.7,0,0,0,0];
+const ticks=[0,68,72,94,94,52,60,30,105,56,52,46,38];
 const alive=p=>p?.isValid&&p.dimension.id===dark&&!/spectator/i.test(String(p.getGameMode()))&&
  !p.hasTag('warland_heart_spectator')&&!p.hasTag('warland_past_film')&&p.getComponent('health')?.currentValue>0;
 const survival=p=>alive(p)&&!/creative/i.test(String(p.getGameMode()));
@@ -64,7 +64,7 @@ function discard(s){
  rooms.delete(s.key);byActor.delete(s.id);remove(s.wave);remove(s.mob);
 }
 function place(s,point){
- const p=delta(s.o,s.c*point.x+s.sn*point.z,point.y-.6,s.sn*point.x-s.c*point.z);
+ const p=delta(s.water?at(s):s.o,s.c*point.x+s.sn*point.z,point.y-.6,s.sn*point.x-s.c*point.z);
  s.mob.teleport(p,{rotation:{x:0,y:s.angle}});
 }
 // El altar se queda en s.o. El blanco físico y el origen de las raíces viajan juntos.
@@ -116,20 +116,83 @@ function stride(s,u){
  }
  s.mob.teleport(at(s),{rotation:{x:0,y:s.angle}});
 }
+// Vuelo entre ataques (Claude, 17/12): rodea la poza mirando hacia donde vuela y,
+// en el último segundo, gira hacia el ángulo con el que el rasante o el cruce
+// pasan por el jugador. Empieza donde estaba y termina en la pose del ataque siguiente.
+const lerpAngle=(a,b,u)=>a+((((b-a)%360)+540)%360-180)*u;
+const mixPoint=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,z:a.z+(b.z-a.z)*u});
+function frameAt(s,yaw,point,base=at(s)){
+ const c=-Math.cos(yaw*Math.PI/180),sn=-Math.sin(yaw*Math.PI/180);
+ return delta(base,c*point.x+sn*point.z,point.y-.6,sn*point.x-c*point.z);
+}
+function prey(s){
+ return people(s,24).filter(survival).sort((a,b)=>Number(b.id===s.aggressor)-Number(a.id===s.aggressor)||
+  dist(a.location,s.o)-dist(b.location,s.o))[0];
+}
+// Claude 17/12 (2): el ataque sale desde encima del agua más cercana al jugador, no siempre desde el centro.
+// Se acerca hasta 7 bloques del altar, solo sobre agua conectada, y se queda a 1,5 bloques del jugador.
+function anchorFor(s){
+ const p=prey(s);if(!p)return s.o;
+ const dx=p.location.x-s.o.x,dz=p.location.z-s.o.z,r=Math.hypot(dx,dz);
+ for(let d=Math.min(7,r-1.5);d>.4;d-=.5){
+  const q={x:s.o.x+dx/r*d,y:s.o.y,z:s.o.z+dz/r*d};
+  if((agua(cell(s.d,q))||agua(cell(s.d,delta(q,0,-1))))&&fit(s.d,delta(q,0,1.5))&&fit(s.d,delta(q,0,2.5)))return q;
+ }
+ return s.o;
+}
+function aimYaw(s,base=at(s)){
+ const p=prey(s);
+ if(!p)return s.angle;
+ const dx=p.location.x-base.x,dz=p.location.z-base.z;let best=s.angle,score=Infinity;
+ for(let a=0;a<360;a+=5){
+  const c=-Math.cos(a*Math.PI/180),sn=-Math.sin(a*Math.PI/180),x=c*dx+sn*dz,z=sn*dx-c*dz;
+  const turn=Math.abs((((a-s.angle)%360)+540)%360-180);
+  const v=Math.abs(z-1)*4+Math.max(0,Math.abs(x)-4)*4+turn/90;
+  if(v<score){score=v;best=a}
+ }
+ return best;
+}
+function startFlight(s){
+ let r=0;
+ for(const rr of [4.5,3.5,2.5]){
+  let ok=true;
+  for(let i=0;i<12&&ok;i++){const a=i*Math.PI/6,q=delta(s.o,rr*Math.cos(a),2.3,rr*Math.sin(a));if(!fit(s.d,q)||!fit(s.d,delta(q,0,1)))ok=false}
+  if(ok){r=rr;break}
+ }
+ const p0=frameAt(s,s.angle,poseMarea(s.last));
+ s.flyDir=-(s.flyDir||-1);
+ s.fly={p0,from:s.angle,r,a0:Math.atan2(p0.z-s.o.z,p0.x-s.o.x),dir:s.flyDir,to:null,next:s.after||3};
+}
+function fly(s,L){
+ const F=s.fly;if(!F){place(s,poseMarea(start[2]+L));return}
+ const R=(a,b)=>{let u=(L-a)/(b-a);u=u<0?0:u>1?1:u;return u*u*(3-2*u)};
+ const e1=R(0,.9),e2=R(2.5,3.5);
+ if(e2>0&&F.to===null){F.base=anchorFor(s);F.to=aimYaw(s,F.base);}
+ const ang=F.a0+F.dir*.9*L;
+ const orbit=delta(s.o,F.r*Math.cos(ang),2.3+.25*Math.sin(2.4*L),F.r*Math.sin(ang));
+ const vx=-Math.sin(ang)*F.dir,vz=Math.cos(ang)*F.dir,heading=Math.atan2(-vx,vz)*180/Math.PI;
+ let p=mixPoint(F.p0,orbit,e1),yaw=lerpAngle(F.from,heading,e1);
+ if(F.to!==null){p=mixPoint(p,frameAt(s,F.to,poseMarea(start[F.next]),F.base),e2);yaw=lerpAngle(yaw,F.to,e2)}
+ s.mob.teleport(p,{rotation:{x:0,y:yaw}});
+ if(L>=3.5&&F.to!==null){face(s,F.to);s.at=F.base;}
+}
 function phase(s,k){
  const along=k===8;
- if(s.water){s.c=along?0:1;s.sn=along?1:0;s.angle=along?-90:180;}
+ if(s.water){if(k<2){face(s,180);s.at=s.o;}}
  else if(k===0){s.at=s.o;face(s,180)}
  s.k=k;s.begin=system.currentTick;s.last=start[k];s.hit=new Set();s.shocked=false;
  s.mob.setProperty(form,k);
  if(!s.water&&(k===2||k===7||k===8))track(s);
- s.duration=!s.water&&k===8?48:ticks[k];
+ s.duration=!s.water&&k===8?48:!s.water&&k===6?80:ticks[k];
+ if(!s.water&&k>=9){s.charge=null;s.bitten=false;}
  if(s.water){
   if(!s.wave?.isValid){
    s.wave=s.d.spawnEntity(fx,s.o);s.wave.setDynamicProperty(home,s.key);
   }
+  if(dist(s.wave.location,at(s))>.05)s.wave.teleport(at(s));
   s.wave.setRotation({x:0,y:s.angle});s.wave.setProperty(form,k);
   place(s,k===0?{x:0,y:-.12,z:0}:poseMarea(s.last));
+  if(k===2)startFlight(s);
  }
 }
 function appear(s){
@@ -191,6 +254,59 @@ function interaction(e){
   e.cancel=true;if(e.isFirstEvent!==false)system.run(()=>offer(s,p,i));return;
  }
 }
+// ===== Astado: ataques nuevos (Claude 17/12) =====
+// 9 embestida · 10 pisotón (raíces en abanico) · 11 mordisco · 12 coz hacia atrás.
+// Encara al jugador hasta poco antes del golpe; la embestida avanza con la misma curva que el modelo.
+const CHARGE=[0,-.04,-.12,-.22,-.28,-.29,-.29,-.29,-.29,-.29,-.03,.61,1.41,2.16,2.84,3.14,3.31,3.34,3.24,3.09,3];
+function chosen(s){
+ const a=at(s);
+ return people(s,24).filter(survival).sort((p,q)=>Number(q.id===s.aggressor)-Number(p.id===s.aggressor)||dist(p.location,a)-dist(q.location,a))[0];
+}
+const local=(s,pos)=>{const o=at(s),dx=pos.x-o.x,dz=pos.z-o.z;return{x:s.c*dx+s.sn*dz,z:s.sn*dx-s.c*dz};};
+function choose(s){
+ const p=chosen(s);if(!p)return 3;
+ const {x,z}=local(s,p.location),d=Math.hypot(x,z);let k;
+ if(z<-.6&&d<4.2)k=12;
+ else if(d<3.4)k=s.lastAttack===11?10:11;
+ else if(d<9){const pool=[9,10,3].filter(v=>v!==s.lastAttack);k=pool[Math.floor(Math.random()*pool.length)];}
+ else k=9;
+ s.lastAttack=k;return k;
+}
+function push(s,p,power,up){
+ const o=at(s),dx=p.location.x-o.x,dz=p.location.z-o.z,l=Math.hypot(dx,dz)||1;
+ try{p.applyKnockback({x:dx/l*power,z:dz/l*power},up)}catch{}
+}
+function beast(s,k,dt){
+ const p=chosen(s);
+ const aimUntil=k===9?.85:k===10?1.05:k===11?.75:0;
+ if(p&&dt<aimUntil){
+  const o=at(s),dx=p.location.x-o.x,dz=p.location.z-o.z,want=Math.atan2(-dx,dz)*180/Math.PI;
+  const by=((want-s.angle+540)%360)-180;face(s,s.angle+Math.max(-14,Math.min(14,by)));
+ }
+ if(k===9){
+  const i=Math.min(CHARGE.length-1,dt*10),f=CHARGE[Math.floor(i)]+(CHARGE[Math.ceil(i)]-CHARGE[Math.floor(i)])*(i%1);
+  if(dt>=.85&&!s.charge)s.charge={from:at(s),done:0,stop:false};
+  if(s.charge&&!s.charge.stop&&f>s.charge.done){
+   const fwd=delta(s.charge.from,-Math.sin(s.angle*Math.PI/180)*f,0,Math.cos(s.angle*Math.PI/180)*f);
+   if(clearStep(s,fwd)){s.at=fwd;s.charge.done=f}else s.charge.stop=true;
+  }
+ }
+ s.mob.teleport(at(s),{rotation:{x:0,y:s.angle}});
+ for(const q of people(s,9)){
+  if(s.hit.has(q.id))continue;
+  const pos=q.location,{x,z}=local(s,pos),dy=pos.y-at(s).y;if(dy>2.6||dy<-1.5)continue;
+  if(k===9&&dt>=.9&&dt<=1.75&&Math.abs(x)<1.7&&z>-.6&&z<3.1){if(harm(s,q,8))push(s,q,1.6,.45)}
+  if(k===10&&dt>=1.25&&dt<=1.6){const d=Math.hypot(x,z),ang=Math.abs(Math.atan2(x,z));
+   if(d>1.2&&d<6.2&&ang<.95&&d<1.2+5*(dt-1.2)/.4&&harm(s,q,6))q.addEffect('slowness',40,{amplifier:4,showParticles:true});}
+  if(k===11&&dt>=.8&&dt<=1.05&&Math.abs(x)<1.3&&z>.3&&z<3.4){if(harm(s,q,4)){s.bitten=q;q.addEffect('slowness',20,{amplifier:5,showParticles:false})}}
+  if(k===12&&dt>=.75&&dt<=1&&Math.abs(x)<1.6&&z<-.5&&z>-4){if(harm(s,q,7))push(s,q,1.4,.4)}
+ }
+ // mordisco: sacudida (2 más) y lo lanza a un lado
+ if(k===11&&s.bitten){const q=s.bitten.isValid?s.bitten:null;
+  if(q&&dt>=1.25&&!s.shocked){s.shocked=true;caveHit(s.mob,q,2,EntityDamageCause.entityAttack)}
+  if(q&&dt>=1.65){s.bitten=false;try{q.applyKnockback({x:s.c*1.2,z:s.sn*1.2},.35)}catch{}}
+ }
+}
 function harm(s,p,value,cause=EntityDamageCause.entityAttack){
  if(!survival(p)||s.hit.has(p.id))return;
  s.hit.add(p.id);return caveHit(s.mob,p,value,cause);
@@ -203,6 +319,8 @@ function attacks(s,t){
   for(const p of people(s,9)){
    const {x,y,z}=p.location,X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z);
    if(p.isInWater&&(wet.has(clave(X,Y,Z))||wet.has(clave(X,Y+1,Z))))harm(s,p,7,EntityDamageCause.lightning);
+   else{const m=s.mob.location;if(Math.hypot(x-m.x,z-m.z)<4.2&&y-m.y<3&&y-m.y>-3&&harm(s,p,5,EntityDamageCause.lightning))
+    s.d.spawnParticle?.('warland:guardian_crystal',{x,y:y+1,z});}
   }
   return;
  }
@@ -260,18 +378,22 @@ function advance(s,n){
  if(!k)return;
  const dt=Math.min(n-s.begin,s.duration)/20;
  if(!s.water&&(k===2||k===7||k===8))stride(s,dt*20/s.duration);
+ if(!s.water&&k>=9){beast(s,k,dt);s.last=dt;if(n-s.begin<s.duration)return;}
  const elapsed=n-s.begin,t=start[k]+(k===8&&dt>.2?dt-.55*Math.min(1,(dt-.2)/2.05):dt);
- if(s.water&&k!==7)place(s,poseMarea(t));
+ if(s.water&&k===2)fly(s,dt);
+ else if(s.water&&k!==7)place(s,poseMarea(t));
  if(k===3||k===4||k===8&&s.water)attacks(s,t);
  s.last=t;
  if(elapsed<s.duration)return;
  const health=m.getComponent('health'),low=health.currentValue<=health.effectiveMax*.5;
  if(k===6){discard(s);return}
- if(k===5){phase(s,s.water?(low?3:7):8);return}
- if(k===8&&!s.water){phase(s,3);return}
+ if(k===5){phase(s,s.water?2:8);return}
+ if(k===2&&s.water){const next=s.after||3;s.after=0;s.last=start[next];phase(s,next);return}
+ if(k===8&&!s.water){s.combo=0;phase(s,choose(s));return}
+ if(k>=9){if((s.combo=(s.combo||0)+1)<2){phase(s,choose(s));return}s.combo=0;s.resume=4;phase(s,7);return}
  if(k===7){phase(s,s.resume||3);s.resume=0;return}
  if(k===3&&!s.water&&!low){s.resume=4;phase(s,7);return}
- if(k===4&&s.water&&low){phase(s,8);return}
+ if(k===4&&s.water&&low){s.after=8;phase(s,2);return}
  phase(s,k===8?5:k+1);
 }
 function idle(s,n,visitors){

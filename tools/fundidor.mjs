@@ -112,4 +112,14 @@ function frame(t,size=102){
 png('ui/bitacora/mob_fundidor',frame(0,112),pal.concat('fffaf0'));
 const frames=Array.from({length:20},(_,i)=>frame(i*Math.PI/10));
 png('ui/bitacora/motion_fundidor',frames[0].map((_,i)=>frames.map(f=>f[i]).join('')),pal.concat('fffaf0'));
-png('ui/bitacora/locked_mob_fundidor',frame(0,38).map(row=>row.replace(/[^.]/g,'0')),['171821']);
+// Render the locked icon with the same one-pixel rim and glyph as the other journal entries.
+const silhouette=frame(0,38);
+const mark=['01110','11011','00011','00110','00100','00000','00100'];
+const locked=silhouette.map((row,y)=>Array.from(row,(pixel,x)=>{
+ if(mark[Math.floor((y-8)/3)]?.[Math.floor((x-11)/3)]==='1')return '2';
+ if(pixel!=='.')return '0';
+ for(let dy=-1;dy<=1;dy++)
+  if(/[^.]/.test(silhouette[y+dy]?.slice(Math.max(0,x-1),x+2)??''))return '1';
+ return '.';
+}).join(''));
+png('ui/bitacora/locked_mob_fundidor',locked,['181624','aa8f6b','ffe7af']);

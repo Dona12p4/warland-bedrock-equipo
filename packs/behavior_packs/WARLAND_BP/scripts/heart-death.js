@@ -210,7 +210,7 @@ export function playerRespawned(p,initialSpawn){
  if(active)sendFrame(p,Math.max(0,Math.min(ANIMATION-1,system.currentTick-active.start)),active);
 }
 world.afterEvents.entityDie.subscribe(({deadEntity:p})=>{if(loaded&&p.typeId==='minecraft:player')try{playerDied(p);}catch(e){audit('death_error',p,{error:String(e)});}});
-world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>{if(loaded)try{playerRespawned(player,initialSpawn);}catch(e){audit('spawn_error',player,{error:String(e)});}});
+world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>{if(loaded&&player.isValid)try{playerRespawned(player,initialSpawn);}catch(e){audit('spawn_error',player,{error:String(e)});}});
 world.afterEvents.playerLeave.subscribe(({playerId})=>{jobs.delete(playerId);lastView.delete(playerId);noticeOwners.delete(playerId);outcomes.delete(playerId);});
 world.afterEvents.worldLoad.subscribe(()=>{
  world.gameRules.doImmediateRespawn=true;world.setDynamicProperty(HEART_OVERLAY,false);loaded=true;

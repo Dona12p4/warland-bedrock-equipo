@@ -1,3 +1,7 @@
+## WARLAND 3 BETA · 0.8.127 · 22 de diciembre de 2026
+
+[Resumen de la entrega y 36 fichas de aportes](APORTES-DONA12P4-08127.md). Una compilación conjunta reproduce los 6.159 archivos de la beta con sus recursos locales. Se mantienen separados los datos del jugador y las propuestas en revisión.
+
 ## WARLAND 3 BETA · 0.8.124 · 15 de diciembre de 2026
 
 La [versión jugable](BETA-08124.md) incorpora la Guía y los biomas, los guardianes, la Forja, los cambios de HUD, el Impostor, el atlas de huevos y las mejoras de los módulos de equipo. Se verificaron los 6.092 archivos instalados en la partida. El mapa público de laboratorio y el servidor independiente conservan sus versiones previas.

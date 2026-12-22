@@ -11,7 +11,7 @@ async function scenario(when,action='playerPlaceBlock',opposite=false){
  const record=when==='forming'?{trip}:{formation:cells.slice(0,2)};
  const hooks={},writes=[];
  const d={id:'minecraft:overworld',getBlock:p=>({typeId:'minecraft:stone',setPermutation(){writes.push(p.x)}})};
- const ctx=vm.createContext({record,fault:false,working:false,dim:()=>d,ownedCoastStones:()=>[],save(){},unload(){},BlockPermutation:{resolve:()=>0},
+ const ctx=vm.createContext({record,fault:false,working:false,riftBusy:()=>false,dim:()=>d,ownedCoastStones:()=>[],save(){},unload(){},BlockPermutation:{resolve:()=>0},
  world:{afterEvents:new Proxy({}, {get:(_,key)=>({subscribe:f=>{hooks[key]=f}})})},
  async load(){if(when==='loading') change(0)}});
  const change=i=>hooks[action]({block:{location:cells[i].p},dimension:opposite?{id:'minecraft:nether'}:d});

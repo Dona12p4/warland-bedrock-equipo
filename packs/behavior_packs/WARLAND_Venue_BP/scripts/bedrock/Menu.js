@@ -4,6 +4,7 @@ import { programmingMenu, smithEventMenu } from './EventMenus.js';
 import { eventSearchBusy } from './EventSchedule.js';
 import { UI } from "../config/Interface.js";
 import { ADMIN_FLAGS } from '../config/Settings.js';
+import { zephyrDiagnosticMenu } from './ZephyrDiagnosticMenu.js';
 import { ActionFormData } from "@minecraft/server-ui";
 import { showForm } from "./Forms.js";
 import { MSG } from "../config/Messages.js";
@@ -40,6 +41,7 @@ export async function menu(p, v) {
     button('Colosos errantes', () => colossiMenu(p, back));
     button('Grietas del Vacío', () => riftMenu(p, back));
     button('Programación de eventos', () => programmingMenu(p, back));
+    button('Diagnóstico de capa (Céfiro)', () => zephyrDiagnosticMenu(p, back));
     const r = await showForm(p, form);
     if (!r || r.canceled)
         return;

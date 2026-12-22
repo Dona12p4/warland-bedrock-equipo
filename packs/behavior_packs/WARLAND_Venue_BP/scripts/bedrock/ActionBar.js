@@ -1,5 +1,5 @@
-import { showEquipmentHint } from './EquipmentHud.js';
 import { system } from '@minecraft/server';
+import { showEquipmentHint } from './EquipmentHud.js';
 // Orden visual compartido. El núcleo se actualiza cada 10 ticks y el regreso cada 20.
 const hold = { secondary: 0, weapon: 5, result: 8, defense: 12, exit: 22 };
 const rank = { secondary: 0, weapon: 1, result: 2, defense: 3, exit: 4 };
@@ -19,7 +19,8 @@ function display(p, notice) {
         return true;
     }
     try {
-        if (!showEquipmentHint(p, text)) return false;
+        if (!showEquipmentHint(p, text))
+            return false;
         last.set(p, { ...notice, sent: now, until });
         if (expiresAt === undefined)
             expiring.delete(p.id);

@@ -23,7 +23,22 @@ export function bridgeVisible(p){
    if(distance<2)continue;
    const dir={x:delta.x/distance,y:delta.y/distance,z:delta.z/distance};
    if(dir.x*view.x+dir.y*view.y+dir.z*view.z<.72)continue;
-   if(!p.dimension.getBlockFromRay(eye,dir,{maxDistance:distance-.6,includeLiquidBlocks:false,includePassableBlocks:false}))return true;
+   // Cover grid crossings on all three axes. The final 0.6 allowance is unchanged.
+   const limit=distance-.6;
+   const maxDistance=Math.floor(Math.abs(dir.x*limit))+Math.floor(Math.abs(dir.y*limit))+Math.floor(Math.abs(dir.z*limit))+3;
+   const hit=p.dimension.getBlockFromRay(eye,dir,{maxDistance,includeLiquidBlocks:false,includePassableBlocks:false});
+   if(!hit)return true;
+   const {block,faceLocation:f,face}=hit;
+   // At cube edges two offsets can wrap, or the reported face can be the exit.
+   if((f.x===0&&(f.y===0||f.z===0)||f.y===0&&f.z===0)&&block.isSolid){
+    const near=(b,p,v)=>v===0?0:(b+(v<0?1:0)-p)/v;
+    const entry=Math.max(near(block.x,eye.x,dir.x),near(block.y,eye.y,dir.y),near(block.z,eye.z,dir.z));
+    if(entry>limit+.0001)return true;
+    if(entry>0)continue;
+   }
+   // A full positive face can report a zero offset instead of one.
+   const x=face==='East'&&f.x===0?1:f.x,y=face==='Up'&&f.y===0?1:f.y,z=face==='South'&&f.z===0?1:f.z;
+   if(Math.hypot(block.x+x-eye.x,block.y+y-eye.y,block.z+z-eye.z)>limit+.0001)return true;
   }
  }catch{}
  return false;

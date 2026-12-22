@@ -16,7 +16,7 @@ function fixture(){
  }
  const world={afterEvents:hooks(),getAllPlayers:()=>players,getDynamicProperty:k=>props.get(k),setDynamicProperty:(k,v)=>props.set(k,v)};
  const system={currentTick:1,afterEvents:hooks(),runInterval(f){system.loop=f}};
- const c=vm.createContext({world,system,console:{warn(){}}});
+ const c=vm.createContext({world,system,originReturnState:()=>1,console:{warn(){}}});
  return {c,world,system,props,player};
 }
 test('The heart runs for the audience and the victim without overwriting the movie or its sound',()=>{
@@ -333,4 +333,36 @@ test('Paused walk keeps its status when beta is disabled, and never enqueues two
  assert.match(messages.at(-1),/desactivada/);assert.equal(p.getDynamicProperty(flag),true);assert.equal(pending(),0);
  props.set(beta,true);c.recover(p,'continue');c.recover(p,'continue');
  assert.match(messages.at(-1),/transición/);assert.equal(pending(),1);
+});
+
+test('PZ-8 · la pausa no se toca durante el regreso ni se bloquea al resto',()=>{
+ const {c,p,messages,pending}=introFixture();c.recover(p,'returned');
+ c.originReturnState=()=>false;
+ assert.equal(c.continueFirstJourney(p),false);assert.equal(pending(),0);
+ assert.equal(p.getDynamicProperty('warland:journey_paused_v1'),true);assert.match(messages.at(-1),/transición/);
+ c.originReturnState=()=>1;
+ assert.equal(c.continueFirstJourney(p),true);assert.equal(pending(),1);
+});
+test('PZ-8 · Bitácora retira Continuar durante regreso y descarta respuesta anterior',async()=>{
+ for(const mode of ['during','after','retry','ready']){
+  const {c,p}=introFixture(),calls=[],messages=[];let stamp=mode==='during'?false:{},shown=0;
+  c.recover(p,'returned');c.originReturnState=()=>stamp;
+  c.registerMenuInput=()=>{};c.operator=()=>false;c.system.beforeEvents=hooks();
+  c.system.runTimeout=f=>f();c.FormCancelationReason={UserBusy:'busy'};
+  c.ActionFormData=class{
+   title(){return this}
+   button(){return this}
+   async show(){
+    shown++;if(mode==='after'||mode==='retry')stamp={};
+    if(mode==='retry'&&shown===1)return {canceled:true,cancelationReason:'busy'};
+    return {selection:0,canceled:false}
+   }
+  };
+  c.continueFirstJourney=v=>calls.push(v.id);
+  const menu=vm.runInContext('(()=>{'+src('inventory-menu')+'\nreturn createInventoryMenu})()',c)({ready:()=>true,message:(_,t)=>messages.push(t)});
+  await menu.open(p,'main');
+  assert.equal(shown,mode==='during'?0:1,mode);
+  if(mode==='during')assert.match(messages[0],/regres/i);
+  assert.equal(calls.length,mode==='ready'?1:0,mode);
+ }
 });

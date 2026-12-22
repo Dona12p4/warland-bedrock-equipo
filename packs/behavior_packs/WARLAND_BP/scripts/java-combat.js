@@ -1,5 +1,5 @@
 import {world,system,GameMode,EntitySwingSource,EquipmentSlot} from '@minecraft/server';
-import {WEAPONS,UNARMED,chargeAt,chargedDamage,nativeBase} from './java-combat-rules.js';
+import {WEAPONS,UNARMED,chargeAt,chargedDamage,nativeBase,combatLineClear} from './java-combat-rules.js';
 import {createCombatVisuals} from './java-combat-visuals.js';
 // Keep the engine's mitigation, durability, drops, sounds, hurt immunity and
 // protection events. Never heal damage back or apply a duplicate primary hit.
@@ -27,7 +27,7 @@ export function registerJavaCombat({onHit=()=>{},ready=()=>true,sameTeam=()=>fal
   return (sharp?(java ? .5*sharp+.5 : 1.25*sharp):0)+(family?.hasTypeFamily('undead')?2.5*smite:0)+(family?.hasTypeFamily('arthropod')?2.5*bane:0);
  }
  function supported(item){return !item||!!WEAPONS[item.typeId]||(item.typeId.startsWith('minecraft:')&&!item.typeId.endsWith('_spear'));}
- function visible(p,e){const a=p.getHeadLocation(),b=e.getHeadLocation(),dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,len=Math.hypot(dx,dy,dz);return len<.01||!p.dimension.getBlockFromRay(a,{x:dx/len,y:dy/len,z:dz/len},{maxDistance:len,includePassableBlocks:false,includeLiquidBlocks:false});}
+ function visible(p,e){return combatLineClear(p.dimension,p.getHeadLocation(),e.getHeadLocation());}
  world.beforeEvents.entityHurt.subscribe(e=>{
   const p=e.damageSource.damagingEntity;if(!ready()||e.cancel||e.damage<=0||e.damageSource.cause!=='entityAttack'||p?.typeId!=='minecraft:player'||sweeping.has(p.id)||secondary(p,e.hurtEntity))return;
   if([GameMode.Creative,GameMode.Spectator].includes(p.getGameMode()))return;

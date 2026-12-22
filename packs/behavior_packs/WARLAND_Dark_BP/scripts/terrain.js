@@ -236,20 +236,31 @@ world.afterEvents.worldLoad.subscribe(()=>{
   removeTicket(d,name);
 });
 const landingArea='wl_umbral_landing_script';
-let landingGeneration=0;
+let landingGeneration=0,rejectedLanding=0,landingInUse=false;
+// A script area may appear after the last scheduled poll. Reclaim it on
+// demand, but only if the previous request failed and has no current owner.
+function reclaimLanding(){
+ if(landingInUse||!rejectedLanding||rejectedLanding!==landingGeneration)return;
+ const m=world.tickingAreaManager;
+ if(m?.hasTickingArea(landingArea)){
+  m.removeTickingArea(landingArea);
+  if(!m.hasTickingArea(landingArea))rejectedLanding=0;
+ }
+}
 // A rejected script request can still materialize after its caller has
 // finished. Remove only the failed generation, never a newer visitor's lease.
 function watchRejectedLanding(generation){
+ rejectedLanding=generation;
  for(const delay of [2,20,100,240])system.runTimeout(()=>{
   if(generation!==landingGeneration)return;
-  try{removeLandingArea()}catch{}
+  try{reclaimLanding()}catch{}
  },delay);
 }
 function removeLandingArea(){
  const m=world.tickingAreaManager;
  if(m?.hasTickingArea(landingArea))m.removeTickingArea(landingArea);
 }
-async function leaseTerrain(d,name,x,z,radius,operation){
+async function withTerrainTicket(d,name,x,z,radius,operation){
  // A successful command can precede the last chunk by several ticks.
  // Wait for two complete samples. Never retry an operation after writes.
  const cx=Math.floor(x/16),cz=Math.floor(z/16),span=radius-1;
@@ -273,7 +284,8 @@ async function leaseTerrain(d,name,x,z,radius,operation){
     if(name!=='wl_umbral_arrival'||!m||m.hasTickingArea(landingArea)||!m.hasCapacity(opts))
      throw Error('No se pudo reservar la zona. Inténtalo de nuevo.');
     const generation=++landingGeneration;
-    scriptArea=true;
+    rejectedLanding=0;
+    landingInUse=scriptArea=true;
     try{await m.createTickingArea(landingArea,opts)}
     catch{watchRejectedLanding(generation);throw Error('No se pudo reservar la zona. Inténtalo de nuevo.')}
    }
@@ -285,11 +297,24 @@ async function leaseTerrain(d,name,x,z,radius,operation){
     stable=all;
    }
   }finally{
-   if(scriptArea)removeLandingArea();
+   if(scriptArea){
+    landingInUse=false;
+    try{removeLandingArea()}catch{watchRejectedLanding(landingGeneration)}
+   }
    removeTicket(d,name);
   }
  }
  throw Error('No se terminó de cargar el terreno. Inténtalo de nuevo.');
+}
+let landingBusy=false;
+async function leaseTerrain(d,name,x,z,radius,operation){
+ if(name!=='wl_umbral_arrival')return withTerrainTicket(d,name,x,z,radius,operation);
+ if(landingBusy)throw Error('La llegada ya se está preparando.');
+ landingBusy=true;
+ try{
+  try{reclaimLanding()}catch{}
+  return await withTerrainTicket(d,name,x,z,radius,operation);
+ }finally{landingBusy=false}
 }
 // Do not spend a second ticket on a fully loaded landing site. Recheck
 // the physical shell in both passes, even when integrity.ready is cached.
@@ -302,7 +327,10 @@ export function arrivalReady(d,c){
 export async function prepareArrival(finalize=p=>p){
  const d=world.getDimension(DIM),c=cfg.arrival,cx=Math.floor(c.x/16),cz=Math.floor(c.z/16);
  const finish=()=>finalize({x:c.x,y:terrainAt(c.x,c.z).floor+1,z:c.z});
- if(arrivalReady(d,c))return finish();
+ if(arrivalReady(d,c)){
+  try{reclaimLanding()}catch{}
+  return finish();
+ }
  return leaseTerrain(d,'wl_umbral_arrival',c.x,c.z,3,async()=>{
   for(let r=0;r<=2;r++)for(let x=cx-r;x<=cx+r;x++)for(let z=cz-r;z<=cz+r;z++)if(Math.max(Math.abs(x-cx),Math.abs(z-cz))===r)await ensureChunk(x,z);
   return finish();

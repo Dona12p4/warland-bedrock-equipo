@@ -1,3 +1,4 @@
+import {motionMap} from './support/gestures.mjs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import fs from 'node:fs';
@@ -41,12 +42,15 @@ test('Las patas y el movimiento real comparten un reloj de marcha válido',()=>{
  for(const [name,walk] of [['candil','caminar'],['mordebrote','carrera'],['sierpe','reptar'],['cascajo','lateral']]){
   const {scripts,animations}=json(root+'entity/'+name+'.entity.json')['minecraft:client_entity'].description;
   assert.match(scripts.pre_animation.join(''),/ground_speed/);
-  assert(scripts.animate.some(x=>x[walk]==='v.wl_moving'));
+  if(name==='sierpe'){
+   const m=motionMap(name);assert.ok(m.conditions[walk].includes('v.wl_moving'));
+   assert.match(scripts.pre_animation[0],/== 2.*== 0.*ground_speed/);
+  }else assert(scripts.animate.some(x=>x[walk]==='v.wl_moving'));
   const clip=json(root+'animations/'+name+'.animation.json').animations[animations[walk]];
   const skeleton=new Set(json(root+'models/entity/'+name+'.geo.json')['minecraft:geometry'][0].bones.map(b=>b.name));
   assert(clip.loop&&clip.anim_time_update.includes('q.delta_time'));
   assert(Object.keys(clip.bones).every(k=>skeleton.has(k)));
-  assert(Object.keys(clip.bones).some(k=>/pata_|pie_|raicilla_/.test(k)));
+  assert(Object.keys(clip.bones).some(k=>/pata_|pata[ID][01]$|pie_|raicilla_/.test(k)));
  }
 });
 test('Las puertas del arco son continuas en X y conservan la orientación del lobby',()=>{

@@ -1,6 +1,6 @@
 import { world } from '@minecraft/server';
 import { creatures } from '../core/Colossi.js';
-import { writeConfirmed } from '../core/Persistence.js';
+import { quarantine, writeConfirmed } from '../core/Persistence.js';
 const property = 'warland_venue:recent_events';
 const labels = { meteor: 'Meteorito astral', smith: 'Herrero Nómada', rift: 'Grietas del Vacío', colossi: 'Colosos errantes' };
 const limit = 6;
@@ -12,32 +12,39 @@ function readStarts() {
     if (typeof raw !== 'string')
         throw Error('Historial de eventos incompatible');
     const state = JSON.parse(raw);
-    if (state?.schema !== 1 || !Array.isArray(state.starts) || state.starts.length > limit)
+    if (state?.schema !== 1 || !Array.isArray(state.starts))
         throw Error('Historial de eventos no válido');
+    // Keep unreadable envelopes untouched. Inside the supported format a
+    // retired species still represents a real encounter, with a generic name.
+    const recent = [];
     for (const entry of state.starts) {
-        if (!entry || !Object.hasOwn(labels, entry.kind) || !validToken(entry.token) ||
-            !Number.isSafeInteger(entry.at) || entry.at < 0 || entry.at > 8.64e15 ||
-            (entry.species !== undefined && (entry.kind !== 'colossi' || !Object.hasOwn(creatures, entry.species)))) {
-            throw Error('Inicio de evento no válido');
-        }
+        if (typeof entry?.kind !== 'string' || !Object.hasOwn(labels, entry.kind) ||
+            !validToken(entry.token) || !Number.isSafeInteger(entry.at) ||
+            entry.at < 0 || entry.at > 8.64e15) continue;
+        const { kind, token, at } = entry;
+        if (recent.some(row => row.kind === kind && row.token === token)) continue;
+        const species = kind === 'colossi' && typeof entry.species === 'string' &&
+            Object.hasOwn(creatures, entry.species) ? entry.species : undefined;
+        recent.push({ kind, token, at, species });
+        if (recent.length === limit) break;
     }
-    return state.starts.map(({ kind, token, at, species }) => ({ kind, token, at, species }));
+    return recent;
 }
 /** Called only after the caller has committed a start. The history never gates an event. */
 export function recordVenueEventStart(kind, token, species) {
     try {
-        if (!Object.hasOwn(labels, kind) || !validToken(token))
+        if (typeof kind !== 'string' || !Object.hasOwn(labels, kind) || !validToken(token))
             return;
         const prior = readStarts();
         if (prior.some(entry => entry.kind === kind && entry.token === token))
             return;
         const entry = { kind, token, at: Date.now() };
-        if (kind === 'colossi' && species && Object.hasOwn(creatures, species))
+        if (kind === 'colossi' && typeof species === 'string' && Object.hasOwn(creatures, species))
             entry.species = species;
         writeConfirmed(world, property, JSON.stringify({ schema: 1, starts: [entry, ...prior.slice(0, limit - 1)] }));
     }
     catch (error) {
-        console.warn('[Venue/historial] ' + String(error));
+        quarantine('historial', error);
     }
 }
 export function recentVenueEventsText() {
@@ -50,7 +57,8 @@ export function recentVenueEventsText() {
             return stamp + ' UTC · ' + (species ? creatures[species].name : labels[kind]);
         }).join('\n');
     }
-    catch {
+    catch (error) {
+        quarantine('historial', error);
         return 'El historial de eventos no está disponible.';
     }
 }

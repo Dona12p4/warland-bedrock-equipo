@@ -102,13 +102,15 @@ export function goldCurrent(p,center){
 const tag='warland_lobby_gate';
 const cinematic=p=>p.hasTag('warland_lobby_cinematic')||p.hasTag('warland_past_film')||
  p.hasTag('warland_past_arrival')||!!p.getDynamicProperty('warland:heart_death_v1')||!!p.getDynamicProperty('warland:devour_recovery');
+// A different source can extend nausea by just one tick during contact.
+const gateNausea=(state,fx)=>state.until>0&&fx?.amplifier===0&&fx.duration+system.currentTick===state.until;
 function leave(p){
  const state=inside.get(p.id);
  if(!state&&!p.hasTag(tag))return;
  inside.delete(p.id);p.removeTag(tag);p.removeTag('warland_green_charge');
  if(state){
   const fx=p.getEffect('nausea');
-  if(state.until&&fx?.amplifier===0&&Math.abs(fx.duration+system.currentTick-state.until)<=3)p.removeEffect('nausea');
+  if(gateNausea(state,fx))p.removeEffect('nausea');
   try{p.runCommand('stopsound @s portal.trigger')}catch{}
  }
  if(!cinematic(p)&&world.getDynamicProperty('warland:heart_overlay_v1')!==true)p.onScreenDisplay.setTitle(' ',{fadeInDuration:0,stayDuration:1,fadeOutDuration:0});
@@ -130,7 +132,7 @@ function contact(p,g,returning=false){
   s.level=level;s.refresh=system.currentTick+36;
  }
  const fx=p.getEffect('nausea');
- if(!fx||(s.until&&fx.amplifier===0&&fx.duration<90&&Math.abs(fx.duration+system.currentTick-s.until)<=3)){
+ if(!fx||(gateNausea(s,fx)&&fx.duration<90)){
   p.addEffect('nausea',150,{amplifier:0,showParticles:false});s.until=system.currentTick+150;
  }
  // Keep the charge tied to this continuous contact, including while chunks load.
@@ -144,7 +146,7 @@ function contact(p,g,returning=false){
   marketGate(p,returning,()=>leave(p),()=>inside.get(p.id)===s);
 }
 world.afterEvents.playerLeave.subscribe(({playerId})=>inside.delete(playerId));
-world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(p.hasTag(tag))leave(p);else if(p.hasTag('warland_green_charge'))p.removeTag('warland_green_charge')});
+world.afterEvents.playerSpawn.subscribe(({player:p})=>{if(!p.isValid)return;if(p.hasTag(tag))leave(p);else if(p.hasTag('warland_green_charge'))p.removeTag('warland_green_charge')});
 function pulse(p){
  if(atReturn&&p.dimension.id!=='minecraft:overworld'&&!cinematic(p)&&atReturn(p)){
   contact(p,plans[0],true);return;

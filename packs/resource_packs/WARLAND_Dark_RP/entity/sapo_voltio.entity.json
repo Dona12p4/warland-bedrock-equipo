@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "warland:sapo_voltio",
+      "materials": {
+        "default": "entity_emissive"
+      },
+      "textures": {
+        "default": "textures/entity/sapo_voltio"
+      },
+      "geometry": {
+        "default": "geometry.warland.sapo_voltio"
+      },
+      "animations": {
+        "reposo": "animation.warland.sapo_voltio.reposo",
+        "lengua": "animation.warland.sapo_voltio.lengua",
+        "saltar": "animation.warland.sapo_voltio.saltar",
+        "descarga": "animation.warland.sapo_voltio.descarga",
+        "gestos": "controller.animation.warland.sapo_voltio.gestos"
+      },
+      "scripts": {
+        "animate": [
+          "gestos"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.warland.regente"
+      ],
+      "spawn_egg": {
+        "texture": "wl_egg_sapo_voltio",
+        "texture_index": 0
+      }
+    }
+  }
+}

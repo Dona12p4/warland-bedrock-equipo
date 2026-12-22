@@ -183,12 +183,14 @@ export function buildReferences(entries,category,recipes){
 
 // Use the same IDs as the logical article. Fold locked references into prose
 // before measuring, so an undiscovered destination never has a focus target.
-// Default Bedrock pixel advances include the one-pixel gap after each glyph.
+// Advances in UI pixels checked with the Windows Bedrock font.
+// A separator participates in line breaking and the next link's offset.
 function textWidth(text){
  let width=0;
- for(const c of text.normalize('NFD').replace(/[\u0300-\u036f]/g,'')){
-  width+="i!.,:;|'".includes(c)?2:"l`".includes(c)?3:" It[]".includes(c)?4:
-   "fk()<>\"{}".includes(c)?5:c==='@'?7:6;
+ for(const ch of text){
+  const c=ch.normalize('NFD')[0];
+  width+=ch==='í'?3:"i!¡.,:;|'·".includes(c)?2:c==='`'?3:"lIt[]×–".includes(c)?4:
+   " ()<>\"{}°".includes(c)?5:c==='@'?7:6;
  }
  return width;
 }
@@ -207,20 +209,21 @@ export function inlinePage({rows:[back,...links],runs,visual}){
  const more=links.filter(link=>!cited.has(link));
  const lines=[];
  // Fixed slot positions follow Back. Reserve their one-pixel factory strides.
+ const gap=textWidth(' ');
  const ingredients=(visual?.cells??[]).map(r=>({...r,name:r.text,text:'wl:'+r.slot}));
  let x=0,y=4+ingredients.length,space=false;
  function newline(){x=0;y+=14;space=false}
  function put(word,target,reserve=0){
   if(!word)return;
   const w=textWidth(word);
-  if(x&&x+w+reserve+(space?4:0)>160)newline();
+  if(x&&x+w+reserve+(space?gap:0)>160)newline();
   const previous=lines.at(-1);
   if(previous&&previous.y===y&&previous.target===target){
    previous.word+=(space?' ':'')+word;
   }else{
-   lines.push({word,x:x+(space&&x?4:0)+2,y,target});
+   lines.push({word,x:x+(space&&x?gap:0)+2,y,target});
   }
-  x+=w+(space&&x?4:0);
+  x+=w+(space&&x?gap:0);
   space=false;
  }
  function write(word,target,reserve=0){
@@ -246,7 +249,7 @@ export function inlinePage({rows:[back,...links],runs,visual}){
   newline();y+=5;
   put('Ver también',undefined);newline();
   for(const row of more){
-   if(x&&x+14+textWidth(row.text)>160)newline();
+   if(x&&x+textWidth(' · ')+textWidth(row.text)>160)newline();
    if(x)write(' · ');
    write(row.text,row);
   }

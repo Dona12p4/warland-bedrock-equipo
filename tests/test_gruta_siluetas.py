@@ -29,3 +29,17 @@ class CreatureMasks(unittest.TestCase):
                     colors = {color for _, color in image.getcolors()}
                     self.assertIn((24, 22, 36, 255), colors)
                     self.assertIn((255, 231, 175, 255), colors)
+
+    def test_every_locked_creature_has_contrast(self):
+        # A nonempty alpha mask alone disappears against the book background.
+        icons = sorted(ART.glob('locked_mob_*.png'))
+        self.assertIn(ART / 'locked_mob_fundidor.png', icons)
+        for path in icons:
+            with self.subTest(icon=path.name), Image.open(path) as icon:
+                self.assertEqual(icon.size, (38, 38))
+                counts = dict((color, n) for n, color in icon.convert('RGBA').getcolors(1444))
+                self.assertGreaterEqual(counts.get((170, 143, 107, 255), 0), 20, 'missing outline')
+                self.assertGreaterEqual(counts.get((255, 231, 175, 255), 0), 52, 'missing question mark')
+                self.assertGreaterEqual(counts.get((24, 22, 36, 255), 0), 80, 'missing silhouette')
+                x, y, right, bottom = icon.getchannel('A').getbbox()
+                self.assertGreaterEqual(min(x, y, 38-right, 38-bottom), 1)

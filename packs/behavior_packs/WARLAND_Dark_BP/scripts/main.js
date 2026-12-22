@@ -318,6 +318,7 @@ world.afterEvents.playerDimensionChange.subscribe(({player:p})=>{
     (q.y<terrainAt(q.x,q.z).floor+1&&!safeUnderground(p)))protectArrival(p);
 });
 world.afterEvents.playerSpawn.subscribe(({player:p})=>system.run(()=>{
+ if(!p.isValid)return;
  clearFog(p);applyGenerationFog(p);if(inUmbral(p)&&(!isGenerated(Math.floor(p.location.x/16),Math.floor(p.location.z/16))||belowMap(p)))protectArrival(p);
  if(!ItemTypes.get('warland:administracion')&&admin(p)&&!p.getDynamicProperty('warland:umbral_book')){const left=p.getComponent('inventory').container.addItem(new ItemStack('warland:umbral'));if(!left)p.setDynamicProperty('warland:umbral_book',true);}
 }));

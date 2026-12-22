@@ -63,7 +63,8 @@ export function registerGoals(){
   for(let i=0;i<2&&index<queue.length;i++){
    const p=queue[index++];
    try{
-    if(!explorer(p))continue;
+    // A death camera can still raycast. Leave explicit hit and kill credit alone.
+    if(!explorer(p)||!(p.getComponent('minecraft:health')?.currentValue>0))continue;
     const hits=p.getEntitiesFromViewDirection({maxDistance:36});
     // One ray, one sighting. Ignore pickups, projectiles and effects. Never
     // see through a player, another creature, or the first solid block.
@@ -78,7 +79,7 @@ export function registerGoals(){
  system.runInterval(()=>{if(index>=queue.length){queue=world.getAllPlayers();index=0}},20);
  world.afterEvents.entityHitEntity.subscribe(e=>observe(e.damagingEntity,e.hitEntity.typeId));
  world.afterEvents.playerDimensionChange.subscribe(({player})=>switchDiscoveryDimension(player));
- world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>{if(initialSpawn)resumeDiscovery(player)});
+ world.afterEvents.playerSpawn.subscribe(({player,initialSpawn})=>{if(initialSpawn&&player.isValid)resumeDiscovery(player)});
  world.afterEvents.playerLeave.subscribe(({playerId})=>leaveDiscovery(playerId));
  world.afterEvents.entityDie.subscribe(e=>observe(e.damageSource.damagingEntity??e.damageSource.damagingProjectile?.getComponent('minecraft:projectile')?.owner,e.deadEntity.typeId));
 }

@@ -4,7 +4,7 @@ export const MENU_USE_ITEMS = new Set(['warland:administracion', 'warland:menu',
 
 // A genuine item-use component gives air/touch use without pretending to be food.
 // All input paths share a short debounce: one press must open only one form.
-export function registerMenuInput(open) {
+export function registerMenuInput(open, onLeave) {
     const recent = new Map(), pending = new Map();
     function use(player, item) {
         if (!player || !MENU_USE_ITEMS.has(item?.typeId)) return false;
@@ -39,5 +39,6 @@ export function registerMenuInput(open) {
     });
     world.beforeEvents.playerLeave.subscribe(({player}) => {
         recent.delete(player.id); pending.delete(player.id);
+        onLeave?.(player.id);
     });
 }

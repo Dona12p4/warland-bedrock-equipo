@@ -5261,7 +5261,7 @@
       0
     ],
     "size": [
-      268,
+      265,
       "100%c"
     ],
     "layer": 1,
@@ -5308,7 +5308,7 @@
             0
           ],
           "size": [
-            268,
+            265,
             5
           ],
           "layer": 1
@@ -5324,7 +5324,7 @@
             0
           ],
           "size": [
-            268,
+            265,
             "100%c"
           ],
           "layer": 4,
@@ -5355,7 +5355,7 @@
       0
     ],
     "size": [
-      268,
+      265,
       32
     ],
     "layer": 1,
@@ -5370,7 +5370,7 @@
             0
           ],
           "size": [
-            266,
+            265,
             30
           ],
           "layer": 6,
@@ -5409,7 +5409,7 @@
                   0
                 ],
                 "size": [
-                  266,
+                  265,
                   30
                 ],
                 "layer": 1,
@@ -5428,7 +5428,7 @@
                   0
                 ],
                 "size": [
-                  266,
+                  265,
                   30
                 ],
                 "layer": 1,
@@ -5447,7 +5447,7 @@
                   0
                 ],
                 "size": [
-                  266,
+                  265,
                   30
                 ],
                 "layer": 1,
@@ -5507,11 +5507,11 @@
                 "anchor_to": "top_left",
                 "offset": [
                   24,
-                  3
+                  2
                 ],
                 "size": [
                   238,
-                  25
+                  27
                 ],
                 "layer": 5,
                 "color": [
@@ -6559,7 +6559,7 @@
               "target_property_name": "#text"
             }
           ],
-          "font_scale_factor": 0.93
+          "font_scale_factor": 0.82
         }
       },
       {
@@ -11685,11 +11685,11 @@
                       "anchor_to": "top_left",
                       "offset": [
                         23,
-                        5
+                        0
                       ],
                       "size": [
                         142,
-                        11
+                        19
                       ],
                       "layer": 5,
                       "color": [
@@ -17586,7 +17586,7 @@
       },
       {
         "item": {
-          "type": "image",
+          "type": "panel",
           "anchor_from": "top_left",
           "anchor_to": "top_left",
           "offset": [
@@ -17597,22 +17597,116 @@
             16,
             16
           ],
-          "layer": 3,
-          "texture": "textures/ui/bitacora/help",
-          "bilinear": false,
-          "keep_ratio": false,
-          "bindings": [
+          "layer": 2,
+          "controls": [
             {
-              "binding_name": "#form_button_texture",
-              "binding_name_override": "#texture",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
+              "paper": {
+                "type": "image",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  10,
+                  14
+                ],
+                "texture": "textures/ui/warland_cajero/pixel",
+                "layer": 1,
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#item_path"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#item_path = 'textures/ui/loom_banner_empty')",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "color": [
+                  0.86,
+                  0.86,
+                  0.86
+                ]
+              }
             },
             {
-              "binding_name": "#form_button_texture_file_system",
-              "binding_name_override": "#texture_file_system",
-              "binding_type": "collection",
-              "binding_collection_name": "form_buttons"
+              "still": {
+                "type": "image",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/ui/warland_cajero/empty",
+                "layer": 2,
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#texture = 'textures/blocks/bubble_column_up_top_a') or (#texture = 'textures/blocks/copper_lantern') or (#texture = 'textures/blocks/exposed_copper_lantern') or (#texture = 'textures/blocks/fire_0') or (#texture = 'textures/blocks/huge_fungus/crimson_log_side') or (#texture = 'textures/blocks/huge_fungus/warped_stem_side') or (#texture = 'textures/blocks/lantern') or (#texture = 'textures/blocks/lava_still') or (#texture = 'textures/blocks/magma') or (#texture = 'textures/blocks/oxidized_copper_lantern') or (#texture = 'textures/blocks/portal') or (#texture = 'textures/blocks/prismarine_rough') or (#texture = 'textures/blocks/sculk') or (#texture = 'textures/blocks/sculk_vein') or (#texture = 'textures/blocks/sea_lantern') or (#texture = 'textures/blocks/seagrass') or (#texture = 'textures/blocks/soul_fire_0') or (#texture = 'textures/blocks/soul_lantern') or (#texture = 'textures/blocks/water_still_grey') or (#texture = 'textures/blocks/weathered_copper_lantern')))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "frame": {
+                "type": "image",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "texture": "textures/ui/warland_cajero/empty",
+                "layer": 2,
+                "bilinear": false,
+                "keep_ratio": false,
+                "bindings": [
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture",
+                    "binding_name_override": "#texture"
+                  },
+                  {
+                    "binding_type": "collection",
+                    "binding_collection_name": "form_buttons",
+                    "binding_name": "#form_button_texture_file_system",
+                    "binding_name_override": "#texture_file_system"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((#texture = 'textures/blocks/bubble_column_up_top_a') or (#texture = 'textures/blocks/copper_lantern') or (#texture = 'textures/blocks/exposed_copper_lantern') or (#texture = 'textures/blocks/fire_0') or (#texture = 'textures/blocks/huge_fungus/crimson_log_side') or (#texture = 'textures/blocks/huge_fungus/warped_stem_side') or (#texture = 'textures/blocks/lantern') or (#texture = 'textures/blocks/lava_still') or (#texture = 'textures/blocks/magma') or (#texture = 'textures/blocks/oxidized_copper_lantern') or (#texture = 'textures/blocks/portal') or (#texture = 'textures/blocks/prismarine_rough') or (#texture = 'textures/blocks/sculk') or (#texture = 'textures/blocks/sculk_vein') or (#texture = 'textures/blocks/sea_lantern') or (#texture = 'textures/blocks/seagrass') or (#texture = 'textures/blocks/soul_fire_0') or (#texture = 'textures/blocks/soul_lantern') or (#texture = 'textures/blocks/water_still_grey') or (#texture = 'textures/blocks/weathered_copper_lantern'))",
+                    "target_property_name": "#visible"
+                  }
+                ],
+                "uv": [
+                  0,
+                  0
+                ],
+                "uv_size": [
+                  16,
+                  16
+                ]
+              }
             }
           ]
         }
@@ -19552,7 +19646,7 @@
                   0.84
                 ],
                 "shadow": true,
-                "text": "Guardar",
+                "text": "Elegir color",
                 "localize": false,
                 "text_alignment": "center"
               }
@@ -32380,11 +32474,11 @@
     "duration": 14.67,
     "from": [
       "0%",
-      "115.27778%"
+      "150%"
     ],
     "to": [
       "0%",
-      "115.27778%"
+      "150%"
     ],
     "next": "@warland_book.notice_choices_offset1"
   },
@@ -32394,7 +32488,7 @@
     "duration": 0.01,
     "from": [
       "0%",
-      "115.27778%"
+      "150%"
     ],
     "to": [
       "0%",
@@ -35263,11 +35357,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  0,
+                  "2.20994%",
                   0
                 ],
                 "size": [
-                  "100%",
+                  "97.79006%",
                   "100%"
                 ],
                 "layer": 6,
@@ -35301,11 +35395,11 @@
                       "type": "image",
                       "texture": "textures/ui/bitacora/aviso/go_rest",
                       "size": [
-                        "100%",
+                        "102.25989%",
                         "100%"
                       ],
                       "offset": [
-                        0,
+                        "-1.12994%",
                         0
                       ],
                       "layer": 1,
@@ -35320,11 +35414,11 @@
                       "type": "image",
                       "texture": "textures/ui/bitacora/aviso/go_over",
                       "size": [
-                        "100%",
+                        "102.25989%",
                         "100%"
                       ],
                       "offset": [
-                        0,
+                        "-1.12994%",
                         0
                       ],
                       "layer": 1,
@@ -35339,11 +35433,11 @@
                       "type": "image",
                       "texture": "textures/ui/bitacora/aviso/go_down",
                       "size": [
-                        "100%",
+                        "102.25989%",
                         "100%"
                       ],
                       "offset": [
-                        0,
+                        "-1.12994%",
                         0
                       ],
                       "layer": 1,
@@ -35394,11 +35488,11 @@
                 "anchor_from": "top_left",
                 "anchor_to": "top_left",
                 "offset": [
-                  0,
+                  "0%",
                   0
                 ],
                 "size": [
-                  "100%",
+                  "97.79006%",
                   "100%"
                 ],
                 "layer": 6,
@@ -35432,11 +35526,11 @@
                       "type": "image",
                       "texture": "textures/ui/bitacora/aviso/set_rest",
                       "size": [
-                        "100%",
+                        "102.25989%",
                         "100%"
                       ],
                       "offset": [
-                        0,
+                        "1.12994%",
                         0
                       ],
                       "layer": 1,
@@ -35451,11 +35545,11 @@
                       "type": "image",
                       "texture": "textures/ui/bitacora/aviso/set_over",
                       "size": [
-                        "100%",
+                        "102.25989%",
                         "100%"
                       ],
                       "offset": [
-                        0,
+                        "1.12994%",
                         0
                       ],
                       "layer": 1,
@@ -35470,11 +35564,11 @@
                       "type": "image",
                       "texture": "textures/ui/bitacora/aviso/set_down",
                       "size": [
-                        "100%",
+                        "102.25989%",
                         "100%"
                       ],
                       "offset": [
-                        0,
+                        "1.12994%",
                         0
                       ],
                       "layer": 1,

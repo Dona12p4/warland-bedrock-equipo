@@ -1,3 +1,4 @@
+import {spiderTest} from './support/gestures.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -101,34 +102,16 @@ test('El Pescador elige una carrera por suelo firme aun al caer justo bajo su hi
  }
  assert.equal(s.mode,'climb');assert.ok(t>30&&distance>6);
 });
-test('El Pescador articula ocho patas, apoya cuatro y alterna los tarsos sin atravesar el piso',()=>{
- const desc=art('entity/pescador.entity')['minecraft:client_entity'].description;
- assert.ok(desc.scripts.animate.some(t=>t.correr?.endsWith('== 10')));
- assert.ok(desc.scripts.animate.some(t=>t.plegar?.endsWith('!= 10')));
- const clips=art('animations/pescador.animation').animations;
- assert.ok(clips[desc.animations.plegar].bones.aracnido.scale.every(x=>x<.01));
- const {bones}=art('animations/pescador.animation').animations['animation.warland.pescador.correr'];
- for(const k of Object.keys(bones).filter(n=>n.startsWith('raiz_')))assert.ok(bones[k].scale.every(x=>x<.01));
- const feet=Object.keys(bones).filter(k=>k.endsWith('_tarso'));assert.equal(feet.length,8);
- const counts=[];
- for(const t of Object.keys(bones[feet[0]].rotation)){
-  let contact=0;
-  for(const toe of feet){
-   const base=toe.slice(0,-6),side=base.includes('_izq_')?-1:1;
-   const angles=['muslo','rodilla','tarso'].map(k=>-side*bones[base+'_'+k].rotation[t][2]*Math.PI/180);
-   const [a,b,c]=angles;
-   const y=10+8*Math.sin(a)+11*Math.sin(a+b)+3*Math.sin(a+b+c);
-   assert.ok(y>=.66&&y<=3.78);if(y<.7)contact++;
-  }
-  counts.push(contact);
- }
- assert.ok(Math.min(...counts)>=4&&counts.includes(4));
- const gait=art('animations/sierpe.animation').animations['animation.warland.sierpe.reptar'].bones;
- for(const [k,[x,y,z]] of Object.entries(gait.pie_der.position)){
-  const [otherX,otherY,otherZ]=gait.mano_izq.position[k];
-  assert.ok(x+otherX===0&&y===otherY&&z===otherZ);
- }
- assert.ok(gait.mano_der.position['0.0'][1]>1.8&&gait.mano_izq.position['0.0'][1]===0);
+test('El Pescador alterna dos grupos de cuatro apoyos y Sierpe mueve las patas en diagonal',spiderTest);
+test('Cascajo se acerca con suelo, sin añadir alcance ni gastar distancia si la posición se rechaza',()=>{
+ const {ctx,mob,player,hits}=cave(),s=mob('cascajo',0),p=player(3.1);
+ ctx.provoke(mob('regente',2).mob,p);ctx.warning(s,p,100);
+ s.mob.tryTeleport=()=>false;
+ ctx.animate(s,8);assert.equal(s.lunged,0);
+ s.mob.tryTeleport=v=>{s.mob.location=v;return true};
+ for(let i=9;i<=14;i++)ctx.animate(s,i);
+ assert.ok(s.mob.location.x>0&&s.lunged>0&&s.lunged<=1.8);
+ assert.equal(hits.length,1);assert.equal(hits[0][0],p.id);
 });
 
 test('Daño directo a una criatura escondida. Solo responde la golpeada contra su atacante',()=>{

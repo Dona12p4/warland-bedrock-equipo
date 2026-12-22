@@ -1,14 +1,14 @@
-import { tickPlayers } from './TickPlayers.js';
 import { world, system, EquipmentSlot, ItemLockMode } from '@minecraft/server';
 import { Journal } from '../core/Persistence.js';
-const MARK = 'WV-IP:', MAX_BYTES = 90_000;
+import { tickPlayers } from './TickPlayers.js';
+const MARK = 'WV-IP:', MAX_BYTES = 90_000, IDLE_TICKS = 100;
 const equipment = [EquipmentSlot.Head, EquipmentSlot.Chest, EquipmentSlot.Legs, EquipmentSlot.Feet, EquipmentSlot.Offhand];
 const active = new Set(), warnings = new Map();
-// Only idle journals can sleep. Every transaction and reconnect invalidates the
-// fast path. Prepared, armed and unreadable journals keep the original retry rate.
+// Solo un registro en reposo puede dormir. Cada transacción y reconexión invalida el atajo;
+// los registros preparados, armados o ilegibles conservan la cadencia original de reintento.
 const idleUntil = new Map();
-world.afterEvents.playerSpawn.subscribe(({player}) => idleUntil.delete(player.id));
-world.afterEvents.playerLeave.subscribe(({playerId}) => idleUntil.delete(playerId));
+world.afterEvents.playerSpawn.subscribe(({ player }) => idleUntil.delete(player.id));
+world.afterEvents.playerLeave.subscribe(({ playerId }) => idleUntil.delete(playerId));
 let serial = 0;
 const json = (v) => JSON.stringify(v);
 const reason = (e) => e instanceof Error ? e.message : String(e);
@@ -258,7 +258,7 @@ export function tickImpactInventory(players = tickPlayers()) {
         try {
             const j = journal(player), ledger = read(player, j);
             if (!ledger || ledger.stage === 'idle') {
-                idleUntil.set(player.id, system.currentTick + 100);
+                idleUntil.set(player.id, system.currentTick + IDLE_TICKS);
                 continue;
             }
             if (!player.isValid || health(player) <= 0)

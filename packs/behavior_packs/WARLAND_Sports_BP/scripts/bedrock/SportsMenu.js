@@ -210,7 +210,9 @@ async function showSoccerFields(player, orientation = false) {
     while (player.isValid) {
         if (orientation && (generation !== ultimateModeGeneration() || ultimateByFieldEnabled()))
             return "back";
-        const dim = player.dimension, fields = registeredSoccerFields(dim, player.location).filter(({center})=>dim.id!=="warland:el_pasado"||center.x!==9544||center.z!==8200||orientation);
+        // Se ocultan canchas concretas de la dimensión warland:el_pasado (salvo en el modo de orientación para (9544,8200)).
+        const dim = player.dimension, fields = registeredSoccerFields(dim, player.location)
+            .filter(({ center }) => dim.id !== "warland:el_pasado" || center.x !== 9544 || center.z !== 8200 || orientation);
         const pages = Math.max(1, Math.ceil(fields.length / 5));
         page = Math.min(page, pages - 1);
         const visible = fields.slice(page * 5, page * 5 + 5);
@@ -630,9 +632,12 @@ async function withMenu(player, open) {
         openPlayers.delete(player.id);
     }
 }
-export async function openSportsMenu(player,sport) {
+export async function openSportsMenu(player, sport) {
     await withMenu(player, async () => {
-        if(sport==="soccer"||sport==="ultimate")return showSport(player,sport);
+        if (sport === "soccer" || sport === "ultimate") {
+            await showSport(player, sport);
+            return;
+        }
         while (player.isValid) {
             const choice = await choose(player, "Warland Sports", "", [
                 ["soccer", "Fútbol", "soccer"], ["ultimate", "Ultimate Frisbee", "ultimate"], ["guide", "Primeros pasos", "first_steps"], ["close", "Cerrar", "close"]
@@ -648,7 +653,8 @@ export async function openSportsMenu(player,sport) {
     });
 }
 export async function openDevelopmentTools(player) {
-    if(!(player.playerPermissionLevel>=2))return;
+    if (!(player.playerPermissionLevel >= 2))
+        return; // Solo operadores.
     await withMenu(player, () => showTestTools(player));
 }
 world.afterEvents.itemUse.subscribe(({ source, itemStack }) => {
@@ -661,16 +667,17 @@ system.afterEvents.scriptEventReceive.subscribe(event => {
     if (event.id === "warland:menu" && event.sourceEntity?.typeId === "minecraft:player")
         void openSportsMenu(event.sourceEntity);
 });
-
 // Acceso a deportes sin depender del objeto ni de permisos de operador.
-system.beforeEvents.startup.subscribe(({customCommandRegistry}) => {
+system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     customCommandRegistry.registerCommand({
-        name: 'warland:deportes', description: 'Abrir Fútbol y Ultimate Frisbee',
+        name: "warland:deportes", description: "Abrir Fútbol y Ultimate Frisbee",
         permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false
     }, origin => {
         const player = origin.sourceEntity;
-        if (!(player instanceof Player)) return {status: CustomCommandStatus.Failure};
-        system.run(() => { if (player.isValid) void openSportsMenu(player); });
-        return {status: CustomCommandStatus.Success};
+        if (!(player instanceof Player))
+            return { status: CustomCommandStatus.Failure };
+        system.run(() => { if (player.isValid)
+            void openSportsMenu(player); });
+        return { status: CustomCommandStatus.Success };
     });
 });
