@@ -1,3 +1,9 @@
+## Mapa del equipo · Beta 0.8.127 · 22 de diciembre de 2026
+
+La [descarga del día 1](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261222-083110) corresponde a los [37 módulos de la beta](https://github.com/Dona12p4/warland-bedrock-equipo/tree/6eeda99b3f759a1a7cbeabb926fa6b213e73f6ce/packs). El ZIP contiene 3.794 archivos de los paquetes, dos referencias de carga y los seis archivos originales del mundo de laboratorio. Conserva el lobby y El Pasado sin incluir perfiles, inventarios ni progreso personal.
+
+Consultar las [36 fichas de aportes](docs/APORTES-DONA12P4-08127.md). El equipo prepara el audio local con PREPARAR-EQUIPO. Esta publicación mantiene independientes la partida personal, el servidor y las propuestas en revisión.
+
 ## Picos y portales · 0.8.106 · 14 de diciembre de 2026
 
 La [progresión minera y los portales](docs/PICOS-Y-PORTALES.md) se integraron con la Guía, el Observatorio, los deportes y la fauna de la 0.8.105. Se verificaron los 5.810 archivos de la entrega unificada en WARLAND 3 BETA, Shared y el complemento exportado. El cambio desde la 0.8.104 conservó los 46 archivos externos a paquetes y referencias, incluidos los 38 de la base de datos. El servidor independiente conserva su versión anterior.

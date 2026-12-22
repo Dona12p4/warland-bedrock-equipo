@@ -1,3 +1,9 @@
+## Mapa del equipo · Beta 0.8.127 · 22 de diciembre de 2026
+
+La [descarga del día 1](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261222-083110) corresponde a los [37 módulos de la beta](https://github.com/Dona12p4/warland-bedrock-equipo/tree/6eeda99b3f759a1a7cbeabb926fa6b213e73f6ce/packs). El ZIP contiene 3.794 archivos de los paquetes, dos referencias de carga y los seis archivos originales del mundo de laboratorio. Conserva el lobby y El Pasado sin incluir perfiles, inventarios ni progreso personal.
+
+Se conserva la base pública de la 0.8.106 y se actualizan los módulos y el orden de carga. El identificador de la descarga y su SHA-256 quedan en [world-release.json](../world-release.json). El historial y las aportaciones se detallan en [la revisión de la beta](APORTES-DONA12P4-08127.md).
+
 ## Integración de la beta 0.8.124 · 15 de diciembre de 2026
 
 Se conserva el [flujo de equipo](FLUJO-EQUIPO.md) y se compara la versión instalada con los módulos de Dark por ruta y contenido. Sports y Venue se cargan una vez desde packs. Se mantienen el instalador para Linux, la caché verificable de estructuras y las sondas en tools/probes. El [inventario de la entrega](BETA-08124.md) identifica los aportes y el alcance de las pruebas.

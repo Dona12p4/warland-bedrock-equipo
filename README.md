@@ -4,7 +4,7 @@
 
 **[Versión jugable 0.8.124](docs/BETA-08124.md)** · [Picos y portales](docs/PICOS-Y-PORTALES.md) · [Revisión 0.8.105](docs/AJUSTES-08105.md) · [Ramas del equipo](docs/FLUJO-EQUIPO.md) · [Criterios de juego](docs/CRITERIOS-JUGABLES.md) · [Estado de la versión](docs/ESTADO.md) · [Guías por tema](docs/README.md) · [Herramientas](tools/README.md) · [Atlas del Umbral](docs/ATLAS-UMBRAL.md)
 
-**[Mapa del equipo · WARLAND 0.8.106](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261214-223016)** · El día 1 conserva el lobby y El Pasado. Incluye los picos, los portales y los cambios de la Guía. Ejecuta PREPARAR-EQUIPO en un clon independiente para verificar el ZIP y preparar los recursos locales.
+**[Mapa del equipo · WARLAND 0.8.127](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261222-083110)** · El día 1 conserva el lobby y El Pasado. Los 37 módulos públicos corresponden a la beta instalada. Ejecuta PREPARAR-EQUIPO en un clon independiente para verificar la descarga y preparar el audio local.
 
 La fuente de los 37 módulos está en [packs](packs/). El complemento completo reúne un paquete de comportamiento y uno de recursos. La partida con sus construcciones, inventarios y progreso se guarda por separado. El mundo de pruebas de `world-release.json` tiene su propia fecha de publicación.
 
