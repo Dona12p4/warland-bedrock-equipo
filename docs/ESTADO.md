@@ -1,3 +1,7 @@
+## Rama del autor · Beta 0.8.129 · 25 de diciembre de 2026
+
+[Colores de equipo, navegación en la Guía y cámara de El Pasado](APORTES-DONA12P4-08129.md). La beta local y el registro compartido tienen los mismos 6.159 archivos. La descarga del día uno y el servidor independiente conservan sus versiones previas.
+
 ## Mapa del equipo · Beta 0.8.127 · 22 de diciembre de 2026
 
 La [descarga del día 1](https://github.com/Dona12p4/warland-bedrock-equipo/releases/tag/world-20261222-083110) corresponde a los [37 módulos de la beta](https://github.com/Dona12p4/warland-bedrock-equipo/tree/6eeda99b3f759a1a7cbeabb926fa6b213e73f6ce/packs). El ZIP contiene 3.794 archivos de los paquetes, dos referencias de carga y los seis archivos originales del mundo de laboratorio. Conserva el lobby y El Pasado sin incluir perfiles, inventarios ni progreso personal.
