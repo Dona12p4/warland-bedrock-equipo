@@ -147,11 +147,11 @@ function library(day,page,isAdmin,player){
  const unlocked=new Set(visible);
  const rows=chapter(i,group).map(entry=>{
   const [id,label,,icon]=entry;
-  if(unlocked.has(entry))return {text:label,page:root+'/'+category(id)+'/'+id,icon:icon||ART+glyphs[i],guideJump:!!group};
+  if(unlocked.has(entry))return {guideKey:id,text:label,page:root+'/'+category(id)+'/'+id,icon:icon||ART+glyphs[i],guideJump:!!group};
   const lock=lockedRoute(i,id);
   const sprite=i===7?id:icon===ART+'face'?'face':icon?.startsWith(ART+'mob_')?icon.slice(ART.length):
     i===1&&icon?.startsWith('textures/ui/grutas/')?'mob_'+icon.split('/').pop():i===2||i===5?'craft':'help';
-  return {text:'???',icon:ART+'locked_'+sprite,page:root+'/'+i+'/'+lock,guideJump:!!group};
+  return {guideKey:id,text:'???',icon:ART+'locked_'+sprite,page:root+'/'+i+'/'+lock,guideJump:!!group};
  });
  // Offer the same field notes in Worlds, without leaking undiscovered areas.
  if(i===3){
@@ -180,6 +180,18 @@ export function paginate(data,position=0){
  if(data.article)data=data.article;
  if(data.guide&&!data.recipe)return {...data,...inlinePage(data),index:0};
  if(data.title.startsWith('WARLAND | ')||data.detail||data.recipe)return {...data,index:0};
+ // Bedrock rebuilds each ActionForm at the top. Resume a long chapter
+ // around its last selection. Never reuse old rows or trust display names:
+ // several locked cards share the same route and label. The key stays local.
+ if(data.guideList&&typeof position==='string'){
+  const items=data.rows.slice(0,-1);
+  const selected=items.findIndex(row=>(row.guideKey??row.page)===position);
+  if(selected>=0){
+   const start=Math.max(0,Math.min(selected-2,items.length-5));
+   items[selected]={...items[selected],resumeHere:true};
+   return {...data,index:0,footer:true,rows:[data.rows.at(-1),...items.slice(start),...items.slice(0,start)]};
+  }
+ }
  return {...data,index:0,footer:true,rows:[data.rows.at(-1),...data.rows.slice(0,-1)]};
 }
 export function journal(ctx,p,r,a,page,isAdmin,execute){

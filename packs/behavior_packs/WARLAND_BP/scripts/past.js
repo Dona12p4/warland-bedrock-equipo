@@ -403,9 +403,19 @@ export async function enterPast(p,normal=false,preserveCheckpoint=false,deferMus
   if(!normal&&!caveLanding(d)){if(!deferMusic)notice(p,'No hay un paso seco en la cueva.');return false}
   saveOrigin(p);p.camera.fade({fadeColor:{red:0,green:0,blue:0},fadeTime:{fadeInTime:.15,holdTime:.4,fadeOutTime:.6}});
   await wait(4);if(!alive(p)||heart(p))return false;
+  // Bedrock may restore the old view after the dimension finishes loading.
+  // Align in the source dimension while the fade is black, after saving
+  // the return point. Never turn a player already walking in El Pasado.
+  if(!normal&&preserveCheckpoint&&!inPast(p)&&p.getDynamicProperty(firstKey)==='guide'){
+   const source=p.dimension.id;
+   p.teleport(p.location,{rotation:PAST_INTRO.rotation});
+   await wait(3);
+   if(!alive(p)||heart(p)||p.dimension.id!==source||storyPaused(p)||p.getDynamicProperty(firstKey)!=='guide')return false;
+  }
   const target=normal?offsetPoint(PAST.entrance,true):caveLanding(d);
   if(!target||!safeLanding(d,target))return false;
-  p.teleport(target,{dimension:d,rotation:{x:0,y:-90}});p.setGameMode(explorationMode(p));
+  // A cave return must face the same opening as the last shot. Keep the intact town entrance separate.
+  p.teleport(target,{dimension:d,rotation:normal?{x:0,y:-90}:PAST_INTRO.rotation});p.setGameMode(explorationMode(p));
   lastSafe.set(p.id,{...p.location});dryGround.delete(p.id);dryPersistAt.delete(p.id);p.setDynamicProperty(dryKey,undefined);travel.delete(p.id);fog(p,normal);if(!deferMusic)music.update(p);
   wind.update(p,stormActive(p));guide.forget(p.id);
   // Only explicit walks start a new bridge encounter. Internal transfers for

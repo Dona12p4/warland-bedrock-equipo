@@ -153,7 +153,7 @@ export function createInventoryMenu(ctx) {
             const result=await teamInput(p,()=>{
                 const palette=new ActionFormData().title('[WLUI1|equipos|paleta]Colores del equipo').body(name+'§r');
                 for(const code of '0123456789ABCDEF')palette.button(code);
-                return palette.button('Pintar · '+range.label+'  >').button('Sin color').button('Editar nombre').button('Guardar');
+                return palette.button('Pintar · '+range.label+'  >',art+'team').button('Sin color').button('Editar nombre').button('Guardar');
             });
             const pick=result?.selection;
             if(!Number.isInteger(pick)||pick<0||pick>19)return;
@@ -175,7 +175,7 @@ export function createInventoryMenu(ctx) {
         const title=home?data.title:(data.recipe?'WL % ':data.guide?(data.visual?.cells?.length?'WL ^ ':'WL ~ '):data.detail?'WL * ':'WL > ')+data.title;
         const form=new ActionFormData().title(title).body(data.displayBody??data.body);
         data.rows.forEach((row,i)=>{
-            const text=data.recipe?row.slot:row.token??row.text;
+            const text=data.recipe?row.slot:row.resumeHere?'§e'+row.text+'§r':row.token??row.text;
             form.button(text,row.token?undefined:data.footer&&i===0?art+'back':row.icon??(home?undefined:art+(i===0?'back':data.symbol??'admin')));
         });
         return form;
@@ -338,7 +338,9 @@ export function createInventoryMenu(ctx) {
                 if(row.empty)continue;
                 if(row.offset){position=data.index+row.offset;continue;}
                 if (row.page) {
-                    pages.set(page,data.index);
+                    // Remember the selected card only for the current open journal.
+                    // Leaving the chapter through Volver resets its next entry.
+                    pages.set(page,data.guideList&&!row.back?(row.guideKey??row.page):data.index);
                     let target=row.page;
                     if(row.guideJump){
                         if(trail.length>=48)trail.shift();
